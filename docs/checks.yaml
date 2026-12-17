@@ -320,7 +320,8 @@ checks:
   group: "問いごとの答え"
   target: "問いごとの答え: `answer`"
   check: "問いごとの答えが、根拠の事実の限定(`qualifiers`)を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K02-05
@@ -372,7 +373,8 @@ checks:
   group: "主張の骨子"
   target: "主張の骨子: 主張の文"
   check: "各主張が、根拠の事実の限定を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K02-12
@@ -451,7 +453,8 @@ checks:
   group: "主張の骨子"
   target: "主張の骨子: `summary`"
   check: "`summary` が、`answer` と主張より強いこと、広いことを述べていない。主張の限定を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K02-23
@@ -532,14 +535,16 @@ checks:
   stage: 3
   target: "章構成: 章の `point`、`qualifiers`"
   check: "章の要点が、割り当てた主張より強いこと、広いことを述べていない。`qualifiers` と合わせて、主張の限定を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K03-09
   stage: 3
   target: "章構成: 節の `point`、`qualifiers`"
   check: "節の要点が、`from` の答えより強いこと、広いことを述べていない。`qualifiers` と合わせて、答えの限定を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K03-10
@@ -583,7 +588,7 @@ checks:
   stage: 3
   target: "章構成: `order.conclusion`"
   check: "`order.conclusion` が、ブリーフの読み手の立場と上の表に合う。合わない場合は、理由が設計の判断の記録にある"
-  judge: inspector
+  judge: machine
   defined_in: stages/03-chapters.md#1-結論の位置を決める
 
 - id: K03-17
@@ -754,7 +759,8 @@ checks:
   group: "題と要点"
   target: "ストーリーライン: `point`、`qualifiers`"
   check: "要点が、`qualifiers` と合わせて、根拠の事実の限定を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K04-20
@@ -867,7 +873,8 @@ checks:
   stage: 5
   target: "立証の設計: `real`"
   check: "`real` の申告が正しい。図が実在のものを写しているのに、false としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が画像の素材を写すスライドを見て、検査セッションがほかのスライドを見る"
   critical: true
 
 - id: K05-06
@@ -1063,7 +1070,7 @@ checks:
   group: "見本"
   target: "型の見本: 要点の位置"
   check: "見本で、要点が決めた位置にある。同じ文が、1枚の中に2回出ていない"
-  judge: inspector
+  judge: machine
 
 - id: K06-16
   stage: 6
@@ -1206,7 +1213,8 @@ checks:
   group: "事実"
   target: "スライド仕様: 全ての文、`qualifiers`"
   check: "限定の残存の検査を通る"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
   defined_in: writing.md#検査セッションが判断するもの
 
@@ -1324,7 +1332,8 @@ checks:
   group: "文"
   target: "語彙表: `defined_in`、`no_definition`"
   check: "`defined_in` が示すスライドが、その語を実際に説明している。定義が要らない理由が、ブリーフの読み手の水準に合っている"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が語の有無を見て、検査セッションが説明の中身と理由を見る"
   defined_in: terms.md
 
 - id: K07-30
