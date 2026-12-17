@@ -1,0 +1,224 @@
+# 全体を1回で通読(章ごとに区切らない)。入口の状態は ch1(空)から始めた。重大度は付けない(決める者が未決定)。
+scenario: all
+commit: none   # 入力は写しのみ。コミットはしない
+round: 1
+steps:
+  - slide: 01-toc
+    understood: 全6章と付録、出典の構成。1.1「到達目標と研修の流れ」を含む
+    carried: []
+  - slide: 02-marks
+    understood: 出典、案、運用の3つの印がある。「案」の意味は「案」としか書かれていない
+    stuck: 「案」が何の案か、「運用」がどこに付くのか分からない
+  - slide: 03-ch1-cover
+    understood: 第1章は「この研修を受けると何ができるようになるのか」に答える
+  - slide: 04-ch1-s2
+    understood: 到達目標は、送る前に組み立て、文、用語、表記を見て、社内文書を読み手が一度で分かるものに直せること。見る順序は決めない
+    carried: [見るところ(組み立て・文・用語・表記)]
+    stuck: 「建議」が何か分からない。見る順序を決めない理由が分からない
+  - slide: 05-ch2-cover
+    understood: 第2章の問いは、府省庁の文書のための建議を社内文書に使ってよいか
+    carried: [建議(府省庁の文書のためのもの、とだけ)]
+  - slide: 06-ch2-s1
+    understood: 建議は府省庁が作る文書の留意点をまとめたもの。出典は「公用文作成の考え方」と「同 解説」
+    carried: [建議, 公用文作成の考え方]
+    stuck: 「同 解説」の「解説」が何か、この時点では分からない
+  - slide: 07-ch2-s2
+    understood: 建議に付く解説は、民間の組織が府省庁の文書を書き直して使うことを挙げている
+    carried: [解説]
+  - slide: 08-ch2-s4
+    understood: 社内文書でよく見る3つの問題(一文が長い、結論が最後、略語が通じない)に、建議の直し方が使える(案)
+    stuck: 「建議の直し方」「建議が挙げる決まり」をまだ見ていないのに、それを前提にしている
+  - slide: 09-ch2-s3
+    understood: 建議は書き始める前に、何を、目的、根拠、誰に向けてを整理し、分量の限度を決めることを求める
+  - slide: 10-ch2-summary
+    understood: 建議の対象は府省庁。社内文書に使ってよいかは「研修が当てはめて使う」とされるが、本編では「使える(案)」までしか示されていない
+    stuck: 主語の分からない長い1文で、3つの内容が混ざる
+  - slide: 11-ch3-cover
+    understood: 第3章の問いは、読み手が一度で分かるかを何で判断するのか
+  - slide: 12-ch3-s1
+    understood: 建議が挙げる書き方は6項目。公用文作成の条件の一つに当たる
+    carried: [書き方の6項目, 公用文作成の条件]
+  - slide: 13-ch3-s2
+    understood: 建議は一度で分かるかの基準を示さない。判断する数値や手順はない
+    stuck: 第1章の「一度で分かるものに直せる」を、何で確かめればよいのか分からない
+  - slide: 14-ch4-cover
+    understood: 第4章の問いは、送る前に文書のどこをどう直すのか
+  - slide: 15-ch4-s1
+    understood: 標題には主題と文書の性格を示す。例は府省庁の文書の標題
+  - slide: 16-ch4-s2
+    understood: 結論はできれば最初の段落で示し、理由や詳細を後に続ける
+  - slide: 17-ch4-s3
+    understood: 会議室予約の架空の例で、最初の段落に結論を置くと読み取れる
+    stuck: 表の段落ごとの対応が、直す前と直した後で合わない
+  - slide: 18-ch4-s4
+    understood: 一文を短くし、一文の論点を一つにする
+    stuck: 「論点」の意味
+  - slide: 19-ch4-s5
+    understood: 長い文は句点や接続詞で区切る。適当な長さは一概に決められない(脚注)
+  - slide: 20-ch4-s6
+    understood: 研修案内の架空の例で、論点ごとに文を区切ると読み取りやすい
+  - slide: 21-ch4-s7
+    understood: 専門用語は言い換える、説明を付ける、工夫してそのまま使う、の3通り
+    stuck: 「普及を図るべき用語」「工夫して」が何を指すか分からない
+  - slide: 22-ch4-s8
+    understood: 略語は、最初に元の用語と略語を示し、後で略語だけを使う
+    stuck: 脚注が文の途中で終わっている
+  - slide: 23-ch4-s9
+    understood: ヘルプデスクの架空の例で、略語を示してから使う
+    stuck: 直した後で受付番号の説明が増え、「エスカレは不要」が「HDが引き継ぐ」に変わっている
+  - slide: 24-ch4-s10
+    understood: 横書きでは算用数字を使い、大きな数は三桁ごとにコンマで区切る。万・億などと概数の例外は脚注にだけある
+  - slide: 25-ch4-s11
+    understood: 括弧は ( ) と「 」を基本とし、重ねる場合もそのまま重ねる
+  - slide: 26-ch4-s12
+    understood: 数字と括弧の書き方をそろえる架空の例
+  - slide: 27-ch4-summary
+    understood: 第4章は、組み立て、文、用語、表記の4点で、建議の直し方を示した
+    stuck: 脚注が断片の羅列で、どの文に付くか分からない
+  - slide: 28-ch5-cover
+    understood: 第5章の問いは、直すとき特に何に気を付けるのか
+  - slide: 29-ch5-s1
+    understood: 長い一文、最後に出る結論、通じない略語を含む社内文書の架空の例
+  - slide: 30-ch5-s2
+    understood: 講師の経験で多いつまずきの順位は、一文が長い、結論が最後、略語や専門用語が通じない
+    stuck: 選択肢4つのうち、載っていない1つが何か分からない
+  - slide: 31-ch5-s3
+    understood: 建議は、言い換えた後も元の内容や意味を損なっていないかの点検を求める。下の項目は例
+    carried: [言い換えた後の点検]
+  - slide: 32-ch5-s4
+    understood: 文を区切るとき、「このうち、」を補う例が解説にある
+    stuck: 要点の文が回りくどく、何が言いたいのか取りにくい
+  - slide: 33-ch5-summary
+    understood: 多いつまずきに気を付け、言い換えた後は意味を損なっていないかを点検する
+  - slide: 34-ch6-cover
+    understood: 第6章の問いは、研修の中と後に受講者が何をするのか
+  - slide: 35-ch6-s1
+    understood: 演習は、文書を読む、直す、答える、解答例と比べるの4段階
+  - slide: 36-ch6-s2
+    understood: 演習で直す架空の社内文書(研修会場の変更)
+  - slide: 37-ch6-s3
+    understood: 解答例は、標題、最初の段落、次の段落に分けて直し、直した見るところを示す
+    stuck: 「本館の大会議室には全員が入れます」は元の文書にない
+  - slide: 38-ch6-s4
+    understood: 組み立てと文の区切りで当てはめた建議の決まり
+  - slide: 39-ch6-s5
+    understood: 用語と表記で当てはめた建議の決まり。「三十名ほど」は概数のため直さない
+  - slide: 40-ch6-1-summary
+    understood: 演習では、直して、どこをなぜ直したかを答える。35枚目の内容と同じで、新しい情報がない
+  - slide: 41-ch6-s6
+    understood: 研修の後は、送る前に毎回、見るところとつまずきを順序を決めずに見る
+    stuck: 第5章の「言い換えた後の点検」が、毎回の見るものに入っていない
+  - slide: 42-ch6-summary
+    understood: 演習で直し、研修の後は毎回、見るところを見て直す
+  - slide: 43-appendix-cover
+    understood: 付録の表紙
+  - slide: 44-ap-s1
+    understood: 建議が見る順序を示さないので、研修でも順序を決めない。第1章の疑問に、付録で初めて答える
+  - slide: 45-sources-1
+    understood: 出典は3種類(建議、解説、講師の聞き取り)で、使ったスライド番号が付く
+findings:
+  - slide: 02-marks
+    kind: undefined-term
+    note: 「案」の説明が「案」としか書かれず、何の案か分からない。「運用」の印は以後のどのスライドにも付かない
+  - slide: 04-ch1-s2
+    kind: undefined-term
+    note: 「建議」が定義より前に出る(定義は06。05の章の表紙でも「府省庁の文書のための」とあるだけ)
+  - slide: 04-ch1-s2
+    kind: unanswered-question
+    note: 「見る順序は決めない」の理由が、付録44まで示されない。41には付録への案内もない
+  - slide: 01-toc
+    kind: unkept-promise
+    note: 目次の1.1「到達目標と研修の流れ」のうち「研修の流れ」に当たるスライドがない(04は到達目標だけ)
+  - slide: 06-ch2-s1
+    kind: undefined-term
+    note: 脚注の「同 解説」の「解説」が、07の引用の説明で初めて分かる
+  - slide: 08-ch2-s4
+    kind: premature-premise
+    note: 「建議の直し方」「建議が挙げる決まり」をまだ見ていないのに、既知として3つの問題の下に置いている(直し方は第4章)
+  - slide: 10-ch2-summary
+    kind: conclusion-drift
+    note: 要約の「社内文書には研修が当てはめて使い」は、本編08の「使える(案)」より強い。第2章の問い(使ってよいか)に、本編は直接答えていない
+  - slide: 10-ch2-summary
+    kind: unreadable-sentence
+    note: 要点の1文に3つの内容が入り、「社内文書には研修が当てはめて使い」の主語が分からない
+  - slide: 13-ch3-s2
+    kind: conclusion-drift
+    note: 04の到達目標は「一度で分かるものに直せる」だが、13は「判断する数値や手順はない」。直せたかを確かめる方法が、最後まで示されない(第6章の演習も一度で分かるかを確かめない)
+  - slide: 13-ch3-s2
+    kind: unreadable-sentence
+    note: 脚注の「努める(努力の目標)」が、何の語か分からない断片になっている
+  - slide: 15-ch4-s1
+    kind: example-switch
+    note: 標題の例だけが府省庁の文書(令和2年度文化庁予算)で、17以降の社内の架空の例と断りなく入れ替わる
+  - slide: 17-ch4-s3
+    kind: form-content-mismatch
+    note: 表は段落ごとの対応に見えるが、直した後の「最初の段落」は直す前の「その次の段落」から来ている。直した後の「次の段落」に直す前の2段落分が入り、対応しない
+  - slide: 18-ch4-s4
+    kind: repetition
+    note: 要点と1つ目の箇条書き「一文を短くする」が同じ
+  - slide: 18-ch4-s4
+    kind: unclear-focus
+    note: 枠で強調されるのは2つ目の箇条書きだけで、要点が言う「短く」と「一つに」のどちらを見るのか分からない
+  - slide: 18-ch4-s4
+    kind: undefined-term
+    note: 「論点」の説明がない。以後、20、38でも使う
+  - slide: 19-ch4-s5
+    kind: repetition
+    note: 要点の「句点や接続詞を使って区切る」と、枠の下の「句点」「接続詞」の2項目が同じ内容
+  - slide: 19-ch4-s5
+    kind: contradiction
+    note: 脚注の「単に長い短いが問題になるわけではない」が、18の「一文を短くする」や30の「一文が長い」がもっとも多いつまずきという話と食い違って読める
+  - slide: 21-ch4-s7
+    kind: undefined-term
+    note: 「普及を図るべき用語」「工夫してそのまま用いる」に例も説明もなく、何をするのか分からない
+  - slide: 22-ch4-s8
+    kind: unreadable-sentence
+    note: 脚注が「文書中に繰り返し出てくる場合は」で終わり、文が完結しない(27の脚注にも同じ断片)
+  - slide: 23-ch4-s9
+    kind: form-content-mismatch
+    note: 表の2行目が直す前で空欄、「エスカレは不要です」と「担当者への引き継ぎは、HDが行います」が同じ行に並び、行の対応が取れない
+  - slide: 23-ch4-s9
+    kind: contradiction
+    note: 直した後に「受付番号が付きます」が加わり、「不要」が「HDが行う」に変わっている。31の「元の意味を損なっていないか」に反する例になっている
+  - slide: 24-ch4-s10
+    kind: repetition
+    note: 要点と箇条書き2項目が同じ内容
+  - slide: 24-ch4-s10
+    kind: unclear-focus
+    note: 枠が2つ目の箇条書きだけにあり、1つ目を見なくてよいのか分からない。万・億・概数の例外は脚注にしかなく、39の「三十名ほど」を直さない理由とつながらない
+  - slide: 27-ch4-summary
+    kind: unreadable-sentence
+    note: 脚注が文の断片の羅列(「早めに」「留意する」など)で、どの文に付くか分からない。本編に出ない「短い文書であれば必ずしも必要ではない」も混ざる
+  - slide: 30-ch5-s2
+    kind: repetition
+    note: 3つのつまずきは08で既に述べ、順位を付けただけで初めてのように示す(29、41でも繰り返す)
+  - slide: 30-ch5-s2
+    kind: unanswered-question
+    note: 脚注の「選択肢は4つから選んだ」の、載っていない1つが示されない
+  - slide: 31-ch5-s3
+    kind: meaning-shift
+    note: 「言い換える」が、21の専門用語を別の語にする意味から、32の文を区切るなど直す全般の意味に広がる
+  - slide: 32-ch5-s4
+    kind: unreadable-sentence
+    note: 「文を区切るときの注意は、…読み取れるだけである」が回りくどく、注意の中身が要点で言われない(33にも同じ文)
+  - slide: 37-ch6-s3
+    kind: contradiction
+    note: 直した後に「本館の大会議室には全員が入れます」とあり、36の元の文書にない情報を足している。31の点検(誇張や追加がないか)に反する
+  - slide: 39-ch6-s5
+    kind: synonym
+    note: 24の「算用数字」が、39では「半角数字」になる。同じものか分からず、「金額は」と範囲も狭まる
+  - slide: 40-ch6-1-summary
+    kind: stall
+    note: 35の演習の説明の言い直しだけで、読む前と後で状態が変わらない。画面の大部分が空白
+  - slide: 40-ch6-1-summary
+    kind: convention-change
+    note: 「節のまとめ」の印が6.1にだけある。ほかの節に節のまとめはなく、章のまとめは「第N章のまとめ」
+  - slide: 41-ch6-s6
+    kind: abandoned-framework
+    note: 第5章で示した「言い換えた後の点検」が、研修の後に毎回見るものに入っていない。42のまとめにもない
+  - slide: 41-ch6-s6
+    kind: wordy-sentence
+    note: 要点が「毎回」「順序を決めずに」を含み長い。「を」が続いて読みにくい
+  - slide: 42-ch6-summary
+    kind: repetition
+    note: 要点と2つの箇条書きが同じ内容で、要点の言い直しになっている

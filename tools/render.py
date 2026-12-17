@@ -323,7 +323,7 @@ def role_names():
 
 PROVENANCE = {   # 出どころの値 → (印の文字, 意味)。意味は docs/stages/04-storyline.md と docs/deck-types.md による
     'cited': ('出典', '出典のある事実'),
-    'proposal': ('案', '案'),
+    'proposal': ('案', '出典の事実から組み立てた案'),
     'practice': ('運用', '今の運用'),
 }
 NEEDS = {
@@ -2268,8 +2268,10 @@ def render_appendix_cover(deck, page):
 def render_marks(deck, page):
     """出どころの印の説明。印を使う資料(annotation の provenance が mark)に、冒頭の1枚として置く"""
     ctx = auto_ctx(deck, 'marks')
+    # 資料で使っている出どころだけを説明する(使わない印の説明は読み手を迷わせる)
+    used = {s.get('provenance') for s in getattr(deck, 'storyline', []) or [] if isinstance(s, dict)} or set(PROVENANCE)
     rows = ''.join(f'<div style="display:flex;align-items:center;gap:22px;margin-bottom:22px"><span class="mark {k}" data-role="note" style="margin-top:0">{E(m)}</span>'
-                   f'<span data-role="body" style="font-size:28px">{E(mean)}</span></div>' for k, (m, mean) in PROVENANCE.items())
+                   f'<span data-role="body" style="font-size:28px">{E(mean)}</span></div>' for k, (m, mean) in PROVENANCE.items() if k in used)
     return frame('marks', '出どころの印', f'<div>{rows}</div>', page=page), ctx
 
 
