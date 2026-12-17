@@ -933,10 +933,8 @@ TODO = {
     "K09-10": (R_VALUE, "話す速さの値が未確定。最終の出力のノートが要る"),
     "K09-11": (R_FORMAT, "検査の報告 09-report.md の書式がない"),
     "K09-12": (R_FORMAT, "集計の記録 metrics.yaml の書式がない"),
-    "KX-01": (R_VALUE, "項目の種類ごとの字数の上限の値と、置く項目の名前が未確定"),
     "KX-09": (R_VALUE, "ぼかしを数える範囲と、上限の値が未確定"),
     "KX-10": (R_VALUE, "割合を測る範囲と、上限の値が未確定"),
-    "KX-11": (R_MORPH, "語の切り分けが要る。近い位置の範囲と上限も未確定"),
 }
 
 
@@ -1538,6 +1536,53 @@ def k04_16(d, r):
         if isinstance(s.get("point"), str):
             miss = num.missing(s["point"], num.of_facts(as_list(s.get("evidence"))))
             R.judge(not miss, s.get("id"), s["point"], "evidence の事実の値にない数値がある: " + "、".join(map(fmt_q, miss)))
+
+
+def story_points(d):
+    """ストーリーラインの要点を (スライドのID, 要点の文, 根拠の事実の集合) で返す。節や章の要点を引くスライドは、引いた要点を使う。"""
+    out = []
+    sections = d.sections
+    chapters = {c.get("id"): c for c in d.chapters}
+    for s in d.story:
+        p = s.get("point")
+        if not isinstance(p, str):
+            src = sections.get(s.get("section"), (None, {}))[1] if s.get("point_from") == "section" else \
+                chapters.get(s.get("chapter"), {}) if s.get("point_from") == "chapter" else {}
+            p = src.get("point")
+        if isinstance(p, str) and p.strip():
+            out.append((s.get("id"), p, set(as_list(s.get("evidence")))))
+    return out
+
+
+def terms_in(text, words):
+    """語彙表の語のうち、文に現れるものを、長い語を優先して返す(「応答率の変化」の中の「応答率」は数えない)。"""
+    found, rest = set(), text
+    for w in words:
+        if w in rest:
+            found.add(w)
+            rest = rest.replace(w, "\0")
+    return found
+
+
+@check("K04-18", needs=[STORY, CHAPTERS, TERMS],
+       partial="機械は、同じ事実(evidence)か、語彙表の同じ語を扱う要点の組を挙げる。挙げた組が矛盾するかは、検査セッションが見る。"
+               "挙げなかった組は、検査セッションが見なくてよい。根拠の事実も語彙表の語もない要点は、組を挙げられないため不合格とする")
+def k04_18(d, r):
+    R = r.of("K04-18", STORY)
+    words = sorted({t["term"] for t in d.terms if isinstance(t.get("term"), str)}, key=len, reverse=True)
+    points = [(sid, p, facts, terms_in(strip_refs(p), words)) for sid, p, facts in story_points(d)]
+    for sid, p, facts, found in points:
+        R.judge(bool(facts or found), sid, p, "要点に、根拠の事実(evidence)も語彙表の語もなく、組を挙げられない。言い換えた語を語彙表に登録するか、根拠の事実を書く")
+    pairs = 0
+    for i, (a, pa, fa, ta) in enumerate(points):
+        for b, pb, fb, tb in points[i + 1:]:
+            facts, shared = sorted(fa & fb), sorted(ta & tb)
+            if facts or shared:
+                pairs += 1
+                basis = "、".join(([f"事実 {'、'.join(facts)}"] if facts else []) + ([f"語「{'」「'.join(shared)}」"] if shared else []))
+                R.ok(f"{a} と {b}", f"共通: {basis}。{a}「{pa}」/ {b}「{pb}」")
+    n = len(points)
+    R.ok(None, f"要点{n}件の組{n * (n - 1) // 2}組のうち、検査セッションが見る組は{pairs}組")
 
 
 @check("K04-26", "K04-27", "K04-28", needs=[STATES, CHAPTERS, BRIEF],
@@ -2506,6 +2551,76 @@ def kx_measure(d, r, texts):
             R4.judge(len(longest) <= run, t.where, t.value, f"漢字が{len(longest)}字連なり(「{longest}」)、上限の{run}字を超える")
 
 
+def sentence_limit(d, kind):
+    """limits.sentence_max_chars から、文の種類の1文の字数の上限を返す。数なら全ての種類に、対応表なら種類か default の値を使う。"""
+    limits = d.style.get("limits")
+    v = limits.get("sentence_max_chars") if isinstance(limits, dict) else None
+    if isinstance(v, dict):
+        v = v.get(kind, v.get("default"))
+    return v if isinstance(v, int) and not isinstance(v, bool) else None
+
+
+@check("KX-01", partial="上限は limits.sentence_max_chars に、数か、文の種類(point、claim、summary、text、notes など)ごとの対応表(default を置ける)で書くものとして見る"
+                         "(項目の名前は道具が決めた)。「公用文作成の考え方」は、50から60字ほどで読みにくさを意識するとする。題は KX-13 で見るため除く。参照の {} は字数に含めない")
+def kx_sentence_length(d, r, texts):
+    for t in texts:
+        if t.kind == "title":
+            continue
+        R = r.of("KX-01", t.artifact)
+        top = sentence_limit(d, t.kind)
+        if top is None:
+            R.ng(t.where, t.value, f"資料の表現規約に、1文の字数の上限(limits.sentence_max_chars)が、この種類({t.kind})の分も default もない")
+            continue
+        longest = max([x.strip() for x in sentences(strip_refs(t.value))] or [""], key=len)
+        R.judge(len(longest) <= top, t.where, t.value, f"1文が{len(longest)}字で、上限の{top}字を超える(「{short(longest, 30)}」)")
+
+
+# 同じ語の繰り返しで数える語。名詞(一般、固有名詞、サ変接続)と、自立の動詞と形容詞。意味の軽い動詞は数えない
+REPEAT_NOUNS = ("一般", "固有名詞", "サ変接続")
+LIGHT_VERBS = {"する", "ある", "いる", "なる", "できる", "れる", "られる"}
+
+
+def tokenize_texts(strings):
+    """文字列ごとの形態素([表層形, 品詞, 品詞細分類1, 基本形])と、実行できない理由を返す。textlint と一緒に入る kuromojin を使う。"""
+    root = Path(__file__).resolve().parent.parent
+    if not (root / "node_modules" / "kuromojin").exists():
+        return None, "形態素解析の道具(kuromojin)がない。リポジトリの最上位で npm ci を実行する"
+    proc = subprocess.run(["node", str(root / "tools" / "textlint" / "tokenize.js")], input=json.dumps(strings, ensure_ascii=False),
+                          cwd=root, capture_output=True, text=True)
+    try:
+        return json.loads(proc.stdout), None
+    except ValueError:
+        return None, f"形態素解析が失敗した: {short(proc.stderr.strip(), 80)}"
+
+
+@check("KX-11", partial="「近い位置」を1文の中とし、同じ語(名詞の一般、固有名詞、サ変接続と、自立の動詞と形容詞の基本形。する、ある、なるなどは除く)が"
+                         "現れる回数を limits.max_same_word と比べる(範囲と項目の名前は道具が決めた)。語の切り分けは kuromojin による")
+def kx_repeat(d, r, texts):
+    top = d.limit("max_same_word")
+    rows = [(t, x.strip()) for t in texts for x in sentences(strip_refs(t.value))]
+    tokens, error = tokenize_texts([x for _, x in rows]) if rows else ([], None)
+    problems = {id(t): [] for t in texts}
+    if not error and top is not None:
+        for (t, x), toks in zip(rows, tokens):
+            count = {}
+            for surface, pos, sub, base in toks:
+                word = base if base != "*" else surface
+                if (pos == "名詞" and sub in REPEAT_NOUNS) or (pos in ("動詞", "形容詞") and sub == "自立" and word not in LIGHT_VERBS):
+                    if word != "*" and not re.fullmatch(r"[0-9０-９.,%％]+", word):
+                        count[word] = count.get(word, 0) + 1
+            for word, n in count.items():
+                if n > top:
+                    problems[id(t)].append(f"1文に「{word}」が{n}回ある。上限は{top}回(「{short(x, 30)}」)")
+    for t in texts:
+        R = r.of("KX-11", t.artifact)
+        if error:
+            R.ng(t.where, t.value, error)
+        elif top is None:
+            R.ng(t.where, t.value, "資料の表現規約に、同じ語の繰り返しの上限(limits.max_same_word)がない")
+        else:
+            R.judge(not problems[id(t)], t.where, t.value, "。".join(problems[id(t)]))
+
+
 @check("KX-13", "KX-14",
        partial={"KX-13": "名詞で終わるかは、名詞で終わらないと言い切れる文末(する、である、です、について、助詞など)だけを見つける。字数の上限は limits.title_max_chars",
                 "KX-14": "字数の上限は limits.point_max_chars に書くものとして見る(項目の名前は道具が決めた)"})
@@ -2708,7 +2823,7 @@ def kx_textlint(d, r, texts):
             R.judge(not problems, t.where, t.value, "。".join(problems))
 
 
-KX_FUNCTIONS = (kx_measure, kx_title_point, kx_notation, kx_vocabulary, kx_textlint)
+KX_FUNCTIONS = (kx_measure, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_textlint)
 KX_STAGES = (2, 3, 4, 7)
 KX_NEEDS = {2: [CLAIMS], 3: [CHAPTERS], 4: [STORY], 7: [STORY]}
 

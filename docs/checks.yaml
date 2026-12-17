@@ -747,7 +747,8 @@ checks:
   group: "題と要点"
   target: "ストーリーライン: 要点どうし"
   check: "要点どうしが矛盾していない。同じ事実、同じ対象を扱う要点の組を機械が挙げ、検査セッションが確かめる"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が、同じ事実(`evidence`)か、語彙表の同じ語を扱う要点の組を挙げる。検査セッションは、挙げた組だけが矛盾していないかを見る"
 
 - id: K04-19
   stage: 4
