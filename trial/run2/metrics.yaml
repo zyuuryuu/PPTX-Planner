@@ -449,3 +449,21 @@ calls:
   seconds: 125
   note: 直し1回目。check 1回で0
   at: 16:57Z
+- stage: 5
+  task: inspect-proof
+  role: inspector
+  kind: agent
+  tokens: 111201
+  tool_uses: 13
+  seconds: 88
+  note: 再検査。不合格1(K05-14)
+  at: 16:59Z
+- stage: 5
+  task: approve-proof
+  role: requester
+  kind: agent
+  tokens: 69018
+  tool_uses: 13
+  seconds: 15
+  note: '直してほしい: 表記の揺れ「1文」「一文」'
+  at: 16:59Z

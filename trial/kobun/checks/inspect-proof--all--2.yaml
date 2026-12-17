@@ -1,0 +1,150 @@
+# 検査セッションによる工程5の検査(2回目、再検査)。対象は 05-proof.yaml(入力: 01-sources.yaml、04-storyline.yaml、03-chapters.yaml、05-examples.yaml)。
+# 前回(inspect-proof--all--1)の不合格 K05-12(ch4-s7)、K05-13(ch6-s6)、K05-14(ch4-s2、ch4-s3)、K05-15(ch4-s5、ch4-s7、ch5-s3)と、D024 で直したスライド(ch4-s2、ch4-s3、ch4-s5、ch4-s7、ch5-s3、ch5-s4、ch6-s6)だけを検査し直した。
+# 直したスライド7枚に、K05-05、K05-12、K05-13、K05-14を当て、軸を持つ4枚(ch4-s5、ch4-s7、ch5-s3、ch6-s6)に K05-15 を当てた。ほかのスライドは再検査しない。
+# 仕組みの定義 01-model.yaml は作っていない(D006)ため、読んでいない。
+# K05-05 は重大な検査である。これは claude-sonnet-5-5 の判定で、別のモデルによる検査は別のセッションが行う。7枚とも架空の例文、素材台帳の quote の抜き出し、書き手の整理を示す図で、real を書かない(false)のは合っている。
+# 再検査で出た不合格は1件: ch4-s5 の K05-14(直しで加えた3つ目の手段が、focus にも要点にも関係しない)。
+# ch4-s7(出典の列挙として並列の列挙。partition を申告しない)、ch6-s6(2つの列。順序も包含も申告しない)、ch4-s2、ch4-s3(件名は載せない。EX01 の changes は本文だけ)の前回の指摘は解消している。
+# 対象を点検しただけで、書き換えていない。直し方は書かない。
+task: inspect-proof
+target: 05-proof.yaml
+commit: fe412b3
+round: 2
+model: claude-sonnet-5-5
+results:
+- check: K05-05
+  item: ch4-s2
+  verdict: pass
+  quote: 'show: 文書の段落を上から順に、最初の段落の結論、次の段落からの理由や詳細の2段で示す'
+- check: K05-05
+  item: ch4-s3
+  verdict: pass
+  quote: 'show: 会議室の予約の受け付け方を変える架空の知らせの本文の直す前と後を左右に並べ、結論の文に印を付ける。件名は載せな'
+- check: K05-05
+  item: ch4-s5
+  verdict: pass
+  quote: 'show: 解説が挙げる、長い文を区切る3つの手段(句点を打つ、接続詞を使う、長い修飾語や修飾節を別の文に移す)を並べ、末'
+- check: K05-05
+  item: ch4-s7
+  verdict: pass
+  quote: 'show: 建議が挙げる専門用語への3つの対応(ア 言い換える、イ 説明を付けて使う、ウ 普及を図るべき用語は工夫してその'
+- check: K05-05
+  item: ch5-s3
+  verdict: pass
+  quote: 'show: 言い換えた後の点検で確かめることとして解説が例に挙げる2つ(誇張された情報がないか、必要な情報まで省いていない'
+- check: K05-05
+  item: ch5-s4
+  verdict: pass
+  quote: 'show: 解説の直し方の例(1文を2文に区切った例)の前と後を上下に並べ、補った「このうち、」に印を付ける。下に「建議は'
+- check: K05-05
+  item: ch6-s6
+  verdict: pass
+  quote: 'show: 「送る前に毎回」の見出しの下に、4つの見るところ(文書の組み立て、文、用語、表記)と3つのつまずき(一文が長い'
+- check: K05-12
+  item: ch4-s2
+  verdict: pass
+  quote: 'holds: [''ordered'']、show: 文書の段落を上から順に、最初の段落の結論、次の段落からの理由や詳細の2段で示す'
+- check: K05-12
+  item: ch4-s3
+  verdict: pass
+  quote: 'holds: [''opposed'', ''comparable'']、show: 会議室の予約の受け付け方を変える架空の知らせの本文の直す前と後を左右に並べ、結論の文に印を付ける。件名は載せな'
+- check: K05-12
+  item: ch4-s5
+  verdict: pass
+  quote: 'holds: []、show: 解説が挙げる、長い文を区切る3つの手段(句点を打つ、接続詞を使う、長い修飾語や修飾節を別の文に移す)を並べ、末'
+- check: K05-12
+  item: ch4-s7
+  verdict: pass
+  quote: 'holds: []、show: 建議が挙げる専門用語への3つの対応(ア 言い換える、イ 説明を付けて使う、ウ 普及を図るべき用語は工夫してその'
+- check: K05-12
+  item: ch5-s3
+  verdict: pass
+  quote: 'holds: []、show: 言い換えた後の点検で確かめることとして解説が例に挙げる2つ(誇張された情報がないか、必要な情報まで省いていない'
+- check: K05-12
+  item: ch5-s4
+  verdict: pass
+  quote: 'holds: [''opposed'', ''comparable'']、show: 解説の直し方の例(1文を2文に区切った例)の前と後を上下に並べ、補った「このうち、」に印を付ける。下に「建議は'
+- check: K05-12
+  item: ch6-s6
+  verdict: pass
+  quote: 'holds: []、show: 「送る前に毎回」の見出しの下に、4つの見るところ(文書の組み立て、文、用語、表記)と3つのつまずき(一文が長い'
+- check: K05-13
+  item: ch4-s2
+  verdict: pass
+  quote: 'relation: process、要点: 結論はできれば最初の段落で示し、理由や詳細を後に続ける'
+- check: K05-13
+  item: ch4-s3
+  verdict: pass
+  quote: 'relation: contrast-before-after、要点: 直した例では、読み手が最初の段落で主旨を読み取れる'
+- check: K05-13
+  item: ch4-s5
+  verdict: pass
+  quote: 'relation: list、要点: 長い文は、句点や接続詞を使って複数の文に区切る'
+- check: K05-13
+  item: ch4-s7
+  verdict: pass
+  quote: 'relation: list、要点: 専門用語は、言い換えるか、説明を付けるか、工夫してそのまま使う'
+- check: K05-13
+  item: ch5-s3
+  verdict: pass
+  quote: 'relation: list、要点: 建議は、言い換えた後も元の内容や意味を損なっていないかを十分に点検するよう求める'
+- check: K05-13
+  item: ch5-s4
+  verdict: pass
+  quote: 'relation: contrast-before-after、要点: 文を区切るときの注意は、建議の例が「このうち、」を補っていることから読み取れるだけである'
+- check: K05-13
+  item: ch6-s6
+  verdict: pass
+  quote: 'relation: list、要点: 受講者は、研修の後に社内文書を送る前に毎回、見るところとつまずきを順序を決めずに見て直す'
+- check: K05-14
+  item: ch4-s2
+  verdict: pass
+  quote: 'focus: 結論が最初の段落にあること、show: 文書の段落を上から順に、最初の段落の結論、次の段落からの理由や詳細の2段で示す'
+- check: K05-14
+  item: ch4-s3
+  verdict: pass
+  quote: 'focus: 直した後では、結論の文が最初の段落にあること、show: 会議室の予約の受け付け方を変える架空の知らせの本文の直す前と後を左右に並べ、結論の文に印を付ける。件名は載せな'
+- check: K05-14
+  item: ch4-s5
+  verdict: fail
+  quote: 'focus: 句点や接続詞で、1つの文を複数の文にすること、show: 解説が挙げる、長い文を区切る3つの手段(句点を打つ、接続詞を使う、長い修飾語や修飾節を別の文に移す)を並べ、末'
+  reason: '`show` の3つ目の手段「長い修飾語や修飾節を別の文に移す」と「など」は、`focus`(句点や接続詞で1つの文を複数の文にすること)にも、要点(句点や接続詞を使って複数の文に区切る)にも関係しない。要点は3つ目の手段を述べない(ストーリーラインの要点は2つの手段だけを挙げる)。抜いても要点が成り立つ。D024 が、軸の検査を通すために加えたと記す要素である'
+- check: K05-14
+  item: ch4-s7
+  verdict: pass
+  quote: 'focus: 語の性質や使う場面に応じて、3つの対応から選ぶこと、show: 建議が挙げる専門用語への3つの対応(ア 言い換える、イ 説明を付けて使う、ウ 普及を図るべき用語は工夫してその'
+- check: K05-14
+  item: ch5-s3
+  verdict: pass
+  quote: 'focus: 言い換えた後も、元の内容や意味を損なっていないかを確かめること、show: 言い換えた後の点検で確かめることとして解説が例に挙げる2つ(誇張された情報がないか、必要な情報まで省いていない'
+- check: K05-14
+  item: ch5-s4
+  verdict: pass
+  quote: 'focus: 「このうち、」を補うことが、決まりではなく、例から読み取れるだけであること、show: 解説の直し方の例(1文を2文に区切った例)の前と後を上下に並べ、補った「このうち、」に印を付ける。下に「建議は'
+- check: K05-14
+  item: ch6-s6
+  verdict: pass
+  quote: 'focus: 送る前に毎回、見るところとつまずきを、順序を決めずに見ること、show: 「送る前に毎回」の見出しの下に、4つの見るところ(文書の組み立て、文、用語、表記)と3つのつまずき(一文が長い'
+- check: K05-15
+  item: ch4-s5
+  verdict: pass
+  quote: 'axis: 解説が例に挙げる、文を区切る手段(3つ。解説の文が挙げる数による)、show: 解説が挙げる、長い文を区切る3つの手段(句点を打つ、接続詞を使う、長い修飾語や修飾節を別の文に移す)を並べ、末'
+- check: K05-15
+  item: ch4-s7
+  verdict: pass
+  quote: 'axis: 建議が挙げる、専門用語への対応(ア〜ウの3つ。建議の列挙による)、show: 建議が挙げる専門用語への3つの対応(ア 言い換える、イ 説明を付けて使う、ウ 普及を図るべき用語は工夫してその'
+- check: K05-15
+  item: ch5-s3
+  verdict: pass
+  quote: 'axis: 解説が例に挙げる、点検で確かめること(2つ。解説の文が挙げる数による)、show: 言い換えた後の点検で確かめることとして解説が例に挙げる2つ(誇張された情報がないか、必要な情報まで省いていない'
+- check: K05-15
+  item: ch6-s6
+  verdict: pass
+  quote: 'axis: 送る前に見るものの種類(見るところ、つまずきの2つ)、show: 「送る前に毎回」の見出しの下に、4つの見るところ(文書の組み立て、文、用語、表記)と3つのつまずき(一文が長い'
+warnings:
+- item: ch5-s4
+  quote: 解説の直し方の例(1文を2文に区切った例)の前と後を上下に並べ、補った「このうち、」に印を付ける。下に「建議は、区切ると
+  reason: F036 の例は「外国人」を「人」に変えてもいるが、印も `focus` も触れない。出典の例なので抜けず、K05-14 には落とさなかった。変えた語を読み手がどう受け取るかは、工程7で見る(1回目の警告を引き継ぐ)。合否にしなかった
+- item: ch5-s3
+  quote: 'axis: 解説が例に挙げる、点検で確かめること(2つ。解説の文が挙げる数による)'
+  reason: show は解説の挙げる2つに「など」を添える。focus は言い換えた後の正確さの点検を述べ、2つの確かめることは F072 の「分かりやすく書く」一般の点検である。工程7で、読み手が「など」を残りの確かめることがあると読むかを見る。合否にしなかった
