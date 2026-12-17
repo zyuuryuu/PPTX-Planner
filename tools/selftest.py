@@ -13,6 +13,7 @@
   4. 実装した検査と、未実装の理由の表が、台帳と合う。壊した版がない検査を一覧で出す。
   5. 状態の記録の命令(tools/status.py)が、決まりの通りに書き、拒む。
   6. 描画の道具(tools/render.py、tools/build.py)が見本を診断なしで描き、描画の結果を読む検査が、壊した版で不合格になる。
+  7. 章のブランチの検査(K07-10)が、一時のGitのリポジトリに作った章のブランチで、合格と不合格になる。
 終了コード: 確かめに落ちたものがあれば1。
 描画の確かめには、Node.js と Playwright の Chromium が要る(tools/patterns-data.md)。見本の検査は、一時の置き場に描いた結果で行う。
 """
@@ -313,6 +314,72 @@ def test_built_text(t):
     return ["K08-05", "K08-06"]
 
 
+def test_branch(t):
+    """章のブランチの変更(K07-10)。一時のリポジトリに見本を置き、章のブランチを作って確かめる。確かめた検査のIDを返す。"""
+    repo = Path(tempfile.mkdtemp(prefix="selftest-git-")) / "repo"
+    deck = repo / "deck"
+    shutil.copytree(MINI, deck)
+
+    def git(*args):
+        subprocess.run(["git", "-C", str(repo), "-c", "user.name=selftest", "-c", "user.email=selftest@example.invalid",
+                        "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
+
+    def rows(*args):
+        code, out, err = tool("check.py", deck, "--json", "--id", "K07-10", *args)
+        try:
+            return code, [r for r in json.loads(out)["results"] if r["check"] == "K07-10"]
+        except ValueError:
+            return code, [{"verdict": "fail", "item": None, "reason": (out + err)[-200:]}]
+
+    def append(path, text):
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(text)
+
+    git("-c", "init.defaultBranch=main", "init", "-q")
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    git("checkout", "-q", "-b", "chapter-ch1")
+    append(deck / "07-slides" / "ch1.yaml", "# 章のブランチの変更\n")
+    git("commit", "-q", "-am", "ch1")
+    handoff = repo / "restricted" / "write-chapter-slides-ch1" / "results" / "07-slides"
+    handoff.mkdir(parents=True)
+    (handoff / "ch1.yaml").write_text("[]\n", encoding="utf-8")
+    code, got = rows("--chapter", "ch1", "--base", "main")
+    items = {r["item"]: r["verdict"] for r in got}
+    t.expect(code == 0 and items == {"deck/07-slides/ch1.yaml": "pass", "restricted/write-chapter-slides-ch1/results/07-slides/ch1.yaml": "pass"},
+             "K07-10 が、章のスライド仕様と、その章の執筆の写しと結果の置き場だけを変えた章のブランチで合格になる", f"終了コード {code}、{got}")
+    code, got = rows("--chapter", "ch1")
+    t.expect(code == 1 and got and got[0]["verdict"] == "fail" and "--base" in got[0]["reason"],
+             "比べる元の版(--base)がないと、K07-10 が不合格になる", f"{got[:1]}")
+    code, got = rows()
+    t.expect(code == 0 and [r["quote"] for r in got] == ["対象がない"], "章を指定しない実行では、K07-10 の対象がない", f"{got}")
+    code, _, _ = tool("check.py", deck, "--id", "K07-10", "--base", "main")
+    t.expect(code == 2, "--base に --chapter がないと、引数の誤りになる")
+
+    git("checkout", "-q", "-b", "chapter-ch1-bad")
+    append(deck / "04-storyline.yaml", "# 担当外の変更\n")
+    git("commit", "-q", "-am", "bad")
+    append(deck / "07-slides" / "ch2.yaml", "# コミットしていない、担当外の変更\n")
+    (repo / "notes.txt").write_text("資料のディレクトリの外\n", encoding="utf-8")
+    (deck / "checks" / "check-chapter-machine--ch1--9.yaml").write_text("{}\n", encoding="utf-8")
+    code, got = rows("--chapter", "ch1", "--base", "main")
+    bad = {r["item"] for r in got if r["verdict"] == "fail"}
+    t.expect(code == 1 and bad == {"deck/04-storyline.yaml", "deck/07-slides/ch2.yaml", "notes.txt",
+                                   "deck/checks/check-chapter-machine--ch1--9.yaml"}
+             and all("ch1 のスライド仕様" in r["reason"] for r in got if r["verdict"] == "fail")
+             and {r["item"] for r in got if r["verdict"] == "pass"} >= {"deck/07-slides/ch1.yaml"},
+             "K07-10 が、担当外のファイル(コミットしたもの、していないもの、資料の外、検査の記録)を変えた章のブランチで不合格になる",
+             f"終了コード {code}、{[(r['item'], r['verdict']) for r in got]}")
+    shutil.rmtree(repo.parent)
+
+    plain = broken_copy([])
+    code, out, _ = tool("check.py", plain, "--json", "--id", "K07-10", "--chapter", "ch1", "--base", "main")
+    got = [r for r in json.loads(out)["results"] if r["check"] == "K07-10"] if out.strip().startswith("{") else []
+    t.expect(code == 1 and got and "Git" in (got[0]["reason"] or ""), "Gitのリポジトリの外では、K07-10 が不合格になる", f"{got[:1]}")
+    shutil.rmtree(plain.parent)
+    return ["K07-10"]
+
+
 def test_status(t):
     deck = broken_copy([])
     for path in (deck / "checks").glob("*"):
@@ -392,7 +459,7 @@ def main(argv=None):
     test_fixture(t)
     test_cases(t, breaks)
     test_format(t, breaks)
-    rendered = set(test_render(t)) | set(test_built_text(t))
+    rendered = set(test_render(t)) | set(test_built_text(t)) | set(test_branch(t))
     uncovered = test_tables(t, breaks, rendered)
     test_status(t)
     if "tmp" in _BUILD:

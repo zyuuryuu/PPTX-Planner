@@ -1735,7 +1735,7 @@ tasks:
     - '執筆のセッションが書き終えたときと、PMが受け入れるときの2回実行する(checks.md#検査の実行)'
   role: machine
   skill: null
-  command: 'python3 tools/check.py <資料のディレクトリ> --task check-chapter-machine --chapter <章のID> --write'
+  command: 'python3 tools/check.py <資料のディレクトリ> --task check-chapter-machine --chapter <章のID> --base <章のブランチを分けた元のブランチ> --write'
   inputs: [01-sources.yaml, 01-model.yaml, 04-storyline.yaml, 05-proof.yaml, 06-patterns.yaml, 07-slides/, style.yaml, terms.yaml]
   outputs: [checks/, status.yaml]
   sections: []

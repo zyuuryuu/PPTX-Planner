@@ -10,6 +10,7 @@
   python3 tools/check.py --records <資料のディレクトリ>          検査の記録と実行の記録の書式を確かめる
 
   --chapter <章のID>  工程7の検査を、その章のスライドに限る。付録は appendix
+  --base <版>         章のブランチを分けた元の版(ブランチの名前など)。K07-10 が、ここからの変更を調べる
   --write             結果を検査の記録(checks/)に書き、状態の記録(status.yaml)を更新する
   --json              結果をJSONで出す
   -v                  合格の行も出す
@@ -219,6 +220,9 @@ PATTERN_DEFS_FILE = "definitions/patterns.yaml"
 
 # 描画の結果(tools/render.py の出力)の置き場。None なら <資料のディレクトリ>/build。--build で変える。
 BUILD_DIR = None
+# 章のブランチの検査(K07-10)。BRANCH_CHAPTER はコマンドに指定した章(--chapter)、BASE_REF は比べる元の版(--base)。
+BRANCH_CHAPTER = None
+BASE_REF = None
 DIAGNOSTICS = "diagnostics.json"
 DECK_HTML = "deck.html"
 # 描画が読む成果物。描画上の診断が今の成果物のものかを、要約値で確かめる(tools/render.py の inputs_hash と同じ計算)。
@@ -901,7 +905,6 @@ TODO = {
     "K06-09": (R_FORMAT, "色の割り当ての書式と、図に出る対象の引き方がない"),
     "K06-17": (R_FORMAT, "候補とユーザーの判断の記録の置き場がない"),
     "K06-19": (R_FORMAT, "banned に入れるかを決めた記録の置き場がない"),
-    "K07-10": (R_EXTERNAL, "章のブランチと、比べる元の版の指定が要る"),
     "K07-18": (R_RENDER, "印と説明を置いた位置が要る"),
     "K07-23": (R_VALUE, "型の収容量の値と、項目との対応が未確定"),
     "K07-30": (R_FORMAT, "色の割り当ての書式と、図や表のデータの中の対象の引き方がない"),
@@ -1843,6 +1846,74 @@ def k07_each(d, r):
         if s.get("status") == "blocked":
             R["K07-38"].judge(bool(text_of(s.get("issue")).strip()), sid, f"status: blocked、issue: {s.get('issue')}",
                               "保留のスライドに、Issueの番号(issue)がない")
+
+
+def git_lines(root, *args):
+    """git の出力を、NUL で区切った並びで返す。git がないか失敗したら、(None, 理由) を返す。"""
+    try:
+        out = subprocess.run(["git", "-C", str(root), *args], capture_output=True)
+    except OSError:
+        return None, "git を実行できない"
+    if out.returncode != 0:
+        err = out.stderr.decode("utf-8", "replace").strip().splitlines()
+        return None, err[-1] if err else "git が失敗した"
+    return [x for x in out.stdout.decode("utf-8", "replace").split("\0") if x], None
+
+
+def branch_allowed(chapter, deck_prefix):
+    """章のブランチが変えてよいファイルの判定。パスはリポジトリの根から。
+    変えてよいのは、その章のスライド仕様と、その章の執筆の作業(入力を限る作業)の写しと結果の置き場だけである。
+    検査の記録と状態の記録は、執筆の作業の枝で変えられない(docs/rework.md の「検査と記録を守る」)。"""
+    spec = f"{deck_prefix}{SLIDES}{chapter}.yaml"
+    import build_skills
+    handoffs = [build_skills.handoff_dir(t, chapter) + "/" for t in tasks().values()
+                if t.get("role") == "writer" and t.get("restricted")]
+
+    def allowed(path):
+        if path == spec:
+            return True, "章のスライド仕様"
+        if any(path.startswith(h) for h in handoffs):
+            return True, "執筆の作業の、写しと結果の置き場"
+        return False, None
+    return allowed
+
+
+@check("K07-10")
+def k07_10(d, r):
+    """章のブランチの変更。--chapter を指定した実行だけで調べる。
+    変更は、比べる元の版と HEAD の分岐点から、作業の場所までの差分(コミットしていない変更と、Gitが無視しない新しいファイルを含む)。"""
+    chapter = d.chapter
+    if not BRANCH_CHAPTER or chapter != BRANCH_CHAPTER:
+        return      # 章を指定しない実行には、章のブランチがない。対象がない
+    R = r.of("K07-10", f"{SLIDES}{chapter}.yaml")
+    if not BASE_REF:
+        R.ng(None, "--base の指定がない", "比べる元の版がない。--base に、章のブランチを分けた元のブランチを指定する")
+        return
+    top, why = git_lines(d.root, "rev-parse", "--show-toplevel")
+    if top is None:
+        R.ng(None, f"資料のディレクトリ {d.root}", f"Gitのリポジトリとして読めない: {why}")
+        return
+    top = Path(top[0].strip())
+    try:
+        prefix = Path(d.root).resolve().relative_to(top.resolve()).as_posix()
+    except ValueError:
+        R.ng(None, f"資料のディレクトリ {d.root}", "資料のディレクトリが、リポジトリの中にない")
+        return
+    prefix = "" if prefix == "." else prefix + "/"
+    base, why = git_lines(top, "merge-base", BASE_REF, "HEAD")
+    if base is None:
+        R.ng(None, f"--base {BASE_REF}", f"比べる元の版と HEAD の分岐点が見つからない: {why}")
+        return
+    changed, why = git_lines(top, "diff", "--name-only", "-z", "--no-renames", base[0].strip(), "--")
+    new, why2 = git_lines(top, "ls-files", "-z", "--others", "--exclude-standard")
+    if changed is None or new is None:
+        R.ng(None, f"--base {BASE_REF}", f"変更したファイルを読めない: {why or why2}")
+        return
+    allowed = branch_allowed(chapter, prefix)
+    for path in sorted(set(changed) | set(new)):
+        ok, kind = allowed(path)
+        R.judge(ok, path, f"{BASE_REF} から変更: {path}" + (f"({kind})" if ok else ""),
+                f"章 {chapter} のスライド仕様({prefix}{SLIDES}{chapter}.yaml)以外のファイルを変えている")
 
 
 @check("K07-11", "K07-24", needs=[SOURCES, STORY])
@@ -3056,6 +3127,7 @@ def main(argv=None):
     ap.add_argument("--task", help="工程表の機械の作業の id")
     ap.add_argument("--id", dest="cid", help="検査のID")
     ap.add_argument("--chapter", help="工程7の検査を、この章のスライドに限る")
+    ap.add_argument("--base", help="章のブランチを分けた元の版(ブランチの名前など)。K07-10 が、ここからの変更を調べる。--chapter が要る")
     ap.add_argument("--build", help="描画の結果(tools/render.py の出力)の置き場。既定は <資料のディレクトリ>/build")
     ap.add_argument("--write", action="store_true", help="検査の記録と状態の記録を書く")
     ap.add_argument("--allow-uncommitted", action="store_true", help="コミットしていない変更があっても記録を書く。commit は null になる")
@@ -3070,6 +3142,10 @@ def main(argv=None):
     if args.build:
         global BUILD_DIR
         BUILD_DIR = args.build
+    if args.base and not args.chapter:
+        ap.error("--base には --chapter が要る")
+    global BRANCH_CHAPTER, BASE_REF
+    BRANCH_CHAPTER, BASE_REF = args.chapter, args.base
     if not args.deck:
         ap.error("資料のディレクトリがない")
     if not Path(args.deck).is_dir():
