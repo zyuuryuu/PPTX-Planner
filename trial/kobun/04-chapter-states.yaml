@@ -1,0 +1,69 @@
+# 章の前提と到達点(工程4 write-chapter-states)。入力は 00-brief.md、02-claims.yaml、04-storyline.yaml。
+# 疑問の文は、章構成の各章の question と同じ文にした。章の出口の open_questions が、次の章の入口の open_questions になる。
+# ブリーフの読み手の懸念3つは、ch2、ch4、ch6 で答える(D020)。
+- chapter: ch1
+  entry:
+    terms: []
+    accepted: []
+    open_questions: []
+  exit:
+    terms: [読み手が一度で分かる, 見るところ, つまずき, 建議]
+    accepted: []
+    answered: [この研修を受けると、何ができるようになるのか]
+    open_questions: [府省庁の文書のための建議を、社内文書に使ってよいのか]
+    concerns_answered: []
+- chapter: ch2
+  entry:
+    terms: [建議]
+    accepted: []
+    open_questions: [府省庁の文書のための建議を、社内文書に使ってよいのか]
+  exit:
+    terms: [府省庁]
+    accepted: [C2]
+    answered: [府省庁の文書のための建議を、社内文書に使ってよいのか]
+    open_questions: [読み手が一度で分かるかを、何で判断するのか]
+    concerns_answered: [「公用文」は役所の話で、自分たちには関係ない]
+- chapter: ch3
+  entry:
+    terms: [読み手が一度で分かる, 建議]
+    accepted: [C2]
+    open_questions: [読み手が一度で分かるかを、何で判断するのか]
+  exit:
+    terms: []
+    accepted: [C1]
+    answered: [読み手が一度で分かるかを、何で判断するのか]
+    open_questions: [送る前に、文書のどこをどう直すのか]
+    concerns_answered: []
+- chapter: ch4
+  entry:
+    terms: [読み手が一度で分かる, 見るところ, 建議]
+    accepted: [C1]
+    open_questions: [送る前に、文書のどこをどう直すのか]
+  exit:
+    terms: [文書の組み立て, 文, 用語, 表記, 専門用語, 略語]
+    accepted: [C3]
+    answered: [送る前に、文書のどこをどう直すのか]
+    open_questions: [直すとき、特に何に気を付けるのか]
+    concerns_answered: [直し方の例がないと、実務で使えない]
+- chapter: ch5
+  entry:
+    terms: [見るところ, つまずき, 専門用語, 略語]
+    accepted: [C3]
+    open_questions: [直すとき、特に何に気を付けるのか]
+  exit:
+    terms: [言い換えた後の点検]
+    accepted: [C4]
+    answered: [直すとき、特に何に気を付けるのか]
+    open_questions: [研修の中と研修の後に、受講者は何をするのか]
+    concerns_answered: []
+- chapter: ch6
+  entry:
+    terms: [見るところ, つまずき, 文書の組み立て, 文, 用語, 表記, 言い換えた後の点検]
+    accepted: [C3, C4]
+    open_questions: [研修の中と研修の後に、受講者は何をするのか]
+  exit:
+    terms: [演習]
+    accepted: []
+    answered: [研修の中と研修の後に、受講者は何をするのか]
+    open_questions: []
+    concerns_answered: [規則が多すぎて覚えきれない]

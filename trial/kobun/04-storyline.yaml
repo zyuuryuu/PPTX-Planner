@@ -1,0 +1,318 @@
+# スライドの題と要点の一覧(工程4 write-storyline)。入力は 00-brief.md、01-sources.yaml、02-answers.yaml、02-claims.yaml、03-chapters.yaml、style.yaml。
+# 枚数は本編29枚(ch1 2、ch2 3、ch3 2、ch4 12、ch5 4、ch6 6)と付録1枚。章構成の配分どおり。表紙、目次、章扉、要約、章と節のまとめは自動で作るため書かない。
+# 依頼者の条件「直す前と後の例を本編で必ず見せる」(A2-2)は、ch4 の各節の最後のスライド(4枚)、ch5 の例2枚、ch6 の解答例3枚で満たす(D020)。
+# 直す前と後の例文は架空のもので、スライド仕様(工程7)で書く。例のスライドの出どころは、要点の出どころで書く(D020)。
+# 限定(qualifiers)は、限定の引き継ぎの決まりにより根拠の事実の文字列のまま写した。読み手向けの平易な文にするのはスライド仕様で行う(A3-3、D020)。
+# 資料の型 training の annotation は provenance: mark のため、全てのスライドに provenance を書いた。
+
+# ---- ch1 研修の到達目標(導入)
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  required: goals
+  question: この研修を受けると、何ができるようになるのか
+  title: 研修の到達目標
+  point: 受講者は、送る前に、読み手が一度で分かる社内文書かどうかを判断できる
+  provenance: proposal
+  from: [Q0]
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-1
+  question: 判断した後は、どこをどう直すのか
+  title: 見るところとつまずきの全体像
+  point_from: section
+  provenance: proposal
+  from: [Q0]
+
+# ---- ch2 建議と社内文書
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 建議は、だれが作る文書のためのものか
+  title: 建議が対象とする文書
+  point: 建議は、府省庁が作る文書の留意点を、政府内で活用されることを目指してまとめたものである
+  not_copied:
+    - {qualifier: 各府省庁等が作成する文書, reason: 要点の「府省庁が作る文書」で述べている}
+    - {qualifier: 府省庁において職務上作成される文書, reason: 要点の「府省庁が作る文書」で述べている}
+  provenance: cited
+  from: [Q2.1]
+  evidence: [F008, F009]
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: 社内文書に建議を使ってよいのか
+  title: 社内文書への当てはめ
+  point: 建議を社内文書に当てはめるのは、建議ではなくこの研修の判断である
+  qualifiers: [政府内で活用されることを目指し, 参考となる考え方]
+  not_copied:
+    - {qualifier: 各府省庁等が作成する文書, reason: F008 の建議の対象の限定。要点は対象を述べず、当てはめがだれの判断かを述べるため関わらない。対象は ch2-s1 が述べる}
+    - {qualifier: 国の府省庁における公用文, reason: F010 の建議の対象の限定。要点は対象を述べず、当てはめがだれの判断かを述べるため関わらない。対象は ch2-s1 が述べる}
+  provenance: proposal
+  from: [Q2.1]
+  evidence: [F008, F010]
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-2
+  question: 書き始める前に、何を決めておくのか
+  title: 書き始める前の整理
+  point_from: section
+  not_copied:
+    - {qualifier: "ただし、定期的に作成する文書などは同じ構成の方がよいものもある", reason: F017 の、構成の型についての限定。節の要点は構成の型を述べず、書き始める前に整理することだけを述べるため関わらない}
+  provenance: cited
+  from: [Q2.2]
+  evidence: [F017, F019]
+
+# ---- ch3 一度で分かるかの基準
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  title: 建議が挙げる書き方の項目
+  point: null
+  role: detail
+  provenance: cited
+  evidence: [F001]
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: 読み手が一度で分かるかを、何で判断するのか
+  title: 一度で分かるかを見る手がかり
+  point_from: section
+  not_copied:
+    - {qualifier: 専門用語や外来語は「むやみに」用いない, reason: F001 の項目エの限定。章の要点は専門用語や外来語の使い方を述べないため関わらない(用語は ch4-3 で扱う)}
+  provenance: cited
+  from: [Q1]
+  evidence: [F001, F005]
+
+# ---- ch4 見るところと直し方
+# ch4-1 文書の組み立て
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: 標題には何を書くのか
+  title: 標題に示す主題と性格
+  point: 標題には、主題と、報告や提案などの文書の性格を示す
+  provenance: cited
+  from: [Q3.1.1]
+  evidence: [F021]
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: 結論は文書のどこに置くのか
+  title: 結論の位置
+  point: 結論はできれば最初の段落で示し、理由や詳細を後に続ける
+  qualifiers: [早めに]
+  not_copied:
+    - {qualifier: 分量が多くなるようであれば, reason: F031 の、具体例や細目を別に添えることについての限定。要点は具体例や細目の扱いを述べないため関わらない}
+  provenance: cited
+  from: [Q3.1.1]
+  evidence: [F030, F031]
+- id: ch4-s3
+  chapter: ch4
+  section: ch4-1
+  question: 文書の組み立てを直すと、文書はどう変わるのか
+  title: 文書の組み立ての直す前と後
+  point_from: section
+  not_copied:
+    - {qualifier: 分量が多くなるようであれば, reason: F031 の、具体例や細目を別に添えることについての限定。節の要点は具体例や細目の扱いを述べないため関わらない}
+  provenance: cited
+  from: [Q3.1.1]
+  evidence: [F021, F030, F031]
+# ch4-2 文
+- id: ch4-s4
+  chapter: ch4
+  section: ch4-2
+  question: 一文には何をどれだけ書くのか
+  title: 一文の長さと論点の数
+  point: 一文を短くし、一文で扱う論点はできるだけ一つにする
+  qualifiers: [留意する]
+  provenance: cited
+  from: [Q3.1.2]
+  evidence: [F032, F035]
+- id: ch4-s5
+  chapter: ch4
+  section: ch4-2
+  question: 長い文はどう区切るのか
+  title: 長い文の区切り方
+  point: 長い文は、句点や接続詞を使って複数の文に区切る
+  qualifiers: [適当な長さは一概に決められない, 単に長い短いが問題になるわけではない]
+  not_copied:
+    - {qualifier: 50字から60字ほどの幅がある(value は幅の下端), reason: F034 の一文の字数の目安の限定。要点は字数の目安を述べないため関わらない(依頼者の求めで字数をスライドに載せない。A2-2、D016)}
+    - {qualifier: ほど(概数), reason: F034 の一文の字数の目安の限定。要点は字数の目安を述べないため関わらない}
+    - {qualifier: 意識するとよい(上限ではない), reason: F034 の一文の字数の目安の強さの限定。要点は字数の目安を述べないため関わらない(目安でも上限でもない長さを区切りの基準にしないことは qualifiers の「適当な長さは一概に決められない」が述べる)}
+    - {qualifier: ＳＮＳを利用した広報などではより短くすべきとの指摘もある, reason: F034 の、ＳＮＳの広報についての指摘。社内文書の直し方に関わらない}
+  provenance: cited
+  from: [Q3.1.2]
+  evidence: [F034]
+- id: ch4-s6
+  chapter: ch4
+  section: ch4-2
+  question: 文を直すと、文書はどう変わるのか
+  title: 文の直す前と後
+  point_from: section
+  not_copied:
+    - {qualifier: 50字から60字ほどの幅がある(value は幅の下端), reason: F034 の一文の字数の目安の限定。節の要点は字数の目安を述べないため関わらない(依頼者の求めで字数をスライドに載せない。A2-2、D016)}
+    - {qualifier: ほど(概数), reason: F034 の一文の字数の目安の限定。節の要点は字数の目安を述べないため関わらない}
+    - {qualifier: ＳＮＳを利用した広報などではより短くすべきとの指摘もある, reason: F034 の、ＳＮＳの広報についての指摘。社内文書の直し方に関わらない}
+  provenance: cited
+  from: [Q3.1.2]
+  evidence: [F032, F034, F035]
+# ch4-3 用語
+- id: ch4-s7
+  chapter: ch4
+  section: ch4-3
+  question: 専門用語はどう扱うのか
+  title: 専門用語の扱い方
+  point: 専門用語は、言い換えるか、説明を付けるか、工夫してそのまま使う
+  qualifiers: [語の性質や使う場面に応じて]
+  provenance: cited
+  from: [Q3.1.3]
+  evidence: [F047]
+- id: ch4-s8
+  chapter: ch4
+  section: ch4-3
+  question: 略語はどう扱うのか
+  title: 略語の扱い方
+  point: 略語は、元になった用語を示してから使い、必要に応じて説明を添える
+  qualifiers: [特に専門的な知識を持たない人に向けて書く文書においては, 文書中に繰り返し出てくる場合は]
+  provenance: cited
+  from: [Q3.1.3]
+  evidence: [F056, F057]
+- id: ch4-s9
+  chapter: ch4
+  section: ch4-3
+  question: 用語を直すと、文書はどう変わるのか
+  title: 用語の直す前と後
+  point_from: section
+  not_copied:
+    - {qualifier: 必要に応じて, reason: F056 の、略語に説明を添える場合の限定。節の要点は説明を添えることを述べないため関わらない(ch4-s8 の要点が述べる)}
+  provenance: cited
+  from: [Q3.1.3]
+  evidence: [F047, F056, F057]
+# ch4-4 表記
+- id: ch4-s10
+  chapter: ch4
+  section: ch4-4
+  question: 数字はどう書くのか
+  title: 数字の書き方
+  point: 横書きでは算用数字を使い、大きな数は三桁ごとにコンマで区切る
+  provenance: cited
+  from: [Q3.1.4]
+  evidence: [F059, F061]
+- id: ch4-s11
+  chapter: ch4
+  section: ch4-4
+  question: 括弧はどれを使うのか
+  title: 括弧の使い方
+  point: 括弧は、（）と「」を用いることを基本とする
+  provenance: cited
+  from: [Q3.1.4]
+  evidence: [F065]
+- id: ch4-s12
+  chapter: ch4
+  section: ch4-4
+  question: 表記を直すと、文書はどう変わるのか
+  title: 表記の直す前と後
+  point_from: section
+  provenance: cited
+  from: [Q3.1.4]
+  evidence: [F061, F065]
+
+# ---- ch5 つまずきと言い換えた後の点検
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  title: つまずきのある社内文書の例
+  point: null
+  role: detail
+  provenance: proposal
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 受講者の文書では、どこでつまずくことが多いのか
+  title: 講師の経験で多いつまずき
+  point_from: section
+  not_copied:
+    - {qualifier: 選択肢は質問(Q1-2)が示した4つから選んだもの, reason: 内部の印を含み脚注に出るため、同じ限定を節の qualifiers に「選択肢は講師への質問が示した4つから選んだもの」と言い換えて書いている(D018)}
+  provenance: cited
+  from: [Q4.1]
+  evidence: [F073]
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-2
+  question: 言い換えた後は、何を確かめるのか
+  title: 点検で確かめる内容
+  point: 建議は、言い換えた後も元の内容や意味を損なっていないかを十分に点検するよう求める
+  qualifiers: [両立すると言えない面がある, 損なわれてしまう場合がある]
+  not_copied:
+    - {qualifier: 分かりやすく言い換える際にも, reason: 要点の「言い換えた後も」で述べている。「分かりやすく」は使わない語(R001)のため写さない}
+  provenance: cited
+  from: [Q4.2]
+  evidence: [F071, F072]
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 文を短く分けると、意味が変わってしまわないか
+  title: 文を分ける前と後の例
+  point_from: section
+  objection: {claim: C4, index: 0}
+  provenance: cited
+  from: [Q4.2]
+  evidence: [F036, F072]
+
+# ---- ch6 演習と研修の後(結び)
+- id: ch6-s1
+  chapter: ch6
+  section: ch6-1
+  required: exercise-guide
+  title: 演習の進め方
+  point: null
+  role: detail
+  provenance: proposal
+- id: ch6-s2
+  chapter: ch6
+  section: ch6-1
+  title: 演習で直す社内文書
+  point: null
+  role: exercise
+  provenance: proposal
+- id: ch6-s3
+  chapter: ch6
+  section: ch6-1
+  title: 解答例の直す前と後
+  point: null
+  role: detail
+  provenance: proposal
+- id: ch6-s4
+  chapter: ch6
+  section: ch6-1
+  question: 解答例では、文書の組み立てと文をどう直したのか
+  title: 解答例の文書の組み立てと文
+  point: 解答例では、結論を最初の段落に移し、長い一文を句点で区切った
+  provenance: proposal
+  from: [Q3.1.1, Q3.1.2]
+- id: ch6-s5
+  chapter: ch6
+  section: ch6-1
+  question: 解答例では、用語と表記をどう直したのか
+  title: 解答例の用語と表記
+  point: 解答例では、略語の前に元の用語を示し、漢数字を算用数字に改めた
+  provenance: proposal
+  from: [Q3.1.3, Q3.1.4]
+- id: ch6-s6
+  chapter: ch6
+  section: ch6-2
+  question: 研修の後は、社内文書をどう直すのか
+  title: 送る前に毎回見るところ
+  point_from: section
+  provenance: proposal
+  from: [Q0]
+
+# ---- 付録
+- id: ap-s1
+  chapter: appendix
+  appendix_of: ch6-s6
+  question: 見るところは、どの順に見ればよいのか
+  title: 見るところを見る順序
+  point: 建議は見る順序を示さないため、研修でも見る順序を決めない
+  provenance: proposal
+  from: [Q3.2]
