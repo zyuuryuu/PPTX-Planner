@@ -21,6 +21,7 @@
 依存: Python 3 の標準ライブラリと PyYAML。
 """
 import argparse
+import difflib
 import hashlib
 import json
 import re
@@ -28,6 +29,7 @@ import subprocess
 import sys
 import unicodedata
 from fractions import Fraction
+from html.parser import HTMLParser
 from pathlib import Path
 
 import yaml
@@ -218,6 +220,7 @@ PATTERN_DEFS_FILE = "definitions/patterns.yaml"
 # 描画の結果(tools/render.py の出力)の置き場。None なら <資料のディレクトリ>/build。--build で変える。
 BUILD_DIR = None
 DIAGNOSTICS = "diagnostics.json"
+DECK_HTML = "deck.html"
 # 描画が読む成果物。描画上の診断が今の成果物のものかを、要約値で確かめる(tools/render.py の inputs_hash と同じ計算)。
 RENDER_INPUT_FILES = [BRIEF, STYLE, TERMS, SOURCES, MODEL, CHAPTERS, STORY, PROOF, PATTERNS]
 RENDER_INPUT_DIRS = ["definitions", "06-samples", "07-slides"]
@@ -350,6 +353,32 @@ class Deck:
             R.ng(sid, shown, "描画の結果が、今の成果物より古い。描き直す")
             return None
         return e
+
+    def built(self):
+        """ビルドした実物(tools/render.py が書く deck.html)のスライド。(スライドの並び, 表示する置き場, 読めない理由) を返す。
+        1枚は {id, kind, chapter, parts: [(役割, 文)]}。区分と章は、同じ描画の診断から引く。
+        全スライドを描いた結果でない場合と、今の成果物より古い場合は、読めない理由を返す。"""
+        if "built" in self._data:
+            return self._data["built"]
+        doc, diag, _, problem = self.diagnostics()
+        base = Path(BUILD_DIR) if BUILD_DIR else self.root / "build"
+        path, shown, slides = base / DECK_HTML, "build/" + DECK_HTML, []
+        if problem is None:
+            if doc.get("level") != "full":
+                problem = f"全スライドを描いた結果でない(level: {doc.get('level')})。全体を描き直す(python3 tools/render.py <資料のディレクトリ>)"
+            elif doc.get("inputs_hash") != self.inputs_hash():
+                problem = "描画の結果が、今の成果物より古い。描き直す"
+            elif not path.is_file():
+                problem = "ビルドした実物(deck.html)がない。描き直す(python3 tools/render.py <資料のディレクトリ>)"
+        if problem is None:
+            p = BuiltSlides()
+            p.feed(path.read_text(encoding="utf-8"))
+            p.close()
+            for s in p.slides:
+                e = diag.get(s["id"]) or {}
+                slides.append({**s, "kind": e.get("kind"), "chapter": e.get("chapter")})
+        self._data["built"] = (slides, shown, problem)
+        return self._data["built"]
 
     # -- ブリーフ
 
@@ -884,8 +913,6 @@ TODO = {
     "K07-37": (R_VALUE, "型の収容量の値が未確定"),
     "K07-39": (R_VALUE, "言い回しと文型の数え方と、目安の値が未確定"),
     "K07-42": (R_EXTERNAL, "重大度はIssueにある。到達点のうち語のほかの項目を、実行の記録と照合する方法がない"),
-    "K08-05": (R_RENDER, "ビルドした実物から抜き出した枚数、題、要点が要る"),
-    "K08-06": (R_RENDER, "ビルドした実物の中の語の並びが要る"),
     "K08-07": (R_FORMAT, "要約のスライドの仕様のファイル名がない。章のまとめと節のまとめは、ビルドが組み立てる"),
     "K08-08": (R_FORMAT, "要約に添えた根拠の書式がない"),
     "K08-10": (R_AMBIG, "つなぎ目を「通った」と判定する定めがない"),
@@ -1935,6 +1962,235 @@ def k08_04(d, r):
             R.ng(sid, shown, "描画の結果が、今の成果物より古い。描き直す")
         bad = [x for x in as_list(e.get("diagnostics")) if isinstance(x, dict) and x.get("severity") == "error"]
         R.judge(not bad, sid, f"描画上の診断 {len(bad)}件" + (": " + diag_quote(bad) if bad else ""), "描画上の診断がある")
+
+
+# ---------------------------------------------------------------- ビルドした実物の文を読む検査(工程8)
+# ビルドした実物は、tools/render.py が書く build/deck.html である。スライドは data-sid を持つ要素、
+# 文の役割は data-role(title、point、body、figure、note、footnote)で見分ける(tools/patterns-data.md)。
+
+HTML_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+class BuiltSlides(HTMLParser):
+    """deck.html から、スライドごとに、役割を持つ要素の文を抜き出す。
+    1枚は {id, parts: [(役割, 文)]}。役割は、文を囲む最も内側の data-role。
+    1つの要素の文は1つにつなぐ。図の中で折り返した文(data-in が同じ text 要素)も、1つにつなぐ。"""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.slides, self.stack, self.n = [], [], 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("data-sid") is not None and "slide" in (a.get("class") or "").split():
+            self.slides.append({"id": a["data-sid"], "groups": {}})
+            self.stack.append((tag, None, True))
+            return
+        if tag in HTML_VOID:
+            return
+        group = None
+        if a.get("data-role"):
+            self.n += 1
+            group = (a["data-role"], ("in", a["data-in"]) if a.get("data-in") else self.n)
+        self.stack.append((tag, group, False))
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        if tag in HTML_VOID:
+            return
+        while self.stack:
+            if self.stack.pop()[0] == tag:
+                break
+
+    def handle_data(self, data):
+        for _, group, is_slide in reversed(self.stack):
+            if is_slide:
+                return
+            if group:
+                self.slides[-1]["groups"].setdefault(group, []).append(data)
+                return
+
+    def close(self):
+        super().close()
+        for s in self.slides:
+            s["parts"] = [(g[0], "".join(texts)) for g, texts in s.pop("groups").items()]
+
+
+def norm_text(s):
+    return re.sub(r"\s+", " ", str(s or "")).strip()
+
+
+def built_texts(slide, role):
+    return [norm_text(t) for r, t in slide["parts"] if r == role and norm_text(t)]
+
+
+# 自動で作るスライドのうち、題を確かめるもの。目次、出どころの印の説明、出典の一覧の題は、docs に定めがないため見ない。
+AUTO_KINDS = ("目次", "出どころの印の説明", "章扉", "節のまとめ", "章のまとめ", "付録の扉", "出典の一覧")
+UNCHECKED = object()
+
+
+def expected_slides(d):
+    """ストーリーラインと、自動で作るスライド(tools/patterns-data.md の「自動で作るスライド」の表)から決まるスライドの並び。
+    1件は {kind, chapter, id(本編と付録だけ), title, point}。title が UNCHECKED なら見ない。point が None なら要点がない。
+    出典の一覧は、1枚に収まらない分を続きに送るため、末尾の1件が1枚以上に当たる。"""
+    story, chapters = d.story, d.chapters
+    out = []
+
+    def section_point(ch, sec):
+        return ch.get("point") if sec.get("point_from") == "chapter" else sec.get("point")
+
+    def content(s, kind):
+        point = s.get("point") if isinstance(s.get("point"), str) and s["point"].strip() else None
+        if s.get("point_from") == "section":
+            ch, sec = d.sections.get(s.get("section"), (None, None))
+            point = section_point(ch, sec) if sec else None
+        out.append({"kind": kind, "chapter": s.get("chapter"), "id": s.get("id"), "title": s.get("title"), "point": point})
+
+    out.append({"kind": "目次", "chapter": None, "title": UNCHECKED, "point": None})
+    ann = d.deck_type.get("annotation") if isinstance((d.deck_type or {}).get("annotation"), dict) else {}
+    if ann.get("provenance") == "mark":
+        out.append({"kind": "出どころの印の説明", "chapter": None, "title": UNCHECKED, "point": None})
+    min_n = d.limit("section_summary_min_slides")
+    for ch in chapters:
+        cid = ch.get("id")
+        out.append({"kind": "章扉", "chapter": cid, "title": ch.get("title"), "point": None})
+        mine = [s for s in story if s.get("chapter") == cid]
+        secs = [s for s in dicts(ch.get("sections")) if s.get("id")]
+        done = set()
+        for sec in secs:
+            here = [s for s in mine if s.get("section") == sec["id"]]
+            for s in here:
+                content(s, "本編")
+                done.add(id(s))
+            if min_n is not None and len(here) >= min_n:
+                out.append({"kind": "節のまとめ", "chapter": cid, "title": sec.get("title"), "point": section_point(ch, sec)})
+        for s in mine:
+            if id(s) not in done:
+                content(s, "本編")
+        if len(secs) > 1:
+            out.append({"kind": "章のまとめ", "chapter": cid, "title": ch.get("title"), "point": ch.get("point")})
+    known = {c.get("id") for c in chapters} | {"appendix"}
+    for s in story:
+        if s.get("chapter") not in known:
+            content(s, "本編")
+    app = [s for s in story if s.get("chapter") == "appendix"]
+    if app:
+        out.append({"kind": "付録の扉", "chapter": "appendix", "title": "付録", "point": None})
+        for s in app:
+            content(s, "付録")
+    specs = {s.get("id"): s for _, s in d.slide_specs(chapter=None)}
+    if any(as_list((specs.get(s.get("id")) or {}).get("sources")) or as_list((d.proof.get(s.get("id")) or {}).get("facts"))
+           or as_list(s.get("evidence")) for s in story):
+        out.append({"kind": "出典の一覧", "chapter": None, "title": UNCHECKED, "point": None})
+    return out
+
+
+def kind_counts(slides):
+    n = {}
+    for e in slides:
+        n[e.get("kind") or "区分なし"] = n.get(e.get("kind") or "区分なし", 0) + 1
+    return "、".join(f"{k} {v}" for k, v in n.items())
+
+
+def slide_label(e):
+    return e.get("id") or (e.get("kind") + (f"({e['chapter']})" if e.get("chapter") else ""))
+
+
+@check("K08-05", needs=[STORY, CHAPTERS],
+       partial="自動で作るスライドの有無、位置、題と要点は、tools/patterns-data.md の「自動で作るスライド」の表による。"
+               "表紙と要約は作らないものとして見ない。目次、出どころの印の説明、出典の一覧の題は見ない。題と要点は、空白の並びを1つにまとめて、文字列で比べる")
+def k08_05(d, r):
+    R = r.of("K08-05", "build/" + DECK_HTML)
+    slides, shown, problem = d.built()
+    if problem:
+        return R.ng(None, shown, problem)
+    want = expected_slides(d)
+    # 出典の一覧の続きの枚数は、描画が決める。末尾に続く分を、1件に当てる
+    got = list(slides)
+    if want and want[-1]["kind"] == "出典の一覧":
+        while len(got) >= 2 and got[-1].get("kind") == "出典の一覧" and got[-2].get("kind") == "出典の一覧":
+            got.pop()
+    key = lambda e: (e.get("kind"), e.get("id") if e.get("kind") in ("本編", "付録") else e.get("chapter"))
+    wk, gk = [key(e) for e in want], [key(e) for e in got]
+    note = "(出典の一覧の続きの枚数は、描画が決める)" if len(got) < len(slides) else ""
+    R.judge(wk == gk, None, f"実物 {len(slides)}枚、ストーリーラインと自動で作るスライドから {len(want)}枚{note}。実物の内訳: {kind_counts(slides)}",
+            "スライドの枚数か並びが、ストーリーラインと自動で作るスライドに合わない")
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, wk, gk, autojunk=False).get_opcodes():
+        if op in ("delete", "replace"):
+            for e in want[i1:i2]:
+                R.ng(slide_label(e), f"{e['kind']}: {e['title'] if e['title'] is not UNCHECKED else ''}",
+                     "ストーリーラインと自動で作るスライドから決まるスライドが、ビルドした実物のこの位置にない")
+        if op in ("insert", "replace"):
+            for e in got[j1:j2]:
+                R.ng(e["id"], f"{e.get('kind') or '区分なし'}: {'、'.join(built_texts(e, 'title'))}",
+                     "ビルドした実物に、ストーリーラインと自動で作るスライドから決まらないスライドがある(この位置にない)")
+        if op != "equal":
+            continue
+        for w, g in zip(want[i1:i2], got[j1:j2]):
+            titles, points = built_texts(g, "title"), built_texts(g, "point")
+            bad = []
+            if w["title"] is not UNCHECKED and not norm_text(w["title"]):
+                bad.append("ストーリーラインか章構成に、比べる題がない")
+            elif w["title"] is not UNCHECKED and titles != [norm_text(w["title"])]:
+                bad.append(f"題が「{norm_text(w['title'])}」でない")
+            if w["point"] is None and points:
+                bad.append("要点のないスライドに要点が描かれている")
+            elif w["point"] is not None and points != [norm_text(w["point"])]:
+                bad.append(f"要点が「{norm_text(w['point'])}」でない" if points else "要点が描かれていない")
+            R.judge(not bad, g["id"], f"題: {'、'.join(titles) or 'なし'}、要点: {'、'.join(points) or 'なし'}", "。".join(bad))
+
+
+# 語の使用として数える文の役割と、数えないスライドの区分。
+TERM_ROLES = ("title", "point", "body", "figure")
+TERM_SKIP_KINDS = ("目次", "出どころの印の説明", "章扉", "付録の扉", "出典の一覧")
+
+
+@check("K08-06", needs=[STORY, TERMS],
+       partial="語の使用は、題、要点、中身、図の文(data-role が title、point、body、figure)で見る。ノートと脚注(限定、出典、ページ番号)は見ない。"
+               "目次、章扉など、題と問いを写す導出のスライドは見ない。登録した長い語の一部(「応答率の変化」の中の「応答率」)は、その語の使用としない。"
+               "ひらがなで終わる語は、ひらがなの前までに、ひらがなが続く箇所も使用とする")
+def k08_06(d, r):
+    R = r.of("K08-06", "build/" + DECK_HTML)
+    targets = [t for t in d.terms if isinstance(t.get("term"), str) and t.get("defined_in")]
+    if not targets:
+        return R.ok(None, "defined_in のある語がない(対象がない)")
+    slides, shown, problem = d.built()
+    if problem:
+        return R.ng(None, shown, problem)
+    voc = Vocabulary(d)
+    order = {s["id"]: i for i, s in enumerate(slides)}
+    for t in targets:
+        word, where = t["term"], t["defined_in"]
+        longer = [w for w in voc.words if len(w) > len(word) and word in w]
+        m = re.match(rf"^(.*[^{HIRA}])[{HIRA}]+$", word)
+        pat = re.compile(re.escape(word) + (f"|{re.escape(m.group(1))}(?=[{HIRA}])" if m else ""))
+        first = None
+        for s in slides:
+            if s.get("kind") in TERM_SKIP_KINDS:
+                continue
+            for role, text in s["parts"]:
+                if role not in TERM_ROLES:
+                    continue
+                masked = text
+                for w in longer:
+                    masked = masked.replace(w, "\0" * len(w))
+                hit = pat.search(masked)
+                if hit:
+                    first = (s, role, text, hit.start())
+                    break
+            if first:
+                break
+        if where not in order:
+            R.ng(t.get("id"), f"{word}: defined_in: {where}", "defined_in のスライドが、ビルドした実物にない")
+            continue
+        if first is None:
+            R.ok(t.get("id"), f"{word}: 使われていない。defined_in: {where}")
+            continue
+        s, role, text, at = first
+        quote = f"{word}: 初出 {s['id']}({role})「{short(text[max(0, at - 15):], 40)}」、defined_in: {where}"
+        R.judge(order[s["id"]] >= order[where], t.get("id"), quote, f"defined_in のスライド({where})より前の {s['id']} で使われている")
 
 
 # ---------------------------------------------------------------- 工程8

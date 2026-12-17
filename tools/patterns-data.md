@@ -324,5 +324,7 @@ body:
 | `K07-40` | `build/diagnostics.json` | 章のスライドに、3つの測定の値がない |
 | `K07-41` | `build/diagnostics.json` | 章のスライド(章扉とまとめを含む)に、`overflow`、`title-lines`、`point-lines`、`overlap`、`unrendered`、`font-too-small` の診断がある |
 | `K08-04` | `build/diagnostics.json` | 全スライドを描いた結果でない。スライド仕様から描いていないスライドがある。エラーの診断がある |
+| `K08-05` | `build/deck.html`(区分は `diagnostics.json`) | スライドの並び、題、要点が、ストーリーラインと、上の「自動で作るスライド」の表から決まるものと合わない |
+| `K08-06` | `build/deck.html`(区分は `diagnostics.json`) | 語が、`defined_in` のスライドより前のスライドの題、要点、中身、図の文で使われている |
 
 どの検査も、診断がない場合と、診断を取った後に成果物が変わった場合は、不合格にする。

@@ -237,6 +237,43 @@ def test_render(t):
     shutil.rmtree(deck.parent)
 
 
+def test_built_text(t):
+    """ビルドした実物(deck.html)の文を読む検査(K08-05、K08-06)。壊した版を確かめた検査のIDを返す。"""
+    import re
+    for cid in ("K08-05", "K08-06"):
+        t.expect(not failed(MINI, cid), f"{cid} が見本の描画の結果で合格になる", f"{failed(MINI, cid)[:3]}")
+    deck = broken_copy([])
+    for cid in ("K08-05", "K08-06"):
+        rows = failed(deck, cid)
+        t.expect(rows and "描画の結果がない" in rows[0]["reason"], f"描画の結果がないと、{cid} が不合格になる", f"{rows[:1]}")
+    render(deck)
+    page = deck / "build" / "deck.html"
+    text = page.read_text(encoding="utf-8")
+    cut = re.sub(r'<section id="s\d+"><div class="cap">[^<]*</div><div class="frame"><div class="slide" data-sid="ch1-1-summary">.*?</section>', "", text, flags=re.S)
+    cut = cut.replace('data-role="title">着信の内訳<', 'data-role="title">着信の内訳の一覧<', 1)
+    cut = cut.replace('data-role="point">応答率は、午前が48%で、午後の74%より低い<', 'data-role="point">応答率は、午前が低い<', 1)
+    page.write_text(cut, encoding="utf-8")
+    rows = failed(deck, "K08-05")
+    got = {r["item"]: r["reason"] for r in rows}
+    t.expect(len(cut) < len(text) and "節のまとめ(ch1)" in got and "題が" in got.get("ch1-s4", "") and "要点が" in got.get("ch1-s6", "")
+             and None in got, "K08-05 が、ビルドした実物のスライドの欠け、題と要点の違いで不合格になる", f"{got}")
+    page.write_text(text, encoding="utf-8")
+    t.expect(not failed(deck, "K08-05"), "描き直した実物に戻すと、K08-05 が合格になる")
+    apply_edits(deck, [{"file": "04-storyline.yaml", "old": "title: 着信の内訳\n", "new": "title: 着信の内訳の一覧\n"}])
+    rows = failed(deck, "K08-05")
+    t.expect(rows and "古い" in rows[0]["reason"], "描いた後にストーリーラインが変わると、K08-05 が不合格になる", f"{rows[:1]}")
+    shutil.rmtree(deck.parent)
+    # 語を、定義するスライドより前で使う
+    deck = broken_copy([{"file": "terms.yaml", "old": "term: 着信\n    kind: noun\n    definition: 窓口の代表番号にかかった電話の1回\n    defined_in: ch1-s2",
+                         "new": "term: 着信\n    kind: noun\n    definition: 窓口の代表番号にかかった電話の1回\n    defined_in: ch1-s3"}])
+    render(deck)
+    rows = failed(deck, "K08-06")
+    t.expect([r["item"] for r in rows] == ["T-incoming-call"] and "ch1-s2 で使われている" in rows[0]["reason"],
+             "K08-06 が、defined_in のスライドより前で使った語で不合格になる", f"{[(r['item'], r['reason']) for r in rows]}")
+    shutil.rmtree(deck.parent)
+    return ["K08-05", "K08-06"]
+
+
 def test_status(t):
     deck = broken_copy([])
     for path in (deck / "checks").glob("*"):
@@ -316,6 +353,7 @@ def main(argv=None):
     test_format(t, breaks)
     uncovered = test_tables(t, breaks)
     test_render(t)
+    uncovered = [c for c in uncovered if c not in test_built_text(t)]
     test_status(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
