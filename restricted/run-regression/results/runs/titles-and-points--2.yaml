@@ -1,0 +1,76 @@
+# 入力の注記: 渡された一覧(views/titles-and-points.md)は、スライドごとの題と要点だけで、章と節の題と要点がない。
+# 入力の注記: 段1(章の要点だけ)と段2(節の要点だけ)は、一覧に材料がなく行えなかった。段3だけを行った。
+# 入力の注記: 一覧で要点なしの5枚(ch1-s2, ch2-s3, ch3-s2, ch5-s2, ch6-s6)は、画像には要点らしき文がある。一覧との食い違いとして報告する。
+scenario: titles-and-points
+commit: unknown
+round: 2
+steps:
+  - slide: ch1-s2
+    understood: 要点なし。題から、研修の到達目標を示すスライドと分かる
+  - slide: ch2-s1
+    understood: 建議は、府省庁が作る文書の留意点を、政府内で活用されることを目指してまとめたもの
+    carried: [建議]
+  - slide: ch2-s2
+    understood: 建議は、府省庁の文書が民間の組織などに書き直されることも多いと述べる
+  - slide: ch2-s4
+    understood: 建議の直し方は、社内文書でよく見る3つの問題にも使える。第2章の問いに、使えると答える
+  - slide: ch2-s3
+    understood: 要点なし。題から、書き始める前の整理を扱うと分かる。第2章の要点を支える役割は、題だけでは分からない
+  - slide: ch3-s1
+    understood: 要点なし。題から、建議が挙げる項目の紹介と分かる
+  - slide: ch3-s2
+    understood: 要点なし。題は「一度で分かるかを見る手がかり」。手がかりが何かは、一覧に出ない
+    stuck: 第3章の節の要点が、題だけでは導けない
+  - slide: ch4-s1
+    understood: 標題には、主題と文書の性格を示す
+  - slide: ch4-s2
+    understood: 結論はできれば最初の段落で示す
+  - slide: ch4-s3
+    understood: 直した例では、読み手が最初の段落で結論を読み取れる。4.1の要点が導ける
+  - slide: ch4-s4
+    understood: 一文を短くし、一文の論点はできるだけ一つにする
+  - slide: ch4-s5
+    understood: 長い文は句点や接続詞で区切る
+  - slide: ch4-s6
+    understood: 直した例は、論点ごとに区切ったため読み取りやすい。4.2の要点が導ける
+  - slide: ch4-s7
+    understood: 専門用語は、言い換える、説明を付ける、工夫してそのまま使う
+  - slide: ch4-s8
+    understood: 略語は元の用語を示してから使う
+  - slide: ch4-s9
+    understood: 直した例では専門用語と略語が通じる。4.3の要点が導ける
+  - slide: ch4-s10
+    understood: 横書きでは算用数字を使い、三桁ごとにコンマで区切る
+  - slide: ch4-s11
+    understood: 括弧は ( ) と 「 」 を基本とする
+  - slide: ch4-s12
+    understood: 直した例では、数字と括弧の書き方がそろう。4.4の要点が導ける
+  - slide: ch5-s1
+    understood: 要点なし。題から、3つのつまずきがある社内文書の例と分かる
+  - slide: ch5-s2
+    understood: 要点なし。題から、講師の経験で多いつまずきを扱うと分かる
+  - slide: ch5-s3
+    understood: 建議は、言い換えた後も元の意味を損なっていないかを点検するよう求める
+  - slide: ch5-s4
+    understood: 区切った後の文が前の文に続くときは、つながりを補う
+  - slide: ch6-s1
+    understood: 要点なし。題から、演習の進め方と分かる
+  - slide: ch6-s2
+    understood: 要点なし。演習で直す文書
+  - slide: ch6-s3
+    understood: 要点なし。解答例の直す前と後
+  - slide: ch6-s4
+    understood: 要点なし。解答例のうち組み立てと文の区切り
+  - slide: ch6-s5
+    understood: 要点なし。解答例のうち用語と表記
+  - slide: ch6-s6
+    understood: 要点なし。題は「送る前に毎回見るところ」で、研修の後の話と分かる
+  - slide: ap-s1
+    understood: 付録は対象外。要点は、建議は見る順序を示さないため、研修でも決めない
+findings:
+  - slide: ch3-s2
+    kind: leap
+    note: 第3章は、ch3-s1もch3-s2も要点なしで、題だけでは「基準を示さない」という節の要点を導けない。第3章の問い(何で判断するか)の答えが一覧に出ない
+  - slide: ch5-s1
+    kind: synonym
+    note: 題の「つまずき」と、ch2-s4の題の「問題」が、同じ対象に見える。一覧だけでは同じと分からない

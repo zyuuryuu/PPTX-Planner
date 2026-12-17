@@ -1,0 +1,28 @@
+# 入力の注記: 要約のスライド(章のまとめ4枚と、第6章の節のまとめ)だけを順に読んだ。views/slides の画像による。
+scenario: summary-only
+commit: unknown
+round: 2
+steps:
+  - slide: ch2-summary
+    understood: この研修は、府省庁の文書のための建議を、社内文書を直すのにも使う。建議は府省庁の文書が対象で、直し方を社内文書の問題に当てはめる。建議は書き始める前の整理も求める
+    stuck: 「建議」が何か、要約だけでは分からない
+  - slide: ch4-summary
+    understood: 送る前に組み立て、文、用語、表記を見て、建議が示す直し方で直す。標題、結論の位置、一文の論点、専門用語と略語、数字と括弧の直し方が一文ずつある
+    carried: [組み立て, 文, 用語, 表記]
+  - slide: ch5-summary
+    understood: 講師の経験で多いつまずきに気を付け、言い換えた後は意味を損なっていないかを点検する。文を区切るときは前の文とのつながりを補う
+    stuck: 「つまずき」が何か、要約だけでは分からない
+  - slide: ch6-1-summary
+    understood: 受講者は、架空の社内文書を直し、どこをなぜ直したかを答える。ほかのまとめと違い本文がない
+  - slide: ch6-summary
+    understood: 演習で使った直し方と言い換えた後の点検を、研修の後も社内文書を送る前に毎回当てはめる。依頼は明確
+findings:
+  - slide: ch2-summary
+    kind: undefined-term
+    note: 「建議」を定義しないまま使う。要約だけでは、府省庁の何を指すか分からない
+  - slide: ch5-summary
+    kind: undefined-term
+    note: 「つまずき」を説明しないまま使う。どの3つかは、要約に出ない
+  - slide: ch6-1-summary
+    kind: stall
+    note: 要点の一文だけで、読み手の状態が変わらない
