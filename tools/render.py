@@ -723,6 +723,14 @@ def r_statement(ctx):
             ctx.em('text')
         out += (f'<div data-role="body" style="{em}border-left:8px solid {GRAY_LINE};padding:16px 26px;font-size:28px;line-height:1.6">'
                 f'「{E(ctx.text(q or ""))}」{attr}</div>')
+    elif b.get('paragraphs'):          # 文書を見せる: 標題(任意)と、段落ごとに分けた本文
+        em = f'border:{EMB};padding:12px 22px;' if hl == 'text' else 'padding:12px 22px;border:1px solid ' + GRAY_LINE + ';'
+        if hl == 'text':
+            ctx.em('text')
+        ttl = (f'<div data-role="body" style="font-size:{POINT_BODY_FS}px;font-weight:bold;line-height:1.4;padding-bottom:10px;margin-bottom:12px;border-bottom:2px solid {GRAY_LINE}">'
+               f'{E(ctx.text(b["doc_title"], "data.doc_title"))}</div>') if b.get('doc_title') else ''
+        ps = ''.join(f'<div data-role="body" style="font-size:{BODY}px;line-height:1.55;margin-top:10px">{E(ctx.text(x, "data.paragraphs"))}</div>' for x in b['paragraphs'])
+        out += f'<div style="{em}display:block">{ttl}{ps}</div>'
     elif b.get('text') and not point:  # 要点を中身に描かないスライドでは、text を言い切る文として描く
         em = f'border:{EMB};padding:12px 22px;' if hl == 'text' else ''
         if hl == 'text':
