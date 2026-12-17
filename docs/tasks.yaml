@@ -997,14 +997,14 @@ tasks:
   role: machine
   skill: null
   command: 'python3 tools/check.py <資料のディレクトリ> --task check-chapters-machine --write'
-  inputs: [00-brief.md, 01-plan.yaml, 02-answers.yaml, 02-claims.yaml, 03-chapters.yaml, style.yaml, terms.yaml]
+  inputs: [00-brief.md, 01-plan.yaml, 02-answers.yaml, 02-claims.yaml, 03-chapters.yaml, decisions.md, style.yaml, terms.yaml]
   outputs: [checks/, status.yaml]
   sections: []
   references:
     - 'checks.md#検査の実行'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K03-01, K03-02, K03-03, K03-04, K03-05, K03-06, K03-10, K03-11, K03-12, K03-13, K03-14, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19]
+  checks: [K03-01, K03-02, K03-03, K03-04, K03-05, K03-06, K03-10, K03-11, K03-12, K03-13, K03-14, K03-16, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19]
   next: [inspect-chapters, build-toc-deck]
 
 - id: inspect-chapters
@@ -1026,7 +1026,7 @@ tasks:
     - 'rework.md#検査と記録を守る'
     - 'checks.md#意味の検査'
     - 'checks.md#題と要点の通読'
-  checks: [K03-07, K03-08, K03-09, K03-15, K03-16, K03-17, K03-18, K03-19, K03-20]
+  checks: [K03-07, K03-08, K03-09, K03-15, K03-17, K03-18, K03-19, K03-20]
   next: [approve-chapters]
 
 - id: build-toc-deck
@@ -1245,7 +1245,7 @@ tasks:
     - 'checks.md#検査の実行'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K05-01, K05-02, K05-03, K05-04, K05-06, K05-07, K05-08, K05-09, K05-10, K05-11]
+  checks: [K05-01, K05-02, K05-03, K05-04, K05-05, K05-06, K05-07, K05-08, K05-09, K05-10, K05-11]
   next: [inspect-proof, restore-point-from-proof, build-placeholder-deck]
 
 - id: inspect-proof
@@ -1435,14 +1435,14 @@ tasks:
   role: machine
   skill: null
   command: 'python3 tools/render.py <資料のディレクトリ> --samples ; python3 tools/check.py <資料のディレクトリ> --task build-samples --write'
-  inputs: [06-samples/, 06-patterns.yaml, style.yaml]
+  inputs: [03-chapters.yaml, 04-storyline.yaml, 06-samples/, 06-patterns.yaml, style.yaml]
   outputs: [build/]
   sections:
     - 'stages/06-patterns.md#6. 型の見本をビルドする'
   references:
     - 'rendering.md#描画の実装の条件'
     - 'visual-grammar.md#D: 知覚の限界'
-  checks: [K06-11]
+  checks: [K06-11, K06-15]
   next: [propose-term-merges]
 
 - id: propose-term-merges
@@ -1468,14 +1468,14 @@ tasks:
   role: machine
   skill: null
   command: 'python3 tools/check.py <資料のディレクトリ> --task check-patterns-machine --write'
-  inputs: [05-proof.yaml, 06-patterns.yaml, 06-samples/, style.yaml, terms.yaml]
+  inputs: [03-chapters.yaml, 04-storyline.yaml, 05-proof.yaml, 06-patterns.yaml, 06-samples/, style.yaml, terms.yaml]
   outputs: [checks/, status.yaml]
   sections: []
   references:
     - 'checks.md#検査の実行'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K06-01, K06-02, K06-03, K06-04, K06-05, K06-06, K06-07, K06-08, K06-09, K06-10, K06-11, K06-17, K06-18, K06-19]
+  checks: [K06-01, K06-02, K06-03, K06-04, K06-05, K06-06, K06-07, K06-08, K06-09, K06-10, K06-11, K06-15, K06-17, K06-18, K06-19]
   next: [read-relations-from-sample, inspect-samples]
 
 - id: read-relations-from-sample
@@ -1541,7 +1541,7 @@ tasks:
     - 'rework.md#検査と記録を守る'
     - 'visual-grammar.md#E: 注目'
     - 'visual-grammar.md#G: 飾り'
-  checks: [K06-13, K06-14, K06-15]
+  checks: [K06-13, K06-14]
   next: [approve-samples, approve-terms]
 
 - id: approve-samples
@@ -1743,7 +1743,7 @@ tasks:
     - 'checks.md#検査の実行'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-10, K07-11, K07-12, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19]
+  checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-10, K07-11, K07-12, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-29, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19]
   next: [inspect-chapter, read-back-slides, build-chapter, inspect-unsupported-sentences]
 
 - id: inspect-chapter

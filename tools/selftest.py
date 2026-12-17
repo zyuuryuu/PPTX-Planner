@@ -36,6 +36,7 @@ BREAKS = HERE / "fixtures" / "breaks.yaml"
 RENDER_CASES = {
     "K06-06": "型の対応表に、描画の実装が描けない型(histogram)を置く",
     "K06-11": "資料の表現規約で、色相の上限を1にし、円グラフの2つの項目に別の色相を割り当てる",
+    "K06-15": "見本を描いた実物で、中身の下に描いた要点を題の直下の要点に変え、1枚に要点の文をもう1度書き足す",
     "K07-40": "描いた後の描画上の診断から、1枚の色の項目(文字と背景の色の差、隣り合う色の差、色相の数)を消す",
     "K07-41": "題が1行に収まらない、要点が2行を超える、先のない参照がある、を第1章に入れて描く",
     "K08-04": "付録のスライド仕様を消して描き、付録を仮置きか骨組みで描かせる",
@@ -175,7 +176,7 @@ def failed(deck, cid, *args):
 
 
 def test_render(t):
-    """描画の道具と、描画の結果を読む検査(K06-06、K06-11、K07-40、K07-41、K08-04)。壊した版で確かめた検査のIDを返す。"""
+    """描画の道具と、描画の結果を読む検査(K06-06、K06-11、K06-15、K07-40、K07-41、K08-04)。壊した版で確かめた検査のIDを返す。"""
     covered = set()
 
     def broken(cid, rows, cond):
@@ -207,7 +208,7 @@ def test_render(t):
         t.expect(pages == doc["count"], "PDF のページの数が、スライドの数と合う", f"{pages}ページ、{doc['count']}枚")
     except ImportError:
         pass
-    for cid in ("K06-06", "K06-11", "K07-40", "K07-41", "K08-04"):
+    for cid in ("K06-06", "K06-11", "K06-15", "K07-40", "K07-41", "K08-04"):
         t.expect(not failed(MINI, cid), f"{cid} が見本の描画の結果で合格になる")
     for level, n in (("toc", 3), ("skeleton", 20), ("placeholder", 20)):
         out = _BUILD["tmp"] / level
@@ -233,6 +234,19 @@ def test_render(t):
            and all(m in rows[0]["reason"] for m in ("text-contrast", "adjacent-contrast", "hue-count")))
     path.write_text(saved, encoding="utf-8")
     t.expect(not failed(deck, "K07-40"), "描画上の診断に色の項目があれば、K07-40 が合格になる")
+    # 見本を描いた実物で、要点を決めた位置と違う位置に描き、要点の文を2回出す
+    spath = deck / "build" / "samples" / "deck.html"
+    ssaved = spath.read_text(encoding="utf-8")
+    moved = ssaved.replace('<div class="point below" data-role="point">', '<div class="point" data-role="point">')
+    point = "問い合わせの件数は、2024年度の月平均3,000件から2025年度の4,200件に増えた"
+    at = moved.index('<div class="slide" data-sid="ch2-s1"')
+    moved = moved[:at] + moved[at:].replace('data-role="title">', f'data-role="title">{point}', 1)
+    spath.write_text(moved, encoding="utf-8")
+    rows = failed(deck, "K06-15")
+    broken("K06-15", rows, {r["item"] for r in rows} == {"ch1-s3", "ch1-s4", "ch1-s6", "ch2-s1"}
+           and "決めた位置(below-body)でない" in next(r["reason"] for r in rows if r["item"] == "ch1-s4"))
+    spath.write_text(ssaved, encoding="utf-8")
+    t.expect(not failed(deck, "K06-15"), "見本の要点が決めた位置に1回だけあれば、K06-15 が合格になる")
     apply_edits(deck, [{"file": "07-slides/ch2.yaml", "old": "highlight: after", "new": "highlight: before"}])
     rows = failed(deck, "K07-41")
     t.expect(rows and "古い" in rows[0]["reason"], "描いた後にスライド仕様が変わると、K07-41 が不合格になる")

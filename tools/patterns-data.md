@@ -322,6 +322,7 @@ body:
 |---|---|---|
 | `K06-06` | `build/samples/diagnostics.json` の `patterns` | 表現の対応表の型が、描ける型の一覧にない |
 | `K06-11` | `build/samples/diagnostics.json` | 見本のスライドに、エラーの診断がある |
+| `K06-15` | `build/samples/deck.html`(新しさは `build/samples/diagnostics.json`) | 要点を描いた位置が、資料の表現規約の `point_position` から決まる位置と違う。要点が2か所以上に描かれている。要点の文が1枚の中に2回以上出ている。要点のないスライドに要点がある |
 | `K07-18` | `build/diagnostics.json` の `annotations` | 注釈つきの画像のスライドで、印か説明の四角が、その番号の指す範囲(`target`)に重なる(面積が0より大きい。辺が接するだけなら重ならないとする)。`annotations` がない。ほかの範囲との重なりは見ない |
 | `K07-40` | `build/diagnostics.json` | 章のスライドに、3つの測定の値がない |
 | `K07-41` | `build/diagnostics.json` | 章のスライド(章扉とまとめを含む)に、`overflow`、`title-lines`、`point-lines`、`overlap`、`unrendered`、`font-too-small` の診断がある |

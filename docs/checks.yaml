@@ -583,7 +583,7 @@ checks:
   stage: 3
   target: "章構成: `order.conclusion`"
   check: "`order.conclusion` が、ブリーフの読み手の立場と上の表に合う。合わない場合は、理由が設計の判断の記録にある"
-  judge: inspector
+  judge: machine
   defined_in: stages/03-chapters.md#1-結論の位置を決める
 
 - id: K03-17
@@ -867,7 +867,8 @@ checks:
   stage: 5
   target: "立証の設計: `real`"
   check: "`real` の申告が正しい。図が実在のものを写しているのに、false としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が画像の素材を写すスライドを見て、検査セッションがほかのスライドを見る"
   critical: true
 
 - id: K05-06
@@ -1063,7 +1064,7 @@ checks:
   group: "見本"
   target: "型の見本: 要点の位置"
   check: "見本で、要点が決めた位置にある。同じ文が、1枚の中に2回出ていない"
-  judge: inspector
+  judge: machine
 
 - id: K06-16
   stage: 6
@@ -1324,7 +1325,8 @@ checks:
   group: "文"
   target: "語彙表: `defined_in`、`no_definition`"
   check: "`defined_in` が示すスライドが、その語を実際に説明している。定義が要らない理由が、ブリーフの読み手の水準に合っている"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が語の有無を見て、検査セッションが説明の中身と理由を見る"
   defined_in: terms.md
 
 - id: K07-30

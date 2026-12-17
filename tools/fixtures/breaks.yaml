@@ -304,6 +304,12 @@ cases:
     old: |2
           slides_reason: 原因は件数と内容の2点で示せるため、少なく充てる
     new: ''
+- check: K03-16
+  how: 読み手の立場を反対にし、結論を先に述べる並びのままにする。設計の判断の記録に理由を書かない
+  edits:
+  - file: 00-brief.md
+    old: '- 立場: 中立'
+    new: '- 立場: 反対'
 - check: K04-01
   how: スライドの題を消す
   edits:
@@ -462,6 +468,18 @@ cases:
   - file: 05-proof.yaml
     old: 'scenario: S-expense-apply'
     new: 'scenario: S-nothing'
+- check: K05-05
+  how: 画像の素材の上に描くスライドの real を false にする
+  edits:
+  - file: 05-proof.yaml
+    old: |2-
+        real: true
+        view:
+          scenario: S-expense-apply
+    new: |2-
+        real: false
+        view:
+          scenario: S-expense-apply
 - check: K05-07
   how: focus を空にする
   edits:
@@ -578,6 +596,12 @@ cases:
   - file: 07-slides/ch2.yaml
     old: 'sources: [F013]'
     new: 'sources: []'
+- check: K07-05
+  how: 否定する事実を、sources に残したまま、中身で参照しない
+  edits:
+  - file: 07-slides/ch2.yaml
+    old: '      value: F013'
+    new: '      value: F003'
 - check: K07-06
   how: view にない要素を中身に書く
   edits:
@@ -626,6 +650,13 @@ cases:
   - file: 07-slides/ch1.yaml
     old: 数え方は「{ch1-s2}」に示す
     new: 数え方は「{ch9-s9}」に示す
+- check: K07-29
+  how: 語を定義するスライドから、その語を述べる説明の文を消す
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: |2
+        text: 応答できなかった着信の割合は、代表番号への着信のうち、担当者が応答しなかった着信の割合である
+    new: ''
 - check: K07-34
   how: 型の定義にない型を使う
   edits:
