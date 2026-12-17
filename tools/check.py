@@ -1685,16 +1685,10 @@ def k04_16(d, r):
 
 
 def story_points(d):
-    """ストーリーラインの要点を (スライドのID, 要点の文, 根拠の事実の集合) で返す。節や章の要点を引くスライドは、引いた要点を使う。"""
+    """ストーリーラインの要点を (スライドのID, 要点の文, 根拠の事実の集合) で返す。節の要点を引くスライドは、引いた要点を使う。"""
     out = []
-    sections = d.sections
-    chapters = {c.get("id"): c for c in d.chapters}
     for s in d.story:
-        p = s.get("point")
-        if not isinstance(p, str):
-            src = sections.get(s.get("section"), (None, {}))[1] if s.get("point_from") == "section" else \
-                chapters.get(s.get("chapter"), {}) if s.get("point_from") == "chapter" else {}
-            p = src.get("point")
+        p, _ = story_point(d, s)
         if isinstance(p, str) and p.strip():
             out.append((s.get("id"), p, set(as_list(s.get("evidence")))))
     return out
