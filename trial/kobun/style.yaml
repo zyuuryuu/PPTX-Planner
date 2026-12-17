@@ -11,14 +11,14 @@ limits:
   point_max_chars: 60              # 要点の字数の上限(2行に収まる字数)
   section_max_slides: 6            # 1節あたりの枚数の上限
   section_summary_min_slides: 4    # 節のまとめを置く境目の枚数
-  max_commas: 3                    # 1文の読点の数の上限
+  max_commas: 3                    # 一文の読点の数の上限
   max_kanji_run: 8                 # 漢字の連なりの字数の上限
   max_no_chain: 2                  # 「名詞+の」が続く回数の上限
-  sentence_max_chars:              # 1文の字数の上限。建議は50〜60字ほどで読みにくくないか意識するとする
+  sentence_max_chars:              # 一文の字数の上限。建議は50〜60字ほどで読みにくくないか意識するとする
     default: 50                    # スライドの文は建議の目安の下の端に合わせる
     summary: 80
     notes: 60                      # 口頭の資料のノートは緩める(docs/writing.md)
-  max_same_word: 3                 # 1文の中で同じ語が現れる回数の上限
+  max_same_word: 3                 # 一文の中で同じ語が現れる回数の上限
 rules:
   # 個人の表現規約の初期値(docs/style-rules.md)
   - id: P001
