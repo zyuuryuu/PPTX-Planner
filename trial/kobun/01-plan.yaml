@@ -8,7 +8,7 @@
   evidence_type: 建議の本文(「基本的な考え方」の、公用文作成の条件)
   priority: low
   perspective: null
-  result: null
+  result: answered  # 建議と解説が条件を示す(F001〜F007)。重要度 low
 - id: Q2
   question: 見直しの手順を使う前に、受講者が知っておくべきことは何か
   parent: Q0
@@ -19,14 +19,14 @@
   evidence_type: 建議の本文(前書き、「基本的な考え方」の、公用文の分類と対象)
   priority: low
   perspective: null
-  result: null
+  result: answered  # 答えは「述べていない」。対象は府省庁の文書で、民間の組織には国の公用文が活用されることを意識するとだけ述べる(F008〜F012)
 - id: Q2.2
   question: 建議は、書く前に読み手と文書の目的をどう想定するよう求めているか。それは、書いた後に直すことと比べてどう位置付けられているか
   parent: Q2
   evidence_type: 建議の本文(「基本的な考え方」の、読み手とのコミュニケーション、目的や種類に応じた作成)
   priority: high
   perspective: null
-  result: null
+  result: answered  # 書く前に読み手と目的、分量を決める(F004、F013〜F020。一次情報は建議)。書いた後の見直しとは前後の段階として両方を求め、優劣は述べない(F020)
 - id: Q3
   question: 送る前の見直しの手順は何か
   parent: Q0
@@ -41,35 +41,35 @@
   evidence_type: 建議の本文と直し方の例(「Ⅲ 伝わる公用文のために」の標題・見出し、文書の構成)
   priority: high
   perspective: null
-  result: null
+  result: answered  # 標題、見出し、結論の位置の決まりと直し方の例(F021〜F031。一次情報は建議)
 - id: Q3.1.2
   question: 建議は、文について何を見てどう直すとしているか(一文の長さの目安、一文の論点の数、語順、主語と述語の関係、修飾の掛かり方など)
   parent: Q3.1
   evidence_type: 建議の本文と直し方の例(「Ⅲ 伝わる公用文のために」の文の書き方)
   priority: high
   perspective: null
-  result: null
+  result: answered  # 一文の長さの目安、論点の数、語順、主語と述語、修飾(F032〜F046。一次情報は建議)
 - id: Q3.1.3
   question: 建議は、読み手に通じない用語(専門用語、外来語、紛らわしい言葉)を、何を見てどう直すとしているか
   parent: Q3.1
   evidence_type: 建議の本文と言い換えの例(「Ⅱ 用語の使い方」の専門用語、外来語、紛らわしい言葉)
   priority: high
   perspective: null
-  result: null
+  result: answered  # 専門用語、外来語、略語、曖昧な言葉の直し方と例(F047〜F058。一次情報は建議)
 - id: Q3.1.4
   question: 社内文書で迷いやすい数字と括弧の書き方について、建議は何を定めているか
   parent: Q3.1
   evidence_type: 建議の本文と例(「Ⅰ 表記の原則」の数字の使い方、符号の使い方)
   priority: low
   perspective: null
-  result: null
+  result: answered  # 数字と括弧の決まり(F059〜F069)。重要度 low
 - id: Q3.2
   question: 見直す対象を、どの順に見ればよいか。建議に順序を決める根拠となる記述はあるか
   parent: Q3
   evidence_type: 建議の本文と解説(文書の構成、見直しについての記述)
   priority: high
   perspective: null
-  result: null
+  result: not-found  # 見直す対象の順序を決める記述は建議にも解説にもない。あるのは、書く前に決め、書いた後に見直して削ることと、点検の必要だけ(F019、F020、F072)
 - id: Q4
   question: 受講者はどこで誤りやすいか
   parent: Q0
@@ -80,11 +80,11 @@
   evidence_type: 依頼者の証言(受講者の文書を読んだ経験。実際の文面は使わない)
   priority: high
   perspective: 受講者が陥りやすい誤り
-  result: null
+  result: answered  # 依頼者自身の経験の証言(F073〜F075。一次情報1つ)。依頼者の確認(verified)は未了で、質問の例への同意を含む
 - id: Q4.2
   question: 文を直すときに起きやすい誤り(文を分けて主語や接続が落ちる、言い換えで意味が変わるなど)について、建議は注意を挙げているか
   parent: Q4
   evidence_type: 建議の本文と解説の注意書き
   priority: low
   perspective: 受講者が陥りやすい誤り
-  result: null
+  result: partial  # 言い換えで正確さや意味を損なう注意はある(F070〜F072)。文を分けて主語や接続が落ちることへの明示の注意はなく、例(F036)から読み取れるだけ
