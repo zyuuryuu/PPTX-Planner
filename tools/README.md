@@ -270,7 +270,7 @@ python3 tools/selftest.py --list                   壊し方の一覧を出す
 - `status.py` の4つの命令が、決まりの通りに書き、拒む。
 - `render.py` と `build.py` が、見本を描画上の診断(エラー)なしで描く。自動で作るスライドの枚数、題と要点が1か所ずつであること、内部のIDが出ていないこと、1つの HTML と PDF が出ることを確かめる。描画の結果を読む検査が、描いていない版、描いた後に変えた版、診断のある版で不合格になる。
 
-見本の検査は、一時の置き場に描いた結果で行う。見本のディレクトリには書かない。描画の確かめには、Node.js と Playwright の Chromium が要る。描画の結果を読む検査の壊し方は、描く手順が要るため、`fixtures/breaks.yaml` ではなく `selftest.py` の中に置いた。
+見本の検査は、一時の置き場に描いた結果で行う。見本のディレクトリには書かない。描画の確かめには、Node.js と Playwright の Chromium が要る。描画の結果を読む検査の壊し方は、描く手順が要るため、`fixtures/breaks.yaml` ではなく `selftest.py` の中(`RENDER_CASES` と `test_render`)に置いた。壊した版がある検査の数には、これも数える。`--list` にも出すが、`--break` では作れない。
 
 検査を足すときは、`check.py` に `@check("ID")` の関数を足し、未実装の表(`TODO`)から消し、`fixtures/breaks.yaml` に壊し方を足す。
 
