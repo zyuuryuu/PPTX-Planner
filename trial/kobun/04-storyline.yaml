@@ -1,5 +1,5 @@
 # スライドの題と要点の一覧(工程4 write-storyline)。入力は 00-brief.md、01-sources.yaml、02-answers.yaml、02-claims.yaml、03-chapters.yaml、style.yaml。
-# 枚数は本編29枚(ch1 2、ch2 3、ch3 2、ch4 12、ch5 4、ch6 6)と付録1枚。章構成の配分どおり。表紙、目次、章扉、要約、章と節のまとめは自動で作るため書かない。
+# 枚数は本編28枚(ch1 1、ch2 3、ch3 2、ch4 12、ch5 4、ch6 6)と付録1枚。章構成の配分以下(ch1 は配分2に対し1。D022)。表紙、目次、章扉、要約、章と節のまとめは自動で作るため書かない。
 # 依頼者の条件「直す前と後の例を本編で必ず見せる」(A2-2)は、ch4 の各節の最後のスライド(4枚)、ch5 の例2枚、ch6 の解答例3枚で満たす(D020)。
 # 直す前と後の例文は架空のもので、スライド仕様(工程7)で書く。例のスライドの出どころは、要点の出どころで書く(D020)。
 # 限定(qualifiers)は、限定の引き継ぎの決まりにより根拠の事実の文字列のまま写した。読み手向けの平易な文にするのはスライド仕様で行う(A3-3、D020)。
@@ -7,14 +7,7 @@
 # 検査の1回目(checks/inspect-storyline--all--1.yaml)を受けて直した(D021)。ch4 の例のスライドは節の要点を引かず、直した例が示すことを要点に書く(出どころは案)。
 
 # ---- ch1 研修の到達目標(導入)
-# 全体像(要点のないスライド)を先に置き、到達目標のスライドが章の要点を引く(D021)。
-- id: ch1-s1
-  chapter: ch1
-  section: ch1-1
-  title: 見るところとつまずきの全体像
-  point: null
-  role: detail
-  provenance: proposal
+# 全体像のスライド(ch1-s1)は除去の検査を2回通らず、外した。到達目標のスライドが章の要点を引く(D022)。
 - id: ch1-s2
   chapter: ch1
   section: ch1-1
@@ -252,9 +245,9 @@
 - id: ch5-s4
   chapter: ch5
   section: ch5-2
-  question: 文を短く分けるとき、意味を変えないための注意はあるのか
-  title: 文を分ける前と後の例
-  point: 文を分けるときの注意は、建議の例が「このうち、」を補っていることから読み取れる
+  question: 文を短く区切るとき、意味を変えないための注意はあるのか
+  title: 文を区切る前と後の例
+  point: 文を区切るときの注意は、建議の例が「このうち、」を補っていることから読み取れるだけである
   qualifiers: [例示]
   objection: {claim: C4, index: 0}
   provenance: cited
@@ -287,7 +280,7 @@
 - id: ch6-s4
   chapter: ch6
   section: ch6-1
-  title: 解答例で直した文書の組み立てと文
+  title: 解答例で直した文書の組み立てと文の区切り
   point: null
   role: detail
   provenance: proposal
