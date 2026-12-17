@@ -148,6 +148,14 @@ terms:
     definition: 研修の中の15分ほどで、受講者が架空の社内文書を直し、どこをなぜ直したかを答える時間
     defined_in: null
     no_definition: 定義するスライドは工程4で決める(演習の進め方のスライド)
+  - id: T-rephrase-check
+    term: 言い換えた後の点検
+    kind: noun
+    definition: 用語を言い換えた後に、元の意味を損なっていないかを確かめること。第5章で扱う
+    not: [T-fix]
+    note: 依頼者の指摘(A3-1)で、「直した後の点検」と揺れていた呼び方を1つに揃えた(D019)
+    defined_in: null
+    no_definition: 定義するスライドは工程4で決める
 banned:
   - term: 分かりやすい
     reason: 「読み手が一度で分かる」と混ぜない(依頼者の指定。R001、D004)
@@ -176,6 +184,9 @@ banned:
   - term: 推敲する
     reason: 直すと同じ動作を指しうる
     use: [T-fix]
+  - term: 直した後の点検
+    reason: 言い換えた後の点検と同じ対象を指す揺れ(A3-1、D019)。直す前と後の例の「直した後」は使ってよい
+    use: [T-rephrase-check]
   - term: 添削する
     reason: 直すと同じ動作を指しうるが、他人の文書を直す意味にも取れる
     use: [T-fix]
