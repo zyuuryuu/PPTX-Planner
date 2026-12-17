@@ -1,4 +1,4 @@
-# 凍結: 2026-12-17。依頼者が承認した(requests/A6-1.md)。この後は、語の登録の手順を経ない限り、語を足すことも変えることもできない。
+# 凍結: 2026-12-17。依頼者が承認した(requests/A6-1.md)。工程7で、未了だった13語の defined_in と no_definition を決め、文書の組み立ての定義から見出しを外した(D033)。この後は、語の登録の手順を経ない限り、語を足すことも変えることもできない。
 frozen: true
 # 語彙表(工程2 register-terms)。資料の表現規約 style.yaml の一部。
 # 語の拾い方: 抜き出しの道具(extract-terms)がないため、check.py の語彙の照合(KX-17)と同じ規則で抜き出した。
@@ -13,7 +13,7 @@ terms:
     definition: 読み手が、文書を読み返さずに、一度読むだけで意味を取れる
     note: 研修で覚えてもらう言い方。資料の最後まで変えない(R001、D004)
     defined_in: null
-    no_definition: 定義するスライドは工程3と工程4で決める
+    no_definition: 日常の言葉の組み合わせで、字のとおりの意味(読み返さずに、一度読むだけで意味が取れる)で使う。ブリーフの読み手(入社2〜5年目の社員)は説明なしに読める
   - id: T-reader
     term: 読み手
     kind: noun
@@ -59,8 +59,8 @@ terms:
     term: 建議
     kind: noun
     definition: 文化審議会の建議「公用文作成の考え方」(令和4年1月7日)と、付属の解説
-    defined_in: null
-    no_definition: 定義するスライドは工程3と工程4で決める。受講者は中身を知らない(P006)
+    defined_in: ch2-s1
+    no_definition: null
   - id: T-ministries
     term: 府省庁
     kind: noun
@@ -78,32 +78,32 @@ terms:
     kind: noun
     definition: 社内文書を送る前に見て直す、文書の組み立て、文、用語、表記のそれぞれ
     note: 依頼者の指摘(A2-1)で、「確認項目」「重点」と呼び方を1つに揃えた(D013)
-    defined_in: null
-    no_definition: 定義するスライドは工程3と工程4で決める
+    defined_in: ch1-s2
+    no_definition: null
   - id: T-structure
     term: 文書の組み立て
     kind: noun
-    definition: 見るところの1つ。標題、見出し、結論の位置
+    definition: 見るところの1つ。標題と、結論の位置
     defined_in: null
-    no_definition: 定義するスライドは工程3と工程4で決める
+    no_definition: 日常の言葉(文書をどう組み立てるか)で、読み手は説明なしに分かる。見るところとして見る中身(標題、結論の位置)は、第4章の ch4-s1、ch4-s2 で示す
   - id: T-sentence
     term: 文
     kind: noun
     definition: 句点で区切られる一続きの言葉。見るところの1つとして、文書の中の文の長さと論点の数を見る
     defined_in: null
-    no_definition: 定義するスライドは工程3と工程4で決める
+    no_definition: 読み手が日常で使う語である。見るところとして見る中身(一文の長さと論点の数)は、ch4-s4 の題が示す
   - id: T-terms
     term: 用語
     kind: noun
     definition: 文書に使う語のうち、専門用語、外来語、略語と、略語の元になった語。見るところの1つ
     defined_in: null
-    no_definition: 定義するスライドは工程3と工程4で決める
+    no_definition: 読み手が日常で使う語である。見るところとして見る中身(専門用語、略語)は、第4章の ch4-s7、ch4-s8 で示す
   - id: T-notation
     term: 表記
     kind: noun
     definition: 見るところの1つ。数字と括弧の書き方
     defined_in: null
-    no_definition: 定義するスライドは工程3と工程4で決める
+    no_definition: 読み手が日常で使う語である(書き表し方)。見るところとして見る中身(数字、括弧)は、第4章の ch4-s10、ch4-s11 で示す
   - id: T-jargon
     term: 専門用語
     kind: noun
@@ -130,8 +130,8 @@ terms:
     definition: 受講者の社内文書で、読み手が一度で分からなくなる原因として講師がよく見る書き方
     not: [T-checkpoint]
     note: 依頼者が「重点」と呼んだもの。見るところの別名ではなく、見るところの中で特に気を付ける書き方である(D013)
-    defined_in: null
-    no_definition: 定義するスライドは工程3と工程4で決める
+    defined_in: ch5-s1
+    no_definition: null
   - id: T-fix
     term: 直す
     kind: action
@@ -150,16 +150,16 @@ terms:
     term: 演習
     kind: noun
     definition: 研修の中の15分ほどで、受講者が架空の社内文書を直し、どこをなぜ直したかを答える時間
-    defined_in: null
-    no_definition: 定義するスライドは工程4で決める(演習の進め方のスライド)
+    defined_in: ch6-s1
+    no_definition: null
   - id: T-rephrase-check
     term: 言い換えた後の点検
     kind: noun
     definition: 用語を言い換えた後に、元の意味を損なっていないかを確かめること。第5章で扱う
     not: [T-fix]
     note: 依頼者の指摘(A3-1)で、「直した後の点検」と揺れていた呼び方を1つに揃えた(D019)
-    defined_in: null
-    no_definition: 定義するスライドは工程4で決める
+    defined_in: ch5-s3
+    no_definition: null
   - id: T-split
     term: 区切る
     kind: action
@@ -190,7 +190,7 @@ terms:
     not: [T-howto]
     note: 依頼者の判断(A6-1 の4。M03)で、直し方と使い分ける
     defined_in: null
-    no_definition: 定義するスライドは工程7で決める(ch2-s4 の表の列と、ch5-s4 の「決まりとして書いていない」)
+    no_definition: 読み手が日常で使う語である。建議の決まりの実物は、ch2-s4 の各問題の下と、第4章の各スライドで示す
   - id: T-howto
     term: 直し方
     kind: noun
@@ -198,15 +198,15 @@ terms:
     not: [T-rule]
     note: 依頼者の判断(A6-1 の4。M03)で、決まりと使い分ける
     defined_in: null
-    no_definition: 定義するスライドは工程7で決める(ch2-s4 の要点と章 ch4 の要点)
+    no_definition: 読み手が日常で使う語である。直し方の実物は、第4章の直す前と後の例で示す
   - id: T-commentary
     term: 解説
     kind: noun
     definition: 建議に付いている解説の部分
     not: [T-kengi]
     note: 候補 M07 の推奨。建議は全体を指し、解説の部分は解説と呼ぶ(A6-1 の5)
-    defined_in: null
-    no_definition: 定義するスライドは工程7で決める
+    defined_in: ch2-s2
+    no_definition: null
 banned:
   - term: 分かりやすい
     reason: 「読み手が一度で分かる」と混ぜない(依頼者の指定。R001、D004)

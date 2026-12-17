@@ -1,0 +1,413 @@
+# 工程7の受け入れの前の裁定(設計セッション)。読み手の役の通読 runs/all--1.yaml のエラーの候補35件を、1件ずつ裁く。
+# 置き場は工程の定義にない(rule-on-defects は工程8の作業で、工程7の通読の指摘の裁定の置き場がない)ため、ここに置いた。
+# 手順は rule-on-defects(重大度、混入した工程)、rule-on-restatements(K07-26)、decide-phrase-fix に従った。
+# 見比べたもの: 07-slides/、build/slides/ の描いた結果(文字)、03-chapters.yaml、04-storyline.yaml、05-examples.yaml、01-sources.yaml、terms.yaml。
+# ruling: fix(直す) / dismiss(退ける)。fixer: writer(執筆のセッション。指示は work/fixes-ch7.md の W 番号)、
+#   design(設計セッション。上流の承認済みの成果物を直すため、変えた箇所だけを依頼者に示して承認を取り直す)、
+#   tool(進行役。描画の道具)。
+# overlaps: 検査セッションの記録との重なり。IC = checks/inspect-chapter--all--1.yaml、
+#   US = checks/inspect-unsupported-sentences--all--1.yaml、RB = checks/compare-read-back--all--1.yaml。
+round: 1
+ruled_by: 設計セッション
+ruled_on: '2026-12-17'
+source: runs/all--1.yaml
+summary:
+  total: 35
+  fix: 25
+  dismiss: 10
+  fix_by: {writer: 10, design: 14, tool: 1}   # 直す25件の主な直し手。design の直しの後に執筆が写し直すものは design で数えた
+rulings:
+  - id: R7-01
+    slide: 02-marks
+    kind: undefined-term
+    ruling: fix
+    severity: 中
+    origin: 工程6(資料に共通の規則。出どころの印の説明)と描画の道具
+    fixer: tool
+    action: >-
+      印の説明の文言は tools/render.py に固定で書かれ、「案」の説明が「案」になっている。設計が文言を決める:
+      案 =「研修が出典の事実から組み立てた案」。この資料で使わない印(運用)は載せない。道具の直しを進行役に頼む。
+    overlaps: RB の observations(marks は比べていない)
+  - id: R7-02
+    slide: 04-ch1-s2
+    kind: undefined-term
+    ruling: dismiss
+    reason: >-
+      04 には「建議」の語がない(スライド仕様と描いた結果の両方で確かめた)。読み手の役は、目次(01)の章の名前から持ち越した。
+      目次と章扉(05)では名前として出るだけで、最初の中身のスライド ch2-s1(06)の要点が建議を説明する。語彙表の defined_in を ch2-s1 にした(D033)。
+    overlaps: なし
+  - id: R7-03
+    slide: 04-ch1-s2
+    kind: unanswered-question
+    ruling: fix
+    severity: 中
+    origin: 工程7(スライド仕様)
+    fixer: writer
+    action: 理由は付録 ap-s1 に置く設計(03-chapters.yaml の reason、D019)のまま。ch1-s2 と ch6-s6 の「見る順序は決めない」に、付録への参照を足す(W1、W20)
+    overlaps: なし
+  - id: R7-04
+    slide: 01-toc
+    kind: unkept-promise
+    ruling: fix
+    severity: 中
+    origin: 工程3(章構成。節 ch1-1 の題。工程4で第1章のスライドを1枚外したときに直していない)
+    fixer: design
+    action: 03-chapters.yaml の節 ch1-1 の題を「到達目標」にし、第1章の枚数を1枚に直す。依頼者に変えた箇所だけを示す
+    overlaps: なし
+  - id: R7-05
+    slide: 06-ch2-s1
+    kind: undefined-term
+    ruling: dismiss
+    reason: >-
+      「同 解説」は脚注の出典の名前で、本文の語ではない。次の 07(ch2-s2)の引用の説明「建議に付いている解説から抜き出した」が説明する。
+      読み手の役も 07 で解消している。語彙表の解説の defined_in を ch2-s2 にした(D033)。重大度は低で、直す手間に見合わない
+    overlaps: なし
+  - id: R7-06
+    slide: 08-ch2-s4
+    kind: premature-premise
+    ruling: fix
+    severity: 低
+    origin: 工程7(スライド仕様の text)
+    fixer: writer
+    action: >-
+      ch2-s4 は第4章の先出しとして依頼者が求めて足したスライドで(A5-2、D026)、決まりの実物は各問題の下に見えている。
+      配置を述べるだけの text「各問題の下に、建議が挙げる決まりを置いた」を、決まりの中身と直し方を第4章で扱うことを示す文に替える(W2)
+    overlaps: IC の K07-25 ch2-s4(text の削る検査)と同じ箇所。直しを1つにまとめる
+  - id: R7-07
+    slide: 10-ch2-summary
+    kind: conclusion-drift
+    ruling: fix
+    severity: 高
+    origin: 工程3(章 ch2 の要点と節 ch2-1 の要点)と工程4(ch2-s2 の要点)
+    fixer: design
+    action: >-
+      章のまとめの箇条書き(節の要点)に ch2-s4 の主張がなく、章の要点の「社内文書には研修が当てはめて使い」を本編の箇条書きが支えていない。
+      節 ch2-1 の要点が「挙げるだけ」と言い切るのも事実を越える(US、RB の ch2-s2)。章の要点を、第2章の問い(使ってよいか)に答え、出どころが案と分かる文にし、
+      節 ch2-1 の要点と ch2-s2 の要点から「だけ」「活用する側」を外す。R7-08 と合わせて1回で直す
+    overlaps: US の K07-13 ch2-s2、RB の K07-15 ch2-s2(「挙げるだけ」に裏付けがない)
+  - id: R7-08
+    slide: 10-ch2-summary
+    kind: unreadable-sentence
+    ruling: fix
+    severity: 中
+    origin: 工程3(章 ch2 の要点)
+    fixer: design
+    action: R7-07 の直しで、章の要点を1文1つの内容の主語のある文にする(R7-07 と同じ直し)
+    overlaps: なし
+  - id: R7-09
+    slide: 13-ch3-s2
+    kind: conclusion-drift
+    ruling: fix
+    severity: 中
+    origin: 工程7(ch3-s2 の text と notes)
+    fixer: writer
+    action: >-
+      基準がないことは探索の限界として依頼者が受け入れた(D011、D012)。直せたかは、数値ではなく見るところで確かめる、というつながりを画面に出す。
+      裏付けのない text「…数値や手順はない」を、次の章の見るところへつなぐ文に替え、notes の「判断の基準はないため」を消す(W5)。
+      演習が一度で分かるかを確かめない点は、D011 の限界の範囲として受け入れる
+    overlaps: US の K07-13 ch3-s2(notes)、RB の K07-15 ch3-s2(text)
+  - id: R7-10
+    slide: 13-ch3-s2
+    kind: unreadable-sentence
+    ruling: fix
+    severity: 中
+    origin: 工程3(章 ch3 の qualifiers の文言。素材台帳の限定の文字列をそのまま写した)
+    fixer: design
+    action: 限定の脚注の文言の直し(R7-17、R7-19、R7-24 と同じ直し方)。章構成の qualifiers を単独で読める句に言い換え、元の限定を not_copied に理由とともに置く(D018 と同じ扱い)
+    overlaps: なし
+  - id: R7-11
+    slide: 15-ch4-s1
+    kind: example-switch
+    ruling: dismiss
+    reason: >-
+      15 は建議の標題の例を引いたもので、出典の印が付き、中身(文化庁予算)から府省庁の文書と分かる。17 以降は「架空の例」と書いてあり、
+      入れ替わりは画面に示されている。ch4-s1 の例は承認済みの立証の設計(工程5)による
+    overlaps: なし
+  - id: R7-12
+    slide: 17-ch4-s3
+    kind: form-content-mismatch
+    ruling: fix
+    severity: 中
+    origin: 工程7(表の行の取り方)
+    fixer: writer
+    action: 段落を行にすると、直す前と後で同じ行の段落が対応しない。ch4-s6 と同じく、行を「直す前」「直した後」にし、段落の並びをセルの中で示す形に替える(W7)
+    overlaps: なし
+  - id: R7-13
+    slide: 18-ch4-s4
+    kind: repetition
+    ruling: dismiss
+    reason: 箇条書きは要点を2つの決まりに分け、2つ目に下位の項目(論点が変わるときは区切る、主語と述語の関係)で新しい情報を足している。IC の K07-25、K07-26 も ch4-s4 を挙げていない
+    overlaps: なし
+  - id: R7-14
+    slide: 18-ch4-s4
+    kind: unclear-focus
+    ruling: dismiss
+    reason: 強調は立証の設計の focus(論点をできるだけ一つにすること)どおりで、IC の K07-09 も合格。強調は1枚に1か所の規則(D028)で、見る箇所は強調が示している
+    overlaps: IC の K07-09 ch4-s4(合格)
+  - id: R7-15
+    slide: 18-ch4-s4
+    kind: undefined-term
+    ruling: dismiss
+    reason: 「論点」は語彙表の allowed にある一般の語で、ブリーフの読み手(入社2〜5年目の社員)が日常で使う。20(ch4-s6)の例で論点の実物(会場、昼食、資料、欠席の連絡)も示される
+    overlaps: なし
+  - id: R7-16
+    slide: 19-ch4-s5
+    kind: repetition
+    ruling: fix
+    severity: 低
+    origin: 工程7(中身の items)
+    fixer: writer
+    action: >-
+      K07-26 の判断は「残す」(統合は承認済みのストーリーラインの枚数と節の構成を変え、工程4に戻るため採らない)。
+      中身に新しい情報を足す: F034 が挙げる3つ目の区切り方(長い修飾語や修飾節を別の文に移す)を加え、notes の「どちらを使ってもよい」(F034 にない許可)を消す(W8)
+    overlaps: IC の K07-25 ch4-s5、K07-26 ch4-s5。US の observations(ch4-s5 の notes)
+  - id: R7-17
+    slide: 19-ch4-s5
+    kind: contradiction
+    ruling: fix
+    severity: 中
+    origin: 工程4(ch4-s5 の qualifiers の文言)と工程3(節 ch4-2、章 ch4 の qualifiers)
+    fixer: design
+    action: >-
+      限定「単に長い短いが問題になるわけではない」は、単独で読むと「一文を短くする」と食い違って読める。解説の文脈(長さだけでなく、論点の数や文の構造も見る)が
+      分かる句に言い換え、元の限定を not_copied に理由とともに置く(R7-10 と同じ直し方)
+    overlaps: なし
+  - id: R7-18
+    slide: 21-ch4-s7
+    kind: undefined-term
+    ruling: fix
+    severity: 中
+    origin: 工程1(素材台帳に例がない)
+    fixer: writer
+    action: >-
+      解説(22頁、Ⅱ－２ ウ)に「普及を図るべき用語」の例と説明があるが、素材台帳にない。執筆は書かずに調査依頼を出し(原則5)、
+      事実が台帳に入ってから、3つ目の項目に例の下位の項目を足す。それまで ch4-s7 は保留とする(W9)
+    overlaps: なし
+  - id: R7-19
+    slide: 22-ch4-s8
+    kind: unreadable-sentence
+    ruling: fix
+    severity: 中
+    origin: 工程4(ch4-s8 の qualifiers の文言)と工程3(節 ch4-3、章 ch4 の qualifiers)
+    fixer: design
+    action: '限定「文書中に繰り返し出てくる場合は」を、単独で読める句(例: 文書中に繰り返し出てくる略語は、最初に元の用語を示せば後は略語だけを使える)に言い換える(R7-10 と同じ直し方)。27 の脚注も同じ直しで消える'
+    overlaps: なし
+  - id: R7-20
+    slide: 23-ch4-s9
+    kind: form-content-mismatch
+    ruling: fix
+    severity: 中
+    origin: 工程5(例文 EX03)と工程7(表の行の取り方)
+    fixer: writer
+    action: 設計が EX03 を直した後(R7-21)、行ごとに直す前と直した後の文が対になる表にする。空のセルを置かない(W10)
+    overlaps: IC の observations(ch4-s9 の空欄)
+  - id: R7-21
+    slide: 23-ch4-s9
+    kind: contradiction
+    ruling: fix
+    severity: 高
+    origin: 工程5(例文 EX03。設計セッションが書いた)
+    fixer: design
+    action: >-
+      直した後が、直す前にない内容(受付番号が付く)を足し、「不要」を「HDが行う」に変えている。第5章の点検(元の意味を損なわない)に反する例は、資料の信頼を損なう。
+      05-examples.yaml の EX03 の直した後を、直す前と同じ内容だけを日常の言葉で言い直す文に直す。あわせて略語を半角(HD)にそろえる。執筆はその文を写す(W10)
+    overlaps: なし
+  - id: R7-22
+    slide: 24-ch4-s10
+    kind: repetition
+    ruling: fix
+    severity: 低
+    origin: 工程7(中身の items と notes)
+    fixer: writer
+    action: >-
+      K07-26 の判断は「残す」。中身に F061 の「全角・半角は、文書内で使い分けを統一する」を足して新しい情報にし、26(ch4-s12)の直しとつなぐ。
+      notes の「この二つを挙げる」(F061 は5つを挙げる。US の不合格)を直す(W11)
+    overlaps: IC の K07-25 ch4-s10、K07-26 ch4-s10。US の K07-13 ch4-s10
+  - id: R7-23
+    slide: 24-ch4-s10
+    kind: unclear-focus
+    ruling: dismiss
+    reason: >-
+      強調は立証の設計の focus(三桁ごとのコンマ)どおりで、IC の K07-09 も合格。「三十名ほど」を直さない理由は、39(ch6-s5)の text
+      「横書きでは概数に漢数字を使うため…」が述べ、24 の脚注の限定「概数は、漢数字を使う」とつながっている
+    overlaps: IC の K07-09 ch4-s10(合格)
+  - id: R7-24
+    slide: 27-ch4-summary
+    kind: unreadable-sentence
+    ruling: fix
+    severity: 中
+    origin: 工程3(章 ch4 の qualifiers)
+    fixer: design
+    action: >-
+      章のまとめの脚注は、章の qualifiers をそのまま並べる。本編に出ない「短い文書であれば必ずしも必要ではない」も章の qualifiers にある。
+      章 ch4 の qualifiers を、本編のスライドが写した限定だけにし、単独で読める句に言い換える(R7-10 と同じ直し方)
+    overlaps: なし
+  - id: R7-25
+    slide: 30-ch5-s2
+    kind: repetition
+    ruling: fix
+    severity: 低
+    origin: 工程7(ch5-s2 の text)
+    fixer: writer
+    action: >-
+      同じ3つを第2章で「問題」として先に見せたのは依頼者の求めによる(A5-2、A5-3、D026)。初めてのように見せないよう、ch5-s2 に
+      「{ch2-s4} で挙げた3つを、講師がよく見る順に並べた」旨の text を置く。K07-26 の判断は「残す」で、R7-26 の行を足して新しい情報にする(W14)
+    overlaps: IC の K07-26 ch5-s2
+  - id: R7-26
+    slide: 30-ch5-s2
+    kind: unanswered-question
+    ruling: fix
+    severity: 低
+    origin: 工程5(立証の設計の facts に F075 がない)
+    fixer: design
+    action: >-
+      4つ目の選択肢は「見出しや件名」で、講師は「あまり気にならない」と答えた(F075)。05-proof.yaml の ch5-s2 の facts に F075 を足す。
+      執筆はその後、表に4行目(あまり気にならない: 見出しや件名)を足し、F075 の限定を写す(W14)
+    overlaps: なし
+  - id: R7-27
+    slide: 31-ch5-s3
+    kind: meaning-shift
+    ruling: fix
+    severity: 中
+    origin: 工程4(ch5-s3 の qualifiers)と工程3(節 ch5-2 の題と要点)
+    fixer: design
+    action: >-
+      言い換えるの定義は「用語を、意味を変えずに別の語にする」(T-rephrase)。ch5-s3 の qualifiers に F071 の範囲(特有の用語や表現を言い換える際)を、
+      使わない語「分かりやすく」を避けて言い換えて写す。節 ch5-2 の要点を、言い換えの点検と文を区切るときの補いの2つに分けて述べる文に直す
+    overlaps: IC の K07-14 ch5-s3(限定「分かりやすく言い換える際にも」の範囲が落ちる)
+  - id: R7-28
+    slide: 32-ch5-s4
+    kind: unreadable-sentence
+    ruling: fix
+    severity: 中
+    origin: 工程4(ch5-s4 の要点)と工程3(節 ch5-2 の要点)
+    fixer: design
+    action: >-
+      要点を、注意の中身を言う文(区切った後の文が前の文の何を受けるかを補う。解説の例による)に直し、裏付けのない「決まりとして書いていない」「読み取れるだけ」を外す。
+      執筆はその要点を写し、notes の「建議は、区切るときの注意を決まりとして書いていない」を消す(W16)
+    overlaps: US の K07-13 ch5-s4、RB の K07-15 ch5-s4
+  - id: R7-29
+    slide: 37-ch6-s3
+    kind: contradiction
+    ruling: fix
+    severity: 高
+    origin: 工程5(例文 EX06。設計セッションが書いた)
+    fixer: design
+    action: >-
+      解答例が、元の文書にない「本館の大会議室には全員が入れます」を足している。第5章の点検に反する解答例は、演習の答え合わせを誤らせる。
+      05-examples.yaml の EX06 の直した後からこの文を消し、略語を半角(GM)にそろえる。執筆はその文を写す(W17)
+    overlaps: US の observations(ch6-s3)
+  - id: R7-30
+    slide: 39-ch6-s5
+    kind: synonym
+    ruling: fix
+    severity: 中
+    origin: 工程7(決まりの列の文)
+    fixer: writer
+    action: >-
+      決まりの列の「金額は半角数字にし」を、24 と同じ語で F061 の決まり(算用数字、三桁ごとのコンマ、全角・半角の統一)で書く。
+      半角を選ぶ理由(F063)は notes に置く(W19)
+    overlaps: RB の K07-15 ch6-s5。RB の主体の指摘(解説の記述を建議の決まりと読む)は退ける(下の dissent)
+  - id: R7-31
+    slide: 40-ch6-1-summary
+    kind: stall
+    ruling: dismiss
+    reason: >-
+      節のまとめは、5枚以上の節に置く資料の規則(style.yaml の section_summary_min_slides: 4)による。演習の5枚(ch6-s1〜s5)の後に、
+      演習で何をしたかに戻す役割がある。空白は要約の形(文だけ。D028)による
+    overlaps: なし
+  - id: R7-32
+    slide: 40-ch6-1-summary
+    kind: convention-change
+    ruling: dismiss
+    reason: 節のまとめが 6.1 だけにあるのは、境目の枚数に届く節が 6.1 だけだからで、規則は全ての節に同じに当てている。章のまとめと節のまとめは別の役割のスライドで、呼び方が違う
+    overlaps: なし
+  - id: R7-33
+    slide: 41-ch6-s6
+    kind: abandoned-framework
+    ruling: fix
+    severity: 中
+    origin: 工程3(節 ch6-2 の要点)と工程4、5(ch6-s6 の要点と立証の設計)
+    fixer: design
+    action: >-
+      第5章の「言い換えた後の点検」が、研修の後に毎回することに入っていない。節 ch6-2 の要点と章 ch6 の要点に入れ、ch6-s6 の立証の設計の show に
+      3つ目の項目として足す。執筆はその後、一覧に項目を足す(W20)
+    overlaps: なし
+  - id: R7-34
+    slide: 41-ch6-s6
+    kind: wordy-sentence
+    ruling: fix
+    severity: 低
+    origin: 工程3(節 ch6-2 の要点)
+    fixer: design
+    action: R7-33 で節の要点を直すときに、「を」の続きを避けて短くする(R7-33 と同じ直し)
+    overlaps: なし
+  - id: R7-35
+    slide: 42-ch6-summary
+    kind: repetition
+    ruling: dismiss
+    reason: >-
+      章のまとめは、章の要点と節の要点を並べる資料に共通の形(D028 の要約の形)で、第2、4、5章のまとめも同じ。章の要点が節の要点を合わせた文になるのは形による。
+      R7-33 で章 ch6 の要点を直すときに、節の要点の連結にならないよう書く
+    overlaps: なし
+
+# 検査セッションの不合格のうち、通読の指摘と重ならないものの扱い(執筆の直しは work/fixes-ch7.md に入れた)
+inspections_not_in_run:
+  - check: K07-09
+    item: ch4-s1
+    fixer: writer
+    note: '強調を、主題と文書の性格の2つの部分に当てる(W6)'
+  - check: K07-09
+    item: ch5-s1
+    fixer: none
+    note: '例外。3か所の番号の印は描けない(D027 で受け入れた型の不足)。描画の要望として進行役に上げ済み'
+  - check: K07-14
+    item: ap-s1
+    fixer: writer
+    note: '「要らない情報」を F020 の「必要性の低い情報」に戻す(W21)'
+  - check: K07-14
+    item: ch2-s4
+    fixer: writer
+    note: '限定「早めに」「留意する」を中身の文に写す(W3)。RB の K07-15 ch2-s4 と同じ箇所'
+  - check: K07-28
+    item: ch6-s2
+    fixer: none
+    note: '例外。演習の文書は印を付けずに見せる(ch6-s2 の notes)。statement を文書の代用に使う型の不足(D029)'
+  - check: K07-28
+    item: ch6-s4
+    fixer: writer
+    note: '行がどの見るところかを表に書く(W18)'
+  - check: K07-28
+    item: ch6-s5
+    fixer: writer
+    note: '同上(W19)'
+  - check: K07-29
+    item: 13語
+    fixer: design
+    note: '設計セッションが語彙表で直した(D033)。言い換えた後の点検は、ch5-s3 の文に語を出す直しが要る(W15)'
+  - check: K07-13
+    item: ch3-s1
+    fixer: writer
+    note: '建議の項目の引用を「主旨を明確に示す」に戻す(W4)。banned の主旨は ch3-s1 の引用を除く(M02)。RB の K07-15 ch3-s1 と同じ'
+  - check: K07-13
+    item: ch4-s11
+    fixer: writer
+    note: 'notes の裏付けのない一般化を消す(W12)'
+  - check: K07-13
+    item: ap-s1
+    fixer: writer
+    note: 'chain[0] の「示す順序は…だけ」を、解説が述べることだけの文にする(W21)。要点「建議は見る順序を示さない」は承認済みで、探索で見つからなかったこと(Q3.2 not-found、D011)による。異議として残す'
+  - check: K07-41
+    item: ch3-s2
+    fixer: design
+    note: '要点(章 ch3 の要点)が3行になる。R7-09 の直しの後に描いて残れば、章の要点を短くする'
+
+# 検査の指摘への異議(検査の側の誤検出と判断したもの)
+dissent:
+  - checks: [RB K07-15 ch5-s3, RB K07-15 ch6-s4, RB K07-15 ch6-s5(主体の部分), RB K07-15 ap-s1(主体の部分)]
+    reason: >-
+      「主体が解説で、建議ではない」とする指摘。凍結した語彙表で、建議は本文と付属の解説の全体を指す(T-kengi、候補 M07 の依頼者の判断 A6-1 の5)。
+      解説の記述を「建議は…」と書くのは語の定義どおりで、主体の取り違えではない。検査セッションに語彙表の定義を渡していなかったことが原因の可能性がある
+  - checks: [US K07-13 ap-s1(要点), RB K07-15 ap-s1(要点)]
+    reason: 要点「建議は見る順序を示さない」は、探索で順序の根拠が見つからなかったこと(Q3.2 not-found)を依頼者が限界として受け入れた結果(D011)。ないことを支える事実は台帳に置けない
+
