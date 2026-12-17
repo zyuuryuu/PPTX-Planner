@@ -1,0 +1,124 @@
+# 再検査(2回目)。前回の不合格と、読み戻しの不一致だけを検査した
+task: inspect-chapter
+target: 07-slides/(ch1〜ch6、appendix)。前回不合格の項目だけ
+commit: sha256:aa089c3309b2(gitなし。07-slides/ の全ファイルの連結)
+round: 2
+model: claude-sonnet-5-5
+results:
+- check: K07-09
+  item: ch4-s1
+  verdict: pass
+  quote: 'highlight: 標題の部分(root。children は「主題: …」と「文書の性格: （報告）」)。立証設計の focus「標題が主題と文書の性格の2つの部分からなること」'
+- check: K07-09
+  item: ch5-s1
+  verdict: fail
+  quote: 'highlight: caveat(つまずきは、長い一文、最後に出る結論、ほかの部署に通じない略語)'
+  reason: 前回の指摘が残る。立証設計の focus は「1つの文書に3つのつまずきが同時に現れること」で、強調は本文の3か所ではなく下の注記に付く。直していない(work/fixes-ch7.md は直さないとする)。D034、D035 に例外の記載がない。fixes-ch7.md と rulings-ch7.yaml は D027 の型の不足を理由に例外とするが、例外を認めるのは検査の側ではないため、裁定者の記録を待つ
+- check: K07-14
+  item: ap-s1
+  verdict: pass
+  quote: 'chain[0]: 解説は、分量を決めてから書き始め、必要性の低い情報は分量を調整する段階で削るとする(F020「必要性の低い情報は分量を調整する段階で削る」)'
+- check: K07-14
+  item: ch2-s4
+  verdict: pass
+  quote: 'sub: [一文を短くするよう留意する] / [結論は早めに示す] / [略語は元になった用語を示してから使う]。not_copied は「必要に応じて」だけ(中身は説明を添えることを述べない)'
+- check: K07-14
+  item: ch5-s3
+  verdict: pass
+  quote: 'qualifiers: 解説が点検を求めるのは、法令や公用文に特有の用語や表現を言い換える場合 / not_copied: 分かりやすく言い換える際にも(「分かりやすく」は使わない語 R001 のため写さず、範囲を言い換えて写した)'
+- check: K07-25
+  item: ch2-s4
+  verdict: pass
+  quote: 'text: 決まりの中身と直し方は、後の章で例とともに扱う(表の配置を述べる文は消えた。後の章への参照は新しい情報)'
+- check: K07-25
+  item: ch4-s5
+  verdict: pass
+  quote: 'items: [句点を打つ, 接続詞を使う, 長い修飾語や修飾節を別の文に移す](3つ目は要点にない F034 の区切り方)'
+- check: K07-25
+  item: ch4-s10
+  verdict: pass
+  quote: 'items: 全角・半角は、文書内で使い分けを統一する(要点にない F061 の決まり)'
+- check: K07-26
+  item: ch4-s5
+  verdict: pass
+  quote: items の3つ目「長い修飾語や修飾節を別の文に移す」が新しい情報を足す。判断は rulings-ch7.yaml(R7-16)に「残す」
+- check: K07-26
+  item: ch4-s10
+  verdict: pass
+  quote: items の3つ目「全角・半角は、文書内で使い分けを統一する」が新しい情報を足す。判断は rulings-ch7.yaml(R7-22)に「残す」
+- check: K07-26
+  item: ch5-s2
+  verdict: pass
+  quote: 'rows[3]: [あまり気にならない, 見出しや標題] と text「{ch2-s4}」で挙げた問題を、講師がよく見る順に並べた。判断は rulings-ch7.yaml(R7-26)に「残す」。「標題」は語彙表(依頼者 A6-1 の2)で「件名」に揃えた語'
+- check: K07-28
+  item: ch6-s2
+  verdict: fail
+  quote: 'type: statement(highlight なし)'
+  reason: 前回の指摘が残る。statement の implies は emphasized だが、中身に強調する要素がない。直していない(fixes-ch7.md は直さないとする)。D034、D035 に例外の記載がない。D029 は statement で文書を代用する影響を受け入れたと記すが、例外の認定は検査の側ではないため、裁定者の記録を待つ
+- check: K07-28
+  item: ch6-s4
+  verdict: pass
+  quote: 'rows: ''文書の組み立て: 標題'' / ''文書の組み立て: 結論の位置'' / ''文: 長い一文''(holds の grouped、軸「見るところ(文書の組み立て、文)」を行の列で示す)'
+- check: K07-28
+  item: ch6-s5
+  verdict: pass
+  quote: 'rows: ''用語: 略語'' / ''表記: 参加費の数字'' / ''表記: 括弧''(holds の grouped、軸「見るところ(用語、表記)」を行の列で示す)'
+- check: K07-29
+  item: T-understand-once
+  verdict: pass
+  quote: 'no_definition: 日常の言葉の組み合わせで、字のとおりの意味で使う。ブリーフの読み手(入社2〜5年目の社員)は説明なしに読める'
+- check: K07-29
+  item: T-kengi
+  verdict: pass
+  quote: 'defined_in: ch2-s1(point: 建議は、府省庁が作る文書の留意点を、政府内で活用されることを目指してまとめたものである / notes: 建議に付いている解説は…)'
+- check: K07-29
+  item: T-checkpoint
+  verdict: pass
+  quote: 'defined_in: ch1-s2(title: 送る前に見るところ、items: [文書の組み立て, 文, 用語, 表記])'
+- check: K07-29
+  item: T-structure
+  verdict: pass
+  quote: 'no_definition: 日常の言葉(文書をどう組み立てるか)で、読み手は説明なしに分かる。中身は ch4-s1、ch4-s2 で示す'
+- check: K07-29
+  item: T-sentence
+  verdict: pass
+  quote: 'no_definition: 読み手が日常で使う語である。中身は ch4-s4 の題が示す'
+- check: K07-29
+  item: T-terms
+  verdict: pass
+  quote: 'no_definition: 読み手が日常で使う語である。中身は ch4-s7、ch4-s8 で示す'
+- check: K07-29
+  item: T-notation
+  verdict: pass
+  quote: 'no_definition: 読み手が日常で使う語である(書き表し方)。中身は ch4-s10、ch4-s11 で示す'
+- check: K07-29
+  item: T-stumble
+  verdict: pass
+  quote: 'defined_in: ch5-s1(caveat: つまずきは、長い一文、最後に出る結論、ほかの部署に通じない略語)'
+- check: K07-29
+  item: T-exercise
+  verdict: pass
+  quote: 'defined_in: ch6-s1(steps: 文書を読む、直す、答える(どこを、なぜ直したか)、解答例と比べる)'
+- check: K07-29
+  item: T-rephrase-check
+  verdict: pass
+  quote: 'defined_in: ch5-s3(text: 言い換えた後の点検で確かめる内容は、下の項目のほかにもある)'
+- check: K07-29
+  item: T-rule
+  verdict: pass
+  quote: 'no_definition: 読み手が日常で使う語である。実物は ch2-s4 の各問題の下と第4章で示す'
+- check: K07-29
+  item: T-howto
+  verdict: pass
+  quote: 'no_definition: 読み手が日常で使う語である。実物は第4章の直す前と後の例で示す'
+- check: K07-29
+  item: T-commentary
+  verdict: pass
+  quote: 'defined_in: ch2-s2(attribution: 建議に付いている解説から抜き出した)'
+observations:
+- 前回不合格の項目と、直した箇所に依存する条件だけを検査した。重大な検査 K07-14 は、この2回目も同じ session の1回の判定で、別モデルでの2回目の判定は別途要る
+- ch5-s1 の K07-09 と ch6-s2 の K07-28 は、前回から変わらず不合格。fixes-ch7.md は「描けない型による例外(D027、D029)」として直さないとするが、D034、D035 には載っていない。例外を認めるかは裁定者の記録による
+- 'ch4-s5: 3つ目の項目(長い修飾語や修飾節を別の文に移す)は、立証設計 05-proof.yaml の show が挙げる2つ(句点、接続詞)の外にある。fixes-ch7.md の W8 の指示どおりで、K07-28 の holds は空のため不合格にしない'
+- 'ch5-s3: qualifiers が「分かりやすく言い換える際にも」を「法令や公用文に特有の用語や表現を言い換える場合」に言い換えている。理由は使わない語(R001)による。合格にした'
+- 'ch2-s4: notes の「件数は数えていない」は、F073 の「件数は示されていない」と異なる(前回の observations と同じ。W の指示になく、直っていない)'
+- ch4-s3(W7)、ch4-s7(W9、保留)、ch4-s9(W10)、ch5-s1(W13)、ch5-s4(W16)、ch6-s3(W17)の「設計の直しの後」の項目は、前回の不合格に含まれないため今回は検査していない
