@@ -294,6 +294,8 @@ python3 tools/selftest.py --list                   壊し方の一覧を出す
 
 ## render.py と build.py
 
+`render.py` と `build.py` は、設計と検査のための仮の描画である。描画の実装の方式は、まだ決めていない([ビルドと描画の実装](../docs/rendering.md))。
+
 ```
 python3 tools/render.py <資料のディレクトリ> [--pdf] [--chapter <章のID>] [--only <ID> ...] [--no-png] [--out <出力先>] [--show-ids]
 python3 tools/render.py <資料のディレクトリ> --samples
@@ -325,7 +327,7 @@ python3 tools/render.py --patterns
 
 次は実装していない。
 
-- PPTX の出力(工程9の最終の出力)。前の `build.py` が出していた確認用の PPTX もやめた。人に渡す形は PDF である。
+- PPTX の出力(工程9の最終の出力)。描画の実装の方式を決めるときに作る。確認用の資料は PDF と HTML で出し、PPTX は出さない。
 - 表紙と要約のスライド。章と節の現在地の表示。docs に定めがない([未検証の前提と未決定の事項](../docs/open-items.md))。
 - 人の手直しを守る仕組み(出力の要約値の記録と照合。[不合格と修正の手順](../docs/rework.md))。
 - 成果物の検査。描く前に `check.py` を実行する。描画の道具は、描けなかった内容を診断に出すが、成果物の合否は見ない。
