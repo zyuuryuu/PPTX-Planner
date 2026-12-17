@@ -287,3 +287,21 @@ calls:
   seconds: 323
   note: 直し1回目。check 2回(4,1)。章扉のはみ出しは描画の道具の限界で残る
   at: 16:12Z
+- stage: 3
+  task: inspect-chapters
+  role: inspector
+  kind: agent
+  tokens: 121084
+  tool_uses: 11
+  seconds: 153
+  note: 再検査。不合格2(K03-19 異議不成立、K03-20 新しい節)
+  at: 16:14Z
+- stage: 3
+  task: approve-chapters
+  role: requester
+  kind: agent
+  tokens: 61708
+  tool_uses: 9
+  seconds: 10
+  note: '直してほしい: 語の揺れ(直した後/言い換えた後)、(章の要点を引く)の表示'
+  at: 16:14Z
