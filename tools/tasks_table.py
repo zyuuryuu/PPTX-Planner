@@ -34,6 +34,8 @@ sections と references は「文書#見出し」の形で書く。見出しは�
     同じファイルに、項目だけを渡す書き方と、項目を除く書き方を混ぜていない。
     まるごとのファイルを渡す場合は、そう定めた箇所(検査のID、または「文書#見出し」)が restricted_by にある。
   - inputs の「00-brief.md#項目」の項目が、工程0のブリーフの項目にある。
+  - 全ての入力が、上流の作業の outputs にあるか、工程表の boundary の external_inputs にある。
+    全ての出力が、いずれかの作業の inputs にあるか、boundary の final_outputs にある。
 """
 import argparse
 import os
@@ -57,6 +59,7 @@ NO_SKILL = ("user", "machine")
 SKILL_NAME = re.compile(r"[a-z][a-z0-9]*(-[a-z0-9]+)*")
 REQUIRED = ("id", "stage", "name", "role", "skill", "inputs", "outputs", "sections", "references", "checks", "next")
 OPTIONAL = ("notes", "command", "restricted", "restricted_by", "start", "end")
+BOUNDARY = ("external_inputs", "final_outputs")
 LISTS = ("inputs", "outputs", "sections", "references", "checks", "next")
 PREAMBLE = "前文"
 BEGIN = re.compile(r"^<!-- tasks:begin(?: (.+?))? -->$")
@@ -166,9 +169,10 @@ class Docs:
 class Plan:
     """工程表。作業(tasks)、スキル(skills)、担当ごとの項目(roles)、成果物の書式の置き場(formats)を持つ。"""
 
-    def __init__(self, tasks, skills, roles, formats=None):
+    def __init__(self, tasks, skills, roles, formats=None, boundary=None):
         self.tasks, self.skills, self.roles = tasks, skills, roles
         self.formats = formats if isinstance(formats, dict) else {}
+        self.boundary = boundary if isinstance(boundary, dict) else {}
         self.by_id = {t.get("id"): t for t in tasks}
 
     def skill_for(self, role, stage):
@@ -209,7 +213,13 @@ def load_plan(path):
     formats = data.get("formats", {})
     if not isinstance(formats, dict):
         errors.append("formats が、成果物の名前から「文書#見出し」への対応でない")
-    return Plan(tasks, skills, roles, formats), errors
+    boundary = data.get("boundary", {})
+    if not isinstance(boundary, dict) or set(boundary) - set(BOUNDARY) or any(
+            not isinstance(boundary.get(k, []), list) or any(not isinstance(x, str) for x in boundary.get(k, []))
+            for k in BOUNDARY):
+        errors.append("boundary が、external_inputs と final_outputs の、文字列の一覧でない")
+        boundary = {}
+    return Plan(tasks, skills, roles, formats, boundary), errors
 
 
 def load(path):
@@ -326,6 +336,7 @@ def check(plan, docs, ledger):
         return errors
     errors += check_inputs(tasks, docs, ledger)
     errors += check_flow(tasks)
+    errors += check_dataflow(tasks, plan.boundary)
     for t in tasks:
         for key in ("sections", "references"):
             for ref in t[key]:
@@ -415,6 +426,66 @@ def check_flow(tasks):
             errors.append(f"{t['id']}: next が空である。終点なら end: true を書く")
         if t["next"] and t.get("end"):
             errors.append(f"{t['id']}: end: true なのに next がある")
+    return errors
+
+
+def artifact(entry):
+    """inputs と outputs の書き方から、成果物の名前(「#」の前)を返す。"""
+    return entry.partition("#")[0]
+
+
+def upstream(tasks):
+    """作業ごとに、next をさかのぼって届く作業の id の集合を返す。"""
+    before = {t["id"]: set() for t in tasks}
+    for t in tasks:
+        for target in t["next"]:
+            if target in before:
+                before[target].add(t["id"])
+    found = {}
+    for tid in before:
+        seen, stack = set(), list(before[tid])
+        while stack:
+            x = stack.pop()
+            if x not in seen:
+                seen.add(x)
+                stack.extend(before[x])
+        found[tid] = seen
+    return found
+
+
+def check_dataflow(tasks, boundary):
+    """inputs と outputs のつながりを確かめる。
+
+    - 全ての入力が、その作業より上流(next をさかのぼって届く作業)の outputs にあるか、boundary の external_inputs にある。
+    - 全ての出力が、いずれかの作業の inputs にあるか、boundary の final_outputs にある。
+    - boundary に挙げたものが、実際に作業の inputs、outputs にある。作業が作るものを external_inputs に挙げていない。
+    """
+    errors = []
+    external = set(boundary.get("external_inputs", []))
+    final = set(boundary.get("final_outputs", []))
+    made = {artifact(o): t["id"] for t in tasks for o in t["outputs"]}
+    read = {artifact(i) for t in tasks for i in t["inputs"]}
+    ups = upstream(tasks)
+    by_id = {t["id"]: t for t in tasks}
+    for t in tasks:
+        before = {artifact(o) for u in ups[t["id"]] for o in by_id[u]["outputs"]}
+        for entry in dict.fromkeys(artifact(i) for i in t["inputs"]):
+            if entry in external:
+                continue
+            if entry not in made:
+                errors.append(f"{t['id']}: inputs の {entry}: どの作業の outputs にもない。工程の外から来るなら、boundary の external_inputs に書く")
+            elif entry not in before and entry not in {artifact(o) for o in t["outputs"]}:
+                errors.append(f"{t['id']}: inputs の {entry}: 上流の作業が作らない(作るのは {made[entry]})")
+    for entry, tid in made.items():
+        if entry not in read and entry not in final:
+            errors.append(f"{tid}: outputs の {entry}: どの作業も読まない。工程の外へ出すなら、boundary の final_outputs に書く")
+    for entry in sorted(external):
+        if entry not in read:
+            errors.append(f"boundary の external_inputs の {entry}: どの作業の inputs にもない")
+        if entry in made:
+            errors.append(f"boundary の external_inputs の {entry}: 作業 {made[entry]} が作る")
+    for entry in sorted(final - set(made)):
+        errors.append(f"boundary の final_outputs の {entry}: どの作業の outputs にもない")
     return errors
 
 
