@@ -2190,27 +2190,30 @@ def render_cover(deck, i, ch, page, detail):
     body = (f'<div class="cover"><div data-role="body" style="font-size:26px;color:{TEXT3}">第{i}章</div>'
             f'<div class="title" data-role="title">{E(ch.get("title") or "(題なし)")}</div>')
     if q:
-        body += (f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:{30 if detail else 52}px">この章で答える問い</div>'
+        body += (f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:{(16 if len(ch.get("sections") or []) >= 4 else 30) if detail else 52}px">この章で答える問い</div>'
                  f'<div data-role="body" style="font-size:30px;line-height:1.45;margin-top:4px">{E(q)}</div>')
     foot = []
     if detail:
         quals = list(ch.get('qualifiers') or [])
         if ch.get('point'):
-            body += (f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:20px">章の要点</div>'
+            body += (f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:{10 if len(ch.get("sections") or []) >= 4 else 20}px">章の要点</div>'
                      f'<div class="point" data-role="point" style="margin-top:4px">{E(ch["point"])}</div>')
             ctx.point = ch['point']
         else:
             ctx.diag('unrendered', '章の要点がない', 'error', 'point')
         secs = [s for s in ch.get('sections') or [] if isinstance(s, dict)]
         if secs:
-            body += f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:20px">節の題と要点</div>'
+            body += f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:{10 if len(secs) >= 4 else 20}px">節の題と要点</div>'
         for j, sec in enumerate(secs, 1):
             p, sq = deck.section_point(sec.get('id'))
             same = sec.get('point_from') == 'chapter' or p == ch.get('point')
             quals = union(quals, [] if same else sq)
-            ptxt = '(章の要点を引く)' if same else (p or '(要点なし)')
-            body += (f'<div data-role="body" style="font-size:{BODY}px;line-height:1.45;margin-top:8px;display:flex;gap:18px">'
-                     f'<span style="flex:none;color:{TEXT3}">{i}.{j}</span><span><b>{E(sec.get("title", ""))}</b><br>{E(ptxt)}</span></div>')
+            # 章の要点を引く節は、要点を上に載せているので、題だけを出す(依頼者に内部の札を見せない)
+            ptxt = '' if same else (p or '(要点なし)')
+            fs, gap = (BODY, 2) if len(secs) >= 4 else (BODY, 8)
+            body += (f'<div data-role="body" style="font-size:{fs}px;line-height:1.4;margin-top:{gap}px;display:flex;gap:18px">'
+                     f'<span style="flex:none;color:{TEXT3}">{i}.{j}</span><span><b>{E(sec.get("title", ""))}</b>'
+                     + (f'<br>{E(ptxt)}' if ptxt else '') + '</span></div>')
         foot = qual_foot(deck, ctx, quals)
     body += '</div>'
     frag = frame(sid, '', body, foot=foot, page=page, cover=True, mid=not detail)
