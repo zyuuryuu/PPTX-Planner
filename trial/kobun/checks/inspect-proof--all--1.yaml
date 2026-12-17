@@ -1,0 +1,533 @@
+# 検査セッションによる工程5の検査(1回目)。対象は 05-proof.yaml(入力: 01-sources.yaml、04-storyline.yaml、03-chapters.yaml、05-examples.yaml(D023))。
+# 仕組みの定義 01-model.yaml は作っていない(D006)ため、読んでいない。
+# 判定した条件: K05-05、K05-12、K05-13、K05-14は全29枚。K05-15は軸(axis)を持つ9枚(ch1-s2、ch3-s1、ch4-s1、ch4-s5、ch4-s7、ch5-s3、ch6-s4、ch6-s5、ch6-s6)。軸が null のスライドには当てない。
+# K05-05 は重大な検査である。これは1回目(claude-sonnet-5-5)の判定で、別のモデルによる2回目は別のセッションが行う。
+# K05-05: 全スライドが、素材台帳の quote の抜き出し、架空の例文、書き手の整理を示す図のいずれかで、実在の仕組み、業務、組織、画面を写さない。real を書かない(false)のは、D006、D023、docs/model.md と合う。
+# K05-16(要点の復元)は別の作業(restore-point-from-proof)で、K05-17 はユーザーの判定で、ここでは書かない。
+# 対象を点検しただけで、書き換えていない。直し方は書かない。
+task: inspect-proof
+target: 05-proof.yaml
+commit: c8e8eaa
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K05-05
+  item: ch1-s2
+  verdict: pass
+  quote: 'show: 到達目標の1文と、その中で見る4つの見るところ(文書の組み立て、文、用語、表記)を、番号を'
+- check: K05-05
+  item: ch2-s1
+  verdict: pass
+  quote: 'show: 建議の前書きの文の抜き出し。「各府省庁等が作成する」と「政府内で活用されることを目指して」'
+- check: K05-05
+  item: ch2-s2
+  verdict: pass
+  quote: 'show: 解説の文の抜き出し。「民間の組織等によって」「書き直されることも多い」に印を付ける'
+- check: K05-05
+  item: ch2-s3
+  verdict: pass
+  quote: 'show: 書き始める前と書く段の2段を左から右に置き、書き始める前の段に、整理すること(何を、どんな'
+- check: K05-05
+  item: ch3-s1
+  verdict: pass
+  quote: 'show: 建議が「分かりやすく書く」として挙げる6つの項目を、建議の順のまま並べる'
+- check: K05-05
+  item: ch3-s2
+  verdict: pass
+  quote: 'show: 解説の「分かりやすい文書」の定義の文を1つ引き、その文が書き方を述べ、一度で分かるかを判定'
+- check: K05-05
+  item: ch4-s1
+  verdict: pass
+  quote: 'show: 建議の標題の例「令和２年度文化庁予算の執行状況（報告）」を、主題の部分と文書の性格の部分に'
+- check: K05-05
+  item: ch4-s2
+  verdict: pass
+  quote: 'show: 文書の段落を上から順に、結論、目的や理由と根拠、具体例や細目の3段で示す'
+- check: K05-05
+  item: ch4-s3
+  verdict: pass
+  quote: 'show: 会議室の予約の受け付け方を変える架空の知らせの直す前と後を左右に並べ、結論の文に印を付ける'
+- check: K05-05
+  item: ch4-s4
+  verdict: pass
+  quote: 'show: 建議の文の書き方の2つの決まり(一文を短くする、一文の論点はできるだけ一つにする)を並べる'
+- check: K05-05
+  item: ch4-s5
+  verdict: pass
+  quote: 'show: 長い文を区切る2つの手段(句点を打つ、接続詞を使う)を並べる。字数の目安は載せない'
+- check: K05-05
+  item: ch4-s6
+  verdict: pass
+  quote: 'show: 研修の会場と持ち物を伝える架空の知らせの直す前の1文と、直した後の4文を上下に並べ、区切っ'
+- check: K05-05
+  item: ch4-s7
+  verdict: pass
+  quote: 'show: 専門用語の3つの扱い方(言い換える、説明を付けて使う、工夫してそのまま使う)を、それぞれが'
+- check: K05-05
+  item: ch4-s8
+  verdict: pass
+  quote: 'show: 建議の例「知的財産（以下「知財」という。）」で、初出では元の用語と略語を示し、2回目以降は'
+- check: K05-05
+  item: ch4-s9
+  verdict: pass
+  quote: 'show: 問い合わせの受け付け方を変える架空の知らせの直す前と後を左右に並べ、略語(ＨＤ)と専門用語'
+- check: K05-05
+  item: ch4-s10
+  verdict: pass
+  quote: 'show: 数字の2つの決まり(横書きでは算用数字を使う、大きな数は三桁ごとにコンマで区切る)を、建議'
+- check: K05-05
+  item: ch4-s11
+  verdict: pass
+  quote: 'show: 基本とする2つの括弧（）と「」を1文で示す'
+- check: K05-05
+  item: ch4-s12
+  verdict: pass
+  quote: 'show: 講習会の申し込みを伝える架空の知らせの直す前と後を左右に並べ、数字と括弧の直した箇所に印を'
+- check: K05-05
+  item: ch5-s1
+  verdict: pass
+  quote: 'show: 3つのつまずきがある架空の依頼(備品の発注のまとめ役を決める)の全文を示し、つまずきの3か'
+- check: K05-05
+  item: ch5-s2
+  verdict: pass
+  quote: 'show: 3つのつまずきを、講師がよく見る順に上から並べる。順位だけを示し、件数や割合は示さない'
+- check: K05-05
+  item: ch5-s3
+  verdict: pass
+  quote: 'show: 言い換えた後に点検で確かめる2つのこと(誇張された情報がないか、必要な情報が抜けていないか'
+- check: K05-05
+  item: ch5-s4
+  verdict: pass
+  quote: 'show: 解説の直し方の例(1文を2文に区切った例)の前と後を上下に並べ、補った「このうち、」に印を'
+- check: K05-05
+  item: ch6-s1
+  verdict: pass
+  quote: 'show: 演習の進め方を、文書を読む、直す、どこをなぜ直したかを答える、解答例と比べるの4段で左から'
+- check: K05-05
+  item: ch6-s2
+  verdict: pass
+  quote: 'show: 演習で直す架空の知らせ(研修の会場を移す)の件名と本文を、印を付けずに示す'
+- check: K05-05
+  item: ch6-s3
+  verdict: pass
+  quote: 'show: 演習の文書の直す前と、解答例の直した後を左右に並べる。直した箇所に、見るところの名前の印を'
+- check: K05-05
+  item: ch6-s4
+  verdict: pass
+  quote: 'show: 解答例で文書の組み立てと文を直した3か所(件名、結論の位置、長い一文)を、直す前と後の組で'
+- check: K05-05
+  item: ch6-s5
+  verdict: pass
+  quote: 'show: 解答例で用語と表記を直した3か所(ＧＭ、参加費の数字、括弧)を、直す前と後の組で並べ、当て'
+- check: K05-05
+  item: ch6-s6
+  verdict: pass
+  quote: 'show: 4つの見るところを格子に置き、3つのつまずきを、それぞれが属する見るところの中に置く(一文'
+- check: K05-05
+  item: ap-s1
+  verdict: pass
+  quote: 'show: 「建議は見る順序を示さない」から「研修でも見る順序を決めない」への1段のつながりを左から右'
+- check: K05-12
+  item: ch1-s2
+  verdict: pass
+  quote: 'holds: []、show: 到達目標の1文と、その中で見る4つの見るところ(文書の組み立て、文、用語、表記)'
+- check: K05-12
+  item: ch2-s1
+  verdict: pass
+  quote: 'holds: [emphasized]、show: 建議の前書きの文の抜き出し。「各府省庁等が作成する」と「政府内で活用されることを'
+- check: K05-12
+  item: ch2-s2
+  verdict: pass
+  quote: 'holds: [emphasized]、show: 解説の文の抜き出し。「民間の組織等によって」「書き直されることも多い」に印を付け'
+- check: K05-12
+  item: ch2-s3
+  verdict: pass
+  quote: 'holds: [ordered]、show: 書き始める前と書く段の2段を左から右に置き、書き始める前の段に、整理すること(何'
+- check: K05-12
+  item: ch3-s1
+  verdict: pass
+  quote: 'holds: []、show: 建議が「分かりやすく書く」として挙げる6つの項目を、建議の順のまま並べる'
+- check: K05-12
+  item: ch3-s2
+  verdict: pass
+  quote: 'holds: []、show: 解説の「分かりやすい文書」の定義の文を1つ引き、その文が書き方を述べ、一度で分か'
+- check: K05-12
+  item: ch4-s1
+  verdict: pass
+  quote: 'holds: [hierarchical, distinct-kinds]、show: 建議の標題の例「令和２年度文化庁予算の執行状況（報告）」を、主題の部分と文書の性'
+- check: K05-12
+  item: ch4-s2
+  verdict: pass
+  quote: 'holds: [ordered]、show: 文書の段落を上から順に、結論、目的や理由と根拠、具体例や細目の3段で示す'
+- check: K05-12
+  item: ch4-s3
+  verdict: pass
+  quote: 'holds: [opposed, comparable]、show: 会議室の予約の受け付け方を変える架空の知らせの直す前と後を左右に並べ、結論の文に'
+- check: K05-12
+  item: ch4-s4
+  verdict: pass
+  quote: 'holds: []、show: 建議の文の書き方の2つの決まり(一文を短くする、一文の論点はできるだけ一つにする'
+- check: K05-12
+  item: ch4-s5
+  verdict: pass
+  quote: 'holds: []、show: 長い文を区切る2つの手段(句点を打つ、接続詞を使う)を並べる。字数の目安は載せな'
+- check: K05-12
+  item: ch4-s6
+  verdict: pass
+  quote: 'holds: [opposed, comparable]、show: 研修の会場と持ち物を伝える架空の知らせの直す前の1文と、直した後の4文を上下に並'
+- check: K05-12
+  item: ch4-s7
+  verdict: fail
+  quote: 'holds: [partition, distinct-kinds]、show: 専門用語の3つの扱い方(言い換える、説明を付けて使う、工夫してそのまま使う)を、'
+  reason: '`holds` に partition がある。出典 F047 は「語の性質や使う場面に応じて」3つの対応を挙げるだけで、分けた基準は「語の性質」と「使う場面」の2つあり、一言で言えない。ウの「普及を図るべき用語」は、イの説明を付けて使う用語と重ならないとも出典は述べない。漏れなく重なりなく分けている、とは言い切れない'
+- check: K05-12
+  item: ch4-s8
+  verdict: pass
+  quote: 'holds: [ordered]、show: 建議の例「知的財産（以下「知財」という。）」で、初出では元の用語と略語を示し、2'
+- check: K05-12
+  item: ch4-s9
+  verdict: pass
+  quote: 'holds: [opposed, comparable]、show: 問い合わせの受け付け方を変える架空の知らせの直す前と後を左右に並べ、略語(ＨＤ)'
+- check: K05-12
+  item: ch4-s10
+  verdict: pass
+  quote: 'holds: []、show: 数字の2つの決まり(横書きでは算用数字を使う、大きな数は三桁ごとにコンマで区切る'
+- check: K05-12
+  item: ch4-s11
+  verdict: pass
+  quote: 'holds: []、show: 基本とする2つの括弧（）と「」を1文で示す'
+- check: K05-12
+  item: ch4-s12
+  verdict: pass
+  quote: 'holds: [opposed, comparable]、show: 講習会の申し込みを伝える架空の知らせの直す前と後を左右に並べ、数字と括弧の直した'
+- check: K05-12
+  item: ch5-s1
+  verdict: pass
+  quote: 'holds: [distinct-kinds]、show: 3つのつまずきがある架空の依頼(備品の発注のまとめ役を決める)の全文を示し、つま'
+- check: K05-12
+  item: ch5-s2
+  verdict: pass
+  quote: 'holds: [ordered, comparable]、show: 3つのつまずきを、講師がよく見る順に上から並べる。順位だけを示し、件数や割合は示'
+- check: K05-12
+  item: ch5-s3
+  verdict: pass
+  quote: 'holds: []、show: 言い換えた後に点検で確かめる2つのこと(誇張された情報がないか、必要な情報が抜け'
+- check: K05-12
+  item: ch5-s4
+  verdict: pass
+  quote: 'holds: [opposed, comparable]、show: 解説の直し方の例(1文を2文に区切った例)の前と後を上下に並べ、補った「このうち'
+- check: K05-12
+  item: ch6-s1
+  verdict: pass
+  quote: 'holds: [ordered]、show: 演習の進め方を、文書を読む、直す、どこをなぜ直したかを答える、解答例と比べるの4'
+- check: K05-12
+  item: ch6-s2
+  verdict: pass
+  quote: 'holds: []、show: 演習で直す架空の知らせ(研修の会場を移す)の件名と本文を、印を付けずに示す'
+- check: K05-12
+  item: ch6-s3
+  verdict: pass
+  quote: 'holds: [opposed, comparable]、show: 演習の文書の直す前と、解答例の直した後を左右に並べる。直した箇所に、見るところの'
+- check: K05-12
+  item: ch6-s4
+  verdict: pass
+  quote: 'holds: [opposed, comparable, grouped]、show: 解答例で文書の組み立てと文を直した3か所(件名、結論の位置、長い一文)を、直す前'
+- check: K05-12
+  item: ch6-s5
+  verdict: pass
+  quote: 'holds: [opposed, comparable, grouped]、show: 解答例で用語と表記を直した3か所(ＧＭ、参加費の数字、括弧)を、直す前と後の組で'
+- check: K05-12
+  item: ch6-s6
+  verdict: pass
+  quote: 'holds: [contained, grouped]、show: 4つの見るところを格子に置き、3つのつまずきを、それぞれが属する見るところの中に'
+- check: K05-12
+  item: ap-s1
+  verdict: pass
+  quote: 'holds: [causal, ordered]、show: 「建議は見る順序を示さない」から「研修でも見る順序を決めない」への1段のつながり'
+- check: K05-13
+  item: ch1-s2
+  verdict: pass
+  quote: 'relation: list、要点: 受講者は送る前に文書の組み立て、文、用語、表記を見て社内文書を読み手が一度で分かるものに直せる'
+- check: K05-13
+  item: ch2-s1
+  verdict: pass
+  quote: 'relation: exhibit、要点: 建議は、府省庁が作る文書の留意点を、政府内で活用されることを目指してまとめたものである'
+- check: K05-13
+  item: ch2-s2
+  verdict: pass
+  quote: 'relation: exhibit、要点: 建議は、民間の組織を、府省庁の文書を書き直して活用する側として挙げるだけである'
+- check: K05-13
+  item: ch2-s3
+  verdict: pass
+  quote: 'relation: process、要点: 建議は、書き始める前に読み手と目的を整理し、分量を決めておくことを求める'
+- check: K05-13
+  item: ch3-s1
+  verdict: pass
+  quote: 'relation: list、役割: detail、show: 建議が「分かりやすく書く」として挙げる6つの項目を、建議の順のまま並べる'
+- check: K05-13
+  item: ch3-s2
+  verdict: pass
+  quote: 'relation: statement、要点: 建議は読み手が一度で分かるかの基準を示さず、伝えることを絞るなどの書き方を挙げる'
+- check: K05-13
+  item: ch4-s1
+  verdict: pass
+  quote: 'relation: structure、要点: 標題には、主題と、報告や提案などの文書の性格を示す'
+- check: K05-13
+  item: ch4-s2
+  verdict: pass
+  quote: 'relation: process、要点: 結論はできれば最初の段落で示し、理由や詳細を後に続ける'
+- check: K05-13
+  item: ch4-s3
+  verdict: pass
+  quote: 'relation: contrast-before-after、要点: 直した例では、読み手が最初の段落で主旨を読み取れる'
+- check: K05-13
+  item: ch4-s4
+  verdict: pass
+  quote: 'relation: list、要点: 一文を短くし、一文で扱う論点はできるだけ一つにする'
+- check: K05-13
+  item: ch4-s5
+  verdict: pass
+  quote: 'relation: list、要点: 長い文は、句点や接続詞を使って複数の文に区切る'
+- check: K05-13
+  item: ch4-s6
+  verdict: pass
+  quote: 'relation: contrast-before-after、要点: 直した例は、論点ごとに文を区切ったため、読み取りやすい'
+- check: K05-13
+  item: ch4-s7
+  verdict: pass
+  quote: 'relation: structure、要点: 専門用語は、言い換えるか、説明を付けるか、工夫してそのまま使う'
+- check: K05-13
+  item: ch4-s8
+  verdict: pass
+  quote: 'relation: process、要点: 略語は、元になった用語を示してから使い、必要に応じて説明を添える'
+- check: K05-13
+  item: ch4-s9
+  verdict: pass
+  quote: 'relation: contrast-before-after、要点: 直した例では、専門用語と略語が読み手に通じる'
+- check: K05-13
+  item: ch4-s10
+  verdict: pass
+  quote: 'relation: list、要点: 横書きでは算用数字を使い、大きな数は三桁ごとにコンマで区切る'
+- check: K05-13
+  item: ch4-s11
+  verdict: pass
+  quote: 'relation: statement、要点: 括弧は、（）と「」を用いることを基本とする'
+- check: K05-13
+  item: ch4-s12
+  verdict: pass
+  quote: 'relation: contrast-before-after、要点: 直した例では、数字と括弧の書き方が一つにそろっている'
+- check: K05-13
+  item: ch5-s1
+  verdict: pass
+  quote: 'relation: exhibit、役割: detail、show: 3つのつまずきがある架空の依頼(備品の発注のまとめ役を決める)の全文を示し、つま'
+- check: K05-13
+  item: ch5-s2
+  verdict: pass
+  quote: 'relation: item-comparison、要点: 講師の経験では、一文の長さ、結論の位置、ほかの部署に通じない略語や専門用語の順につまずきが多い'
+- check: K05-13
+  item: ch5-s3
+  verdict: pass
+  quote: 'relation: list、要点: 建議は、言い換えた後も元の内容や意味を損なっていないかを十分に点検するよう求める'
+- check: K05-13
+  item: ch5-s4
+  verdict: pass
+  quote: 'relation: contrast-before-after、要点: 文を区切るときの注意は、建議の例が「このうち、」を補っていることから読み取れるだけである'
+- check: K05-13
+  item: ch6-s1
+  verdict: pass
+  quote: 'relation: process、役割: detail、show: 演習の進め方を、文書を読む、直す、どこをなぜ直したかを答える、解答例と比べるの4'
+- check: K05-13
+  item: ch6-s2
+  verdict: pass
+  quote: 'relation: exhibit、役割: exercise、show: 演習で直す架空の知らせ(研修の会場を移す)の件名と本文を、印を付けずに示す'
+- check: K05-13
+  item: ch6-s3
+  verdict: pass
+  quote: 'relation: contrast-before-after、役割: detail、show: 演習の文書の直す前と、解答例の直した後を左右に並べる。直した箇所に、見るところの'
+- check: K05-13
+  item: ch6-s4
+  verdict: pass
+  quote: 'relation: contrast-before-after、役割: detail、show: 解答例で文書の組み立てと文を直した3か所(件名、結論の位置、長い一文)を、直す前'
+- check: K05-13
+  item: ch6-s5
+  verdict: pass
+  quote: 'relation: contrast-before-after、役割: detail、show: 解答例で用語と表記を直した3か所(ＧＭ、参加費の数字、括弧)を、直す前と後の組で'
+- check: K05-13
+  item: ch6-s6
+  verdict: fail
+  quote: 'relation: structure、要点: 受講者は、研修の後に社内文書を送る前に毎回、見るところとつまずきを順序を決めずに見て直す'
+  reason: '要点(節 ch6-2)は、見るところとつまずきを順序を決めずに見て直すことを述べ、つまずきが見るところの中にあるとは述べない。`relation: structure` は、4つの見るところの中に3つのつまずきを置く包含を主張の種類とするが、要点にその関係がない。要点に合う種類(並列の列挙、言い切り)とは言い切れない'
+- check: K05-13
+  item: ap-s1
+  verdict: pass
+  quote: 'relation: causality、要点: 建議は見る順序を示さないため、研修でも見る順序を決めない'
+- check: K05-14
+  item: ch1-s2
+  verdict: pass
+  quote: 'focus: 送る前に4つの見るところを見て直せるようになること、show: 到達目標の1文と、その中で見る4つの見るところ(文書の組み立て、文、用語、表記)を、番号を付けずに並'
+- check: K05-14
+  item: ch2-s1
+  verdict: pass
+  quote: 'focus: 建議が対象とするのは府省庁の作る文書であること、show: 建議の前書きの文の抜き出し。「各府省庁等が作成する」と「政府内で活用されることを目指して」に印を付け'
+- check: K05-14
+  item: ch2-s2
+  verdict: pass
+  quote: 'focus: 民間の組織は、府省庁の文書を書き直して活用する側としてだけ出てくること、show: 解説の文の抜き出し。「民間の組織等によって」「書き直されることも多い」に印を付ける'
+- check: K05-14
+  item: ch2-s3
+  verdict: pass
+  quote: 'focus: 整理と分量の限度を決めることが、書き始める前の段にあること、show: 書き始める前と書く段の2段を左から右に置き、書き始める前の段に、整理すること(何を、どんな目的で、ど'
+- check: K05-14
+  item: ch3-s1
+  verdict: pass
+  quote: 'focus: 伝えることを絞る、主旨を明確に示すなど、書き方の項目であること、show: 建議が「分かりやすく書く」として挙げる6つの項目を、建議の順のまま並べる'
+- check: K05-14
+  item: ch3-s2
+  verdict: pass
+  quote: 'focus: 建議が判定の基準を示さず、書き方を手がかりとして挙げること、show: 解説の「分かりやすい文書」の定義の文を1つ引き、その文が書き方を述べ、一度で分かるかを判定する数値や'
+- check: K05-14
+  item: ch4-s1
+  verdict: pass
+  quote: 'focus: 標題が主題と文書の性格の2つの部分からなること、show: 建議の標題の例「令和２年度文化庁予算の執行状況（報告）」を、主題の部分と文書の性格の部分に分けて示し'
+- check: K05-14
+  item: ch4-s2
+  verdict: fail
+  quote: 'focus: 結論が最初の段落にあること、show: 文書の段落を上から順に、結論、目的や理由と根拠、具体例や細目の3段で示す'
+  reason: '`show` の第3段「具体例や細目」は、`focus`(結論が最初の段落にあること)にも、要点(結論を最初の段落で示し、理由や詳細を後に続ける)にも関係しない。ストーリーラインの not_copied が、要点は具体例や細目の扱いを述べないと明記している。抜いても要点が成り立つ'
+- check: K05-14
+  item: ch4-s3
+  verdict: fail
+  quote: 'focus: 直した後では、結論の文が最初の段落にあること、show: 会議室の予約の受け付け方を変える架空の知らせの直す前と後を左右に並べ、結論の文に印を付ける'
+  reason: 「知らせの直す前と後」の件名の直し(EX01 の changes の「件名」、basis F021)が、`focus`(結論の文が最初の段落にあること)にも要点にも関係しない。`show` が印を付けるのは結論の文だけで、件名の直しは印のない要素として残り、`facts` に F021 を加えている。抜いても要点が成り立つ
+- check: K05-14
+  item: ch4-s4
+  verdict: pass
+  quote: 'focus: 一文で扱う論点をできるだけ一つにすること、show: 建議の文の書き方の2つの決まり(一文を短くする、一文の論点はできるだけ一つにする)を並べる'
+- check: K05-14
+  item: ch4-s5
+  verdict: pass
+  quote: 'focus: 句点や接続詞で、1つの文を複数の文にすること、show: 長い文を区切る2つの手段(句点を打つ、接続詞を使う)を並べる。字数の目安は載せない'
+- check: K05-14
+  item: ch4-s6
+  verdict: pass
+  quote: 'focus: 論点(会場、昼食、資料、欠席の連絡)が変わる位置で文を区切ったこと、show: 研修の会場と持ち物を伝える架空の知らせの直す前の1文と、直した後の4文を上下に並べ、区切った位置に印'
+- check: K05-14
+  item: ch4-s7
+  verdict: pass
+  quote: 'focus: 扱い方が、用語の性質や使う場面で3つに分かれること、show: 専門用語の3つの扱い方(言い換える、説明を付けて使う、工夫してそのまま使う)を、それぞれが当たる用語'
+- check: K05-14
+  item: ch4-s8
+  verdict: pass
+  quote: 'focus: 初出で元の用語を示す箇所、show: 建議の例「知的財産（以下「知財」という。）」で、初出では元の用語と略語を示し、2回目以降は略語だけを'
+- check: K05-14
+  item: ch4-s9
+  verdict: pass
+  quote: 'focus: 直した後では、略語に元の用語が示され、専門用語が日常の言葉になっていること、show: 問い合わせの受け付け方を変える架空の知らせの直す前と後を左右に並べ、略語(ＨＤ)と専門用語(チケット'
+- check: K05-14
+  item: ch4-s10
+  verdict: pass
+  quote: 'focus: 大きな数を三桁ごとにコンマで区切ること、show: 数字の2つの決まり(横書きでは算用数字を使う、大きな数は三桁ごとにコンマで区切る)を、建議の書き方の'
+- check: K05-14
+  item: ch4-s11
+  verdict: pass
+  quote: 'focus: （）と「」の2つを基本とすること、show: 基本とする2つの括弧（）と「」を1文で示す'
+- check: K05-14
+  item: ch4-s12
+  verdict: pass
+  quote: 'focus: 直した後では、数字が半角の算用数字に、括弧が「」にそろっていること、show: 講習会の申し込みを伝える架空の知らせの直す前と後を左右に並べ、数字と括弧の直した箇所に印を付ける'
+- check: K05-14
+  item: ch5-s1
+  verdict: pass
+  quote: 'focus: 1つの文書に3つのつまずきが同時に現れること、show: 3つのつまずきがある架空の依頼(備品の発注のまとめ役を決める)の全文を示し、つまずきの3か所(長い一'
+- check: K05-14
+  item: ch5-s2
+  verdict: pass
+  quote: 'focus: 最も多いのが一文の長さであること、show: 3つのつまずきを、講師がよく見る順に上から並べる。順位だけを示し、件数や割合は示さない'
+- check: K05-14
+  item: ch5-s3
+  verdict: pass
+  quote: 'focus: 言い換えた後も、元の内容や意味を損なっていないかを確かめること、show: 言い換えた後に点検で確かめる2つのこと(誇張された情報がないか、必要な情報が抜けていないか)を並べる'
+- check: K05-14
+  item: ch5-s4
+  verdict: pass
+  quote: 'focus: 区切った後の2文目の頭に「このうち、」が補われていること、show: 解説の直し方の例(1文を2文に区切った例)の前と後を上下に並べ、補った「このうち、」に印を付ける'
+- check: K05-14
+  item: ch6-s1
+  verdict: pass
+  quote: 'focus: どこをなぜ直したかを答える段、show: 演習の進め方を、文書を読む、直す、どこをなぜ直したかを答える、解答例と比べるの4段で左から右に示す'
+- check: K05-14
+  item: ch6-s2
+  verdict: pass
+  quote: 'show: 演習で直す架空の知らせ(研修の会場を移す)の件名と本文を、印を付けずに示す'
+- check: K05-14
+  item: ch6-s3
+  verdict: pass
+  quote: 'focus: 直した箇所が、4つの見るところの全てに及ぶこと、show: 演習の文書の直す前と、解答例の直した後を左右に並べる。直した箇所に、見るところの名前の印を付ける'
+- check: K05-14
+  item: ch6-s4
+  verdict: pass
+  quote: 'focus: 各組の直した後が、建議のどの決まりに当たるか、show: 解答例で文書の組み立てと文を直した3か所(件名、結論の位置、長い一文)を、直す前と後の組で並べ、当て'
+- check: K05-14
+  item: ch6-s5
+  verdict: pass
+  quote: 'focus: 各組の直した後が、建議のどの決まりに当たるか、show: 解答例で用語と表記を直した3か所(ＧＭ、参加費の数字、括弧)を、直す前と後の組で並べ、当てはめた建議'
+- check: K05-14
+  item: ch6-s6
+  verdict: pass
+  quote: 'focus: 送る前に見るのは、4つの見るところと、その中の3つのつまずきだけであること、show: 4つの見るところを格子に置き、3つのつまずきを、それぞれが属する見るところの中に置く(一文が長いこと'
+- check: K05-14
+  item: ap-s1
+  verdict: pass
+  quote: 'focus: 順序を決めない理由が、建議に根拠がないことであること、show: 「建議は見る順序を示さない」から「研修でも見る順序を決めない」への1段のつながりを左から右に示す'
+- check: K05-15
+  item: ch1-s2
+  verdict: pass
+  quote: 'axis: 送る前に見る、文書の部分、show: 到達目標の1文と、その中で見る4つの見るところ(文書の組み立て、文、用語、表記)'
+- check: K05-15
+  item: ch3-s1
+  verdict: pass
+  quote: 'axis: 建議が挙げる書き方、show: 建議が「分かりやすく書く」として挙げる6つの項目を、建議の順のまま並べる'
+- check: K05-15
+  item: ch4-s1
+  verdict: pass
+  quote: 'axis: 標題の部分、show: 建議の標題の例「令和２年度文化庁予算の執行状況（報告）」を、主題の部分と文書の性'
+- check: K05-15
+  item: ch4-s5
+  verdict: fail
+  quote: 'axis: 文を区切る手段、show: 長い文を区切る2つの手段(句点を打つ、接続詞を使う)を並べる。字数の目安は載せな'
+  reason: 軸「文を区切る手段」の項目が2つ(句点、接続詞)で、数が軸から決まらない。F034 は「句点や接続詞を使い、また長い修飾語・修飾節を別文に移すなどして」と、3つ目の手段と「など」を挙げる。この軸の項目として、3つ目を欠いている
+- check: K05-15
+  item: ch4-s7
+  verdict: fail
+  quote: 'axis: 専門用語の扱い方、show: 専門用語の3つの扱い方(言い換える、説明を付けて使う、工夫してそのまま使う)を、'
+  reason: 軸「専門用語の扱い方」は分ける対象の名前で、分けた基準を一言で言えない(F047 は「語の性質や使う場面に応じて」の2つ)。3つの扱い方が互いに重ならないことも、出典は述べない(F049 の説明を付けて使う用語と、ウの普及を図るべき用語は、同じ語に当たりうる)
+- check: K05-15
+  item: ch5-s3
+  verdict: fail
+  quote: 'axis: 点検で確かめること、show: 言い換えた後に点検で確かめる2つのこと(誇張された情報がないか、必要な情報が抜け'
+  reason: 軸「点検で確かめること」の項目が2つで、数が軸から決まらない。F072 は「誇張された情報がないか、必要な情報までを省いていないか等、十分点検する」と「等」で終わり、2つに限らない。`show` は「2つのこと」とする
+- check: K05-15
+  item: ch6-s4
+  verdict: pass
+  quote: 'axis: 見るところ(文書の組み立て、文)、show: 解答例で文書の組み立てと文を直した3か所(件名、結論の位置、長い一文)を、直す前'
+- check: K05-15
+  item: ch6-s5
+  verdict: pass
+  quote: 'axis: 見るところ(用語、表記)、show: 解答例で用語と表記を直した3か所(ＧＭ、参加費の数字、括弧)を、直す前と後の組で'
+- check: K05-15
+  item: ch6-s6
+  verdict: pass
+  quote: 'axis: 送る前に見る、文書の部分、show: 4つの見るところを格子に置き、3つのつまずきを、それぞれが属する見るところの中に'
+warnings:
+- item: ch5-s1
+  quote: 3つのつまずきの3か所(長い一文、最後に出る結論、社内の略語)に番号の印を付ける
+  reason: 番号の印は ordered を伝える(visual-grammar の「番号を振る」)。`holds` は distinct-kinds だけで、順序を主張しない。3か所の文中の位置と、F073 の頻度の順位は一致しない。工程6の含意の照合(K06系)で拾う。合否にしなかった
+- item: ch5-s4
+  quote: 直し方の例(1文を2文に区切った例)の前と後を上下に並べ、補った「このうち、」に印を付ける
+  reason: F036 の例は「外国人」を「人」に変えてもいるが、印も `focus` も触れない。出典の例なので抜けず、K05-14 には落とさなかった。変えた語を読み手がどう受け取るかは、工程7で見る
+- item: ch2-s3
+  quote: 書き始める前と書く段の2段を左から右に置き
+  reason: 「書く段」に置く中身も、使う事実もない。F019(分量の限度)は出典で「構成に当たって」の決まりで、「書き始める前」と明示しない。章構成の節の要点(ch2-2)がそう述べているため、合否にしなかった
+- item: ch2-s2
+  quote: 民間の組織は、府省庁の文書を書き直して活用する側としてだけ出てくること
+  reason: '`focus` の「だけ」は、1文の抜き出しでは示せない(ほかの箇所に出ないことの主張)。要点の「挙げるだけである」の根拠は、素材台帳の範囲の探索による。合否にしなかった'

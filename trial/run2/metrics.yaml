@@ -413,3 +413,21 @@ calls:
   seconds: 306
   note: '29枚。check 3回とも0。種類: 対比8,列挙6,実物4,手順4,構造3,言い切り2,比較1,因果1'
   at: 16:50Z
+- stage: 5
+  task: inspect-proof
+  role: inspector
+  kind: agent
+  tokens: 140485
+  tool_uses: 17
+  seconds: 200
+  note: 不合格7(K05-12 1,13 1,14 2,15 3)、指摘4
+  at: 16:54Z
+- stage: 5
+  task: restore-point-from-proof
+  role: inspector
+  kind: agent
+  tokens: 64680
+  tool_uses: 4
+  seconds: 14
+  note: 27枚
+  at: 16:54Z
