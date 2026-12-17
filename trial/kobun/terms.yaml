@@ -1,0 +1,214 @@
+# 語彙表(工程2 register-terms)。資料の表現規約 style.yaml の一部。
+# 語の拾い方: 抜き出しの道具(extract-terms)がないため、check.py の語彙の照合(KX-17)と同じ規則で抜き出した。
+#   要約の文、answer、主張の文から、空の語彙表のもとで、漢字、カタカナ、英字の並びを全て拾った(ひらがなだけの語は拾わない)。
+#   拾った並びを、元の文の中で語の形(動詞は終止形)に戻し、対象を指す語(terms)と一般の語(allowed)に分けた。
+#   ひらがなだけで書く語のうち、対象を指すもの(「見るところ」「つまずき」)は、文を読んで足した。
+# 対象を指す語の一覧と banned は、依頼者の確認(confirm-terms、requests/Q2-2.md)を待っている。
+terms:
+  - id: T-understand-once
+    term: 読み手が一度で分かる
+    kind: action
+    definition: 読み手が、文書を読み返さずに、一度読むだけで意味を取れる
+    note: 研修で覚えてもらう言い方。資料の最後まで変えない(R001、D004)
+    defined_in: null
+    no_definition: 定義するスライドは工程3と工程4で決める
+  - id: T-reader
+    term: 読み手
+    kind: noun
+    definition: 受講者が書いた社内文書を受け取って読む人
+    not: [T-trainee]
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-trainee
+    term: 受講者
+    kind: noun
+    definition: この研修を受ける、入社2〜5年目の社員
+    not: [T-instructor, T-reader]
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-instructor
+    term: 講師
+    kind: noun
+    definition: この研修を開き、資料を映して説明する人。受講者と同じ会社の社員
+    not: [T-trainee]
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-training
+    term: 研修
+    kind: noun
+    definition: この資料を使う、60分の社内文書の書き方の研修
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-document
+    term: 文書
+    kind: noun
+    definition: 書いて読み手に渡すもの。社内文書と、府省庁の文書の両方を含む
+    not: [T-internal-doc]
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-internal-doc
+    term: 社内文書
+    kind: noun
+    definition: 受講者が会社の中で書くメール、報告書、依頼文
+    not: [T-document]
+    defined_in: null
+    no_definition: ブリーフの「読み手が既に知っていること」にある
+  - id: T-kengi
+    term: 建議
+    kind: noun
+    definition: 文化審議会の建議「公用文作成の考え方」(令和4年1月7日)と、付属の解説
+    defined_in: null
+    no_definition: 定義するスライドは工程3と工程4で決める。受講者は中身を知らない(P006)
+  - id: T-ministries
+    term: 府省庁
+    kind: noun
+    definition: 国の府と省と庁。建議が対象とする文書を作る組織
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-dept
+    term: 部署
+    kind: noun
+    definition: 受講者の会社の中の部や課
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-checkpoint
+    term: 見るところ
+    kind: noun
+    definition: 社内文書を送る前に見て直す、文書の組み立て、文、用語、表記のそれぞれ
+    note: 依頼者の指摘(A2-1)で、「確認項目」「重点」と呼び方を1つに揃えた(D013)
+    defined_in: null
+    no_definition: 定義するスライドは工程3と工程4で決める
+  - id: T-structure
+    term: 文書の組み立て
+    kind: noun
+    definition: 見るところの1つ。標題、見出し、結論の位置
+    defined_in: null
+    no_definition: 定義するスライドは工程3と工程4で決める
+  - id: T-sentence
+    term: 文
+    kind: noun
+    definition: 見るところの1つ。句点で区切られる一続きの言葉で、一文の長さと論点の数を見る
+    defined_in: null
+    no_definition: 定義するスライドは工程3と工程4で決める
+  - id: T-terms
+    term: 用語
+    kind: noun
+    definition: 見るところの1つ。文書に使う専門用語、外来語、略語
+    defined_in: null
+    no_definition: 定義するスライドは工程3と工程4で決める
+  - id: T-notation
+    term: 表記
+    kind: noun
+    definition: 見るところの1つ。数字と括弧の書き方
+    defined_in: null
+    no_definition: 定義するスライドは工程3と工程4で決める
+  - id: T-jargon
+    term: 専門用語
+    kind: noun
+    definition: 特定の分野や部署の中で使われ、その外の人には通じにくい語
+    not: [T-abbrev]
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-abbrev
+    term: 略語
+    kind: noun
+    definition: 長い用語を縮めて作った語
+    not: [T-jargon]
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-conclusion
+    term: 結論
+    kind: noun
+    definition: 文書で、読み手に一番伝えたいこと
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-stumble
+    term: つまずき
+    kind: noun
+    definition: 受講者の社内文書で、読み手が一度で分からなくなる原因として講師がよく見る書き方
+    not: [T-checkpoint]
+    note: 依頼者が「重点」と呼んだもの。見るところの別名ではなく、見るところの中で特に気を付ける書き方である(D013)
+    defined_in: null
+    no_definition: 定義するスライドは工程3と工程4で決める
+  - id: T-fix
+    term: 直す
+    kind: action
+    definition: 受講者が、送る前に自分の文書を読み返して書き換える
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-rephrase
+    term: 言い換える
+    kind: action
+    definition: 用語を、意味を変えずに別の語にする
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+banned:
+  - term: 分かりやすい
+    reason: 「読み手が一度で分かる」と混ぜない(依頼者の指定。R001、D004)
+    use: [T-understand-once]
+  - term: 分かりやすく
+    reason: 「分かりやすい」の活用。「読み手が一度で分かる」と混ぜない(R001)
+    use: [T-understand-once]
+  - term: 伝わる
+    reason: 「読み手が一度で分かる」と混ぜない(R001)。建議の部の名前「伝わる公用文のために」を出典として引く箇所だけは例外
+    use: [T-understand-once]
+  - term: 確認項目
+    reason: 見るところと同じ対象を指しうる(A2-1、D013)
+    use: [T-checkpoint]
+  - term: チェックポイント
+    reason: 見るところと同じ対象を指しうる
+    use: [T-checkpoint]
+  - term: 重点
+    reason: 見るところと、つまずきの両方を指しうる(A2-1、D013)
+    use: [T-checkpoint, T-stumble]
+  - term: 構成
+    reason: 文書の組み立てと同じ対象を指しうる。建議の「文書の構成」を引く箇所は出典の引用として扱う
+    use: [T-structure]
+  - term: 役所
+    reason: 府省庁と同じ対象を指しうる。地方公共団体も含みうるため範囲が広い
+    use: [T-ministries]
+  - term: 推敲する
+    reason: 直すと同じ動作を指しうる
+    use: [T-fix]
+  - term: 添削する
+    reason: 直すと同じ動作を指しうるが、他人の文書を直す意味にも取れる
+    use: [T-fix]
+allowed:
+  - 一度
+  - 一文
+  - 前
+  - 元
+  - 順
+  - 位置
+  - 意味
+  - 主旨
+  - 中心
+  - 基準
+  - 根拠
+  - 順序
+  - 対象
+  - 目的
+  - 分量
+  - 経験
+  - 注意
+  - 整理
+  - 明確
+  - 長さ
+  - 当てはめ
+  - 書き方
+  - 直し方
+  - 送る
+  - 見る
+  - 書く
+  - 書き始める
+  - 使う
+  - 示す
+  - 挙げる
+  - 決める
+  - 求める
+  - 伝える
+  - 絞る
+  - 当てる
+  - 通じる
+  - 損なう
+  - 多い
