@@ -1,0 +1,108 @@
+# 検査セッションによる工程6の検査(見本から読み取った関係と型の定義の比較、1回目)。
+# 独立に書いた答え(work/answers/read-relations-from-sample.yaml)の7枚を、型の定義(definitions/patterns.yaml)の implies と、型ごとに比べた。
+# 見本は 06-samples の7枚(statement は ch6-s2 と ch2-s1 の2枚)。対応: 01-ap-s1 cause-chain、02-ch6-s6 plain-list、03-ch2-s1 statement、04-ch6-s2 statement、05-ch6-s1 step-flow、06-ch6-s3 table、07-ch4-s1 tree。
+# 一方にしかない関係を食い違いとした。関係1つにつき1行を書く。どちらが正しいかは決めない。直し方は書かない。
+# 07 までの7枚全てに食い違いがある。食い違いの関係は計13件(答えにだけある関係。implies にだけある関係はない)。
+# 注: 06-patterns.yaml は型の選択の入力として確認した。判定は定義の implies による(table の expresses には opposed があるが、implies は comparable だけ)。
+task: compare-sample-relations
+target:
+  - definitions/patterns.yaml
+  - 06-patterns.yaml
+  - work/answers/read-relations-from-sample.yaml
+commit: 2683ac8
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K06-12
+  item: ap-s1:cause-chain:causal
+  verdict: pass
+  quote: '型 cause-chain の implies: [causal, ordered] に causal を含む'
+- check: K06-12
+  item: ap-s1:cause-chain:ordered
+  verdict: pass
+  quote: '型 cause-chain の implies: [causal, ordered] に ordered を含む'
+- check: K06-12
+  item: ap-s1:cause-chain:emphasized
+  verdict: fail
+  quote: '型 cause-chain の implies: [causal, ordered]'
+  reason: '答えにだけある関係: emphasized。答え(01-ap-s1): causal(左の箱が右の箱の原因。矢印と「ので」)、emphasized(左の箱は太枠で強調)、ordered(左から右へ向かう)'
+- check: K06-12
+  item: ch6-s6:plain-list:grouped
+  verdict: fail
+  quote: '型 plain-list の implies: []'
+  reason: '答えにだけある関係: grouped。答え(02-ch6-s6): grouped(見るところの4項目、つまずきの3項目はそれぞれ同じ仲間)、hierarchical(見出しの下に項目)、distinct-kinds(見るところとつまずきは別の種類)。2つの束の間に比較や順序は読み取れない'
+- check: K06-12
+  item: ch6-s6:plain-list:hierarchical
+  verdict: fail
+  quote: '型 plain-list の implies: []'
+  reason: '答えにだけある関係: hierarchical。答え(02-ch6-s6): grouped(見るところの4項目、つまずきの3項目はそれぞれ同じ仲間)、hierarchical(見出しの下に項目)、distinct-kinds(見るところとつまずきは別の種類)。2つの束の間に比較や順序は読み取れない'
+- check: K06-12
+  item: ch6-s6:plain-list:distinct-kinds
+  verdict: fail
+  quote: '型 plain-list の implies: []'
+  reason: '答えにだけある関係: distinct-kinds。答え(02-ch6-s6): grouped(見るところの4項目、つまずきの3項目はそれぞれ同じ仲間)、hierarchical(見出しの下に項目)、distinct-kinds(見るところとつまずきは別の種類)。2つの束の間に比較や順序は読み取れない'
+- check: K06-12
+  item: ch2-s1:statement:emphasized
+  verdict: pass
+  quote: '型 statement の implies: [emphasized] に emphasized を含む'
+- check: K06-12
+  item: ch2-s1:statement:main-and-sub
+  verdict: fail
+  quote: '型 statement の implies: [emphasized]'
+  reason: '答えにだけある関係: main-and-sub。答え(03-ch2-s1): main-and-sub(上の引用は根拠、下の太字が主張)、emphasized(引用に太い枠)。項目の間の関係は、引用と結論の2つだけで読み取れる'
+- check: K06-12
+  item: ch6-s2:statement:emphasized
+  verdict: pass
+  quote: '型 statement の implies: [emphasized] に emphasized を含む'
+- check: K06-12
+  item: ch6-s2:statement:main-and-sub
+  verdict: fail
+  quote: '型 statement の implies: [emphasized]'
+  reason: '答えにだけある関係: main-and-sub。答え(04-ch6-s2): 読み取れる関係は少ない。単一の文章を1つ示している。emphasized(大きな太字)、main-and-sub(下に「架空の例」の補足)程度。項目間の関係は分からない'
+- check: K06-12
+  item: ch6-s1:step-flow:ordered
+  verdict: pass
+  quote: '型 step-flow の implies: [ordered] に ordered を含む'
+- check: K06-12
+  item: ch6-s1:step-flow:emphasized
+  verdict: fail
+  quote: '型 step-flow の implies: [ordered]'
+  reason: '答えにだけある関係: emphasized。答え(05-ch6-s1): ordered(1から4の手順で、矢印が左から右)、emphasized(3の箱だけ太枠で大きく、補足つき)。causalと読むかは、矢印だけでは分からない'
+- check: K06-12
+  item: ch6-s3:table:comparable
+  verdict: pass
+  quote: '型 table の implies: [comparable] に comparable を含む'
+- check: K06-12
+  item: ch6-s3:table:opposed
+  verdict: fail
+  quote: '型 table の implies: [comparable]'
+  reason: '答えにだけある関係: opposed。答え(06-ch6-s3): comparable(直す前と直した後を同じ行の観点で並べる)、opposed(前と後が対になる)、equal-weight(各列が同じ重み)、partition(部分の行が標題、最初の段落、次の段落に分かれる)。部分の行は、全体を漏れなく分けているかまでは分からない'
+- check: K06-12
+  item: ch6-s3:table:equal-weight
+  verdict: fail
+  quote: '型 table の implies: [comparable]'
+  reason: '答えにだけある関係: equal-weight。答え(06-ch6-s3): comparable(直す前と直した後を同じ行の観点で並べる)、opposed(前と後が対になる)、equal-weight(各列が同じ重み)、partition(部分の行が標題、最初の段落、次の段落に分かれる)。部分の行は、全体を漏れなく分けているかまでは分からない'
+- check: K06-12
+  item: ch6-s3:table:partition
+  verdict: fail
+  quote: '型 table の implies: [comparable]'
+  reason: '答えにだけある関係: partition。答え(06-ch6-s3): comparable(直す前と直した後を同じ行の観点で並べる)、opposed(前と後が対になる)、equal-weight(各列が同じ重み)、partition(部分の行が標題、最初の段落、次の段落に分かれる)。部分の行は、全体を漏れなく分けているかまでは分からない'
+- check: K06-12
+  item: ch4-s1:tree:hierarchical
+  verdict: pass
+  quote: '型 tree の implies: [hierarchical] に hierarchical を含む'
+- check: K06-12
+  item: ch4-s1:tree:partition
+  verdict: fail
+  quote: '型 tree の implies: [hierarchical]'
+  reason: '答えにだけある関係: partition。答え(07-ch4-s1): hierarchical(左の全体から右の2つの部分に分かれる)、partition(標題を主題と性格に分ける。漏れなく重なりがないかは画像からは分からない)、equal-weight(右の2つは同じ形と大きさ)、contained(2つの部分は標題に含まれる)'
+- check: K06-12
+  item: ch4-s1:tree:equal-weight
+  verdict: fail
+  quote: '型 tree の implies: [hierarchical]'
+  reason: '答えにだけある関係: equal-weight。答え(07-ch4-s1): hierarchical(左の全体から右の2つの部分に分かれる)、partition(標題を主題と性格に分ける。漏れなく重なりがないかは画像からは分からない)、equal-weight(右の2つは同じ形と大きさ)、contained(2つの部分は標題に含まれる)'
+- check: K06-12
+  item: ch4-s1:tree:contained
+  verdict: fail
+  quote: '型 tree の implies: [hierarchical]'
+  reason: '答えにだけある関係: contained。答え(07-ch4-s1): hierarchical(左の全体から右の2つの部分に分かれる)、partition(標題を主題と性格に分ける。漏れなく重なりがないかは画像からは分からない)、equal-weight(右の2つは同じ形と大きさ)、contained(2つの部分は標題に含まれる)'
