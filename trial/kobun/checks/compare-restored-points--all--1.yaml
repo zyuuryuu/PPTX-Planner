@@ -1,0 +1,104 @@
+# 検査セッションによる工程5の検査(復元した要点との比較、1回目)。
+# 独立に書いた答え(work/answers/restore-point-from-proof.yaml)を、元の要点と比べた。元の要点は、ストーリーラインの point、または節・章の要点(point_from)である。
+# 対象は要点を持つ22枚。point が null のスライド(ch3-s1、ch5-s1、ch6-s1、ch6-s3、ch6-s4、ch6-s5)と、答えがない ch6-s2 は、元の要点がないため比べていない。
+# 食い違いの基準は、対象、関係、関係の向きの違いである。数値の有無と言い回しの違いは数えない。どちらが正しいかは決めない。
+# 比べた22枚のうち、食い違いは2枚(ch5-s4、ch6-s6)。
+task: compare-restored-points
+target:
+  - 03-chapters.yaml
+  - 04-storyline.yaml
+  - work/answers/restore-point-from-proof.yaml
+commit: c8d8d3c
+round: 1
+model: claude-sonnet-5-5
+results:
+  - check: K05-16
+    item: ch1-s2
+    verdict: pass
+    quote: "受講者は送る前に文書の組み立て、文、用語、表記を見て社内文書を読み手が一度で分かるものに直せる(章の要点)"
+  - check: K05-16
+    item: ch2-s1
+    verdict: pass
+    quote: "建議は、府省庁が作る文書の留意点を、政府内で活用されることを目指してまとめたものである"
+  - check: K05-16
+    item: ch2-s2
+    verdict: pass
+    quote: "建議は、民間の組織を、府省庁の文書を書き直して活用する側として挙げるだけである"
+  - check: K05-16
+    item: ch2-s3
+    verdict: pass
+    quote: "建議は、書き始める前に読み手と目的を整理し、分量を決めておくことを求める(節の要点)"
+  - check: K05-16
+    item: ch3-s2
+    verdict: pass
+    quote: "建議は読み手が一度で分かるかの基準を示さず、伝えることを絞るなどの書き方を挙げる(章の要点)"
+  - check: K05-16
+    item: ch4-s1
+    verdict: pass
+    quote: "標題には、主題と、報告や提案などの文書の性格を示す"
+  - check: K05-16
+    item: ch4-s2
+    verdict: pass
+    quote: "結論はできれば最初の段落で示し、理由や詳細を後に続ける"
+  - check: K05-16
+    item: ch4-s3
+    verdict: pass
+    quote: "直した例では、読み手が最初の段落で主旨を読み取れる"
+  - check: K05-16
+    item: ch4-s4
+    verdict: pass
+    quote: "一文を短くし、一文で扱う論点はできるだけ一つにする"
+  - check: K05-16
+    item: ch4-s5
+    verdict: pass
+    quote: "長い文は、句点や接続詞を使って複数の文に区切る"
+  - check: K05-16
+    item: ch4-s6
+    verdict: pass
+    quote: "直した例は、論点ごとに文を区切ったため、読み取りやすい"
+  - check: K05-16
+    item: ch4-s7
+    verdict: pass
+    quote: "専門用語は、言い換えるか、説明を付けるか、工夫してそのまま使う"
+  - check: K05-16
+    item: ch4-s8
+    verdict: pass
+    quote: "略語は、元になった用語を示してから使い、必要に応じて説明を添える"
+  - check: K05-16
+    item: ch4-s9
+    verdict: pass
+    quote: "直した例では、専門用語と略語が読み手に通じる"
+  - check: K05-16
+    item: ch4-s10
+    verdict: pass
+    quote: "横書きでは算用数字を使い、大きな数は三桁ごとにコンマで区切る"
+  - check: K05-16
+    item: ch4-s11
+    verdict: pass
+    quote: "括弧は、（）と「」を用いることを基本とする"
+  - check: K05-16
+    item: ch4-s12
+    verdict: pass
+    quote: "直した例では、数字と括弧の書き方が一つにそろっている"
+  - check: K05-16
+    item: ch5-s2
+    verdict: pass
+    quote: "講師の経験では、一文の長さ、結論の位置、ほかの部署に通じない略語や専門用語の順につまずきが多い(節の要点)"
+  - check: K05-16
+    item: ch5-s3
+    verdict: pass
+    quote: "建議は、言い換えた後も元の内容や意味を損なっていないかを十分に点検するよう求める"
+  - check: K05-16
+    item: ch5-s4
+    verdict: fail
+    quote: "文を区切るときの注意は、建議の例が「このうち、」を補っていることから読み取れるだけである"
+    reason: "独立した答えは「1文を2文に区切るときは、区切った後の2文目の頭に「このうち、」を補う」と、補うことを決まりのように述べた。元の要点は、注意が例から読み取れるだけだと限っている。関係(決まりか、例からの読み取りだけか)が食い違う。"
+  - check: K05-16
+    item: ch6-s6
+    verdict: fail
+    quote: "受講者は、研修の後に社内文書を送る前に毎回、見るところとつまずきを順序を決めずに見て直す(節の要点)"
+    reason: "独立した答えは「送る前に見るのは、4つの見るところと、その中にある3つのつまずきだけである」と、3つのつまずきを4つの見るところの中に入れ、「だけ」と限った。元の要点は、見るところとつまずきを並べ、順序を決めないことを述べる。関係(入れ子と限定か、並列と順序なしか)が食い違い、順序を決めないことも答えにない。"
+  - check: K05-16
+    item: ap-s1
+    verdict: pass
+    quote: "建議は見る順序を示さないため、研修でも見る順序を決めない"
