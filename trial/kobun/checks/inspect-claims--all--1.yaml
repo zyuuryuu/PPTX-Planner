@@ -1,0 +1,176 @@
+# checks/inspect-claims--all--1.yaml
+# 重大な検査(K02-04、K02-11、K02-22)は2段で行う。これは別のモデルによる2回目の前の1回目である。
+# K02-15: 探索の計画に result: disputed の問いはなく、対象がないため合格とした(item なし)。
+# K02-24、K02-26 は判定者がユーザーのため、この記録に verdict を書かない。
+task: inspect-claims
+target:
+- 02-answers.yaml
+- 02-claims.yaml
+commit: 790e392
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K02-03
+  item: Q3.1
+  verdict: pass
+  quote: 'from: [Q3.1.1, Q3.1.2, Q3.1.3, Q3.1.4]'
+- check: K02-03
+  item: Q3
+  verdict: pass
+  quote: 'from: [Q3.1, Q3.2]'
+- check: K02-03
+  item: Q2
+  verdict: pass
+  quote: 'from: [Q2.1, Q2.2]'
+- check: K02-03
+  item: Q4
+  verdict: pass
+  quote: 'from: [Q4.1, Q4.2]'
+- check: K02-03
+  item: Q0
+  verdict: pass
+  quote: 'from: [Q1, Q2, Q3, Q4]'
+- check: K02-04
+  item: Q1
+  verdict: pass
+  quote: 'qualifiers: [公用文作成の条件の一つ(ほかに「正確に書く」「気持ちに配慮して書く」)]'
+- check: K02-04
+  item: Q2
+  verdict: pass
+  quote: 'qualifiers: [政府内で活用されることを目指し, 参考となる考え方, 分量を調整する段階で]'
+- check: K02-04
+  item: Q2.1
+  verdict: pass
+  quote: 'qualifiers: [政府内で活用されることを目指し, 参考となる考え方, 書き直されることも多い]'
+- check: K02-04
+  item: Q2.2
+  verdict: pass
+  quote: 必要性の低い情報を分量を調整する段階で削る
+- check: K02-04
+  item: Q3
+  verdict: pass
+  quote: 見るところをどの順に見ればよいかは、建議に根拠がなく分からない
+- check: K02-04
+  item: Q3.1
+  verdict: fail
+  quote: それぞれ建議の決まりと直し方に沿って直す
+  reason: answer は「建議の決まりと直し方に沿って直す」と、決まりへの従いを求める強さで述べる。根拠の事実の限定は、できれば(F031)、早めに(F030)、留意する(F032)、付けるとよい(F028)、言い換えるとよい(F052)、必要に応じて(F056)、多用する書き方を避ける(使用の禁止ではない)(F041)など、目安や努力の表現である。これらを not_copied に回した理由は「見るところを挙げるだけで、個々の決まりの中身を述べないため関わらない」だが、answer の文は「沿って直す」と述べており、理由が文と合わない。文が決まりへの従いを述べる以上、限定は関わる。
+- check: K02-04
+  item: Q3.1.1
+  verdict: pass
+  quote: 結論は早めに、できれば最初の段落で示して
+- check: K02-04
+  item: Q3.1.2
+  verdict: pass
+  quote: 一文が50～60字ほどになってきたら読みにくくなっていないか意識するとよい
+- check: K02-04
+  item: Q3.1.3
+  verdict: fail
+  quote: 専門用語や外来語を語の性質や使う場面に応じて言い換えるか説明を付けて使い
+  reason: answer は専門用語と外来語の対応を「言い換えるか説明を付けて使う」の二択で述べる。根拠は、専門用語に「普及を図るべき用語は、工夫してそのまま用いる」(F047 ウ)を挙げ、外来語は「そのまま使うか、言い換えたり説明を付けたりといった対応を行うかは、…書き手が判断する」(F051)とする。そのまま使う選択肢が落ちており、qualifiers の「語の性質や使う場面に応じて」を写しても、文の述べる範囲は根拠より狭く強い。
+- check: K02-04
+  item: Q3.1.4
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には句点を打つとする
+- check: K02-04
+  item: Q3.2
+  verdict: pass
+  quote: 'answer: 分からない'
+- check: K02-04
+  item: Q4
+  verdict: pass
+  quote: 'qualifiers: [頻度の順位で、件数は示されていない'
+- check: K02-04
+  item: Q4.1
+  verdict: pass
+  quote: 一文が長い文書はたいてい結論も最後にあり、見出しや件名はあまり気にならない
+- check: K02-04
+  item: Q4.2
+  verdict: pass
+  quote: 分かりやすくしようとする余り正確さが損なわれてしまう場合があるので十分点検するとするが、文を分けて主語や接続が落ちることへの明示の注意はなく
+- check: K02-04
+  item: Q0
+  verdict: fail
+  quote: 建議の決まりに沿って見て直し
+  reason: answer は「建議の決まりに沿って見て直し」と述べる。Q3.1 と同じく、根拠の限定(できれば、早めに、留意する、付けるとよい、言い換えるとよい、必要に応じて、多用する書き方を避ける(使用の禁止ではない))は Q3.1 の not_copied に回って Q0 まで届いておらず、Q0 の qualifiers に写っているのは一部だけである。決まりへの従いを述べる文は、根拠より強い。
+- check: K02-08
+  item: answer
+  verdict: pass
+  quote: 受講者は送る前に文書の組み立て、文、用語、表記を見て社内文書を読み手が一度で分かるものに直せる
+- check: K02-08
+  item: C1
+  verdict: pass
+  quote: 建議は読み手が一度で分かるかの基準を示さず、伝えることを絞る、主旨を明確に示すなどの書き方を挙げる
+- check: K02-08
+  item: C2
+  verdict: pass
+  quote: 建議の対象は府省庁の文書で、社内文書に使うのはこの研修による当てはめである
+- check: K02-08
+  item: C3
+  verdict: pass
+  quote: この研修はこれらを見るところとし、建議に根拠がないため見る順序を決めない
+- check: K02-08
+  item: C4
+  verdict: pass
+  quote: 講師の経験では、一文の長さ、結論の位置、ほかの部署に通じない略語や専門用語の順につまずきが多い
+- check: K02-09
+  verdict: fail
+  quote: 'axis: 到達目標、前提となる知識、手順、誤りやすい点'
+  reason: 1つの項目が2つのグループに入る。C1(到達目標に当たる Q1)の「主旨を明確に示す」(F001 ウ)と、C3(手順に当たる Q3)の結論の位置(F030「結論は早めに示し」)は、同じ内容の別の言い方で、どちらのグループにも入る。また C1 の中身は建議が示す条件で、軸の「到達目標」(受講後にできること)に当たるのは claims の answer であり、C1 は軸の項目の名前と中身が合わない。C2 の「書き始める前に整理する」も、手順(見直しの前後の段階)と前提となる知識の両方に読める。
+- check: K02-11
+  item: C1
+  verdict: pass
+  quote: 努める(努力の目標)
+- check: K02-11
+  item: C2
+  verdict: pass
+  quote: 政府内で活用されることを目指し
+- check: K02-11
+  item: C3
+  verdict: pass
+  quote: 語の性質や使う場面に応じて
+- check: K02-11
+  item: C4
+  verdict: pass
+  quote: 頻度の順位で、件数は示されていない
+- check: K02-15
+  verdict: pass
+  quote: 'result: not-found'
+- check: K02-16
+  item: Q3.2
+  verdict: pass
+  quote: 建議に根拠がないため見る順序を決めない
+- check: K02-16
+  item: Q4.2
+  verdict: fail
+  quote: 建議は、言い換えるときも元の意味を損なわないよう注意している
+  reason: '探索の計画の Q4.2 は result: partial で、限界は「文を分けて主語や接続が落ちることへの明示の注意はなく、例(F036)から読み取れるだけ」である。Q4.2 の答えはこの限界を述べているが、C4 の文も qualifiers も not_copied も述べておらず、建議が注意しているとだけ読める。'
+- check: K02-19
+  item: answer
+  verdict: fail
+  quote: 'objections: []'
+  reason: 主張の4件とも objections が空である(02-claims.yaml の注釈は、検査の後に書くために空にしてあるとする)。検査セッションが素材台帳から組み立てた最も強い反論は次のとおり。送る前に一文を短く区切る直し方は、読み手が一度で分かる文書にならず、かえって正確さを損なう。解説は「単に長い短いが問題になるわけではない」「適当な長さは一概に決められない」とし(F034)、文を分けた例では「外国人」が「人」に変わり「このうち、」が補われる(F036)。分かりやすく書くことと正確さを保つことは「自然に両立すると言えない面がある」(F072)。C4 が最初に挙げる一文の長さは、依頼者個人の経験1つ(F073)だけに基づく。受講者が機械的に文を切れば、answer の「直せる」は成り立たない。この反論は objections にない。
+- check: K02-22
+  item: summary
+  verdict: fail
+  quote: 講師の経験で多いつまずきを中心に
+  reason: summary は多いつまずきを「中心に」当てると述べる。answer にこの語はなく、C4 は「講師の経験では…つまずきが多い」と頻度を述べるだけで、assumes に「重みづけに使う」とあるにとどまる。「中心に」は answer と主張より強い。
+warnings:
+- item: Q1
+  quote: 建議は「読み手が一度で分かるか」という形の基準は示さず
+  reason: 根拠の F001、F002、F004 は条件の項目を挙げる事実で、基準が建議のどこにもないという否定は、引用した事実からは言えない。不在を述べる文には、探索の範囲の限定が要る。answer にも C1 の文にも、その限定がない。C1 も同じ文を持つ。合否にはしなかった
+- item: Q2.2
+  quote: 建議は、書き始める前に、何を、どのような目的で、誰に向けて発信するのかを整理し
+  reason: F017 と F020 は出典が解説で、answer は主語を「建議は」とする。C2、Q3.1.1(F028、F031)も、解説の記述を「建議は」の主語で述べる。出典の区別は qualifiers にない。合否にはしなかった
+- item: Q2
+  quote: 書いた後に見直すことの両方を求めている
+  reason: F020 の見直しは、必要性の低い情報を削るための見直しである。Q2 の文は「見直す」とだけ述べ、範囲は qualifiers の「分量を調整する段階で」に回している。Q2.2 の答えは文中で述べている。合否にはしなかった
+- item: Q3.1.4
+  quote: 括弧の中で文が終わる場合には句点を打つとする
+  reason: qualifiers の「ただし…打たない」は省略形で、F067 の例外(引用部分や文以外に用いる場合、文が名詞で終わる場合)の中身を持たない。台帳の F067 の qualifiers が同じ形のため、写しとしては一致している。下流に写しても例外の内容は分からない
+- item: F011
+  quote: 地方公共団体や民間の組織によって活用されることを意識する
+  reason: inspect-sources--all--2 で F011、F043、F050、F053、F058、F064 は K01-08、K01-10 とも合格だが、01-sources.yaml の verified は false のままである。02-answers.yaml は verified が false の事実を使わず、F011 を Q2.1 の根拠から外している。F011 は建議本文が民間の組織による活用を意識するとする箇所で、Q2.1 の「挙げるだけ」の判断に関わる
+- item: C3
+  quote: 工程3で節の要点に写す
+  reason: not_copied の理由に認められるのは、文が別の言い方で述べていることと、述べる範囲に関わらないことの2つである。C3 の6件(付けるとよい、早めに、留意する、必要に応じて、横書きでは、基本とする)は「関わらない」を主な理由としつつ、先送りを理由に添えている。判定は「関わらない」の理由で行い、先送りは根拠にしなかった

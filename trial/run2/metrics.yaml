@@ -188,3 +188,30 @@ calls:
   seconds: 310
   note: 主張4+語彙表。check 1回で0件
   at: 15:41Z
+- stage: 2
+  task: inspect-claims
+  role: inspector
+  kind: agent
+  tokens: 164863
+  tool_uses: 15
+  seconds: 326
+  note: 不合格7(K02-04x3,09,16,19,22)、指摘6
+  at: 15:47Z
+- stage: 2
+  task: derive-answer-independently
+  role: inspector
+  kind: agent
+  tokens: 91163
+  tool_uses: 8
+  seconds: 42
+  note: 独立の導出
+  at: 15:47Z
+- stage: 2
+  task: read-summary-alone
+  role: inspector
+  kind: agent
+  tokens: 59704
+  tool_uses: 3
+  seconds: 14
+  note: 要約だけを読む
+  at: 15:47Z

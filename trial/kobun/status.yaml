@@ -16,18 +16,30 @@ artifacts:
     checks:
     - checks/check-plan-machine--all--1.yaml
   01-plan.yaml:
-    state: approved
-    commit: 91f8f30
+    state: draft
+    commit: 790e392
     rounds: 1
     checks:
     - checks/check-plan-machine--all--1.yaml
+    - checks/check-sources-machine--all--1.yaml
     - checks/inspect-plan--all--1.yaml
-    approved_by: user
-    approved_on: '2026-12-17'
   01-sources.yaml:
-    state: checked
-    commit: 12707eb
+    state: draft
+    commit: 790e392
     rounds: 2
     checks:
+    - checks/check-sources-machine--all--1.yaml
     - checks/inspect-sources--all--2.yaml
+  02-answers.yaml:
+    state: checked
+    commit: 790e392
+    rounds: 1
+    checks:
+    - checks/check-claims-machine--all--1.yaml
+  02-claims.yaml:
+    state: checked
+    commit: 790e392
+    rounds: 1
+    checks:
+    - checks/check-claims-machine--all--1.yaml
 slides: {}
