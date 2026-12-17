@@ -89,3 +89,30 @@ calls:
   seconds: 8
   note: null
   at: 15:14Z
+- stage: 1
+  task: request-research
+  role: designer
+  kind: agent
+  tokens: 88990
+  tool_uses: 13
+  seconds: 82
+  note: 調査依頼+聞き取り Q1-2(2問)。仕組みの定義は作らない
+  at: 15:16Z
+- stage: 1
+  task: gather-user-knowledge
+  role: requester
+  kind: agent
+  tokens: 58748
+  tool_uses: 5
+  seconds: 7
+  note: A1-2
+  at: 15:16Z
+- stage: 1
+  task: collect-facts
+  role: collector
+  kind: agent
+  tokens: 154426
+  tool_uses: 23
+  seconds: 342
+  note: 事実72、証言3
+  at: 15:22Z
