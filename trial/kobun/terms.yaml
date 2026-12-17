@@ -325,3 +325,214 @@ allowed:
   - 判断
   - 補う          # 工程4の直し(D021)。ch5-s4 の「「このうち、」を補う」
   - 問題          # 依頼者の指摘 A5-2 で足した ch2-s4 の「社内文書でよく見る問題」(D026)
+
+# ---- 工程6 propose-term-merges(D030)
+# 凍結の前に、同じ概念を指していそうな語の組(same-concept)と、2つの意味で使われていそうな語(two-meanings)を挙げた。
+# 拾い方: 語彙表の terms、banned、allowed と、04-storyline.yaml、05-proof.yaml(show、focus)、03-chapters.yaml、05-examples.yaml の
+#   文を見比べ、同じものを指して出る語と、文によって指すものが変わる語を拾った。
+# 候補と依頼者の判断の置き場は工程の定義にないため、ここに置いた(K06-17 は機械の検査がない)。
+# decision は依頼者の判断。null は判断待ち(requests/Q6-1.md)。ask: first は先に判断を求める候補、list は一覧で示す候補。
+candidates:
+  - id: M01
+    kind: same-concept
+    words: [標題, 件名]
+    where: 標題は ch4-s1 の題と要点(建議の書き方)。件名は 05-examples.yaml の EX05、EX06 と、05-proof.yaml の ch4-s3、ch6-s4 の show
+    recommendation: 標題に揃える。標題を語彙表に登録し(定義は「文書の先頭に置く、主題と文書の性格を示す一行」)、件名とタイトルを使わない語にする。承認済みの ch4-s1 が標題を使い、建議の書き方とも合う
+    alternative: 件名に揃える(社内のメールで受講者が使う語)。承認済みの ch4-s1 の題と要点を直すことになる
+    ask: first
+    decision: null
+  - id: M02
+    kind: same-concept
+    words: [結論, 主旨]
+    where: 結論は ch4-s2 の要点と章 ch4、ch5、ch6 の文。主旨は ch4-s3 の要点「読み手が最初の段落で主旨を読み取れる」と ch3-s1(建議の項目ウの引用)
+    recommendation: 同じものとして結論に揃える。主旨を使わない語にし、建議の引用(ch3-s1)だけを除く。ch4-s3 の要点の「主旨」を「結論」に置き換える(語を変える場合の機械的な置き換え)
+    alternative: 別のものとして残す(主旨は文書全体の言いたいこと、結論は文書で一番伝えたいこと)。2つの違いを受講者に説明する場所が要る
+    ask: first
+    decision: null
+  - id: M03
+    kind: same-concept
+    words: [直し方, 決まり, 留意点]
+    where: 直し方は ch2-s4 の要点「建議の直し方は…」と章 ch4 の要点。決まりは ch2-s4 の表の右の列(建議の決まり)と ch5-s4 の「決まりとして書いていない」。留意点は ch2-s1 の要点(建議の前書きの言い方)
+    recommendation: 決まりと直し方を別の語として登録する。決まり = 建議が項目として挙げる書き方の一つ一つ。直し方 = 決まりに沿って文書を書き換えるやり方。留意点は ch2-s1 だけで建議の前書きの言い方のため、allowed に残す
+    alternative: 直し方に揃え、ch2-s4 の表の列を「建議の直し方」にする。ch5-s4 の「決まりとして書いていない」(建議が明示していない)の区別が言えなくなる
+    ask: first
+    decision: null
+  - id: M04
+    kind: same-concept
+    words: [問題, つまずき]
+    where: 問題は ch2-s4(社内文書でよく見る3つの問題)。つまずきは第5章からの同じ3つ(講師への聞き取り F073)
+    recommendation: 分けたまま使う。第2章では「つまずき」の語を出す前のため「問題」と呼ぶ(D026)
+    alternative: 第2章も「つまずき」にする
+    ask: list
+    decision: 分けたまま使う。話すときも混ぜない(依頼者 A5-3)
+  - id: M05
+    kind: two-meanings
+    words: [文]
+    where: 見るところの名前の「文」(ch1-s2、ch6-s6)と、「長い文」「文を区切る」(ch4-s5、ch4-s6)
+    recommendation: 1つの意味として扱う。見るところの「文」は、文書の中の文そのものを見ることで、指すものは同じ。定義を「句点で区切られる一続きの言葉。見るところの1つとして、文書の中の文の長さと論点の数を見る」に改める
+    alternative: 見るところの名前を「文の長さと論点」などに変える。承認済みの第1章と章構成を直すことになる
+    ask: list
+    decision: null
+  - id: M06
+    kind: two-meanings
+    words: [用語]
+    where: 見るところの名前の「用語」(専門用語、外来語、略語)と、ch4-s8 の「元になった用語」(略語の元の長い語)
+    recommendation: 1つの意味として扱う(文書に使う語)。定義を「文書に使う語のうち、専門用語、外来語、略語と、略語の元になった語」に改める
+    alternative: ch4-s8 の「元になった用語」を「元の語」に変える。承認済みの要点を直すことになる
+    ask: list
+    decision: null
+  - id: M07
+    kind: two-meanings
+    words: [建議]
+    where: 「建議は…示さない」(建議と解説の全体)と、05-proof.yaml の show の「解説の文」「解説が挙げる」(建議に付いた解説の部分)
+    recommendation: 建議は全体を指すと決め、解説を別の語として登録する(定義は「建議に付いている解説の部分」。建議の本文とは別の概念)
+    alternative: 解説の語を使わず、全て「建議」と書く。建議の本文の決まりと解説の説明の重みの違いが言えなくなる
+    ask: list
+    decision: null
+  - id: M08
+    kind: same-concept
+    words: [見る, 点検, 確かめる]
+    where: 見るは「送る前に見るところを見る」(ch6-s6)。点検は「言い換えた後の点検」(ch5-s3)。確かめるは ch5-s3 の show
+    recommendation: 分けたまま使う。見る = 送る前に見るところを見ること。点検 = 言い換えた後の点検(T-rephrase-check)。確かめるは一般の語
+    alternative: 見るを点検に揃える
+    ask: list
+    decision: null
+  - id: M09
+    kind: same-concept
+    words: [直す, 言い換える, 区切る]
+    where: 直すは全体。言い換えるは用語(ch4-s7、ch5)。区切るは文(ch4-s5、ch4-s6)
+    recommendation: 分けたまま使う。言い換えると区切るは、直すのうちの特定のやり方である(not で近いが別の概念と示す)
+    alternative: なし
+    ask: list
+    decision: null
+# 対象を指す語(kind: noun)ごとに、同じ対象を指しうる別の語を挙げ、banned に入れるかの案を書いた(K06-19。置き場が工程の定義にないため、ここに置いた)。
+# propose は設計セッションの案。decision は依頼者の判断(null は判断待ち)。既に banned にある語は banned: done とした。
+synonym_review:
+- id: T-reader
+  others:
+  - 受け手
+  - 相手
+  propose: 入れない(資料の文に出ていない。出たら登録の手順で止める)
+  decision: null
+- id: T-trainee
+  others:
+  - 参加者
+  - 研修生
+  propose: 参加者は入れない(EX06 の架空の文書の中の語)。研修生は入れる
+  decision: null
+- id: T-instructor
+  others:
+  - 依頼者
+  - 先生
+  propose: 依頼者を入れる(A4-1、A4-3 で講師に揃えた)
+  decision: null
+- id: T-training
+  others:
+  - 講習会
+  - セミナー
+  propose: 講習会は入れない(EX04 の架空の文書の中の語)。セミナーは入れる
+  decision: null
+- id: T-document
+  others:
+  - 文章
+  - 書類
+  propose: 文章は入れる(文書と文の両方を指しうる)。書類は入れない(建議の例「罹災証明書」の説明の中の語)
+  decision: null
+- id: T-internal-doc
+  others:
+  - 社内メール
+  - ビジネス文書
+  propose: 入れる
+  decision: null
+- id: T-kengi
+  others:
+  - 公用文作成の考え方
+  - ガイドライン
+  propose: 公用文作成の考え方は出典の名前のため入れない。ガイドラインは入れる
+  decision: null
+- id: T-ministries
+  others:
+  - 役所
+  - 官公庁
+  propose: '役所は banned: done。官公庁を入れる'
+  decision: null
+- id: T-dept
+  others:
+  - 部門
+  - 課
+  propose: 入れない(部門長は EX06 の架空の文書の中の語。課は部署の例)
+  decision: null
+- id: T-checkpoint
+  others:
+  - 確認項目
+  - チェックポイント
+  - 重点
+  - 観点
+  propose: '確認項目、チェックポイント、重点は banned: done。観点を入れる'
+  decision: null
+- id: T-structure
+  others:
+  - 構成
+  - 文書の構造
+  propose: '構成は banned: done。文書の構造を入れる'
+  decision: null
+- id: T-sentence
+  others:
+  - 文章
+  propose: T-document の文章と同じ(入れる)
+  decision: null
+- id: T-terms
+  others:
+  - 言葉
+  - 語
+  propose: 入れない(言葉は「日常の言葉」「性格を示す言葉」で一般の語として使う)
+  decision: null
+- id: T-notation
+  others:
+  - 書き方
+  - 表記法
+  propose: 書き方は allowed のまま(見るところの全てに使う一般の語)。表記法を入れる
+  decision: null
+- id: T-jargon
+  others:
+  - 業界用語
+  - 社内用語
+  propose: 入れる
+  decision: null
+- id: T-abbrev
+  others:
+  - 略称
+  - 頭文字語
+  propose: 入れる
+  decision: null
+- id: T-conclusion
+  others:
+  - 主旨
+  - 要旨
+  propose: 主旨は候補 M02 の判断による。要旨を入れる
+  decision: null
+- id: T-stumble
+  others:
+  - 問題
+  - 重点
+  - 失敗
+  propose: '問題は候補 M04(分けたまま使う。依頼者 A5-3)。重点は banned: done。失敗を入れる'
+  decision: null
+- id: T-exercise
+  others:
+  - ワーク
+  - 練習
+  propose: 入れる
+  decision: null
+- id: T-rephrase-check
+  others:
+  - 直した後の点検
+  - 見直し
+  propose: '直した後の点検は banned: done。見直しを入れる'
+  decision: null
+- id: T-one-sentence
+  others:
+  - 1文
+  - 一つの文
+  propose: '1文は banned: done。一つの文は入れない(数を数える「1つの文」と同じ書き方として認める)'
+  decision: null

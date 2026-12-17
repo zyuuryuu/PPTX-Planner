@@ -1,0 +1,37 @@
+# 表現の対応表(工程6 map-patterns)。入力は 05-proof.yaml、style.yaml、型の定義 definitions/patterns.yaml。
+# 主張の種類の集計(30枚、土台は全て none): 並列の列挙 9、前後の対比 8、実物の提示 4、手順 4、言い切り 2、構造 1、項目の比較 1、因果 1。
+# 型は tools/render.py --patterns の一覧(描ける型)から選んだ。収容量を超える行(size: over)は置かない(D027)。
+# 既知の不合格(D027): 実物の提示と言い切りが statement を、前後の対比と項目の比較が table を共用する(K06-02)。
+#   ch5-s1 の holds の distinct-kinds を statement が表せない(K06-03)。どちらも描ける型が足りないことによる。
+- relation: statement              # 言い切り(ch3-s2、ch4-s11)
+  size: any
+  base: none
+  pattern: statement
+- relation: exhibit                # 実物の提示(ch2-s1、ch2-s2、ch5-s1、ch6-s2)。実物の提示の型(exhibit-image)は画像の土台で、描けもしない。代用
+  size: any
+  base: none
+  pattern: statement
+- relation: list                   # 並列の列挙(ch1-s2、ch2-s4、ch3-s1、ch4-s4、ch4-s5、ch4-s7、ch4-s10、ch5-s3、ch6-s6)
+  size: any
+  base: none
+  pattern: plain-list
+- relation: contrast-before-after  # 前後の対比(ch4-s3、ch4-s6、ch4-s9、ch4-s12、ch5-s4、ch6-s3、ch6-s4、ch6-s5)
+  size: any
+  base: none
+  pattern: table
+- relation: item-comparison        # 項目の比較(ch5-s2)。件数がなく順位だけのため、棒グラフは使えない
+  size: any
+  base: none
+  pattern: table
+- relation: process                # 手順(ch2-s3、ch4-s2、ch4-s8、ch6-s1)
+  size: any
+  base: none
+  pattern: step-flow
+- relation: structure              # 構造・階層(ch4-s1)
+  size: any
+  base: none
+  pattern: tree
+- relation: causality              # 因果(ap-s1)
+  size: any
+  base: none
+  pattern: cause-chain

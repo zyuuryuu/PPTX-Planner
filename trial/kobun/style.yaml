@@ -85,3 +85,68 @@ rules:
     issue: null
     exceptions: []
 terms: terms.yaml                  # 語彙表。工程1で作る
+
+# ---- 工程6 set-common-rules(D028)
+# 要点の位置。型の定義の既定から出発した。table は既定の題の直下から中身の下に変えた(前後の対比は、
+# 直す前と後を読んだ結果として要点に至るため)。中身の下の要点は、図を使える高さの範囲で広げ、
+# 余る高さは要点と脚注の間に残し、要点は図の直下に置く(オーナーの決定。tools/render.py の描き方と同じ)。
+point_position:
+  default: below-title
+  statement: body
+  plain-list: below-title
+  table: below-body
+  step-flow: below-body
+  tree: below-title
+  cause-chain: below-body
+# 資料に共通の規則(docs/stages/06-patterns.md の表の9つ)。テンプレートはなく、描画の道具の枠(tools/patterns-data.md)が
+# 定める項目はそれに従い、ここに写した。項目の名前のうち font_min、colors、max_hues_per_slide は道具が読む。
+common:
+  font_min:                        # 文字の大きさの下限(pt)。道具の既定と同じ。映して説明するため、これより小さくしない
+    title: 24pt
+    point: 18pt
+    body: 18pt                     # 本文と表のセル
+    figure_text: 16pt              # 図の中の文字
+    note: 14pt                     # 図の注記
+    footnote: 14pt                 # 脚注(限定、出典)
+  colors: {}                       # 色の割り当て。色相を使わない(下の color_targets)
+  color_targets:                   # 複数の図に出る対象と、色の扱い
+    - target: 見るところ(文書の組み立て、文、用語、表記)
+      appears_in: [ch1-s2, ch6-s3, ch6-s4, ch6-s5, ch6-s6]
+      color: null
+      reason: 4つは並列で重みも順序もない(D012)。色相を変えると別の種類と読まれ、見るところとつまずきの区別より強く出る。名前で示す
+    - target: つまずき(一文が長い、結論が最後まで出てこない、略語や専門用語が通じない)
+      appears_in: [ch2-s4, ch5-s1, ch5-s2, ch6-s6]
+      color: null
+      reason: 第2章では「問題」、第5章からは「つまずき」と呼ぶ(D026)。色で同じ対象と示すと、呼び分けと食い違う。名前で示す
+  max_hues_per_slide: 1            # 1枚で使う色相の数の上限。色の割り当てがないため、灰色と黒だけで描く。1は予備
+  emphasis:                        # 強調の方法
+    how: 黒の太い線(5px)で囲み、文字を太字にする。面を塗る型では、強調する面だけを濃い灰色にする
+    limit: 1枚に1か所まで。立証の設計の focus に当たる要素に付ける(body.highlight)
+    not: 色、下線、文字の大きさの違いで強調しない
+  arrows_and_shapes:               # 矢印と図形の意味
+    arrows:
+      - {line: 細い矢印(3px), meaning: 順序(段階の流れの次の段へ)}
+      - {line: 太い矢印(6px)と「ので」, meaning: 因果(原因から結果へ)}
+    shapes:
+      - {shape: 角の丸い四角, meaning: 段、要素、標題の部分}
+      - {shape: 灰色の線(矢印なし), meaning: 階層の木の、全体と部分のつながり}
+    not: 意味を決めていない矢印や図形(ひし形、円)を使わない。接続詞の代わりに矢印を使わない(P007)
+  flow_direction: left-to-right    # 時間と因果は左から右に流す。直す前は左、直した後は右に置く
+  fixed_positions:                 # 定位置。要点の位置は point_position による
+    title: 上端の左。1行
+    provenance_mark: 題の行の右端(資料の型 training の annotation が mark。出典、案、運用の印)
+    legend: 置かない(凡例を要するグラフを使わない)
+    unit: 値の直後(この資料には出典のある数値がほぼない)
+    source: 脚注(下端の線の下)
+    qualifiers: 脚注(資料の型 training の annotation が footnote)
+    notes: スライドの外のノート(口頭で補う説明)
+    page: 下端の右
+    fictional_example: 架空の例文を載せるスライドは、表の列の名前か、中身の下の説明に「架空の例」と書く(依頼者の指示 A5-1)
+  summary_form:                    # 要約の形
+    form: 要約の文だけにする。根拠は添えない(要約の文は二文に分ける。D015)
+    ask_reader: 読み手に求めること(送る前に毎回見るところを見て直す)は要約に載せない。結びの章 ch6 のスライドが述べる
+  metadata:                        # 出力するファイルの付帯情報
+    title: 資料の題
+    author: 空にする(ブリーフの「載せないもの」により、社員の名前を入れない)
+    company: 入れない
+    keywords: 入れない

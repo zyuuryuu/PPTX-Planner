@@ -1,0 +1,64 @@
+# 資料の型の定義(docs/patterns.md の項目)。この資料で使う型だけを置く(工程6 map-patterns。D027)。
+# 描ける型は tools/render.py --patterns の一覧に限った。収容量は tools/patterns-data.md の値を写した(docs では未確定)。
+- id: statement
+  relations: [statement, exhibit]   # exhibit(実物の提示)は、描ける型に実物の提示の型がないための代用(D027)
+  base: none
+  expresses: [emphasized]
+  implies: [emphasized]
+  data: {text: 言い切る文、または見せる文書の文面, quote_of: 引用元の事実, attribution: 引用の下の説明}
+  point_position: body
+  capacity: {point_chars: 68, text_chars_with_value: 50}
+  overflow_to: null
+  renderers: {html: tools/render.py の statement}
+- id: plain-list
+  relations: [list]
+  base: none
+  expresses: []
+  implies: []
+  data: {title: 一覧の題, items: ['項目、または {text, sub}']}
+  point_position: below-title
+  capacity: {items: 9, item_chars: 42}
+  overflow_to: table
+  renderers: {html: tools/render.py の plain-list}
+- id: table
+  relations: [contrast-before-after, item-comparison]
+  base: none
+  # 行は同じ観点で比べられる(comparable)。直す前と直した後の2つの列を左右に対称に置くと対になる(opposed)。
+  # 順位の列を置き、上から順に並べると順序が出る(ordered)。implies は表の形から必ず出る comparable だけとする。
+  expresses: [comparable, opposed, ordered]
+  implies: [comparable]
+  data: {columns: [列の名前], rows: [[セル]]}
+  point_position: below-body
+  capacity: {rows_2cols_40chars: 5, rows_3cols_40chars: 3}
+  overflow_to: null
+  renderers: {html: tools/render.py の table}
+- id: step-flow
+  relations: [process]
+  base: none
+  expresses: [ordered]
+  implies: [ordered]
+  data: {steps: [{name: 段の名前, description: 説明}]}
+  point_position: below-body
+  capacity: {steps: 5, name_chars: 16, description_chars_4steps: 60}
+  overflow_to: null
+  renderers: {html: tools/render.py の step-flow}
+- id: tree
+  relations: [structure]
+  base: none
+  expresses: [hierarchical, distinct-kinds]
+  implies: [hierarchical]
+  data: {root: 根の名前, children: [子]}
+  point_position: below-title
+  capacity: {leaves: 6, name_chars: 20, depth: 3}
+  overflow_to: null
+  renderers: {html: tools/render.py の tree}
+- id: cause-chain
+  relations: [causality]
+  base: none
+  expresses: [causal, ordered]
+  implies: [causal, ordered]
+  data: {chain: [原因から結果への順の項目]}
+  point_position: below-body
+  capacity: {chain: 4, item_chars: 60}
+  overflow_to: null
+  renderers: {html: tools/render.py の cause-chain}
