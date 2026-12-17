@@ -1,0 +1,31 @@
+# checks/compare-summary-reading--all--1.yaml
+# summary だけを読んで書かれた結論と理由(work/answers/read-summary-alone.yaml)を、answer と claims に当てた。
+# 食い違いの有無だけを記録し、どちらが正しいかは決めない。
+task: compare-summary-reading
+target:
+  - 02-claims.yaml
+  - work/answers/read-summary-alone.yaml
+commit: 790e392
+round: 1
+model: claude-sonnet-5-5
+results:
+  - check: K02-23
+    item: 結論
+    verdict: pass
+    quote: "受講者は送る前に文書の組み立て、文、用語、表記を見て社内文書を読み手が一度で分かるものに直せる(answer)"
+    reason: 読み取った結論「社内文書を、読み手が一度で分かるものに直せるようになる」は、向きも対象(社内文書、一度で分かる)も answer と同じである。「送る前に」と四つの見るところは、summary の文にもないため読み取りに現れない。
+  - check: K02-23
+    item: 理由 見るところを順序を決めずに当てる
+    verdict: pass
+    quote: "この研修はこれらを見るところとし、建議に根拠がないため見る順序を決めない。(C3)"
+    reason: 読み取った理由「見るところ(建議が示すもの)を、順序を決めずに当てはめる」は、C3 に当たる。
+  - check: K02-23
+    item: 理由 講師の経験で多いつまずきを中心に扱う
+    verdict: pass
+    quote: "講師の経験では、一文の長さ、結論の位置、ほかの部署に通じない略語や専門用語の順につまずきが多い。(C4)"
+    reason: 読み取った理由「講師の経験で多いつまずきを中心に扱う」は、C4 に当たる。
+  - check: K02-23
+    item: 結論と理由が「分からない」でないこと
+    verdict: pass
+    quote: "結論: 受講者は、社内文書を、読み手が一度で分かるものに直せるようになる。"
+    reason: 結論も理由も述べられている。「建議」「見るところ」の指す内容は分からないと別に書かれているが、結論と理由が「分からない」ではない。

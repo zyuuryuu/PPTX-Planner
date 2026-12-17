@@ -1,0 +1,34 @@
+# checks/compare-derived-answer--all--1.yaml
+# 独立に書いた答え(work/answers/derive-answer-independently.yaml)を、02-claims.yaml の answer と比べた。
+# どちらが正しいかは決めない。食い違いは、主張の骨子の承認の際にユーザーに示す(K02-18)。
+task: compare-derived-answer
+target:
+  - 02-claims.yaml
+  - work/answers/derive-answer-independently.yaml
+commit: 790e392
+round: 1
+model: claude-sonnet-5-5
+results:
+  - check: K02-18
+    item: 結論の向き
+    verdict: pass
+    quote: "受講者は送る前に文書の組み立て、文、用語、表記を見て社内文書を読み手が一度で分かるものに直せる"
+    reason: 独立した答えも「送る前にどこをどう直せばよいか」に直し方で答えており、向きは同じである。
+  - check: K02-18
+    item: 見る順序の条件
+    verdict: fail
+    quote: "この研修はこれらを見るところとし、建議に根拠がないため見る順序を決めない。(C3)"
+    reason: |
+      独立した答えは「直す手順と、手順ごとに見るところ」を手順1〜7の順で示し、「直す順は、この順に合わせると効きやすい(順序の根拠は証言であり、建議や解説の定めではない)」と順序を付けた。answer は順序を決めない。順序の有無が食い違う。
+  - check: K02-18
+    item: 対象の範囲
+    verdict: fail
+    quote: "文書の組み立て、文、用語、表記を見て"
+    reason: |
+      独立した答えは、四つの見るところに加え、「手順7 最後に、正確さを損なっていないか点検する」と、前提として「読み手は誰か、読み手は何を知りたいかを決める」を挙げた。answer の本文には、正確さの点検がない(C4 の言い換えの注意に当たる箇所はある)。範囲が一致すると言い切れない。
+  - check: K02-18
+    item: 付けた条件
+    verdict: fail
+    quote: "受講者は送る前に文書の組み立て、文、用語、表記を見て社内文書を読み手が一度で分かるものに直せる"
+    reason: |
+      独立した答えは「建議と解説は国の府省庁の公用文についての考え方である…社内文書の直し方としては参考にするもの」「直し方を守れば読み手が一度で分かる、という効果を確かめたデータはない」と条件を付けた。answer は条件を付けず、言い切っている(C2 の qualifiers に限定はある)。条件の有無が食い違う。
