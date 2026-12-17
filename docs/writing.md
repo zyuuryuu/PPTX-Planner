@@ -148,6 +148,8 @@ not_copied:
 | 辞書 `tools/textlint/redundant.yml` と textlint の規則 | 意味の重複と、回りくどい言い方 | `KX-05` |
 | 辞書 `tools/textlint/decoration.yml`、`openers.yml`、`translationese.yml` | 飾り、書き出しの決まり文句、英語の直訳に由来する言い回し | `KX-06`、`KX-07`、`KX-08` |
 | textlint の規則と、「の」の連続の数 | 同じ助詞の重なり、「名詞+の」の連続 | `KX-03` |
+| `tools/check.py` が字数を数える。上限は資料の表現規約の `limits.sentence_max_chars`(建議は、50から60字ほどになったら読みにくくないか意識するとよい、とする) | 1文の長さ | `KX-01` |
+| 形態素解析(kuromojin)で語を切り分けて数える。上限は `limits.max_same_word` | 1文の中での同じ語の繰り返し | `KX-11` |
 | `tools/check.py` が文末を数える | です・ます調と、常体(である調)の混在 | `KX-12` |
 
 辞書の語は、建議に例があるものを出典とともに載せる。建議に例がない語は、辞書の中にそう書く。誤検出が見つかったら、辞書から消すか、語を絞る。
