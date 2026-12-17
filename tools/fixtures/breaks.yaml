@@ -753,6 +753,27 @@ cases:
   - file: 07-slides/ch1.yaml
     old: "  sources: [F002, F003]\n"
     new: "  sources: [F002, F003]\n  verbatim:\n  - {path: text, kind: quote, fact: F002}\n"
+- check: K07-44
+  how: 説明の文で、別の章を位置で指す
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: "  text: 前の年度の応答率は{F002}である\n"
+    new: "  text: 前の年度の応答率は{F002}である。理由は次の章で述べる\n"
+- check: K07-45
+  how: 略語を定義して、後で使わない
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: "  text: 前の年度の応答率は{F002}である\n"
+    new: "  text: 前の年度の応答率(以下「前年度率」という。)は{F002}である\n"
+- check: K07-46
+  how: 同じ節で続く2枚を同じ形の表にし、列の名前を1つだけ変える
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: "    type: plain-list\n    data:\n      items:\n        - 応答率は、着信のうち"
+    new: "    type: table\n    data:\n      columns: [項目, 数え方, 対象]\n      items:\n        - 応答率は、着信のうち"
+  - file: 07-slides/ch1.yaml
+    old: "    type: statement\n    data:\n      value: F003\n"
+    new: "    type: table\n    data:\n      columns: [項目, 数え方, 範囲]\n      value: F003\n"
 - check: K08-01
   how: 工程2の検査を不合格にする
   edits:

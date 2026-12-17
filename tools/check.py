@@ -2304,6 +2304,63 @@ def k07_43(d, r):
                 R.ng(where, f"kind: {kind}", "kind が quote(引用)でも example(例文)でもない")
 
 
+def ordered_specs(d):
+    """スライド仕様を、ストーリーラインの順に (ファイル名, スライド仕様, ストーリーラインの1件) で返す。"""
+    specs = {s.get("id"): (name, s) for name, s in d.slide_specs()}
+    return [(specs[x.get("id")][0], specs[x.get("id")][1], x) for x in d.story if x.get("id") in specs]
+
+
+def spec_strings(slide, with_verbatim=False):
+    """スライド仕様の、読み手が目にする文(題、要点、説明、ノート、中身)を (位置, 文) で返す。"""
+    out = [(f, slide[f]) for f in ("title", "point", "text", "notes") if isinstance(slide.get(f), str)]
+    out += body_strings(slide.get("body"), set())
+    return out if with_verbatim else [(p, v) for p, v in out if not is_verbatim(slide, p)]
+
+
+RELATIVE_RE = re.compile(r"(?:次|前|後|先|上|下|以下|以上)の(?:章|節|スライド|ページ)|前章|次章|後述|前述|後掲|前掲")
+ABBREV_RE = re.compile(r"以下[、,]?[「『]([^」』]{1,20})[」』](?:という|とする|と呼ぶ)")
+
+
+@check("K07-44", "K07-45", "K07-46", needs=[STORY],
+       partial={"K07-46": "同じ節で続く2枚が同じ型で、列の数が同じ、かつ半分以上の列の名前が同じ表を、同じ形の表とみなす。それ以外の表どうしは比べない"})
+def k07_mentions(d, r):
+    order = ordered_specs(d)
+    # K07-44 位置で指す言及
+    for name, s, _ in order:
+        R = r.of("K07-44", name)
+        hits = [f"{p}: {m.group(0)}" for p, v in spec_strings(s) for m in RELATIVE_RE.finditer(strip_refs(v))]
+        R.judge(not hits, s.get("id"), "、".join(hits) or "位置で指す言及なし",
+                "別の章やスライドを、位置(「次の章」「前のスライド」など)で指している。スライドのID({ch3-s1})で指す: " + "、".join(hits))
+    # K07-45 定義した略語を、後で使っているか
+    flat = [(name, s.get("id"), p, v) for name, s, _ in order for p, v in spec_strings(s, with_verbatim=True)]
+    for i, (name, sid, p, v) in enumerate(flat):
+        for m in ABBREV_RE.finditer(v):
+            ab = m.group(1)
+            later = v[m.end():].count(ab) + sum(x[3].count(ab) for x in flat[i + 1:])
+            r.of("K07-45", name).judge(later > 0, f"{sid} {p}", short(v, 50),
+                                         f"略語「{ab}」を定義したが、後で使っていない。略語を定義せずに元の語を書く")
+    # K07-46 同じ形の表の列の名前
+    def cols(s):
+        body = s.get("body") if isinstance(s.get("body"), dict) else {}
+        data = body.get("data") if isinstance(body.get("data"), dict) else {}
+        c = data.get("columns")
+        if not isinstance(c, list):
+            return None
+        return [x.get("name") if isinstance(x, dict) else x for x in c]
+    for (n1, a, sa), (n2, b, sb) in zip(order, order[1:]):
+        ca, cb = cols(a), cols(b)
+        same_place = sa.get("section") == sb.get("section") and sa.get("section")
+        same_type = (a.get("body") or {}).get("type") == (b.get("body") or {}).get("type")
+        if not (ca and cb and same_place and same_type and len(ca) == len(cb)):
+            continue
+        same = sum(x == y for x, y in zip(ca, cb))
+        if same * 2 < len(ca):
+            continue
+        diff = [f"{i}: {x} / {y}" for i, (x, y) in enumerate(zip(ca, cb)) if x != y]
+        r.of("K07-46", n2).judge(not diff, f"{a.get('id')} と {b.get('id')}", "列: " + "、".join(map(str, cb)),
+                                 "同じ形の表なのに、列の名前が違う(列の番号: 前のスライド / このスライド): " + "、".join(diff))
+
+
 @check("K07-11", "K07-24", needs=[SOURCES, STORY])
 def k07_refs(d, r):
     known = d.all_ids()

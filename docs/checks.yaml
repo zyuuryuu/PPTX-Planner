@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 248
+count: 251
 checks:
 
 # ---- 工程0
@@ -1459,6 +1459,30 @@ checks:
   check: "`verbatim` の各項目の `path` に当たる文がある。`kind` が `quote` なら、`fact` がスライドの `sources` の事実で、文が省略の印で区切った断片ごとにその事実の `quote` にある"
   judge: machine
   defined_in: stages/07-slide-spec.md#引用と例文
+
+- id: K07-44
+  stage: 7
+  group: "資料の中の言及"
+  target: "スライド仕様: 題、要点、説明、ノート、中身の文(`verbatim` を除く)"
+  check: "別の章やスライドを、位置(「次の章」「前のスライド」「後述」など)で指していない。スライドのIDで指す"
+  judge: machine
+  defined_in: stages/07-slide-spec.md#資料の中の言及
+
+- id: K07-45
+  stage: 7
+  group: "資料の中の言及"
+  target: "スライド仕様: 略語の定義(「以下「〇〇」という」)"
+  check: "定義した略語を、定義した後に1回以上使っている"
+  judge: machine
+  defined_in: stages/07-slide-spec.md#資料の中の言及
+
+- id: K07-46
+  stage: 7
+  group: "資料の中の言及"
+  target: "スライド仕様: 同じ節で続く、同じ形の表の列の名前"
+  check: "同じ節で続く2枚が、同じ型で、列の数が同じで、半分以上の列の名前が同じ表なら、全ての列の名前が同じである"
+  judge: machine
+  defined_in: stages/07-slide-spec.md#資料の中の言及
 
 # ---- 工程8
 
