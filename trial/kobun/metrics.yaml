@@ -1,0 +1,46 @@
+calls:
+- stage: 0
+  task: draft-brief
+  role: designer
+  kind: agent
+  tokens: 86204
+  tool_uses: 9
+  seconds: 73
+  note: 1回目。質問6件を出して停止
+  at: 15:06Z
+- stage: 0
+  task: draft-brief
+  role: requester
+  kind: agent
+  tokens: 54966
+  tool_uses: 3
+  seconds: 11
+  note: 依頼者役 A0-1。sonnet。ほぼ固定費
+  at: 15:06Z
+- stage: 0
+  task: draft-brief
+  role: designer
+  kind: agent
+  tokens: 88371
+  tool_uses: 13
+  seconds: 77
+  note: 2回目。問いの案を Q0-2 で出して停止
+  at: 15:08Z
+- stage: 0
+  task: draft-brief
+  role: requester
+  kind: agent
+  tokens: 55727
+  tool_uses: 5
+  seconds: 8
+  note: A0-2
+  at: 15:08Z
+- stage: 0
+  task: create-style
+  role: designer
+  kind: agent
+  tokens: 112536
+  tool_uses: 21
+  seconds: 118
+  note: ブリーフ仕上げ+style+Q0-3。check 1回で0件
+  at: 15:10Z
