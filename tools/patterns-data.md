@@ -315,12 +315,14 @@ body:
 | `count` | 全体の枚数 |
 | `measures` | 診断に含めた測定(`text-contrast`、`adjacent-contrast`、`hue-count`) |
 | `patterns` | 描ける型の一覧 |
-| `slides[]` | スライドごとに、`id`、`no`(ページ番号)、`kind`(区分)、`chapter`、`mode`(`spec`、`placeholder`、`skeleton`、`auto`)、`type`、`title` と `point`(描いた結果から抜き出した文)、`colors`(文字と背景の色の差の最小、隣り合う面の色の差の最小、色相の数)、`emphasis`、`notes`、`inputs_hash`、`diagnostics`、`wraps`(図の中の文字を折り返した位置) |
+| `slides[]` | スライドごとに、`id`、`no`(ページ番号)、`kind`(区分)、`chapter`、`mode`(`spec`、`placeholder`、`skeleton`、`auto`)、`type`、`title` と `point`(描いた結果から抜き出した文)、`colors`(文字と背景の色の差の最小、隣り合う面の色の差の最小、色相の数)、`emphasis`、`notes`、`inputs_hash`、`diagnostics`、`wraps`(図の中の文字を折り返した位置)。注釈つきの画像のスライドだけ、`annotations` |
+| `slides[].annotations` | 注釈つきの画像の印ごとに、`region`(範囲の `id`)、`no`(番号)、`target`(指す範囲。枠の線の太さの半分を含む)、`mark`(画像の上の番号の印。円を囲む四角)、`caption`(画像の右の説明。番号の印と、文を置く幅)。位置は図の座標(図の左上を原点とし、スライドと同じ縮尺の px)で、`[x, y, 幅, 高さ]` |
 
 | 検査 | 読むもの | 不合格にするもの |
 |---|---|---|
 | `K06-06` | `build/samples/diagnostics.json` の `patterns` | 表現の対応表の型が、描ける型の一覧にない |
 | `K06-11` | `build/samples/diagnostics.json` | 見本のスライドに、エラーの診断がある |
+| `K07-18` | `build/diagnostics.json` の `annotations` | 注釈つきの画像のスライドで、印か説明の四角が、その番号の指す範囲(`target`)に重なる(面積が0より大きい。辺が接するだけなら重ならないとする)。`annotations` がない。ほかの範囲との重なりは見ない |
 | `K07-40` | `build/diagnostics.json` | 章のスライドに、3つの測定の値がない |
 | `K07-41` | `build/diagnostics.json` | 章のスライド(章扉とまとめを含む)に、`overflow`、`title-lines`、`point-lines`、`overlap`、`unrendered`、`font-too-small` の診断がある |
 | `K08-04` | `build/diagnostics.json` | 全スライドを描いた結果でない。スライド仕様から描いていないスライドがある。エラーの診断がある |
