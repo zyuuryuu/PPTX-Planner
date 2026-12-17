@@ -1,9 +1,12 @@
 # 状態の記録。機械の命令(tools/status.py、tools/check.py --write)だけが書く。直接は直さない。
 artifacts:
   00-brief.md:
-    state: checked
-    commit: fe46430
+    state: approved
+    commit: 4491ed7
     rounds: 1
     checks:
+    - checks/check-brief-machine--all--1.yaml
     - checks/inspect-brief--all--1.yaml
+    approved_by: user
+    approved_on: '2026-12-17'
 slides: {}
