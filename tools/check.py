@@ -902,7 +902,6 @@ TODO = {
     "K06-17": (R_FORMAT, "候補とユーザーの判断の記録の置き場がない"),
     "K06-19": (R_FORMAT, "banned に入れるかを決めた記録の置き場がない"),
     "K07-10": (R_EXTERNAL, "章のブランチと、比べる元の版の指定が要る"),
-    "K07-18": (R_RENDER, "印と説明を置いた位置が要る"),
     "K07-23": (R_VALUE, "型の収容量の値と、項目との対応が未確定"),
     "K07-30": (R_FORMAT, "色の割り当ての書式と、図や表のデータの中の対象の引き方がない"),
     "K07-31": (R_FORMAT, "色の割り当ての書式がない"),
@@ -1942,6 +1941,48 @@ def k07_render(d, r):
                   "描画上の診断に含まれない項目がある: " + "、".join(missing))
         bad = [x for x in as_list(e.get("diagnostics")) if isinstance(x, dict) and x.get("kind") in DIAG_KINDS_BUILD]
         R41.judge(not bad, sid, f"描画上の診断 {len(bad)}件" + (": " + diag_quote(bad) if bad else ""), "描画上の診断がある")
+
+
+def box_overlap(a, b):
+    """2つの四角([x, y, 幅, 高さ])の重なりの面積。辺が接するだけなら0。"""
+    try:
+        w = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0])
+        h = min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1])
+    except (TypeError, IndexError):
+        return None
+    return w * h if w > 0 and h > 0 else 0
+
+
+@check("K07-18", needs=[STORY],
+       partial="指す対象は、その印と説明の番号が指す範囲(枠の線を含む)とする。ほかの範囲との重なりは見ない。"
+               "印は円を囲む四角、説明は番号の印と文を置く幅の四角で判定する。描画が診断に書いた位置(annotations)を読む")
+def k07_18(d, r):
+    for name, s in d.slide_specs():
+        body = s.get("body") if isinstance(s.get("body"), dict) else {}
+        if body.get("type") != "annotated-image-steps":
+            continue
+        sid = s.get("id")
+        R = r.of("K07-18", name)
+        e = d.diagnosed(R, None, sid)
+        if e is None:
+            continue
+        anns = e.get("annotations")
+        if not isinstance(anns, list):
+            R.ng(sid, "annotations: なし", "印と説明を置いた位置が、描画上の診断にない。描き直す")
+            continue
+        quotes, bad = [], []
+        for a in dicts(anns):
+            for part, label in (("mark", "印"), ("caption", "説明")):
+                if part not in a:
+                    continue
+                area = box_overlap(a.get(part), a.get("target"))
+                quotes.append(f"{a.get('region')} の{label} {a.get(part)} / 対象 {a.get('target')}")
+                if area is None:
+                    bad.append(f"{a.get('region')} の{label}の位置を読めない")
+                elif area > 0:
+                    bad.append(f"{a.get('region')} の{label}が、指す対象に {area:.0f}px² 重なる")
+        R.judge(not bad and quotes, sid, "、".join(quotes[:4]) + (f" ほか{len(quotes) - 4}件" if len(quotes) > 4 else "") or "位置なし",
+                "、".join(bad) or "印と説明を置いた位置が、描画上の診断にない。描き直す")
 
 
 @check("K08-04", needs=[STORY])

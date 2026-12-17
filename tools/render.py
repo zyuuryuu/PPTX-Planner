@@ -1168,6 +1168,9 @@ def r_annotated_image_steps(ctx):
     sv.ext(ox + dw + PAD, oy + dh + PAD)
     R = 17
     placed = []
+    # 置いた位置(図の座標。[x, y, 幅, 高さ])。K07-18 が、印と説明が指す対象に重なっていないかを判定する
+    ctx.annotations = []
+    box = lambda x0, y0, x1, y1: [round(x0, 1), round(y0, 1), round(x1 - x0, 1), round(y1 - y0, 1)]
     for n, rid in enumerate(order, 1):
         bx, by, bw_, bh_ = regions[rid]['box']
         x, y = ox + (bx - cx0) * iw * scale, oy + (by - cy0) * ih * scale
@@ -1185,6 +1188,9 @@ def r_annotated_image_steps(ctx):
         cid = sv.nid('c')
         sv.raw(f'<circle id="{cid}" cx="{px:.1f}" cy="{py:.1f}" r="{R}" fill="{INK}"/>')
         sv.text(px, py + FIG * 0.35, str(n), FIG, 'middle', '#ffffff', True, inside=cid)
+        # 対象は、枠の線の太さ(3px)の半分を外に含める。印は、円を囲む四角
+        ctx.annotations.append({'region': rid, 'no': n, 'target': box(x - 1.5, y - 1.5, x + w + 1.5, y + h + 1.5),
+                                'mark': box(px - R, py - R, px + R, py + R)})
     # 説明: 画像の右に、番号の順で並べる
     tx = ox + dw + PAD + 30
     twid = CW - tx - 46
@@ -1199,6 +1205,7 @@ def r_annotated_image_steps(ctx):
         sv.text(tx + R, yy + R + FIG * 0.35, str(n), FIG, 'middle', '#ffffff', True, inside=cid)
         for k, l in enumerate(lines):
             sv.text(tx + 2 * R + 12, yy + R + BODY * 0.35 + k * BODY * 1.4, l, BODY, role='body')
+        ctx.annotations[n - 1]['caption'] = box(tx, yy, tx + 2 * R + 12 + twid, yy + max(2 * R, len(lines) * BODY * 1.4))
         yy += max(2 * R, len(lines) * BODY * 1.4) + 18
     h = max(oy + dh + PAD, yy)
     check_width(ctx, sv.w)
@@ -2489,6 +2496,8 @@ def main(argv=None, level=None):
             'emphasis': sorted(ctx.ems), 'notes': getattr(ctx, 'notes', ''), 'inputs_hash': digest,
             'diagnostics': ds, 'wraps': ctx.wraps,
         }
+        if getattr(ctx, 'annotations', None) is not None:
+            per[sid]['annotations'] = ctx.annotations
     ordered = [per[it['id']] for it in seq if it['id'] in per]
     allds = [d for s in ordered for d in s['diagnostics']]
     summary = {k: sum(1 for d in allds if d['severity'] == k) for k in ('error', 'warning', 'info')}

@@ -313,6 +313,37 @@ def test_built_text(t):
     return ["K08-05", "K08-06"]
 
 
+def test_annotations(t):
+    """注釈の印と説明の位置を読む検査(K07-18)。壊した版を確かめた検査のIDを返す。"""
+    cid = "K07-18"
+    t.expect(not failed(MINI, cid), f"{cid} が見本の描画の結果で合格になる", f"{failed(MINI, cid)[:3]}")
+    deck = broken_copy([])
+    rows = failed(deck, cid)
+    t.expect(rows and "描画の結果がない" in rows[0]["reason"], f"描画の結果がないと、{cid} が不合格になる", f"{rows[:1]}")
+    render(deck)
+    path = deck / "build" / "diagnostics.json"
+    saved = path.read_text(encoding="utf-8")
+    d = json.loads(saved)
+    anns = next(e for e in d["slides"] if e["id"] == "ap-s3").get("annotations") or []
+    t.expect(len(anns) == 2 and all({"target", "mark", "caption"} <= set(a) for a in anns),
+             "注釈つきの画像の、対象、印、説明の位置を診断に書く", f"{anns}")
+    # 描いた後の診断で、1つ目の印を、指す対象の左上の角に重ねる
+    tx, ty = anns[0]["target"][:2]
+    anns[0]["mark"] = [tx - 10, ty - 10, 34, 34]
+    path.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    rows = failed(deck, cid)
+    t.expect([r["item"] for r in rows] == ["ap-s3"] and all(r["level"] == "fail" for r in rows) and "の印が、指す対象に" in rows[0]["reason"],
+             f"{cid} が壊した版で不合格になる(描いた後の診断で、印を指す対象に重ねる)", f"{[(r['item'], r['reason']) for r in rows]}")
+    del next(e for e in d["slides"] if e["id"] == "ap-s3")["annotations"]
+    path.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    rows = failed(deck, cid)
+    t.expect(rows and "位置が、描画上の診断にない" in rows[0]["reason"], f"印と説明の位置が診断にないと、{cid} が不合格になる", f"{rows[:1]}")
+    path.write_text(saved, encoding="utf-8")
+    t.expect(not failed(deck, cid), f"描いた診断に戻すと、{cid} が合格になる")
+    shutil.rmtree(deck.parent)
+    return [cid]
+
+
 def test_status(t):
     deck = broken_copy([])
     for path in (deck / "checks").glob("*"):
@@ -392,7 +423,7 @@ def main(argv=None):
     test_fixture(t)
     test_cases(t, breaks)
     test_format(t, breaks)
-    rendered = set(test_render(t)) | set(test_built_text(t))
+    rendered = set(test_render(t)) | set(test_built_text(t)) | set(test_annotations(t))
     uncovered = test_tables(t, breaks, rendered)
     test_status(t)
     if "tmp" in _BUILD:
