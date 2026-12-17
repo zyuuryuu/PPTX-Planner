@@ -4,22 +4,23 @@
 # 直す前と後の例文は架空のもので、スライド仕様(工程7)で書く。例のスライドの出どころは、要点の出どころで書く(D020)。
 # 限定(qualifiers)は、限定の引き継ぎの決まりにより根拠の事実の文字列のまま写した。読み手向けの平易な文にするのはスライド仕様で行う(A3-3、D020)。
 # 資料の型 training の annotation は provenance: mark のため、全てのスライドに provenance を書いた。
+# 検査の1回目(checks/inspect-storyline--all--1.yaml)を受けて直した(D021)。ch4 の例のスライドは節の要点を引かず、直した例が示すことを要点に書く(出どころは案)。
 
 # ---- ch1 研修の到達目標(導入)
+# 全体像(要点のないスライド)を先に置き、到達目標のスライドが章の要点を引く(D021)。
 - id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  title: 見るところとつまずきの全体像
+  point: null
+  role: detail
+  provenance: proposal
+- id: ch1-s2
   chapter: ch1
   section: ch1-1
   required: goals
   question: この研修を受けると、何ができるようになるのか
   title: 研修の到達目標
-  point: 受講者は、送る前に、読み手が一度で分かる社内文書かどうかを判断できる
-  provenance: proposal
-  from: [Q0]
-- id: ch1-s2
-  chapter: ch1
-  section: ch1-1
-  question: 判断した後は、どこをどう直すのか
-  title: 見るところとつまずきの全体像
   point_from: section
   provenance: proposal
   from: [Q0]
@@ -40,16 +41,13 @@
 - id: ch2-s2
   chapter: ch2
   section: ch2-1
-  question: 社内文書に建議を使ってよいのか
-  title: 社内文書への当てはめ
-  point: 建議を社内文書に当てはめるのは、建議ではなくこの研修の判断である
-  qualifiers: [政府内で活用されることを目指し, 参考となる考え方]
-  not_copied:
-    - {qualifier: 各府省庁等が作成する文書, reason: F008 の建議の対象の限定。要点は対象を述べず、当てはめがだれの判断かを述べるため関わらない。対象は ch2-s1 が述べる}
-    - {qualifier: 国の府省庁における公用文, reason: F010 の建議の対象の限定。要点は対象を述べず、当てはめがだれの判断かを述べるため関わらない。対象は ch2-s1 が述べる}
-  provenance: proposal
+  question: 建議は、民間の組織の文書をどう扱っているのか
+  title: 建議が挙げる民間の組織
+  point: 建議は、民間の組織を、府省庁の文書を書き直して活用する側として挙げるだけである
+  qualifiers: [国が示す公用文について, 書き直されることも多い]
+  provenance: cited
   from: [Q2.1]
-  evidence: [F008, F010]
+  evidence: [F012]
 - id: ch2-s3
   chapter: ch2
   section: ch2-2
@@ -89,7 +87,7 @@
   chapter: ch4
   section: ch4-1
   question: 標題には何を書くのか
-  title: 標題に示す主題と性格
+  title: 標題の書き方
   point: 標題には、主題と、報告や提案などの文書の性格を示す
   provenance: cited
   from: [Q3.1.1]
@@ -111,12 +109,13 @@
   section: ch4-1
   question: 文書の組み立てを直すと、文書はどう変わるのか
   title: 文書の組み立ての直す前と後
-  point_from: section
+  point: 直した例では、読み手が最初の段落で主旨を読み取れる
   not_copied:
-    - {qualifier: 分量が多くなるようであれば, reason: F031 の、具体例や細目を別に添えることについての限定。節の要点は具体例や細目の扱いを述べないため関わらない}
-  provenance: cited
+    - {qualifier: できれば, reason: F031 の、結論を最初の段落で示す決まりの強さの限定。要点は直した例の状態を述べ、決まりの強さを述べないため関わらない(決まりは ch4-s2 の要点が「できれば」とともに述べる)}
+    - {qualifier: 分量が多くなるようであれば, reason: F031 の、具体例や細目を別に添えることについての限定。要点は具体例や細目の扱いを述べないため関わらない}
+  provenance: proposal
   from: [Q3.1.1]
-  evidence: [F021, F030, F031]
+  evidence: [F031]
 # ch4-2 文
 - id: ch4-s4
   chapter: ch4
@@ -148,14 +147,12 @@
   section: ch4-2
   question: 文を直すと、文書はどう変わるのか
   title: 文の直す前と後
-  point_from: section
+  point: 直した例は、論点ごとに文を区切ったため、読み取りやすい
   not_copied:
-    - {qualifier: 50字から60字ほどの幅がある(value は幅の下端), reason: F034 の一文の字数の目安の限定。節の要点は字数の目安を述べないため関わらない(依頼者の求めで字数をスライドに載せない。A2-2、D016)}
-    - {qualifier: ほど(概数), reason: F034 の一文の字数の目安の限定。節の要点は字数の目安を述べないため関わらない}
-    - {qualifier: ＳＮＳを利用した広報などではより短くすべきとの指摘もある, reason: F034 の、ＳＮＳの広報についての指摘。社内文書の直し方に関わらない}
-  provenance: cited
+    - {qualifier: できるだけ, reason: F035 の、一文で扱う論点の数の限定。要点は論点の数を述べず、区切る場所と読み取りやすさを述べるため関わらない(論点の数は ch4-s4 の要点が述べる)}
+  provenance: proposal
   from: [Q3.1.2]
-  evidence: [F032, F034, F035]
+  evidence: [F035]
 # ch4-3 用語
 - id: ch4-s7
   chapter: ch4
@@ -182,12 +179,13 @@
   section: ch4-3
   question: 用語を直すと、文書はどう変わるのか
   title: 用語の直す前と後
-  point_from: section
+  point: 直した例では、専門用語と略語が読み手に通じる
+  qualifiers: [専門用語や外来語は「むやみに」用いない]
   not_copied:
-    - {qualifier: 必要に応じて, reason: F056 の、略語に説明を添える場合の限定。節の要点は説明を添えることを述べないため関わらない(ch4-s8 の要点が述べる)}
-  provenance: cited
+    - {qualifier: 公用文作成の条件の一つ(ほかに「正確に書く」「気持ちに配慮して書く」), reason: F001 の、建議の条件の並びについての限定。要点は直した例の状態を述べ、公用文作成の条件を述べないため関わらない}
+  provenance: proposal
   from: [Q3.1.3]
-  evidence: [F047, F056, F057]
+  evidence: [F001]
 # ch4-4 表記
 - id: ch4-s10
   chapter: ch4
@@ -195,6 +193,7 @@
   question: 数字はどう書くのか
   title: 数字の書き方
   point: 横書きでは算用数字を使い、大きな数は三桁ごとにコンマで区切る
+  qualifiers: [兆・億・万の単位は、漢字を使う, 概数は、漢数字を使う]
   provenance: cited
   from: [Q3.1.4]
   evidence: [F059, F061]
@@ -212,16 +211,18 @@
   section: ch4-4
   question: 表記を直すと、文書はどう変わるのか
   title: 表記の直す前と後
-  point_from: section
-  provenance: cited
+  point: 直した例では、数字と括弧の書き方が一つにそろっている
+  not_copied:
+    - {qualifier: 横書きでは, reason: F061 の、算用数字を使う場面の限定。要点は算用数字を使うかどうかを述べず、書き方がそろっていることを述べるため関わらない(ch4-s10 の要点が述べる)}
+  provenance: proposal
   from: [Q3.1.4]
-  evidence: [F061, F065]
+  evidence: [F061]
 
 # ---- ch5 つまずきと言い換えた後の点検
 - id: ch5-s1
   chapter: ch5
   section: ch5-1
-  title: つまずきのある社内文書の例
+  title: 3つのつまずきがある社内文書の例
   point: null
   role: detail
   provenance: proposal
@@ -251,13 +252,14 @@
 - id: ch5-s4
   chapter: ch5
   section: ch5-2
-  question: 文を短く分けると、意味が変わってしまわないか
+  question: 文を短く分けるとき、意味を変えないための注意はあるのか
   title: 文を分ける前と後の例
-  point_from: section
+  point: 文を分けるときの注意は、建議の例が「このうち、」を補っていることから読み取れる
+  qualifiers: [例示]
   objection: {claim: C4, index: 0}
   provenance: cited
   from: [Q4.2]
-  evidence: [F036, F072]
+  evidence: [F036]
 
 # ---- ch6 演習と研修の後(結び)
 - id: ch6-s1
@@ -285,19 +287,17 @@
 - id: ch6-s4
   chapter: ch6
   section: ch6-1
-  question: 解答例では、文書の組み立てと文をどう直したのか
-  title: 解答例の文書の組み立てと文
-  point: 解答例では、結論を最初の段落に移し、長い一文を句点で区切った
+  title: 解答例で直した文書の組み立てと文
+  point: null
+  role: detail
   provenance: proposal
-  from: [Q3.1.1, Q3.1.2]
 - id: ch6-s5
   chapter: ch6
   section: ch6-1
-  question: 解答例では、用語と表記をどう直したのか
-  title: 解答例の用語と表記
-  point: 解答例では、略語の前に元の用語を示し、漢数字を算用数字に改めた
+  title: 解答例で直した用語と表記
+  point: null
+  role: detail
   provenance: proposal
-  from: [Q3.1.3, Q3.1.4]
 - id: ch6-s6
   chapter: ch6
   section: ch6-2
