@@ -26,6 +26,10 @@
 #   checks      担当が自分で満たす、または判定する検査のID(checks.yaml)
 #   next        次に行う作業の id。分かれる場合と、順序が決まっていない場合は並べる
 #   start、end  始点の作業に start: true、終点の作業に end: true を書く
+# boundary(作業の外に1つ置く):
+#   external_inputs  どの作業も作らない、工程の外から来る入力
+#   final_outputs    どの作業も読まない、工程の外へ出す成果物
+#   ほかの入力は上流の作業の outputs に、ほかの出力はいずれかの作業の inputs にあることを、道具が確かめる
 # 合格条件、開始の条件、終了の条件の見出しは sections に書かない。条件は checks のIDで渡す。
 
 
@@ -91,6 +95,11 @@ formats:
   checks/: 'rework.md#検査の記録'
   status.yaml: 'rework.md#状態の記録'
   runs/: 'stages/08-integration.md#実行の記録'
+
+# 工程の外とのやり取り。項目の説明は、先頭の boundary にある
+boundary:
+  external_inputs: ['「出典」', '「外部の資料」', '「ユーザーが提出した資料」', '「ユーザーが提供した画像」', '「型の定義」']
+  final_outputs: [metrics.yaml]
 
 # スキル。設計セッションとPMは工程ごと、ほかは担当ごとに1つ持つ。
 #   name         スキルの名前。小文字とハイフンで書く
@@ -260,7 +269,7 @@ tasks:
   name: ブリーフを承認する
   role: user
   skill: null
-  inputs: [00-brief.md]
+  inputs: [00-brief.md, work/answers/inspect-brief.yaml]
   outputs: []
   sections:
     - 'stages/00-brief.md#受け入れの問い'
@@ -384,7 +393,7 @@ tasks:
   role: designer
   skill: deck-design-1
   inputs: [01-plan.yaml]
-  outputs: []
+  outputs: ['「調査依頼」']
   sections:
     - 'stages/01-exploration.md#前文'
     - 'stages/01-exploration.md#調査依頼'
@@ -1659,7 +1668,7 @@ tasks:
   skill: null
   command: null
   inputs: [00-brief.md, 01-sources.yaml, 01-model.yaml, 03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml, 05-proof.yaml, 06-patterns.yaml, 06-samples/, style.yaml, terms.yaml]
-  outputs: []
+  outputs: ['「章の作業票」']
   sections:
     - 'organization.md#章の作業票'
   references:
@@ -2127,7 +2136,7 @@ tasks:
   skill: null
   command: null
   inputs: [03-chapters.yaml, 04-storyline.yaml]
-  outputs: []
+  outputs: ['「題と要点の一覧」']
   sections:
     - 'stages/08-integration.md#題と要点の一覧の抜き出し'
   references: []

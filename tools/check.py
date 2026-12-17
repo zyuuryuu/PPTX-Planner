@@ -2224,9 +2224,20 @@ def check_format(d, names, required):
             refs(TERMS, w, "not", t.get("not"), tids, "語彙表")
             if t.get("defined_in") and have(STORY):
                 refs(TERMS, w, "defined_in", t["defined_in"], story, "ストーリーライン")
+        # 1つの語は1つの概念だけを指す。同じ語を、登録と使わない語の両方に置かない(SKOS の S13、S14 に当たる)
+        seen_terms = {}
+        for t in d.terms:
+            if isinstance(t.get("term"), str):
+                if t["term"] in seen_terms:
+                    err(TERMS, str(t.get("id")), f"term の {t['term']} が {seen_terms[t['term']]} と重なっている")
+                seen_terms.setdefault(t["term"], str(t.get("id")))
+            if t.get("id") in as_list(t.get("not")):
+                err(TERMS, str(t.get("id")), "not が自分を指している")
         for i, b in enumerate(dicts(doc.get("banned"))):
             need(TERMS, b, f"banned[{i}]", ("term", "reason"))
             refs(TERMS, f"banned[{i}]", "use", b.get("use"), tids, "語彙表")
+            if b.get("term") in seen_terms:
+                err(TERMS, f"banned[{i}]", f"使わない語の {b['term']} が、{seen_terms[b['term']]} の term として登録されている")
         if not all(isinstance(a, str) for a in as_list(doc.get("allowed"))):
             err(TERMS, "allowed", "語でないものがある")
     if have(ANSWERS):
