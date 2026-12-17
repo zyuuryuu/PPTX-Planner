@@ -59,6 +59,14 @@ cases:
   - file: 01-sources.yaml
     old: 'quote: "2025年度の応答率は62%"'
     new: 'quote: null'
+- check: K01-08
+  how: 出典の文字のファイルを指すが、そのファイルに quote がない
+  edits:
+  - file: sources/report.txt
+    write: "窓口の通話記録。2025年度の応答率は集計中である。"
+  - file: 01-sources.yaml
+    old: "  quote: \"2025年度の応答率は62%\"\n"
+    new: "  quote: \"2025年度の応答率は62%\"\n  source_file: sources/report.txt\n"
 - check: K01-09
   how: quote の数値を value と食い違わせる
   edits:
@@ -739,6 +747,12 @@ cases:
     new: |-
       - id: ch2-s3
         status: blocked
+- check: K07-43
+  how: 引用の印を付けた文が、指した事実の quote にない
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: "  sources: [F002, F003]\n"
+    new: "  sources: [F002, F003]\n  verbatim:\n  - {path: text, kind: quote, fact: F002}\n"
 - check: K08-01
   how: 工程2の検査を不合格にする
   edits:

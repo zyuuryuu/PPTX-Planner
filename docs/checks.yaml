@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 247
+count: 248
 checks:
 
 # ---- 工程0
@@ -118,7 +118,8 @@ checks:
   group: "素材台帳"
   target: "素材台帳: `fact` の `quote`"
   check: "`fact` の `quote` が出典に実在する。`quote` の切り取り方が、出典の前後にある条件、範囲、主体を落としていない。落としている場合は、`quote` を広げる"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "事実に出典の文字のファイル(`source_file`)があれば、機械が `quote` を空白を除いて照合する。検査セッションは、機械が見つけられなかったものと、切り取り方が条件、範囲、主体を落としていないか、`source_file` のない事実を見る"
   critical: true
   note: "確認できないものは `verified: false` のまま残す。"
 
@@ -1450,6 +1451,14 @@ checks:
   judge: [reader, machine]
   judge_text: "読み手の役のセッションが読み、PMが出口の状態と到達点を機械的に照合する"
   defined_in: stages/08-integration.md#実行の方法
+
+- id: K07-43
+  stage: 7
+  group: "引用と例文"
+  target: "スライド仕様: `verbatim`"
+  check: "`verbatim` の各項目の `path` に当たる文がある。`kind` が `quote` なら、`fact` がスライドの `sources` の事実で、文が省略の印で区切った断片ごとにその事実の `quote` にある"
+  judge: machine
+  defined_in: stages/07-slide-spec.md#引用と例文
 
 # ---- 工程8
 

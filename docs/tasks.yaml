@@ -549,7 +549,7 @@ tasks:
     - 'checks.md#検査の実行'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K01-06, K01-07, K01-09, K01-11, K01-12, K01-13, K01-14, K01-16, K01-18, K01-19, K01-23, K01-24, K01-28]
+  checks: [K01-06, K01-07, K01-08, K01-09, K01-11, K01-12, K01-13, K01-14, K01-16, K01-18, K01-19, K01-23, K01-24, K01-28]
   next: [inspect-sources, inspect-images, inspect-model, extract-model-independently]
 
 - id: inspect-sources
@@ -1716,6 +1716,7 @@ tasks:
   sections:
     - 'stages/07-slide-spec.md#前文'
     - 'stages/07-slide-spec.md#成果物'
+    - 'stages/07-slide-spec.md#引用と例文'
     - 'stages/07-slide-spec.md#2. スライド仕様を書く'
     - 'organization.md#章の作業票'
     - 'writing.md#項目ごとの書き方'
@@ -1744,7 +1745,7 @@ tasks:
     - 'git.md#管理の方法'
     - 'checks.md#検査の実行'
     - 'writing.md#限定の引き継ぎ'
-  checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-09, K07-10, K07-11, K07-12, K07-13, K07-14, K07-15, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-25, K07-26, K07-27, K07-28, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
+  checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-09, K07-10, K07-11, K07-12, K07-13, K07-14, K07-15, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-25, K07-26, K07-27, K07-28, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, K07-43, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
   next: [check-chapter-machine, check-term-application]
 
 - id: check-chapter-machine
@@ -1762,7 +1763,7 @@ tasks:
     - 'checks.md#検査の実行'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-10, K07-11, K07-12, K07-14, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-29, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
+  checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-10, K07-11, K07-12, K07-14, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-29, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, K07-43, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
   next: [inspect-chapter, read-back-slides, build-chapter, inspect-unsupported-sentences]
 
 - id: inspect-chapter
