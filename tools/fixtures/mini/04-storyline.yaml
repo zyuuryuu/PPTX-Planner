@@ -11,6 +11,8 @@
   title: 年度ごとの応答率
   point: 応答率は、2024年度の81%から19ポイント下がった
   qualifiers: [代表番号への着信]
+  not_copied:
+    - {qualifier: 2024年度から2025年度, reason: 要点の「2024年度の81%から」と、前の年度との差で述べている}
   from: [Q1.1]
   evidence: [F002, F003]
 - id: ch1-s3
@@ -19,7 +21,10 @@
   question: なぜ着信が減らないのか
   title: かけ直しによる着信の増加
   point: 応答できなかった社員のかけ直しが、着信をさらに増やしている
-  qualifiers: [2025年度]
+  not_copied:
+    - {qualifier: 月平均, reason: 要点は件数を述べない。件数は中身が述べる}
+    - {qualifier: 多くは, reason: 要点は、かけ直す社員の割合を述べず、かけ直しが着信を増やすことだけを述べる}
+  qualifiers: [2025年度, 同じ番号から30分以内]
   from: [Q1.1]
   evidence: [F016, F017]
 - id: ch1-s4
@@ -59,6 +64,7 @@
   question: 何の問い合わせが増えたのか
   title: 増えた問い合わせの内訳
   point: 増えた月平均1,200件のうち900件は、経費精算システムの操作についての問い合わせである
+  qualifiers: [2024年度から2025年度, 2025年度]
   from: [Q2.2]
   evidence: [F010, F011]
 - id: ch2-s3
@@ -68,6 +74,8 @@
   title: 経費精算システムを除いた応答率
   point: 経費精算システムの問い合わせを除いても、午前の応答率は55%にとどまる
   qualifiers: [2025年度]
+  not_copied:
+    - {qualifier: 経費精算システムの操作についての問い合わせを除く, reason: 要点の「経費精算システムの問い合わせを除いても」で述べている}
   from: [Q2.2]
   evidence: [F013]
   contradiction: F013

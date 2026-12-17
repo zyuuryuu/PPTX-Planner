@@ -1148,6 +1148,152 @@ def k02_answers(d, r):
         R5.judge(not miss, qid, a.get("answer"), "根拠の事実の値にない数値がある: " + "、".join(map(fmt_q, miss)))
 
 
+# ---------------------------------------------------------------- 限定の引き継ぎ(K02-04、K02-11、K02-22、K03-08、K03-09、K04-19、K07-14)
+# 根拠の限定は、文字列のまま、文か qualifiers に写す。写さない限定は not_copied に理由を添えて書く(docs/writing.md の「限定の引き継ぎ」)。
+# 上流の項目から引き継ぐ限定は、上流が写したもの(文に文字列のまま含むもの、qualifiers にあるもの)である。
+# 上流が not_copied に書いた限定は、そこで検査セッションが理由を見るため、下流には引き継がない。
+
+QUALIFIER_PARTIAL = "根拠の限定のそれぞれが、文か qualifiers に文字列のまま(全角と半角、空白の違いは除く)あるか、not_copied に理由とともにあることを見る。" \
+                    "写さない理由が正しいか、より強いこと、広いことを述べていないかは、検査セッションが見る"
+
+
+def qnorm(x):
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text_of(x)))
+
+
+def not_copied_of(unit, key="not_copied"):
+    """not_copied の限定と理由。{限定: 理由}。理由のない行は、理由を空にする。"""
+    return {text_of(e.get("qualifier")): text_of(e.get("reason")).strip() for e in dicts(unit.get(key))}
+
+
+def qualifier_check(R, item, required, texts, listed, not_copied):
+    """required(限定 -> どこから来たか)を、文(texts)、qualifiers(listed)、not_copied と照合する。写したものの集合を返す。"""
+    body = "".join(qnorm(t) for t in texts)
+    have = {qnorm(q) for q in listed}
+    nc = {qnorm(k): v for k, v in not_copied.items()}
+    kept, bad, noted = set(listed), [], []
+    for q, origin in required.items():
+        n = qnorm(q)
+        if n in have or (n and n in body):
+            kept.add(q)
+        elif n in nc and nc[n]:
+            noted.append(q)
+        elif n in nc:
+            bad.append(f"「{q}」({origin})の not_copied に理由がない")
+        else:
+            bad.append(f"「{q}」({origin})")
+    quote = f"根拠の限定 {len(required)}件: 写した {len(required) - len(noted) - len(bad)}件、not_copied {len(noted)}件" + \
+            (f"({'、'.join(noted)})" if noted else "")
+    R.judge(not bad, item, quote, "文にも qualifiers にもなく、not_copied にもない限定がある: " + "、".join(bad))
+    return kept
+
+
+def facts_qualifiers(d, ids):
+    out = {}
+    for f in as_list(ids):
+        for q in as_list((d.facts.get(f) or {}).get("qualifiers")):
+            if isinstance(q, str) and q.strip():
+                out.setdefault(q, f)
+    return out
+
+
+def answer_kept(d):
+    """問いごとの答えが写した限定。葉の問いは根拠の事実から、親の問いは子の答えから引き継ぐ。"""
+    if "answer_kept" in d._data:
+        return d._data["answer_kept"]
+    kept, required = {}, {}
+
+    def req(qid, seen=()):
+        if qid in required:
+            return required[qid]
+        a = d.answers.get(qid) or {}
+        out = facts_qualifiers(d, a.get("evidence"))
+        for c in as_list(a.get("from")):
+            if c in seen:
+                continue
+            for q in keep(c, seen + (qid,)):
+                out.setdefault(q, c)
+        required[qid] = out
+        return out
+
+    def keep(qid, seen=()):
+        if qid not in kept:
+            a = d.answers.get(qid) or {}
+            r = req(qid, seen)
+            body = qnorm(a.get("answer"))
+            kept[qid] = {q for q in r if qnorm(q) and qnorm(q) in body} | set(map(text_of, as_list(a.get("qualifiers"))))
+        return kept[qid]
+
+    for qid in d.answers:
+        keep(qid)
+    d._data["answer_kept"] = (kept, required)
+    return kept, required
+
+
+@check("K02-04", needs=[ANSWERS, SOURCES], partial=QUALIFIER_PARTIAL)
+def k02_04(d, r):
+    R = r.of("K02-04", ANSWERS)
+    _, required = answer_kept(d)
+    for qid, a in d.answers.items():
+        if unknown_answer(a.get("answer")):
+            continue
+        qualifier_check(R, qid, required.get(qid, {}), [a.get("answer")], as_list(a.get("qualifiers")), not_copied_of(a))
+
+
+def claim_kept(d):
+    if "claim_kept" not in d._data:
+        out = {}
+        for cid, c in d.claims.items():
+            req = facts_qualifiers(d, c.get("evidence"))
+            body = qnorm(c.get("statement"))
+            out[cid] = {q for q in req if qnorm(q) and qnorm(q) in body} | set(map(text_of, as_list(c.get("qualifiers"))))
+        d._data["claim_kept"] = out
+    return d._data["claim_kept"]
+
+
+@check("K02-11", "K02-22", needs=[CLAIMS, SOURCES],
+       partial={"K02-11": QUALIFIER_PARTIAL,
+                "K02-22": "主張が写した限定のそれぞれが、summary の文か summary_qualifiers に文字列のままあるか、summary_not_copied に理由とともにあることを見る。"
+                          "answer と主張より強いこと、広いことを述べていないか、写さない理由が正しいかは、検査セッションが見る"})
+def k02_claims_qualifiers(d, r):
+    R11, R22 = r.of("K02-11", CLAIMS), r.of("K02-22", CLAIMS)
+    for cid, c in d.claims.items():
+        qualifier_check(R11, cid, facts_qualifiers(d, c.get("evidence")), [c.get("statement")],
+                        as_list(c.get("qualifiers")), not_copied_of(c))
+    doc = d.claims_doc
+    if isinstance(doc.get("summary"), str):
+        req = {}
+        for cid, kept in claim_kept(d).items():
+            for q in kept:
+                req.setdefault(q, cid)
+        qualifier_check(R22, "summary", req, [doc["summary"]], as_list(doc.get("summary_qualifiers")),
+                        not_copied_of(doc, "summary_not_copied"))
+
+
+@check("K03-08", "K03-09", needs=[CHAPTERS, CLAIMS, ANSWERS, SOURCES],
+       partial={"K03-08": "主張が写した限定を、章の要点の文、qualifiers、not_copied と照合する。" + QUALIFIER_PARTIAL.split("。", 1)[1],
+                "K03-09": "from の答えが写した限定を、節の要点の文、qualifiers、not_copied と照合する。" + QUALIFIER_PARTIAL.split("。", 1)[1]})
+def k03_qualifiers(d, r):
+    R8, R9 = r.of("K03-08", CHAPTERS), r.of("K03-09", CHAPTERS)
+    ckept = claim_kept(d)
+    akept, _ = answer_kept(d)
+    for ch in d.chapters:
+        if ch.get("kind") == "body" and isinstance(ch.get("point"), str):
+            req = {}
+            for cid in as_list(ch.get("claims")):
+                for q in ckept.get(cid, ()):
+                    req.setdefault(q, cid)
+            qualifier_check(R8, ch.get("id"), req, [ch.get("point")], as_list(ch.get("qualifiers")), not_copied_of(ch))
+        for sec in dicts(ch.get("sections")):
+            if not isinstance(sec.get("point"), str):
+                continue
+            req = {}
+            for qid in as_list(sec.get("from")):
+                for q in akept.get(qid, ()):
+                    req.setdefault(q, qid)
+            qualifier_check(R9, sec.get("id"), req, [sec.get("point")], as_list(sec.get("qualifiers")), not_copied_of(sec))
+
+
 @check("K02-06", needs=[CLAIMS, PLAN])
 def k02_06(d, r):
     R = r.of("K02-06", CLAIMS)
@@ -1583,6 +1729,29 @@ def k04_18(d, r):
                 R.ok(f"{a} と {b}", f"共通: {basis}。{a}「{pa}」/ {b}「{pb}」")
     n = len(points)
     R.ok(None, f"要点{n}件の組{n * (n - 1) // 2}組のうち、検査セッションが見る組は{pairs}組")
+
+
+def story_point(d, s):
+    """スライドの要点と、要点に添える限定。節の要点を引くスライドは、節の要点と限定。要点がなければ (None, [])。"""
+    if s.get("point_from") == "section":
+        ch, sec = d.sections.get(s.get("section"), (None, None))
+        if not sec:
+            return None, []
+        unit = ch if sec.get("point_from") == "chapter" else sec
+        return unit.get("point"), as_list(unit.get("qualifiers")) + as_list(s.get("qualifiers"))
+    if isinstance(s.get("point"), str) and s["point"].strip():
+        return s["point"], as_list(s.get("qualifiers"))
+    return None, []
+
+
+@check("K04-19", needs=[STORY, SOURCES, CHAPTERS], partial=QUALIFIER_PARTIAL + "。要点のないスライドは見ない")
+def k04_19(d, r):
+    R = r.of("K04-19", STORY)
+    for s in d.story:
+        point, listed = story_point(d, s)
+        if point is None:
+            continue
+        qualifier_check(R, s.get("id"), facts_qualifiers(d, s.get("evidence")), [point], listed, not_copied_of(s))
 
 
 @check("K04-26", "K04-27", "K04-28", needs=[STATES, CHAPTERS, BRIEF],
@@ -2242,6 +2411,21 @@ def k07_29(d, r):
         hit = next((x for x in texts if pat.search(x)), None)
         R.judge(hit is not None, t.get("id"), f"{word}: defined_in: {where}" + (f"「{short(hit, 40)}」" if hit else ""),
                 f"defined_in のスライド({where})の文に、この語がない")
+
+
+@check("K07-14", needs=[STORY, SOURCES, CHAPTERS],
+       partial="sources の事実の限定のそれぞれが、スライドの文(題、要点、中身、説明)か qualifiers に文字列のままあるか、"
+               "スライド仕様かストーリーラインの not_copied に理由とともにあることを見る。写さない理由が正しいか、文が限定を言い換えずに落としていないかは、検査セッションが見る")
+def k07_14(d, r):
+    known = d.all_ids()
+    for name, s in d.slide_specs():
+        R = r.of("K07-14", name)
+        story = d.story_by_id.get(s.get("id"), {})
+        point, listed = story_point(d, story)
+        texts = [text_of(story.get("title")), text_of(point), text_of(s.get("text"))]
+        texts += [v for _, v in body_strings(s.get("body"), known) if isinstance(v, str)]
+        notes = {**not_copied_of(story), **not_copied_of(s)}
+        qualifier_check(R, s.get("id"), facts_qualifiers(d, s.get("sources")), texts, listed + as_list(s.get("qualifiers")), notes)
 
 
 @check("K08-04", needs=[STORY])

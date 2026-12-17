@@ -166,7 +166,6 @@
 - 付属する型の候補のうち、描けない型。`stacked-bar-chart`、`line-chart`、`scatter-chart`、`histogram`、`versus`、`two-axis`、`big-number`、`sequence-diagram`、`state-diagram`、`gantt-chart`、`annotated-image-callouts`、`image-before-after`、`exhibit-image` の13個である。描ける型は13個である。
 - 表紙と要約のスライド。章と節の現在地の表示(下の不足による)。
 - ノートを置き場にした限定と出どころは、`deck.html` と診断にだけ出る。PDF と PNG には出ない。
-- 流れ図、構成図、ER図の収容量は、今の配置で測り直していない。試行の資料の図を今の配置で描き、あふれと重なりの診断が出ないことだけを確かめた。
 - 注釈の印と説明の重なりは、描画が診断に書いた位置(`annotations`)で、その番号が指す範囲とだけ比べる(`K07-18`)。印がほかの範囲に重なるかは見ない。印は、今の置き方では指す範囲の外にしか置かれないため、`K07-18` は描画の実装の誤りを拾う確かめである。
 - 人の手直しを守る仕組み(出力の要約値の記録と照合)。
 

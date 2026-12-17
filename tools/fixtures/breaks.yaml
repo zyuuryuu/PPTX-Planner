@@ -173,6 +173,13 @@ cases:
   - file: 02-answers.yaml
     old: 'evidence: [F007]'
     new: 'evidence: []'
+- check: K02-04
+  how: 時間帯の答えから、限定の qualifiers を消す
+  edits:
+  - file: 02-answers.yaml
+    old: |2
+        qualifiers: [2025年度, 代表番号への着信]
+    new: ''
 - check: K02-05
   how: 答えの数値を事実と食い違わせる
   edits:
@@ -199,6 +206,12 @@ cases:
   - file: 02-claims.yaml
     old: 'evidence: [F001, F002, F007]'
     new: 'evidence: []'
+- check: K02-11
+  how: 主張の not_copied から、写さない理由を消す
+  edits:
+  - file: 02-claims.yaml
+    old: 'reason: 「下がった」の比べる元の年度で、第1章が値を述べる}'
+    new: 'reason: }'
 - check: K02-12
   how: 主張の数値を事実と食い違わせる
   edits:
@@ -233,6 +246,13 @@ cases:
     new: |-
       月平均1,500件増えたためである
       hypothesis
+- check: K02-22
+  how: summary の限定(summary_qualifiers)を消す
+  edits:
+  - file: 02-claims.yaml
+    old: |
+      summary_qualifiers: [2025年度, 代表番号への着信, 2024年度から2025年度]
+    new: ''
 - check: K03-01
   how: 主張の割り当てを消す
   edits:
@@ -270,6 +290,21 @@ cases:
   - file: 03-chapters.yaml
     old: 'point: 担当者が8人のまま、窓口の応答率は62%まで下がった'
     new: 'point: 担当者が9人のまま、窓口の応答率は62%まで下がった'
+- check: K03-08
+  how: 第2章の要点が写さない限定(月平均)の not_copied を消す
+  edits:
+  - file: 03-chapters.yaml
+    old: |2
+          not_copied:
+            - {qualifier: 月平均, reason: 章の要点に件数を書かない。件数は節の要点が述べる}
+    new: ''
+- check: K03-09
+  how: 節の要点の qualifiers を消す
+  edits:
+  - file: 03-chapters.yaml
+    old: |2
+              qualifiers: [2025年度, 2024年度から2025年度]
+    new: ''
 - check: K03-10
   how: 否定する事実に触れる章を消す
   edits:
@@ -416,6 +451,13 @@ cases:
   - file: 04-storyline.yaml
     old: 'evidence: [F018]'
     new: 'evidence: []'
+- check: K04-19
+  how: かけ直しのスライドの not_copied から、限定「多くは」の行を消す
+  edits:
+  - file: 04-storyline.yaml
+    old: |2
+          - {qualifier: 多くは, reason: 要点は、かけ直す社員の割合を述べず、かけ直しが着信を増やすことだけを述べる}
+    new: ''
 - check: K04-26
   how: 前の章の出口にない主張を、入口に置く
   edits:
@@ -647,6 +689,14 @@ cases:
   - file: 07-slides/ch2.yaml
     old: 午前の応答率は55%にとどまる
     new: 午前の応答率は50%にとどまる
+- check: K07-14
+  how: 応答率の数え方のスライドの not_copied を消す
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: |2
+        not_copied:
+          - {qualifier: 代表番号への着信, reason: 2つ目の項目「着信は、窓口の代表番号にかかった電話を数える」で述べている}
+    new: ''
 - check: K07-16
   how: 画像の素材にない regions を参照する
   edits:

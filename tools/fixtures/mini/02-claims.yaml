@@ -2,15 +2,23 @@ answer: 窓口がつながりにくいのは、担当者の人数が同じまま
 summary: 窓口の応答率が62%まで下がったのは、担当者が8人のまま、経費精算システムの入れ替えで問い合わせが月平均1,200件増えたためである
 hypothesis: H1
 axis: 現状、原因
+summary_qualifiers: [2025年度, 代表番号への着信, 2024年度から2025年度]
 claims:
   - id: C1
     statement: 担当者が8人のまま、窓口の応答率は2025年度に62%まで下がった
+    qualifiers: [代表番号への着信]
+    not_copied:
+      - {qualifier: 2024年度, reason: 「下がった」の比べる元の年度で、第1章が値を述べる}
     question: Q1
     evidence: [F001, F002, F007]
     assumes: []
     objections: []
   - id: C2
     statement: つながりにくい主な原因は、経費精算システムの入れ替えで問い合わせが月平均1,200件増えたことである
+    qualifiers: [2024年度から2025年度]
+    not_copied:
+      - {qualifier: 2024年度, reason: qualifiers の「2024年度から2025年度」に含む}
+      - {qualifier: 2025年度, reason: qualifiers の「2024年度から2025年度」に含む}
     question: Q2
     evidence: [F008, F009, F010, F011, F012]
     assumes: [問い合わせの分類に誤りがない]

@@ -320,7 +320,8 @@ checks:
   group: "問いごとの答え"
   target: "問いごとの答え: `answer`"
   check: "問いごとの答えが、根拠の事実の限定(`qualifiers`)を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K02-05
@@ -372,7 +373,8 @@ checks:
   group: "主張の骨子"
   target: "主張の骨子: 主張の文"
   check: "各主張が、根拠の事実の限定を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K02-12
@@ -451,7 +453,8 @@ checks:
   group: "主張の骨子"
   target: "主張の骨子: `summary`"
   check: "`summary` が、`answer` と主張より強いこと、広いことを述べていない。主張の限定を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K02-23
@@ -532,14 +535,16 @@ checks:
   stage: 3
   target: "章構成: 章の `point`、`qualifiers`"
   check: "章の要点が、割り当てた主張より強いこと、広いことを述べていない。`qualifiers` と合わせて、主張の限定を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K03-09
   stage: 3
   target: "章構成: 節の `point`、`qualifiers`"
   check: "節の要点が、`from` の答えより強いこと、広いことを述べていない。`qualifiers` と合わせて、答えの限定を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K03-10
@@ -755,7 +760,8 @@ checks:
   group: "題と要点"
   target: "ストーリーライン: `point`、`qualifiers`"
   check: "要点が、`qualifiers` と合わせて、根拠の事実の限定を落としていない"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
 
 - id: K04-20
@@ -1208,7 +1214,8 @@ checks:
   group: "事実"
   target: "スライド仕様: 全ての文、`qualifiers`"
   check: "限定の残存の検査を通る"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
   critical: true
   defined_in: writing.md#検査セッションが判断するもの
 
