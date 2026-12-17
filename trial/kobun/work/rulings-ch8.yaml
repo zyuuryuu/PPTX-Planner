@@ -1,0 +1,473 @@
+# 工程8 結合テストのエラーの候補の裁定(設計セッション、rule-on-defects)。
+# 候補: runs/ の7つの場面の実行の記録、延べ71件(工程7の通読 runs/all--1.yaml は除く)。
+#   main-reader 30、skeptic 10、summary-only 5、titles-and-points 8、mid-entry 10、talk-through 8、past-feedback 0。
+# 集計の道具(tally-integration-errors)がないため、同じ箇所の同じ問題を設計セッションが手でまとめ、42件にした。
+# members の書き方: <場面>#<findings の順番(1から)>。期待する結果は 04-scenarios.yaml。
+# 置き場: Issue の置き場が未決定のため、このファイルで代える(docs/stages/08-integration.md「不具合の記録」の項目を、
+#   場面と箇所 = members と slide、期待と実際 = expected と actual、重大度 = severity、混入した工程 = origin で書く)。
+# ruling: fix(直す) / dismiss(退ける)。fixer: writer(執筆。指示は work/fixes-ch8.md の W 番号)、
+#   design(設計。上流の承認済みの成果物を直した。変えた点は requests/Q8-1.md、記録は decisions.md の D036)、
+#   tool(進行役。描画の道具)、collect(収集セッション。素材台帳)。
+# ch7: 工程7の裁定 work/rulings-ch7.yaml との関係。
+# 見比べたもの: 07-slides/、build/slides/ の描いた結果(文字)、03-chapters.yaml、04-storyline.yaml、05-proof.yaml、
+#   05-examples.yaml、04-chapter-states.yaml、01-sources.yaml、terms.yaml、style.yaml、00-brief.md。
+round: 1
+ruled_by: 設計セッション
+ruled_on: '2026-12-17'
+sources: [runs/main-reader--1.yaml, runs/skeptic--1.yaml, runs/summary-only--1.yaml, runs/titles-and-points--1.yaml,
+          runs/mid-entry--1.yaml, runs/talk-through--1.yaml, runs/past-feedback--1.yaml]
+summary:
+  candidates: 71
+  merged: 42
+  fix: 28
+  dismiss: 14
+  fix_by_severity: {高: 3, 中: 14, 低: 11}
+  same_as_ch7_dismissed: [R8-09(R7-14), R8-15(R7-23), R8-29(R7-31)]
+  ch7_dismissed_now_fixed: [R8-08(R7-15)]
+  ch7_fixed_but_raised_again: [R8-06(R7-09), R8-11(R7-17), R8-13(R7-18)]
+rulings:
+  # ---- 第2章
+  - id: R8-01
+    slide: ch2-s1
+    kind: undefined-term
+    members: [main-reader#1, summary-only#1]
+    expected: main-reader は各章の出口で到達点のとおりになる(ch1 の出口の語に建議)。語彙表は建議の定義の場所を ch2-s1 とする(D033)
+    actual: ch2-s1 の要点は建議の中身(留意点をまとめたもの)を述べるが、誰が出した何かは脚注の出典名にしかない。章のまとめだけでも分からない
+    ruling: fix
+    severity: 中
+    origin: 工程7(スライド仕様。D033 で定義の場所にしたが、画面に定義の文がない)
+    fixer: writer
+    action: ch2-s1 の text に、語彙表の建議の定義(文化審議会の「公用文作成の考え方」と付属の解説)を書く(W2)
+    ch7: R7-02(ch1-s2 で建議が出るという指摘)は、ch2-s1 が説明するとして退けた。今回は ch2-s1 そのものの説明が足りないという指摘で、R7-02 の理由が画面では成り立っていなかった
+  - id: R8-02
+    slide: ch2-s2
+    kind: undefined-term
+    members: [main-reader#2]
+    actual: 「公用文」が説明なしに引用に出る。説明は ch2-s1 のノートにしかない
+    ruling: fix
+    severity: 中
+    origin: 工程7(スライド仕様。F009 をノートにだけ置いた)
+    fixer: writer
+    action: ch2-s1 の text に、解説が府省庁で職務上作られる文書の全体を公用文と呼ぶこと(F009)を書く(W2。R8-01 と同じ直し)
+  - id: R8-03
+    slide: ch2-s4
+    kind: leap
+    members: [main-reader#3, titles-and-points#2]
+    expected: main-reader は懸念「公用文は役所の話」に、どの章で答えを得たかを言える(第2章、04-chapter-states)
+    actual: ch2-s2(民間が書き直す)から ch2-s4(社内文書にも使える)へ進む理由が画面にない。理由(どの問題にも同じ問題を直す建議の決まりがある)はノートにだけある。章のまとめでも納得していない
+    ruling: fix
+    severity: 中
+    origin: 工程7(スライド仕様。理由をノートにだけ置いた)
+    fixer: writer
+    action: ch2-s4 の text の前半に、ノートの「どの問題にも、同じ問題を直す建議の決まりがある」を出す(W3)
+  - id: R8-04
+    slide: ch2-s4
+    kind: leap
+    members: [skeptic#1]
+    ruling: dismiss
+    reason: >-
+      ch2-s4 は案の印を付け、脚注に「講師個人の経験」「件数は示されていない」を出している。要点は、3つの問題に建議の決まりが当たることを述べ、
+      問題の多さを根拠にしていない。懐疑の読み手への答えは、期待する結果のとおり第4章と第5章(ch4-s4、ch4-s5、ch5-s4)に置く設計である
+  - id: R8-05
+    slide: ch2-s3
+    kind: leap
+    members: [main-reader#4, main-reader#5, titles-and-points#3]
+    actual: ch2-s4 の3つの問題から、書き始める前の整理に進む理由が分からない。「書き始める前→書く」の段が後で使われない
+    ruling: fix
+    severity: 中
+    origin: 工程2(主張 C2 が「書き始める前の整理も求める」を同じ主張に含める)と工程7(橋渡しの文がない)
+    fixer: writer
+    action: >-
+      主張と章構成は変えない(承認済み。節 ch2-2 は C2 の後半)。ch2-s3 に、建議は直し方のほかに書き始める前の整理も求めること、
+      この研修が次の章から扱うのは書いた後に送る前に直すことを示す text を置く(W4)。枠組みの放棄の指摘は、この text で「書く」の段が研修の範囲の外だと示して解く。
+      titles-and-points#3 の「要点がない」は、場面の入力に節の要点が渡されなかったため(R8-37 と同じ)で、描いたスライドには節の要点が出ている
+  # ---- 第3章
+  - id: R8-06
+    slide: ch3-s2
+    kind: contradiction
+    members: [main-reader#6]
+    ruling: dismiss
+    reason: >-
+      工程7の R7-09 で同じ箇所を直した(見るところごとに建議の書き方で見る、という text)。基準がないことは、探索の限界として依頼者が受け入れている(D011、D012)。
+      到達目標は「直せる」で、達成の測り方は述べていないため、食い違いではない
+    ch7: R7-09 の直しの後に残った部分。新しい直しは要らない
+  - id: R8-07
+    slide: ch3-s1
+    kind: abandoned-framework
+    members: [main-reader#7]
+    ruling: dismiss
+    reason: >-
+      資料の枠組みは第1章で示した4つの見るところで、最後まで使われている。ch3-s1 の6項目と3つの条件は、建議が基準でなく書き方を挙げること(C1)を示す材料で、
+      後で使うと約束した分類ではない。ch3-s2 の text が第4章の見るところへつないでいる
+  # ---- 第4章
+  - id: R8-08
+    slide: ch4-s4
+    kind: undefined-term
+    members: [main-reader#8, mid-entry#4]
+    actual: 「論点」の説明がない。ch4-s6 の例を見ても論点の数え方が分からない
+    ruling: fix
+    severity: 低
+    origin: 工程7(ch4-s6 のスライド仕様。論点の名前をノートにだけ置いた)
+    fixer: writer
+    action: ch4-s6 の text に、直す前の文の4つの論点(会場、昼食、資料、欠席の連絡)を書く(W7)。「論点」の語の定義のスライドは足さない
+    ch7: R7-15 で同じ語の指摘を「ch4-s6 の例で論点の実物が示される」として退けた。実物はノートにしかなく、2つの場面で止まったため、ch4-s6 の画面に出す直しに改めた
+  - id: R8-09
+    slide: ch4-s4
+    kind: unclear-focus
+    members: [main-reader#9]
+    ruling: dismiss
+    reason: 強調は立証の設計の focus(論点をできるだけ一つにすること)どおりで、1枚に1か所の規則(D028)による
+    ch7: R7-14 で退けた指摘と同じ
+  - id: R8-10
+    slide: ch4-s5
+    kind: unclear-focus
+    members: [main-reader#10]
+    actual: 強調の枠が一覧の見出し「区切るときにすること」に掛かり、読む箇所を示していない
+    ruling: fix
+    severity: 低
+    origin: 工程7(スライド仕様の highlight)
+    fixer: writer
+    action: 立証の設計の focus(句点や接続詞で、1つの文を複数の文にすること)は要点と同じため、強調を要点(highlight を point)に移す(W6)
+    note: >-
+      ch4-s5 の3つ目の項目(修飾語や修飾節を別の文に移す)は、工程7の R7-16 で足させたが、承認済みの立証の設計の show(2つ。D025)と食い違ったままである。
+      今回の候補ではないため直さない。進行役に知らせる
+  - id: R8-11
+    slide: ch4-s5
+    kind: contradiction
+    members: [main-reader#11, skeptic#3]
+    actual: 脚注「長さそのものが問題なのではなく、…」が、ch4-s4 の「一文を短くする」、ch2-s4 と ch5-s2 の「一文が長い」と食い違って読める
+    ruling: fix
+    severity: 中
+    origin: 工程4(ch4-s5 の qualifiers の文言)と工程3(章 ch4、節 ch4-2 の qualifiers)
+    fixer: design
+    action: >-
+      限定を「一文を短くすると、読み取りにくい文になることを防げる」(F034 の続きの文)と「一文の適当な長さは、一概に決められない」の2つにし、
+      「長さそのものが問題なのではなく」を not_copied に理由とともに移した(04-storyline.yaml、03-chapters.yaml。済み)。執筆は脚注を写し直す(W6)
+    ch7: R7-17 で言い換えた文が、直した後も同じ読まれ方をした。言い換えをやめて、肯定の文だけにした
+  - id: R8-12
+    slide: ch4-s5
+    kind: lost-position
+    members: [main-reader#12]
+    actual: 章扉の後に、いまどの章のどの節かを示す表示がない
+    ruling: fix
+    severity: 低
+    origin: 工程6(資料に共通の規則 style.yaml の定位置に、現在地の表示がない)
+    fixer: design, tool
+    action: style.yaml の fixed_positions に position(題の上の端に章と節の番号と名前)を足した(済み)。描画の道具 tools/render.py の対応を進行役に頼む
+  - id: R8-13
+    slide: ch4-s7
+    kind: unreadable-sentence
+    members: [main-reader#13, mid-entry#5, talk-through#6]
+    actual: 仮置きの指示文が出て中身が読めない。ノートもない
+    ruling: fix
+    severity: 高
+    origin: 工程1(素材台帳に普及を図るべき用語の例がない。調査依頼 research-2 で保留中)
+    fixer: writer
+    action: >-
+      仮置きのまま受け入れられないため、高とする。research-2 の結果が修正の回までに台帳に入れば、R7-18 の直し(W9)のとおり例を足す。
+      入っていなければ、今ある3つの項目(ア、イに建議の例)で status を done にして描き、3つ目の項目の例は後で足す(W8)。ノートも置く
+    ch7: R7-18 で直すと決めた件。保留が仮置きの表示として残った
+  - id: R8-14
+    slide: ch4-s9
+    kind: contradiction
+    members: [main-reader#14, main-reader#22, skeptic#6, talk-through#1]
+    expected: 第5章の点検(元の内容を損なわない)と、例の直した後が合う
+    actual: >-
+      直した後の「1件ずつ登録」が直す前にない内容に見え、ノートの「直す前にない内容を足していない」と食い違う。
+      「チケットを切る」「エスカレ」がどの言い換えに当たるかが画面にないため、読み手は意味が同じかを確かめられない
+    ruling: fix
+    severity: 高
+    origin: 工程5(例文 EX03。設計セッションが書いた)と工程7(言い換えの対応を画面に出していない)
+    fixer: design, writer
+    action: >-
+      05-examples.yaml の EX03 の直した後から「1件ずつ」を外した(済み)。執筆は文を写し、言い換えた語の対応(チケットを切る → 問い合わせを登録する、
+      エスカレ → 担当者への引き継ぎ)を画面に書く(W10)。直す前の語が読み手に分からないことは、この例が見せる悪さで、直さない
+    ch7: R7-21 と同じ種類(例文が点検に反する。高)。R7-21 の直しで足した語が、新しく食い違いに読まれた
+  - id: R8-15
+    slide: ch4-s10
+    kind: unclear-focus
+    members: [main-reader#15]
+    ruling: dismiss
+    reason: 強調は立証の設計の focus(三桁ごとのコンマ)どおり。3つ目の項目(全角・半角の統一)は R7-22 で新しい情報として足したもので、要点に入れない
+    ch7: R7-23 で退けた指摘と同じ
+  - id: R8-16
+    slide: ch4-s12, ch6-s5
+    kind: contradiction
+    members: [main-reader#16, mid-entry#6, main-reader#25, mid-entry#8, talk-through#2]
+    actual: >-
+      ch4-s12 は『』を「」にし【】を外すが、外す理由が画面にない。ch6-s5 は『』も【】も外し、『』の扱いが ch4-s12 と食い違う(ノートどうしも食い違う)
+    ruling: fix
+    severity: 中
+    origin: 工程5(例文 EX04 と EX06 の括弧の扱いがそろっていない)
+    fixer: design, writer
+    action: >-
+      括弧の扱いを、どの例でも『』は「」に替え、【】は外す、にそろえた。EX06 の直した後を「本館の大会議室」(「」付き)に直した(済み)。
+      執筆は ch6-s3、ch6-s5 を写し直し、ch4-s12 と ch6-s5 に、【】は建議が基本とする括弧ではないため外したことを書く(W11、W20)
+  # ---- 第5章
+  - id: R8-17
+    slide: ch5-s1
+    kind: unclear-focus
+    members: [main-reader#17]
+    ruling: dismiss
+    reason: 3か所の番号の印は描けない型の不足として受け入れた(D027。工程7の K07-09 ch5-s1 の例外)。注記がつまずきの3つを挙げている
+  - id: R8-18
+    slide: ch5-s2
+    kind: contradiction
+    members: [main-reader#18]
+    actual: text は「{ch2-s4} で挙げた問題を並べた」とするが、表の4行目(見出しや標題)は ch2-s4 にない
+    ruling: fix
+    severity: 中
+    origin: 工程7(text の文。工程7の W14 の例文をそのまま使った)
+    fixer: writer
+    action: text を、3つは ch2-s4 で挙げた問題で、4行目は講師への質問が示したが講師はあまり気にならないと答えたもの、と分けて述べる文にする(W13)
+  - id: R8-19
+    slide: ch5-s1
+    kind: synonym
+    members: [main-reader#19, titles-and-points#6, mid-entry#7]
+    actual: 第2章の「問題」と第5章の「つまずき」が同じものかが、ch5-s2 の注まで分からない
+    ruling: fix
+    severity: 低
+    origin: 工程7(つまずきが最初に出る ch5-s1 に、第2章の問題とのつながりがない)
+    fixer: writer
+    action: >-
+      呼び分けは依頼者の判断(A5-3、M04)のまま。つまずきが最初に出る ch5-s1 の text に、つまずきの3つは ch2-s4 で挙げた3つの問題であることを書く(W12)。
+      mid-entry#7 は、ch5-s1 の注記が3つを挙げているため、この直しで足りる
+  - id: R8-20
+    slide: ch5-summary
+    kind: undefined-term
+    members: [summary-only#2]
+    ruling: dismiss
+    reason: 第5章のまとめの1つ目の箇条が、つまずきの3つ(一文の長さ、結論の位置、通じない略語や専門用語)を順に述べている
+  - id: R8-21
+    slide: ch5-s3
+    kind: meaning-shift
+    members: [main-reader#20]
+    actual: 「言い換え」が ch4-s7 では専門用語の言い換え、第5章の章題と ch6-s6 では直し全般に読める
+    ruling: fix
+    severity: 低
+    origin: 工程7(ch6-s6 の項目が、言い換えた後の点検の範囲を示さない)
+    fixer: writer
+    action: 語彙表の定義(用語を言い換えた後に確かめる)のまま。ch6-s6 の点検の下位の項目を「用語を言い換えたら、元の内容や意味を損なっていないか」にする(W19)
+  - id: R8-22
+    slide: ch5-s3
+    kind: unclear-focus
+    members: [main-reader#21]
+    actual: text「下の項目のほかにもある」の項目は、描いた結果では text の上にある
+    ruling: fix
+    severity: 中
+    origin: 工程7(text の文。工程7の W15 の例文の位置の誤り)
+    fixer: writer
+    action: 「下の」を「上の」にするか、位置を言わない文にする(W14)
+  - id: R8-23
+    slide: ch5-s3, ch5-s4
+    kind: leap
+    members: [main-reader#23, titles-and-points#7, skeptic#8, skeptic#10]
+    expected: skeptic は、文を区切った後に意味が変わっていないかを点検すること(ch5-s3)を資料の中から示せる
+    actual: >-
+      点検(誇張、省略)から区切るときの補いへ、橋渡しなしに移る。区切った後に何を確かめるかが示されず、懐疑の読み手の問い(区切ると正確さを損なわないか)に最後まで答えがない
+    ruling: fix
+    severity: 中
+    origin: 工程4(ch5-s3 の qualifiers。工程7の R7-27 で点検の範囲を用語の言い換えに限る句を書き、F072 と食い違った)
+    fixer: design, writer
+    action: >-
+      ch5-s3 と節 ch5-2、章 ch5 の qualifiers から範囲を限る句を外し、F072 の文に戻した読める句2つにした。ch5-s4 の evidence と立証の設計の facts に F072 を足した(済み)。
+      執筆は ch5-s3 の脚注を写し直し、ch5-s4 に「区切った後も、元の内容や意味を損なっていないか確かめる」旨の text を置いて点検とつなぐ(W14、W15)
+  - id: R8-24
+    slide: ch5-s4
+    kind: contradiction
+    members: [main-reader#24, skeptic#5, skeptic#4, summary-only#3]
+    actual: >-
+      ch5-s4 は区切るときは常につながりを補うと読めるが、ch4-s6 の直した後は補っていない。ch4-s6 は「ので」でつないだ関係が区切った後に残るかを示さない。
+      章のまとめの「文を区切る例では「このうち、」を補う」は、要約だけでは何をどこへ補うのか取れない
+    ruling: fix
+    severity: 中
+    origin: 工程4(ch5-s4 の要点)、工程3(節 ch5-2 の要点)、工程5(例文 EX02)
+    fixer: design, writer
+    action: >-
+      ch5-s4 の要点を「区切った後の文が前の文に続くときは、解説の例の「このうち、」のようにつながりを補う」にし、節 ch5-2 の要点から「このうち、」を外して
+      「後の文に前の文とのつながりを補う」にした。EX02 の直した後に、「ので」の関係を残す「そのため、」を補い、ch4-s6 の立証の設計の facts に F036 を足した(済み)。
+      執筆は ch4-s6、ch5-s4 を写し直す(W7、W15)
+  - id: R8-25
+    slide: ch5-s3
+    kind: leap
+    members: [talk-through#4, talk-through#5]
+    actual: ノートの「一度で分かることと正確さは両立すると言えない面がある」が、スライドの点検の話とつながらず、到達目標と食い違って聞こえる
+    ruling: fix
+    severity: 低
+    origin: 工程7(ノート)
+    fixer: writer
+    action: ノートを、両立しない面があるから点検する、というつながりの文にする(W14)。到達目標との食い違いではない(F072 は点検で両立させるとする)
+  # ---- 第6章
+  - id: R8-26
+    slide: ch6-s5
+    kind: premature-premise
+    members: [talk-through#8]
+    actual: ノートが、金額は半角という解説の決まりを既知のように使う。ch4-s10 にこの決まりはない
+    ruling: fix
+    severity: 低
+    origin: 工程7(ノート。R7-30 で理由をノートに置いたときの書き方)
+    fixer: writer
+    action: ノートで、第4章の決まりに加えて解説が金額などの数値には半角を使うとすることを、新しい情報として述べる(W20)
+  - id: R8-27
+    slide: ch6-s4
+    kind: repetition
+    members: [main-reader#26]
+    ruling: dismiss
+    reason: ch6-s3 は全文の直す前と後で、ch6-s4 は直した箇所ごとに当てはめた建議の決まり(列)を足している。新しい情報がある
+  - id: R8-28
+    slide: ch6-s4
+    kind: unreadable-sentence
+    members: [talk-through#3]
+    actual: ノート「どの組も」の組が何か取れない
+    ruling: fix
+    severity: 低
+    origin: 工程7(ノート)
+    fixer: writer
+    action: 「どの行も」にする(W18)
+  - id: R8-29
+    slide: ch6-1-summary
+    kind: stall
+    members: [main-reader#27, summary-only#4]
+    ruling: dismiss
+    reason: 節のまとめは5枚以上の節に置く規則(style.yaml)による。演習の5枚の後に、何をしたかに戻す役割がある
+    ch7: R7-31 で退けた指摘と同じ
+  - id: R8-30
+    slide: ch6-s6
+    kind: form-content-mismatch
+    members: [main-reader#28, mid-entry#10]
+    actual: 見るところ、つまずき、点検を並列に置くが、つまずきは見るところの一部に当たる。関係が分からない
+    ruling: fix
+    severity: 中
+    origin: 工程7(項目の書き方)
+    fixer: writer
+    action: 3つのまとまりは承認済みの立証の設計(axis)のまま。つまずきの各項目に、当たる見るところを括弧で添える(一文が長い（文）など)(W19)
+  - id: R8-31
+    slide: ch6-s6, ch6-summary
+    kind: unanswered-question
+    members: [main-reader#29]
+    expected: main-reader は3つの懸念のそれぞれに、どの章で答えを得たかを言える。懸念「規則が多すぎて覚えきれない」は第6章で答える(04-chapter-states)
+    actual: 第6章は毎回見る8つの項目を並べるだけで、覚えきれないという懸念への答えがない
+    ruling: fix
+    severity: 中
+    origin: 工程4(章の到達点は第6章で答えるとするが、答えの文をどのスライドにも置いていない。工程4の到達点の申告と中身の照合がない、既知の問題)
+    fixer: writer
+    action: >-
+      設計の決定: 答えは「送る前に覚えておくのは、見るところ4つとつまずき3つと点検の名前だけで、決まりの中身は配った資料の第4章で見返す」とする
+      (研修の後に資料を配ることはブリーフの伝え方による)。ch6-s6 の text に置く(W19)
+  - id: R8-32
+    slide: ap-s1
+    kind: leap
+    members: [main-reader#30, mid-entry#9]
+    actual: 解説が分量を決めてから書き始める手順を述べることが、なぜ見る順序を決めない理由になるか分からない
+    ruling: fix
+    severity: 中
+    origin: 工程7(ap-s1。工程7の W21 で「だけ」を外したため、間の一歩が画面から消えた)
+    fixer: writer
+    action: >-
+      text で間の一歩を述べる: 研修が建議と解説で探した範囲で見つかった順序はこの書く前の手順で、見るところを見る順序は見つからなかった(探索の限界、D011)。
+      「建議は…だけ」とは言い切らない(W21)
+  - id: R8-33
+    slide: ch6-s3
+    kind: point-figure-mismatch
+    members: [skeptic#9]
+    actual: 解答例が、元の内容を損なっていないことを確かめた結果を示さない
+    ruling: fix
+    severity: 低
+    origin: 工程7(スライド仕様)
+    fixer: writer
+    action: ch6-s3 の text に、直した後が直す前の内容を全て残していること(言い換えた後の点検をした結果)を書く。表で確かめてから書く(W17)
+  # ---- 懐疑の読み手の、資料の外の根拠を求める指摘
+  - id: R8-34
+    slide: ch4-s4
+    kind: leap
+    members: [skeptic#2]
+    ruling: dismiss
+    reason: ch4-s4 は建議が留意する点を挙げると述べるだけで(出典の印)、効果を主張していない。効果の記述(読み取りにくい文を防げる。F034)は ch4-s5 の限定が述べる。期待する結果も ch4-s4 から「建議も挙げている」ことを示せればよい
+  - id: R8-35
+    slide: ch5-s2
+    kind: leap
+    members: [skeptic#7]
+    ruling: dismiss
+    reason: 資料は頻度の順を優先順位にしていない(ch6-s6 は見る順序を決めない)。順位の根拠が講師1人の経験で件数がないことは脚注に示している
+  # ---- 要約と、場面の入力の欠け
+  - id: R8-36
+    slide: summary(要約のスライド)
+    kind: conclusion-drift
+    members: [summary-only#5]
+    expected: 要約だけで、社内文書を一度で分かるものに直せるようになることと、その理由(見るところを順序を決めずに当て、つまずきにも注意する)を述べられる
+    actual: 資料に要約のスライドがなく、場面は章のまとめ5枚を読んだ。「一度で分かる」「順序を決めない」がどこにも出ず、結論の言い方がそろわない
+    ruling: fix
+    severity: 高
+    origin: 工程8(prepare-summary を行っていない。設計セッションの作業)
+    fixer: design
+    action: >-
+      主張の骨子の summary(承認済み)で要約のスライドを用意する(prepare-summary)。要約の仕様のファイル名が未決定のため、置き場を進行役に決めてもらってから行う。
+      この裁定の回では行っていない
+  - id: R8-37
+    slide: ch1-s2, ch3-s2, ch6-s6
+    kind: stall
+    members: [titles-and-points#1, titles-and-points#4, titles-and-points#8]
+    ruling: dismiss
+    reason: >-
+      場面の入力の一覧に、章と節の要点(point_from で引く要点)が入っていなかった(実行の記録の冒頭)。描いた ch1-s2、ch3-s2、ch6-s6 には要点が出ている。
+      第6章の ch6-s1〜s5 は役割が detail と exercise で、要点を持たない設計。ch6-s3〜s5 の題は解答例の続きとして意図して並べた。
+      場面の入力を作る道具に、point_from の要点を引いて渡すよう進行役に頼む(再実行が要る)
+  - id: R8-38
+    slide: ch4-s5
+    kind: repetition
+    members: [titles-and-points#5]
+    ruling: dismiss
+    reason: ch4-s4(何をするか)と ch4-s5(どう区切るか)は別の問いに答える。工程7の K07-26 で「残す」と判断した(R7-16)
+  - id: R8-39
+    slide: ch4-s1(mid-entry の入口)
+    kind: undefined-term
+    members: [mid-entry#1]
+    expected: 第4章の入口の状態(建議の語を含む)を、第4章の扉と ch3-s2 から得られる
+    actual: 場面は ch4 から読み始め、ch3-s2 を読んでいない。第4章の扉にも ch4-s1 にも建議の説明がない
+    ruling: fix
+    severity: 中
+    origin: 工程4(場面の start が ch4 で、期待する結果が ch3-s2 を読むことを前提とし、食い違う)と工程7(ch3-s2 に建議が何かがない)
+    fixer: design, writer
+    action: >-
+      04-scenarios.yaml の mid-entry の start を ch3-s2 にした(期待する結果は変えていない。済み)。執筆は ch3-s2 の text の「建議」に、
+      文化審議会の「公用文作成の考え方」であることを括弧で添える(W5)
+  - id: R8-40
+    slide: ch4-s1(mid-entry)
+    kind: undefined-term
+    members: [mid-entry#2]
+    ruling: dismiss
+    reason: 出どころの印は資料に共通の規則で、目次の直後(marks)で一度示す。期待する結果の入口の状態に印は入っておらず、途中から入る読み手に章ごとに示し直すことは求めていない
+  - id: R8-41
+    slide: ch4-s3 ほか(脚注)
+    kind: undefined-term
+    members: [mid-entry#3]
+    actual: 脚注が「出典 同 解説」だけで、「同」の指す出典が同じスライドにない(ch4-s3、ch4-s5、ch5-s3、ch5-s4、ap-s1)
+    ruling: fix
+    severity: 低
+    origin: 工程1(素材台帳の source が「同 解説」と前の項目を指す書き方)
+    fixer: collect
+    action: 素材台帳の source「同 解説」を、単独で読める名前(例:文化審議会「公用文作成の考え方」解説)にする。直した後、描き直すだけで執筆の直しは要らない
+    ch7: R7-05 は ch2-s1(同じ脚注に建議の名前が先に出る)で退けた。今回は「同」の指す先がスライドにない箇所で、別の件とした
+  - id: R8-42
+    slide: ch6-s3
+    kind: unclear-focus
+    members: [talk-through#7]
+    actual: ノートがなく、表の3行のどこから話すか、強調の列をどう使うかが分からない
+    ruling: fix
+    severity: 低
+    origin: 工程7(ノートがない)
+    fixer: writer
+    action: 行の順に話し、各行で強調の列(直した見るところ)を指すノートを書く(W17)
+
+# 候補にならなかったが、実行の記録から分かったこと(進行役へ)
+run_gaps:
+  - scenario: past-feedback
+    note: >-
+      入力に過去の指摘の一覧がなく、場面が読めなかった(findings 0件)。場面の定義に、読み手の役へ渡す reader と look_for がなかったためで、
+      04-scenarios.yaml に足した(D036)。再実行が要る
+  - scenario: talk-through
+    note: 期待する結果の「60分に収まる」を、実行の記録は判定していない。ノートのない20枚の扱いも含め、再実行で時間を見積もってもらう必要がある
+  - scenario: titles-and-points
+    note: 入力に章と節の要点、主張の骨子の answer がなく、1段目と2段目を読めなかった(R8-37)。再実行が要る
+  - scenario: mid-entry
+    note: start を ch3-s2 にしたため(R8-39)、再実行が要る
