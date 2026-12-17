@@ -710,3 +710,21 @@ calls:
   seconds: 687
   note: 71件→42件。直す28(高3,中14,低11)、退ける14。上流6ファイルを直した
   at: 18:19Z
+- stage: 8
+  task: approve-changes
+  role: requester
+  kind: agent
+  tokens: 56481
+  tool_uses: 4
+  seconds: 9
+  note: 承認(点検/確かめるの揺れを指摘)
+  at: 18:25Z
+- stage: 8
+  task: fix-defects
+  role: writer
+  kind: agent
+  tokens: 164719
+  tool_uses: 44
+  seconds: 353
+  note: 19枚を直した。check 5回(9,10,9,8,8)
+  at: 18:25Z
