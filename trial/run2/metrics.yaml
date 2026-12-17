@@ -71,3 +71,21 @@ calls:
   seconds: 101
   note: 仮説+計画。stage1 で不合格11+書式2(後工程の条件を含む)
   at: 15:13Z
+- stage: 1
+  task: inspect-plan
+  role: inspector
+  kind: agent
+  tokens: 68717
+  tool_uses: 4
+  seconds: 30
+  note: 不合格0、指摘3
+  at: 15:14Z
+- stage: 1
+  task: approve-plan
+  role: requester
+  kind: agent
+  tokens: 53892
+  tool_uses: 5
+  seconds: 8
+  note: null
+  at: 15:14Z

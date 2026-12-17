@@ -1,0 +1,39 @@
+task: inspect-plan
+target: 01-plan.yaml
+commit: 91f8f30
+round: 1
+model: claude-sonnet-5-5
+results:
+  - check: K01-03
+    item: Q0
+    verdict: pass
+    quote: "axis: 到達目標、前提となる知識、手順、誤りやすい点(資料の型 training の最初の分解)"
+  - check: K01-03
+    item: Q2
+    verdict: pass
+    quote: "axis: 土台の資料の当てはまる範囲、書く前の想定"
+  - check: K01-03
+    item: Q3
+    verdict: pass
+    quote: "axis: 見るところ、見る順序"
+  - check: K01-03
+    item: Q3.1
+    verdict: pass
+    quote: "axis: 見直す対象(文書の組み立て、文、用語、表記)"
+  - check: K01-03
+    item: Q4
+    verdict: pass
+    quote: "axis: 誤りが起きる場面(書くとき、直すとき)"
+  - check: K01-04
+    verdict: pass
+    quote: "自分の書いた社内文書を、読み手が一度で分かるものにするには、送る前にどこをどう直せばよいか"
+warnings:
+  - item: Q1
+    quote: "question: 研修の後に受講者が「読み手が一度で分かるか」を判断するための基準を、建議はどう示しているか"
+    reason: "Q0の軸の項目「到達目標」に置かれているが、問いは建議が示す判断基準で、研修の到達目標そのものではない。他の項目と同じ水準かが曖昧である"
+  - item: Q3.1.1
+    quote: "question: 建議は、標題、見出し、結論の位置について、何を見てどう直すとしているか"
+    reason: "Q3.1の軸「文書の組み立て」に対する末端は標題・見出し・結論の位置だけで、箇条書きや段落などは問いにない。ブリーフの問いには答えられるが、軸の項目の範囲より狭い"
+  - item: Q4.1
+    quote: "question: 受講者の書く社内文書で、読み手が一度で分からなくなる原因として多いのは、一文の長さ、結論の位置、見出し、用語のどれか"
+    reason: "選択肢がQ3.1.1からQ3.1.3の見る対象と重なる。根拠が依頼者の証言のみで、依頼者から答えが得られないと末端が答えられない"

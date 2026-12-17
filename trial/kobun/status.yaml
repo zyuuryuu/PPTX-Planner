@@ -16,9 +16,12 @@ artifacts:
     checks:
     - checks/check-plan-machine--all--1.yaml
   01-plan.yaml:
-    state: checked
+    state: approved
     commit: 91f8f30
     rounds: 1
     checks:
     - checks/check-plan-machine--all--1.yaml
+    - checks/inspect-plan--all--1.yaml
+    approved_by: user
+    approved_on: '2026-12-17'
 slides: {}
