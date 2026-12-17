@@ -173,6 +173,13 @@ cases:
   - file: 02-answers.yaml
     old: 'evidence: [F007]'
     new: 'evidence: []'
+- check: K02-04
+  how: 時間帯の答えから、限定の qualifiers を消す
+  edits:
+  - file: 02-answers.yaml
+    old: |2
+        qualifiers: [2025年度, 代表番号への着信]
+    new: ''
 - check: K02-05
   how: 答えの数値を事実と食い違わせる
   edits:
@@ -199,6 +206,12 @@ cases:
   - file: 02-claims.yaml
     old: 'evidence: [F001, F002, F007]'
     new: 'evidence: []'
+- check: K02-11
+  how: 主張の not_copied から、写さない理由を消す
+  edits:
+  - file: 02-claims.yaml
+    old: 'reason: 「下がった」の比べる元の年度で、第1章が値を述べる}'
+    new: 'reason: }'
 - check: K02-12
   how: 主張の数値を事実と食い違わせる
   edits:
@@ -233,6 +246,13 @@ cases:
     new: |-
       月平均1,500件増えたためである
       hypothesis
+- check: K02-22
+  how: summary の限定(summary_qualifiers)を消す
+  edits:
+  - file: 02-claims.yaml
+    old: |
+      summary_qualifiers: [2025年度, 代表番号への着信, 2024年度から2025年度]
+    new: ''
 - check: K03-01
   how: 主張の割り当てを消す
   edits:
@@ -270,6 +290,21 @@ cases:
   - file: 03-chapters.yaml
     old: 'point: 担当者が8人のまま、窓口の応答率は62%まで下がった'
     new: 'point: 担当者が9人のまま、窓口の応答率は62%まで下がった'
+- check: K03-08
+  how: 第2章の要点が写さない限定(月平均)の not_copied を消す
+  edits:
+  - file: 03-chapters.yaml
+    old: |2
+          not_copied:
+            - {qualifier: 月平均, reason: 章の要点に件数を書かない。件数は節の要点が述べる}
+    new: ''
+- check: K03-09
+  how: 節の要点の qualifiers を消す
+  edits:
+  - file: 03-chapters.yaml
+    old: |2
+              qualifiers: [2025年度, 2024年度から2025年度]
+    new: ''
 - check: K03-10
   how: 否定する事実に触れる章を消す
   edits:
@@ -304,6 +339,12 @@ cases:
     old: |2
           slides_reason: 原因は件数と内容の2点で示せるため、少なく充てる
     new: ''
+- check: K03-16
+  how: 読み手の立場を反対にし、結論を先に述べる並びのままにする。設計の判断の記録に理由を書かない
+  edits:
+  - file: 00-brief.md
+    old: '- 立場: 中立'
+    new: '- 立場: 反対'
 - check: K04-01
   how: スライドの題を消す
   edits:
@@ -325,10 +366,10 @@ cases:
     old: |2-
         point: null
         role: detail
-      - id: ch1-s3
+      - id: ch1-s1
     new: |2-
         point: null
-      - id: ch1-s3
+      - id: ch1-s1
 - check: K04-04
   how: 章構成にない節に入れる
   edits:
@@ -401,6 +442,22 @@ cases:
   - file: 04-storyline.yaml
     old: 'point: 2025年度は、着信の38%に応答できなかった'
     new: 'point: 2025年度は、着信の40%に応答できなかった'
+- check: K04-18
+  how: 要点から語彙表の語を外し、根拠の事実を空にする
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 社員の数は、2024年度から2025年度にかけて2%しか増えていない'
+    new: 'point: 人の増え方は小さい'
+  - file: 04-storyline.yaml
+    old: 'evidence: [F018]'
+    new: 'evidence: []'
+- check: K04-19
+  how: かけ直しのスライドの not_copied から、限定「多くは」の行を消す
+  edits:
+  - file: 04-storyline.yaml
+    old: |2
+          - {qualifier: 多くは, reason: 要点は、かけ直す社員の割合を述べず、かけ直しが着信を増やすことだけを述べる}
+    new: ''
 - check: K04-26
   how: 前の章の出口にない主張を、入口に置く
   edits:
@@ -462,6 +519,18 @@ cases:
   - file: 05-proof.yaml
     old: 'scenario: S-expense-apply'
     new: 'scenario: S-nothing'
+- check: K05-05
+  how: 画像の素材の上に描くスライドの real を false にする
+  edits:
+  - file: 05-proof.yaml
+    old: |2-
+        real: true
+        view:
+          scenario: S-expense-apply
+    new: |2-
+        real: false
+        view:
+          scenario: S-expense-apply
 - check: K05-07
   how: focus を空にする
   edits:
@@ -578,6 +647,12 @@ cases:
   - file: 07-slides/ch2.yaml
     old: 'sources: [F013]'
     new: 'sources: []'
+- check: K07-05
+  how: 否定する事実を、sources に残したまま、中身で参照しない
+  edits:
+  - file: 07-slides/ch2.yaml
+    old: '      value: F013'
+    new: '      value: F003'
 - check: K07-06
   how: view にない要素を中身に書く
   edits:
@@ -614,6 +689,14 @@ cases:
   - file: 07-slides/ch2.yaml
     old: 午前の応答率は55%にとどまる
     new: 午前の応答率は50%にとどまる
+- check: K07-14
+  how: 応答率の数え方のスライドの not_copied を消す
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: |2
+        not_copied:
+          - {qualifier: 代表番号への着信, reason: 2つ目の項目「着信は、窓口の代表番号にかかった電話を数える」で述べている}
+    new: ''
 - check: K07-16
   how: 画像の素材にない regions を参照する
   edits:
@@ -626,6 +709,13 @@ cases:
   - file: 07-slides/ch1.yaml
     old: 数え方は「{ch1-s2}」に示す
     new: 数え方は「{ch9-s9}」に示す
+- check: K07-29
+  how: 語を定義するスライドから、その語を述べる説明の文を消す
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: |2
+        text: 応答できなかった着信の割合は、代表番号への着信のうち、担当者が応答しなかった着信の割合である
+    new: ''
 - check: K07-34
   how: 型の定義にない型を使う
   edits:
@@ -737,6 +827,83 @@ cases:
   - file: 04-storyline.yaml
     old: 'title: 増えた問い合わせの内訳'
     new: 'title: 増えた問合せの内訳'
+- check: KX-01
+  how: 要点を61字以上の1文にする
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、窓口の担当者が8人のまま経費精算システムの入れ替えで問い合わせが増えたため、2024年度の81%から19ポイント下がった'
+- check: KX-11
+  how: 1文に同じ語を4回使う
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、窓口の応答率と代表の応答率を合わせた応答率で、19ポイント下がった'
+- check: KX-03
+  how: 「名詞+の」を3回続ける
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 窓口の代表番号の着信の応答率は、2024年度の81%から19ポイント下がった'
+- check: KX-05
+  how: 回りくどい言い方を足す
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、2024年度の81%から19ポイント下がったということになる'
+- check: KX-06
+  how: 飾りを足す
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、2024年度の81%から19ポイントも非常に下がった'
+- check: KX-07
+  how: 書き出しの決まり文句を足す
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 要するに、応答率は、2024年度の81%から19ポイント下がった'
+- check: KX-08
+  how: 直訳調の言い回しを足す
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率に焦点を当てると、2024年度の81%から19ポイント下がった'
+- check: KX-12
+  how: 1つの要点だけ、です・ます調にする
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、2024年度の81%から19ポイント下がりました'
+- check: KX-20
+  how: 曖昧な時期の言葉を使う
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、しばしば2024年度の81%から19ポイント下がった'
+- check: KX-21
+  how: 二重否定にする
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、2024年度の81%から下がらないわけではない'
+- check: KX-22
+  how: 逆接の「が」を2回使う
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は下がったが、着信は増えたが、担当者は8人のままである'
 format:
 - name: YAMLが壊れている
   stage: 4

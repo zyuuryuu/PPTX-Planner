@@ -1,27 +1,56 @@
 - question: Q1.1
   answer: 応答率は、2024年度の81%から2025年度の62%に下がった
+  qualifiers: [代表番号への着信]
+  not_copied:
+    - {qualifier: 2024年度から2025年度, reason: 答えの「2024年度の81%から2025年度の62%に」で述べている}
+    - {qualifier: 月平均, reason: かけ直しの件数の事実(F016)の限定で、この答えが述べる応答率に関わらない}
+    - {qualifier: 同じ番号から30分以内, reason: かけ直しの件数の事実(F016)の限定で、この答えが述べる応答率に関わらない}
+    - {qualifier: 多くは, reason: かけ直す社員の事実(F017)の限定で、この答えが述べる応答率に関わらない}
   evidence: [F001, F002, F003, F006, F015, F016, F017]
 - question: Q1.2
   answer: 応答率は、午前が48%で、午後の74%より低い
+  qualifiers: [2025年度, 代表番号への着信]
   evidence: [F004, F005, F014]
 - question: Q1.3
   answer: 窓口の担当者の人数は、2024年度も2025年度も8人で変わっていない
   evidence: [F007]
 - question: Q2.1
   answer: 問い合わせの件数は、2024年度の月平均3,000件から2025年度の4,200件に増えた
+  not_copied:
+    - {qualifier: 2024年度から2025年度, reason: 答えの「2024年度の月平均3,000件から2025年度の4,200件に」で述べている}
   evidence: [F008, F009, F010, F018]
 - question: Q2.2
   answer: 増えた問い合わせの75%は、経費精算システムの操作についてである
+  qualifiers: [2025年度, 2024年度から2025年度]
+  not_copied:
+    - {qualifier: 月平均, reason: 答えは割合を述べ、件数の数え方は関わらない}
+    - {qualifier: 午前, reason: 結論を否定する事実(F013)の限定で、この答えはF013を述べない。主張の骨子の contradictions で扱う}
+    - {qualifier: 経費精算システムの操作についての問い合わせを除く, reason: 結論を否定する事実(F013)の限定で、この答えはF013を述べない。主張の骨子の contradictions で扱う}
+    - {qualifier: そのほかの内容, reason: そのほかの内容の問い合わせの事実(F020)の限定で、この答えが述べる割合に関わらない}
   evidence: [F011, F012, F013, F019, F020, F021]
 - question: Q1
   answer: 担当者が8人のまま、窓口の応答率は2025年度に62%まで下がった
+  qualifiers: [代表番号への着信]
+  not_copied:
+    - {qualifier: 2024年度, reason: 「下がった」の比べる元の年度で、子の答え Q1.1 が述べる}
+    - {qualifier: 午前, reason: 時間帯の内訳の限定で、この答えは時間帯を分けない応答率を述べる}
+    - {qualifier: 午後, reason: 時間帯の内訳の限定で、この答えは時間帯を分けない応答率を述べる}
   from: [Q1.1, Q1.2, Q1.3]
   assumes: []
 - question: Q2
   answer: つながりにくい主な原因は、経費精算システムの入れ替えで問い合わせが月平均1,200件増えたことである
+  qualifiers: [2024年度から2025年度]
+  not_copied:
+    - {qualifier: 2024年度, reason: qualifiers の「2024年度から2025年度」に含む}
+    - {qualifier: 2025年度, reason: qualifiers の「2024年度から2025年度」に含む}
+    - {qualifier: 経費精算システムの操作, reason: 原因を入れ替えとして述べる。問い合わせの内容の区分は、子の答え Q2.2 が述べる}
   from: [Q2.1, Q2.2]
   assumes: [問い合わせの分類に誤りがない]
 - question: Q0
   answer: 窓口がつながりにくいのは、担当者の人数が同じまま、経費精算システムの入れ替えで問い合わせが増えたためである
   from: [Q1, Q2]
+  qualifiers: [2024年度から2025年度, 代表番号への着信]
+  not_copied:
+    - {qualifier: 2025年度, reason: qualifiers の「2024年度から2025年度」に含む}
+    - {qualifier: 月平均, reason: 件数を述べず、増えたことだけを述べる}
   assumes: []

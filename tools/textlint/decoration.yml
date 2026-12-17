@@ -1,0 +1,34 @@
+# 中身のない形容と強調の辞書。検査 KX-06。
+# 出典は文章の書き方(docs/writing.md)の「飾り」の例。それ以外の語は、この辞書で決めた。
+version: 1
+rules:
+  - expected: "(消す。対象: 非常に)"
+    pattern: 非常に
+    prh: "[KX-06] 飾り(writing.md「飾り」)"
+  - expected: "(具体的に挙げる。対象: 様々な)"
+    pattern: 様々な
+    prh: "[KX-06] 飾り(writing.md「飾り」)"
+  - expected: "(消すか、何に重要かを書く。対象: 重要な)"
+    pattern: 重要な
+    prh: "[KX-06] 飾り(writing.md「飾り」)"
+  - expected: "(消す。対象: 極めて)"
+    pattern: 極めて
+    prh: "[KX-06] 強調の飾り"
+  - expected: "(消す。対象: 大変)"
+    pattern: /大変(?=[大小多少良悪重難易高低強弱][きいくな]|有効|重要|便利)/
+    prh: "[KX-06] 強調の飾り"
+  - expected: "(消す。対象: 劇的に)"
+    pattern: 劇的に
+    prh: "[KX-06] 中身のない形容"
+  - expected: "(消す。対象: 画期的な)"
+    pattern: 画期的な
+    prh: "[KX-06] 中身のない形容"
+  - expected: "(消す。対象: 革新的な)"
+    pattern: 革新的な
+    prh: "[KX-06] 中身のない形容"
+  - expected: "(消す。対象: 圧倒的な)"
+    pattern: 圧倒的な
+    prh: "[KX-06] 中身のない形容"
+  - expected: "(消す。対象: と言っても過言ではない)"
+    pattern: と言っても過言ではない
+    prh: "[KX-06] 強調の決まり文句"

@@ -10,6 +10,7 @@
   python3 tools/check.py --records <資料のディレクトリ>          検査の記録と実行の記録の書式を確かめる
 
   --chapter <章のID>  工程7の検査を、その章のスライドに限る。付録は appendix
+  --base <版>         章のブランチを分けた元の版(ブランチの名前など)。K07-10 が、ここからの変更を調べる
   --write             結果を検査の記録(checks/)に書き、状態の記録(status.yaml)を更新する
   --json              結果をJSONで出す
   -v                  合格の行も出す
@@ -21,13 +22,17 @@
 依存: Python 3 の標準ライブラリと PyYAML。
 """
 import argparse
+import difflib
 import hashlib
+import html
 import json
 import re
 import subprocess
 import sys
+import tempfile
 import unicodedata
 from fractions import Fraction
+from html.parser import HTMLParser
 from pathlib import Path
 
 import yaml
@@ -217,7 +222,11 @@ PATTERN_DEFS_FILE = "definitions/patterns.yaml"
 
 # 描画の結果(tools/render.py の出力)の置き場。None なら <資料のディレクトリ>/build。--build で変える。
 BUILD_DIR = None
+# 章のブランチの検査(K07-10)。BRANCH_CHAPTER はコマンドに指定した章(--chapter)、BASE_REF は比べる元の版(--base)。
+BRANCH_CHAPTER = None
+BASE_REF = None
 DIAGNOSTICS = "diagnostics.json"
+DECK_HTML = "deck.html"
 # 描画が読む成果物。描画上の診断が今の成果物のものかを、要約値で確かめる(tools/render.py の inputs_hash と同じ計算)。
 RENDER_INPUT_FILES = [BRIEF, STYLE, TERMS, SOURCES, MODEL, CHAPTERS, STORY, PROOF, PATTERNS]
 RENDER_INPUT_DIRS = ["definitions", "06-samples", "07-slides"]
@@ -350,6 +359,32 @@ class Deck:
             R.ng(sid, shown, "描画の結果が、今の成果物より古い。描き直す")
             return None
         return e
+
+    def built(self):
+        """ビルドした実物(tools/render.py が書く deck.html)のスライド。(スライドの並び, 表示する置き場, 読めない理由) を返す。
+        1枚は {id, kind, chapter, parts: [(役割, 文)]}。区分と章は、同じ描画の診断から引く。
+        全スライドを描いた結果でない場合と、今の成果物より古い場合は、読めない理由を返す。"""
+        if "built" in self._data:
+            return self._data["built"]
+        doc, diag, _, problem = self.diagnostics()
+        base = Path(BUILD_DIR) if BUILD_DIR else self.root / "build"
+        path, shown, slides = base / DECK_HTML, "build/" + DECK_HTML, []
+        if problem is None:
+            if doc.get("level") != "full":
+                problem = f"全スライドを描いた結果でない(level: {doc.get('level')})。全体を描き直す(python3 tools/render.py <資料のディレクトリ>)"
+            elif doc.get("inputs_hash") != self.inputs_hash():
+                problem = "描画の結果が、今の成果物より古い。描き直す"
+            elif not path.is_file():
+                problem = "ビルドした実物(deck.html)がない。描き直す(python3 tools/render.py <資料のディレクトリ>)"
+        if problem is None:
+            p = BuiltSlides()
+            p.feed(path.read_text(encoding="utf-8"))
+            p.close()
+            for s in p.slides:
+                e = diag.get(s["id"]) or {}
+                slides.append({**s, "kind": e.get("kind"), "chapter": e.get("chapter")})
+        self._data["built"] = (slides, shown, problem)
+        return self._data["built"]
 
     # -- ブリーフ
 
@@ -872,8 +907,6 @@ TODO = {
     "K06-09": (R_FORMAT, "色の割り当ての書式と、図に出る対象の引き方がない"),
     "K06-17": (R_FORMAT, "候補とユーザーの判断の記録の置き場がない"),
     "K06-19": (R_FORMAT, "banned に入れるかを決めた記録の置き場がない"),
-    "K07-10": (R_EXTERNAL, "章のブランチと、比べる元の版の指定が要る"),
-    "K07-18": (R_RENDER, "印と説明を置いた位置が要る"),
     "K07-23": (R_VALUE, "型の収容量の値と、項目との対応が未確定"),
     "K07-30": (R_FORMAT, "色の割り当ての書式と、図や表のデータの中の対象の引き方がない"),
     "K07-31": (R_FORMAT, "色の割り当ての書式がない"),
@@ -884,8 +917,6 @@ TODO = {
     "K07-37": (R_VALUE, "型の収容量の値が未確定"),
     "K07-39": (R_VALUE, "言い回しと文型の数え方と、目安の値が未確定"),
     "K07-42": (R_EXTERNAL, "重大度はIssueにある。到達点のうち語のほかの項目を、実行の記録と照合する方法がない"),
-    "K08-05": (R_RENDER, "ビルドした実物から抜き出した枚数、題、要点が要る"),
-    "K08-06": (R_RENDER, "ビルドした実物の中の語の並びが要る"),
     "K08-07": (R_FORMAT, "要約のスライドの仕様のファイル名がない。章のまとめと節のまとめは、ビルドが組み立てる"),
     "K08-08": (R_FORMAT, "要約に添えた根拠の書式がない"),
     "K08-10": (R_AMBIG, "つなぎ目を「通った」と判定する定めがない"),
@@ -902,16 +933,8 @@ TODO = {
     "K09-10": (R_VALUE, "話す速さの値が未確定。最終の出力のノートが要る"),
     "K09-11": (R_FORMAT, "検査の報告 09-report.md の書式がない"),
     "K09-12": (R_FORMAT, "集計の記録 metrics.yaml の書式がない"),
-    "KX-01": (R_VALUE, "項目の種類ごとの字数の上限の値と、置く項目の名前が未確定"),
-    "KX-03": (R_MORPH, "助詞の見分けが要る。連続の数え方と上限も未確定"),
-    "KX-05": (R_VALUE, "冗長な言い回しの辞書がない"),
-    "KX-06": (R_VALUE, "中身のない形容と強調の辞書がない"),
-    "KX-07": (R_VALUE, "書き出しの決まり文句の辞書がない。条件の文の例は「など」で終わる"),
-    "KX-08": (R_VALUE, "LLMに多い語の辞書がない"),
     "KX-09": (R_VALUE, "ぼかしを数える範囲と、上限の値が未確定"),
     "KX-10": (R_VALUE, "割合を測る範囲と、上限の値が未確定"),
-    "KX-11": (R_MORPH, "語の切り分けが要る。近い位置の範囲と上限も未確定"),
-    "KX-12": (R_MORPH, "である調の文末(動詞の終止形など)の見分けが要る"),
 }
 
 
@@ -1125,6 +1148,152 @@ def k02_answers(d, r):
         R5.judge(not miss, qid, a.get("answer"), "根拠の事実の値にない数値がある: " + "、".join(map(fmt_q, miss)))
 
 
+# ---------------------------------------------------------------- 限定の引き継ぎ(K02-04、K02-11、K02-22、K03-08、K03-09、K04-19、K07-14)
+# 根拠の限定は、文字列のまま、文か qualifiers に写す。写さない限定は not_copied に理由を添えて書く(docs/writing.md の「限定の引き継ぎ」)。
+# 上流の項目から引き継ぐ限定は、上流が写したもの(文に文字列のまま含むもの、qualifiers にあるもの)である。
+# 上流が not_copied に書いた限定は、そこで検査セッションが理由を見るため、下流には引き継がない。
+
+QUALIFIER_PARTIAL = "根拠の限定のそれぞれが、文か qualifiers に文字列のまま(全角と半角、空白の違いは除く)あるか、not_copied に理由とともにあることを見る。" \
+                    "写さない理由が正しいか、より強いこと、広いことを述べていないかは、検査セッションが見る"
+
+
+def qnorm(x):
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text_of(x)))
+
+
+def not_copied_of(unit, key="not_copied"):
+    """not_copied の限定と理由。{限定: 理由}。理由のない行は、理由を空にする。"""
+    return {text_of(e.get("qualifier")): text_of(e.get("reason")).strip() for e in dicts(unit.get(key))}
+
+
+def qualifier_check(R, item, required, texts, listed, not_copied):
+    """required(限定 -> どこから来たか)を、文(texts)、qualifiers(listed)、not_copied と照合する。写したものの集合を返す。"""
+    body = "".join(qnorm(t) for t in texts)
+    have = {qnorm(q) for q in listed}
+    nc = {qnorm(k): v for k, v in not_copied.items()}
+    kept, bad, noted = set(listed), [], []
+    for q, origin in required.items():
+        n = qnorm(q)
+        if n in have or (n and n in body):
+            kept.add(q)
+        elif n in nc and nc[n]:
+            noted.append(q)
+        elif n in nc:
+            bad.append(f"「{q}」({origin})の not_copied に理由がない")
+        else:
+            bad.append(f"「{q}」({origin})")
+    quote = f"根拠の限定 {len(required)}件: 写した {len(required) - len(noted) - len(bad)}件、not_copied {len(noted)}件" + \
+            (f"({'、'.join(noted)})" if noted else "")
+    R.judge(not bad, item, quote, "文にも qualifiers にもなく、not_copied にもない限定がある: " + "、".join(bad))
+    return kept
+
+
+def facts_qualifiers(d, ids):
+    out = {}
+    for f in as_list(ids):
+        for q in as_list((d.facts.get(f) or {}).get("qualifiers")):
+            if isinstance(q, str) and q.strip():
+                out.setdefault(q, f)
+    return out
+
+
+def answer_kept(d):
+    """問いごとの答えが写した限定。葉の問いは根拠の事実から、親の問いは子の答えから引き継ぐ。"""
+    if "answer_kept" in d._data:
+        return d._data["answer_kept"]
+    kept, required = {}, {}
+
+    def req(qid, seen=()):
+        if qid in required:
+            return required[qid]
+        a = d.answers.get(qid) or {}
+        out = facts_qualifiers(d, a.get("evidence"))
+        for c in as_list(a.get("from")):
+            if c in seen:
+                continue
+            for q in keep(c, seen + (qid,)):
+                out.setdefault(q, c)
+        required[qid] = out
+        return out
+
+    def keep(qid, seen=()):
+        if qid not in kept:
+            a = d.answers.get(qid) or {}
+            r = req(qid, seen)
+            body = qnorm(a.get("answer"))
+            kept[qid] = {q for q in r if qnorm(q) and qnorm(q) in body} | set(map(text_of, as_list(a.get("qualifiers"))))
+        return kept[qid]
+
+    for qid in d.answers:
+        keep(qid)
+    d._data["answer_kept"] = (kept, required)
+    return kept, required
+
+
+@check("K02-04", needs=[ANSWERS, SOURCES], partial=QUALIFIER_PARTIAL)
+def k02_04(d, r):
+    R = r.of("K02-04", ANSWERS)
+    _, required = answer_kept(d)
+    for qid, a in d.answers.items():
+        if unknown_answer(a.get("answer")):
+            continue
+        qualifier_check(R, qid, required.get(qid, {}), [a.get("answer")], as_list(a.get("qualifiers")), not_copied_of(a))
+
+
+def claim_kept(d):
+    if "claim_kept" not in d._data:
+        out = {}
+        for cid, c in d.claims.items():
+            req = facts_qualifiers(d, c.get("evidence"))
+            body = qnorm(c.get("statement"))
+            out[cid] = {q for q in req if qnorm(q) and qnorm(q) in body} | set(map(text_of, as_list(c.get("qualifiers"))))
+        d._data["claim_kept"] = out
+    return d._data["claim_kept"]
+
+
+@check("K02-11", "K02-22", needs=[CLAIMS, SOURCES],
+       partial={"K02-11": QUALIFIER_PARTIAL,
+                "K02-22": "主張が写した限定のそれぞれが、summary の文か summary_qualifiers に文字列のままあるか、summary_not_copied に理由とともにあることを見る。"
+                          "answer と主張より強いこと、広いことを述べていないか、写さない理由が正しいかは、検査セッションが見る"})
+def k02_claims_qualifiers(d, r):
+    R11, R22 = r.of("K02-11", CLAIMS), r.of("K02-22", CLAIMS)
+    for cid, c in d.claims.items():
+        qualifier_check(R11, cid, facts_qualifiers(d, c.get("evidence")), [c.get("statement")],
+                        as_list(c.get("qualifiers")), not_copied_of(c))
+    doc = d.claims_doc
+    if isinstance(doc.get("summary"), str):
+        req = {}
+        for cid, kept in claim_kept(d).items():
+            for q in kept:
+                req.setdefault(q, cid)
+        qualifier_check(R22, "summary", req, [doc["summary"]], as_list(doc.get("summary_qualifiers")),
+                        not_copied_of(doc, "summary_not_copied"))
+
+
+@check("K03-08", "K03-09", needs=[CHAPTERS, CLAIMS, ANSWERS, SOURCES],
+       partial={"K03-08": "主張が写した限定を、章の要点の文、qualifiers、not_copied と照合する。" + QUALIFIER_PARTIAL.split("。", 1)[1],
+                "K03-09": "from の答えが写した限定を、節の要点の文、qualifiers、not_copied と照合する。" + QUALIFIER_PARTIAL.split("。", 1)[1]})
+def k03_qualifiers(d, r):
+    R8, R9 = r.of("K03-08", CHAPTERS), r.of("K03-09", CHAPTERS)
+    ckept = claim_kept(d)
+    akept, _ = answer_kept(d)
+    for ch in d.chapters:
+        if ch.get("kind") == "body" and isinstance(ch.get("point"), str):
+            req = {}
+            for cid in as_list(ch.get("claims")):
+                for q in ckept.get(cid, ()):
+                    req.setdefault(q, cid)
+            qualifier_check(R8, ch.get("id"), req, [ch.get("point")], as_list(ch.get("qualifiers")), not_copied_of(ch))
+        for sec in dicts(ch.get("sections")):
+            if not isinstance(sec.get("point"), str):
+                continue
+            req = {}
+            for qid in as_list(sec.get("from")):
+                for q in akept.get(qid, ()):
+                    req.setdefault(q, qid)
+            qualifier_check(R9, sec.get("id"), req, [sec.get("point")], as_list(sec.get("qualifiers")), not_copied_of(sec))
+
+
 @check("K02-06", needs=[CLAIMS, PLAN])
 def k02_06(d, r):
     R = r.of("K02-06", CLAIMS)
@@ -1313,6 +1482,48 @@ def k03_slides(d, r):
         R14.judge(bool(ch.get("slides_reason")), ch.get("id"), ch.get("slides_reason") or ch.get("title"), "slides_reason がない")
 
 
+@cached
+def conclusion_by_stance():
+    """工程3の「結論の位置を決める」の表から、読み手の立場 -> order.conclusion の値。
+    値は、章構成の書式の注釈(first は結論を先に述べる、last は証拠を積んで結論に至る)と、表の文で対応づける。"""
+    out = {}
+    for row in md_table("stages/03-chapters.md", "1. 結論の位置を決める"):
+        where = row.get("結論の位置", "")
+        value = "first" if "先に述べ" in where else "last" if "結論に至る" in where else None
+        for stance in re.split(r"[、,]\s*", row.get("読み手の立場", "")):
+            if stance.strip() and value:
+                out[stance.strip()] = value
+    return out
+
+
+def decision_sections(text):
+    """設計の判断の記録を、「## 」の見出しごとに分ける。(見出し, 本文) の一覧。"""
+    parts = re.split(r"^## ", text or "", flags=re.M)[1:]
+    return [(p.split("\n", 1)[0].strip(), p) for p in parts]
+
+
+@check("K03-16", needs=[CHAPTERS, BRIEF],
+       partial="合わない場合の理由は、設計の判断の記録(decisions.md)の項目のうち、本文に `order.conclusion` を書いたもので見る。"
+               "理由の中身は見ない")
+def k03_16(d, r):
+    R = r.of("K03-16", CHAPTERS)
+    order = d.load(CHAPTERS).get("order") if isinstance(d.load(CHAPTERS).get("order"), dict) else {}
+    got = order.get("conclusion")
+    stances = d.brief_attrs("読み手の立場と懸念", "立場")
+    table = conclusion_by_stance()
+    if len(stances) != 1:
+        return R.ng("order.conclusion", f"立場: {stances}", "ブリーフの「読み手の立場と懸念」に、立場(- 立場: 値)が1つだけ書かれていない")
+    want = table.get(stances[0])
+    if want is None:
+        return R.ng("order.conclusion", f"立場: {stances[0]}", f"立場が工程3の表にない(表の立場: {'、'.join(table)})")
+    if got == want:
+        return R.ok("order.conclusion", f"立場: {stances[0]}、order.conclusion: {got}")
+    why = [h for h, body in decision_sections(d.text(DECISIONS)) if "order.conclusion" in body]
+    R.judge(bool(why), "order.conclusion",
+            f"立場: {stances[0]}、表の位置: {want}、order.conclusion: {got}" + (f"、{DECISIONS}: {why[0]}" if why else ""),
+            f"読み手の立場({stances[0]})から決まる結論の位置は {want} で、合わない理由が設計の判断の記録にない")
+
+
 # ---------------------------------------------------------------- 工程4
 
 def main_slides(d):
@@ -1473,6 +1684,76 @@ def k04_16(d, r):
             R.judge(not miss, s.get("id"), s["point"], "evidence の事実の値にない数値がある: " + "、".join(map(fmt_q, miss)))
 
 
+def story_points(d):
+    """ストーリーラインの要点を (スライドのID, 要点の文, 根拠の事実の集合) で返す。節や章の要点を引くスライドは、引いた要点を使う。"""
+    out = []
+    sections = d.sections
+    chapters = {c.get("id"): c for c in d.chapters}
+    for s in d.story:
+        p = s.get("point")
+        if not isinstance(p, str):
+            src = sections.get(s.get("section"), (None, {}))[1] if s.get("point_from") == "section" else \
+                chapters.get(s.get("chapter"), {}) if s.get("point_from") == "chapter" else {}
+            p = src.get("point")
+        if isinstance(p, str) and p.strip():
+            out.append((s.get("id"), p, set(as_list(s.get("evidence")))))
+    return out
+
+
+def terms_in(text, words):
+    """語彙表の語のうち、文に現れるものを、長い語を優先して返す(「応答率の変化」の中の「応答率」は数えない)。"""
+    found, rest = set(), text
+    for w in words:
+        if w in rest:
+            found.add(w)
+            rest = rest.replace(w, "\0")
+    return found
+
+
+@check("K04-18", needs=[STORY, CHAPTERS, TERMS],
+       partial="機械は、同じ事実(evidence)か、語彙表の同じ語を扱う要点の組を挙げる。挙げた組が矛盾するかは、検査セッションが見る。"
+               "挙げなかった組は、検査セッションが見なくてよい。根拠の事実も語彙表の語もない要点は、組を挙げられないため不合格とする")
+def k04_18(d, r):
+    R = r.of("K04-18", STORY)
+    words = sorted({t["term"] for t in d.terms if isinstance(t.get("term"), str)}, key=len, reverse=True)
+    points = [(sid, p, facts, terms_in(strip_refs(p), words)) for sid, p, facts in story_points(d)]
+    for sid, p, facts, found in points:
+        R.judge(bool(facts or found), sid, p, "要点に、根拠の事実(evidence)も語彙表の語もなく、組を挙げられない。言い換えた語を語彙表に登録するか、根拠の事実を書く")
+    pairs = 0
+    for i, (a, pa, fa, ta) in enumerate(points):
+        for b, pb, fb, tb in points[i + 1:]:
+            facts, shared = sorted(fa & fb), sorted(ta & tb)
+            if facts or shared:
+                pairs += 1
+                basis = "、".join(([f"事実 {'、'.join(facts)}"] if facts else []) + ([f"語「{'」「'.join(shared)}」"] if shared else []))
+                R.ok(f"{a} と {b}", f"共通: {basis}。{a}「{pa}」/ {b}「{pb}」")
+    n = len(points)
+    R.ok(None, f"要点{n}件の組{n * (n - 1) // 2}組のうち、検査セッションが見る組は{pairs}組")
+
+
+def story_point(d, s):
+    """スライドの要点と、要点に添える限定。節の要点を引くスライドは、節の要点と限定。要点がなければ (None, [])。"""
+    if s.get("point_from") == "section":
+        ch, sec = d.sections.get(s.get("section"), (None, None))
+        if not sec:
+            return None, []
+        unit = ch if sec.get("point_from") == "chapter" else sec
+        return unit.get("point"), as_list(unit.get("qualifiers")) + as_list(s.get("qualifiers"))
+    if isinstance(s.get("point"), str) and s["point"].strip():
+        return s["point"], as_list(s.get("qualifiers"))
+    return None, []
+
+
+@check("K04-19", needs=[STORY, SOURCES, CHAPTERS], partial=QUALIFIER_PARTIAL + "。要点のないスライドは見ない")
+def k04_19(d, r):
+    R = r.of("K04-19", STORY)
+    for s in d.story:
+        point, listed = story_point(d, s)
+        if point is None:
+            continue
+        qualifier_check(R, s.get("id"), facts_qualifiers(d, s.get("evidence")), [point], listed, not_copied_of(s))
+
+
 @check("K04-26", "K04-27", "K04-28", needs=[STATES, CHAPTERS, BRIEF],
        partial={"K04-28": "答えないと決めた記録は、設計の判断の記録(decisions.md)に懸念の文がそのまま書かれていることで見る"})
 def k04_states(d, r):
@@ -1563,6 +1844,21 @@ def k05_each(d, r):
     for s in d.story:
         if s.get("id") not in d.proof:
             R7.ng(s.get("id"), s.get("title"), "このスライドの立証の設計がない")
+
+
+@check("K05-05", needs=[PROOF, SOURCES],
+       partial="画像の素材(kind: image)を facts に持つスライドと、base が image のスライドが、real を true としていることを見る。"
+               "画像を使わずに実在のものを描く図(業務の流れの図など)は、検査セッションが見る")
+def k05_05(d, r):
+    R = r.of("K05-05", PROOF)
+    for sid, p in d.proof.items():
+        images = [f for f in as_list(p.get("facts")) if (d.facts.get(f) or {}).get("kind") == "image"]
+        if not images and p.get("base") != "image":
+            continue
+        why = (f"画像の素材 {'、'.join(images)}" if images else "") + ("、" if images and p.get("base") == "image" else "") + \
+              ("base: image" if p.get("base") == "image" else "")
+        R.judge(p.get("real") is True, sid, f"{why}、real: {p.get('real')}",
+                "画像の素材を写すスライドで、real が true でない")
 
 
 def view_parts(d, view):
@@ -1750,7 +2046,7 @@ def strings_in(x):
 @check("K07-02", "K07-03", "K07-04", "K07-05", "K07-06", "K07-07", "K07-08", "K07-12", "K07-16", "K07-34", "K07-38",
        needs=[STORY, PROOF, PATTERNS, SOURCES],
        partial={"K07-03": "量の区分は決められない。区分によらず型が1つに決まる場合だけ照合し、決まらない場合は不合格とする",
-                "K07-05": "sources がその事実を含むことを見る。中身の文が事実を述べているかは、検査セッションが見る",
+                "K07-05": "sources がその事実を含み、中身(body)か説明(text)がその事実のIDを参照していることを見る。参照した文が事実を正しく述べているかは、検査セッションが見る",
                 "K07-06": "中身(body)に書かれた、仕組みの定義のIDを全て拾って照合する",
                 "K07-07": "図や表を載せる型は、型の定義の区分で決める。箇条書き、言い切り、大きな数字と、画像の区分の型は除く",
                 "K07-34": "body.type が型の定義にあることを見る。立体のグラフは型の定義に置かない",
@@ -1791,8 +2087,11 @@ def k07_each(d, r):
                 bad = [x for x in used if x not in allowed]
                 R["K07-06"].judge(not bad, sid, f"使う仕組みの定義のID: {used}", "立証設計の view にない: " + "、".join(bad))
         if story and story.get("contradiction"):
-            R["K07-05"].judge(story["contradiction"] in as_list(s.get("sources")), sid, f"sources: {s.get('sources')}",
-                              f"sources が、結論を否定する事実 {story['contradiction']} を含まない")
+            fid = story["contradiction"]
+            cited = [x for x in strings_in([s.get("body"), s.get("text")]) if x == fid or "{" + fid + "}" in x]
+            bad = ([f"sources が、結論を否定する事実 {fid} を含まない"] if fid not in as_list(s.get("sources")) else []) + \
+                  ([f"中身(body)と説明(text)が、結論を否定する事実 {fid} を参照していない"] if not cited else [])
+            R["K07-05"].judge(not bad, sid, f"sources: {s.get('sources')}、中身での参照: {len(cited)}か所", "。".join(bad))
         if ptype and is_figure(d, ptype):
             R["K07-07"].judge(body.get("highlight") not in (None, "", []), sid, f"body.type: {ptype}、highlight: {body.get('highlight')}",
                               "図や表を載せるスライドに、強調する要素(body.highlight)の指定がない")
@@ -1816,6 +2115,74 @@ def k07_each(d, r):
         if s.get("status") == "blocked":
             R["K07-38"].judge(bool(text_of(s.get("issue")).strip()), sid, f"status: blocked、issue: {s.get('issue')}",
                               "保留のスライドに、Issueの番号(issue)がない")
+
+
+def git_lines(root, *args):
+    """git の出力を、NUL で区切った並びで返す。git がないか失敗したら、(None, 理由) を返す。"""
+    try:
+        out = subprocess.run(["git", "-C", str(root), *args], capture_output=True)
+    except OSError:
+        return None, "git を実行できない"
+    if out.returncode != 0:
+        err = out.stderr.decode("utf-8", "replace").strip().splitlines()
+        return None, err[-1] if err else "git が失敗した"
+    return [x for x in out.stdout.decode("utf-8", "replace").split("\0") if x], None
+
+
+def branch_allowed(chapter, deck_prefix):
+    """章のブランチが変えてよいファイルの判定。パスはリポジトリの根から。
+    変えてよいのは、その章のスライド仕様と、その章の執筆の作業(入力を限る作業)の写しと結果の置き場だけである。
+    検査の記録と状態の記録は、執筆の作業の枝で変えられない(docs/rework.md の「検査と記録を守る」)。"""
+    spec = f"{deck_prefix}{SLIDES}{chapter}.yaml"
+    import build_skills
+    handoffs = [build_skills.handoff_dir(t, chapter) + "/" for t in tasks().values()
+                if t.get("role") == "writer" and t.get("restricted")]
+
+    def allowed(path):
+        if path == spec:
+            return True, "章のスライド仕様"
+        if any(path.startswith(h) for h in handoffs):
+            return True, "執筆の作業の、写しと結果の置き場"
+        return False, None
+    return allowed
+
+
+@check("K07-10")
+def k07_10(d, r):
+    """章のブランチの変更。--chapter を指定した実行だけで調べる。
+    変更は、比べる元の版と HEAD の分岐点から、作業の場所までの差分(コミットしていない変更と、Gitが無視しない新しいファイルを含む)。"""
+    chapter = d.chapter
+    if not BRANCH_CHAPTER or chapter != BRANCH_CHAPTER:
+        return      # 章を指定しない実行には、章のブランチがない。対象がない
+    R = r.of("K07-10", f"{SLIDES}{chapter}.yaml")
+    if not BASE_REF:
+        R.ng(None, "--base の指定がない", "比べる元の版がない。--base に、章のブランチを分けた元のブランチを指定する")
+        return
+    top, why = git_lines(d.root, "rev-parse", "--show-toplevel")
+    if top is None:
+        R.ng(None, f"資料のディレクトリ {d.root}", f"Gitのリポジトリとして読めない: {why}")
+        return
+    top = Path(top[0].strip())
+    try:
+        prefix = Path(d.root).resolve().relative_to(top.resolve()).as_posix()
+    except ValueError:
+        R.ng(None, f"資料のディレクトリ {d.root}", "資料のディレクトリが、リポジトリの中にない")
+        return
+    prefix = "" if prefix == "." else prefix + "/"
+    base, why = git_lines(top, "merge-base", BASE_REF, "HEAD")
+    if base is None:
+        R.ng(None, f"--base {BASE_REF}", f"比べる元の版と HEAD の分岐点が見つからない: {why}")
+        return
+    changed, why = git_lines(top, "diff", "--name-only", "-z", "--no-renames", base[0].strip(), "--")
+    new, why2 = git_lines(top, "ls-files", "-z", "--others", "--exclude-standard")
+    if changed is None or new is None:
+        R.ng(None, f"--base {BASE_REF}", f"変更したファイルを読めない: {why or why2}")
+        return
+    allowed = branch_allowed(chapter, prefix)
+    for path in sorted(set(changed) | set(new)):
+        ok, kind = allowed(path)
+        R.judge(ok, path, f"{BASE_REF} から変更: {path}" + (f"({kind})" if ok else ""),
+                f"章 {chapter} のスライド仕様({prefix}{SLIDES}{chapter}.yaml)以外のファイルを変えている")
 
 
 @check("K07-11", "K07-24", needs=[SOURCES, STORY])
@@ -1892,6 +2259,70 @@ def k06_render(d, r):
             R11.judge(not bad, sid, f"描画上の診断 {len(bad)}件" + (": " + diag_quote(bad) if bad else ""), "見本の描画上の診断がある")
 
 
+def point_position_of(d, ptype):
+    """型の要点の位置。tools/patterns-data.md の順(型の指定、default、型の定義の point_position、below-title)で探す。"""
+    pp = d.style.get("point_position") if isinstance(d.style.get("point_position"), dict) else {}
+    return pp.get(ptype) or pp.get("default") or (d.pattern_defs.get(ptype) or {}).get("point_position") or "below-title"
+
+
+# 描いた要点の要素の class と、要点の位置の対応(tools/render.py の frame と、中身に要点を描く型)。
+POINT_CLASS_POS = (("pt-body", "body"), ("below", "below-body"))
+
+
+def drawn_points(fragment):
+    """スライド1枚の HTML から、要点の要素ごとに (位置, 文) を返す。"""
+    out = []
+    for m in re.finditer(r'<div class="(point[^"]*)" data-role="point"[^>]*>(.*?)</div>', fragment, re.S):
+        cls = m.group(1).split()
+        pos = next((p for c, p in POINT_CLASS_POS if c in cls), "below-title")
+        text = re.sub(r'<span class="wk"[^>]*>.*?</span>', "", m.group(2), flags=re.S)
+        out.append((pos, norm_text(html.unescape(re.sub(r"<[^>]+>", "", text)))))
+    return out
+
+
+@check("K06-15", needs=[STORY, PATTERNS],
+       partial="型の見本を描いた実物(build/samples/deck.html)で、要点を描いた要素の位置(題の直下、中身の下、中身そのもの)を、"
+               "資料の表現規約の point_position から決まる位置と比べる。同じ文は、要点の文として見る")
+def k06_15(d, r):
+    R = r.of("K06-15", SAMPLES)
+    base = Path(BUILD_DIR) if BUILD_DIR else d.root / "build"
+    path = base / "samples" / DECK_HTML
+    html_text = path.read_text(encoding="utf-8") if path.is_file() else None
+    chunks = {}
+    if html_text is not None:
+        for part in re.split(r'(?=<div class="slide" data-sid=")', html_text)[1:]:
+            m = re.match(r'<div class="slide" data-sid="([^"]*)"', part)
+            chunks[html.unescape(m.group(1))] = part
+    for name, specs in d.load_dir(SAMPLES).items():
+        for s in specs:
+            sid = s.get("id")
+            if d.diagnosed(R, "samples", sid) is None:
+                continue
+            if sid not in chunks:
+                R.ng(sid, "build/samples/" + DECK_HTML, "見本を描いた実物に、このスライドがない。描き直す(python3 tools/render.py <資料のディレクトリ> --samples)")
+                continue
+            story = d.story_by_id.get(sid, {})
+            point = story.get("point") if isinstance(story.get("point"), str) and story["point"].strip() else None
+            if story.get("point_from") == "section":
+                ch, sec = d.sections.get(story.get("section"), (None, None))
+                point = (ch.get("point") if sec.get("point_from") == "chapter" else sec.get("point")) if sec else None
+            ptype = (s.get("body") or {}).get("type") if isinstance(s.get("body"), dict) else None
+            drawn = drawn_points(chunks[sid])
+            if point is None:
+                R.judge(not drawn, sid, f"要点なし、描いた要点 {len(drawn)}か所", "要点のないスライドに要点が描かれている")
+                continue
+            want = point_position_of(d, ptype)
+            visible = norm_text(html.unescape(re.sub(r"<[^>]+>", " ", chunks[sid])))
+            bad = []
+            if len(drawn) != 1:
+                bad.append(f"要点が {len(drawn)}か所に描かれている")
+            elif drawn[0][0] != want:
+                bad.append(f"要点の位置が {drawn[0][0]} で、決めた位置({want})でない")
+            if visible.count(norm_text(point)) > 1:
+                bad.append("要点の文が、1枚の中に2回以上出ている")
+            R.judge(not bad, sid, f"型: {ptype}、決めた位置: {want}、描いた位置: {'、'.join(p for p, _ in drawn) or 'なし'}", "。".join(bad))
+
+
 @check("K07-40", "K07-41", needs=[STORY])
 def k07_render(d, r):
     specs = d.slide_specs()
@@ -1917,6 +2348,86 @@ def k07_render(d, r):
         R41.judge(not bad, sid, f"描画上の診断 {len(bad)}件" + (": " + diag_quote(bad) if bad else ""), "描画上の診断がある")
 
 
+def box_overlap(a, b):
+    """2つの四角([x, y, 幅, 高さ])の重なりの面積。辺が接するだけなら0。"""
+    try:
+        w = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0])
+        h = min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1])
+    except (TypeError, IndexError):
+        return None
+    return w * h if w > 0 and h > 0 else 0
+
+
+@check("K07-18", needs=[STORY],
+       partial="指す対象は、その印と説明の番号が指す範囲(枠の線を含む)とする。ほかの範囲との重なりは見ない。"
+               "印は円を囲む四角、説明は番号の印と文を置く幅の四角で判定する。描画が診断に書いた位置(annotations)を読む")
+def k07_18(d, r):
+    for name, s in d.slide_specs():
+        body = s.get("body") if isinstance(s.get("body"), dict) else {}
+        if body.get("type") != "annotated-image-steps":
+            continue
+        sid = s.get("id")
+        R = r.of("K07-18", name)
+        e = d.diagnosed(R, None, sid)
+        if e is None:
+            continue
+        anns = e.get("annotations")
+        if not isinstance(anns, list):
+            R.ng(sid, "annotations: なし", "印と説明を置いた位置が、描画上の診断にない。描き直す")
+            continue
+        quotes, bad = [], []
+        for a in dicts(anns):
+            for part, label in (("mark", "印"), ("caption", "説明")):
+                if part not in a:
+                    continue
+                area = box_overlap(a.get(part), a.get("target"))
+                quotes.append(f"{a.get('region')} の{label} {a.get(part)} / 対象 {a.get('target')}")
+                if area is None:
+                    bad.append(f"{a.get('region')} の{label}の位置を読めない")
+                elif area > 0:
+                    bad.append(f"{a.get('region')} の{label}が、指す対象に {area:.0f}px² 重なる")
+        R.judge(not bad and quotes, sid, "、".join(quotes[:4]) + (f" ほか{len(quotes) - 4}件" if len(quotes) > 4 else "") or "位置なし",
+                "、".join(bad) or "印と説明を置いた位置が、描画上の診断にない。描き直す")
+
+
+@check("K07-29", needs=[STORY, TERMS],
+       partial="defined_in が示すスライドの、題、要点、中身、説明の文(text)に、その語があることを見る。"
+               "ひらがなで終わる語は、ひらがなの前までに、ひらがなが続く箇所も、その語とする。"
+               "語を説明しているかと、定義が要らない理由が読み手の水準に合うかは、検査セッションが見る")
+def k07_29(d, r):
+    specs = {s.get("id"): (name, s) for name, s in d.slide_specs()}
+    known = d.all_ids()
+    for t in d.terms:
+        word, where = t.get("term"), t.get("defined_in")
+        if not isinstance(word, str) or not where or where not in specs:
+            continue    # 別の章のスライド、またはスライド仕様がまだない。参照先の有無は書式で見る
+        name, s = specs[where]
+        R = r.of("K07-29", name)
+        story = d.story_by_id.get(where, {})
+        texts = [text_of(story.get("title")), text_of(story.get("point")), text_of(s.get("text"))]
+        texts += [v for _, v in body_strings(s.get("body"), known) if isinstance(v, str)]
+        m = re.match(rf"^(.*[^{HIRA}])[{HIRA}]+$", word)
+        pat = re.compile(re.escape(word) + (f"|{re.escape(m.group(1))}(?=[{HIRA}])" if m else ""))
+        hit = next((x for x in texts if pat.search(x)), None)
+        R.judge(hit is not None, t.get("id"), f"{word}: defined_in: {where}" + (f"「{short(hit, 40)}」" if hit else ""),
+                f"defined_in のスライド({where})の文に、この語がない")
+
+
+@check("K07-14", needs=[STORY, SOURCES, CHAPTERS],
+       partial="sources の事実の限定のそれぞれが、スライドの文(題、要点、中身、説明)か qualifiers に文字列のままあるか、"
+               "スライド仕様かストーリーラインの not_copied に理由とともにあることを見る。写さない理由が正しいか、文が限定を言い換えずに落としていないかは、検査セッションが見る")
+def k07_14(d, r):
+    known = d.all_ids()
+    for name, s in d.slide_specs():
+        R = r.of("K07-14", name)
+        story = d.story_by_id.get(s.get("id"), {})
+        point, listed = story_point(d, story)
+        texts = [text_of(story.get("title")), text_of(point), text_of(s.get("text"))]
+        texts += [v for _, v in body_strings(s.get("body"), known) if isinstance(v, str)]
+        notes = {**not_copied_of(story), **not_copied_of(s)}
+        qualifier_check(R, s.get("id"), facts_qualifiers(d, s.get("sources")), texts, listed + as_list(s.get("qualifiers")), notes)
+
+
 @check("K08-04", needs=[STORY])
 def k08_04(d, r):
     R = r.of("K08-04", "build/")
@@ -1935,6 +2446,235 @@ def k08_04(d, r):
             R.ng(sid, shown, "描画の結果が、今の成果物より古い。描き直す")
         bad = [x for x in as_list(e.get("diagnostics")) if isinstance(x, dict) and x.get("severity") == "error"]
         R.judge(not bad, sid, f"描画上の診断 {len(bad)}件" + (": " + diag_quote(bad) if bad else ""), "描画上の診断がある")
+
+
+# ---------------------------------------------------------------- ビルドした実物の文を読む検査(工程8)
+# ビルドした実物は、tools/render.py が書く build/deck.html である。スライドは data-sid を持つ要素、
+# 文の役割は data-role(title、point、body、figure、note、footnote)で見分ける(tools/patterns-data.md)。
+
+HTML_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
+
+
+class BuiltSlides(HTMLParser):
+    """deck.html から、スライドごとに、役割を持つ要素の文を抜き出す。
+    1枚は {id, parts: [(役割, 文)]}。役割は、文を囲む最も内側の data-role。
+    1つの要素の文は1つにつなぐ。図の中で折り返した文(data-in が同じ text 要素)も、1つにつなぐ。"""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.slides, self.stack, self.n = [], [], 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("data-sid") is not None and "slide" in (a.get("class") or "").split():
+            self.slides.append({"id": a["data-sid"], "groups": {}})
+            self.stack.append((tag, None, True))
+            return
+        if tag in HTML_VOID:
+            return
+        group = None
+        if a.get("data-role"):
+            self.n += 1
+            group = (a["data-role"], ("in", a["data-in"]) if a.get("data-in") else self.n)
+        self.stack.append((tag, group, False))
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        if tag in HTML_VOID:
+            return
+        while self.stack:
+            if self.stack.pop()[0] == tag:
+                break
+
+    def handle_data(self, data):
+        for _, group, is_slide in reversed(self.stack):
+            if is_slide:
+                return
+            if group:
+                self.slides[-1]["groups"].setdefault(group, []).append(data)
+                return
+
+    def close(self):
+        super().close()
+        for s in self.slides:
+            s["parts"] = [(g[0], "".join(texts)) for g, texts in s.pop("groups").items()]
+
+
+def norm_text(s):
+    return re.sub(r"\s+", " ", str(s or "")).strip()
+
+
+def built_texts(slide, role):
+    return [norm_text(t) for r, t in slide["parts"] if r == role and norm_text(t)]
+
+
+# 自動で作るスライドのうち、題を確かめるもの。目次、出どころの印の説明、出典の一覧の題は、docs に定めがないため見ない。
+AUTO_KINDS = ("目次", "出どころの印の説明", "章扉", "節のまとめ", "章のまとめ", "付録の扉", "出典の一覧")
+UNCHECKED = object()
+
+
+def expected_slides(d):
+    """ストーリーラインと、自動で作るスライド(tools/patterns-data.md の「自動で作るスライド」の表)から決まるスライドの並び。
+    1件は {kind, chapter, id(本編と付録だけ), title, point}。title が UNCHECKED なら見ない。point が None なら要点がない。
+    出典の一覧は、1枚に収まらない分を続きに送るため、末尾の1件が1枚以上に当たる。"""
+    story, chapters = d.story, d.chapters
+    out = []
+
+    def section_point(ch, sec):
+        return ch.get("point") if sec.get("point_from") == "chapter" else sec.get("point")
+
+    def content(s, kind):
+        point = s.get("point") if isinstance(s.get("point"), str) and s["point"].strip() else None
+        if s.get("point_from") == "section":
+            ch, sec = d.sections.get(s.get("section"), (None, None))
+            point = section_point(ch, sec) if sec else None
+        out.append({"kind": kind, "chapter": s.get("chapter"), "id": s.get("id"), "title": s.get("title"), "point": point})
+
+    out.append({"kind": "目次", "chapter": None, "title": UNCHECKED, "point": None})
+    ann = d.deck_type.get("annotation") if isinstance((d.deck_type or {}).get("annotation"), dict) else {}
+    if ann.get("provenance") == "mark":
+        out.append({"kind": "出どころの印の説明", "chapter": None, "title": UNCHECKED, "point": None})
+    min_n = d.limit("section_summary_min_slides")
+    for ch in chapters:
+        cid = ch.get("id")
+        out.append({"kind": "章扉", "chapter": cid, "title": ch.get("title"), "point": None})
+        mine = [s for s in story if s.get("chapter") == cid]
+        secs = [s for s in dicts(ch.get("sections")) if s.get("id")]
+        done = set()
+        for sec in secs:
+            here = [s for s in mine if s.get("section") == sec["id"]]
+            for s in here:
+                content(s, "本編")
+                done.add(id(s))
+            if min_n is not None and len(here) >= min_n:
+                out.append({"kind": "節のまとめ", "chapter": cid, "title": sec.get("title"), "point": section_point(ch, sec)})
+        for s in mine:
+            if id(s) not in done:
+                content(s, "本編")
+        if len(secs) > 1:
+            out.append({"kind": "章のまとめ", "chapter": cid, "title": ch.get("title"), "point": ch.get("point")})
+    known = {c.get("id") for c in chapters} | {"appendix"}
+    for s in story:
+        if s.get("chapter") not in known:
+            content(s, "本編")
+    app = [s for s in story if s.get("chapter") == "appendix"]
+    if app:
+        out.append({"kind": "付録の扉", "chapter": "appendix", "title": "付録", "point": None})
+        for s in app:
+            content(s, "付録")
+    specs = {s.get("id"): s for _, s in d.slide_specs(chapter=None)}
+    if any(as_list((specs.get(s.get("id")) or {}).get("sources")) or as_list((d.proof.get(s.get("id")) or {}).get("facts"))
+           or as_list(s.get("evidence")) for s in story):
+        out.append({"kind": "出典の一覧", "chapter": None, "title": UNCHECKED, "point": None})
+    return out
+
+
+def kind_counts(slides):
+    n = {}
+    for e in slides:
+        n[e.get("kind") or "区分なし"] = n.get(e.get("kind") or "区分なし", 0) + 1
+    return "、".join(f"{k} {v}" for k, v in n.items())
+
+
+def slide_label(e):
+    return e.get("id") or (e.get("kind") + (f"({e['chapter']})" if e.get("chapter") else ""))
+
+
+@check("K08-05", needs=[STORY, CHAPTERS],
+       partial="自動で作るスライドの有無、位置、題と要点は、tools/patterns-data.md の「自動で作るスライド」の表による。"
+               "表紙と要約は作らないものとして見ない。目次、出どころの印の説明、出典の一覧の題は見ない。題と要点は、空白の並びを1つにまとめて、文字列で比べる")
+def k08_05(d, r):
+    R = r.of("K08-05", "build/" + DECK_HTML)
+    slides, shown, problem = d.built()
+    if problem:
+        return R.ng(None, shown, problem)
+    want = expected_slides(d)
+    # 出典の一覧の続きの枚数は、描画が決める。末尾に続く分を、1件に当てる
+    got = list(slides)
+    if want and want[-1]["kind"] == "出典の一覧":
+        while len(got) >= 2 and got[-1].get("kind") == "出典の一覧" and got[-2].get("kind") == "出典の一覧":
+            got.pop()
+    key = lambda e: (e.get("kind"), e.get("id") if e.get("kind") in ("本編", "付録") else e.get("chapter"))
+    wk, gk = [key(e) for e in want], [key(e) for e in got]
+    note = "(出典の一覧の続きの枚数は、描画が決める)" if len(got) < len(slides) else ""
+    R.judge(wk == gk, None, f"実物 {len(slides)}枚、ストーリーラインと自動で作るスライドから {len(want)}枚{note}。実物の内訳: {kind_counts(slides)}",
+            "スライドの枚数か並びが、ストーリーラインと自動で作るスライドに合わない")
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, wk, gk, autojunk=False).get_opcodes():
+        if op in ("delete", "replace"):
+            for e in want[i1:i2]:
+                R.ng(slide_label(e), f"{e['kind']}: {e['title'] if e['title'] is not UNCHECKED else ''}",
+                     "ストーリーラインと自動で作るスライドから決まるスライドが、ビルドした実物のこの位置にない")
+        if op in ("insert", "replace"):
+            for e in got[j1:j2]:
+                R.ng(e["id"], f"{e.get('kind') or '区分なし'}: {'、'.join(built_texts(e, 'title'))}",
+                     "ビルドした実物に、ストーリーラインと自動で作るスライドから決まらないスライドがある(この位置にない)")
+        if op != "equal":
+            continue
+        for w, g in zip(want[i1:i2], got[j1:j2]):
+            titles, points = built_texts(g, "title"), built_texts(g, "point")
+            bad = []
+            if w["title"] is not UNCHECKED and not norm_text(w["title"]):
+                bad.append("ストーリーラインか章構成に、比べる題がない")
+            elif w["title"] is not UNCHECKED and titles != [norm_text(w["title"])]:
+                bad.append(f"題が「{norm_text(w['title'])}」でない")
+            if w["point"] is None and points:
+                bad.append("要点のないスライドに要点が描かれている")
+            elif w["point"] is not None and points != [norm_text(w["point"])]:
+                bad.append(f"要点が「{norm_text(w['point'])}」でない" if points else "要点が描かれていない")
+            R.judge(not bad, g["id"], f"題: {'、'.join(titles) or 'なし'}、要点: {'、'.join(points) or 'なし'}", "。".join(bad))
+
+
+# 語の使用として数える文の役割と、数えないスライドの区分。
+TERM_ROLES = ("title", "point", "body", "figure")
+TERM_SKIP_KINDS = ("目次", "出どころの印の説明", "章扉", "付録の扉", "出典の一覧")
+
+
+@check("K08-06", needs=[STORY, TERMS],
+       partial="語の使用は、題、要点、中身、図の文(data-role が title、point、body、figure)で見る。ノートと脚注(限定、出典、ページ番号)は見ない。"
+               "目次、章扉など、題と問いを写す導出のスライドは見ない。登録した長い語の一部(「応答率の変化」の中の「応答率」)は、その語の使用としない。"
+               "ひらがなで終わる語は、ひらがなの前までに、ひらがなが続く箇所も使用とする")
+def k08_06(d, r):
+    R = r.of("K08-06", "build/" + DECK_HTML)
+    targets = [t for t in d.terms if isinstance(t.get("term"), str) and t.get("defined_in")]
+    if not targets:
+        return R.ok(None, "defined_in のある語がない(対象がない)")
+    slides, shown, problem = d.built()
+    if problem:
+        return R.ng(None, shown, problem)
+    voc = Vocabulary(d)
+    order = {s["id"]: i for i, s in enumerate(slides)}
+    for t in targets:
+        word, where = t["term"], t["defined_in"]
+        longer = [w for w in voc.words if len(w) > len(word) and word in w]
+        m = re.match(rf"^(.*[^{HIRA}])[{HIRA}]+$", word)
+        pat = re.compile(re.escape(word) + (f"|{re.escape(m.group(1))}(?=[{HIRA}])" if m else ""))
+        first = None
+        for s in slides:
+            if s.get("kind") in TERM_SKIP_KINDS:
+                continue
+            for role, text in s["parts"]:
+                if role not in TERM_ROLES:
+                    continue
+                masked = text
+                for w in longer:
+                    masked = masked.replace(w, "\0" * len(w))
+                hit = pat.search(masked)
+                if hit:
+                    first = (s, role, text, hit.start())
+                    break
+            if first:
+                break
+        if where not in order:
+            R.ng(t.get("id"), f"{word}: defined_in: {where}", "defined_in のスライドが、ビルドした実物にない")
+            continue
+        if first is None:
+            R.ok(t.get("id"), f"{word}: 使われていない。defined_in: {where}")
+            continue
+        s, role, text, at = first
+        quote = f"{word}: 初出 {s['id']}({role})「{short(text[max(0, at - 15):], 40)}」、defined_in: {where}"
+        R.judge(order[s["id"]] >= order[where], t.get("id"), quote, f"defined_in のスライド({where})より前の {s['id']} で使われている")
 
 
 # ---------------------------------------------------------------- 工程8
@@ -1993,6 +2733,76 @@ def kx_measure(d, r, texts):
             R4.ng(t.where, t.value, "資料の表現規約に、漢字の連なりの上限(limits.max_kanji_run)がない")
         else:
             R4.judge(len(longest) <= run, t.where, t.value, f"漢字が{len(longest)}字連なり(「{longest}」)、上限の{run}字を超える")
+
+
+def sentence_limit(d, kind):
+    """limits.sentence_max_chars から、文の種類の1文の字数の上限を返す。数なら全ての種類に、対応表なら種類か default の値を使う。"""
+    limits = d.style.get("limits")
+    v = limits.get("sentence_max_chars") if isinstance(limits, dict) else None
+    if isinstance(v, dict):
+        v = v.get(kind, v.get("default"))
+    return v if isinstance(v, int) and not isinstance(v, bool) else None
+
+
+@check("KX-01", partial="上限は limits.sentence_max_chars に、数か、文の種類(point、claim、summary、text、notes など)ごとの対応表(default を置ける)で書くものとして見る"
+                         "(項目の名前は道具が決めた)。「公用文作成の考え方」は、50から60字ほどで読みにくさを意識するとする。題は KX-13 で見るため除く。参照の {} は字数に含めない")
+def kx_sentence_length(d, r, texts):
+    for t in texts:
+        if t.kind == "title":
+            continue
+        R = r.of("KX-01", t.artifact)
+        top = sentence_limit(d, t.kind)
+        if top is None:
+            R.ng(t.where, t.value, f"資料の表現規約に、1文の字数の上限(limits.sentence_max_chars)が、この種類({t.kind})の分も default もない")
+            continue
+        longest = max([x.strip() for x in sentences(strip_refs(t.value))] or [""], key=len)
+        R.judge(len(longest) <= top, t.where, t.value, f"1文が{len(longest)}字で、上限の{top}字を超える(「{short(longest, 30)}」)")
+
+
+# 同じ語の繰り返しで数える語。名詞(一般、固有名詞、サ変接続)と、自立の動詞と形容詞。意味の軽い動詞は数えない
+REPEAT_NOUNS = ("一般", "固有名詞", "サ変接続")
+LIGHT_VERBS = {"する", "ある", "いる", "なる", "できる", "れる", "られる"}
+
+
+def tokenize_texts(strings):
+    """文字列ごとの形態素([表層形, 品詞, 品詞細分類1, 基本形])と、実行できない理由を返す。textlint と一緒に入る kuromojin を使う。"""
+    root = Path(__file__).resolve().parent.parent
+    if not (root / "node_modules" / "kuromojin").exists():
+        return None, "形態素解析の道具(kuromojin)がない。リポジトリの最上位で npm ci を実行する"
+    proc = subprocess.run(["node", str(root / "tools" / "textlint" / "tokenize.js")], input=json.dumps(strings, ensure_ascii=False),
+                          cwd=root, capture_output=True, text=True)
+    try:
+        return json.loads(proc.stdout), None
+    except ValueError:
+        return None, f"形態素解析が失敗した: {short(proc.stderr.strip(), 80)}"
+
+
+@check("KX-11", partial="「近い位置」を1文の中とし、同じ語(名詞の一般、固有名詞、サ変接続と、自立の動詞と形容詞の基本形。する、ある、なるなどは除く)が"
+                         "現れる回数を limits.max_same_word と比べる(範囲と項目の名前は道具が決めた)。語の切り分けは kuromojin による")
+def kx_repeat(d, r, texts):
+    top = d.limit("max_same_word")
+    rows = [(t, x.strip()) for t in texts for x in sentences(strip_refs(t.value))]
+    tokens, error = tokenize_texts([x for _, x in rows]) if rows else ([], None)
+    problems = {id(t): [] for t in texts}
+    if not error and top is not None:
+        for (t, x), toks in zip(rows, tokens):
+            count = {}
+            for surface, pos, sub, base in toks:
+                word = base if base != "*" else surface
+                if (pos == "名詞" and sub in REPEAT_NOUNS) or (pos in ("動詞", "形容詞") and sub == "自立" and word not in LIGHT_VERBS):
+                    if word != "*" and not re.fullmatch(r"[0-9０-９.,%％]+", word):
+                        count[word] = count.get(word, 0) + 1
+            for word, n in count.items():
+                if n > top:
+                    problems[id(t)].append(f"1文に「{word}」が{n}回ある。上限は{top}回(「{short(x, 30)}」)")
+    for t in texts:
+        R = r.of("KX-11", t.artifact)
+        if error:
+            R.ng(t.where, t.value, error)
+        elif top is None:
+            R.ng(t.where, t.value, "資料の表現規約に、同じ語の繰り返しの上限(limits.max_same_word)がない")
+        else:
+            R.judge(not problems[id(t)], t.where, t.value, "。".join(problems[id(t)]))
 
 
 @check("KX-13", "KX-14",
@@ -2072,7 +2882,132 @@ def kx_vocabulary(d, r, texts):
         r.of("KX-19", t.artifact).judge(not var, t.where, t.value, "語彙表の語と表記が違う語がある: " + "、".join(var))
 
 
-KX_FUNCTIONS = (kx_measure, kx_title_point, kx_notation, kx_vocabulary)
+# textlint の規則と、検査のIDの対応。辞書(prh)の指摘は、辞書の prh の欄の先頭の [KX-xx] で振り分ける
+TEXTLINT_RULES = {
+    "no-doubled-joshi": "KX-03",
+    "ja-no-redundant-expression": "KX-05",
+    "ja-hiragana-keishikimeishi": "KX-20",
+    "ja-hiragana-hojodoushi": "KX-20",
+    "ja-hiragana-fukushi": "KX-20",
+    "no-double-negative-ja": "KX-21",
+    "no-doubled-conjunctive-particle-ga": "KX-22",
+}
+TEXTLINT_IDS = ("KX-03", "KX-05", "KX-06", "KX-07", "KX-08", "KX-12", "KX-20", "KX-21", "KX-22")
+PRH_ID_RE = re.compile(r"\[(KX-\d\d)\]")
+NO_CHAIN_RE = re.compile(rf"(?:[{KANJI}ァ-ヴーA-Za-z0-9]+の)+[{KANJI}ァ-ヴーA-Za-z0-9]+")
+
+
+def textlint_messages(texts):
+    """文を成果物ごとに1つのファイルにまとめて textlint に渡し、(文ごとの指摘, 実行できない理由)を返す。
+
+    文ごとの指摘は、id(文) から [(検査のID, 指摘の文)] への対応である。文と文の間に空の行を置き、行の番号で文に戻す。
+    """
+    root = Path(__file__).resolve().parent.parent
+    exe = root / "node_modules" / ".bin" / "textlint"
+    if not exe.exists():
+        return None, "textlint がない。リポジトリの最上位で npm ci を実行する"
+    found = {id(t): [] for t in texts}
+    groups = {}
+    for t in texts:
+        groups.setdefault(t.artifact, []).append(t)
+    with tempfile.TemporaryDirectory() as tmp:
+        spans = {}
+        for n, items in enumerate(groups.values()):
+            lines, rows = [], []
+            for t in items:
+                start = len(lines) + 1
+                lines.extend(strip_refs(t.value).replace("\r", "").split("\n"))
+                rows.append((start, len(lines), t))
+                lines.append("")
+            path = Path(tmp) / f"{n}.txt"
+            path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            spans[str(path.resolve())] = rows
+        if not spans:
+            return found, None
+        proc = subprocess.run([str(exe), "--format", "json", "--config", str(root / ".textlintrc.json"), *spans],
+                              cwd=root, capture_output=True, text=True)
+        try:
+            results = json.loads(proc.stdout)
+        except json.JSONDecodeError:
+            return None, "textlint を実行できない: " + (proc.stderr.strip().splitlines() or ["理由が出ていない"])[0]
+    for result in results:
+        rows = spans.get(str(Path(result["filePath"]).resolve()), [])
+        for m in result.get("messages", []):
+            text = " ".join(m.get("message", "").split())
+            if m.get("ruleId") == "prh":
+                hit = PRH_ID_RE.search(text)
+                cid = hit.group(1) if hit else None
+            else:
+                cid = TEXTLINT_RULES.get(m.get("ruleId"))
+            for start, end, t in rows:
+                if cid and start <= m.get("line", 0) <= end:
+                    found[id(t)].append((cid, text))
+    return found, None
+
+
+DESUMASU_RE = re.compile(r"(?:です|ます|でした|ました|ません|でしょう|ましょう|ください)$")
+JOTAI_RE = re.compile(r"(?:である|であった|であろう|だ|だった|だろう|ない|なかった|[うくすつぬふむゆるたい])$")
+STYLE_KINDS = ("point", "claim", "summary", "text", "notes")
+
+
+def sentence_styles(texts):
+    """成果物ごとに文末を数え、少ない方の文体の文を、id(文) から理由への対応で返す。"""
+    out, groups = {}, {}
+    for t in texts:
+        if t.kind not in STYLE_KINDS:
+            continue
+        for s in sentences(strip_refs(t.value)):
+            s = s.strip().rstrip("」）)")
+            style = "です・ます調" if DESUMASU_RE.search(s) else "常体" if JOTAI_RE.search(s) else None
+            if style:
+                groups.setdefault(t.artifact, []).append((t, style, s))
+    for rows in groups.values():
+        count = {"です・ます調": 0, "常体": 0}
+        for _, style, _ in rows:
+            count[style] += 1
+        if not all(count.values()):
+            continue
+        minor = "です・ます調" if count["です・ます調"] <= count["常体"] else "常体"
+        for t, style, s in rows:
+            if style == minor:
+                out.setdefault(id(t), []).append(
+                    f"文末が{style}である(「{s[-12:]}」)。この成果物は、です・ます調が{count['です・ます調']}文、常体が{count['常体']}文で混在している")
+    return out
+
+
+@check(*TEXTLINT_IDS, partial={
+    "KX-03": "同じ助詞の重なりは textlint の no-doubled-joshi で見る(連体化の「の」と、並立の「も」「や」は除く)。「の」の連続は、「名詞+の」が続く数を limits.max_no_chain と比べる(項目の名前は道具が決めた)",
+    "KX-05": "辞書は tools/textlint/redundant.yml と、textlint-rule-ja-no-redundant-expression が持つもの",
+    "KX-06": "辞書は tools/textlint/decoration.yml",
+    "KX-07": "辞書は tools/textlint/openers.yml",
+    "KX-08": "辞書は tools/textlint/translationese.yml(英語の直訳に由来する言い回し)",
+    "KX-12": "成果物ごとに、要点、主張、要約、説明、ノートの文末を、です・ます調と、常体(である調と、動詞と形容詞の終止形)に分け、少ない方を挙げる。体言止めは数えない",
+    "KX-20": "辞書は tools/textlint/kobun.yml。形式名詞、補助動詞、副詞の仮名書きは textlint の規則で見る。常用漢字表にない字は見ない"})
+def kx_textlint(d, r, texts):
+    found, error = textlint_messages(texts)
+    chain = d.limit("max_no_chain")
+    styles = sentence_styles(texts)
+    for t in texts:
+        hits = found.get(id(t), []) if found is not None else []
+        for cid in TEXTLINT_IDS:
+            R = r.of(cid, t.artifact)
+            if error:
+                R.ng(t.where, t.value, error)
+                continue
+            problems = [m for c, m in hits if c == cid]
+            if cid == "KX-12":
+                problems += styles.get(id(t), [])
+            if cid == "KX-03":
+                if chain is None:
+                    R.ng(t.where, t.value, "資料の表現規約に、「の」の連続の上限(limits.max_no_chain)がない")
+                    continue
+                for run in NO_CHAIN_RE.findall(strip_refs(t.value)):
+                    if run.count("の") > chain:
+                        problems.append(f"「の」が{run.count('の')}回続く(「{run}」)。上限は{chain}回")
+            R.judge(not problems, t.where, t.value, "。".join(problems))
+
+
+KX_FUNCTIONS = (kx_measure, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_textlint)
 KX_STAGES = (2, 3, 4, 7)
 KX_NEEDS = {2: [CLAIMS], 3: [CHAPTERS], 4: [STORY], 7: [STORY]}
 
@@ -2811,6 +3746,7 @@ def main(argv=None):
     ap.add_argument("--task", help="工程表の機械の作業の id")
     ap.add_argument("--id", dest="cid", help="検査のID")
     ap.add_argument("--chapter", help="工程7の検査を、この章のスライドに限る")
+    ap.add_argument("--base", help="章のブランチを分けた元の版(ブランチの名前など)。K07-10 が、ここからの変更を調べる。--chapter が要る")
     ap.add_argument("--build", help="描画の結果(tools/render.py の出力)の置き場。既定は <資料のディレクトリ>/build")
     ap.add_argument("--write", action="store_true", help="検査の記録と状態の記録を書く")
     ap.add_argument("--allow-uncommitted", action="store_true", help="コミットしていない変更があっても記録を書く。commit は null になる")
@@ -2825,6 +3761,10 @@ def main(argv=None):
     if args.build:
         global BUILD_DIR
         BUILD_DIR = args.build
+    if args.base and not args.chapter:
+        ap.error("--base には --chapter が要る")
+    global BRANCH_CHAPTER, BASE_REF
+    BRANCH_CHAPTER, BASE_REF = args.chapter, args.base
     if not args.deck:
         ap.error("資料のディレクトリがない")
     if not Path(args.deck).is_dir():

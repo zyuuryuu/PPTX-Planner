@@ -51,6 +51,7 @@ FOOT_FS, FOOT_LH = 19, 1.4         # 脚注(限定、出どころ、出典)と�
 FOOT_MIN = 60                      # 脚注の領域の高さの下限(2行分)。要点と中身の位置を、脚注の有無で動かさない
 GAP_MAIN = 20                      # 題と要点の下から、中身までの間
 GAP_BELOW = 12                     # 中身から、中身の下の要点までの間
+GROW_BAR, GROW_PIE_R = 1.4, 220    # 要点が中身の下のとき、図を広げる上限(棒の間隔と太さの倍率、円の半径 px)
 INK = '#111827'
 GRAY_LINE = '#9CA3AF'
 TEXT2 = '#374151'
@@ -513,6 +514,7 @@ class Ctx:
         self.avail_h = 400
         self.center = True        # 中身を、領域の中央に置くか
         self.point_in_body = None # 要点を中身として描く位置のときの、要点の文
+        self.grow = False         # 要点が中身の下のとき。図を、使える高さの範囲で広げてよい
         self.mode, self.type, self.notes, self.point = None, None, '', None
 
     def diag(self, kind, message, severity='error', target=None):
@@ -948,6 +950,11 @@ def r_pie_chart(ctx):
     LFS, PITCH = 26, 62
     leg_h = n * PITCH
     r = max(120, min(180, (ctx.avail_h - 16) / 2))
+    if ctx.grow:    # 要点が中身の下: 高さと、凡例が右端に収まる幅の範囲で、半径を GROW_PIE_R まで広げる
+        thin = lambda v: v is not None and total > 0 and v / total * 360 < 1.5
+        lw = max(tw(f'{lab} {vl}{fmt_unit(unit)}{bound}' + ('(細すぎて円に出ない)' if thin(v) else ''), LFS, lab == hl)
+                 for lab, v, vl, unit, bound in rows)
+        r = max(r, min(GROW_PIE_R, (ctx.avail_h - 16) / 2, (CW - 76 - 48 - lw) / 2))
     sv = Svg(ctx)
     cx, cy = r + 6, max(r + 6, leg_h / 2)
     ang = -90.0
@@ -1010,6 +1017,9 @@ def r_bar_chart(ctx):
     cols = ctx.fills(labels, hl, distinct=False)
     ctx.adjacent += [(cols[i], cols[i + 1]) for i in range(len(cols) - 1) if cols[i] != cols[i + 1]]
     LFS, BH, PITCH, LMAX = 26, 44, 72, 340
+    if ctx.grow:    # 要点が中身の下: 使える高さの範囲で、棒の間隔と太さを GROW_BAR 倍まで広げる(文字は変えない)
+        g = max(1.0, min(GROW_BAR, (ctx.avail_h - 16) / (len(rows) * PITCH))) if rows else 1.0
+        BH, PITCH = BH * g, PITCH * g
     lab_lines = [ctx.wrap(lab, LFS, LMAX, lab == hl, f'data[{i}].label') for i, lab in enumerate(labels)]
     lw = max(maxw(l, LFS, True) for l in lab_lines)
     vtexts = [f'{vl}{fmt_unit(unit)}{bound}' if v is not None else '(値なし)' for _, v, vl, unit, bound in rows]
@@ -1158,6 +1168,9 @@ def r_annotated_image_steps(ctx):
     sv.ext(ox + dw + PAD, oy + dh + PAD)
     R = 17
     placed = []
+    # 置いた位置(図の座標。[x, y, 幅, 高さ])。K07-18 が、印と説明が指す対象に重なっていないかを判定する
+    ctx.annotations = []
+    box = lambda x0, y0, x1, y1: [round(x0, 1), round(y0, 1), round(x1 - x0, 1), round(y1 - y0, 1)]
     for n, rid in enumerate(order, 1):
         bx, by, bw_, bh_ = regions[rid]['box']
         x, y = ox + (bx - cx0) * iw * scale, oy + (by - cy0) * ih * scale
@@ -1175,6 +1188,9 @@ def r_annotated_image_steps(ctx):
         cid = sv.nid('c')
         sv.raw(f'<circle id="{cid}" cx="{px:.1f}" cy="{py:.1f}" r="{R}" fill="{INK}"/>')
         sv.text(px, py + FIG * 0.35, str(n), FIG, 'middle', '#ffffff', True, inside=cid)
+        # 対象は、枠の線の太さ(3px)の半分を外に含める。印は、円を囲む四角
+        ctx.annotations.append({'region': rid, 'no': n, 'target': box(x - 1.5, y - 1.5, x + w + 1.5, y + h + 1.5),
+                                'mark': box(px - R, py - R, px + R, py + R)})
     # 説明: 画像の右に、番号の順で並べる
     tx = ox + dw + PAD + 30
     twid = CW - tx - 46
@@ -1189,6 +1205,7 @@ def r_annotated_image_steps(ctx):
         sv.text(tx + R, yy + R + FIG * 0.35, str(n), FIG, 'middle', '#ffffff', True, inside=cid)
         for k, l in enumerate(lines):
             sv.text(tx + 2 * R + 12, yy + R + BODY * 0.35 + k * BODY * 1.4, l, BODY, role='body')
+        ctx.annotations[n - 1]['caption'] = box(tx, yy, tx + 2 * R + 12 + twid, yy + max(2 * R, len(lines) * BODY * 1.4))
         yy += max(2 * R, len(lines) * BODY * 1.4) + 18
     h = max(oy + dh + PAD, yy)
     check_width(ctx, sv.w)
@@ -1911,8 +1928,9 @@ word-break:auto-phrase;display:flex;flex-direction:column;padding:{TOP}px {MX}px
 .slide .wk{{font-size:{NOTE}px;font-weight:normal;color:{TEXT3};border:1px dashed {GRAY_LINE};padding:1px 8px;margin-right:10px;white-space:nowrap;vertical-align:middle}}
 .slide .main{{flex:1 1 0;min-height:0;margin-top:{GAP_MAIN}px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}}
 .slide .main.mid{{align-items:center;justify-content:center}}
+.slide .main.fit{{flex:0 1 auto}}
 .slide .after{{align-self:stretch;margin-top:18px;font-size:{BODY}px;color:{TEXT2};line-height:1.45}}
-.slide .below{{flex:none;margin-top:{GAP_BELOW}px}}
+.slide .below{{flex:none;margin-top:{GAP_BELOW}px;margin-bottom:auto}}
 .slide .foot{{flex:none;min-height:{FOOT_MIN}px;margin-top:10px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}}
 .slide .fn{{flex:1;font-size:{FOOT_FS}px;line-height:{FOOT_LH};color:{TEXT3};border-top:1px solid #D1D5DB;padding-top:6px}}
 .slide .fn span{{margin-right:28px}}
@@ -1963,6 +1981,7 @@ def frame(sid, title, main, *, kicker=None, point=None, pos='below-title', foot=
           mid=False, after=None, cover=False):
     """スライド1枚の HTML。上から、題、要点(題の直下の場合)、中身、要点(中身の下の場合)、脚注。
     要点は1か所にだけ描く。pos が body の要点は、中身の側が描く。要点がなければ、要点の場所を空けない。
+    中身の下の要点は、中身(図)の直下に置く。中身の領域を中身の高さに縮め(fit)、余る高さは要点と脚注の間に残す。
     label は、確認用の資料だけに出す小さな札(節の要点、要点なし)。"""
     lab = f'<span class="wk" data-role="note">{E(label)}</span>' if label else ''
     pt = f'<div class="point" data-role="point">{E(point)}</div>' if point else ''
@@ -1985,7 +2004,7 @@ def frame(sid, title, main, *, kicker=None, point=None, pos='below-title', foot=
                  else f'<div class="point below" data-role="point">{E(point)}</div>')
     aft = f'<div class="after" data-role="body">{E(after)}</div>' if after else ''
     return (f'<div class="slide" data-sid="{html.escape(sid, quote=True)}">{head}'
-            f'<div class="main{" mid" if mid else ""}">{main}{aft}</div>{below}{foot_html(list(foot), page)}</div>')
+            f'<div class="main{" mid" if mid else ""}{" fit" if below else ""}">{main}{aft}</div>{below}{foot_html(list(foot), page)}</div>')
 
 
 def standalone(fragment):
@@ -2052,6 +2071,7 @@ def render_content(deck, sid, page):
         after = ctx.text(spec['text'], 'text')
     ctx.avail_h = avail_height(title, point, pos, foot, after=after, mark=bool(mark), label=label)
     ctx.point_in_body = point if pos == 'body' else None
+    ctx.grow = bool(point) and pos == 'below-body'
     ctx.type = ptype
     if mode == 'spec':
         fn = RENDERERS.get(ptype)
@@ -2476,6 +2496,8 @@ def main(argv=None, level=None):
             'emphasis': sorted(ctx.ems), 'notes': getattr(ctx, 'notes', ''), 'inputs_hash': digest,
             'diagnostics': ds, 'wraps': ctx.wraps,
         }
+        if getattr(ctx, 'annotations', None) is not None:
+            per[sid]['annotations'] = ctx.annotations
     ordered = [per[it['id']] for it in seq if it['id'] in per]
     allds = [d for s in ordered for d in s['diagnostics']]
     summary = {k: sum(1 for d in allds if d['severity'] == k) for k in ('error', 'warning', 'info')}

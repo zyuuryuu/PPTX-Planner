@@ -1,3 +1,17 @@
+- id: ch1-s2
+  status: done
+  title: 応答率の数え方
+  point: null
+  role: detail
+  body:
+    type: plain-list
+    data:
+      items:
+        - 応答率は、着信のうち、担当者が応答した着信の割合である
+        - 着信は、窓口の代表番号にかかった電話を数える
+  sources: [F006]
+  not_copied:
+    - {qualifier: 代表番号への着信, reason: 2つ目の項目「着信は、窓口の代表番号にかかった電話を数える」で述べている}
 - id: ch1-s1
   status: done
   title: 年度ごとの応答率
@@ -11,23 +25,11 @@
     highlight: value
   text: 前の年度の応答率は{F002}である
   sources: [F002, F003]
-- id: ch1-s2
-  status: done
-  title: 応答率の数え方
-  point: null
-  role: detail
-  body:
-    type: plain-list
-    data:
-      items:
-        - 応答率は、着信のうち、担当者が応答した着信の割合である
-        - 着信は、窓口の代表番号にかかった電話を数える
-  sources: [F006]
 - id: ch1-s3
   status: done
   title: かけ直しによる着信の増加
   point: 応答できなかった社員のかけ直しが、着信をさらに増やしている
-  qualifiers: [2025年度]
+  qualifiers: [2025年度, 同じ番号から30分以内]
   body:
     type: cause-chain
     data:
@@ -49,6 +51,7 @@
       - {label: 応答した着信, value: F001}
       - {label: 応答できなかった着信, value: F015}
     highlight: 応答できなかった着信
+  text: 応答できなかった着信の割合は、代表番号への着信のうち、担当者が応答しなかった着信の割合である
   sources: [F001, F015]
 - id: ch1-s5
   status: done

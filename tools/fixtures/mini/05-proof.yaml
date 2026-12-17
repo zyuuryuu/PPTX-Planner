@@ -1,12 +1,3 @@
-- id: ch1-s1
-  relation: statement
-  show: 応答率が前の年度から下がった幅を、1つの数値で示す
-  focus: 下がった幅の大きさ
-  facts: [F002, F003]
-  axis: null
-  base: none
-  holds: []
-  relation_reason: 値が2つの年度の分しかなく、推移の図にならない
 - id: ch1-s2
   relation: list
   show: 応答率の定義と、数える着信の範囲
@@ -16,6 +7,15 @@
   base: none
   holds: []
   relation_reason: 定義を並べるだけで、項目の間に関係がない
+- id: ch1-s1
+  relation: statement
+  show: 応答率が前の年度から下がった幅を、1つの数値で示す
+  focus: 下がった幅の大きさ
+  facts: [F002, F003]
+  axis: null
+  base: none
+  holds: []
+  relation_reason: 値が2つの年度の分しかなく、推移の図にならない
 - id: ch1-s3
   relation: causality
   show: 応答できないことから、着信が増えるまでの連鎖
