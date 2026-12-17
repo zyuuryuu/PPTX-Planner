@@ -602,3 +602,39 @@ calls:
   seconds: 77
   note: 15ファイル約5.5万字を読む。分からない点5
   at: 17:28Z
+- stage: 7
+  task: inspect-chapter
+  role: inspector
+  kind: agent
+  tokens: 182091
+  tool_uses: 18
+  seconds: 361
+  note: 全章1回。inspect-chapter 不合格27、裏付けのない文7
+  at: 17:35Z
+- stage: 7
+  task: read-back-slides
+  role: inspector
+  kind: agent
+  tokens: 114074
+  tool_uses: 39
+  seconds: 48
+  note: 画像から35枚
+  at: 17:35Z
+- stage: 7
+  task: inspect-chapter-images
+  role: inspector
+  kind: agent
+  tokens: 66217
+  tool_uses: 7
+  seconds: 16
+  note: 対象なし(画像の型0枚)
+  at: 17:35Z
+- stage: 7
+  task: read-chapter-as-reader
+  role: reader
+  kind: agent
+  tokens: 138015
+  tool_uses: 49
+  seconds: 156
+  note: 全45枚を通読。候補35
+  at: 17:35Z

@@ -1,0 +1,167 @@
+# 検査 inspect-unsupported-sentences(全ての章を1回で)。重大な検査 K07-13 は、この1回の判定だけ(2回目は別のセッションとモデルで行う)
+# 入力は 07-slides/ と 01-sources.yaml の、各スライドの sources が指す事実だけ(作業票の写しの代わり)
+# observations は合否にしない指摘
+task: inspect-unsupported-sentences
+target: 07-slides/(ch1〜ch6、appendix の30枚)と、各スライドの sources が指す 01-sources.yaml の事実
+commit: sha256:8133d2538d26(gitなし。07-slides/ の全ファイルの連結)
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-13
+  item: ap-s1
+  verdict: fail
+  quote: 'point: 建議は見る順序を示さないため、研修でも見る順序を決めない / chain[0]: 建議が示す順序は、…削ることだけ'
+  reason: F020 は、解説が書き始める前に分量を決めること、必要性の低い情報を分量を調整する段階で削ることを述べるだけ。「建議は見る順序を示さない」「示す順序は…だけ」という、ないことと唯一性の主張を支える事実がない。「必要性の低い」も「要らない」に強まっている
+- check: K07-13
+  item: ch1-s2
+  verdict: pass
+  quote: 'items: [文書の組み立て, 文, 用語, 表記] / notes: 到達目標の文を読み上げてから、見るところの名前を順に指す'
+  reason: sources は空。文は全て研修の進め方と構成の案で、事実の主張を含まない。要点は point_from で入力にない(合否外の指摘)
+- check: K07-13
+  item: ch2-s1
+  verdict: pass
+  quote: 'point: 建議は、府省庁が作る文書の留意点を、政府内で活用されることを目指してまとめたものである'
+  reason: F008 の「各府省庁等が作成する…留意点をまとめたものである」「政府内で活用されることを目指し」と合う。notes の「職務上作られる文書の全体を公用文と呼ぶ」は F009 と合う
+- check: K07-13
+  item: ch2-s2
+  verdict: fail
+  quote: 'point: 建議は、民間の組織を、府省庁の文書を書き直して活用する側として挙げるだけである'
+  reason: F012 は、国が示す公用文が民間の組織等によって書き直されることも多いと述べるだけ。建議が民間の組織を「挙げるだけ」という唯一性を支える事実がなく、「活用する側」も F012 にない
+- check: K07-13
+  item: ch2-s4
+  verdict: pass
+  quote: 'items: 一文が長い / 結論が最後まで出てこない / 社内の略語や専門用語がほかの部署に通じない'
+  reason: F073 の3つと順位、F032、F030、F056 の決まりと合う。「3つの問題を直すのにも使える」は、事実から導ける対応を述べる
+- check: K07-13
+  item: ch2-s3
+  verdict: pass
+  quote: 'steps[0]: 何を、どんな目的で、どんな根拠で、誰に向けて書くかを整理する / 分量の限度を決めておく'
+  reason: F017 の「書き始める前に…整理しておく」、F019 の「分量の限度を決めておく」と合う。要点は point_from で入力にない(合否外の指摘)
+- check: K07-13
+  item: ch3-s1
+  verdict: fail
+  quote: 'items[2]: 遠回しな書き方を避け、結論を明確に示す'
+  reason: F001 の原文は「主旨を明確に示す」。「結論」は、事実にない語に変わっている。ほかの5項目は F001 と合う
+- check: K07-13
+  item: ch3-s2
+  verdict: fail
+  quote: 'notes: 判断の基準はないため、建議の書き方を手がかりに直す'
+  reason: F001、F005 は、書き方の項目と分かりやすい文書の説明を述べるだけで、判断の基準がないことは述べない。text の「この文が述べるのは書き方で…数値や手順はない」は引用した文に限った記述で、F005 と合う
+- check: K07-13
+  item: ch4-s1
+  verdict: pass
+  quote: 'point: 標題には、主題と、報告や提案などの文書の性格を示す / text: 文書の性格を示す言葉には、報告・提案・回答・確認・開催・許可などがある'
+  reason: F021、F024 と合う。notes の「社内文書でも、標題の最後に…添える」は助言(合否外の指摘)
+- check: K07-13
+  item: ch4-s2
+  verdict: pass
+  quote: 'point: 結論はできれば最初の段落で示し、理由や詳細を後に続ける'
+  reason: F030、F031 と合う
+- check: K07-13
+  item: ch4-s3
+  verdict: pass
+  quote: 'point: 直した例では、読み手が最初の段落で結論を読み取れる'
+  reason: 表の直した後が最初の段落に結論を置く(架空の例)。決まりは F031 と合う
+- check: K07-13
+  item: ch4-s4
+  verdict: pass
+  quote: 'items: 一文を短くする / 一文で扱う論点は、できるだけ一つにする'
+  reason: F032、F035 と合う
+- check: K07-13
+  item: ch4-s5
+  verdict: pass
+  quote: 'point: 長い文は、句点や接続詞を使って複数の文に区切る'
+  reason: F034 と合う。notes の「どちらを使ってもよい」は F034 にない許可の述べ方(合否外の指摘)
+- check: K07-13
+  item: ch4-s6
+  verdict: pass
+  quote: 'point: 直した例は、論点ごとに文を区切ったため、読み取りやすい'
+  reason: F035「論点が変わるときには、文を区切った方が読み取りやすい」と合う。表の4つの論点と4つの文が対応する(架空の例)
+- check: K07-13
+  item: ch4-s7
+  verdict: pass
+  quote: 'items: 言い換える / 説明を付けて使う / 普及を図るべき用語は、工夫してそのまま用いる'
+  reason: F047、F048、F049 と合う。例の「頻回」「罹災証明書」も F047、F048 にある
+- check: K07-13
+  item: ch4-s8
+  verdict: pass
+  quote: 'steps[0]: 元の用語と略語を示す、例は「知的財産（以下「知財」という。）」と書く。'
+  reason: F056、F057 と合う
+- check: K07-13
+  item: ch4-s9
+  verdict: pass
+  quote: 'point: 直した例では、専門用語と略語が読み手に通じる'
+  reason: F001「読み手に通じる言葉を選ぶ」の方針に沿う架空の例で、略語の元の用語を最初の文に示している
+- check: K07-13
+  item: ch4-s10
+  verdict: fail
+  quote: 'notes: 建議の本文は、数字の書き方としてこの二つを挙げる'
+  reason: F061 は、算用数字、三桁ごとのコンマ、兆・億・万の漢字、全角・半角の統一、概数の漢数字の5つを挙げる。「この二つを挙げる」は事実と食い違う。point と items は F059、F061 と合う
+- check: K07-13
+  item: ch4-s11
+  verdict: fail
+  quote: 'notes: 社内文書では、『』や【】を使った文書をよく見る'
+  reason: 社内文書での頻度の主張で、F065 に裏付けがない。根拠のない一般化に当たる。point と caveat は F065 と合う
+- check: K07-13
+  item: ch4-s12
+  verdict: pass
+  quote: 'point: 直した例では、数字と括弧の書き方が一つにそろっている'
+  reason: 表の直した後が半角の算用数字と「」にそろっている(架空の例)。F061 と合う
+- check: K07-13
+  item: ch5-s1
+  verdict: pass
+  quote: 'caveat: つまずきは、長い一文、最後に出る結論、ほかの部署に通じない略語'
+  reason: F073 の3つと合う。本文は架空の例で、3つのつまずきを備えている
+- check: K07-13
+  item: ch5-s2
+  verdict: pass
+  quote: 'rows: もっとも多い 一文が長い / 次に多い 結論が最後まで出てこない / その次に多い 略語や専門用語がほかの部署に通じない'
+  reason: F073 の順位と合う。notes の「件数や割合は数えていない」は、F073 の「件数は示されていない」と同じではない(合否外の指摘)。要点は point_from で入力にない
+- check: K07-13
+  item: ch5-s3
+  verdict: pass
+  quote: 'point: 建議は、言い換えた後も元の内容や意味を損なっていないかを十分に点検するよう求める'
+  reason: F071、F072 と合う。notes の「元の文書と並べて確かめる」は助言(合否外の指摘)
+- check: K07-13
+  item: ch5-s4
+  verdict: fail
+  quote: 'point: 文を区切るときの注意は、建議の例が「このうち、」を補っていることから読み取れるだけである / notes: 建議は、区切るときの注意を決まりとして書いていない'
+  reason: F036 は、解説に「このうち、」を補う例があることを述べるだけ。建議が決まりとして書いていないという、ないことの主張を支える事実がない。表の例は F036 と合う
+- check: K07-13
+  item: ch6-s1
+  verdict: pass
+  quote: 'steps: 文書を読む / 直す / 答える(どこを、なぜ直したか) / 解答例と比べる'
+  reason: sources は空。文は全て演習の進め方の案で、事実の主張を含まない
+- check: K07-13
+  item: ch6-s2
+  verdict: pass
+  quote: 'text: 架空の例 / notes: 演習の問題。直す箇所に印を付けずに見せる'
+  reason: sources は空。架空の文書と演習の進め方の案で、事実の主張を含まない
+- check: K07-13
+  item: ch6-s3
+  verdict: pass
+  quote: sources は空。表は架空の例の直す前と後
+  reason: 架空の例と、直した見るところの印で、事実の主張を含まない。直した後に直す前にない内容が足されている(合否外の指摘)
+- check: K07-13
+  item: ch6-s4
+  verdict: pass
+  quote: 'rows: 標題 / 結論の位置 / 長い一文、当てはめた建議の決まり'
+  reason: 決まりの文が F021、F031(できれば)、F035(できるだけ)と合う
+- check: K07-13
+  item: ch6-s5
+  verdict: pass
+  quote: 'text: 横書きでは概数に漢数字を使うため、「三十名ほど」は直していない'
+  reason: F056、F059、F061(概数は漢数字)、F063(金額は半角)、F065 と合う。notes の「情報処理で数値として認識されない場合がある」も F063 と合う
+- check: K07-13
+  item: ch6-s6
+  verdict: pass
+  quote: 'items: 見るところ[文書の組み立て, 文, 用語, 表記] / つまずき[一文が長い, 結論が最後まで出てこない, 略語や専門用語がほかの部署に通じない]'
+  reason: つまずきの3つは F073 と合う。見るところと「見る順序は決めない」は研修の案。要点は point_from で入力にない
+observations:
+- 'ch2-s4、ch5-s2: notes の「件数は数えていない」は、F073 の「件数は示されていない」と異なる主張'
+- 'ch4-s1: notes の「社内文書でも、標題の最後に報告や提案などの言葉を添えると…」は、事実にない助言'
+- 'ch4-s5: notes の「どちらを使ってもよい」は、F034 にない許可'
+- 'ch5-s3: notes の「元の文書と並べて確かめる」は、事実にない助言'
+- 'ch6-s3: 直した後に「本館の大会議室には全員が入れます」など、直す前にない内容がある(架空の例)'
+- 'ch4-s9、ch4-s12: sources が、文の使う F047、F056、F059、F065 などを含まない'
+- point_from のスライド(ch1-s2、ch2-s3、ch3-s2、ch5-s2、ch6-s6)は、要点が入力にないため、要点を判定していない

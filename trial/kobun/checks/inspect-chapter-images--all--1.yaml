@@ -1,0 +1,18 @@
+# 検査セッションによる工程7の検査(1回目)。対象は build/slides/*.png の45枚と build/diagnostics.json。
+# 作業票の条件は「画像の型のスライドがある章だけで行う」。07-slides/*.yaml の type は
+# cause-chain, plain-list, statement, step-flow, table, tree のみで、画像の型(annotated-image-steps, exhibit-image)を使うスライドは0枚。
+# 画像の中に regions も、画像の中で読ませる文字もない。判定する対象がないため results は空。対象は書き換えていない。
+task: inspect-chapter-images
+target: build/slides
+commit: 644ce4b8dc644db1f3f7c3f8ccaabd6679a9f39b  # build/diagnostics.json の inputs_hash(git の版はない)
+round: 1
+model: claude-sonnet-5-5
+results: []
+not_applicable:
+  - check: K07-17
+    reason: estimated の regions を持つスライドがない
+  - check: K07-19
+    reason: 画像の型のスライドがない
+  - check: K07-20
+    reason: 画像の中で読ませる文字がない
+    quote: "実物の提示の型(exhibit-image)は画像の土台で、描けもしない。代用"
