@@ -1,0 +1,69 @@
+# 入力の注記: ノートが入力にない(views/build/ がなく、画像だけ)。ノートは読めなかった。スライドの文字を話として順に読んだ。
+scenario: talk-through
+commit: unknown
+round: 2
+steps:
+  - slide: toc
+    understood: 全体の見通し。6章と付録
+  - slide: ch1-s2
+    understood: 到達目標を言う。見る順序は決めない、理由は付録
+  - slide: ch2-cover
+    understood: 問いは、建議を社内文書に使ってよいか
+    stuck: 話し始めで建議を説明していない
+  - slide: ch2-s1
+    understood: 建議と解説と公用文を定義する
+  - slide: ch2-s2
+    understood: 民間でも書き直される
+  - slide: ch2-s4
+    understood: 3つの問題を挙げ、決まりは後で扱うと言う
+  - slide: ch2-s3
+    understood: 書き始める前の整理を話し、研修は書いた後を扱うと言う
+    stuck: 「次の章から」と言うが、次の第3章は直し方ではなく判断の基準
+  - slide: ch2-summary
+    understood: 第2章のまとめ
+  - slide: ch3-s1
+    understood: 6つの書き方を読み上げる
+  - slide: ch3-s2
+    understood: 基準はなく、建議の書き方に沿うかで見る
+  - slide: ch4-s1
+    understood: 標題
+  - slide: ch4-s3
+    understood: 組み立ての例
+  - slide: ch4-s5
+    understood: 区切り方
+  - slide: ch4-s6
+    understood: 文の例
+  - slide: ch4-s9
+    understood: 用語の例
+  - slide: ch4-s12
+    understood: 表記の例
+  - slide: ch4-summary
+    understood: 第4章のまとめ
+  - slide: ch5-s1
+    understood: つまずきの例
+  - slide: ch5-s2
+    understood: 講師の経験の順位
+  - slide: ch5-s3
+    understood: 言い換えた後の点検
+  - slide: ch5-s4
+    understood: つながりの補い方
+  - slide: ch6-s1
+    understood: 演習の進め方
+  - slide: ch6-s2
+    understood: 演習の文書
+  - slide: ch6-s3
+    understood: 解答例
+  - slide: ch6-s6
+    understood: 毎回見るところ。配った資料に決まりの中身がある、と言う
+    stuck: 資料の配布が、ここまで話に出ていない
+  - slide: ch6-summary
+    understood: 研修の後も毎回当てはめる
+  - slide: ap-s1
+    understood: 見る順序を決めない理由
+findings:
+  - slide: ch2-s3
+    kind: leap
+    note: 「この研修が次の章から扱うのは、書いた後、送る前に直すこと」と言うが、第3章は直し方でなく基準の話で、話の流れが合わない
+  - slide: ch6-s6
+    kind: premature-premise
+    note: 「配った資料」が、話として初めて出る
