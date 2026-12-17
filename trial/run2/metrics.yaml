@@ -512,3 +512,21 @@ calls:
   seconds: 542
   note: 対応表+共通規則+見本7枚+語の重なり候補。check 4回(20,3,3,3)。描画のエラー 1→0
   at: 17:15Z
+- stage: 6
+  task: read-relations-from-sample
+  role: inspector
+  kind: agent
+  tokens: 70053
+  tool_uses: 11
+  seconds: 13
+  note: 7枚
+  at: 17:16Z
+- stage: 6
+  task: inspect-samples
+  role: inspector
+  kind: agent
+  tokens: 88018
+  tool_uses: 13
+  seconds: 53
+  note: 不合格3(K06-13 2,14 1)、指摘4
+  at: 17:16Z
