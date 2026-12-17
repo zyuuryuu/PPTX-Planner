@@ -1,0 +1,208 @@
+# runs/main-reader--1.yaml  (読み手: 入社2〜5年目の社員。画像で全45枚を順に読んだ)
+scenario: main-reader
+commit: none
+round: 1
+steps:
+  - slide: toc
+    understood: "6章と付録、出典の一覧の構成が分かる。「建議」が何かはまだ分からない"
+    carried: [目次]
+  - slide: marks
+    understood: "出典の印は出典のある事実、案の印は事実から組み立てた案を示す"
+    carried: [出典の印, 案の印]
+  - slide: ch1-cover
+    understood: "第1章は、この研修で何ができるようになるかに答える"
+  - slide: ch1-s2
+    understood: "送る前に、組み立て、文、用語、表記を見て、社内文書を一度で分かるものに直せるようになる。見る順序は決めない"
+    carried: [見るところ（組み立て、文、用語、表記）]
+  - slide: ch2-cover
+    understood: "第2章は、府省庁の文書のための建議を社内文書に使ってよいかに答える。懸念「役所の話」への答えが来ると期待する"
+  - slide: ch2-s1
+    understood: "建議は府省庁が作る文書の留意点をまとめたもの"
+    stuck: "建議とは誰が出した何なのか分からない。出典欄の「公用文作成の考え方」で初めて名前が出る"
+  - slide: ch2-s2
+    understood: "府省庁の文書は民間の組織に書き直されることも多いと建議が述べる"
+    stuck: "公用文という語が説明なしに出る"
+  - slide: ch2-s4
+    understood: "社内文書でよく見る3つの問題（一文が長い、結論が最後、略語が通じない）は、建議の直し方で直せる。中身は後の章で扱う"
+    carried: [3つの問題]
+  - slide: ch2-s3
+    understood: "建議は、書き始める前に読み手と目的を整理し分量を決めるよう求める"
+    stuck: "章の問いと、前の3つの問題の話から、なぜこの話になるのか分からない"
+  - slide: ch2-summary
+    understood: "建議は府省庁の文書が対象だが、この研修ではその直し方を社内文書の問題に当てはめる。当てはめてよい理由は、まだ納得していない"
+  - slide: ch3-cover
+    understood: "第3章は、一度で分かるかを何で判断するかに答える"
+  - slide: ch3-s1
+    understood: "建議が挙げる書き方の6項目。公用文作成の3つの条件の一つに当たる"
+    carried: [6つの書き方]
+  - slide: ch3-s2
+    understood: "建議は一度で分かるかの基準を示さない。次の章の見るところごとに、建議の書き方に沿っているかで見る"
+    stuck: "第1章の到達目標は一度で分かるものに直せるだったが、基準がないなら達成を確かめられない"
+  - slide: ch4-cover
+    understood: "第4章は、送る前に文書のどこをどう直すかに答える"
+  - slide: ch4-s1
+    understood: "標題に、主題と文書の性格（報告など）を示す。例は府省庁の標題"
+  - slide: ch4-s2
+    understood: "結論は最初の段落で示し、理由や詳細を次の段落から続ける"
+  - slide: ch4-s3
+    understood: "会議室予約の例で、結論を最初の段落に移すと読み取りやすい"
+  - slide: ch4-s4
+    understood: "一文を短くし、一文の論点を一つにする"
+    stuck: "論点とは何かの説明がない。強調の枠は2つ目の項目だけで、一文を短くするほうは強調されない"
+  - slide: ch4-s5
+    understood: "長い文は句点、接続詞、修飾語の切り出しで区切る"
+    stuck: "いま第4章の何節かが画面から分からない"
+  - slide: ch4-s6
+    understood: "研修案内の例で、論点ごとに4文に区切ると読み取りやすい"
+  - slide: ch4-s7
+    understood: "（読み取れなかった。仮置きの指示文が表示されている）"
+    stuck: "専門用語の扱いの中身が読めない。3つの対応が何かは、仮置きの文からしか推測できない"
+  - slide: ch4-s8
+    understood: "略語は、最初に元の用語と略語を示し、後は略語だけを使う"
+    carried: [略語の示し方（以下「〜」という。）]
+  - slide: ch4-s9
+    understood: "HDを元の用語つきで示すと通じる例"
+    stuck: "エスカレが何か分からない"
+  - slide: ch4-s10
+    understood: "横書きは算用数字、大きな数は三桁ごとにコンマ、全角・半角は統一する"
+  - slide: ch4-s11
+    understood: "括弧は（）と「」を基本とする。括弧の中の括弧も重ねて使う"
+  - slide: ch4-s12
+    understood: "5000円を5,000円に、『』を「」にする例"
+    stuck: "【今月末】から括弧が消えている。括弧を外す決まりは前の節にない"
+  - slide: ch4-summary
+    understood: "見るところ4つの直し方を一覧でつかんだ。第2章で約束された決まりの中身と直し方が出そろった"
+  - slide: ch5-cover
+    understood: "第5章は、直すとき特に何に気を付けるかに答える"
+  - slide: ch5-s1
+    understood: "備品の発注の例文に、3つのつまずきがある"
+    stuck: "例文のどこがどのつまずきか、印がない。SCが何かは分からない（ほかの部署に通じない略語の例なら意図どおり）"
+  - slide: ch5-s2
+    understood: "講師の経験では、一文が長い、結論が最後、略語が通じないの順に多い"
+    stuck: "4行目の見出しや標題が、3つの問題に入っていない。3つの問題と、つまずきは同じものなのか"
+  - slide: ch5-s3
+    understood: "建議は言い換えた後も意味を損なっていないか点検するよう求める。誇張と省略を見る"
+    stuck: "「下の項目のほかにも」とあるが項目は上にある。言い換えは第4章の直し全般を指すのか、専門用語の言い換えだけなのか"
+  - slide: ch5-s4
+    understood: "文を区切るときは、後の文に前の文とのつながり（このうち、）を補う"
+  - slide: ch5-summary
+    understood: "つまずきは一文の長さ、結論の位置、通じない略語や専門用語の順に多い。言い換えた後は点検し、区切るときは「このうち、」を補う"
+  - slide: ch6-cover
+    understood: "第6章は、研修の中と後で受講者が何をするかに答える"
+  - slide: ch6-s1
+    understood: "演習は、読む、直す、どこをなぜ直したか答える、解答例と比べるの4段階"
+  - slide: ch6-s2
+    understood: "演習で直す会場変更の連絡文"
+  - slide: ch6-s3
+    understood: "解答例は、標題、最初の段落、次の段落の3つに分けて直した"
+  - slide: ch6-s4
+    understood: "直した箇所を、当てはめた建議の決まりごとに並べた"
+  - slide: ch6-s5
+    understood: "GMを部門長（以下「GM」という。）に、1500円を1,500円に、括弧を直した。三十名ほどは直していない"
+    stuck: "『本館の大会議室』は、第4章の例では「」に変えたのに、ここでは括弧自体を外している"
+  - slide: ch6-1-summary
+    understood: "受講者は、架空の社内文書を直し、どこをなぜ直したかを答える"
+  - slide: ch6-s6
+    understood: "送る前に毎回、見るところ4つ、つまずき3つ、点検を見る。見る順序は決めない"
+    stuck: "見るところとつまずきは別の項目なのか、重なっているのか分からない"
+  - slide: ch6-summary
+    understood: "演習で使った直し方と点検を、研修の後も毎回当てはめる"
+    stuck: "規則が多すぎて覚えきれないという懸念への答えが、最後までない。毎回見る項目が8つ並ぶだけ"
+  - slide: appendix-cover
+    understood: "付録の区切り"
+  - slide: ap-s1
+    understood: "建議は見る順序を示さないため、研修でも順序を決めない"
+    stuck: "解説が分量を決めてから書き始める手順を述べることが、なぜ見る順序を決めない理由になるのか分からない"
+  - slide: sources-1
+    understood: "出典の一覧。3種類の出典と、使ったスライド番号"
+findings:
+  - slide: ch2-s1
+    kind: undefined-term
+    note: "「建議」が何かを説明しないまま主語に使う。出典欄に名前があるだけ（食い違う相手の箇所なし。toc の「建議と社内文書」でも説明がない）"
+  - slide: ch2-s2
+    kind: undefined-term
+    note: "「公用文」が定義されずに引用に出る。ch3-s1 の「公用文作成の条件」でも使う"
+  - slide: ch2-s4
+    kind: leap
+    note: "ch2-s2「民間の組織が書き直すことも多い」から、ch2-s4「社内文書にも使える」に進む根拠が示されない。ch2-cover の問い「使ってよいのか」と懸念「役所の話」への理由づけがない"
+  - slide: ch2-s3
+    kind: leap
+    note: "章の問い（社内文書に使ってよいか）と ch2-s4 の問題の話から、書き始める前の整理の話に進む理由が分からない"
+  - slide: ch2-s3
+    kind: abandoned-framework
+    note: "「書き始める前→書く」の2段の枠組みが、第4章以降で使われない（ch4 の見るところは送る前の確認）。ap-s1 に分量が出るだけ"
+  - slide: ch3-s2
+    kind: contradiction
+    note: "ch1-s2 は「一度で分かるものに直せる」と到達目標にするが、ch3-s2 は一度で分かるかの基準を示さないとする"
+  - slide: ch3-s1
+    kind: abandoned-framework
+    note: "6つの書き方と3つの条件（正確に書く、気持ちに配慮して書く）が、第4章で見るところに対応づけられず、使われない"
+  - slide: ch4-s4
+    kind: undefined-term
+    note: "「論点」の説明がない。ch4-s6 の例を見ても、論点の数え方が分からない"
+  - slide: ch4-s4
+    kind: unclear-focus
+    note: "要点は「一文を短くし、論点を一つにする」の2つだが、強調の枠は2つ目の項目だけ。1つ目は中身がなく、見る箇所が分からない"
+  - slide: ch4-s5
+    kind: unclear-focus
+    note: "枠で囲んだ「区切るときにすること」は見出しで、読む箇所ではない。枠が注目の位置を示していない"
+  - slide: ch4-s5
+    kind: contradiction
+    note: "脚注「長さそのものが問題ではない」が、ch4-s4「一文を短くする」、ch2-s4「一文が長い」と食い違って読める"
+  - slide: ch4-s5
+    kind: lost-position
+    note: "第4章の何節（4.1〜4.4）かを示す表示が、章扉の後にない。目次の4.2に当たることを推測するしかない"
+  - slide: ch4-s7
+    kind: unreadable-sentence
+    note: "「仮置き: ここに箇条書き」と指示文が表示され、専門用語の扱いの中身（3つの対応の例）が読み取れない。ch4-summary の「言い換えるか説明を付けるか」の根拠が示されていない"
+  - slide: ch4-s9
+    kind: undefined-term
+    note: "「エスカレ」「チケットを切る」が説明されない。直した後の文と対応が分からない"
+  - slide: ch4-s10
+    kind: unclear-focus
+    note: "枠が2つ目の項目だけを囲む。要点は算用数字とコンマの両方で、全角・半角の項目は要点にない"
+  - slide: ch4-s12
+    kind: point-figure-mismatch
+    note: "【今月末】から括弧を外している。ch4-s11 は括弧を（）と「」にそろえると述べるだけで、外す決まりを示さない"
+  - slide: ch5-s1
+    kind: unclear-focus
+    note: "例文のどこがどのつまずきかの印がない。長い一文、最後の結論、略語SCを探すのは読み手"
+  - slide: ch5-s2
+    kind: contradiction
+    note: "表は4行で「見出しや標題」を含むが、注の文は ch2-s4 で挙げた問題を並べたとする。ch2-s4 は3つで、見出しや標題はない"
+  - slide: ch5-s1
+    kind: synonym
+    note: "ch2-s4 の「問題」と、ch5 の「つまずき」が同じものを指すように読める。ch5-s2 の注で初めて対応が示される"
+  - slide: ch5-s3
+    kind: meaning-shift
+    note: "「言い換え」が、ch4-s7 では専門用語の言い換え。ch5 の章題と ch6-s6 では直し全般を指すように読める"
+  - slide: ch5-s3
+    kind: unclear-focus
+    note: "文「下の項目のほかにもある」の項目は上に並ぶ。どの項目を指すかが分からない"
+  - slide: ch5-s3
+    kind: contradiction
+    note: "元の内容を損なわない点検を求めるが、ch4-s9 の直した後は「チケットを切って」を落とし、「1件ずつ登録」を足している"
+  - slide: ch5-s4
+    kind: leap
+    note: "ch5-s3 の点検（誇張、省略）から、文を区切るときのつながりの補いに、橋渡しなしで移る"
+  - slide: ch5-s4
+    kind: contradiction
+    note: "区切るときは前とのつながりを補うとするが、ch4-s6 の直した後は補っていない（4文を並べただけ）"
+  - slide: ch6-s5
+    kind: contradiction
+    note: "ch4-s12 は『』を「」に変えた。ch6-s5 は『本館の大会議室』と【第二会議室】の括弧を外している"
+  - slide: ch6-s4
+    kind: repetition
+    note: "標題と結論の位置の直しは、ch6-s3 の表で既に見せた内容を、ch6-s4 でもう一度並べている"
+  - slide: ch6-1-summary
+    kind: stall
+    note: "題と1文だけで、読む前と後で状態が変わらない。ch6-s1 の要点の繰り返しに近い"
+  - slide: ch6-s6
+    kind: form-content-mismatch
+    note: "見るところ、つまずき、点検を並列の箇条にしているが、つまずきは見るところの一部（文、組み立て、用語）である。関係の基準が分からない"
+  - slide: ch6-summary
+    kind: unanswered-question
+    note: "懸念「規則が多すぎて覚えきれない」に、最後まで答えていない。ch6-s6 は8項目を並べるだけ"
+  - slide: ap-s1
+    kind: leap
+    note: "解説が分量を決めてから書き始める手順と、研修でどの見るところから見てもよいこととの間の理由づけがない。ch1-s2 の「理由は…見る順序」の約束の回収としても弱い"

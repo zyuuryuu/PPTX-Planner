@@ -1,0 +1,92 @@
+# runs/titles-and-points--1.yaml  (題と要点の一覧だけを読んだ。入力の一覧はスライド単位だけで、章の要点、節の要点、主張の骨子の answer は渡されていない。1段目と2段目は実行できず、3段目だけ読んだ。付録は対象外とする約束だが、一覧には ap-s1 が入っていたので末尾に読んだ)
+scenario: titles-and-points
+commit: none
+round: 1
+steps:
+  - slide: ch1-s2
+    understood: "題は研修の到達目標。要点なし。題だけでは中身が分からない"
+  - slide: ch2-s1
+    understood: "建議は府省庁が作る文書の留意点を、政府内で活用されることを目指してまとめたもの"
+  - slide: ch2-s2
+    understood: "府省庁の文書が民間の組織などによって書き直されることも多い"
+  - slide: ch2-s4
+    understood: "建議の直し方は、社内文書でよく見る3つの問題にも使える"
+    stuck: "前の2枚の要点から、この要点に進む理由が分からない"
+  - slide: ch2-s3
+    understood: "題は書き始める前の整理。要点なし。節の要点を支えるのかが題だけでは分からない"
+  - slide: ch3-s1
+    understood: "題は建議が挙げる書き方の項目。要点なし"
+  - slide: ch3-s2
+    understood: "題は一度で分かるかを見る手がかり。要点なし。題から、手がかりが示されると読めてしまう"
+  - slide: ch4-s1
+    understood: "標題には主題と文書の性格を示す"
+  - slide: ch4-s2
+    understood: "結論はできれば最初の段落で示し、理由や詳細を後に続ける"
+  - slide: ch4-s3
+    understood: "直した例では、読み手が最初の段落で結論を読み取れる"
+  - slide: ch4-s4
+    understood: "一文を短くし、一文で扱う論点はできるだけ一つにする"
+  - slide: ch4-s5
+    understood: "長い文は句点や接続詞で複数の文に区切る。ch4-s4 の要点とほぼ同じ話題"
+  - slide: ch4-s6
+    understood: "直した例は、論点ごとに文を区切ったため読み取りやすい"
+  - slide: ch4-s7
+    understood: "専門用語は、言い換えるか、説明を付けるか、工夫してそのまま使う"
+  - slide: ch4-s8
+    understood: "略語は、元の用語を示してから使う"
+  - slide: ch4-s9
+    understood: "直した例では専門用語と略語が通じる"
+  - slide: ch4-s10
+    understood: "横書きは算用数字、三桁ごとにコンマ"
+  - slide: ch4-s11
+    understood: "括弧は（）と「」を基本とする"
+  - slide: ch4-s12
+    understood: "直した例では数字と括弧が一つにそろっている"
+  - slide: ch5-s1
+    understood: "題は3つのつまずきがある社内文書の例。要点なし。「つまずき」が ch2-s4 の「問題」と同じかが題だけでは分からない"
+  - slide: ch5-s2
+    understood: "題は講師の経験で多いつまずき。要点なし"
+  - slide: ch5-s3
+    understood: "建議は、言い換えた後も元の内容や意味を損なっていないかを十分に点検するよう求める"
+  - slide: ch5-s4
+    understood: "文を区切るときは、解説の例の「このうち、」のように、後の文に前の文とのつながりを補う"
+    stuck: "ch5-s3 の点検の要点から、区切りの補いへ進む理由が分からない"
+  - slide: ch6-s1
+    understood: "題は演習の進め方。要点なし"
+  - slide: ch6-s2
+    understood: "題は演習で直す社内文書。要点なし"
+  - slide: ch6-s3
+    understood: "題は解答例の直す前と後。要点なし"
+  - slide: ch6-s4
+    understood: "題は解答例で直した文書の組み立てと文の区切り。要点なし"
+  - slide: ch6-s5
+    understood: "題は解答例で直した用語と表記。要点なし"
+  - slide: ch6-s6
+    understood: "題は送る前に毎回見るところ。要点なし"
+  - slide: ap-s1
+    understood: "建議は見る順序を示さないため、研修でも見る順序を決めない"
+findings:
+  - slide: ch1-s2
+    kind: stall
+    note: "要点がなく、題「研修の到達目標」は章の題（第1章 研修の到達目標）と同じ。題と要点だけでは、到達目標の中身が全く分からない"
+  - slide: ch2-s4
+    kind: leap
+    note: "ch2-s2 の要点（民間が書き直す）から ch2-s4 の要点（社内文書にも使える）に進む理由が、要点の並びからは導けない"
+  - slide: ch2-s3
+    kind: stall
+    note: "要点がなく、題「書き始める前の整理」から、章の問い（社内文書に使ってよいか）を支えることが読み取れない"
+  - slide: ch3-s2
+    kind: stall
+    note: "章3の2枚とも要点がない。題の並び「建議が挙げる書き方の項目」→「一度で分かるかを見る手がかり」から、章3の答え（基準は示されない）を導けない"
+  - slide: ch4-s5
+    kind: repetition
+    note: "ch4-s4 の要点（一文を短く）と ch4-s5 の要点（長い文を区切る）が同じ話題の題・要点として並ぶ"
+  - slide: ch5-s1
+    kind: synonym
+    note: "題の「つまずき」が、ch2-s4 の題の「問題」と同じ対象か、題と要点だけでは分からない"
+  - slide: ch5-s4
+    kind: leap
+    note: "ch5-s3 の要点（意味を損なわない点検）から ch5-s4 の要点（つながりを補う）への橋がない"
+  - slide: ch6-s6
+    kind: stall
+    note: "第6章の6枚は全て要点がなく、題の並びだけでは章の要点（演習と研修後に何をするか）を導けない。ch6-s3 と ch6-s4、ch6-s5 は題が重なる（解答例の直す前と後、解答例で直した…）"

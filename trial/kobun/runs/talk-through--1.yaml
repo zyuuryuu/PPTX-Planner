@@ -1,0 +1,126 @@
+# runs/talk-through--1.yaml  (スライドの画像とノートを、順に話として読んだ。ノートがあるのは25枚。ノートのない20枚は、スライドの文字だけで読んだ)
+scenario: talk-through
+commit: none
+round: 1
+steps:
+  - slide: toc
+    understood: "（ノートなし）構成の確認"
+  - slide: marks
+    understood: "（ノートなし）出典と案の印"
+  - slide: ch1-cover
+    understood: "（ノートなし）第1章の問い"
+  - slide: ch1-s2
+    understood: "ノート: 到達目標を読み、見るところを順に指す。順序も重みもないと伝え、次は建議を社内文書に使ってよいかを扱うと予告する"
+    carried: [見るところ4つ]
+  - slide: ch2-cover
+    understood: "（ノートなし）第2章の問い"
+  - slide: ch2-s1
+    understood: "ノート: 前書きを読み、建議の対象は府省庁の文書で、解説は職務上作られる文書の全体を公用文と呼ぶ、と話す"
+    carried: [公用文（府省庁で職務上作られる文書の全体）]
+  - slide: ch2-s2
+    understood: "ノート: 書き直されることも多いと指す。社内文書に使えるかは ch2-s4 で扱うと予告する"
+  - slide: ch2-s4
+    understood: "ノート: 講師の経験からの問題で、多い順だが件数は数えていない。決まりの中身は後の章で扱う"
+  - slide: ch2-s3
+    understood: "ノート: 書き始める前の整理と分量。書く段の直し方は後の章で扱う"
+  - slide: ch2-summary
+    understood: "（ノートなし）この研修は建議を社内文書に使う"
+  - slide: ch3-cover
+    understood: "（ノートなし）第3章の問い"
+  - slide: ch3-s1
+    understood: "ノート: 建議の順のまま読み上げる。項目の間に順序も重みもない。基準は ch3-s2 で扱うと予告する"
+  - slide: ch3-s2
+    understood: "ノート: 解説は、平易に書いても読み手の欲しい情報がなければ意味を成さないとも述べる。読み手の求めることに配慮するよう努める"
+  - slide: ch4-cover
+    understood: "（ノートなし）第4章の問い"
+  - slide: ch4-s1
+    understood: "ノート: 標題の例は「令和2年度文化庁予算の執行状況（報告）」。直す前は「予算の執行について」。社内文書でも末尾に報告や提案を添える"
+  - slide: ch4-s2
+    understood: "ノート: 結論を最初の段落に。次で例を見せる"
+  - slide: ch4-s3
+    understood: "ノート: 直す前は結論が最後の段落。直した後は最初の段落に移し、理由を次の段落に続けた"
+  - slide: ch4-s4
+    understood: "ノート: 建議が留意する点は2つ。論点が変わるところで区切ると一文が短くなる"
+  - slide: ch4-s5
+    understood: "ノート: 解説は句点、接続詞、修飾の切り出しで区切る。次で例"
+  - slide: ch4-s6
+    understood: "ノート: 会場、昼食、資料、欠席の連絡を一文に続けていた。論点が変わる位置で区切った"
+  - slide: ch4-s7
+    understood: "（ノートなし。スライドは仮置きの指示文で、話す材料がない）"
+    stuck: "話す内容がない"
+  - slide: ch4-s8
+    understood: "ノート: 例は解説による。最初に書くときの段を指す。次で略語と専門用語の例を見せる"
+  - slide: ch4-s9
+    understood: "ノート: HDは元の用語を最初の文で示した。チケットを切る、エスカレを日常の言葉に言い換えた。直す前にない内容を足していない"
+    stuck: "直した後に「1件ずつ登録」が足されているのに、足していないと話す"
+  - slide: ch4-s10
+    understood: "ノート: 兆・億・万と概数の書き方もある。全角と半角は表記の例で見せる"
+  - slide: ch4-s11
+    understood: "ノート: （）と「」を指す。次で例"
+  - slide: ch4-s12
+    understood: "ノート: 全角の数字と『』【】が混ざっていた。半角の算用数字にコンマを付け、括弧を「」にそろえた"
+  - slide: ch4-summary
+    understood: "（ノートなし）見るところ4つの直し方のまとめ"
+  - slide: ch5-cover
+    understood: "（ノートなし）第5章の問い"
+  - slide: ch5-s1
+    understood: "ノート: 句点が最後にしかない長い文で、頼みたいことも最後に出る。略語SCはほかの部署の人には分からない。つまずきが同時に現れる例"
+  - slide: ch5-s2
+    understood: "ノート: 講師の経験による順で件数なし。最多は一文の長さ。見出しや標題はあまり気にならないと講師は答えた"
+  - slide: ch5-s3
+    understood: "ノート: 解説は、一度で分かるように書くことと正確さを保つことは、両立すると言えない面があるとする"
+    stuck: "スライドの点検の話（誇張、省略）と、ノートの両立の話がつながらない"
+  - slide: ch5-s4
+    understood: "ノート: 区切った後の文頭に補った「このうち、」を指す。後の文が前の文の在留外国人数を受けることが分かる"
+  - slide: ch5-summary
+    understood: "（ノートなし）つまずきと点検のまとめ"
+  - slide: ch6-cover
+    understood: "（ノートなし）第6章の問い"
+  - slide: ch6-s1
+    understood: "（ノートなし）演習の4段階"
+  - slide: ch6-s2
+    understood: "ノート: 演習の問題。印を付けずに見せる。演習の時間の中で直し、どこをなぜ直したかを答えてもらう"
+  - slide: ch6-s3
+    understood: "（ノートなし）解答例の直す前と後。表の行ごとの話し方がない"
+  - slide: ch6-s4
+    understood: "ノート: どの組も、右の列の決まりを当てはめて直した。理由は、結論の後ろの段落へ移した"
+    stuck: "「どの組も」が何の組か分からない"
+  - slide: ch6-s5
+    understood: "ノート: 金額は解説に従って半角数字にした。数値は半角を用いるとする。【】と『』は建議が基本とする括弧ではないため外した"
+  - slide: ch6-1-summary
+    understood: "（ノートなし）演習のまとめ"
+  - slide: ch6-s6
+    understood: "（ノートなし）毎回見るところの一覧"
+  - slide: ch6-summary
+    understood: "（ノートなし）研修後も毎回当てはめる"
+  - slide: appendix-cover
+    understood: "（ノートなし）付録"
+  - slide: ap-s1
+    understood: "（ノートなし）見る順序を決めない理由"
+  - slide: sources-1
+    understood: "（ノートなし）出典の一覧"
+findings:
+  - slide: ch4-s9
+    kind: contradiction
+    note: "ノートは直す前にない内容を足していないと話すが、スライドの直した後は「1件ずつ登録してください」を足し、「チケットを切って」を落としている"
+  - slide: ch6-s5
+    kind: contradiction
+    note: "ノートは『』と【】を基本の括弧でないため外したと話す。ch4-s12 のノートは『』を「」にそろえたと話し、『』の扱いが食い違う"
+  - slide: ch6-s4
+    kind: unreadable-sentence
+    note: "ノート「どの組も、右の列の決まりを当てはめて直した」の「組」が何を指すか取れない。ch6-s3 は表の列と行で、組と呼べるものがない"
+  - slide: ch5-s3
+    kind: leap
+    note: "スライドの点検（誇張、省略）の話から、ノートは一度で分かることと正確さが両立しない面の話に移る。スライドにない話で、橋渡しがない"
+  - slide: ch5-s3
+    kind: contradiction
+    note: "ノート「一度で分かることと正確さの両立は言えない面がある」は、ch1-s2 の到達目標（一度で分かるものに直せる）と食い違って聞こえる"
+  - slide: ch4-s7
+    kind: unreadable-sentence
+    note: "スライドが仮置きの指示文で、ノートもなく、話す内容がない"
+  - slide: ch6-s3
+    kind: unclear-focus
+    note: "ノートがなく、表の3行（標題、最初の段落、次の段落）のどこから話すか、強調の枠（直した見るところ列）を話にどう使うかが分からない"
+  - slide: ch6-s5
+    kind: premature-premise
+    note: "ノートは、数値は半角を用いるという解説の決まりを、既知のように使う。ch4-s10 のスライドにもノートにも、この決まりはない（全角・半角は統一する、とだけある）"

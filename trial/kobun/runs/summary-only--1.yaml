@@ -1,0 +1,34 @@
+# runs/summary-only--1.yaml  (要約のスライド5枚だけを読んだ。第1章と第3章には要約のスライドがない)
+scenario: summary-only
+commit: none
+round: 1
+steps:
+  - slide: ch2-summary
+    understood: "この研修は、府省庁の文書のための建議を社内文書の直しにも使う。建議が対象とするのは府省庁の文書で、書き始める前に読み手と目的を整理し分量を決めるよう求める"
+    stuck: "建議とは何かが分からない"
+  - slide: ch4-summary
+    understood: "送る前に組み立て、文、用語、表記を見て、建議が示す直し方で直す。標題と結論、一文と論点、専門用語と略語、数字と括弧の直し方が4行で分かる"
+    carried: [組み立て、文、用語、表記]
+  - slide: ch5-summary
+    understood: "講師の経験で多いつまずきに気を付け、言い換えた後は意味を損なっていないか点検する"
+    stuck: "つまずきが何を指すかは、要約からは第4章の問題とつながらない。「このうち、」の意味が分からない"
+  - slide: ch6-1-summary
+    understood: "受講者は、架空の社内文書を直し、どこをなぜ直したかを答える"
+  - slide: ch6-summary
+    understood: "演習の直し方と点検を、研修の後も毎回当てはめる"
+findings:
+  - slide: ch2-summary
+    kind: undefined-term
+    note: "要約だけを読むと、「建議」が何かが説明されない（本編の ch2-s1 にも説明はない）"
+  - slide: ch5-summary
+    kind: undefined-term
+    note: "「つまずき」の中身（3つ）が要約に出ない。第2章の要約にも3つの問題がなく、つながりが分からない"
+  - slide: ch5-summary
+    kind: unreadable-sentence
+    note: "「文を区切る例では「このうち、」を補う」だけでは、何をどこへ補うのか取れない"
+  - slide: ch6-1-summary
+    kind: stall
+    note: "題と1文だけで、ch6-summary の1つ目の箇条と同じ。読む前と後で状態が変わらない"
+  - slide: ch6-summary
+    kind: conclusion-drift
+    note: "第1章の到達目標は一度で分かるものに直せるだが、要約は当てはめるまで。到達目標と第3章（基準がない）は要約に出ない。結論の言い方が揃わない"
