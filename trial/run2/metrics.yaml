@@ -566,3 +566,39 @@ calls:
   seconds: 75
   note: 凍結。見本の直しで render.py に手を入れた
   at: 17:23Z
+- stage: 7
+  task: write-chapter-slides
+  role: writer
+  kind: agent
+  tokens: 143078
+  tool_uses: 18
+  seconds: 180
+  note: ch1-3。check 2回(12→3、残りK07-10)
+  at: 17:28Z
+- stage: 7
+  task: write-chapter-slides
+  role: writer
+  kind: agent
+  tokens: 154396
+  tool_uses: 14
+  seconds: 229
+  note: ch4。check 4回(8,5,5,5)。残りは例文とK07-10
+  at: 17:28Z
+- stage: 7
+  task: write-chapter-slides
+  role: writer
+  kind: agent
+  tokens: 161125
+  tool_uses: 30
+  seconds: 259
+  note: ch5,6,付録。check 4回(20,13,13,12)。残りは例文とK07-10
+  at: 17:28Z
+- stage: 7
+  task: handover-check
+  role: pm
+  kind: agent
+  tokens: 128477
+  tool_uses: 16
+  seconds: 77
+  note: 15ファイル約5.5万字を読む。分からない点5
+  at: 17:28Z
