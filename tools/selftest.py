@@ -31,6 +31,14 @@ import check as C
 HERE = Path(__file__).resolve().parent
 MINI = HERE / "fixtures" / "mini"
 BREAKS = HERE / "fixtures" / "breaks.yaml"
+# 描画の結果を読む検査の壊し方。描く手順が要るため、breaks.yaml ではなく test_render の中に置く。
+RENDER_CASES = {
+    "K06-06": "型の対応表に、描画の実装が描けない型(histogram)を置く",
+    "K06-11": "資料の表現規約で、色相の上限を1にし、円グラフの2つの項目に別の色相を割り当てる",
+    "K07-40": "描いた後の描画上の診断から、1枚の色の項目(文字と背景の色の差、隣り合う色の差、色相の数)を消す",
+    "K07-41": "題が1行に収まらない、要点が2行を超える、先のない参照がある、を第1章に入れて描く",
+    "K08-04": "付録のスライド仕様を消して描き、付録を仮置きか骨組みで描かせる",
+}
 
 
 def tool(name, *args):
@@ -144,10 +152,11 @@ def test_format(t, breaks):
         shutil.rmtree(deck.parent)
 
 
-def test_tables(t, breaks):
+def test_tables(t, breaks, rendered=()):
+    """rendered は、test_render が壊した版で確かめた検査のID。"""
     table, orphan = C.coverage()
     t.expect(not orphan, "実装した検査と未実装の理由の表が、台帳と合う", f"{orphan}")
-    covered = {c["check"] for c in breaks["cases"]}
+    covered = {c["check"] for c in breaks["cases"]} | set(rendered)
     unknown = sorted(covered - set(C.CHECKS))
     t.expect(not unknown, "壊し方が、実装した検査だけを指す", f"{unknown}")
     return [c for c in C.CHECKS if c not in covered]
@@ -165,7 +174,14 @@ def failed(deck, cid, *args):
 
 
 def test_render(t):
-    """描画の道具と、描画の結果を読む検査(K06-06、K06-11、K07-40、K07-41、K08-04)。"""
+    """描画の道具と、描画の結果を読む検査(K06-06、K06-11、K07-40、K07-41、K08-04)。壊した版で確かめた検査のIDを返す。"""
+    covered = set()
+
+    def broken(cid, rows, cond):
+        covered.add(cid)
+        t.expect(bool(rows) and all(r["level"] == "fail" for r in rows) and cond,
+                 f"{cid} が壊した版で不合格になる({RENDER_CASES[cid]})", f"{[(r['item'], r['reason']) for r in rows][:4]}")
+
     build = fixture_build()
     t.expect(_BUILD["code"] == 0 and _BUILD["code_samples"] == 0, "見本を、描画上の診断(エラー)なしで描く", _BUILD["log"][-600:])
     doc, slides = diag(build)
@@ -203,6 +219,19 @@ def test_render(t):
     t.expect(rows and "描画の結果がない" in rows[0]["reason"], "描画の結果がないと、K07-41 が不合格になる")
     _, c1, c2, log = render(deck)
     t.expect(c1 == 0 and c2 == 0 and not failed(deck, "K07-41") and not failed(deck, "K06-11"), "描いた後は、K07-41 と K06-11 が合格になる", log[-300:])
+    # 描画上の診断に、色の差と色相の数の項目がない
+    path = deck / "build" / "diagnostics.json"
+    saved = path.read_text(encoding="utf-8")
+    d = json.loads(saved)
+    for e in d["slides"]:
+        if e["id"] == "ch1-s4":
+            del e["colors"]
+    path.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+    rows = failed(deck, "K07-40")
+    broken("K07-40", rows, [r["item"] for r in rows] == ["ch1-s4"]
+           and all(m in rows[0]["reason"] for m in ("text-contrast", "adjacent-contrast", "hue-count")))
+    path.write_text(saved, encoding="utf-8")
+    t.expect(not failed(deck, "K07-40"), "描画上の診断に色の項目があれば、K07-40 が合格になる")
     apply_edits(deck, [{"file": "07-slides/ch2.yaml", "old": "highlight: after", "new": "highlight: before"}])
     rows = failed(deck, "K07-41")
     t.expect(rows and "古い" in rows[0]["reason"], "描いた後にスライド仕様が変わると、K07-41 が不合格になる")
@@ -222,8 +251,9 @@ def test_render(t):
     t.expect("emphasis" in kind_of("ch1-s4"), "強調が2か所以上あると、診断に出る", f"{kind_of('ch1-s4')}")
     t.expect({"internal-id", "unrendered"} <= kind_of("ch1-s3"), "内部のIDと、先のない参照が、診断に出る", f"{kind_of('ch1-s3')}")
     rows = failed(deck, "K07-41", "--chapter", "ch1")
-    t.expect({r["item"] for r in rows} >= {"ch1-s1", "ch1-s3"} and not failed(deck, "K07-41", "--chapter", "ch2"),
-             "K07-41 が、診断のある章だけで不合格になる", f"{[(r['item'], r['reason']) for r in rows][:4]}")
+    broken("K07-41", rows, {r["item"] for r in rows} >= {"ch1-s1", "ch1-s3"} and all(r["reason"] == "描画上の診断がある" for r in rows)
+           and "title-lines" in next(r["quote"] for r in rows if r["item"] == "ch1-s1"))
+    t.expect(not failed(deck, "K07-41", "--chapter", "ch2"), "K07-41 が、診断のある章だけで不合格になる")
     t.expect(bool(failed(deck, "K08-04")) and bool(failed(deck, "K06-11")), "K08-04 と K06-11 が、診断のある資料で不合格になる")
     shutil.rmtree(deck.parent)
     # 描けない型と、スライド仕様のないスライド
@@ -231,10 +261,19 @@ def test_render(t):
                         {"file": "07-slides/appendix.yaml", "delete": True}])
     render(deck)
     rows = failed(deck, "K06-06")
-    t.expect([r["item"] for r in rows] == ["histogram"], "K06-06 が、描けない型で不合格になる", f"{rows[:2]}")
+    broken("K06-06", rows, [r["item"] for r in rows] == ["histogram"] and "描けない型" in rows[0]["reason"])
     rows = failed(deck, "K08-04")
-    t.expect({"ap-s1", "ap-s2"} <= {r["item"] for r in rows}, "K08-04 が、スライド仕様のないスライドで不合格になる", f"{[r['item'] for r in rows]}")
+    broken("K08-04", rows, {"ap-s1", "ap-s2"} <= {r["item"] for r in rows}
+           and all("スライド仕様から描いていない" in r["reason"] for r in rows if r["item"] in ("ap-s1", "ap-s2")))
     shutil.rmtree(deck.parent)
+    # 見本の色相の数が、上限を越える
+    deck = broken_copy([{"file": "style.yaml", "old": "point_position:\n",
+                         "new": "common:\n  max_hues_per_slide: 1\n  colors: {応答した着信: '#1E3A8A', 応答できなかった着信: '#FDE68A'}\npoint_position:\n"}])
+    render(deck)
+    rows = failed(deck, "K06-11")
+    broken("K06-11", rows, [r["item"] for r in rows] == ["ch1-s4"] and "hue-count" in rows[0]["quote"])
+    shutil.rmtree(deck.parent)
+    return covered
 
 
 def test_built_text(t):
@@ -333,12 +372,14 @@ def main(argv=None):
     if args.list:
         for c in breaks["cases"]:
             print(f"{c['check']} {c['how']}")
+        for cid, how in RENDER_CASES.items():
+            print(f"{cid} {how}(描画が要る。selftest.py の中で確かめる)")
         return 0
     if args.brk:
         cid, dest = args.brk
         cases = [c for c in breaks["cases"] if c["check"] == cid]
         if not cases:
-            print(f"{cid} の壊し方がない。", file=sys.stderr)
+            print(f"{cid} の壊し方がない。" + ("描画が要る壊し方は、selftest.py の test_render にある。" if cid in RENDER_CASES else ""), file=sys.stderr)
             return 2
         if Path(dest).exists():
             print(f"{dest} が既にある。", file=sys.stderr)
@@ -351,9 +392,8 @@ def main(argv=None):
     test_fixture(t)
     test_cases(t, breaks)
     test_format(t, breaks)
-    uncovered = test_tables(t, breaks)
-    test_render(t)
-    uncovered = [c for c in uncovered if c not in test_built_text(t)]
+    rendered = set(test_render(t)) | set(test_built_text(t))
+    uncovered = test_tables(t, breaks, rendered)
     test_status(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
