@@ -815,8 +815,18 @@ class Vocabulary:
         return re.findall(rf"[{KANJI}]+|[ァ-ヴー]+|[A-Za-z][A-Za-z0-9-]*", masked)
 
     def banned_in(self, s):
-        masked = self.mask(s, stems=False)
-        return [b for b in self.banned if b in masked]
+        """使わない語を含むか。使わない語を一部に含む、より長い登録の語(「構成図」の中の「構成」)だけを消して探す。
+        登録した短い語(「文」)を先に消すと、それを含む使わない語(「1文」「文章」)を見逃すため。"""
+        plain = strip_refs(s)
+        found = []
+        for b in self.banned:
+            m = plain
+            for w in self.words:
+                if b in w and w != b:
+                    m = m.replace(w, "\0")
+            if b in m:
+                found.append(b)
+        return found
 
     def variants(self, s):
         """語彙表の語の、表記の揺れ。長音の有無、全角と半角、漢字の間の送り仮名を正規化して比べる。"""
@@ -1347,12 +1357,15 @@ def k02_summary(d, r):
     problems = []
     if not s:
         problems.append("summary がない")
-    if len(sentences(s)) > 1:
-        problems.append("1文でない")
+    parts = sentences(s)
+    if len(parts) > 2:
+        problems.append(f"{len(parts)}文ある。結論の1文と、理由の1文までとする")
     if limit is None:
-        problems.append("資料の表現規約に、要約の文の字数の上限(limits.summary_max_chars)がない")
-    elif len(s) > limit:
-        problems.append(f"{len(s)}字で、上限の{limit}字を超える")
+        problems.append("資料の表現規約に、要約の文の1文の字数の上限(limits.summary_max_chars)がない")
+    else:
+        for i, p in enumerate(parts[:2]):
+            if len(p) > limit:
+                problems.append(f"{('結論', '理由')[i]}の文が{len(p)}字で、上限の{limit}字を超える")
     R20.judge(not problems, None, s, "。".join(problems))
     num = Numbers(d)
     in_claims, in_facts = set(), set()
@@ -1551,6 +1564,17 @@ def k04_shape(d, r):
         if d.has_point(s):
             R13.judge(isinstance(s.get("question"), str) and bool(s["question"].strip()), sid,
                       s.get("question") or s.get("title"), "要点を持つスライドに、問いが1つない")
+
+
+@check("K04-31", needs=[STORY, BRIEF])
+def k04_31(d, r):
+    R = r.of("K04-31", STORY)
+    for s in d.story:
+        role = s.get("role")
+        key = {"example": "例", "exercise": "演習"}.get(role)
+        if key:
+            R.judge(bool(d.brief_attrs("制約", key)), s.get("id"), f"role: {role}",
+                    f"役割が {role} だが、ブリーフの制約に「{key}」の行(依頼者が求めた{key})がない")
 
 
 @check("K04-02", needs=[STORY, BRIEF])

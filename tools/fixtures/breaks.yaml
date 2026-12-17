@@ -231,11 +231,11 @@ cases:
         verified: true
       - id: F009
 - check: K02-20
-  how: summary を2文にする
+  how: summary を3文にする
   edits:
   - file: 02-claims.yaml
     old: 'summary: 窓口の応答率が62%まで下がったのは、担当者が8人のまま、'
-    new: 'summary: 窓口の応答率は62%まで下がった。原因は、担当者が8人のまま、'
+    new: 'summary: 窓口の応答率は62%まで下がった。担当者は増えていない。原因は、担当者が8人のまま、'
 - check: K02-21
   how: summary の数値を主張と食い違わせる
   edits:
@@ -458,6 +458,12 @@ cases:
     old: |2
           - {qualifier: 多くは, reason: 要点は、かけ直す社員の割合を述べず、かけ直しが着信を増やすことだけを述べる}
     new: ''
+- check: K04-31
+  how: ブリーフの制約に例の行がないまま、スライドの役割を例にする
+  edits:
+  - file: 04-storyline.yaml
+    old: "  title: 応答率の数え方\n  point: null\n  role: detail\n"
+    new: "  title: 応答率の数え方\n  point: null\n  role: example\n"
 - check: K04-26
   how: 前の章の出口にない主張を、入口に置く
   edits:
@@ -820,6 +826,16 @@ cases:
   - file: 04-storyline.yaml
     old: 'title: 窓口の担当者の人数'
     new: 'title: ヘルプデスクの担当者の人数'
+- check: KX-18
+  how: 登録した短い語(窓口)を含む、使わない語を題に使う
+  stage: 4
+  edits:
+  - file: terms.yaml
+    old: "    use: [T-incoming-call]\n"
+    new: "    use: [T-incoming-call]\n  - term: 窓口係\n    reason: 担当者と同じ対象を指しうる\n    use: [T-agent]\n"
+  - file: 04-storyline.yaml
+    old: 'title: 窓口の担当者の人数'
+    new: 'title: 窓口係の人数'
 - check: KX-19
   how: 題の語の送り仮名を変える
   stage: 4
