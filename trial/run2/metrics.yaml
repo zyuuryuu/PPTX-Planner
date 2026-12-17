@@ -359,3 +359,21 @@ calls:
   seconds: 366
   note: 直し1回目。check 2回(4,0)。ch2-s3 は上流が原因で残す
   at: 16:38Z
+- stage: 4
+  task: inspect-storyline
+  role: inspector
+  kind: agent
+  tokens: 127258
+  tool_uses: 13
+  seconds: 156
+  note: 再検査。不合格9(K04-25 6,22 2,19 1)
+  at: 16:41Z
+- stage: 4
+  task: approve-storyline
+  role: requester
+  kind: agent
+  tokens: 98093
+  tool_uses: 35
+  seconds: 35
+  note: '直してほしい: 語の揺れ2(依頼者/講師、分ける/区切る)、題が切れる'
+  at: 16:41Z
