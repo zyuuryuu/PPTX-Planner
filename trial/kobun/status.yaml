@@ -31,15 +31,17 @@ artifacts:
     - checks/check-sources-machine--all--1.yaml
     - checks/inspect-sources--all--2.yaml
   02-answers.yaml:
-    state: checked
+    state: invalid
     commit: 790e392
     rounds: 1
     checks:
     - checks/check-claims-machine--all--1.yaml
+    reason: 検査の後に内容が変わった
   02-claims.yaml:
-    state: checked
+    state: invalid
     commit: 790e392
     rounds: 1
     checks:
     - checks/check-claims-machine--all--1.yaml
+    reason: 検査の後に内容が変わった
 slides: {}
