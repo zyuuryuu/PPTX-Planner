@@ -1,0 +1,753 @@
+# checks/check-proof-machine--all--1.yaml
+task: check-proof-machine
+target: 05-proof.yaml
+commit: c8e8eaa
+round: 1
+results:
+- check: K05-01
+  item: ch1-s2
+  verdict: pass
+  quote: 'relation: list'
+- check: K05-02
+  item: ch1-s2
+  verdict: pass
+  quote: 'facts: []'
+- check: K05-03
+  item: ch1-s2
+  verdict: pass
+  quote: 'facts: []'
+- check: K05-07
+  item: ch1-s2
+  verdict: pass
+  quote: 'show: 到達目標の1文と、その中で見る4つの見るところ(文書の組み…、focus: 送る前に4つの見るところを見て直せるようになること'
+- check: K05-08
+  item: ch1-s2
+  verdict: pass
+  quote: 4つの見るところの間に、順序も重みもない(建議に見る順序の根拠がない。D012)。比べる量もないため、並列の列挙とする
+- check: K05-11
+  item: ch1-s2
+  verdict: pass
+  quote: 'relation: list、holds: []'
+- check: K05-01
+  item: ch2-s1
+  verdict: pass
+  quote: 'relation: exhibit'
+- check: K05-02
+  item: ch2-s1
+  verdict: pass
+  quote: 'facts: [''F008'', ''F009'']'
+- check: K05-03
+  item: ch2-s1
+  verdict: pass
+  quote: 'facts: [''F008'', ''F009'']'
+- check: K05-07
+  item: ch2-s1
+  verdict: pass
+  quote: 'show: 建議の前書きの文の抜き出し。「各府省庁等が作成する」と「政…、focus: 建議が対象とするのは府省庁の作る文書であること'
+- check: K05-11
+  item: ch2-s1
+  verdict: pass
+  quote: 'relation: exhibit、holds: [''emphasized'']'
+- check: K05-01
+  item: ch2-s2
+  verdict: pass
+  quote: 'relation: exhibit'
+- check: K05-02
+  item: ch2-s2
+  verdict: pass
+  quote: 'facts: [''F012'']'
+- check: K05-03
+  item: ch2-s2
+  verdict: pass
+  quote: 'facts: [''F012'']'
+- check: K05-07
+  item: ch2-s2
+  verdict: pass
+  quote: 'show: 解説の文の抜き出し。「民間の組織等によって」「書き直される…、focus: 民間の組織は、府省庁の文書を書き直して活用する側としてだけ…'
+- check: K05-11
+  item: ch2-s2
+  verdict: pass
+  quote: 'relation: exhibit、holds: [''emphasized'']'
+- check: K05-01
+  item: ch2-s3
+  verdict: pass
+  quote: 'relation: process'
+- check: K05-02
+  item: ch2-s3
+  verdict: pass
+  quote: 'facts: [''F017'', ''F019'']'
+- check: K05-03
+  item: ch2-s3
+  verdict: pass
+  quote: 'facts: [''F017'', ''F019'']'
+- check: K05-07
+  item: ch2-s3
+  verdict: pass
+  quote: 'show: 書き始める前と書く段の2段を左から右に置き、書き始める前の…、focus: 整理と分量の限度を決めることが、書き始める前の段にあること'
+- check: K05-11
+  item: ch2-s3
+  verdict: pass
+  quote: 'relation: process、holds: [''ordered'']'
+- check: K05-01
+  item: ch3-s1
+  verdict: pass
+  quote: 'relation: list'
+- check: K05-02
+  item: ch3-s1
+  verdict: pass
+  quote: 'facts: [''F001'']'
+- check: K05-03
+  item: ch3-s1
+  verdict: pass
+  quote: 'facts: [''F001'']'
+- check: K05-07
+  item: ch3-s1
+  verdict: pass
+  quote: 'show: 建議が「分かりやすく書く」として挙げる6つの項目を、建議の…、focus: 伝えることを絞る、主旨を明確に示すなど、書き方の項目である…'
+- check: K05-08
+  item: ch3-s1
+  verdict: pass
+  quote: 建議は6つの項目に順序も重みも示さず、項目の間に因果や比べる観点もないため、並列の列挙とする
+- check: K05-11
+  item: ch3-s1
+  verdict: pass
+  quote: 'relation: list、holds: []'
+- check: K05-01
+  item: ch3-s2
+  verdict: pass
+  quote: 'relation: statement'
+- check: K05-02
+  item: ch3-s2
+  verdict: pass
+  quote: 'facts: [''F001'', ''F005'']'
+- check: K05-03
+  item: ch3-s2
+  verdict: pass
+  quote: 'facts: [''F001'', ''F005'']'
+- check: K05-07
+  item: ch3-s2
+  verdict: pass
+  quote: 'show: 解説の「分かりやすい文書」の定義の文を1つ引き、その文が書…、focus: 建議が判定の基準を示さず、書き方を手がかりとして挙げること'
+- check: K05-08
+  item: ch3-s2
+  verdict: pass
+  quote: 要点は、基準が「ない」ことを述べる。ないものを図の項目にできず、書き方の項目は前の ch3-s1 が並べるため、言い切りとする
+- check: K05-11
+  item: ch3-s2
+  verdict: pass
+  quote: 'relation: statement、holds: []'
+- check: K05-01
+  item: ch4-s1
+  verdict: pass
+  quote: 'relation: structure'
+- check: K05-02
+  item: ch4-s1
+  verdict: pass
+  quote: 'facts: [''F021'', ''F024'']'
+- check: K05-03
+  item: ch4-s1
+  verdict: pass
+  quote: 'facts: [''F021'', ''F024'']'
+- check: K05-07
+  item: ch4-s1
+  verdict: pass
+  quote: 'show: 建議の標題の例「令和２年度文化庁予算の執行状況（報告）」を…、focus: 標題が主題と文書の性格の2つの部分からなること'
+- check: K05-11
+  item: ch4-s1
+  verdict: pass
+  quote: 'relation: structure、holds: [''hierarchical'', ''distinct-kinds'']'
+- check: K05-01
+  item: ch4-s2
+  verdict: pass
+  quote: 'relation: process'
+- check: K05-02
+  item: ch4-s2
+  verdict: pass
+  quote: 'facts: [''F030'', ''F031'']'
+- check: K05-03
+  item: ch4-s2
+  verdict: pass
+  quote: 'facts: [''F030'', ''F031'']'
+- check: K05-07
+  item: ch4-s2
+  verdict: pass
+  quote: 'show: 文書の段落を上から順に、結論、目的や理由と根拠、具体例や細…、focus: 結論が最初の段落にあること'
+- check: K05-11
+  item: ch4-s2
+  verdict: pass
+  quote: 'relation: process、holds: [''ordered'']'
+- check: K05-01
+  item: ch4-s3
+  verdict: pass
+  quote: 'relation: contrast-before-after'
+- check: K05-02
+  item: ch4-s3
+  verdict: pass
+  quote: 'facts: [''F031'', ''F021'']'
+- check: K05-03
+  item: ch4-s3
+  verdict: pass
+  quote: 'facts: [''F031'', ''F021'']'
+- check: K05-07
+  item: ch4-s3
+  verdict: pass
+  quote: 'show: 会議室の予約の受け付け方を変える架空の知らせの直す前と後を…、focus: 直した後では、結論の文が最初の段落にあること'
+- check: K05-11
+  item: ch4-s3
+  verdict: pass
+  quote: 'relation: contrast-before-after、holds: [''opposed'', ''comparable'']'
+- check: K05-01
+  item: ch4-s4
+  verdict: pass
+  quote: 'relation: list'
+- check: K05-02
+  item: ch4-s4
+  verdict: pass
+  quote: 'facts: [''F032'', ''F035'']'
+- check: K05-03
+  item: ch4-s4
+  verdict: pass
+  quote: 'facts: [''F032'', ''F035'']'
+- check: K05-07
+  item: ch4-s4
+  verdict: pass
+  quote: 'show: 建議の文の書き方の2つの決まり(一文を短くする、一文の論点…、focus: 一文で扱う論点をできるだけ一つにすること'
+- check: K05-08
+  item: ch4-s4
+  verdict: pass
+  quote: 2つの決まりは同時に守るもので、順序も因果も要点が述べない。比べる量もないため、並列の列挙とする
+- check: K05-11
+  item: ch4-s4
+  verdict: pass
+  quote: 'relation: list、holds: []'
+- check: K05-01
+  item: ch4-s5
+  verdict: pass
+  quote: 'relation: list'
+- check: K05-02
+  item: ch4-s5
+  verdict: pass
+  quote: 'facts: [''F034'']'
+- check: K05-03
+  item: ch4-s5
+  verdict: pass
+  quote: 'facts: [''F034'']'
+- check: K05-07
+  item: ch4-s5
+  verdict: pass
+  quote: 'show: 長い文を区切る2つの手段(句点を打つ、接続詞を使う)を並べ…、focus: 句点や接続詞で、1つの文を複数の文にすること'
+- check: K05-08
+  item: ch4-s5
+  verdict: pass
+  quote: 2つの手段は、どちらを使ってもよく、順序も重みも建議が示さないため、並列の列挙とする
+- check: K05-11
+  item: ch4-s5
+  verdict: pass
+  quote: 'relation: list、holds: []'
+- check: K05-01
+  item: ch4-s6
+  verdict: pass
+  quote: 'relation: contrast-before-after'
+- check: K05-02
+  item: ch4-s6
+  verdict: pass
+  quote: 'facts: [''F035'', ''F034'']'
+- check: K05-03
+  item: ch4-s6
+  verdict: pass
+  quote: 'facts: [''F035'', ''F034'']'
+- check: K05-07
+  item: ch4-s6
+  verdict: pass
+  quote: 'show: 研修の会場と持ち物を伝える架空の知らせの直す前の1文と、直…、focus: 論点(会場、昼食、資料、欠席の連絡)が変わる位置で文を区切…'
+- check: K05-11
+  item: ch4-s6
+  verdict: pass
+  quote: 'relation: contrast-before-after、holds: [''opposed'', ''comparable'']'
+- check: K05-01
+  item: ch4-s7
+  verdict: pass
+  quote: 'relation: structure'
+- check: K05-02
+  item: ch4-s7
+  verdict: pass
+  quote: 'facts: [''F047'', ''F048'', ''F049'']'
+- check: K05-03
+  item: ch4-s7
+  verdict: pass
+  quote: 'facts: [''F047'', ''F048'', ''F049'']'
+- check: K05-07
+  item: ch4-s7
+  verdict: pass
+  quote: 'show: 専門用語の3つの扱い方(言い換える、説明を付けて使う、工夫…、focus: 扱い方が、用語の性質や使う場面で3つに分かれること'
+- check: K05-11
+  item: ch4-s7
+  verdict: pass
+  quote: 'relation: structure、holds: [''partition'', ''distinct-kinds'']'
+- check: K05-01
+  item: ch4-s8
+  verdict: pass
+  quote: 'relation: process'
+- check: K05-02
+  item: ch4-s8
+  verdict: pass
+  quote: 'facts: [''F056'', ''F057'']'
+- check: K05-03
+  item: ch4-s8
+  verdict: pass
+  quote: 'facts: [''F056'', ''F057'']'
+- check: K05-07
+  item: ch4-s8
+  verdict: pass
+  quote: 'show: 建議の例「知的財産（以下「知財」という。）」で、初出では元…、focus: 初出で元の用語を示す箇所'
+- check: K05-11
+  item: ch4-s8
+  verdict: pass
+  quote: 'relation: process、holds: [''ordered'']'
+- check: K05-01
+  item: ch4-s9
+  verdict: pass
+  quote: 'relation: contrast-before-after'
+- check: K05-02
+  item: ch4-s9
+  verdict: pass
+  quote: 'facts: [''F001'', ''F047'', ''F048'', ''F056'', ''F057'']'
+- check: K05-03
+  item: ch4-s9
+  verdict: pass
+  quote: 'facts: [''F001'', ''F047'', ''F048'', ''F056'', ''F057'']'
+- check: K05-07
+  item: ch4-s9
+  verdict: pass
+  quote: 'show: 問い合わせの受け付け方を変える架空の知らせの直す前と後を左…、focus: 直した後では、略語に元の用語が示され、専門用語が日常の言葉…'
+- check: K05-11
+  item: ch4-s9
+  verdict: pass
+  quote: 'relation: contrast-before-after、holds: [''opposed'', ''comparable'']'
+- check: K05-01
+  item: ch4-s10
+  verdict: pass
+  quote: 'relation: list'
+- check: K05-02
+  item: ch4-s10
+  verdict: pass
+  quote: 'facts: [''F059'', ''F061'', ''F062'']'
+- check: K05-03
+  item: ch4-s10
+  verdict: pass
+  quote: 'facts: [''F059'', ''F061'', ''F062'']'
+- check: K05-07
+  item: ch4-s10
+  verdict: pass
+  quote: 'show: 数字の2つの決まり(横書きでは算用数字を使う、大きな数は三…、focus: 大きな数を三桁ごとにコンマで区切ること'
+- check: K05-08
+  item: ch4-s10
+  verdict: pass
+  quote: 2つの決まりは同時に守るもので、順序も因果もなく、比べる量もないため、並列の列挙とする
+- check: K05-11
+  item: ch4-s10
+  verdict: pass
+  quote: 'relation: list、holds: []'
+- check: K05-01
+  item: ch4-s11
+  verdict: pass
+  quote: 'relation: statement'
+- check: K05-02
+  item: ch4-s11
+  verdict: pass
+  quote: 'facts: [''F065'']'
+- check: K05-03
+  item: ch4-s11
+  verdict: pass
+  quote: 'facts: [''F065'']'
+- check: K05-07
+  item: ch4-s11
+  verdict: pass
+  quote: 'show: 基本とする2つの括弧（）と「」を1文で示す、focus: （）と「」の2つを基本とすること'
+- check: K05-08
+  item: ch4-s11
+  verdict: pass
+  quote: 決まりは1つで、比べる相手も順序もないため、言い切りとする
+- check: K05-11
+  item: ch4-s11
+  verdict: pass
+  quote: 'relation: statement、holds: []'
+- check: K05-01
+  item: ch4-s12
+  verdict: pass
+  quote: 'relation: contrast-before-after'
+- check: K05-02
+  item: ch4-s12
+  verdict: pass
+  quote: 'facts: [''F061'', ''F059'', ''F063'', ''F065'']'
+- check: K05-03
+  item: ch4-s12
+  verdict: pass
+  quote: 'facts: [''F061'', ''F059'', ''F063'', ''F065'']'
+- check: K05-07
+  item: ch4-s12
+  verdict: pass
+  quote: 'show: 講習会の申し込みを伝える架空の知らせの直す前と後を左右に並…、focus: 直した後では、数字が半角の算用数字に、括弧が「」にそろって…'
+- check: K05-11
+  item: ch4-s12
+  verdict: pass
+  quote: 'relation: contrast-before-after、holds: [''opposed'', ''comparable'']'
+- check: K05-01
+  item: ch5-s1
+  verdict: pass
+  quote: 'relation: exhibit'
+- check: K05-02
+  item: ch5-s1
+  verdict: pass
+  quote: 'facts: [''F073'']'
+- check: K05-03
+  item: ch5-s1
+  verdict: pass
+  quote: 'facts: [''F073'']'
+- check: K05-07
+  item: ch5-s1
+  verdict: pass
+  quote: 'show: 3つのつまずきがある架空の依頼(備品の発注のまとめ役を決め…、focus: 1つの文書に3つのつまずきが同時に現れること'
+- check: K05-11
+  item: ch5-s1
+  verdict: pass
+  quote: 'relation: exhibit、holds: [''distinct-kinds'']'
+- check: K05-01
+  item: ch5-s2
+  verdict: pass
+  quote: 'relation: item-comparison'
+- check: K05-02
+  item: ch5-s2
+  verdict: pass
+  quote: 'facts: [''F073'']'
+- check: K05-03
+  item: ch5-s2
+  verdict: pass
+  quote: 'facts: [''F073'']'
+- check: K05-07
+  item: ch5-s2
+  verdict: pass
+  quote: 'show: 3つのつまずきを、講師がよく見る順に上から並べる。順位だけ…、focus: 最も多いのが一文の長さであること'
+- check: K05-11
+  item: ch5-s2
+  verdict: pass
+  quote: 'relation: item-comparison、holds: [''ordered'', ''comparable'']'
+- check: K05-01
+  item: ch5-s3
+  verdict: pass
+  quote: 'relation: list'
+- check: K05-02
+  item: ch5-s3
+  verdict: pass
+  quote: 'facts: [''F071'', ''F072'']'
+- check: K05-03
+  item: ch5-s3
+  verdict: pass
+  quote: 'facts: [''F071'', ''F072'']'
+- check: K05-07
+  item: ch5-s3
+  verdict: pass
+  quote: 'show: 言い換えた後に点検で確かめる2つのこと(誇張された情報がな…、focus: 言い換えた後も、元の内容や意味を損なっていないかを確かめる…'
+- check: K05-08
+  item: ch5-s3
+  verdict: pass
+  quote: 2つの確かめることに、順序も重みも建議が示さず、比べる量もないため、並列の列挙とする
+- check: K05-11
+  item: ch5-s3
+  verdict: pass
+  quote: 'relation: list、holds: []'
+- check: K05-01
+  item: ch5-s4
+  verdict: pass
+  quote: 'relation: contrast-before-after'
+- check: K05-02
+  item: ch5-s4
+  verdict: pass
+  quote: 'facts: [''F036'']'
+- check: K05-03
+  item: ch5-s4
+  verdict: pass
+  quote: 'facts: [''F036'']'
+- check: K05-07
+  item: ch5-s4
+  verdict: pass
+  quote: 'show: 解説の直し方の例(1文を2文に区切った例)の前と後を上下に…、focus: 区切った後の2文目の頭に「このうち、」が補われていること'
+- check: K05-11
+  item: ch5-s4
+  verdict: pass
+  quote: 'relation: contrast-before-after、holds: [''opposed'', ''comparable'']'
+- check: K05-01
+  item: ch6-s1
+  verdict: pass
+  quote: 'relation: process'
+- check: K05-02
+  item: ch6-s1
+  verdict: pass
+  quote: 'facts: []'
+- check: K05-03
+  item: ch6-s1
+  verdict: pass
+  quote: 'facts: []'
+- check: K05-07
+  item: ch6-s1
+  verdict: pass
+  quote: 'show: 演習の進め方を、文書を読む、直す、どこをなぜ直したかを答え…、focus: どこをなぜ直したかを答える段'
+- check: K05-11
+  item: ch6-s1
+  verdict: pass
+  quote: 'relation: process、holds: [''ordered'']'
+- check: K05-01
+  item: ch6-s2
+  verdict: pass
+  quote: 'relation: exhibit'
+- check: K05-02
+  item: ch6-s2
+  verdict: pass
+  quote: 'facts: []'
+- check: K05-03
+  item: ch6-s2
+  verdict: pass
+  quote: 'facts: []'
+- check: K05-07
+  item: ch6-s2
+  verdict: pass
+  quote: 'show: 演習で直す架空の知らせ(研修の会場を移す)の件名と本文を、…、focus: '
+- check: K05-11
+  item: ch6-s2
+  verdict: pass
+  quote: 'relation: exhibit、holds: []'
+- check: K05-01
+  item: ch6-s3
+  verdict: pass
+  quote: 'relation: contrast-before-after'
+- check: K05-02
+  item: ch6-s3
+  verdict: pass
+  quote: 'facts: []'
+- check: K05-03
+  item: ch6-s3
+  verdict: pass
+  quote: 'facts: []'
+- check: K05-07
+  item: ch6-s3
+  verdict: pass
+  quote: 'show: 演習の文書の直す前と、解答例の直した後を左右に並べる。直し…、focus: 直した箇所が、4つの見るところの全てに及ぶこと'
+- check: K05-11
+  item: ch6-s3
+  verdict: pass
+  quote: 'relation: contrast-before-after、holds: [''opposed'', ''comparable'']'
+- check: K05-01
+  item: ch6-s4
+  verdict: pass
+  quote: 'relation: contrast-before-after'
+- check: K05-02
+  item: ch6-s4
+  verdict: pass
+  quote: 'facts: [''F021'', ''F031'', ''F035'']'
+- check: K05-03
+  item: ch6-s4
+  verdict: pass
+  quote: 'facts: [''F021'', ''F031'', ''F035'']'
+- check: K05-07
+  item: ch6-s4
+  verdict: pass
+  quote: 'show: 解答例で文書の組み立てと文を直した3か所(件名、結論の位置…、focus: 各組の直した後が、建議のどの決まりに当たるか'
+- check: K05-11
+  item: ch6-s4
+  verdict: pass
+  quote: 'relation: contrast-before-after、holds: [''opposed'', ''comparable'', ''grouped'']'
+- check: K05-01
+  item: ch6-s5
+  verdict: pass
+  quote: 'relation: contrast-before-after'
+- check: K05-02
+  item: ch6-s5
+  verdict: pass
+  quote: 'facts: [''F056'', ''F057'', ''F059'', ''F061'', ''F063'', ''F065'']'
+- check: K05-03
+  item: ch6-s5
+  verdict: pass
+  quote: 'facts: [''F056'', ''F057'', ''F059'', ''F061'', ''F063'', ''F065'']'
+- check: K05-07
+  item: ch6-s5
+  verdict: pass
+  quote: 'show: 解答例で用語と表記を直した3か所(ＧＭ、参加費の数字、括弧…、focus: 各組の直した後が、建議のどの決まりに当たるか'
+- check: K05-11
+  item: ch6-s5
+  verdict: pass
+  quote: 'relation: contrast-before-after、holds: [''opposed'', ''comparable'', ''grouped'']'
+- check: K05-01
+  item: ch6-s6
+  verdict: pass
+  quote: 'relation: structure'
+- check: K05-02
+  item: ch6-s6
+  verdict: pass
+  quote: 'facts: [''F073'']'
+- check: K05-03
+  item: ch6-s6
+  verdict: pass
+  quote: 'facts: [''F073'']'
+- check: K05-07
+  item: ch6-s6
+  verdict: pass
+  quote: 'show: 4つの見るところを格子に置き、3つのつまずきを、それぞれが…、focus: 送る前に見るのは、4つの見るところと、その中の3つのつまず…'
+- check: K05-11
+  item: ch6-s6
+  verdict: pass
+  quote: 'relation: structure、holds: [''contained'', ''grouped'']'
+- check: K05-01
+  item: ap-s1
+  verdict: pass
+  quote: 'relation: causality'
+- check: K05-02
+  item: ap-s1
+  verdict: pass
+  quote: 'facts: []'
+- check: K05-03
+  item: ap-s1
+  verdict: pass
+  quote: 'facts: []'
+- check: K05-07
+  item: ap-s1
+  verdict: pass
+  quote: 'show: 「建議は見る順序を示さない」から「研修でも見る順序を決めな…、focus: 順序を決めない理由が、建議に根拠がないことであること'
+- check: K05-11
+  item: ap-s1
+  verdict: pass
+  quote: 'relation: causality、holds: [''causal'', ''ordered'']'
+- check: K05-05
+  verdict: pass
+  quote: 対象がない
+- check: K05-04
+  verdict: pass
+  quote: 対象がない
+- check: K05-10
+  verdict: pass
+  quote: 対象がない
+- check: K05-09
+  item: F008
+  verdict: pass
+  quote: '使うスライド: [''ch2-s1'']'
+- check: K05-09
+  item: F009
+  verdict: pass
+  quote: '使うスライド: [''ch2-s1'']'
+- check: K05-09
+  item: F012
+  verdict: pass
+  quote: '使うスライド: [''ch2-s2'']'
+- check: K05-09
+  item: F017
+  verdict: pass
+  quote: '使うスライド: [''ch2-s3'']'
+- check: K05-09
+  item: F019
+  verdict: pass
+  quote: '使うスライド: [''ch2-s3'']'
+- check: K05-09
+  item: F001
+  verdict: fail
+  quote: '使うスライド: [''ch3-s1'', ''ch3-s2'', ''ch4-s9'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F005
+  verdict: pass
+  quote: '使うスライド: [''ch3-s2'']'
+- check: K05-09
+  item: F021
+  verdict: fail
+  quote: '使うスライド: [''ch4-s1'', ''ch4-s3'', ''ch6-s4'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F024
+  verdict: pass
+  quote: '使うスライド: [''ch4-s1'']'
+- check: K05-09
+  item: F030
+  verdict: pass
+  quote: '使うスライド: [''ch4-s2'']'
+- check: K05-09
+  item: F031
+  verdict: fail
+  quote: '使うスライド: [''ch4-s2'', ''ch4-s3'', ''ch6-s4'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F032
+  verdict: pass
+  quote: '使うスライド: [''ch4-s4'']'
+- check: K05-09
+  item: F035
+  verdict: fail
+  quote: '使うスライド: [''ch4-s4'', ''ch4-s6'', ''ch6-s4'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F034
+  verdict: fail
+  quote: '使うスライド: [''ch4-s5'', ''ch4-s6'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F047
+  verdict: fail
+  quote: '使うスライド: [''ch4-s7'', ''ch4-s9'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F048
+  verdict: fail
+  quote: '使うスライド: [''ch4-s7'', ''ch4-s9'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F049
+  verdict: pass
+  quote: '使うスライド: [''ch4-s7'']'
+- check: K05-09
+  item: F056
+  verdict: fail
+  quote: '使うスライド: [''ch4-s8'', ''ch4-s9'', ''ch6-s5'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F057
+  verdict: fail
+  quote: '使うスライド: [''ch4-s8'', ''ch4-s9'', ''ch6-s5'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F059
+  verdict: fail
+  quote: '使うスライド: [''ch4-s10'', ''ch4-s12'', ''ch6-s5'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F061
+  verdict: fail
+  quote: '使うスライド: [''ch4-s10'', ''ch4-s12'', ''ch6-s5'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F062
+  verdict: pass
+  quote: '使うスライド: [''ch4-s10'']'
+- check: K05-09
+  item: F065
+  verdict: fail
+  quote: '使うスライド: [''ch4-s11'', ''ch4-s12'', ''ch6-s5'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F063
+  verdict: fail
+  quote: '使うスライド: [''ch4-s12'', ''ch6-s5'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F073
+  verdict: fail
+  quote: '使うスライド: [''ch5-s1'', ''ch5-s2'', ''ch6-s6'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F071
+  verdict: pass
+  quote: '使うスライド: [''ch5-s3'']'
+- check: K05-09
+  item: F072
+  verdict: pass
+  quote: '使うスライド: [''ch5-s3'']'
+- check: K05-09
+  item: F036
+  verdict: pass
+  quote: '使うスライド: [''ch5-s4'']'
