@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 243
+count: 246
 checks:
 
 # ---- 工程0
@@ -477,7 +477,7 @@ checks:
   target: "主張の骨子: `answer`、`summary`、主張"
   check: "`answer`、`summary`、各主張が、[文章の書き方](writing.md)の機械で測る検査と、[使う語彙](terms.md)の検査を通る。新しい語は、語彙表に登録されている"
   judge: machine
-  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19]
+  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
 
 - id: K02-26
   stage: 2
@@ -558,7 +558,7 @@ checks:
   target: "章構成: 章と節の題と要点"
   check: "章と節の題と要点が、[文章の書き方](writing.md)の機械で測る検査と、[使う語彙](terms.md)の検査を通る"
   judge: machine
-  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19]
+  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
 
 - id: K03-12
   stage: 3
@@ -730,7 +730,7 @@ checks:
   target: "ストーリーライン: 題と要点"
   check: "題と要点が、[文章の書き方](writing.md)の機械で測る検査と、[使う語彙](terms.md)の検査を通る。新しい語は、語彙表に登録されている"
   judge: machine
-  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19]
+  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
 
 - id: K04-16
   stage: 4
@@ -752,7 +752,8 @@ checks:
   group: "題と要点"
   target: "ストーリーライン: 要点どうし"
   check: "要点どうしが矛盾していない。同じ事実、同じ対象を扱う要点の組を機械が挙げ、検査セッションが確かめる"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が、同じ事実(`evidence`)か、語彙表の同じ語を扱う要点の組を挙げる。検査セッションは、挙げた組だけが矛盾していないかを見る"
 
 - id: K04-19
   stage: 4
@@ -1278,7 +1279,7 @@ checks:
   target: "スライド仕様: 読み手に見せる文"
   check: "[使う語彙](terms.md)の検査を通る"
   judge: machine
-  refers: [KX-17, KX-18, KX-19]
+  refers: [KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
 
 - id: K07-23
   stage: 7
@@ -1815,3 +1816,27 @@ checks:
   check: "表記の揺れ(長音の有無、送り仮名、全角と半角)を、正規化して語彙表と照合する"
   judge: machine
   defined_in: terms.md
+
+- id: KX-20
+  stage: [2, 3, 4, 7]
+  group: "文の機械の検査"
+  target: "読み手に見せる文"
+  check: "「公用文作成の考え方」(令和4年 文化審議会建議)の表記と用語の辞書に当たる語句がない"
+  judge: machine
+  defined_in: writing.md#公用文作成の考え方
+
+- id: KX-21
+  stage: [2, 3, 4, 7]
+  group: "文の機械の検査"
+  target: "読み手に見せる文"
+  check: "二重否定(「〜ないわけではない」など)がない"
+  judge: machine
+  defined_in: writing.md#公用文作成の考え方
+
+- id: KX-22
+  stage: [2, 3, 4, 7]
+  group: "文の機械の検査"
+  target: "読み手に見せる文"
+  check: "1文の中で、逆接の接続助詞「が」を2回以上使っていない"
+  judge: machine
+  defined_in: writing.md#公用文作成の考え方

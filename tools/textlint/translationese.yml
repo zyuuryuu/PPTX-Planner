@@ -1,0 +1,46 @@
+# 英語の直訳に由来する言い回しの辞書。検査 KX-08(LLMに多い語)。
+# 公用文の建議に例がない語は、この辞書で決めた。誤検出が見つかれば消す。
+version: 1
+rules:
+  - expected: "(欠かせない、〜に効く など。対象: 重要な役割を果たし)"
+    pattern: 重要な役割を果たし
+    prh: "[KX-08] 直訳調(play an important role)"
+  - expected: "(できるようにする。対象: を可能にする)"
+    pattern: を可能にする
+    prh: "[KX-08] 直訳調(enable)"
+  - expected: "(を中心に扱う。対象: に焦点を当て)"
+    pattern: に焦点を当て
+    prh: "[KX-08] 直訳調(focus on)"
+  - expected: "(必ず〜する。対象: を確実にする)"
+    pattern: を確実にする
+    prh: "[KX-08] 直訳調(ensure)"
+  - expected: "(必ず〜する。対象: ことを確実に)"
+    pattern: ことを確実に
+    prh: "[KX-08] 直訳調(ensure)"
+  - expected: "(消す。対象: であるところの)"
+    pattern: であるところの
+    prh: "[KX-08] 直訳調(関係代名詞)"
+  - expected: "(こと。対象: という事実)"
+    pattern: という事実
+    prh: "[KX-08] 直訳調(the fact that)"
+  - expected: "(〜とよい。対象: ことをお勧めします)"
+    pattern: ことをお勧めします
+    prh: "[KX-08] 直訳調(we recommend)"
+  - expected: "(注意: 、または消す。対象: ことに注意してください)"
+    pattern: ことに注意してください
+    prh: "[KX-08] 直訳調(note that)"
+  - expected: "(途切れなく。対象: シームレス)"
+    pattern: シームレス
+    prh: "[KX-08] 直訳調の外来語"
+  - expected: "(壊れにくい、頑健な。対象: 堅牢な)"
+    pattern: 堅牢な
+    prh: "[KX-08] 直訳調(robust)"
+  - expected: "(壊れにくい、頑健な。対象: ロバストな)"
+    pattern: ロバストな
+    prh: "[KX-08] 直訳調(robust)"
+  - expected: "(解決策。対象: ソリューション)"
+    pattern: ソリューション
+    prh: "[KX-08] 直訳調の外来語"
+  - expected: "(示唆、気づき。対象: インサイト)"
+    pattern: インサイト
+    prh: "[KX-08] 直訳調の外来語"
