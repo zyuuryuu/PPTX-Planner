@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 243
+count: 246
 checks:
 
 # ---- 工程0
@@ -1808,3 +1808,27 @@ checks:
   check: "表記の揺れ(長音の有無、送り仮名、全角と半角)を、正規化して語彙表と照合する"
   judge: machine
   defined_in: terms.md
+
+- id: KX-20
+  stage: [2, 3, 4, 7]
+  group: "文の機械の検査"
+  target: "読み手に見せる文"
+  check: "「公用文作成の考え方」(令和4年 文化審議会建議)の表記と用語の辞書に当たる語句がない"
+  judge: machine
+  defined_in: writing.md#公用文作成の考え方
+
+- id: KX-21
+  stage: [2, 3, 4, 7]
+  group: "文の機械の検査"
+  target: "読み手に見せる文"
+  check: "二重否定(「〜ないわけではない」など)がない"
+  judge: machine
+  defined_in: writing.md#公用文作成の考え方
+
+- id: KX-22
+  stage: [2, 3, 4, 7]
+  group: "文の機械の検査"
+  target: "読み手に見せる文"
+  check: "1文の中で、逆接の接続助詞「が」を2回以上使っていない"
+  judge: machine
+  defined_in: writing.md#公用文作成の考え方

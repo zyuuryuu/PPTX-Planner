@@ -768,6 +768,69 @@ cases:
   - file: 04-storyline.yaml
     old: 'title: 増えた問い合わせの内訳'
     new: 'title: 増えた問合せの内訳'
+- check: KX-03
+  how: 「名詞+の」を3回続ける
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 窓口の代表番号の着信の応答率は、2024年度の81%から19ポイント下がった'
+- check: KX-05
+  how: 回りくどい言い方を足す
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、2024年度の81%から19ポイント下がったということになる'
+- check: KX-06
+  how: 飾りを足す
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、2024年度の81%から19ポイントも非常に下がった'
+- check: KX-07
+  how: 書き出しの決まり文句を足す
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 要するに、応答率は、2024年度の81%から19ポイント下がった'
+- check: KX-08
+  how: 直訳調の言い回しを足す
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率に焦点を当てると、2024年度の81%から19ポイント下がった'
+- check: KX-12
+  how: 1つの要点だけ、です・ます調にする
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、2024年度の81%から19ポイント下がりました'
+- check: KX-20
+  how: 曖昧な時期の言葉を使う
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、しばしば2024年度の81%から19ポイント下がった'
+- check: KX-21
+  how: 二重否定にする
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、2024年度の81%から下がらないわけではない'
+- check: KX-22
+  how: 逆接の「が」を2回使う
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は下がったが、着信は増えたが、担当者は8人のままである'
 format:
 - name: YAMLが壊れている
   stage: 4

@@ -29,6 +29,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import unicodedata
 from fractions import Fraction
 from html.parser import HTMLParser
@@ -933,15 +934,9 @@ TODO = {
     "K09-11": (R_FORMAT, "検査の報告 09-report.md の書式がない"),
     "K09-12": (R_FORMAT, "集計の記録 metrics.yaml の書式がない"),
     "KX-01": (R_VALUE, "項目の種類ごとの字数の上限の値と、置く項目の名前が未確定"),
-    "KX-03": (R_MORPH, "助詞の見分けが要る。連続の数え方と上限も未確定"),
-    "KX-05": (R_VALUE, "冗長な言い回しの辞書がない"),
-    "KX-06": (R_VALUE, "中身のない形容と強調の辞書がない"),
-    "KX-07": (R_VALUE, "書き出しの決まり文句の辞書がない。条件の文の例は「など」で終わる"),
-    "KX-08": (R_VALUE, "LLMに多い語の辞書がない"),
     "KX-09": (R_VALUE, "ぼかしを数える範囲と、上限の値が未確定"),
     "KX-10": (R_VALUE, "割合を測る範囲と、上限の値が未確定"),
     "KX-11": (R_MORPH, "語の切り分けが要る。近い位置の範囲と上限も未確定"),
-    "KX-12": (R_MORPH, "である調の文末(動詞の終止形など)の見分けが要る"),
 }
 
 
@@ -2588,7 +2583,132 @@ def kx_vocabulary(d, r, texts):
         r.of("KX-19", t.artifact).judge(not var, t.where, t.value, "語彙表の語と表記が違う語がある: " + "、".join(var))
 
 
-KX_FUNCTIONS = (kx_measure, kx_title_point, kx_notation, kx_vocabulary)
+# textlint の規則と、検査のIDの対応。辞書(prh)の指摘は、辞書の prh の欄の先頭の [KX-xx] で振り分ける
+TEXTLINT_RULES = {
+    "no-doubled-joshi": "KX-03",
+    "ja-no-redundant-expression": "KX-05",
+    "ja-hiragana-keishikimeishi": "KX-20",
+    "ja-hiragana-hojodoushi": "KX-20",
+    "ja-hiragana-fukushi": "KX-20",
+    "no-double-negative-ja": "KX-21",
+    "no-doubled-conjunctive-particle-ga": "KX-22",
+}
+TEXTLINT_IDS = ("KX-03", "KX-05", "KX-06", "KX-07", "KX-08", "KX-12", "KX-20", "KX-21", "KX-22")
+PRH_ID_RE = re.compile(r"\[(KX-\d\d)\]")
+NO_CHAIN_RE = re.compile(rf"(?:[{KANJI}ァ-ヴーA-Za-z0-9]+の)+[{KANJI}ァ-ヴーA-Za-z0-9]+")
+
+
+def textlint_messages(texts):
+    """文を成果物ごとに1つのファイルにまとめて textlint に渡し、(文ごとの指摘, 実行できない理由)を返す。
+
+    文ごとの指摘は、id(文) から [(検査のID, 指摘の文)] への対応である。文と文の間に空の行を置き、行の番号で文に戻す。
+    """
+    root = Path(__file__).resolve().parent.parent
+    exe = root / "node_modules" / ".bin" / "textlint"
+    if not exe.exists():
+        return None, "textlint がない。リポジトリの最上位で npm ci を実行する"
+    found = {id(t): [] for t in texts}
+    groups = {}
+    for t in texts:
+        groups.setdefault(t.artifact, []).append(t)
+    with tempfile.TemporaryDirectory() as tmp:
+        spans = {}
+        for n, items in enumerate(groups.values()):
+            lines, rows = [], []
+            for t in items:
+                start = len(lines) + 1
+                lines.extend(strip_refs(t.value).replace("\r", "").split("\n"))
+                rows.append((start, len(lines), t))
+                lines.append("")
+            path = Path(tmp) / f"{n}.txt"
+            path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            spans[str(path.resolve())] = rows
+        if not spans:
+            return found, None
+        proc = subprocess.run([str(exe), "--format", "json", "--config", str(root / ".textlintrc.json"), *spans],
+                              cwd=root, capture_output=True, text=True)
+        try:
+            results = json.loads(proc.stdout)
+        except json.JSONDecodeError:
+            return None, "textlint を実行できない: " + (proc.stderr.strip().splitlines() or ["理由が出ていない"])[0]
+    for result in results:
+        rows = spans.get(str(Path(result["filePath"]).resolve()), [])
+        for m in result.get("messages", []):
+            text = " ".join(m.get("message", "").split())
+            if m.get("ruleId") == "prh":
+                hit = PRH_ID_RE.search(text)
+                cid = hit.group(1) if hit else None
+            else:
+                cid = TEXTLINT_RULES.get(m.get("ruleId"))
+            for start, end, t in rows:
+                if cid and start <= m.get("line", 0) <= end:
+                    found[id(t)].append((cid, text))
+    return found, None
+
+
+DESUMASU_RE = re.compile(r"(?:です|ます|でした|ました|ません|でしょう|ましょう|ください)$")
+JOTAI_RE = re.compile(r"(?:である|であった|であろう|だ|だった|だろう|ない|なかった|[うくすつぬふむゆるたい])$")
+STYLE_KINDS = ("point", "claim", "summary", "text", "notes")
+
+
+def sentence_styles(texts):
+    """成果物ごとに文末を数え、少ない方の文体の文を、id(文) から理由への対応で返す。"""
+    out, groups = {}, {}
+    for t in texts:
+        if t.kind not in STYLE_KINDS:
+            continue
+        for s in sentences(strip_refs(t.value)):
+            s = s.strip().rstrip("」）)")
+            style = "です・ます調" if DESUMASU_RE.search(s) else "常体" if JOTAI_RE.search(s) else None
+            if style:
+                groups.setdefault(t.artifact, []).append((t, style, s))
+    for rows in groups.values():
+        count = {"です・ます調": 0, "常体": 0}
+        for _, style, _ in rows:
+            count[style] += 1
+        if not all(count.values()):
+            continue
+        minor = "です・ます調" if count["です・ます調"] <= count["常体"] else "常体"
+        for t, style, s in rows:
+            if style == minor:
+                out.setdefault(id(t), []).append(
+                    f"文末が{style}である(「{s[-12:]}」)。この成果物は、です・ます調が{count['です・ます調']}文、常体が{count['常体']}文で混在している")
+    return out
+
+
+@check(*TEXTLINT_IDS, partial={
+    "KX-03": "同じ助詞の重なりは textlint の no-doubled-joshi で見る(連体化の「の」と、並立の「も」「や」は除く)。「の」の連続は、「名詞+の」が続く数を limits.max_no_chain と比べる(項目の名前は道具が決めた)",
+    "KX-05": "辞書は tools/textlint/redundant.yml と、textlint-rule-ja-no-redundant-expression が持つもの",
+    "KX-06": "辞書は tools/textlint/decoration.yml",
+    "KX-07": "辞書は tools/textlint/openers.yml",
+    "KX-08": "辞書は tools/textlint/translationese.yml(英語の直訳に由来する言い回し)",
+    "KX-12": "成果物ごとに、要点、主張、要約、説明、ノートの文末を、です・ます調と、常体(である調と、動詞と形容詞の終止形)に分け、少ない方を挙げる。体言止めは数えない",
+    "KX-20": "辞書は tools/textlint/kobun.yml。形式名詞、補助動詞、副詞の仮名書きは textlint の規則で見る。常用漢字表にない字は見ない"})
+def kx_textlint(d, r, texts):
+    found, error = textlint_messages(texts)
+    chain = d.limit("max_no_chain")
+    styles = sentence_styles(texts)
+    for t in texts:
+        hits = found.get(id(t), []) if found is not None else []
+        for cid in TEXTLINT_IDS:
+            R = r.of(cid, t.artifact)
+            if error:
+                R.ng(t.where, t.value, error)
+                continue
+            problems = [m for c, m in hits if c == cid]
+            if cid == "KX-12":
+                problems += styles.get(id(t), [])
+            if cid == "KX-03":
+                if chain is None:
+                    R.ng(t.where, t.value, "資料の表現規約に、「の」の連続の上限(limits.max_no_chain)がない")
+                    continue
+                for run in NO_CHAIN_RE.findall(strip_refs(t.value)):
+                    if run.count("の") > chain:
+                        problems.append(f"「の」が{run.count('の')}回続く(「{run}」)。上限は{chain}回")
+            R.judge(not problems, t.where, t.value, "。".join(problems))
+
+
+KX_FUNCTIONS = (kx_measure, kx_title_point, kx_notation, kx_vocabulary, kx_textlint)
 KX_STAGES = (2, 3, 4, 7)
 KX_NEEDS = {2: [CLAIMS], 3: [CHAPTERS], 4: [STORY], 7: [STORY]}
 
