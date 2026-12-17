@@ -125,3 +125,21 @@ calls:
   seconds: 177
   note: stance+終了判断。check 2回(5→3)
   at: 15:25Z
+- stage: 1
+  task: inspect-sources
+  role: inspector
+  kind: agent
+  tokens: 143523
+  tool_uses: 18
+  seconds: 178
+  note: 72件。不合格9(K01-08 5、K01-10 4)、指摘5
+  at: 15:29Z
+- stage: 1
+  task: decide-exploration-limits
+  role: requester
+  kind: agent
+  tokens: 53957
+  tool_uses: 4
+  seconds: 8
+  note: null
+  at: 15:29Z
