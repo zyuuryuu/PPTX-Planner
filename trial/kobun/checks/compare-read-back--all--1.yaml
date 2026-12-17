@@ -1,0 +1,143 @@
+# 検査 compare-read-back(全ての章を1回で)。どちらが正しいかは決めない。observations は合否にしない指摘
+task: compare-read-back
+target: 07-slides/(ch1〜ch6、appendix の30枚)と 01-sources.yaml。比べる相手は work/answers/read-back-slides-all.yaml
+commit: sha256:8133d2538d26(gitなし。07-slides/ の全ファイルの連結ではなく、ファイル名順の連結)
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-15
+  item: ch1-s2
+  verdict: pass
+  quote: '研修の到達目標(sources: なし)'
+- check: K07-15
+  item: ch2-s1
+  verdict: pass
+  quote: '建議が対象とする文書 / 建議は、府省庁が作る文書の留意点を、政府内で活用されることを目指してまとめたものである(sources: F008, F009)'
+- check: K07-15
+  item: ch2-s2
+  verdict: fail
+  quote: 要点「建議は、民間の組織を、府省庁の文書を書き直して活用する側として挙げるだけである」
+  reason: '書き直しは第2文で、建議が民間の組織を挙げるのは書き直して活用する側としてだけだと読む。F012 は解説が、国が示す公用文が地方公共団体や民間の組織等に書き直されることが多いと述べるだけで、建議の挙げ方が「だけ」とは述べない。主体が解説から建議に変わり、地方公共団体も落ちている。sources: F012'
+- check: K07-15
+  item: ch2-s4
+  verdict: fail
+  quote: sub「結論を理由や詳細より前に示す」「一文を短くする」(not_copied で「早めに」「留意する」を写さない)
+  reason: '書き直しは「結論を理由や詳細より前に示す」「一文を短くする」と、限定なしの決まりとして読む。F030 は「早めに」、F032 は「留意する」の限定を持つ。本体が決まりの中身を述べているのに、書き直しの意味に両方ともない。sources: F030, F032'
+- check: K07-15
+  item: ch2-s3
+  verdict: pass
+  quote: '書き始める前の整理(sources: F017, F019)'
+- check: K07-15
+  item: ch3-s1
+  verdict: fail
+  quote: 項目「遠回しな書き方を避け、結論を明確に示す」
+  reason: '書き直しは「結論を明確に示す」と読む。F001 の項目は「主旨を明確に示す」であり、結論と主旨は同じではない。sources: F001'
+- check: K07-15
+  item: ch3-s2
+  verdict: fail
+  quote: text「一度で分かるかを判断する数値や手順はない」
+  reason: '書き直しは「建議は、一度で分かるかどうかの基準を示さず…判断する数値や手順はない」と読む。F001 と F005 は、基準や数値や手順がないことを述べない。事実が述べないことを述べている。sources: F001, F005'
+- check: K07-15
+  item: ch4-s1
+  verdict: pass
+  quote: '標題の書き方 / 標題には、主題と、報告や提案などの文書の性格を示す(sources: F021, F024)'
+- check: K07-15
+  item: ch4-s2
+  verdict: pass
+  quote: '結論の位置 / 結論はできれば最初の段落で示し、理由や詳細を後に続ける(sources: F030, F031)'
+- check: K07-15
+  item: ch4-s3
+  verdict: pass
+  quote: '文書の組み立ての直す前と後 / 直した例では、読み手が最初の段落で結論を読み取れる(sources: F031)'
+- check: K07-15
+  item: ch4-s4
+  verdict: pass
+  quote: '一文の長さと論点の数 / 一文を短くし、一文で扱う論点はできるだけ一つにする(sources: F032, F035)'
+- check: K07-15
+  item: ch4-s5
+  verdict: pass
+  quote: '長い文の区切り方 / 長い文は、句点や接続詞を使って複数の文に区切る(sources: F034)'
+- check: K07-15
+  item: ch4-s6
+  verdict: pass
+  quote: '文の直す前と後 / 直した例は、論点ごとに文を区切ったため、読み取りやすい(sources: F035)'
+- check: K07-15
+  item: ch4-s7
+  verdict: pass
+  quote: '専門用語の扱い方 / 専門用語は、言い換えるか、説明を付けるか、工夫してそのまま使う(sources: F047, F048, F049)'
+- check: K07-15
+  item: ch4-s8
+  verdict: pass
+  quote: '略語の扱い方 / 略語は、元になった用語を示してから使い、必要に応じて説明を添える(sources: F056, F057)'
+- check: K07-15
+  item: ch4-s9
+  verdict: pass
+  quote: '用語の直す前と後 / 直した例では、専門用語と略語が読み手に通じる(sources: F001)'
+- check: K07-15
+  item: ch4-s10
+  verdict: pass
+  quote: '数字の書き方 / 横書きでは算用数字を使い、大きな数は三桁ごとにコンマで区切る(sources: F059, F061)'
+- check: K07-15
+  item: ch4-s11
+  verdict: pass
+  quote: '括弧の使い方 / 括弧は、（）と「」を用いることを基本とする(sources: F065)'
+- check: K07-15
+  item: ch4-s12
+  verdict: pass
+  quote: '表記の直す前と後 / 直した例では、数字と括弧の書き方が一つにそろっている(sources: F061)'
+- check: K07-15
+  item: ch5-s1
+  verdict: pass
+  quote: '3つのつまずきがある社内文書の例(sources: F073)'
+- check: K07-15
+  item: ch5-s2
+  verdict: pass
+  quote: '講師の経験で多いつまずき(sources: F073)'
+- check: K07-15
+  item: ch5-s3
+  verdict: fail
+  quote: 要点「建議は、言い換えた後も元の内容や意味を損なっていないかを十分に点検するよう求める」
+  reason: '書き直しは「建議は…点検を求める」と読む。F071 と F072 は解説の記述で、建議の記述ではない。主体が違う。sources: F071, F072'
+- check: K07-15
+  item: ch5-s4
+  verdict: fail
+  quote: 要点「文を区切るときの注意は、建議の例が「このうち、」を補っていることから読み取れるだけである」
+  reason: '書き直しは「建議の例」「注意として明示されてはいない」と読む。F036 は解説の例で、建議が注意を明示しないことは述べない。主体が違い、明示しないという事実の裏付けもない。sources: F036'
+- check: K07-15
+  item: ch6-s1
+  verdict: pass
+  quote: '演習の進め方(sources: なし)'
+- check: K07-15
+  item: ch6-s2
+  verdict: pass
+  quote: '演習で直す社内文書(sources: なし)'
+- check: K07-15
+  item: ch6-s3
+  verdict: pass
+  quote: '解答例の直す前と後(sources: なし)'
+- check: K07-15
+  item: ch6-s4
+  verdict: fail
+  quote: 列見出し「当てはめた建議の決まり」と、結論の位置、長い一文の行
+  reason: '書き直しは、全ての行を建議の決まりとして読む。結論の位置の行(F031)と長い一文の行(F035)の事実は、解説の記述である。主体が違う。sources: F021, F031, F035'
+- check: K07-15
+  item: ch6-s5
+  verdict: fail
+  quote: 列見出し「当てはめた建議の決まり」の行「金額は半角数字にし、大きな数は三桁ごとにコンマで区切る」
+  reason: '書き直しは、金額を半角数字にする決まりも建議の決まりとして読む。F063(金額は半角数字)は解説の記述で、建議の記述は F059 のコンマだけである。主体が違う。sources: F059, F063'
+- check: K07-15
+  item: ch6-s6
+  verdict: pass
+  quote: '送る前に毎回見るところ(sources: F073)'
+- check: K07-15
+  item: ap-s1
+  verdict: fail
+  quote: 要点「建議は見る順序を示さない」と chain[0]「建議が示す順序は…削ることだけ」
+  reason: '書き直しは「建議が示す順序は…だけである」「建議は見る順序を示さず」と読む。F020 は解説が、分量を決めてから書き始めること、必要性の低い情報を分量を調整する段階で削ることを述べるだけで、建議が見る順序を示さないことも、順序がこれだけであることも述べない。主体も解説であり、「必要性の低い」は「要らない」に変わっている。sources: F020'
+observations:
+- 'ch2-s3: F017(整理する)は解説、F019(分量の限度)は建議の事実。書き直しは両方を「建議は求める」と読む。スライドの文に主体はなく、判定は合格にした'
+- 'ch4-s9: 出典は F001(専門用語や外来語)だけで、例の略語(HD)を扱う事実は ch4-s8 の F056 にある。合否にしない'
+- 'ch4-s12: 出典は F061 だけで、例のコンマと括弧の直しは F059、F065 の内容に当たる。合否にしない'
+- 'ch5-s2: 書き直しの「講師が例に同意した」は F073 にない(F074 の内容で、節の限定に由来)。限定を足したもので、合格にした'
+- ch1-s2、ch6-s1、ch6-s2、ch6-s3 は sources が空で、比べる事実がない。書き直しは各スライドの文を写すだけで、合格にした
+- 書き直しの対象のうち marks(02)、ch2-summary(10)、ch4-summary(27)、ch5-summary(33)、ch6-1-summary(40)、ch6-summary(42) は 07-slides/ にないスライドで、今回は比べていない
