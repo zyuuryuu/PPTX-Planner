@@ -1,0 +1,1924 @@
+# checks/check-chapter-machine--ch2--1.yaml
+task: check-chapter-machine
+target: 07-slides/ch2.yaml
+commit: 3ea136e
+round: 1
+results:
+- check: K07-02
+  item: ch2-s1
+  verdict: pass
+  quote: 'title: 先に見る三つの箇所'
+- check: K07-03
+  item: ch2-s1
+  verdict: pass
+  quote: 'body.type: tree、対応表の型: tree'
+- check: K07-04
+  item: ch2-s1
+  verdict: pass
+  quote: 'sources: [''F001'', ''F007'', ''F008'', ''F014'', ''F023'', ''F025'', ''F030'', ''F038'']'
+- check: K07-05
+  item: ch2-s1
+  verdict: fail
+  quote: 'sources: [''F001'', ''F007'', ''F008'', ''F014'', ''F023'', ''F025'', ''F030'', ''F038'']、中身での参照: 0か所'
+  reason: 中身(body)と説明(text)が、結論を否定する事実 F038 を参照していない
+- check: K07-07
+  item: ch2-s1
+  verdict: pass
+  quote: 'body.type: tree、highlight: 建議の決まりが及ぶ箇所'
+- check: K07-08
+  item: ch2-s1
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-34
+  item: ch2-s1
+  verdict: pass
+  quote: 'body.type: tree'
+- check: K07-02
+  item: ch2-s2
+  verdict: pass
+  quote: 'title: 文書全体でそろえる選べる点'
+- check: K07-03
+  item: ch2-s2
+  verdict: pass
+  quote: 'body.type: tree、対応表の型: tree'
+- check: K07-04
+  item: ch2-s2
+  verdict: pass
+  quote: 'sources: [''F005'', ''F018'', ''F019'', ''F041'', ''F043'', ''T003'', ''T004'']'
+- check: K07-05
+  item: ch2-s2
+  verdict: fail
+  quote: 'sources: [''F005'', ''F018'', ''F019'', ''F041'', ''F043'', ''T003'', ''T004'']、中身での参照: 0か所'
+  reason: 中身(body)と説明(text)が、結論を否定する事実 F018 を参照していない
+- check: K07-07
+  item: ch2-s2
+  verdict: pass
+  quote: 'body.type: tree、highlight: 社内の取り決めに合わせる'
+- check: K07-08
+  item: ch2-s2
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-34
+  item: ch2-s2
+  verdict: pass
+  quote: 'body.type: tree'
+- check: K07-06
+  verdict: pass
+  quote: 対象がない
+- check: K07-12
+  verdict: pass
+  quote: 対象がない
+- check: K07-16
+  verdict: pass
+  quote: 対象がない
+- check: K07-38
+  verdict: pass
+  quote: 対象がない
+- check: K07-10
+  verdict: fail
+  quote: --base の指定がない
+  reason: 比べる元の版がない。--base に、章のブランチを分けた元のブランチを指定する
+- check: K07-43
+  item: ch2-s2 verbatim[0]
+  verdict: pass
+  quote: 'F018: 読点には「、」…を原則とするが、横書きでは事情に応じて「，」…を用いることもで…'
+- check: K07-44
+  item: ch2-s1
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-44
+  item: ch2-s2
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-45
+  verdict: pass
+  quote: 対象がない
+- check: K07-46
+  verdict: pass
+  quote: 対象がない
+- check: K07-11
+  item: ch2-s1
+  verdict: pass
+  quote: 'text: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符…'
+- check: K07-24
+  item: ch2-s1
+  verdict: pass
+  quote: '参照: [''{ch2-s2}'', ''{ch3-s4}'']'
+- check: K07-11
+  item: ch2-s2
+  verdict: pass
+  quote: 'text: 読点には「、」…を原則とするが、横書きでは事情に応じて「，」…を用いることもで…'
+- check: K07-24
+  item: ch2-s2
+  verdict: pass
+  quote: '参照: なし'
+- check: K07-18
+  verdict: pass
+  quote: 対象がない
+- check: K07-29
+  item: T-kimari
+  verdict: pass
+  quote: '決まり: defined_in: ch2-s1「決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符…」'
+- check: K07-29
+  item: T-erabeten
+  verdict: pass
+  quote: '選べる点: defined_in: ch2-s2「文書全体でそろえる選べる点」'
+- check: K07-29
+  item: T-torikime
+  verdict: pass
+  quote: '社内の取り決め: defined_in: ch2-s2「社内の取り決めに合わせる」'
+- check: K07-29
+  item: T-kasho
+  verdict: pass
+  quote: '箇所: defined_in: ch2-s1「先に見る三つの箇所」'
+- check: K07-29
+  item: T-kazu
+  verdict: pass
+  quote: '数: defined_in: ch2-s1「算用数字で書く」'
+- check: K07-14
+  item: ch2-s1
+  verdict: pass
+  quote: '根拠の限定 16件: 写した 4件、not_copied 12件(場合がある、縦書きされた漢数字を横書きで引用する場合、元の表記を示すために漢数字を用いる場合もある、括弧の中で文が終わる場合、文末に括弧がある場合、部分的な注釈、標題、用い…'
+- check: K07-14
+  item: ch2-s2
+  verdict: pass
+  quote: '根拠の限定 13件: 写した 7件、not_copied 6件(両者が混在しないよう留意、政府全体で又は府省庁等ごとに、望まれる(推奨)、広く一般に向けた解説や広報など、公用文表記の原則とは異なる表記を用いる場合、社内の文書)'
+- check: KX-02
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-04
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-02
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-04
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-02
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-04
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-02
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-04
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-02
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-04
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-02
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-04
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-02
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-04
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-02
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-04
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-02
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-04
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-02
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-04
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-02
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-04
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-02
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-04
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-02
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-04
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-02
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-04
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-02
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-04
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-02
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-04
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-02
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-04
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-02
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-04
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-02
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-04
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-02
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-04
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-02
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-04
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-02
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-04
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-02
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-04
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-02
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-04
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-02
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-04
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-02
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-04
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-01
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-01
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-01
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-01
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-01
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-01
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-01
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-01
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-01
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-01
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-01
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-01
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-01
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-01
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-01
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-01
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-01
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-01
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-01
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-01
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-01
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-01
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-01
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-01
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-11
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-11
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-11
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-11
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-11
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-11
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-11
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-11
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-11
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-11
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-11
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-11
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-11
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-11
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-11
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-11
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-11
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-11
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-11
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-11
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-11
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-11
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-11
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-11
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-11
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-11
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-13
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-13
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-14
+  verdict: pass
+  quote: 対象がない
+- check: KX-15
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-16
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-15
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-16
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-15
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-16
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-15
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-16
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-15
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-16
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-15
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-16
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-15
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-16
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-15
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-16
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-15
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-16
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-15
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-16
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-15
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-16
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-15
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-16
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-15
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-16
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-15
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-16
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-15
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-16
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-15
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-16
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-15
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-16
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-15
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-16
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-15
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-16
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-15
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-16
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-15
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-16
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-15
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-16
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-15
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-16
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-15
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-16
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-15
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-16
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-15
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-16
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-17
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-18
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-19
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-18
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-19
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-18
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-19
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-18
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-19
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-18
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-19
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-18
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-19
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-18
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-19
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-18
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-19
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-18
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-19
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-18
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-19
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-18
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-19
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-18
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-19
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-18
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-19
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-17
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-18
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-19
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-18
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-19
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-18
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-19
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-18
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-19
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-18
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-19
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-18
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-19
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-18
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-19
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-18
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-19
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-18
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-19
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-18
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-19
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-18
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-19
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-18
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-19
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-18
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-19
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-03
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-05
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-06
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-07
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-08
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-12
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-20
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-21
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-22
+  item: ch2-s1 title
+  verdict: pass
+  quote: 先に見る三つの箇所
+- check: KX-03
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-05
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-06
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-07
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-08
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-12
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-20
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-21
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-22
+  item: ch2-s1 text
+  verdict: pass
+  quote: 決まりは建議が一つの書き方に定めたもので、「：」「―」「‐」「～」「…」等の符号には決まりがなく、この研修では扱わない
+- check: KX-03
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-05
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-06
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-07
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-08
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-12
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-20
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-21
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-22
+  item: ch2-s1 notes
+  verdict: pass
+  quote: 決まりは、建議が一つの書き方に定めているものである。 送る前の見直しでは、まずこの三つの箇所を見る。 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。 横書きの通知や報告では、日付と時刻は算用数字で書く。 ここでの数…
+- check: KX-03
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-05
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-06
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-07
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-08
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-12
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-20
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-21
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-22
+  item: ch2-s1 body.data.root
+  verdict: pass
+  quote: 建議の決まりが及ぶ箇所
+- check: KX-03
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-05
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-06
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-07
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-08
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-12
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-20
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-21
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-22
+  item: ch2-s1 body.data.levels[0]
+  verdict: pass
+  quote: 箇所
+- check: KX-03
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-05
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-06
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-07
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-08
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-12
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-20
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-21
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-22
+  item: ch2-s1 body.data.levels[1]
+  verdict: pass
+  quote: 決まり
+- check: KX-03
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-05
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-06
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-07
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-08
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-12
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-20
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-21
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-22
+  item: ch2-s1 body.data.children[0].name
+  verdict: pass
+  quote: 日付と時刻
+- check: KX-03
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-05
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-06
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-07
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-08
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-12
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-20
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-21
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-22
+  item: ch2-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-03
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-05
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-06
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-07
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-08
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-12
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-20
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-21
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-22
+  item: ch2-s1 body.data.children[1].name
+  verdict: pass
+  quote: 数（日付と時刻を除く）
+- check: KX-03
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-05
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-06
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-07
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-08
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-12
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-20
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-21
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-22
+  item: ch2-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 算用数字、データや金額は半角
+- check: KX-03
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-05
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-06
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-07
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-08
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-12
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-20
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-21
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-22
+  item: ch2-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 概数は漢数字、縦書きの引用は算用数字
+- check: KX-03
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-05
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-06
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-07
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-08
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-12
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-20
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-21
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-22
+  item: ch2-s1 body.data.children[2].name
+  verdict: pass
+  quote: 括弧
+- check: KX-03
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-05
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-06
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-07
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-08
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-12
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-20
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-21
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-22
+  item: ch2-s1 body.data.children[2].children[0]
+  verdict: pass
+  quote: 括弧内と文末の注釈で句点を打つ位置
+- check: KX-03
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-05
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-06
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-07
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-08
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-12
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-20
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-21
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-22
+  item: ch2-s2 title
+  verdict: pass
+  quote: 文書全体でそろえる選べる点
+- check: KX-03
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-05
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-06
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-07
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-08
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-12
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-20
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-21
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-22
+  item: ch2-s2 notes
+  verdict: pass
+  quote: 三つの箇所を見た後に、選べる点を見る。 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。 社内の取り決めは、選べる点のそれぞれについて、社内で一つに決めた書き方である。 数字の全角と半角や、読点の「、」と「，」が選べ…
+- check: KX-03
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-05
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-06
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-07
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-08
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-12
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-20
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-21
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-22
+  item: ch2-s2 body.data.root
+  verdict: pass
+  quote: 社内の取り決めに合わせる
+- check: KX-03
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-05
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-06
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-07
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-08
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-12
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-20
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-21
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-22
+  item: ch2-s2 body.data.levels[0]
+  verdict: pass
+  quote: そろえる範囲
+- check: KX-03
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-05
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-06
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-07
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-08
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-12
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-20
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-21
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-22
+  item: ch2-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-03
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-05
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-06
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-07
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-08
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-12
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-20
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-21
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-22
+  item: ch2-s2 body.data.children[0].name
+  verdict: pass
+  quote: 文書内で統一（建議）
+- check: KX-03
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-05
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-06
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-07
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-08
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-12
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-20
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-21
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-22
+  item: ch2-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角
+- check: KX-03
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-05
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-06
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-07
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-08
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-12
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-20
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-21
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-22
+  item: ch2-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: 読点の「、」と「，」
+- check: KX-03
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-05
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-06
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-07
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-08
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-12
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-20
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-21
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-22
+  item: ch2-s2 body.data.children[1].name
+  verdict: pass
+  quote: 社内で選んだ書き方
+- check: KX-03
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-05
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-06
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-07
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-08
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-12
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-20
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-21
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-22
+  item: ch2-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-03
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-05
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-06
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-07
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-08
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-12
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-20
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-21
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-22
+  item: ch2-s2 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-03
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-05
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-06
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-07
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-08
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-12
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-20
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-21
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-22
+  item: ch2-s2 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打つ
+- check: KX-03
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-05
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-06
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-07
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-08
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-12
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-20
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-21
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない
+- check: KX-22
+  item: ch2-s2 body.data.children[1].children[3]
+  verdict: pass
+  quote: 標題に括弧は使わない

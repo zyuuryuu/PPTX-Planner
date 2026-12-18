@@ -1,0 +1,1164 @@
+# checks/check-chapter-machine--ch4--1.yaml
+task: check-chapter-machine
+target: 07-slides/ch4.yaml
+commit: 3ea136e
+round: 1
+results:
+- check: K07-02
+  item: ch4-s1
+  verdict: pass
+  quote: 'title: 混在とコンマの位置'
+- check: K07-03
+  item: ch4-s1
+  verdict: pass
+  quote: 'body.type: plain-list、対応表の型: plain-list'
+- check: K07-04
+  item: ch4-s1
+  verdict: pass
+  quote: 'sources: [''F004'', ''F006'', ''F007'']'
+- check: K07-08
+  item: ch4-s1
+  verdict: pass
+  quote: highlight の指定 0か所
+- check: K07-34
+  item: ch4-s1
+  verdict: pass
+  quote: 'body.type: plain-list'
+- check: K07-02
+  item: ch4-s2
+  verdict: pass
+  quote: 'title: これまでの文書でのばらつき'
+- check: K07-03
+  item: ch4-s2
+  verdict: pass
+  quote: 'body.type: plain-list、対応表の型: plain-list'
+- check: K07-04
+  item: ch4-s2
+  verdict: pass
+  quote: 'sources: [''T001'', ''T002'']'
+- check: K07-08
+  item: ch4-s2
+  verdict: pass
+  quote: highlight の指定 0か所
+- check: K07-34
+  item: ch4-s2
+  verdict: pass
+  quote: 'body.type: plain-list'
+- check: K07-05
+  verdict: pass
+  quote: 対象がない
+- check: K07-06
+  verdict: pass
+  quote: 対象がない
+- check: K07-07
+  verdict: pass
+  quote: 対象がない
+- check: K07-12
+  verdict: pass
+  quote: 対象がない
+- check: K07-16
+  verdict: pass
+  quote: 対象がない
+- check: K07-38
+  verdict: pass
+  quote: 対象がない
+- check: K07-10
+  verdict: fail
+  quote: --base の指定がない
+  reason: 比べる元の版がない。--base に、章のブランチを分けた元のブランチを指定する
+- check: K07-43
+  item: ch4-s1 verbatim[0]
+  verdict: pass
+  quote: '例文: 架空の例の直す前は「令和８年12月１８日」で、年と日の数字が全角、月の数字が半角'
+- check: K07-43
+  item: ch4-s1 verbatim[1]
+  verdict: pass
+  quote: '例文: 直した後は「令和8年12月18日」で、全て半角'
+- check: K07-43
+  item: ch4-s1 verbatim[2]
+  verdict: pass
+  quote: 'F004: １億 2,644 万 3,000 人'
+- check: K07-43
+  item: ch4-s2 verbatim[0]
+  verdict: pass
+  quote: '例文: 架空の例の直す前は「20人ほど」'
+- check: K07-43
+  item: ch4-s2 verbatim[1]
+  verdict: pass
+  quote: '例文: 直した後は「二十人ほど」'
+- check: K07-44
+  item: ch4-s1
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-44
+  item: ch4-s2
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-45
+  verdict: pass
+  quote: 対象がない
+- check: K07-46
+  verdict: pass
+  quote: 対象がない
+- check: K07-11
+  item: ch4-s1
+  verdict: pass
+  quote: 'text: '
+- check: K07-24
+  item: ch4-s1
+  verdict: pass
+  quote: '参照: [''{ch2-s2}'']'
+- check: K07-11
+  item: ch4-s2
+  verdict: pass
+  quote: 'text: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤り…'
+- check: K07-24
+  item: ch4-s2
+  verdict: pass
+  quote: '参照: [''{ch3-s3}'', ''{ch3-s1}'', ''{ch2-s2}'', ''{ch3-s3}'']'
+- check: K07-18
+  verdict: pass
+  quote: 対象がない
+- check: K07-29
+  item: T-hosoku
+  verdict: pass
+  quote: '補足の括弧: defined_in: ch4-s2「補足の括弧の使い方」'
+- check: K07-14
+  item: ch4-s1
+  verdict: pass
+  quote: '根拠の限定 6件: 写した 5件、not_copied 1件(省いてもよい(任意))'
+- check: K07-14
+  item: ch4-s2
+  verdict: pass
+  quote: '根拠の限定 5件: 写した 5件、not_copied 0件'
+- check: KX-02
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-04
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-02
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-04
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-02
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-04
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-02
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-04
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-02
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-04
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-02
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-04
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-02
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-04
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-02
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-04
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-02
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-04
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-02
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-04
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-02
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-04
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-02
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-04
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-02
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-04
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-02
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-04
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-02
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-04
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-01
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-01
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-01
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-01
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-01
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-01
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-01
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-01
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-01
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-01
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-01
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-01
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-01
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-11
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-11
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-11
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-11
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-11
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-11
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-11
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-11
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-11
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-11
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-11
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-11
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-11
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-11
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-11
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-13
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-13
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-14
+  verdict: pass
+  quote: 対象がない
+- check: KX-15
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-16
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-15
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-16
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-15
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-16
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-15
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-16
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-15
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-16
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-15
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-16
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-15
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-16
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-15
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-16
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-15
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-16
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-15
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-16
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-15
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-16
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-15
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-16
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-15
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-16
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-15
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-16
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-15
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-16
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-17
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-18
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-19
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-18
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-19
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-18
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-19
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-18
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-19
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-18
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-19
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-18
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-19
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-17
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-18
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-19
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-18
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-19
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-18
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-19
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-18
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-19
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-18
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-19
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-18
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-19
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-18
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-19
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-18
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-19
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-18
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-19
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-03
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-05
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-06
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-07
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-08
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-12
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-20
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-21
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-22
+  item: ch4-s1 title
+  verdict: pass
+  quote: 混在とコンマの位置
+- check: KX-03
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-05
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-06
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-07
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-08
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-12
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-20
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-21
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-22
+  item: ch4-s1 notes
+  verdict: pass
+  quote: 建議が注意を促している点を二つ挙げる。 年月日のように一まとまりの部分で混ざると、フォントの選択によっては字の幅がそろわず、読み取りにくくなる場合がある。 架空の例では、年と日の数字が全角で、月の数字だけが半角になっている。 直した後の例…
+- check: KX-03
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-05
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-06
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-07
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-08
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-12
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-20
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-21
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-22
+  item: ch4-s1 body.data.items[0].text
+  verdict: pass
+  quote: 全角と半角の混在
+- check: KX-03
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-05
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-06
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-07
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-08
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-12
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-20
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-21
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-22
+  item: ch4-s1 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 年月日の中で混ざると、フォントの選択によっては不ぞろいや不自然な空白が生じ、読み取りにくくなる場合がある
+- check: KX-03
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-05
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-06
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-07
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-08
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-12
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-20
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-21
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-22
+  item: ch4-s1 body.data.items[1].text
+  verdict: pass
+  quote: 単位の漢字と合わせた数のコンマの位置
+- check: KX-03
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-05
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-06
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-07
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-08
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-12
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-20
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-21
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-22
+  item: ch4-s1 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおりである。
+- check: KX-03
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-05
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-06
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-07
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-08
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-12
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-20
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-21
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-22
+  item: ch4-s2 title
+  verdict: pass
+  quote: これまでの文書でのばらつき
+- check: KX-03
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-05
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-06
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-07
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-08
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-12
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-20
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-21
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-22
+  item: ch4-s2 text
+  verdict: pass
+  quote: この研修では、建議が注意を促す点と、これまでの文書でばらつく点を、受講者が誤りやすい点とみる
+- check: KX-03
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-05
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-06
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-07
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-08
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-12
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-20
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-21
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-22
+  item: ch4-s2 notes
+  verdict: pass
+  quote: これまでに見た社内の文書で、書き方が人によってばらつく点を二つ挙げる。 一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。 架空の例の直す前は算用数字で、直した後は漢数字にした。 概数を漢数字で書く決まりは{…
+- check: KX-03
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-05
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-06
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-07
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-08
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-12
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-20
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-21
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-22
+  item: ch4-s2 body.data.items[0].text
+  verdict: pass
+  quote: 概数の書き方
+- check: KX-03
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-05
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-06
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-07
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-08
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-12
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-20
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-21
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-22
+  item: ch4-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+- check: KX-03
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-05
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-06
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-07
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-08
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-12
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-20
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-21
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-22
+  item: ch4-s2 body.data.items[1].text
+  verdict: pass
+  quote: 補足の括弧の使い方
+- check: KX-03
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-05
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-06
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-07
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-08
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-12
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-20
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-21
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-22
+  item: ch4-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 文の中で補足を加える（）で、部分的な注釈の括弧も含む
+- check: KX-03
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-05
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-06
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-07
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-08
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-12
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-20
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-21
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-22
+  item: ch4-s2 body.data.items[1].sub[1]
+  verdict: pass
+  quote: 使い方が人によってまちまちで、どう違うかまでは分かっていない
+- check: KX-03
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-05
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-06
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-07
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-08
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-12
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-20
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-21
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す
+- check: KX-22
+  item: ch4-s2 body.data.items[1].sub[2]
+  verdict: pass
+  quote: 句点の位置は{ch3-s3}で見直す

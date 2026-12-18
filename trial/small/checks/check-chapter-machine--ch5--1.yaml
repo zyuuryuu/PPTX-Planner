@@ -1,0 +1,1039 @@
+# checks/check-chapter-machine--ch5--1.yaml
+task: check-chapter-machine
+target: 07-slides/ch5.yaml
+commit: 3ea136e
+round: 1
+results:
+- check: K07-02
+  item: ch5-s1
+  verdict: pass
+  quote: 'title: 迷ったときに見る一覧'
+- check: K07-03
+  item: ch5-s1
+  verdict: pass
+  quote: 'body.type: tree、対応表の型: tree'
+- check: K07-04
+  item: ch5-s1
+  verdict: pass
+  quote: 'sources: [''F001'', ''F002'', ''F003'', ''F004'', ''F005'', ''F007'', ''F008'', ''F009'', ''F018'', ''F023'', ''F025'', ''F027'', ''F030'', ''T003…'
+- check: K07-07
+  item: ch5-s1
+  verdict: pass
+  quote: 'body.type: tree、highlight: 送る前の見直し'
+- check: K07-08
+  item: ch5-s1
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-34
+  item: ch5-s1
+  verdict: pass
+  quote: 'body.type: tree'
+- check: K07-05
+  verdict: pass
+  quote: 対象がない
+- check: K07-06
+  verdict: pass
+  quote: 対象がない
+- check: K07-12
+  verdict: pass
+  quote: 対象がない
+- check: K07-16
+  verdict: pass
+  quote: 対象がない
+- check: K07-38
+  verdict: pass
+  quote: 対象がない
+- check: K07-10
+  verdict: fail
+  quote: --base の指定がない
+  reason: 比べる元の版がない。--base に、章のブランチを分けた元のブランチを指定する
+- check: K07-43
+  verdict: pass
+  quote: 対象がない
+- check: K07-44
+  item: ch5-s1
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-45
+  verdict: pass
+  quote: 対象がない
+- check: K07-46
+  verdict: pass
+  quote: 対象がない
+- check: K07-11
+  item: ch5-s1
+  verdict: pass
+  quote: 'text: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる'
+- check: K07-24
+  item: ch5-s1
+  verdict: pass
+  quote: '参照: なし'
+- check: K07-18
+  verdict: pass
+  quote: 対象がない
+- check: K07-29
+  verdict: pass
+  quote: 対象がない
+- check: K07-14
+  item: ch5-s1
+  verdict: pass
+  quote: '根拠の限定 23件: 写した 3件、not_copied 20件(横書き、兆・億・万の単位を使う場合、単位の漢字と算用数字を合わせて使う場合、省いてもよい(任意)、特に定めはない、文書内で統一する、データや金額等の数値を示す場合、場合があ…'
+- check: KX-02
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-04
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-02
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-04
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-02
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-04
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-02
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-04
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-02
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-04
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-02
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-04
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-02
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-04
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-02
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-04
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-02
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-04
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-02
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-04
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-02
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-04
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-02
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-04
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-02
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-04
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-02
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-04
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-01
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-01
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-01
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-01
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-01
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-01
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-01
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-01
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-01
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-01
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-01
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-01
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-01
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-11
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-11
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-11
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-11
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-11
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-11
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-11
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-11
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-11
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-11
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-11
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-11
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-11
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-11
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-13
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-14
+  verdict: pass
+  quote: 対象がない
+- check: KX-15
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-16
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-15
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-16
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-15
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-16
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-15
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-16
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-15
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-16
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-15
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-16
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-15
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-16
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-15
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-16
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-15
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-16
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-15
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-16
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-15
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-16
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-15
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-16
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-15
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-16
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-15
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-16
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-17
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-18
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-19
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-18
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-19
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-18
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-19
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-18
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-19
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-18
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-19
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-18
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-19
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-18
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-19
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-18
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-19
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-18
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-19
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-18
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-19
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-18
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-19
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-18
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-19
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-18
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-19
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-18
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-19
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-03
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-05
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-06
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-07
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-08
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-12
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-20
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-21
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-22
+  item: ch5-s1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-03
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-05
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-06
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-07
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-08
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-12
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-20
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-21
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-22
+  item: ch5-s1 text
+  verdict: pass
+  quote: 選べる点は、文書内でそろえ、社内の取り決めで選んだ書き方に合わせる
+- check: KX-03
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-05
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-06
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-07
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-08
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-12
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-20
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-21
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-22
+  item: ch5-s1 notes
+  verdict: pass
+  quote: 先に、建議の決まりを三つの箇所ごとに見る。 日付と時刻は算用数字で書く。 日付と時刻以外の数も算用数字で書き、四桁以上は三桁ごとにコンマで区切る。 概数は漢数字で書き、兆・億・万は漢字の単位で書く。 データや金額等の数値を示す場合は、半角…
+- check: KX-03
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-05
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-06
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-07
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-08
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-12
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-20
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-21
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-22
+  item: ch5-s1 body.data.root
+  verdict: pass
+  quote: 送る前の見直し
+- check: KX-03
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-05
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-06
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-07
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-08
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-12
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-20
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-21
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-22
+  item: ch5-s1 body.data.levels[0]
+  verdict: pass
+  quote: 見る順
+- check: KX-03
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-05
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-06
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-07
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-08
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-12
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-20
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-21
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-22
+  item: ch5-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-03
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-05
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-06
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-07
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-08
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-12
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-20
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-21
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-22
+  item: ch5-s1 body.data.children[0].name
+  verdict: pass
+  quote: 先に見る建議の決まり
+- check: KX-03
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-05
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-06
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-07
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-08
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-12
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-20
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-21
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-22
+  item: ch5-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 日付と時刻は算用数字で書く
+- check: KX-03
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-05
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-06
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-07
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-08
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-12
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-20
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-21
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-22
+  item: ch5-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 数は四桁以上を三桁ごとにコンマで区切る
+- check: KX-03
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-05
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-06
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-07
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-08
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-12
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-20
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-21
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-22
+  item: ch5-s1 body.data.children[0].children[2]
+  verdict: pass
+  quote: 括弧は括弧内と文末の注釈で句点の位置
+- check: KX-03
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-05
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-06
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-07
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-08
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-12
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-20
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-21
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-22
+  item: ch5-s1 body.data.children[1].name
+  verdict: pass
+  quote: 次に見る選べる点
+- check: KX-03
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-05
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-06
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-07
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-08
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-12
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-20
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-21
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-22
+  item: ch5-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 数字は半角、読点は「、」
+- check: KX-03
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-05
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-06
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-07
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-08
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-12
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-20
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-21
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-22
+  item: ch5-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: コンマを付け、概数は漢数字
+- check: KX-03
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-05
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-06
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-07
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-08
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-12
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-20
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-21
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
+- check: KX-22
+  item: ch5-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 括弧内の句点は打ち、標題に括弧は使わない
