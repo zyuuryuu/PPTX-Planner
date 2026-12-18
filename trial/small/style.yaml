@@ -1,0 +1,89 @@
+# 資料の表現規約(工程0で作成)
+# 写した元:
+#   - 資料の型の定義(研修資料 training、docs/deck-types.md)の limits: null。写す値がない。
+#   - 個人の表現規約: 置き場がなく、ファイルがない。docs/style-rules.md の「個人の表現規約の初期値」を写した。
+# limits の値は、写す元がないため、設計セッションが置いた仮の値である(decisions.md の D001)。
+# 伝え方は口頭で説明する(ブリーフで確定)。ノートは別に上限を緩める予定で、ここでは定めない。
+deck_type: training
+limits:
+  max_claims: 4                    # 主張(研修資料では習得する項目)の数の上限。15分、10枚のため
+  summary_max_chars: 80            # 要約の文の字数の上限
+  title_max_chars: 20              # 題の字数の上限
+  point_max_chars: 60              # 要点の字数の上限(2行に収まる字数)
+  section_max_slides: 4            # 1節あたりの枚数の上限
+  section_summary_min_slides: 4    # 節のまとめを置く境目の枚数
+  max_commas: 3                    # 1文の読点の数の上限
+  max_kanji_run: 8                 # 漢字の連なりの字数の上限
+  max_no_chain: 2                  # 「名詞+の」が続く回数の上限
+  max_same_word: 3                 # 1文の中で同じ語が現れる回数の上限
+  sentence_max_chars:              # 1文の字数の上限(文の種類ごと)
+    default: 60
+    summary: 80
+rules:
+  # 個人の表現規約の初期値(docs/style-rules.md)を写したもの
+  - id: P001
+    rule: 情報を足さない飾りの形容を書かない
+    reason: 読み手の注意を、情報のない語に使わせない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P002
+    rule: 読み手が既に知っている前提を説明しない
+    reason: 15分の短い回で、知っていることに時間を使わせない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P003
+    rule: 本題の前に前置きを書かない
+    reason: 読み手は前置きから情報を得ない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P004
+    rule: 資料自身の狙いや構成を語る文を書かない
+    reason: 構成は目次と章扉が示す。中身のスライドで繰り返さない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P005
+    rule: 依頼や検討の経緯を写した文を書かない。資料を作る過程の内部の書き方を出さない
+    reason: 読み手は、資料を作った過程の言い方を知らない
+    check: mechanical
+    forbid: [依頼者, 依頼文, ブリーフ]
+    issue: null
+    exceptions: []
+  - id: P006
+    rule: 専門用語と略語は、補足を付けて使う
+    reason: 補足のない専門用語と略語は、読み手が意味を取れない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P007
+    rule: 接続詞の代わりに矢印や記号を使わない
+    reason: 記号は、前後の関係(理由、結果、対比)を特定しない
+    check: mechanical
+    forbid: ["→", "⇒", "⇔"]
+    issue: null
+    exceptions: []
+  - id: P008
+    rule: 意味を持たないアイコン、見た目のために項目の数を揃えること、囲うことに意味のない囲みを使わない
+    reason: 形は意味を伝える(docs/visual-grammar.md)。意味のない形は誤った意味を伝える
+    check: inspection
+    issue: null
+    exceptions: []
+  # この資料だけの規則
+  - id: R001
+    rule: 受講者は「社員」と呼ぶ。「職員」と書かない
+    reason: 依頼者が、前回の資料と同じ「社員」にそろえるよう求めた(requests/A0-1.md)
+    check: mechanical
+    forbid: [職員]
+    issue: null
+    exceptions: []
+  - id: R002
+    rule: 土台にする資料は「公用文作成の考え方」と呼ぶ。「土台の資料」など、ほかの言い方をしない
+    reason: 依頼者が、資料の中での言い方を1つにそろえるよう求めた(requests/A0-3.md)
+    check: mechanical
+    forbid: [土台の資料, 土台とする資料]
+    issue: null
+    exceptions: []
+accepted: []
