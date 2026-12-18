@@ -905,6 +905,13 @@ cases:
   - file: 07-slides/ch1.yaml
     old: 'text: 前の年度の応答率は{F002}である'
     new: 'text: 依頼者によると、前の年度の応答率は{F002}である'
+- check: KX-24
+  how: 約束の果たす先に、資料にないスライドを書く
+  stage: 4
+  edits:
+  - file: promises.yaml
+    old: 'fulfilled_by: [ch2-s3]'
+    new: 'fulfilled_by: [ch2-s9]'
 - check: KX-18
   how: 題に banned の語を使う
   stage: 4

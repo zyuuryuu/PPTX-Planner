@@ -650,6 +650,17 @@ def test_classes(t):
     t.expect(C.class_clash(deck, idx, "主な原因", ["F013"]), "見出しの分類と、事実の分類が排他なら止める")
 
 
+def test_promises(t):
+    """約束の一覧(docs/organization.md の「依頼者との約束」)は、期限の工程から見る。"""
+    deck = broken_copy([{"file": "promises.yaml", "old": "    due: 4\n    fulfilled_by: [ch2-s3]\n", "new": "    due: 7\n"}])
+    codes = {}
+    for stage in (4, 7):
+        _, out = check(deck, "--id", "KX-24", "--stage", stage)
+        codes[stage] = [r["verdict"] for r in out.get("results", [])] if isinstance(out, dict) else out
+    t.expect(codes[4] == ["pass"] and codes[7] == ["fail"], "約束は、期限の工程より前には不合格にせず、期限の工程で果たす先を求める", str(codes))
+    shutil.rmtree(deck.parent)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="道具の自己確認。")
     ap.add_argument("--break", dest="brk", nargs=2, metavar=("検査のID", "出力先"), help="壊した版を作る")
@@ -686,6 +697,7 @@ def main(argv=None):
     test_overlay(t)
     test_false_alarms(t)
     test_classes(t)
+    test_promises(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
     print(f"確かめ {t.ok + len(t.ng)}件のうち、通ったもの {t.ok}件、落ちたもの {len(t.ng)}件")
