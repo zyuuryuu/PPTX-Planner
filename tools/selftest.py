@@ -468,7 +468,7 @@ def test_status(t):
     code, out, err = tool("check.py", deck, "--stage", 1, "--write")
     status = yaml.safe_load((deck / "status.yaml").read_text(encoding="utf-8"))
     entry = status["artifacts"]["01-sources.yaml"]
-    t.expect(code == 1 and entry["state"] == "draft" and entry["rounds"] == 2 and entry["checks"] == ["checks/check-sources-machine--all--2.yaml"],
+    t.expect(code == 1 and entry["state"] == "draft" and entry["rounds"] == 2 and "checks/check-sources-machine--all--2.yaml" in entry["checks"],
              "不合格のある成果物は checked にせず、draft にする", f"{entry}")
     code, out, _ = tool("status.py", "show", deck)
     t.expect(code == 0 and "01-sources.yaml | draft" in out, "状態の記録を表で出す")
@@ -632,6 +632,24 @@ def test_false_alarms(t):
     shutil.rmtree(deck.parent)
 
 
+def test_classes(t):
+    """分類の照合(docs/terms.md の「分類」)のうち、壊した版で確かめにくいもの。"""
+    deck = C.Deck(MINI)
+    idx = C.class_index(deck)
+    tree = {"root": "ほかの要因", "children": [{"name": "人", "children": ["担当者の人数"]}]}
+    bad = {"root": "主な原因", "children": [{"name": "人", "children": ["担当者の人数は8人のまま"]}]}
+    table = {"columns": ["主な原因", "ほかの要因"], "rows": [["問い合わせの増加", "担当者の人数"]]}
+    swapped = {"columns": ["ほかの要因", "主な原因"], "rows": [["問い合わせの増加", "担当者の人数"]]}
+    t.expect(not C.members_under(deck, idx, tree), "要素を、自分の分類の見出しの下に置くのはよい")
+    t.expect(len(C.members_under(deck, idx, bad)) == 1, "要素を、排他の分類の見出しの下に置くと止める(木)",
+             str(C.members_under(deck, idx, bad)))
+    t.expect(not C.members_under(deck, idx, table) and len(C.members_under(deck, idx, swapped)) == 1,
+             "表では、列の名前を見出しとして照合する", str(C.members_under(deck, idx, swapped)))
+    t.expect(not C.class_clash(deck, idx, "主な原因とほかの要因を分ける", ["F013"]),
+             "両方の分類を並べる文は、照合しない")
+    t.expect(C.class_clash(deck, idx, "主な原因", ["F013"]), "見出しの分類と、事実の分類が排他なら止める")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="道具の自己確認。")
     ap.add_argument("--break", dest="brk", nargs=2, metavar=("検査のID", "出力先"), help="壊した版を作る")
@@ -667,6 +685,7 @@ def main(argv=None):
     test_carry_over(t)
     test_overlay(t)
     test_false_alarms(t)
+    test_classes(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
     print(f"確かめ {t.ok + len(t.ng)}件のうち、通ったもの {t.ok}件、落ちたもの {len(t.ng)}件")

@@ -2455,6 +2455,188 @@ def k05_16(d, r):
     R.ok(None, f"検査セッションが比べる組は{left}組")
 
 
+# ---------------------------------------------------------------- 分類の照合(docs/terms.md の「分類」)
+# 語彙表の excludes(互いに排他の分類)と members(分類が列挙する要素)、素材台帳の事実の class を使う。
+
+def class_index(d):
+    """(語彙表のID -> 語, 排他の分類 {ID: ID の集合}(対称), 要素の持ち主 {要素のID: 分類のIDの集合})。"""
+    by = {t["id"]: t["term"] for t in d.terms if t.get("id") and isinstance(t.get("term"), str)}
+    ex = {k: set() for k in by}
+    owners = {}
+    for t in d.terms:
+        k = t.get("id")
+        if k not in by:
+            continue
+        for o in as_list(t.get("excludes")):
+            if o in by and o != k:
+                ex[k].add(o)
+                ex[o].add(k)
+        for m in as_list(t.get("members")):
+            owners.setdefault(m, set()).add(k)
+    return by, ex, owners
+
+
+def classes_named(text, by, ex):
+    """文が名指す分類。排他の相手も同じ文に出る分類(「決まりと選べる点を分ける」など、両方を並べる文)は除く。"""
+    named = {k for k in by if ex.get(k) and by[k] in (text or "")}
+    return {k for k in named if not (ex[k] & named)}
+
+
+def fact_classes(d, fid):
+    f = d.facts.get(fid) or {}
+    return set(as_list(f.get("class")))
+
+
+def class_clash(d, idx, text, fids):
+    """見出しの文が名指す分類と、事実の分類が排他になる組。「F008 は 選べる点(見出しは 決まり)」の形の一覧。"""
+    by, ex, _ = idx
+    heads = classes_named(text, by, ex)
+    out = []
+    for f in fids:
+        for c in sorted(fact_classes(d, f)):
+            hit = sorted(h for h in heads if c in ex.get(h, set()))
+            if hit:
+                out.append(f"{f} は「{by.get(c, c)}」(見出しは「{'」「'.join(by[h] for h in hit)}」)")
+    return out
+
+
+def has_classes(d):
+    return any(t.get("excludes") for t in d.terms)
+
+
+@check("K02-27", needs=[SOURCES, TERMS])
+def k02_27(d, r):
+    R = r.of("K02-27", SOURCES)
+    if not has_classes(d):
+        return R.ok(None, "語彙表に excludes がない")
+    by, ex, _ = class_index(d)
+    for fid in d.facts:
+        cs = sorted(fact_classes(d, fid))
+        bad = [f"「{by.get(a, a)}」と「{by.get(b, b)}」" for i, a in enumerate(cs) for b in cs[i + 1:] if b in ex.get(a, set())]
+        R.judge(not bad, fid, f"class: {cs}", "互いに排他の分類が並んでいる: " + "、".join(bad))
+
+
+@check("K04-32", needs=[STORY, SOURCES, TERMS])
+def k04_32(d, r):
+    R = r.of("K04-32", STORY)
+    if not has_classes(d):
+        return R.ok(None, "語彙表に excludes がない")
+    idx = class_index(d)
+    for s in d.story:
+        point, _ = story_point(d, s)
+        text = " ".join(x for x in (s.get("title"), point) if isinstance(x, str))
+        bad = class_clash(d, idx, text, as_list(s.get("evidence")))
+        R.judge(not bad, s.get("id"), f"title: {s.get('title')}、point: {short(point, 40)}",
+                "題か要点が名指す分類と、根拠の事実の分類が排他である: " + "、".join(bad))
+
+
+@check("K05-18", needs=[PROOF, SOURCES, TERMS])
+def k05_18(d, r):
+    R = r.of("K05-18", PROOF)
+    if not has_classes(d):
+        return R.ok(None, "語彙表に excludes がない")
+    idx = class_index(d)
+    for sid, p in d.proof.items():
+        text = " ".join(x for x in (p.get("show"), p.get("focus"), p.get("axis")) if isinstance(x, str))
+        bad = class_clash(d, idx, text, as_list(p.get("facts")))
+        R.judge(not bad, sid, f"show: {short(p.get('show'), 40)}、focus: {short(p.get('focus'), 40)}",
+                "見せるもの、注目させる点、分類の軸が名指す分類と、使う事実の分類が排他である: " + "、".join(bad))
+
+
+# 型のデータで、下の項目をまとめる見出しになる項目の名前。
+LABEL_KEYS = ("root", "name", "label", "title", "heading", "group")
+
+
+def members_under(d, idx, data):
+    """型のデータで、分類の見出しの下に、排他の分類の要素の語が置かれた箇所。「位置: 要素(要素の分類 / 見出しの分類)」の一覧。"""
+    by, ex, owners = idx
+    member_words = {m: by[m] for m in owners if m in by}
+    out = []
+
+    def check_text(text, heads, path):
+        for m, w in member_words.items():
+            if w in text:
+                for o in sorted(owners[m]):
+                    hit = sorted(h for h in heads if o in ex.get(h, set()))
+                    if hit:
+                        out.append(f"{path}: 「{w}」は「{by[o]}」の要素(見出しは「{'」「'.join(by[h] for h in hit)}」)")
+
+    def walk(x, heads, path):
+        if isinstance(x, str):
+            check_text(x, heads, path)
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                walk(v, heads, f"{path}[{i}]")
+        elif isinstance(x, dict):
+            cols = x.get("columns")
+            rows = x.get("rows")
+            if isinstance(cols, list) and isinstance(rows, list):
+                for i, row in enumerate(rows):
+                    for j, cell in enumerate(row if isinstance(row, list) else []):
+                        col = cols[j] if j < len(cols) and isinstance(cols[j], str) else ""
+                        walk(cell, heads | classes_named(col, by, ex), f"{path}.rows[{i}][{j}]")
+            labels = " ".join(v for k, v in x.items() if k in LABEL_KEYS and isinstance(v, str))
+            for k, v in x.items():
+                if k in LABEL_KEYS and isinstance(v, str):
+                    check_text(v, heads, f"{path}.{k}")
+            inner = heads | classes_named(labels, by, ex)
+            for k, v in x.items():
+                if k not in LABEL_KEYS and k not in ("columns", "rows"):
+                    walk(v, inner, f"{path}.{k}")
+
+    walk(data, set(), "body.data")
+    return out
+
+
+@check("K07-47", needs=[STORY, SOURCES, TERMS])
+def k07_47(d, r):
+    if not has_classes(d):
+        return r.of("K07-47", TERMS).ok(None, "語彙表に excludes がない")
+    idx = class_index(d)
+    for name, s in d.slide_specs():
+        R = r.of("K07-47", name)
+        sid = s.get("id")
+        body = s.get("body") if isinstance(s.get("body"), dict) else {}
+        point = s.get("point") if isinstance(s.get("point"), str) else story_point(d, d.story_by_id.get(sid, {}))[0]
+        text = " ".join(x for x in (s.get("title"), point) if isinstance(x, str))
+        shown = {x for x in strings_in([body, s.get("text")]) for x in ([x] if x in d.facts else REF_RE.findall(x)) if x in d.facts}
+        shown |= {v.get("fact") for _, v in verbatim_entries(s) if v.get("fact") in d.facts}
+        bad = class_clash(d, idx, text, sorted(shown))
+        bad += members_under(d, idx, body.get("data"))
+        R.judge(not bad, sid, f"title: {s.get('title')}、中身で示す事実: {sorted(shown) or 'なし'}",
+                "分類の見出しと、その下に置いた事実か要素の分類が排他である: " + "、".join(bad))
+
+
+@check("K04-33", needs=[STORY, CHAPTERS])
+def k04_34(d, r):
+    """まとめの限定: 節と章の要点は、その下の要点が持つ限定を、写すか、写さない理由を not_copied に書く。"""
+    R = r.of("K04-33", CHAPTERS)
+
+    def missing(unit, below):
+        have = {quote_norm(str(q)) for q in as_list(unit.get("qualifiers"))}
+        have |= {quote_norm(str(n.get("qualifier"))) for n in dicts(unit.get("not_copied"))}
+        text = quote_norm(unit.get("point") if isinstance(unit.get("point"), str) else "")
+        return [f"{who} の「{q}」" for who, qs in below for q in qs
+                if quote_norm(str(q)) not in have and quote_norm(str(q)) not in text]
+
+    for ch in d.chapters:
+        below_ch = []
+        for sec in dicts(ch.get("sections")):
+            if sec.get("point_from") == "chapter" or not sec.get("point"):
+                continue
+            slides = [x for x in d.story if x.get("section") == sec.get("id") and x.get("point_from") != "section"
+                      and isinstance(x.get("point"), str) and x["point"].strip()]
+            below = [(x.get("id"), as_list(x.get("qualifiers"))) for x in slides]
+            lost = missing(sec, below)
+            R.judge(not lost, sec.get("id"), f"qualifiers: {as_list(sec.get('qualifiers'))}",
+                    "節の要点が、下のスライドの要点の限定を写さず、not_copied にも理由がない: " + "、".join(lost))
+            below_ch.append((sec.get("id"), as_list(sec.get("qualifiers"))))
+        if ch.get("point"):
+            lost = missing(ch, below_ch)
+            R.judge(not lost, ch.get("id"), f"qualifiers: {as_list(ch.get('qualifiers'))}",
+                    "章の要点が、下の節の要点の限定を写さず、not_copied にも理由がない: " + "、".join(lost))
+
+
 # 章と節の番号(「第3章」など)。事実の数値でないため、K07-11 で数えない。
 CHAPTER_NO_RE = re.compile(r"第[0-9０-９]+[章節部]")
 
@@ -3409,6 +3591,8 @@ def check_format(d, names, required):
                 err(SOURCES, w, "verified が true でも false でもない")
             if have(PLAN):
                 refs(SOURCES, w, "answers", f.get("answers"), plan, "探索の計画")
+            if "class" in f and have(TERMS):
+                refs(SOURCES, w, "class", f.get("class"), {t.get("id") for t in d.terms}, "語彙表")
             if f.get("superseded_by"):
                 refs(SOURCES, w, "superseded_by", f["superseded_by"], facts, "素材台帳")
             if isinstance(f.get("stance"), dict):
@@ -3456,6 +3640,8 @@ def check_format(d, names, required):
             need(TERMS, t, w, ("id", "term", "kind", "definition"))
             enum(TERMS, w, "kind", t.get("kind"), {"noun", "action"})
             refs(TERMS, w, "not", t.get("not"), tids, "語彙表")
+            refs(TERMS, w, "excludes", t.get("excludes"), tids - {t.get("id")}, "語彙表(自分を除く)")
+            refs(TERMS, w, "members", t.get("members"), tids - {t.get("id")}, "語彙表(自分を除く)")
             if t.get("defined_in") and have(STORY):
                 refs(TERMS, w, "defined_in", t["defined_in"], story, "ストーリーライン")
         # 1つの語は1つの概念だけを指す。同じ語を、登録と使わない語の両方に置かない(SKOS の S13、S14 に当たる)
