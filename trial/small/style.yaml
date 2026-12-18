@@ -199,3 +199,21 @@ accepted:
     reason: スライドの contradiction に事実を1件しか書けず、否定する事実10件が本編の6枚に収まらない。依頼者が10枚のままでよいと答えた(requests/A4-1.md のア)
     by: user
     decision: D019
+  - check: K06-12
+    artifact: work/answers/read-relations-from-sample.yaml
+    item: "ch4-s1:plain-list"
+    reason: 読み取りにだけある関係は、見本の中身では誤って伝わるものではないと設計が判断し(D027)、依頼者が「形から読み取られた意味」を推奨どおり承認した(requests/A6-1.md)
+    by: user
+    decision: D027
+  - check: K06-12
+    artifact: work/answers/read-relations-from-sample.yaml
+    item: "ch5-s1:tree"
+    reason: 読み取りにだけある関係は、見本の中身では誤って伝わるものではないと設計が判断し(D027)、依頼者が「形から読み取られた意味」を推奨どおり承認した(requests/A6-1.md)
+    by: user
+    decision: D027
+  - check: K06-03
+    artifact: 06-patterns.yaml
+    item: ch3-s1
+    reason: 外れる場合を小さく置く見せ方で equal-weight が成り立たない。依頼者が見え方を推奨どおり承認した(requests/A6-1.md)
+    by: user
+    decision: D028
