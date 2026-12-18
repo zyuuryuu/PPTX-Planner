@@ -22,6 +22,51 @@ limits:
   section_max_slides: 4      # 節の項の数の上限。章構成で最も多い節は2枚で、配分を変えずに収まる(工程4で決めた。D019)
   section_summary_min_slides: 3   # 節のまとめを置く境目。15分で10枚のため、2枚までの節にはまとめを置かない(D019)
 
+# 要点の位置(工程6。docs/stages/06-patterns.md の「要点の位置」)。型の定義の既定のまま(definitions/patterns.yaml)。
+# 要点のないスライド(ストーリーラインで point が null。節や章の要点を引くスライドを除く)には要点を描かない。
+point_position:
+  default: below-title
+  statement: body            # 言い切りは、要点の文を中身として大きく描き、ほかの行に繰り返さない
+  plain-list: below-title
+  tree: below-title
+
+# 資料に共通の規則(工程6。docs/stages/06-patterns.md の「資料に共通の規則」の表の9項目)。
+# テンプレートのファイルはない。描画の道具 tools/render.py の枠(tools/patterns-data.md の「スライドの枠」)が定める項目はそれに従い、
+# 定めていない項目をここで決めた(decisions.md の D025)。項目の名前は docs に定めがないため、設計セッションが決めた。
+common:
+  font_min:                  # 文字の大きさの下限(pt)。描く大きさ(題 36px、要点 27px、本文 24px、図 22px、注 19px、脚注 19px)はいずれも上回る
+    title: 24
+    point: 18
+    body: 18
+    figure_text: 16
+    note: 14
+    footnote: 14
+  colors: {}                 # 色の割り当て。色で対象を描き分けない(下の color_policy)
+  color_policy: >-
+    色相で対象を描き分けない。文字と線は黒と灰色だけで描く。
+    複数の図に出る対象(日付と時刻、数、括弧の三つの箇所と、決まり、選べる点)は、色ではなく、同じ名前と同じ並び順(日付と時刻、数、括弧の順。決まりを先、選べる点を後)で示す。
+    この資料の型(言い切り、箇条書き、階層の木)は、描画の道具が色を使わずに描く
+  max_hues_per_slide: 1      # 1枚で使う色相の数の上限。強調も黒で描くため、使うのは灰色と黒だけになる
+  emphasis: >-
+    注目させる点は、太い黒の線(5px)で囲み、文字を太字にする。1枚に1か所までとし、スライド仕様の body.highlight が指す要素だけに付ける。
+    注目させる点が1つの要素に当たらないスライド(項目の全体を見せるスライド)では、強調を付けない
+  arrows_and_shapes: >-
+    矢印は使わない(この資料の型に、順序や因果を矢印で示すものがない)。
+    線は、階層の木で上位の節と下位の節をつなぐ意味だけに使う。
+    図形は長方形の枠だけとし、形で種類を描き分けない。破線の枠は、木の横に置く説明(aside)だけに使う
+  flow_direction: 上から下   # 見直しの順(1段目、2段目)は上から下に置く。階層の木の段は左から右に下げるが、時間や因果の流れではない
+  fixed_positions:
+    title: 最上部に1行
+    point: point_position の位置に1か所
+    legend: 置かない(凡例を使う型がない)
+    unit: 置かない(単位を描く図がない)
+    sources: 最下部の脚注。線で区切る
+    qualifiers: 最下部の脚注(資料の型の定義の annotation が footnote)。規則 P009 との関係は未決定(decisions.md の D025)
+    provenance: 題の行の右端の小さな印(資料の型の定義の annotation が mark)
+    notes: 中身の下の説明(text)。口頭で補う説明はノート
+  summary_form: 要約の文だけとし、根拠を添えない。読み手に求めること(送る前に数と括弧を見直して直す)は要約に載せる
+  metadata: 出力するファイルの付帯情報には資料の題だけを入れ、作成者、会社名、部署名は入れない
+
 # 個人の表現規約を写す。個人の表現規約は「資料のディレクトリの外」に置くとされるが(docs/style-rules.md)、実体のファイルがない。
 # そのため、docs/style-rules.md が定める初期値(禁止と抑制、形についての禁止)を写した。
 # 辞書がある規則(docs/writing.md の表。tools/textlint/ の辞書)は mechanical、ないものは inspection とした。

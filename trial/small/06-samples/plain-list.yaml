@@ -1,0 +1,27 @@
+# 型の見本: plain-list(箇条書き)。並列の列挙の2枚(ch4-s1、ch4-s2)のうち、項目ごとの説明と例が多い ch4-s1 を見本とする。
+- id: ch4-s1
+  status: done
+  title: 混在とコンマの位置
+  point: null
+  point_from: section          # 節 ch4-1 の要点を引く
+  provenance: cited
+  body:
+    type: plain-list
+    data:
+      items:
+        - text: 全角と半角の混在
+          sub:
+            - 年月日の中で混ざると、フォントによって不ぞろいや不自然な空白が生じ、読み取りにくくなる
+            - 架空の例は「令和８年12月１８日」
+        - text: 単位の漢字と合わせた数のコンマの位置
+          sub:
+            - 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおり
+            - １億 2,644 万 3,000 人
+  sources: [F004, F006, F007]   # F007 は立証の設計の facts にあるが見せない(decisions.md の D022 の 5)
+  verbatim:
+    - {path: "body.data.items[0].sub[1]", kind: example}
+    - {path: "body.data.items[1].sub[1]", kind: quote, fact: F004}
+  notes: >-
+    建議が注意を促している点を二つ挙げる。
+    年月日のように一まとまりの部分で全角と半角が混ざると、字の幅がそろわず読みにくい。
+    単位の漢字と合わせた数では、コンマが三桁ごとの位置に見えず、読み誤りやすい。

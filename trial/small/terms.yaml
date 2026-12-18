@@ -1,6 +1,7 @@
 # 語彙表(docs/terms.md)。工程2で、主張の骨子の answer、summary、主張から抜き出した語(work/02-terms-extracted.yaml)を分けた。
 # 対象を指す語は terms に、それ以外の一般の語は allowed に入れた。banned は、依頼者が requests/A2-2.md で確かめた語を入れた(decisions.md の D011)。
 # defined_in は、工程4でストーリーラインのスライドが決まってから書く。
+# 工程6で、残っていた16語の defined_in か no_definition を書いた(decisions.md の D026)。defined_in のスライドは、工程7でその語を文の中で定義する。
 terms:
   - id: T-kengi
     term: 建議
@@ -41,14 +42,14 @@ terms:
     kind: noun
     definition: 建議が一つの書き方に定めているもの(横書きでは算用数字を使う、括弧の中で文が終わる場合は閉じ括弧の前に句点を打つ、など)
     not: [T-erabeten, T-torikime]
-    defined_in: null
+    defined_in: ch2-s1
     no_definition: null
   - id: T-erabeten
     term: 選べる点
     kind: noun
-    definition: 建議が一つの書き方に定めず、書き手に選ばせている書き方。この資料では、数字の全角と半角、読点の「、」と「，」、単位の漢字と合わせた数のコンマの省略、概数の書き方、括弧内の句点の省略の5点
+    definition: 建議が一つの書き方に定めず、書き手に選ばせている書き方。この資料では、数字の全角と半角、読点の「、」と「，」、単位の漢字と合わせた数のコンマの省略、概数の書き方、括弧内の句点の省略、標題の括弧の6点
     not: [T-kimari, T-torikime]
-    defined_in: null
+    defined_in: ch2-s2
     no_definition: null
   - id: T-torikime
     term: 社内の取り決め
@@ -56,14 +57,14 @@ terms:
     definition: 選べる点のそれぞれについて、社内で一つに決めた書き方
     not: [T-kimari, T-erabeten, T-kengi]
     note: 建議が求めたものではなく、社内で決めるもの
-    defined_in: null
+    defined_in: ch2-s2
     no_definition: null
   - id: T-kasho
     term: 箇所
     kind: noun
     definition: 文書の文面の中で、建議の決まりが及ぶ部分。日付と時刻、数、括弧の三つ。文書の決まった欄ではなく、文面から探して見る
     not: [T-hidukejikoku, T-kazu, T-kakko]
-    defined_in: null
+    defined_in: ch2-s1
     no_definition: null
   - id: T-hidukejikoku
     term: 日付と時刻
@@ -78,7 +79,7 @@ terms:
     definition: 見る箇所の一つ。文書の中の金額などの数値、人数や件数、割合、電話番号、概数、「か所」「か月」、縦書きの文書から引用した数
     not: [T-suuji, T-hidukejikoku]
     note: 書き表す文字のほうは「数字」とする。見る箇所や書き方の対象を指すときは「数」と「括弧」と呼び、「数字と括弧」としない(依頼者の A2-2)
-    defined_in: null
+    defined_in: ch2-s1
     no_definition: null
   - id: T-suuji
     term: 数字
@@ -99,7 +100,7 @@ terms:
     kind: noun
     definition: 文の中で、語句や文に補足を加えるために使う（）。建議の「部分的な注釈」の括弧を含む
     not: [T-kakko]
-    defined_in: null
+    defined_in: ch4-s2
     no_definition: null
   - id: T-zenkaku
     term: 全角
@@ -107,26 +108,26 @@ terms:
     definition: 漢字や仮名と同じ幅で表示する文字(「１２３」)
     not: [T-hankaku]
     defined_in: null
-    no_definition: null
+    no_definition: 仕事で通知や報告を書く受講者が、文字の入力で日常に使う語。一般の意味で使う
   - id: T-hankaku
     term: 半角
     kind: noun
     definition: 全角の半分の幅で表示する文字(「123」)
     not: [T-zenkaku]
     defined_in: null
-    no_definition: null
+    no_definition: 仕事で通知や報告を書く受講者が、文字の入力で日常に使う語。一般の意味で使う
   - id: T-comma
     term: コンマ
     kind: noun
     definition: 四桁以上の数を三桁ごとに区切る「,」
     note: 読点として使う「，」とは別のものとして扱う
-    defined_in: null
+    defined_in: ch3-s1
     no_definition: null
   - id: T-gaisuu
     term: 概数
     kind: noun
     definition: 「二十余人」「数十人」のような、おおよその数。依頼者は「ほど」が付くような数と呼んだ
-    defined_in: null
+    defined_in: ch3-s1
     no_definition: null
   - id: T-toutatsu
     term: 到達目標
@@ -139,7 +140,7 @@ terms:
     kind: noun
     definition: 通知や報告を送る前に、受講者が自分で文面を見て、数と括弧の書き方を直すこと
     defined_in: null
-    no_definition: null
+    no_definition: 一般の意味(見直す)で使う。何を見直すかは到達目標の文(ch1-s1)が述べる
   - id: T-ichiran
     term: 一覧
     kind: noun
@@ -152,14 +153,14 @@ terms:
     definition: 「1、2、3」の数字
     not: [T-kansuuji]
     defined_in: null
-    no_definition: null
+    no_definition: 学校で習う一般の語。数の決まりのスライド(ch3-s1)の例で字の形を示す
   - id: T-kansuuji
     term: 漢数字
     kind: noun
     definition: 「一、二、三」の数字
     not: [T-sanyou]
     defined_in: null
-    no_definition: null
+    no_definition: 学校で習う一般の語。数の決まりのスライド(ch3-s1)の例で字の形を示す
   - id: T-kuten
     term: 句点
     kind: noun
@@ -172,20 +173,20 @@ terms:
     definition: 文の中の区切りに打つ「、」。建議は横書きで「，」も認める
     not: [T-comma]
     defined_in: null
-    no_definition: null
+    no_definition: 一般の意味で使う。「，」も読点に使えることは、選べる点のスライド(ch2-s2)で例とともに示す
   - id: T-kakkonaikuten
     term: 括弧内の句点
     kind: noun
     definition: 括弧の中で文が終わるときに、閉じ括弧の前に打つ句点。打つ位置は建議の決まりで、解説・広報等では文の終わりがはっきりしている場合に限って省くことがある(選べる点)
     note: 位置(決まり)と省略(選べる点)のどちらを述べるときも、この語で呼ぶ。「括弧の中で終わる文の句点」とは言わない(依頼者の A5-1。decisions.md の D023)
-    defined_in: null
+    defined_in: ch3-s3
     no_definition: null
   - id: T-hyoudai
     term: 標題
     kind: noun
     definition: 通知や報告の文書全体の題。建議は「（報告）」のように括弧を付けることを認める
     note: スライドの題とは別のもの
-    defined_in: null
+    defined_in: ch3-s4
     no_definition: null
 banned:                      # 依頼者が requests/A2-2.md で確かめた、登録した語と同じものを指しうる語
   - {term: 表記, reason: 「書き方」と同じものを指す, use: [T-kakikata]}
@@ -203,3 +204,51 @@ allowed: [送る, 前, 次, 三つ, 合わせる, 決める, 選ぶ, 見る, 知
           研修, 求める, 組織, 共有, 工夫, 勧める, 金額, 数値, 除く,
           データ, 注釈, 省く, 限る,     # 工程4で、スライドの要点の一般の語を足した(D019)
           兆, 億, 万, 解説, 広報等]     # 検査の指摘(K04-19)を受けて要点に限定を入れた際に足した(D020)
+
+# 語彙表の重なりの候補(工程6の propose-term-merges。docs/terms.md の「工程6: 凍結する」)。依頼者の判断が要るものだけを置く。
+# 項目の名前は docs に定めがないため、設計セッションが決めた(decisions.md の D026)。decision は依頼者の答えを書く。問いはまだ出していない。
+candidates:
+  - id: TC1
+    kind: two-meanings         # same-concept(同じ概念を指していそうな語の組) / two-meanings(2つの意味で使われていそうな語)
+    terms: [T-kazu]
+    finding: >-
+      「数」が二つの意味で使われている。章 ch2 の要点「日付と時刻、数、括弧の三つの箇所」と立証の設計の ch2-s1、ch5-s1 では、日付と時刻を除いた数を書く箇所を指す。
+      章 ch1 の要点「数と括弧を見直し」、章 ch3 の題「数と括弧の決まりと選べる点」、ch3-s1 の要点「横書きの数は…算用数字で書き」では、日付と時刻を含む(ch3-s1 は日付を例に挙げる)。語彙表の定義には日付と時刻を含むかが書いていない
+    recommendation: >-
+      「数」を日付と時刻を含む広い意味とし、定義にそう書く。見る箇所を指すときだけ、スライドの文で「日付と時刻以外の数」と書く。承認済みの要点は変えない
+    alternatives:
+      - 見る箇所を指す語を別に登録する(例「日付と時刻以外の数」)。章 ch2 の要点の「数」は変えずに、定義で見る箇所の意味に限る
+    decision: null
+  - id: TC2
+    kind: two-meanings
+    terms: [T-kasho]
+    finding: >-
+      「箇所」の定義は日付と時刻、数、括弧の三つだが、立証の設計の ch2-s1 は、三つの下の細かな部分(割合と電話番号を書く箇所、縦書きの漢数字を引用する箇所)も「箇所」と呼び、
+      ch4-s2 は「ばらつく二つの箇所(概数、補足の括弧)」と、三つに入らないものを「箇所」と呼ぶ
+    recommendation: >-
+      「箇所」は三つだけを指すことに限る。三つの下の部分と、ばらつくところは、スライドの文で「点」(一般の語)と書く
+    alternatives:
+      - 「箇所」を文書の中の部分を広く指す語とし、三つは「三つの箇所」とだけ呼ぶ。定義を直す
+    decision: null
+  - id: TC3
+    kind: same-concept
+    terms: [T-bunsho]
+    finding: >-
+      「文書」の定義は「受講者が書いて送る通知や報告」で、章 ch1、ch5 の要点は同じものを「通知や報告」と呼ぶ。一方、「文書内でそろえる」(建議の求め)の「文書」は、通知や報告に限らない
+    recommendation: >-
+      両方を残す。「通知や報告」は受講者が送るものを具体的に呼ぶときに、「文書」はそろえる範囲(文書内)を言うときに使い分け、定義をそのように直す
+    alternatives:
+      - 「通知や報告」にそろえ、「文書内でそろえる」も「一つの通知や報告の中でそろえる」と書く
+    decision: null
+  - id: TC4
+    kind: two-meanings
+    terms: [T-comma, T-touten]
+    finding: >-
+      語彙表は「コンマ」を三桁ごとの区切りの「,」に限るが、建議は読点に使う「，」も「（コンマ）」と呼ぶ(ch2-s2 と ch5-s1 が使う事実 F018 の引用)。
+      ch3-s2、ch5-s1 は「コンマの省略」と「読点の「、」と「，」」を同じ一覧に並べるため、受講者が二つを取り違えるおそれがある
+    recommendation: >-
+      今の語のままとする。読点に使う「，」は常に「読点の「，」」と書き、「コンマ」と呼ばない。建議の引用で「（コンマ）」が出る箇所は引用として示す
+    alternatives:
+      - 区切りのほうを「桁区切りのコンマ」として登録し直し、「コンマ」を使わない語にする。承認済みの要点の「三桁ごとのコンマ」「コンマの省略」も変わる
+    decision: null
+

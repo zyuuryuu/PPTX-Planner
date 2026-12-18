@@ -1,0 +1,272 @@
+# checks/check-patterns-machine--all--1.yaml
+task: check-patterns-machine
+target:
+- 06-patterns.yaml
+- style.yaml
+- terms.yaml
+commit: null
+round: 1
+results:
+- check: K06-01
+  item: ch1-s1
+  verdict: pass
+  quote: 'relation: statement、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch1-s1
+  verdict: pass
+  quote: 'pattern: statement、implies: []、holds: []'
+- check: K06-01
+  item: ch2-s1
+  verdict: pass
+  quote: 'relation: structure、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch2-s1
+  verdict: pass
+  quote: 'pattern: tree、implies: [''hierarchical'']、holds: [''hierarchical'', ''grouped'', ''distinct-kinds'']'
+- check: K06-01
+  item: ch2-s2
+  verdict: pass
+  quote: 'relation: structure、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch2-s2
+  verdict: pass
+  quote: 'pattern: tree、implies: [''hierarchical'']、holds: [''contained'', ''grouped'', ''hierarchical'']'
+- check: K06-01
+  item: ch3-s1
+  verdict: pass
+  quote: 'relation: structure、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch3-s1
+  verdict: pass
+  quote: 'pattern: tree、implies: [''hierarchical'']、holds: [''grouped'', ''main-and-sub'', ''hierarchical'']'
+- check: K06-01
+  item: ch3-s2
+  verdict: pass
+  quote: 'relation: structure、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch3-s2
+  verdict: pass
+  quote: 'pattern: tree、implies: [''hierarchical'']、holds: [''grouped'', ''opposed'', ''hierarchical'']'
+- check: K06-01
+  item: ch3-s3
+  verdict: pass
+  quote: 'relation: structure、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch3-s3
+  verdict: pass
+  quote: 'pattern: tree、implies: [''hierarchical'']、holds: [''comparable'', ''distinct-kinds'', ''hierarchical'']'
+- check: K06-01
+  item: ch3-s4
+  verdict: pass
+  quote: 'relation: structure、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch3-s4
+  verdict: pass
+  quote: 'pattern: tree、implies: [''hierarchical'']、holds: [''grouped'', ''distinct-kinds'', ''hierarchical'']'
+- check: K06-01
+  item: ch4-s1
+  verdict: pass
+  quote: 'relation: list、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch4-s1
+  verdict: pass
+  quote: 'pattern: plain-list、implies: []、holds: []'
+- check: K06-01
+  item: ch4-s2
+  verdict: pass
+  quote: 'relation: list、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch4-s2
+  verdict: pass
+  quote: 'pattern: plain-list、implies: []、holds: []'
+- check: K06-01
+  item: ch5-s1
+  verdict: pass
+  quote: 'relation: structure、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s1
+  verdict: pass
+  quote: 'pattern: tree、implies: [''hierarchical'']、holds: [''grouped'', ''ordered'', ''hierarchical'']'
+- check: K06-04
+  verdict: pass
+  quote: 対象がない
+- check: K06-02
+  item: statement
+  verdict: pass
+  quote: 'base: none、relation: [''statement'']'
+- check: K06-02
+  item: plain-list
+  verdict: pass
+  quote: 'base: none、relation: [''list'']'
+- check: K06-02
+  item: tree
+  verdict: pass
+  quote: 'base: none、relation: [''structure'']'
+- check: K06-07
+  item: plain-list
+  verdict: pass
+  quote: 'point_position: below-title'
+- check: K06-10
+  item: plain-list
+  verdict: pass
+  quote: '見本のある型: [''plain-list'', ''statement'', ''tree'']'
+- check: K06-07
+  item: statement
+  verdict: pass
+  quote: 'point_position: body'
+- check: K06-10
+  item: statement
+  verdict: pass
+  quote: '見本のある型: [''plain-list'', ''statement'', ''tree'']'
+- check: K06-07
+  item: tree
+  verdict: pass
+  quote: 'point_position: below-title'
+- check: K06-10
+  item: tree
+  verdict: pass
+  quote: '見本のある型: [''plain-list'', ''statement'', ''tree'']'
+- check: K06-18
+  item: T-kengi
+  verdict: pass
+  quote: '建議: defined_in: None、no_definition: ブリーフの「読み手が既に知っていること」に、建議が土台であることを先月の研修で聞いているとある'
+- check: K06-18
+  item: T-jukousha
+  verdict: pass
+  quote: '受講者: defined_in: None、no_definition: 読み手自身を指す語で、定義が要らない'
+- check: K06-18
+  item: T-kakite
+  verdict: pass
+  quote: '書き手: defined_in: None、no_definition: 一般の意味で使う'
+- check: K06-18
+  item: T-bunsho
+  verdict: pass
+  quote: '文書: defined_in: None、no_definition: ブリーフの目的と問いが通知や報告を対象としている。最初のスライドで「通知や報告」と述べる'
+- check: K06-18
+  item: T-kakikata
+  verdict: pass
+  quote: '書き方: defined_in: None、no_definition: 一般の意味で使う。対象を数字と括弧に限ることは、資料の題で示す'
+- check: K06-18
+  item: T-kimari
+  verdict: pass
+  quote: '決まり: defined_in: ch2-s1、no_definition: None'
+- check: K06-18
+  item: T-erabeten
+  verdict: pass
+  quote: '選べる点: defined_in: ch2-s2、no_definition: None'
+- check: K06-18
+  item: T-torikime
+  verdict: pass
+  quote: '社内の取り決め: defined_in: ch2-s2、no_definition: None'
+- check: K06-18
+  item: T-kasho
+  verdict: pass
+  quote: '箇所: defined_in: ch2-s1、no_definition: None'
+- check: K06-18
+  item: T-hidukejikoku
+  verdict: pass
+  quote: '日付と時刻: defined_in: None、no_definition: 一般の意味で使う'
+- check: K06-18
+  item: T-kazu
+  verdict: pass
+  quote: '数: defined_in: ch2-s1、no_definition: None'
+- check: K06-18
+  item: T-suuji
+  verdict: pass
+  quote: '数字: defined_in: None、no_definition: 一般の意味で使う'
+- check: K06-18
+  item: T-kakko
+  verdict: pass
+  quote: '括弧: defined_in: None、no_definition: 一般の意味で使う'
+- check: K06-18
+  item: T-hosoku
+  verdict: pass
+  quote: '補足の括弧: defined_in: ch4-s2、no_definition: None'
+- check: K06-18
+  item: T-zenkaku
+  verdict: pass
+  quote: '全角: defined_in: None、no_definition: 仕事で通知や報告を書く受講者が、文字の入力で日常に使う語。一般の意味で使う'
+- check: K06-18
+  item: T-hankaku
+  verdict: pass
+  quote: '半角: defined_in: None、no_definition: 仕事で通知や報告を書く受講者が、文字の入力で日常に使う語。一般の意味で使う'
+- check: K06-18
+  item: T-comma
+  verdict: pass
+  quote: 'コンマ: defined_in: ch3-s1、no_definition: None'
+- check: K06-18
+  item: T-gaisuu
+  verdict: pass
+  quote: '概数: defined_in: ch3-s1、no_definition: None'
+- check: K06-18
+  item: T-toutatsu
+  verdict: pass
+  quote: '到達目標: defined_in: None、no_definition: 研修資料で一般に使う意味で使う'
+- check: K06-18
+  item: T-minaoshi
+  verdict: pass
+  quote: '見直し: defined_in: None、no_definition: 一般の意味(見直す)で使う。何を見直すかは到達目標の文(ch1-s1)が述べる'
+- check: K06-18
+  item: T-ichiran
+  verdict: pass
+  quote: '一覧: defined_in: None、no_definition: 資料の最後のスライドそのものを指す'
+- check: K06-18
+  item: T-sanyou
+  verdict: pass
+  quote: '算用数字: defined_in: None、no_definition: 学校で習う一般の語。数の決まりのスライド(ch3-s1)の例で字の形を示す'
+- check: K06-18
+  item: T-kansuuji
+  verdict: pass
+  quote: '漢数字: defined_in: None、no_definition: 学校で習う一般の語。数の決まりのスライド(ch3-s1)の例で字の形を示す'
+- check: K06-18
+  item: T-kuten
+  verdict: pass
+  quote: '句点: defined_in: None、no_definition: 一般の意味で使う'
+- check: K06-18
+  item: T-touten
+  verdict: pass
+  quote: '読点: defined_in: None、no_definition: 一般の意味で使う。「，」も読点に使えることは、選べる点のスライド(ch2-s2)で例とともに示す'
+- check: K06-18
+  item: T-kakkonaikuten
+  verdict: pass
+  quote: '括弧内の句点: defined_in: ch3-s3、no_definition: None'
+- check: K06-18
+  item: T-hyoudai
+  verdict: pass
+  quote: '標題: defined_in: ch3-s4、no_definition: None'
+- check: K06-06
+  item: plain-list
+  verdict: pass
+  quote: '描ける型: [''annotated-image-steps'', ''architecture-diagram'', ''bar-chart'', ''before-after'', ''cause-chain'', ''er-diagram'', ''flow…'
+- check: K06-06
+  item: statement
+  verdict: pass
+  quote: '描ける型: [''annotated-image-steps'', ''architecture-diagram'', ''bar-chart'', ''before-after'', ''cause-chain'', ''er-diagram'', ''flow…'
+- check: K06-06
+  item: tree
+  verdict: pass
+  quote: '描ける型: [''annotated-image-steps'', ''architecture-diagram'', ''bar-chart'', ''before-after'', ''cause-chain'', ''er-diagram'', ''flow…'
+- check: K06-11
+  item: ch4-s1
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch1-s1
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch5-s1
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-15
+  item: ch4-s1
+  verdict: pass
+  quote: '型: plain-list、決めた位置: below-title、描いた位置: below-title'
+- check: K06-15
+  item: ch1-s1
+  verdict: pass
+  quote: '型: statement、決めた位置: body、描いた位置: body'
+- check: K06-15
+  item: ch5-s1
+  verdict: pass
+  quote: '型: tree、決めた位置: below-title、描いた位置: below-title'

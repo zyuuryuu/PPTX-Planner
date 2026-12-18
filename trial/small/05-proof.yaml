@@ -10,6 +10,8 @@
 #   構造・階層への偏りは、第2章、第3章、第5章が「決まりと選べる点を分ける」中身であることによる。
 #   ch4-s1 を前後の対比から並列の列挙に、ch5-s1 を手順から構造・階層に改めた(検査の指摘。decisions.md の D022)。
 #   ch3-s1、ch3-s4、ch5-s1 の分類の軸と、ch4-s1 の見せるものを直し、「括弧内の句点」に語をそろえた(検査の指摘と依頼者の A5-1。decisions.md の D023)。
+#   工程6で、構造・階層の6枚(ch2-s2、ch3-s1〜ch3-s4、ch5-s1)の holds の末尾に hierarchical を足した。主な関係(先頭)は変えていない。
+#   含意ごとの問い(下位の項目は、上位の項目の一部または前提か)に、6枚とも「はい」と答えられるが、申告が漏れていた(decisions.md の D024)。
 
 # 第1章 この回の到達目標
 - id: ch1-s1
@@ -46,7 +48,7 @@
   facts: [F005, F018, F019, F041, F043]
   axis: そろえる範囲(文書の中、社内)
   base: none
-  holds: [contained, grouped]
+  holds: [contained, grouped, hierarchical]
 
 # 第3章 数と括弧の決まりと選べる点
 - id: ch3-s1
@@ -60,7 +62,7 @@
   facts: [F001, F002, F003, F004, F008, F012]   # F012 はストーリーラインの evidence にあるため残すが、見せない(D022 の 4、D023 の 2)
   axis: 原則か、原則から外れる場合か
   base: none
-  holds: [grouped, main-and-sub]
+  holds: [grouped, main-and-sub, hierarchical]
 - id: ch3-s2
   relation: structure
   show: >-
@@ -71,7 +73,7 @@
   facts: [F004, F005, F007, F009, F033]
   axis: 書き手が選べるか、決まっているか
   base: none
-  holds: [grouped, opposed]
+  holds: [grouped, opposed, hierarchical]
 - id: ch3-s3
   relation: structure
   show: >-
@@ -82,7 +84,7 @@
   facts: [F021, F023, F024, F025]
   axis: 括弧の使われ方(中で文が終わる、文末の部分的な注釈、文以外)
   base: none
-  holds: [comparable, distinct-kinds]
+  holds: [comparable, distinct-kinds, hierarchical]
 - id: ch3-s4
   relation: structure
   show: >-
@@ -94,7 +96,7 @@
   facts: [F022, F027, F030]   # F022 はストーリーラインの evidence にあるため残すが、見せない(D022 の 5、D023 の 3)
   axis: 選べることが括弧内の句点にかかるか、括弧の使い方にかかるか
   base: none
-  holds: [grouped, distinct-kinds]
+  holds: [grouped, distinct-kinds, hierarchical]
 
 # 第4章 誤りやすい点
 - id: ch4-s1
@@ -135,4 +137,4 @@
   facts: [F001, F002, F003, F004, F005, F007, F008, F009, F018, F023, F025, F027, F030]
   axis: 書き方を建議が一つに定めているか、書き手に選ばせているか(1段目の決まり、2段目の選べる点)。1段目の中の分け方は第2章の1枚目と同じ
   base: none
-  holds: [grouped, ordered]
+  holds: [grouped, ordered, hierarchical]

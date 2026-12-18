@@ -1,0 +1,37 @@
+# 資料の型の定義(docs/patterns.md の「定義の項目」)。この資料で使う型だけを置き、付属する型の候補に重ねる。
+# implies は付属する型の候補の表のまま変えていない。expresses は、この資料で描く形(tools/render.py)から決めた(decisions.md の D024)。
+# capacity は tools/patterns-data.md の収容量の値(描画の道具が決めた値)を写した。
+- id: statement
+  relations: [statement]
+  base: none
+  expresses: [emphasized]
+  implies: [emphasized]
+  data: {text: 言い切る文, value: 大きく示す値}
+  point_position: body
+  capacity: {point_chars: 68, text_chars_with_value: 50, caveat_chars_with_value: 48}
+  overflow_to: null
+  renderers: {render.py: statement}
+- id: plain-list
+  relations: [list]
+  base: none
+  expresses: []              # 囲まずに縦に並べる形。項目の間の関係を表さない
+  implies: []
+  data: {items: [{text: 項目, sub: [下の項目]}]}
+  point_position: below-title
+  capacity: {items_one_line: 9, item_chars_one_line: 42, items_two_lines: 4, item_chars_two_lines: 80}
+  overflow_to: table
+  renderers: {render.py: plain-list}
+- id: tree
+  relations: [structure]
+  base: none
+  # 根から子へ、左から右に段を下げて線でつなぐ形。
+  # hierarchical: 段を下げて親につなぐ。contained、grouped: 同じ親の下に子を集め、親が子を含む。
+  # comparable: 同じ段の節を、段の見出し(levels)の同じ観点で述べ、端を揃えて縦に並べる。
+  # distinct-kinds: 親を分けることで、種類の違う子を別の枝に置く(色相や形は変えない)。
+  expresses: [hierarchical, contained, grouped, comparable, distinct-kinds]
+  implies: [hierarchical]
+  data: {root: 根の名前, levels: [段の見出し], children: [{name: 節の名前, children: [葉の名前]}]}
+  point_position: below-title
+  capacity: {leaves: 6, name_chars: 20, depth: 3}
+  overflow_to: null
+  renderers: {render.py: tree}
