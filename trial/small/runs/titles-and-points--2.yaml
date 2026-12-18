@@ -1,0 +1,44 @@
+# 読み手: 題と要点の一覧だけを読む。一覧(titles-and-points.yaml)にはスライド10枚の題と要点だけがあり、章と節の題と要点、主張の骨子の answer は入力にない。
+scenario: titles-and-points
+commit: "build 264c3e28 (git の commit は写しにない)"
+round: 2
+steps:
+  - slide: stage-1-chapter-points
+    understood: 章の要点の一覧が入力にないため、読めない。段1は実行できない
+    stuck: 主張の骨子の answer と章の要点がない
+  - slide: stage-2-section-points
+    understood: 節の要点の一覧が入力にないため、読めない。段2は実行できない
+    stuck: 節の題と要点がない
+  - slide: ch1-s1
+    understood: 題は「この回の到達目標」。要点なし。題から、この回の目標を述べるスライドと分かる
+  - slide: ch2-s1
+    understood: 題は「先に見る三つの箇所」。要点なし。見る箇所が三つあると分かる
+  - slide: ch2-s2
+    understood: 題は「文書全体でそろえる選べる点」。要点なし。前のスライドの次に見る話と分かる
+  - slide: ch3-s1
+    understood: 横書きの数は概数と兆・億・万を除いて算用数字、四桁以上はコンマ
+  - slide: ch3-s2
+    understood: 数字の全角と半角、コンマの省略、概数は選べるが、データや金額は半角と決まる
+  - slide: ch3-s3
+    understood: 括弧の中で文が終わるなら閉じ括弧の前、文末の注釈なら後に句点
+  - slide: ch3-s4
+    understood: 解説・広報等では条件付きで括弧内の句点を省ける。標題に括弧も使える
+  - slide: ch4-s1
+    understood: 題は「混在とコンマの位置」。要点なし。誤りやすい点の話と分かる
+  - slide: ch4-s2
+    understood: 題は「これまでの文書でのばらつき」。要点なし
+  - slide: ch5-s1
+    understood: 題は「迷ったときに見る一覧」。要点なし。送る前の確認用の一覧と分かる
+findings:
+  - slide: stage-1-chapter-points
+    kind: unreadable-sentence
+    note: 入力の一覧に章の要点がなく、題と要点の通読の段1と段2(章、節)を行えない。一覧の内容が段の定義と合っていない
+  - slide: ch2-s1
+    kind: stall
+    note: 要点がない6枚(ch1-s1、ch2-s1、ch2-s2、ch4-s1、ch4-s2、ch5-s1)は、題だけでは節の要点を支える内容が分からない。ch2-s1 と ch2-s2 は、題から「三つの箇所」「選べる点」の関係を読み取れない
+  - slide: ch3-s2
+    kind: synonym
+    note: ch3-s2「数の選べる点」と ch3-s4「括弧の選べる点」、ch2-s2「文書全体でそろえる選べる点」が似た題で、同じ話題の重複に見える
+  - slide: ch4-s2
+    kind: lost-position
+    note: 目次の4.2は「これまでの文書でばらつく点」、一覧の題は「これまでの文書でのばらつき」で、題が揃わない。章と節の題が一覧にないため、目次との照合ができない

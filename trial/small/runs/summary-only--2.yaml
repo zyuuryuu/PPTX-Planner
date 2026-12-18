@@ -1,0 +1,28 @@
+# 読み手: 主な読み手と同じ受講者。要約のスライド(各章のまとめ)だけを読む。ch1 と ch5 にはまとめのスライドがない。
+scenario: summary-only
+commit: "build 264c3e28 (git の commit は写しにない)"
+round: 2
+steps:
+  - slide: ch2-summary
+    understood: 送る前は、日付と時刻、数、括弧の三つの箇所を建議の決まりに合わせ、次に選べる点を社内の取り決めに合わせる
+    carried: [建議, 三つの箇所, 選べる点, 社内の取り決め]
+    stuck: 「選べる点」と「社内の取り決め」の中身がこの1枚では分からない
+  - slide: ch3-summary
+    understood: 数は算用数字と三桁ごとのコンマが決まり。コンマの省略、全角と半角、概数の書き方は選べる。括弧の中で文が終わるときは閉じ括弧の前に句点を打ち、括弧内の句点の省略は選べる
+    stuck: データや金額の半角が決まりなのか選べるのか分からない。省略はいつでも選べるように読める
+  - slide: ch4-summary
+    understood: 誤りやすい点は、数の全角と半角、コンマの位置、概数の書き方、補足の括弧の四つ
+    stuck: 誤りやすい点と、自分が直すことのつながりが要約からは見えない
+findings:
+  - slide: ch2-summary
+    kind: undefined-term
+    note: 「選べる点」「社内の取り決め」が説明なしに出る。要約だけでは、何を社内の取り決めに合わせるのか分からない
+  - slide: ch3-summary
+    kind: conclusion-drift
+    note: 「括弧内の句点の省略は選べる」が、本編(ch3-s4)の「解説・広報等で、文の終わりがはっきりしているときに限る」の条件を落としていて、本編より強い
+  - slide: ch3-summary
+    kind: contradiction
+    note: 「数字の全角と半角は選べる」が、ch3-s2 の「データや金額の数値は半角と決まっている」の例外を落としている
+  - slide: ch4-summary
+    kind: unclear-ask
+    note: 要約だけを読むと、誤りやすい点を知った後に何をすればよいかが分からない(依頼は ch5-s1 にあるが要約に入らない)

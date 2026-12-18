@@ -1,0 +1,84 @@
+# 読み手: 発表する依頼者の話を聞く受講者。ノートを話として順に読む。ノートのないスライドは画面だけで聞く。
+scenario: talk-through
+commit: "build 264c3e28 (git の commit は写しにない)"
+round: 2
+steps:
+  - slide: toc
+    understood: ノートなし。目次の画面だけ
+  - slide: marks
+    understood: ノートなし。出典、案、運用の印の画面だけ。案の意味は話からも分からない
+  - slide: ch1-cover
+    understood: ノートなし。第1章の問いだけ
+  - slide: ch1-s1
+    understood: 送る前の見直しで、数と括弧をそろえて直すのがこの回の目標。数は日付と時刻も含む。見直しでは日付と時刻を数から分けて先に見る
+    stuck: 最後の文「日付と時刻を数から分けて先に見る三つの箇所で先に見る」は、「先に見る」が重なり、意味が取れない
+  - slide: ch2-cover
+    understood: ノートなし
+  - slide: ch2-s1
+    understood: 三つにまとめたことと順は研修の判断。日付と時刻は算用数字、データや金額は半角、縦書きの引用は算用数字。括弧は句点の位置を見る。用語や文書の組み立て、単位や矢印の符号は扱わない
+    stuck: 「二つ目の数は日付と時刻のほかの数を指す」が分かりにくい。末尾に限定の行(語を並べた行)が付き、話として読めない
+  - slide: ch2-s2
+    understood: 選べる点は、建議が一つに定めず書き手に選ばせる点。コンマと読点の「，」は別。社内の取り決めは文書をまたいで書き方をそろえるため。標題は「…に関する報告」の形にそろえる
+    stuck: 「四つの葉にまとめた」の「葉」が図の用語で、話として通じない。末尾に限定の行の語の並びが付く
+  - slide: ch2-summary
+    understood: ノートは限定の行の語の並びだけで、話になっていない
+    stuck: 話せる文が一つもない
+  - slide: ch3-cover
+    understood: ノートなし
+  - slide: ch3-s1
+    understood: 横書きの数は算用数字が基本。日付と時刻、割合も同じ。四桁以上はコンマ。概数と兆・億・万は例外で、単位の漢字と合わせるとコンマを省いてもよい。下の例は「／」の前がコンマ付き
+    stuck: 末尾に限定の行の語の並び
+  - slide: ch3-s2
+    understood: 選べる点と決まっている点の二つ。全角と半角は特に定めがなく文書内で統一。データや金額は半角で、全角は数値として認識されない場合があるため。二つは矛盾しない
+    stuck: 末尾に限定の行の語の並び
+  - slide: ch3-s3
+    understood: 括弧は(と「が基本。句点は括弧の使われ方で決まる。中で文が終われば前、文末の注釈なら後、引用や名詞なら打たない
+    stuck: 「各枝の二つ目の葉」は図の用語。末尾に限定の行の語の並び
+  - slide: ch3-s4
+    understood: 選べる点は二つ。括弧内の句点の省略(解説・広報等で文の終わりがはっきりしている場合に限る)と、標題の括弧
+    stuck: 末尾に限定の行の語の並び
+  - slide: ch3-summary
+    understood: ノートは限定の行の語の並びだけで、話になっていない
+    stuck: 話せる文が一つもない
+  - slide: ch4-cover
+    understood: ノートなし
+  - slide: ch4-s1
+    understood: 建議が注意を促す点が二つ。年月日の中の混在は字の幅がそろわず読み取りにくい。架空の例は年と日が全角、月が半角。直した後は社内の取り決めで全て半角。単位の漢字と合わせた数はコンマが読み誤りやすい
+    stuck: 末尾に限定の行の語の並び
+  - slide: ch4-s2
+    understood: 社内の文書でばらつく点が二つ。「ほど」が付く概数と補足の括弧。どちらも程度は分からない。四つの点をこの研修では誤りやすい点とみる
+    stuck: 末尾に限定の行の語の並び
+  - slide: ch4-summary
+    understood: ノートは限定の行の語の並びだけで、話になっていない
+    stuck: 話せる文が一つもない
+  - slide: ch5-cover
+    understood: ノートなし
+  - slide: ch5-s1
+    understood: 送る前に一覧を上から順に見る。コンマと概数は建議と社内の取り決めで違う。「案」は、この研修で決めたことを示す印。次に送る通知や報告から、この一覧どおりに使う
+  - slide: sources-1
+    understood: ノートなし
+findings:
+  - slide: ch1-s1
+    kind: unreadable-sentence
+    note: ノートの最後の文「見直しでは、日付と時刻を数から分けて先に見る三つの箇所で先に見る。」は、「先に見る」が二度出て、語の関係が取れない
+  - slide: ch2-summary
+    kind: unreadable-sentence
+    note: ノートが限定の行(横書き、横書きでは、…)の語の並びだけで、話として読めない(ch3-summary、ch4-summary も同じ)。本編のノートにも末尾に同じ形の限定の行が付く
+  - slide: ch3-summary
+    kind: unreadable-sentence
+    note: ノートが限定の行の語の並びだけで、まとめを話す文がない
+  - slide: ch4-summary
+    kind: unreadable-sentence
+    note: ノートが限定の行の語の並びだけで、まとめを話す文がない
+  - slide: ch2-s2
+    kind: too-technical
+    note: ノートの「四つの葉」「各枝の二つ目の葉」(ch3-s3 にも)は、図の部品の呼び名で、聞く受講者には通じない
+  - slide: ch2-s1
+    kind: unreadable-sentence
+    note: 「二つ目の数は日付と時刻のほかの数を指す」は、何の二つ目か分からない
+  - slide: marks
+    kind: undefined-term
+    note: 印「案」の説明が、話にもスライドにもない。説明は ch5-s1 のノートに最後に出る
+  - slide: toc
+    kind: unkept-promise
+    note: 章扉(ch1、ch2、ch3、ch4、ch5)、目次、印の説明、出典の一覧のスライドにノートがなく、話すことが決まっていない

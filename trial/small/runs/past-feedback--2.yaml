@@ -1,0 +1,31 @@
+# 読み手: 依頼者の過去の指摘を確かめる。範囲は、章扉と節の題を載せるスライド(目次、第3章の扉と節の題)。
+# 指摘1 扉の下の小さな限定の文字を本編に出さない。指摘2 3.2 の題に括弧書きを入れず「括弧の決まりと選べる点」だけにする。
+scenario: past-feedback
+commit: "build 264c3e28 (git の commit は写しにない)"
+round: 2
+steps:
+  - slide: toc
+    understood: 3.2 の題は「括弧の決まりと選べる点」で、括弧書きは付いていない。指摘2は直っている。目次の ほかの題にも括弧書きはない
+  - slide: ch1-cover
+    understood: 扉の下は「この章で答える問い」と一文の問いだけで、単語を並べた小さな限定の文字はない
+  - slide: ch2-cover
+    understood: 同じ。限定の文字はない
+  - slide: ch3-cover
+    understood: 章の題は「数と括弧の決まりと選べる点」。下は「この章で答える問い」と一文の問いだけで、限定の文字はない。指摘1は直っている
+  - slide: ch3-s1
+    understood: 節 3.1 の本編スライドの題は「数の決まり」。画面に限定の文字はない
+  - slide: ch3-s3
+    understood: 節 3.2 の本編スライドの題は「括弧と句点の決まり」。括弧書きはない。画面に限定の文字はない
+  - slide: ch3-s4
+    understood: 題は「括弧の選べる点」。括弧書きはない。画面に限定の文字はない
+  - slide: ch4-cover
+    understood: 限定の文字はない
+  - slide: ch5-cover
+    understood: 限定の文字はない
+findings:
+  - slide: toc
+    kind: lost-position
+    note: 3.2 の題は直っているが、目次の節の題(1.1、2.1、4.2)が本編の題と違う。3.1 と 3.2 は、本編では二枚ずつで、題も「数の決まり」「数の選べる点」「括弧と句点の決まり」「括弧の選べる点」と目次の題と一致しない
+  - slide: ch3-s1
+    kind: unreadable-sentence
+    note: 指摘1は画面では直っているが、同じ限定の行の語の並びが、本編のノートに残る(ch2-s1 から ch4-s2 まで)。画面には出ないが、話すときに読める形でない
