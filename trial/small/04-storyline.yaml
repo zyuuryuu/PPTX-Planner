@@ -9,6 +9,7 @@
 # 工程5の検査(inspect-proof、compare-restored-points の1回目)を直すため、ch2-s2、ch3-1-s1、ap-s1 の evidence から要点に関わらない事実を外した(decisions.md の D021)。
 # R4-01 の返答として台帳に入った社内の書き方の事実(F063〜F066)を、社内の書き方を述べるスライドの evidence に足した。provenance は proposal のまま(D019)。
 # 工程7で、スライド仕様の検査と読み手の通読の指摘のうち原因が上流にあるものを直した(ch1-s1、ch2-s1、ch2-s2、ch3-2-s1、ch3-2-s2、ch3-2-s3。decisions.md の D029)。
+# 工程7の2回目の裁定で、ch1-s1 の evidence に F065 を、ch4-1-s1 の evidence に F063、F064 を足した(依頼者の答え A7-1。decisions.md の D031)。
 - id: ch1-s1
   chapter: ch1
   section: ch1-1
@@ -29,11 +30,15 @@
       reason: F007 の決まりに付いた限定で、中身の決まりの行(「概数は漢数字で「数十人」と書く」)が述べる。要点の範囲を狭めない(decisions.md の D029)
     - qualifier: 括弧の中で文が終わる場合
       reason: F013 の決まりに付いた限定で、中身の決まりの行が述べる。要点の範囲を狭めない(decisions.md の D029)
+    - qualifier: 考え方の決まりとして示す
+      reason: F065 の限定で、概数の行を中身の決まりの側に置くことで述べる。要点の範囲を狭めない(decisions.md の D031)
+    - qualifier: おおよその数
+      reason: F065 の限定で、概数の意味を述べる語として、qualifiers の1行目の「概数(おおよその数)」と説明の文が述べる(decisions.md の D031)
     - qualifier: 依頼者が見た範囲、「分からない」は分かれていない意味ではない、特によく見る順は イ、オ、ア
       reason: 資料の前提(約束 PM-04)として、qualifiers の1行目に、受講者に見せる言葉で写した。「分からない」が分かれていない意味ではないことは「ほかの点は分からない」で述べている。よく見る順は、この要点が点の順を述べないため関わらない
   provenance: proposal
   from: [Q1]
-  evidence: [F063, F064, F039, F007, F013]   # F007、F013 は決まりの行の例(工程7、D029)
+  evidence: [F063, F064, F039, F007, F013, F065]   # F007、F013 は決まりの行の例(工程7、D029)。F065 は概数の意味「おおよその数」の裏付け(D031)
 - id: ch2-s1
   chapter: ch2
   section: ch2-1
@@ -189,8 +194,18 @@
   question: 受講した後、何をするのか
   title: 次に書く通知や報告
   point: 次に書く通知や報告から、この書き方で数字と括弧を書く
+  not_copied:
+    - qualifier: 社内の書き方
+      reason: F063、F064 の限定で、要点の下に添える2点が社内の書き方であることを、要点の「この書き方」と添え文が述べる。要点の範囲を狭めない(decisions.md の D031)
+    - qualifier: 推奨どおり
+      reason: 社内の書き方を決めた経緯で、要点の範囲を狭めないため関わらない。経緯は表現規約 R005 により受講者に見せない
+    - qualifier: 例は「12月」
+      reason: 半角の例で、要点の範囲を狭めないため関わらない。例は添え文の1点目(「12月」)が示す(decisions.md の D031)
+    - qualifier: 依頼者は算用数字でよいと思っていたが、出典のある理由が付いているため推奨を受け入れた
+      reason: 社内の書き方を決めた経緯で、要点の範囲を狭めないため関わらない。経緯は表現規約 R005 により受講者に見せない
   provenance: proposal
   from: [Q1]
+  evidence: [F063, F064]   # 添え文の社内の2点の裏付け(A7-1、decisions.md の D031)
 - id: ch4-1-s2
   chapter: ch4
   section: ch4-1
