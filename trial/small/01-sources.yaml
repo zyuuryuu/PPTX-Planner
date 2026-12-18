@@ -3,6 +3,11 @@
 #   R1-01 F001-F010 / R1-02 F011-F019 / R1-03 F020-F024 / R1-04 一部(F025-F027。算用数字・漢数字・概数・全角・半角を定義した文はない) /
 #   R1-05 F030 / R1-06 F031-F035(F007,F008,F018 も該当) / R1-07 F036-F038 / R1-08 F040-F049
 # metric: 工程1では語彙表がなく、数値を持つ事実もない(頁番号は事実の数値に数えない)ため、全件省く。
+# stance: 設計セッションが record-stance で書いた(仮説は 01-hypotheses.yaml の H1〜H3)。付け方:
+#   考え方が一つに定める書き方 → H1 supports。考え方が一つに定めず、書き手や文書ごとの判断に委ねる書き方 → H1 contradicts、H2 supports。
+#   社内で分かれている点の証言 → 委ねられた点(全角と半角、「3つ」と「三つ」)は H2 supports、考え方が一つに定める点(概数)は H1 supports。
+#   分かれている点が3つと答えた証言(F039)→ H3 supports(ほかの点は「分からない」で、分かれていない意味ではないため弱い)。
+#   用語の説明、目次と索引、情報処理や読み取りの注意など、仮説の間で予想が分かれないもの → 全て neutral。
 - id: F001
   statement: 横書きでは算用数字を使う(建議の本文)
   kind: fact
@@ -14,6 +19,7 @@
   qualifiers: [横書き]
   origin: 文化審議会
   answers: [Q1.1.1]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F002
   statement: 四桁以上の大きな数は、三桁ごとにコンマで区切って書く
   kind: fact
@@ -25,6 +31,7 @@
   qualifiers: [四桁以上]
   origin: 文化審議会
   answers: [Q1.1.1]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F003
   statement: 兆・億・万の単位は漢字で書き、千・百は漢字にせず算用数字(5,000、300)で書く
   kind: fact
@@ -36,6 +43,7 @@
   qualifiers: [兆・億・万の単位、千・百は別扱い]
   origin: 文化審議会
   answers: [Q1.1.1]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F004
   statement: 単位の漢字と算用数字を合わせて使う場合は、コンマを省いてもよい(コンマの有無は書き手に委ねられている)
   kind: fact
@@ -47,6 +55,7 @@
   qualifiers: [単位の漢字と算用数字を合わせて使う場合、省いてもよい(任意)]
   origin: 文化審議会
   answers: [Q1.1.1]
+  stance: {H1: contradicts, H2: supports, H3: neutral}
 - id: F005
   statement: 算用数字を全角にするか半角にするかに特に定めはなく、文書内で統一する(判断は書き手に委ねられている)
   kind: fact
@@ -58,6 +67,7 @@
   qualifiers: [算用数字、文書内で統一する]
   origin: 文化審議会
   answers: [Q1.1.1]
+  stance: {H1: contradicts, H2: supports, H3: neutral}
 - id: F006
   statement: データや金額等の数値を示す場合は半角数字を用いる
   kind: fact
@@ -69,6 +79,7 @@
   qualifiers: [データや金額等の数値を示す場合]
   origin: 文化審議会
   answers: [Q1.1.1]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F007
   statement: 概数は漢数字を使う(建議の本文)。例は「二十余人」「数十人」「四、五十人」
   kind: fact
@@ -80,6 +91,7 @@
   qualifiers: [概数]
   origin: 文化審議会
   answers: [Q1.1.1, Q1.2.2.1]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F008
   statement: 概数を算用数字で統一したい場合は、「20人余り」「40～50人」のように書き方を工夫する
   kind: fact
@@ -91,6 +103,7 @@
   qualifiers: [算用数字で統一したい場合]
   origin: 文化審議会
   answers: [Q1.1.1, Q1.2.2.1]
+  stance: {H1: contradicts, H2: supports, H3: neutral}
 - id: F009
   statement: 「一つ、二つ」などの数え方は漢数字だが、一般には「１つ、２つ」が広く使われており、広報等で明確に数を数える場合などに限って算用数字を用いることがある
   kind: fact
@@ -102,6 +115,7 @@
   qualifiers: [広報等で明確に数を数えているような場合などに限る、横書き]
   origin: 文化審議会
   answers: [Q1.1.1, Q1.2.2.1]
+  stance: {H1: contradicts, H2: supports, H3: neutral}
 - id: F010
   statement: 算用数字を使う横書きでは「３か所」「７か月」と書き、「３ヶ所」「７カ月」とは書かない
   kind: fact
@@ -113,6 +127,7 @@
   qualifiers: [横書きで算用数字を用いる場合]
   origin: 文化審議会
   answers: [Q1.1.1, Q1.2.2.1]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F011
   statement: 括弧は（）(丸括弧)と「」(かぎ括弧)を基本とし、括弧の中の括弧もそのまま重ねて用いる
   kind: fact
@@ -124,6 +139,7 @@
   qualifiers: [法令や公用文]
   origin: 文化審議会
   answers: [Q1.1.2]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F012
   statement: 解説・広報等では、「」の中で『』を使うこと、閉じの丸括弧「）」のみを用いることもある
   kind: fact
@@ -135,6 +151,7 @@
   qualifiers: [解説・広報等]
   origin: 文化審議会
   answers: [Q1.1.2, Q1.1.3]
+  stance: {H1: contradicts, H2: supports, H3: neutral}
 - id: F013
   statement: 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ
   kind: fact
@@ -146,6 +163,7 @@
   qualifiers: [括弧の中で文が終わる場合]
   origin: 文化審議会
   answers: [Q1.1.2]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F014
   statement: 引用部分や文以外(名詞、単語としての使用、強調表現、日付等)に用いる括弧、および文が名詞で終わる場合は、括弧内に句点を打たない
   kind: fact
@@ -157,6 +175,7 @@
   qualifiers: [引用部分、文以外、文が名詞で終わる場合]
   origin: 文化審議会
   answers: [Q1.1.2]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F015
   statement: 文末の括弧が部分的な注釈なら、閉じた括弧の後に句点を打つ
   kind: fact
@@ -168,6 +187,7 @@
   qualifiers: [文末に括弧がある場合、部分的な注釈]
   origin: 文化審議会
   answers: [Q1.1.2]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F016
   statement: 括弧が二つ以上の文、または文章全体の注釈なら、最後の文と括弧の間に句点を打つ
   kind: fact
@@ -179,6 +199,7 @@
   qualifiers: [二つ以上の文、又は文章全体の注釈]
   origin: 文化審議会
   answers: [Q1.1.2]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F017
   statement: 一般の社会生活では括弧内の句点を省略することが多く、解説・広報等では文が終わっていることがはっきりしている場合に限って省略することがある
   kind: fact
@@ -190,6 +211,7 @@
   qualifiers: [解説・広報等では、そこで文が終わっていることがはっきりしている場合に限る]
   origin: 文化審議会
   answers: [Q1.1.2, Q1.2.2.1]
+  stance: {H1: contradicts, H2: supports, H3: neutral}
 - id: F018
   statement: 【】(隅付き括弧)は項目を示したり強調すべき点を目立たせたりする目的で多く使われ、文書内で用法を統一する
   kind: fact
@@ -201,6 +223,7 @@
   qualifiers: [文書内で用法を統一する]
   origin: 文化審議会
   answers: [Q1.1.2]
+  stance: {H1: contradicts, H2: supports, H3: neutral}
 - id: F019
   statement: 上記以外の括弧類は慣用が定着しているとは言い難く、むやみに使わず、必要な場合は文書内で用法を統一する
   kind: fact
@@ -212,6 +235,7 @@
   qualifiers: [（）「」『』【】以外の括弧類、必要な場合]
   origin: 文化審議会
   answers: [Q1.1.2]
+  stance: {H1: contradicts, H2: supports, H3: neutral}
 - id: F020
   statement: 項目の細別と階層は例示の順序(第１、１、（１）、ア、（ア））を用いるが、必ずしも従う必要はなく、ローマ数字やローマ字も使える
   kind: fact
@@ -223,6 +247,7 @@
   qualifiers: [例えば、横書きの例は 第１ → １ → （１） → ア → （ア)、必ずしも従う必要はない]
   origin: 文化審議会
   answers: [Q1.1.3]
+  stance: {H1: contradicts, H2: supports, H3: neutral}
 - id: F021
   statement: 矢印や、箇条書・見出しの冒頭に置く符号(・、○、●、◎、◇、◆、□、■ 等)の用い方に特に定めはなく、文書内で統一する
   kind: fact
@@ -234,6 +259,7 @@
   qualifiers: [矢印、箇条書や見出しの冒頭に置く符号、文書内で統一する]
   origin: 文化審議会
   answers: [Q1.1.3]
+  stance: {H1: contradicts, H2: supports, H3: neutral}
 - id: F022
   statement: 「＊」(アステリスク)は文中の語句に付けて注や補足に導く符号として例示されている
   kind: fact
@@ -245,6 +271,7 @@
   qualifiers: [呼称・使用法の例、特に定めはない]
   origin: 文化審議会
   answers: [Q1.1.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F023
   statement: 「※」(米印又は星)は見出しや補足的事項の頭に付けて目立たせる符号として例示されている
   kind: fact
@@ -256,6 +283,7 @@
   qualifiers: [呼称・使用法の例、特に定めはない]
   origin: 文化審議会
   answers: [Q1.1.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F024
   statement: 丸囲み数字(①②③等)は、電子的な情報交換が難しいものの一つとして挙げられている
   kind: fact
@@ -267,6 +295,7 @@
   qualifiers: [使用する情報機器の日本語入力システムの環境や設定によっては]
   origin: 文化審議会
   answers: [Q1.1.3, Q1.2.2.1]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F025
   statement: 括弧などの符号の名称は一例である
   kind: fact
@@ -278,6 +307,7 @@
   qualifiers: [名称は一例]
   origin: 文化審議会
   answers: [Q1.2.1.1]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F026
   statement: 「かぎ括弧」と「丸括弧」の名称は、「（）（丸括弧）と「」（かぎ括弧）」の形で示されている
   kind: fact
@@ -289,6 +319,7 @@
   qualifiers: [基本とする]
   origin: 文化審議会
   answers: [Q1.2.1.1]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F027
   statement: 「ローマ字」は、いわゆるアルファベット(ラテン文字)を指す語として説明されている
   kind: fact
@@ -300,6 +331,7 @@
   qualifiers: [「ローマ字」の説明であり、数字の語の説明ではない]
   origin: 文化審議会
   answers: [Q1.2.1.1]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F030
   statement: 先月の研修では、数字と括弧の決まりには触れておらず、「公用文作成の考え方」の概要だけを話したと思う(依頼者の記憶。記録は手元にない)
   kind: testimony
@@ -310,6 +342,7 @@
   qualifiers: [依頼者の記憶、記録は手元にない、違っていたら知らせる]
   origin: 依頼者
   answers: [Q1.2.1.2]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F031
   statement: 数字を全角と半角で混在させると、フォントによって不ぞろいや不自然な空白が生じて読み取りにくくなることがある。年月日など一まとまりの部分では特に注意が要る
   kind: fact
@@ -321,6 +354,7 @@
   qualifiers: [フォントの選択によっては、場合がある、年月日などの一まとまりの部分]
   origin: 文化審議会
   answers: [Q1.2.2.1]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F032
   statement: 全角の数字は、情報処理において数値として認識されない場合がある
   kind: fact
@@ -332,6 +366,7 @@
   qualifiers: [場合がある、情報処理において]
   origin: 文化審議会
   answers: [Q1.2.2.1]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F033
   statement: 全角のローマ字を用いると、情報処理において欧文・単語として認識されない場合がある
   kind: fact
@@ -343,6 +378,7 @@
   qualifiers: [場合がある、情報処理において]
   origin: 文化審議会
   answers: [Q1.2.2.1]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F034
   statement: 縦書きされた漢数字を横書きで引用する場合は算用数字にするが、元の表記を示すために漢数字を用いる場合もある
   kind: fact
@@ -354,6 +390,7 @@
   qualifiers: [縦書きされた漢数字を横書きで引用する場合、元の表記を示すため]
   origin: 文化審議会
   answers: [Q1.2.2.1]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F036
   statement: 社内の通知や報告で、数字の全角と半角(「12月」と「１２月」)の書き方が分かれていると依頼者が見ている
   kind: testimony
@@ -364,6 +401,7 @@
   qualifiers: [依頼者が見た範囲、件数は不明、架空の例]
   origin: 依頼者
   answers: [Q1.2.2.2]
+  stance: {H1: neutral, H2: supports, H3: neutral}
 - id: F037
   statement: 社内の通知や報告で、算用数字と漢数字(「3つ」と「三つ」)の書き方が分かれていると依頼者が見ている。特によく見る点の第1位
   kind: testimony
@@ -374,6 +412,7 @@
   qualifiers: [依頼者が見た範囲、件数は不明、架空の例、特によく見る点の順は イ、オ、ア]
   origin: 依頼者
   answers: [Q1.2.2.2]
+  stance: {H1: neutral, H2: supports, H3: neutral}
 - id: F038
   statement: 社内の通知や報告で、おおよその数(「数十人」と「数10人」)の書き方が分かれていると依頼者が見ている。特によく見る点の第2位
   kind: testimony
@@ -384,6 +423,7 @@
   qualifiers: [依頼者が見た範囲、件数は不明、架空の例、特によく見る点の順は イ、オ、ア]
   origin: 依頼者
   answers: [Q1.2.2.2]
+  stance: {H1: supports, H2: neutral, H3: neutral}
 - id: F039
   statement: 分かれている点は、ア・イ・オの3点。ほかの点(ウ、エ、カ〜コ)は依頼者が「分からない」とし、表にない点で書き足すものはない。特によく見る順は イ、オ、ア
   kind: testimony
@@ -394,6 +434,7 @@
   qualifiers: [依頼者が見た範囲、「分からない」は分かれていない意味ではない、特によく見る順は イ、オ、ア]
   origin: 依頼者
   answers: [Q1.2.2.2]
+  stance: {H1: neutral, H2: neutral, H3: supports}
 - id: F040
   statement: 目次で、「数字の使い方」は15頁から始まる
   kind: fact
@@ -405,6 +446,7 @@
   qualifiers: [目次の表記の原則の中の項目]
   origin: 文化審議会
   answers: [Q1.2.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F041
   statement: 目次で、「符号の使い方」は17頁から始まり、(1)句読点や括弧の使い方と(2)様々な符号の使い方に分かれる
   kind: fact
@@ -416,6 +458,7 @@
   qualifiers: [（１）句読点や括弧の使い方、（２）様々な符号の使い方の小見出しがある]
   origin: 文化審議会
   answers: [Q1.2.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F042
   statement: 索引で、「概数」は建議の(3)と解説の15、16頁にある
   kind: fact
@@ -427,6 +470,7 @@
   qualifiers: [索引は主要な語句だけを選び、全ての頁を掲げていない場合がある、( )内の数は建議の本文の頁、( )なしは解説の頁]
   origin: 文化審議会
   answers: [Q1.2.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F043
   statement: 索引で、「算用数字」は建議の(3)と解説の15、16頁にある
   kind: fact
@@ -438,6 +482,7 @@
   qualifiers: [索引は全ての頁を掲げていない場合がある]
   origin: 文化審議会
   answers: [Q1.2.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F044
   statement: 索引で、「全角」は建議の(3)(5)と解説の15、18、19頁にある
   kind: fact
@@ -449,6 +494,7 @@
   qualifiers: [索引は全ての頁を掲げていない場合がある]
   origin: 文化審議会
   answers: [Q1.2.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F045
   statement: 索引で、「半角」は建議の(3)(5)と解説の15、18、19、20頁にある
   kind: fact
@@ -460,6 +506,7 @@
   qualifiers: [索引は全ての頁を掲げていない場合がある]
   origin: 文化審議会
   answers: [Q1.2.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F046
   statement: 索引で、「括弧」は建議の(4)と解説の10、17、20、23、31頁にある
   kind: fact
@@ -471,6 +518,7 @@
   qualifiers: [索引は全ての頁を掲げていない場合がある]
   origin: 文化審議会
   answers: [Q1.2.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F047
   statement: 索引で、「括弧と句点の関係」は建議の(4)と解説の17頁にある
   kind: fact
@@ -482,6 +530,7 @@
   qualifiers: [索引は全ての頁を掲げていない場合がある]
   origin: 文化審議会
   answers: [Q1.2.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F048
   statement: 索引で、「括弧内の句点」は解説の17頁にある
   kind: fact
@@ -493,6 +542,7 @@
   qualifiers: [索引は全ての頁を掲げていない場合がある]
   origin: 文化審議会
   answers: [Q1.2.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
 - id: F049
   statement: 索引で、「箇条書」は建議の(4)(8)と解説の17、18、30、32頁にある
   kind: fact
@@ -504,3 +554,4 @@
   qualifiers: [索引は全ての頁を掲げていない場合がある]
   origin: 文化審議会
   answers: [Q1.2.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral}
