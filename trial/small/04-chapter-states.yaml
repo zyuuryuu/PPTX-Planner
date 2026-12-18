@@ -1,0 +1,49 @@
+# 章の前提と到達点。工程4(write-chapter-states)。書式は docs/stages/08-integration.md の「章の前提と到達点」。決めた理由は decisions.md の D018。
+# 語は語彙表 terms.yaml の語で書いた。ブリーフの「読み手が既に知っていること」にある語(考え方、研修、社員)は、最初の章の入口に書けない(前の章がない)ため、ch1 の出口に書いた。
+# 疑問は、章構成 03-chapters.yaml の各章の問い(question)の文のまま書いた。
+- chapter: ch1
+  entry:
+    terms: []
+    accepted: []
+    open_questions: []
+  exit:
+    terms: [考え方, 社員, 研修, 数字, 括弧, 決まり, 社内の書き方, 半角]
+    accepted: []
+    answered: [数字と括弧を、どう書けるようになるのか]
+    open_questions: [なぜ考え方に沿うだけでは、書き方がそろわないのか]
+    concerns_answered: []
+- chapter: ch2
+  entry:
+    terms: [考え方, 数字, 括弧, 決まり, 社内の書き方]
+    accepted: []
+    open_questions: [なぜ考え方に沿うだけでは、書き方がそろわないのか]
+  exit:
+    terms: [任された点, 書き手, 全角, 算用数字]
+    accepted: [C1]
+    answered: [なぜ考え方に沿うだけでは、書き方がそろわないのか]
+    open_questions: [社員は何を知らないと見込まれるのか]
+    concerns_answered: []
+- chapter: ch3
+  entry:
+    terms: [考え方, 社員, 決まり, 任された点, 社内の書き方, 全角, 半角, 算用数字]
+    accepted: [C1]
+    open_questions: [社員は何を知らないと見込まれるのか]
+  exit:
+    terms: [漢数字, 概数, 間違えやすい点]
+    accepted: [C2]
+    answered: [社員は何を知らないと見込まれるのか]
+    open_questions: [社員は、次に何をし、迷ったときは何を見るのか]
+    concerns_answered: []
+- chapter: ch4
+  entry:
+    terms: [考え方, 社員, 決まり, 任された点, 社内の書き方, 間違えやすい点]
+    accepted: [C1, C2]
+    open_questions: [社員は、次に何をし、迷ったときは何を見るのか]
+  exit:
+    terms: [迷ったときに見る一覧, 引く先]
+    accepted: []
+    answered: [社員は、次に何をし、迷ったときは何を見るのか]
+    open_questions: []
+    concerns_answered:
+      - 数字と括弧の細かい決まりを、覚えきれない
+      - 書き方に迷ったときに、どこを見ればよいか分からない

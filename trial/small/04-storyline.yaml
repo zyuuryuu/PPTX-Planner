@@ -1,0 +1,178 @@
+# ストーリーライン。工程4(write-storyline)。決めた理由は decisions.md の D018。
+# 章構成 03-chapters.yaml の配分(ch1 1枚、ch2 2枚、ch3 5枚、ch4 2枚。計10枚)に合わせた。
+# 節が1枚だけの節(ch1-1、ch2-1、ch2-2、ch3-1)と、章にただ1つの節 ch4-1 は、最後のスライドが節の要点を引く(point_from: section)。
+# 節 ch3-2 は4枚で、境目の枚数(section_summary_min_slides: 4)以上のため、節のまとめ(自動)が節の要点を載せる。4枚はそれぞれ要点を書く。
+# 直す前と直した後の例(依頼者との約束 PM-02)は、例だけのスライドを足さず、ch3-1 と ch3-2 の各スライドの中身(工程5、7)で見せる(D018)。
+# 社内の書き方(A2-2。数字は半角、「三つ」と書く)は素材台帳にないため、provenance を proposal とし、考え方の記述による理由の事実を evidence に書いた。
+# 台帳に入れる依頼は issues/R4-01.md(D018)。
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  required: [goals]
+  question: この時間の後、何が書けるようになるのか
+  title: 到達目標
+  point_from: section
+  provenance: proposal
+  from: [Q1]
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 数字の書き方は、考え方でどこまで決まっているのか
+  title: 横書きの数字の書き方
+  point_from: section
+  provenance: cited
+  from: [Q1.1.1]
+  evidence: [F001, F002, F003, F007, F005, F006]
+  not_copied:
+    - qualifier: 四桁以上
+      reason: F002 の個別の決まりに付いた限定で、この要点はその決まりを述べないため関わらない
+    - qualifier: 兆・億・万の単位、千・百は別扱い
+      reason: F003 の個別の決まりに付いた限定で、この要点はその決まりを述べないため関わらない
+    - qualifier: 概数
+      reason: F007 の個別の決まりに付いた限定で、この要点はその決まりを述べないため関わらない
+    - qualifier: 算用数字、文書内で統一する
+      reason: 要点の「全角と半角は書き手に任される」で述べている。任された点は、語彙表で、文書の中でそろえることだけを求める点と定義している
+    - qualifier: データや金額等の数値を示す場合
+      reason: 要点の「データや金額を除く」で述べている
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-2
+  question: 括弧と項目の番号は、考え方でどこまで決まっているのか
+  title: 文書の中でそろえる括弧と番号
+  point_from: section
+  provenance: cited
+  from: [Q1.1.2, Q1.1.3]
+  evidence: [F012, F017, F018, F019, F020, F021]
+  not_copied:
+    - qualifier: 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限る
+      reason: F017 の括弧の中の句点の決まりに付いた限定で、この要点はその決まりを述べないため関わらない。句点はスライド ch3-2-s4 が述べ、そこで写す
+    - qualifier: 文書内で用法を統一する
+      reason: 要点の「文書の中でそろえることだけが求められる」で述べている
+    - qualifier: （）や「」､『』､【】のほかの括弧の類
+      reason: F019 の個別の決まりに付いた限定で、この要点はその決まりを述べないため関わらない
+    - qualifier: むやみに使用しないようにする
+      reason: F019 の個別の決まりに付いた限定で、この要点はその決まりを述べないため関わらない
+    - qualifier: 必要な場合には文書内で用法を統一する
+      reason: 要点の「文書の中でそろえることだけが求められる」で述べている
+    - qualifier: 例えば次のような順序
+      reason: 順序が例にとどまることは、要点の「文書の中でそろえることだけが求められる」で述べている
+    - qualifier: 横書きの場合の例
+      reason: 「横書き」は節の qualifiers に写した。順序が例にとどまることは、要点の「文書の中でそろえることだけが求められる」で述べている
+    - qualifier: 必ずしもこれに従う必要はない
+      reason: 要点の「文書の中でそろえることだけが求められる」で述べている
+    - qualifier: ローマ数字（Ⅰ,Ⅱ,Ⅲ…）やローマ字（A,a,B,b,C,c…）等を用いることもできる
+      reason: 要点の「文書の中でそろえることだけが求められる」で述べている
+    - qualifier: 矢印、箇条書や見出しの冒頭に置く符号、文書内で統一する
+      reason: 要点の「文書の中でそろえることだけが求められる」で述べている
+- id: ch3-1-s1
+  chapter: ch3
+  section: ch3-1
+  question: 数字の言葉の意味は、考え方で確かめられるのか
+  title: 数字の言葉の例
+  point_from: section
+  provenance: cited
+  from: [Q1.2.1.1]
+  evidence: [F025, F026, F027]
+  not_copied:
+    - qualifier: 名称は一例
+      reason: F025 は括弧の名称の限定で、この要点は数字の言葉の説明の有無を述べ、括弧の名称を述べないため関わらない
+    - qualifier: 基本とする
+      reason: F026 は丸括弧とかぎ括弧を基本とする決まりの限定で、この要点はその決まりを述べないため関わらない
+- id: ch3-2-s1
+  chapter: ch3
+  section: ch3-2
+  question: 「3つ」と「三つ」は、どちらで書くのか
+  title: 数える語の書き方
+  point: 数える語は、考え方が漢数字で書くとしており、社内でも「三つ」と書く
+  qualifiers:
+    - 常用漢字表の訓による数え方(「一つ、二つ、三つ…」)は漢数字で書くのが定め
+    - 「一人、二人」「一日、二日」なども同様
+    - 横書き
+  not_copied:
+    - qualifier: 広報等で明確に数を数えているような場合などに限る
+      reason: F009 の、考え方が算用数字を使うことがあるとする場面の限定。社内では広報等の場面も含めて「三つ」と書くと決めたため(A2-2)、この要点の範囲に関わらない
+    - qualifier: 和語の数え方
+      reason: 要点の「数える語」で述べている
+    - qualifier: 常用漢字表の訓の整理に従う
+      reason: F054 の、漢数字で書く理由に付いた限定で、要点の範囲を狭めないため関わらない。理由は qualifiers の「常用漢字表の訓による数え方…」で写した
+  provenance: proposal
+  from: [Q1.2.2.1, Q1.2.2.2]
+  evidence: [F009, F054]
+- id: ch3-2-s2
+  chapter: ch3
+  section: ch3-2
+  question: 「数十人」と「数10人」は、どちらで書くのか
+  title: 概数の書き方
+  point: 概数は、考え方の決まりどおり「数十人」と漢数字で書く
+  provenance: cited
+  from: [Q1.2.2.1, Q1.2.2.2]
+  evidence: [F007]
+- id: ch3-2-s3
+  chapter: ch3
+  section: ch3-2
+  question: 数字は、全角と半角のどちらで書くのか
+  title: 数字の全角と半角
+  point: 数字は、考え方が書き手に任せる場合も含め、社内では半角にそろえる
+  qualifiers:
+    - フォントの選択によっては、場合がある、年月日などの一まとまりの部分
+    - 場合がある、情報処理において
+  not_copied:
+    - qualifier: 算用数字、文書内で統一する
+      reason: 要点の「考え方が書き手に任せる場合」で述べている。任された点は、語彙表で、文書の中でそろえることだけを求める点と定義している
+    - qualifier: データや金額等の数値を示す場合
+      reason: 要点は、データや金額の場合とそれ以外の場合の両方を半角にすると述べ、データや金額の場合に限らないため関わらない。データや金額は考え方が半角と定める(F006)
+  provenance: proposal
+  from: [Q1.2.2.1, Q1.2.2.2]
+  evidence: [F005, F006, F031, F032]
+- id: ch3-2-s4
+  chapter: ch3
+  section: ch3-2
+  question: ほかに、慣れた書き方と違う点はどこか
+  title: 括弧の中で終わる文
+  point: 括弧の中で文が終わるときは、世の中の慣れた書き方と違い、句点を打つ
+  qualifiers:
+    - 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限る
+  not_copied:
+    - qualifier: 括弧の中で文が終わる場合
+      reason: 要点の「括弧の中で文が終わるとき」で述べている
+  provenance: cited
+  from: [Q1.2.2.1]
+  evidence: [F013, F017]
+- id: ch4-1-s1
+  chapter: ch4
+  section: ch4-1
+  required: [exercise-guide]
+  question: 受講した後、何をするのか
+  title: 次に書く通知や報告
+  point: 社員は、次に書く通知や報告から、この書き方で数字と括弧を書く
+  provenance: proposal
+  from: [Q1]
+- id: ch4-1-s2
+  chapter: ch4
+  section: ch4-1
+  question: 迷ったときは、何を見ればよいのか
+  title: 迷ったときに見る一覧
+  point_from: section
+  provenance: cited
+  from: [Q1.2.3]
+  evidence: [F040, F041, F042, F043, F044, F045, F046, F047, F048, F049]
+  not_copied:
+    - qualifier: 目次の表記の原則の中の項目
+      reason: F040 の個別の場面に付いた限定で、この要点はその場面を述べないため関わらない
+    - qualifier: （１）句読点や括弧の使い方、（２）様々な符号の使い方の小見出しがある
+      reason: F041 の個別の場面に付いた限定で、この要点はその場面を述べないため関わらない
+    - qualifier: 索引は主要な語句だけを選び、全ての頁を掲げていない場合がある、( )内の数は建議の本文の頁、( )なしは解説の頁
+      reason: 前半は章の qualifiers の「索引は全ての頁を掲げていない場合がある」に写した。後半の頁の数の読み方は、要点が頁を述べないため関わらない
+- id: ap-s1
+  chapter: appendix
+  appendix_of: ch3-1-s1
+  objection: {claim: C2, index: 0}
+  question: 決まりを知っていても、習慣で書き方が分かれるのではないか
+  title: 習慣で分かれる場合
+  point: 任された点は、知っていても文書ごとに分かれうるため、社内の書き方で一つにする
+  not_copied:
+    - qualifier: 算用数字、文書内で統一する
+      reason: 要点の「任された点」で述べている。任された点は、語彙表で、文書の中でそろえることだけを求める点と定義している
+  provenance: proposal
+  from: [Q1.2]
+  evidence: [F005]
