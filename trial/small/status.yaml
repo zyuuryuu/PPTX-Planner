@@ -55,11 +55,12 @@ artifacts:
     approved_on: '2026-12-18'
   03-chapters.yaml:
     state: draft
-    commit: 2b2f14b
+    commit: 0837ea1
     rounds: 4
     checks:
     - checks/check-chapters-machine--all--4.yaml
     - checks/check-storyline-machine--all--4.yaml
+    - checks/compare-restored-points--all--3.yaml
     - checks/inspect-chapters--all--3.yaml
   04-chapter-states.yaml:
     state: checked
@@ -75,10 +76,11 @@ artifacts:
     - checks/check-storyline-machine--all--4.yaml
   04-storyline.yaml:
     state: draft
-    commit: 2b2f14b
+    commit: 0837ea1
     rounds: 4
     checks:
     - checks/check-storyline-machine--all--4.yaml
+    - checks/compare-restored-points--all--3.yaml
     - checks/inspect-storyline--all--2.yaml
   05-proof.yaml:
     state: draft
