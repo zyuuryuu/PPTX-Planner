@@ -1,0 +1,3583 @@
+# checks/check-chapter-machine--ch3--2.yaml
+task: check-chapter-machine
+target: 07-slides/ch3.yaml
+commit: 853a41a
+round: 2
+results:
+- check: K07-02
+  item: ch3-s1
+  verdict: pass
+  quote: 'title: 数の決まり'
+- check: K07-03
+  item: ch3-s1
+  verdict: pass
+  quote: 'body.type: tree、対応表の型: tree'
+- check: K07-04
+  item: ch3-s1
+  verdict: pass
+  quote: 'sources: [''F001'', ''F002'', ''F003'', ''F004'', ''F008'', ''F012'']'
+- check: K07-05
+  item: ch3-s1
+  verdict: fail
+  quote: 'sources: [''F001'', ''F002'', ''F003'', ''F004'', ''F008'', ''F012'']、中身での参照: 0か所'
+  reason: 中身(body)と説明(text)が、結論を否定する事実 F004 を参照していない
+- check: K07-07
+  item: ch3-s1
+  verdict: pass
+  quote: 'body.type: tree、highlight: 基本'
+- check: K07-08
+  item: ch3-s1
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-12
+  item: ch3-s1
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: K07-34
+  item: ch3-s1
+  verdict: pass
+  quote: 'body.type: tree'
+- check: K07-02
+  item: ch3-s2
+  verdict: pass
+  quote: 'title: 数の選べる点'
+- check: K07-03
+  item: ch3-s2
+  verdict: pass
+  quote: 'body.type: tree、対応表の型: tree'
+- check: K07-04
+  item: ch3-s2
+  verdict: pass
+  quote: 'sources: [''F004'', ''F005'', ''F007'', ''F009'', ''F033'']'
+- check: K07-05
+  item: ch3-s2
+  verdict: fail
+  quote: 'sources: [''F004'', ''F005'', ''F007'', ''F009'', ''F033'']、中身での参照: 0か所'
+  reason: 中身(body)と説明(text)が、結論を否定する事実 F005 を参照していない
+- check: K07-07
+  item: ch3-s2
+  verdict: pass
+  quote: 'body.type: tree、highlight: 数の書き方'
+- check: K07-08
+  item: ch3-s2
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-12
+  item: ch3-s2
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: K07-34
+  item: ch3-s2
+  verdict: pass
+  quote: 'body.type: tree'
+- check: K07-02
+  item: ch3-s3
+  verdict: pass
+  quote: 'title: 括弧と句点の決まり'
+- check: K07-03
+  item: ch3-s3
+  verdict: pass
+  quote: 'body.type: tree、対応表の型: tree'
+- check: K07-04
+  item: ch3-s3
+  verdict: pass
+  quote: 'sources: [''F021'', ''F023'', ''F024'', ''F025'']'
+- check: K07-07
+  item: ch3-s3
+  verdict: pass
+  quote: 'body.type: tree、highlight: （）と「」の句点'
+- check: K07-08
+  item: ch3-s3
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-12
+  item: ch3-s3
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: K07-34
+  item: ch3-s3
+  verdict: pass
+  quote: 'body.type: tree'
+- check: K07-02
+  item: ch3-s4
+  verdict: pass
+  quote: 'title: 括弧の選べる点'
+- check: K07-03
+  item: ch3-s4
+  verdict: pass
+  quote: 'body.type: tree、対応表の型: tree'
+- check: K07-04
+  item: ch3-s4
+  verdict: pass
+  quote: 'sources: [''F022'', ''F027'', ''F030'']'
+- check: K07-05
+  item: ch3-s4
+  verdict: fail
+  quote: 'sources: [''F022'', ''F027'', ''F030'']、中身での参照: 0か所'
+  reason: 中身(body)と説明(text)が、結論を否定する事実 F027 を参照していない
+- check: K07-07
+  item: ch3-s4
+  verdict: pass
+  quote: 'body.type: tree、highlight: 括弧の選べる点'
+- check: K07-08
+  item: ch3-s4
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-12
+  item: ch3-s4
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: K07-34
+  item: ch3-s4
+  verdict: pass
+  quote: 'body.type: tree'
+- check: K07-06
+  verdict: pass
+  quote: 対象がない
+- check: K07-16
+  verdict: pass
+  quote: 対象がない
+- check: K07-38
+  verdict: pass
+  quote: 対象がない
+- check: K07-10
+  verdict: fail
+  quote: --base の指定がない
+  reason: 比べる元の版がない。--base に、章のブランチを分けた元のブランチを指定する
+- check: K07-43
+  item: ch3-s1 verbatim[0]
+  verdict: pass
+  quote: 'F008: 二十余人 数十人 四、五十人'
+- check: K07-43
+  item: ch3-s1 verbatim[1]
+  verdict: pass
+  quote: 'F004: １億 2,644 万 3,000 人 ／ １億 2644 万 3000 人'
+- check: K07-43
+  item: ch3-s2 verbatim[0]
+  verdict: pass
+  quote: 'F009: 算用数字で統一したい場合は、「20 人余り」「40～50 人」などと書き方を工…'
+- check: K07-43
+  item: ch3-s3 verbatim[0]
+  verdict: pass
+  quote: 'F023: 「決める。」と発言した。'
+- check: K07-43
+  item: ch3-s3 verbatim[1]
+  verdict: pass
+  quote: 'F025: 予定している（日程は未定である。）。'
+- check: K07-43
+  item: ch3-s3 verbatim[2]
+  verdict: pass
+  quote: 'F024: 名詞、単語としての使用、強調表現、日付等'
+- check: K07-43
+  item: ch3-s4 verbatim[0]
+  verdict: pass
+  quote: 'F027: 予定しています（日程は未定です）。'
+- check: K07-43
+  item: ch3-s4 verbatim[1]
+  verdict: pass
+  quote: 'F030: 進捗状況について（報告）'
+- check: K07-43
+  item: ch3-s4 verbatim[2]
+  verdict: pass
+  quote: 'F027: 一般の社会生活においては、括弧内の句点を省略することが多い。'
+- check: K07-44
+  item: ch3-s1
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-44
+  item: ch3-s2
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-44
+  item: ch3-s3
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-44
+  item: ch3-s4
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-45
+  verdict: pass
+  quote: 対象がない
+- check: K07-46
+  verdict: pass
+  quote: 対象がない
+- check: K07-11
+  item: ch3-s1
+  verdict: pass
+  quote: 'text: １億 2,644 万 3,000 人 ／ １億 2644 万 3000 人'
+- check: K07-24
+  item: ch3-s1
+  verdict: pass
+  quote: '参照: [''{ch3-s2}'']'
+- check: K07-11
+  item: ch3-s2
+  verdict: pass
+  quote: 'text: 算用数字で統一したい場合は、「20 人余り」「40～50 人」などと書き方を工…'
+- check: K07-24
+  item: ch3-s2
+  verdict: pass
+  quote: '参照: [''{ch3-s1}'', ''{ch3-s1}'', ''{ch2-s2}'']'
+- check: K07-11
+  item: ch3-s3
+  verdict: pass
+  quote: 'text: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる…'
+- check: K07-24
+  item: ch3-s3
+  verdict: pass
+  quote: '参照: なし'
+- check: K07-11
+  item: ch3-s4
+  verdict: pass
+  quote: 'text: 一般の社会生活においては、括弧内の句点を省略することが多い。'
+- check: K07-24
+  item: ch3-s4
+  verdict: pass
+  quote: '参照: [''{ch2-s2}'']'
+- check: K07-18
+  verdict: pass
+  quote: 対象がない
+- check: K07-29
+  item: T-comma
+  verdict: pass
+  quote: 'コンマ: defined_in: ch3-s1「横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとに…」'
+- check: K07-29
+  item: T-gaisuu
+  verdict: pass
+  quote: '概数: defined_in: ch3-s1「横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとに…」'
+- check: K07-29
+  item: T-kakkonaikuten
+  verdict: pass
+  quote: '括弧内の句点: defined_in: ch3-s3「閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる…」'
+- check: K07-29
+  item: T-hyoudai
+  verdict: pass
+  quote: '標題: defined_in: ch3-s4「解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことが…」'
+- check: K07-14
+  item: ch3-s1
+  verdict: pass
+  quote: '根拠の限定 7件: 写した 5件、not_copied 2件(単位の漢字と算用数字を合わせて使う場合、省いてもよい(任意))'
+- check: K07-14
+  item: ch3-s2
+  verdict: pass
+  quote: '根拠の限定 8件: 写した 5件、not_copied 3件(省いてもよい(任意)、場合がある、数字の全角・半角)'
+- check: K07-14
+  item: ch3-s3
+  verdict: pass
+  quote: '根拠の限定 6件: 写した 6件、not_copied 0件'
+- check: K07-14
+  item: ch3-s4
+  verdict: pass
+  quote: '根拠の限定 6件: 写した 5件、not_copied 1件(一般の社会生活では)'
+- check: KX-02
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-04
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-02
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-04
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-02
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-04
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-02
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-04
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-02
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-04
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-02
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-04
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-02
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-04
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-02
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-04
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-02
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-04
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-02
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-04
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-02
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-04
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-02
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-04
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-02
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-04
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-02
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-04
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-02
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-04
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-02
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-04
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-02
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-04
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-02
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-04
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-02
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-04
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-02
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-04
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-02
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-04
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-02
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-04
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-02
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-04
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-02
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-04
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-02
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-04
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-02
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-04
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-02
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-04
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-02
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-04
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-02
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-04
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-02
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-04
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-02
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-04
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-02
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-04
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-02
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-04
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-02
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-04
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-02
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-04
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-02
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-04
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-02
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-04
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-02
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-04
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-02
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-04
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-02
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-04
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-02
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-04
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-02
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-04
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-02
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-04
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-02
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-04
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-02
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-04
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-02
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-04
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-02
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-04
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-02
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-04
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-01
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-01
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-01
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-01
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-01
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-01
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-01
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-01
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-01
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-01
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-01
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-01
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-01
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-01
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-01
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-01
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-01
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-01
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-01
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-01
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-01
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-01
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-01
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-01
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-01
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-01
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-01
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-01
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-01
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-01
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-01
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-01
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-01
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-01
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-01
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-01
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-01
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-01
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-01
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-01
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-01
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-01
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-01
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-01
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-11
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-11
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-11
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-11
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-11
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-11
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-11
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-11
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-11
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-11
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-11
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-11
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-11
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-11
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-11
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-11
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-11
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-11
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-11
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-11
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-11
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-11
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-11
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-11
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-11
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-11
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-11
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-11
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-11
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-11
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-11
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-11
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-11
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-11
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-11
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-11
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-11
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-11
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-11
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-11
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-11
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-11
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-11
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-11
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-11
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-11
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-11
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-11
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-13
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-14
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-13
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-14
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-13
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-14
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-13
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-14
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-15
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-16
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-15
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-16
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-15
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-16
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-15
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-16
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-15
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-16
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-15
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-16
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-15
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-16
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-15
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-16
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-15
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-16
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-15
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-16
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-15
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-16
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-15
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-16
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-15
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-16
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-15
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-16
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-15
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-16
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-15
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-16
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-15
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-16
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-15
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-16
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-15
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-16
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-15
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-16
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-15
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-16
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-15
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-16
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-15
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-16
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-15
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-16
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-15
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-16
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-15
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-16
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-15
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-16
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-15
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-16
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-15
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-16
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-15
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-16
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-15
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-16
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-15
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-16
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-15
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-16
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-15
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-16
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-15
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-16
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-15
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-16
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-15
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-16
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-15
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-16
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-15
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-16
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-15
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-16
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-15
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-16
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-15
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-16
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-15
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-16
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-15
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-16
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-15
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-16
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-15
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-16
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-15
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-16
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-15
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-16
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-17
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-18
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-19
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-17
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-18
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-19
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-18
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-19
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-18
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-19
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-18
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-19
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-18
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-19
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-18
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-19
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-18
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-19
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-18
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-19
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-18
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-19
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-18
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-19
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-18
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-19
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-18
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-19
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-17
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-18
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-19
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-17
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-18
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-19
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-18
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-19
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-18
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-19
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-18
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-19
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-18
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-19
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-18
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-19
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-18
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-19
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-18
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-19
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-18
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-19
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-18
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-19
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-18
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-19
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-17
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-18
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-19
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-17
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-18
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-19
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-18
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-19
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-18
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-19
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-18
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-19
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-18
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-19
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-18
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-19
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-18
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-19
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-18
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-19
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-18
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-19
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-18
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-19
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-18
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-19
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-18
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-19
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-17
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-18
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-19
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-17
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-18
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-19
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-18
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-19
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-18
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-19
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-18
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-19
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-18
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-19
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-18
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-19
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-18
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-19
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-18
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-19
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-18
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-19
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-03
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-05
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-06
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-07
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-08
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-12
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-20
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-21
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-22
+  item: ch3-s1 title
+  verdict: pass
+  quote: 数の決まり
+- check: KX-03
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-05
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-06
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-07
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-08
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-12
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-20
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-21
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-22
+  item: ch3-s1 point
+  verdict: pass
+  quote: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る
+- check: KX-03
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-05
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-06
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-07
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-08
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-12
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-20
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-21
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-22
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 横書きの数は、算用数字で書くのが基本である。 日付と時刻、割合も算用数字で書く。 四桁以上の数は、三桁ごとにコンマで区切る。 算用数字で書く基本から外れるものに、概数と、兆・億・万の単位の字がある。 概数は「二十余人」「数十人」のように漢…
+- check: KX-03
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-05
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-06
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-07
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-08
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-12
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-20
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-21
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-22
+  item: ch3-s1 body.data.root
+  verdict: pass
+  quote: 横書きの数
+- check: KX-03
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-05
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-06
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-07
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-08
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-12
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-20
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-21
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-22
+  item: ch3-s1 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-03
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-05
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-06
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-07
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-08
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-12
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-20
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-21
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-22
+  item: ch3-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方と建議の例
+- check: KX-03
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-05
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-06
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-07
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-08
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-12
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-20
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-21
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-22
+  item: ch3-s1 body.data.children[0].name
+  verdict: pass
+  quote: 基本
+- check: KX-03
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-05
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-06
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-07
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-08
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-12
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-20
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-21
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-22
+  item: ch3-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 算用数字で書く
+- check: KX-03
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-05
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-06
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-07
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-08
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-12
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-20
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-21
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-22
+  item: ch3-s1 body.data.children[0].children[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る
+- check: KX-03
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-05
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-06
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-07
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-08
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-12
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-20
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-21
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-22
+  item: ch3-s1 body.data.children[1].name
+  verdict: pass
+  quote: 基本から外れる場合
+- check: KX-03
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-05
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-06
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-07
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-08
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-12
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-20
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-21
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-22
+  item: ch3-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 概数は漢数字
+- check: KX-03
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-05
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-06
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-07
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-08
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-12
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-20
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-21
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-22
+  item: ch3-s1 body.data.children[1].children[2]
+  verdict: pass
+  quote: 兆・億・万は漢字の単位
+- check: KX-03
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-05
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-06
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-07
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-08
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-12
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-20
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-21
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-22
+  item: ch3-s1 body.data.children[1].children[3]
+  verdict: pass
+  quote: 単位の漢字と合わせるとコンマを省ける
+- check: KX-03
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-05
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-06
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-07
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-08
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-12
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-20
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-21
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-22
+  item: ch3-s2 title
+  verdict: pass
+  quote: 数の選べる点
+- check: KX-03
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-05
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-06
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-07
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-08
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-12
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-20
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-21
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-22
+  item: ch3-s2 point
+  verdict: pass
+  quote: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている
+- check: KX-03
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-05
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-06
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-07
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-08
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-12
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-20
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-21
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-22
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 数の書き方には、書き手の選べる点と、決まっている点の二つがある。 建議は、数字の全角と半角に特に定めを置かず、使い分けの考え方を文書内で統一するとしている。 ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。 全角の…
+- check: KX-03
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-05
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-06
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-07
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-08
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-12
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-20
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-21
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-22
+  item: ch3-s2 body.data.root
+  verdict: pass
+  quote: 数の書き方
+- check: KX-03
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-05
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-06
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-07
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-08
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-12
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-20
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-21
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-22
+  item: ch3-s2 body.data.levels[0]
+  verdict: pass
+  quote: 建議
+- check: KX-03
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-05
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-06
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-07
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-08
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-12
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-20
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-21
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-22
+  item: ch3-s2 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-03
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-05
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-06
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-07
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-08
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-12
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-20
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-21
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-22
+  item: ch3-s2 body.data.children[0].name
+  verdict: pass
+  quote: 選べる点
+- check: KX-03
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-05
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-06
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-07
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-08
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-12
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-20
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-21
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-22
+  item: ch3-s2 body.data.children[0].children[0]
+  verdict: pass
+  quote: 数字の全角と半角（文書内で統一）
+- check: KX-03
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-05
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-06
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-07
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-08
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-12
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-20
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-21
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-22
+  item: ch3-s2 body.data.children[0].children[1]
+  verdict: pass
+  quote: コンマの省略（単位の漢字と合わせる場合）
+- check: KX-03
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-05
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-06
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-07
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-08
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-12
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-20
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-21
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-22
+  item: ch3-s2 body.data.children[0].children[2]
+  verdict: pass
+  quote: 概数を算用数字で書く工夫
+- check: KX-03
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-05
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-06
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-07
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-08
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-12
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-20
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-21
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-22
+  item: ch3-s2 body.data.children[1].name
+  verdict: pass
+  quote: 決まり
+- check: KX-03
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-05
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-06
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-07
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-08
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-12
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-20
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-21
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-22
+  item: ch3-s2 body.data.children[1].children[0]
+  verdict: pass
+  quote: データや金額の数値は半角
+- check: KX-03
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-05
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-06
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-07
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-08
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-12
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-20
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-21
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-22
+  item: ch3-s3 title
+  verdict: pass
+  quote: 括弧と句点の決まり
+- check: KX-03
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-05
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-06
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-07
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-08
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-12
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-20
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-21
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-22
+  item: ch3-s3 point
+  verdict: pass
+  quote: 文が括弧の中で終わるときは閉じ括弧の前に、文の終わりの注釈ならその後に句点を打つ
+- check: KX-03
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-05
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-06
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-07
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-08
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-12
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-20
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-21
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-22
+  item: ch3-s3 text
+  verdict: pass
+  quote: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない
+- check: KX-03
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-05
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-06
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-07
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-08
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-12
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-20
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-21
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-22
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 法令や公用文で使う括弧は、（）と「」が基本である。 括弧の中に括弧を使うときも、そのまま重ねる。 句点の位置は、括弧の使われ方で決まる。 各枝の二つ目の葉は、建議の例である。 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。 この句…
+- check: KX-03
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-05
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-06
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-07
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-08
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-12
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-20
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-21
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-22
+  item: ch3-s3 body.data.root
+  verdict: pass
+  quote: （）と「」の句点
+- check: KX-03
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-05
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-06
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-07
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-08
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-12
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-20
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-21
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-22
+  item: ch3-s3 body.data.levels[0]
+  verdict: pass
+  quote: 場合
+- check: KX-03
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-05
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-06
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-07
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-08
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-12
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-20
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-21
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-22
+  item: ch3-s3 body.data.levels[1]
+  verdict: pass
+  quote: 句点の位置と建議の例
+- check: KX-03
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-05
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-06
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-07
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-08
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-12
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-20
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-21
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-22
+  item: ch3-s3 body.data.children[0].name
+  verdict: pass
+  quote: 括弧の中で文が終わる
+- check: KX-03
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-05
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-06
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-07
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-08
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-12
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-20
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-21
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-22
+  item: ch3-s3 body.data.children[0].children[0]
+  verdict: pass
+  quote: 閉じ括弧の前に打つ
+- check: KX-03
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-05
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-06
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-07
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-08
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-12
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-20
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-21
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-22
+  item: ch3-s3 body.data.children[1].name
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-03
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-05
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-06
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-07
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-08
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-12
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-20
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-21
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-22
+  item: ch3-s3 body.data.children[1].children[0]
+  verdict: pass
+  quote: 閉じた括弧の後に打つ
+- check: KX-03
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-05
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-06
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-07
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-08
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-12
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-20
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-21
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-22
+  item: ch3-s3 body.data.children[2].name
+  verdict: pass
+  quote: 文でない場合
+- check: KX-03
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-05
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-06
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-07
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-08
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-12
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-20
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-21
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-22
+  item: ch3-s3 body.data.children[2].children[0]
+  verdict: pass
+  quote: 打たない
+- check: KX-03
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-05
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-06
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-07
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-08
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-12
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-20
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-21
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-22
+  item: ch3-s4 title
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-03
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-05
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-06
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-07
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-08
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-12
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-20
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-21
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-22
+  item: ch3-s4 point
+  verdict: pass
+  quote: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる
+- check: KX-03
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-05
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-06
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-07
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-08
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-12
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-20
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-21
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-22
+  item: ch3-s4 notes
+  verdict: pass
+  quote: この研修で扱う括弧の選べる点は、次の二つである。 一つは括弧内の句点の省略である。 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。 下の説明は建議の文で、一般の社会生活では省くことが多いという様…
+- check: KX-03
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-05
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-06
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-07
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-08
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-12
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-20
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-21
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-22
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 括弧の選べる点
+- check: KX-03
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-05
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-06
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-07
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-08
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-12
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-20
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-21
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-22
+  item: ch3-s4 body.data.levels[0]
+  verdict: pass
+  quote: 点
+- check: KX-03
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-05
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-06
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-07
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-08
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-12
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-20
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-21
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-22
+  item: ch3-s4 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-03
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-05
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-06
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-07
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-08
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-12
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-20
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-21
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-22
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 括弧内の句点
+- check: KX-03
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-05
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-06
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-07
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-08
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-12
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-20
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-21
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-22
+  item: ch3-s4 body.data.children[0].children[0]
+  verdict: pass
+  quote: 解説・広報等で省くことがある
+- check: KX-03
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-05
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-06
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-07
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-08
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-12
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-20
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-21
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-22
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 括弧の使い方
+- check: KX-03
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-05
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-06
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-07
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-08
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-12
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-20
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-21
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
+- check: KX-22
+  item: ch3-s4 body.data.children[1].children[0]
+  verdict: pass
+  quote: 標題に括弧を使うこともできる
