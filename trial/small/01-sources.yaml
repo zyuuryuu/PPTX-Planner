@@ -9,6 +9,9 @@
 #   分かれている点が3つと答えた証言(F039)→ H3 supports(ほかの点は「分からない」で、分かれていない意味ではないため弱い)。
 #   R1-09 の F050-F062 も同じ付け方による(漢数字を使う定めと、引用で算用数字にする定め → H1 supports。「場合もある」「こともある」で判断を残す F055、F059、F062 → H1 contradicts、H2 supports)。
 #   用語の説明、目次と索引、情報処理や読み取りの注意など、仮説の間で予想が分かれないもの → 全て neutral。
+# class: 設計セッションが write-claims(工程2)で書いた。語彙表の分類 T-kimari(決まり)と T-makasareta(任された点)。付け方は stance と同じで、
+#   H1 supports の定め → T-kimari、H1 contradicts の定め → T-makasareta。stance が neutral でも、定めがないと述べる F022、F023 と、
+#   F059 と同じ段落の F034 は T-makasareta とした。用語、目次と索引、注意、証言には付けない(decisions.md の D012)。
 - id: F001
   statement: 横書きでは算用数字を使う(建議の本文)
   kind: fact
@@ -27,6 +30,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F002
   statement: 四桁以上の大きな数は、三桁ごとにコンマで区切って書く
   kind: fact
@@ -45,6 +49,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F003
   statement: 兆・億・万の単位は漢字で書き、千・百は漢字にせず算用数字(5,000、300)で書く
   kind: fact
@@ -63,6 +68,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F004
   statement: 単位の漢字と算用数字を合わせて使う場合は、コンマを省いてもよい(コンマの有無は書き手に委ねられている)
   kind: fact
@@ -81,6 +87,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F005
   statement: 算用数字を全角にするか半角にするかに特に定めはなく、文書内で統一する(判断は書き手に委ねられている)
   kind: fact
@@ -99,6 +106,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F006
   statement: データや金額等の数値を示す場合は半角数字を用いる
   kind: fact
@@ -117,6 +125,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F007
   statement: 概数は漢数字を使う(建議の本文)。例は「二十余人」「数十人」「四、五十人」
   kind: fact
@@ -136,6 +145,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F008
   statement: 概数を算用数字で統一したい場合は、「20人余り」「40～50人」のように書き方を工夫する
   kind: fact
@@ -155,6 +165,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F009
   statement: 「一つ、二つ」などの数え方は常用漢字表の訓による数え方として漢数字で書くが、一般の社会生活では横書きで「１つ、２つ」が広く使われており、広報等で明確に数を数えているような場合などに限って算用数字を用いることがある
   kind: fact
@@ -177,6 +188,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F010
   statement: 算用数字を使う横書きでは「３か所」「７か月」と書き、「３ヶ所」「７カ月」とは書かない
   kind: fact
@@ -196,6 +208,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F011
   statement: 括弧は（）(丸括弧)と「」(かぎ括弧)を基本とし、括弧の中の括弧もそのまま重ねて用いる
   kind: fact
@@ -214,6 +227,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F012
   statement: 解説・広報等では、「」の中で『』を使うこと、閉じの丸括弧「）」のみを用いることもある
   kind: fact
@@ -233,6 +247,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F013
   statement: 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ
   kind: fact
@@ -251,6 +266,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F014
   statement: 引用部分や文以外(名詞、単語としての使用、強調表現、日付等)に用いる括弧、および文が名詞で終わる場合は、括弧内に句点を打たない
   kind: fact
@@ -269,6 +285,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F015
   statement: 文末の括弧が部分的な注釈なら、閉じた括弧の後に句点を打つ
   kind: fact
@@ -287,6 +304,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F016
   statement: 括弧が二つ以上の文、または文章全体の注釈なら、最後の文と括弧の間に句点を打つ
   kind: fact
@@ -305,6 +323,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F017
   statement: 一般の社会生活では括弧内の句点を省略することが多く、解説・広報等では文が終わっていることがはっきりしている場合に限って省略することがある
   kind: fact
@@ -324,6 +343,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F018
   statement: 【】(隅付き括弧)は項目を示したり強調すべき点を目立たせたりする目的で多く使われ、文書内で用法を統一する
   kind: fact
@@ -342,6 +362,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F019
   statement: （）「」『』【】のほかの括弧類は慣用が定着しているとは言い難く、むやみに使用せず、必要な場合には文書内で用法を統一して使う
   kind: fact
@@ -362,6 +383,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F020
   statement: 項目の細別と階層は、横書きの場合の例として第１、１、（１）、ア、（ア）の順序を用いるが、数字や記号等は必ずしもこれに従う必要はなく、ローマ数字やローマ字等も用いることができる
   kind: fact
@@ -383,6 +405,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F021
   statement: 矢印や、箇条書・見出しの冒頭に置く符号(・、○、●、◎、◇、◆、□、■ 等)の用い方に特に定めはなく、文書内で統一する
   kind: fact
@@ -401,6 +424,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F022
   statement: 「＊」(アステリスク)は文中の語句に付けて注や補足に導く符号として例示されている
   kind: fact
@@ -419,6 +443,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F023
   statement: 「※」(米印又は星)は見出しや補足的事項の頭に付けて目立たせる符号として例示されている
   kind: fact
@@ -437,6 +462,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F024
   statement: 使用する情報機器に搭載された日本語入力システムの環境や設定によっては、漢字、丸囲み数字（①②③等）、単位記号、符号、半角カナ文字等の中に、電子的な情報交換の難しいものがある
   kind: fact
@@ -601,6 +627,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F036
   statement: 社内の通知や報告で、数字の全角と半角(「12月」と「１２月」)の書き方が分かれていると依頼者が見ている
   kind: testimony
@@ -867,6 +894,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F051
   statement: 建議は、縦書きされた漢数字を横書きで引用する場合は、原則として算用数字にすると定めている
   kind: fact
@@ -886,6 +914,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F052
   statement: 解説は、漢数字を使う語を構成する数の類型として、熟語、成語、ことわざを構成する数を挙げている
   kind: fact
@@ -905,6 +934,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F053
   statement: 解説は、常用漢字表の訓、付表の語を用いた数え方を漢数字で書く例として、一つ・二つ、一人・二人、一日(ついたち)・二日、一間・二間を挙げている
   kind: fact
@@ -923,6 +953,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F054
   statement: 解説の注記は、「ひとつ、ふたつ、みっつ…」は和語で、常用漢字表で漢字の訓として整理されていることに従い「一つ、二つ、三つ…」と書くとし、学校教育でも同様に扱われているとしている
   kind: fact
@@ -942,6 +973,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F055
   statement: 解説の注記は、一般の社会生活では横書きで「１つ、２つ、３つ…」の表記が広く使われているとし、広報等で明確に数を数えているような場合などに限って、算用数字を用いて表記することがあるとしている。「一人、二人、三人…」「一日、二日、三日…」でも同様とする。使う場面の判断は書き手に委ねられている
   kind: fact
@@ -962,6 +994,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F056
   statement: 解説は、他の数字と置き換えられない数(三権分立、六法全書、七福神、二十四節気)を漢数字で書くとしている
   kind: fact
@@ -980,6 +1013,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F057
   statement: 解説は、歴史、伝統文化、宗教等の用語(前九年の役、三国干渉、三代目坂田藤十郎、お七夜、七五三、四十九日)を漢数字で書く例として挙げている
   kind: fact
@@ -998,6 +1032,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F058
   statement: 解説は、縦書きされた漢数字を横書きで引用する場合は算用数字にするとし、「昭和五十六年内閣告示第一号」を「昭和56年内閣告示第１号」に直す例を示している
   kind: fact
@@ -1016,6 +1051,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F059
   statement: 解説は、縦書きされた漢数字を横書きで引用する場合には原則として算用数字にするとしたうえで、元の表記を示すために漢数字を用いる場合もあるとしている。算用数字にするか漢数字のままにするかの判断が残されている
   kind: fact
@@ -1037,6 +1073,7 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]
 - id: F060
   statement: 解説は、概数を示すために漢数字を用いる場合は「数箇所」「数十箇所」のように「箇」を使うとし、「何箇所」「何箇月」なども「箇」を用いるとしている
   kind: fact
@@ -1056,6 +1093,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F061
   statement: 解説は、縦書きで漢数字を用いる場合は「三箇所」「七箇月」と書き、これを横書きで引用するときは「３か所」「７か月」のように直すとしている
   kind: fact
@@ -1075,6 +1113,7 @@
     H2: neutral
     H3: neutral
   verified: true
+  class: [T-kimari]
 - id: F062
   statement: 解説は、横書きで引用するとき、必要に応じて元の縦書きにおける表記と同じにすることもあるとしている。算用数字に直すか元の表記を残すかは、必要に応じた判断に委ねられている
   kind: fact
@@ -1095,3 +1134,4 @@
     H2: supports
     H3: neutral
   verified: true
+  class: [T-makasareta]

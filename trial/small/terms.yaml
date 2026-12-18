@@ -1,1 +1,118 @@
-terms: []
+# 語彙表。工程2(register-terms)で、主張の骨子 02-claims.yaml の answer、summary、主張の文から、
+# 名詞と動作を指す語を抜き出して分けた。抜き出しの道具(extract-terms)がまだないため、
+# 機械の検査 KX-17 が「登録のない語」として挙げた漢字とカタカナの並びを、抜き出した語の一覧として使った(decisions.md の D013)。
+# 対象を指す語は terms に、それ以外の一般の語は allowed に入れた。terms の一覧は、依頼者が確認する(confirm-terms。requests/Q2-2.md)。
+terms:
+  - id: T-kobun
+    term: 公用文作成の考え方
+    kind: noun
+    definition: 文化審議会が令和4年1月7日に建議した「公用文作成の考え方」(建議と解説)。この資料の土台
+    not: []
+    note: 略して「考え方」と呼ぶかは、依頼者に確かめる(Q2-2)
+    defined_in: null
+    no_definition: ブリーフの「読み手が既に知っていること」(先月の研修で概要を聞いている)
+  - id: T-shain
+    term: 社員
+    kind: noun
+    definition: 通知や報告を書く立場の、同じ組織の社員。資料の読み手(先月の研修の受講者)を含む
+    not: [T-kakite]
+    note: 「職員」とは呼ばない(A0-3)
+    defined_in: null
+    no_definition: 読み手自身を指す語で、説明が要らない
+  - id: T-kakite
+    term: 書き手
+    kind: noun
+    definition: ある通知や報告を書く人。公用文作成の考え方が「判断を任せる」相手
+    not: [T-shain]
+    note: 社員一般ではなく、1つの文書を書く人を指す
+    defined_in: null
+    no_definition: null
+  - id: T-suji
+    term: 数字
+    kind: noun
+    definition: 通知や報告の中で、数を表す文字(算用数字と漢数字)
+    not: []
+    defined_in: null
+    no_definition: null
+  - id: T-kakko
+    term: 括弧
+    kind: noun
+    definition: 通知や報告の中で使う、丸括弧、かぎ括弧などの符号
+    not: []
+    defined_in: null
+    no_definition: null
+  - id: T-kimari
+    term: 決まり
+    kind: noun
+    definition: 公用文作成の考え方が、数字と括弧の書き方を一つに定めている点
+    excludes: [T-makasareta]
+    not: [T-makasareta, T-shanai]
+    defined_in: null
+    no_definition: null
+  - id: T-makasareta
+    term: 任された点
+    kind: noun
+    definition: 公用文作成の考え方が、数字と括弧の書き方を一つに定めず、書き手の判断に任せている点。文書の中でそろえることだけを求めている
+    not: [T-kimari, T-shanai]
+    defined_in: null
+    no_definition: null
+  - id: T-shanai
+    term: 社内の書き方
+    kind: noun
+    definition: 任された点について、社内で一つに決めた書き方
+    not: [T-kimari, T-makasareta]
+    note: どの点をどう書くかは、依頼者が決める(Q2-2)
+    defined_in: null
+    no_definition: null
+  - id: T-zenkaku
+    term: 全角
+    kind: noun
+    definition: 文字の幅の種類の一つ。漢字と同じ幅で書く数字や英字(「１２月」の「１２」)
+    not: [T-hankaku]
+    defined_in: null
+    no_definition: null
+  - id: T-hankaku
+    term: 半角
+    kind: noun
+    definition: 文字の幅の種類の一つ。全角の半分の幅で書く数字や英字(「12月」の「12」)
+    not: [T-zenkaku]
+    defined_in: null
+    no_definition: null
+  - id: T-machigae
+    term: 間違えやすい点
+    kind: noun
+    definition: 社員が数字と括弧の書き方を誤りやすい所。社内で書き方が分かれていると分かっている3点と、公用文作成の考え方が一般の慣用と違うと注意を促す点
+    not: [T-makasareta]
+    defined_in: null
+    no_definition: null
+  - id: T-hikusaki
+    term: 引く先
+    kind: noun
+    definition: 書き方に迷ったときに見るもの。公用文作成の考え方の目次と索引の項目
+    not: []
+    defined_in: null
+    no_definition: null
+banned:
+  - term: 職員
+    reason: 依頼者が A0-3 で、受講者の呼び方を「社員」にそろえると決めた
+    use: [T-shain]
+allowed:
+  - 一つ
+  - 一部
+  - 大半
+  - 定める
+  - 書く
+  - 書き方
+  - 書ける
+  - 決める
+  - 任せる
+  - 沿う
+  - 点
+  - 社内
+  - 言葉
+  - 意味
+  - 迷う
+  - 知る
+  - 見込む
+  - 分かる
+  - 分かれる
