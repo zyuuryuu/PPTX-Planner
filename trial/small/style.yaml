@@ -1,0 +1,72 @@
+# 資料の表現規約(数字と括弧の書き方の回)。書式は docs/style-rules.md の「規約の構成」。
+# 写した元:
+#   - 資料の型の定義: 付属する定義の研修資料(training。docs/deck-types.md)。limits は null で、写す値がない。
+#     下の limits は、設計セッションが口頭で説明する10枚の資料として置いた仮の値である(decisions.md の D001)。
+#   - 個人の表現規約: 置き場のファイルがない。docs/style-rules.md が定める個人の表現規約の初期値を、rules に写した。
+limits:
+  max_claims: 4                    # 主張(研修資料では、習得する項目)の数の上限。15分・10枚で扱える数
+  summary_max_chars: 80            # 要約の文の字数の上限
+  title_max_chars: 20              # 題の字数の上限(1行に収める)
+  point_max_chars: 50              # 要点の字数の上限(画面で2行に収まる字数)
+  section_max_slides: 4            # 1節あたりの枚数の上限
+  section_summary_min_slides: 4    # 節のまとめを置く境目の枚数
+  max_commas: 2                    # 1文の読点の数の上限
+  max_kanji_run: 8                 # 漢字の連なりの字数の上限
+  max_no_chain: 2                  # 「名詞+の」が続く回数の上限
+  sentence_max_chars:              # 1文の字数の上限(文の種類ごと。default はその他の種類)
+    default: 50
+    summary: 80
+    notes: 100                     # 口頭の資料のノートは緩める(docs/writing.md の「機械で測るもの」)
+  max_same_word: 3                 # 1文の中で同じ語が現れる回数の上限
+rules:
+  # 個人の表現規約の初期値(docs/style-rules.md)。機械で検出するものは、docs/writing.md の辞書で検査する。
+  - id: R001
+    rule: 情報を足さない飾りの形容を書かない
+    reason: 読み手の注意を、情報のない語に使わせない
+    check: mechanical              # 辞書 tools/textlint/decoration.yml(KX-06)。辞書にない語は検査セッションが見る
+    issue: null
+    exceptions: []
+  - id: R002
+    rule: 読み手が知っている前提を説明しない
+    reason: 受講者は先月の研修で「公用文作成の考え方」の概要を聞いている
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R003
+    rule: 本題の前に前置きを書かない
+    reason: 15分の枠で、本題に使う時間を削らない
+    check: mechanical              # 辞書 tools/textlint/openers.yml(KX-07)
+    issue: null
+    exceptions: []
+  - id: R004
+    rule: 資料自身の狙いや構成を語る文を書かない
+    reason: 構成は題と並びで伝わる。語る文は情報を足さない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R005
+    rule: 依頼や検討の経緯を写した文を書かない
+    reason: 受講者は、資料を作った過程を知らなくてよい
+    check: mechanical
+    forbid: [依頼者, ブリーフ]
+    issue: null
+    exceptions: []
+  - id: R006
+    rule: 専門用語と略語には補足を付ける
+    reason: 受講者は、文字の種類や符号の名前(全角、半角、丸括弧など)を正確に知っているとは限らない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R007
+    rule: 接続詞の代わりに矢印や記号を使わない
+    reason: 記号は、因果、順序、言い換えのどれかを読み手に決めさせる
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R008
+    rule: 意味を持たないアイコン、見た目のために数を揃えた項目、意味のない囲みを使わない
+    reason: 形は意味を伝える(docs/visual-grammar.md)
+    check: inspection
+    issue: null
+    exceptions: []
+accepted: []
