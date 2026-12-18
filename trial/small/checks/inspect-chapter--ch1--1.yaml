@@ -1,0 +1,78 @@
+# 検査セッションの判定(1回目)。作業 inspect-chapter、章 ch1。K07-09、K07-14、K07-25〜K07-29 を当てた。
+# 機械の検査(K07-05 の5件と K07-41 ch2-s2)は見直していない。K07-14 は重大な検査で、別のモデルの2回目が要る。
+# K07-29 の item は語彙表の id。no_definition の語は章 ch1 の記録にまとめ、ほかの章の語はその語の defined_in か no_definition が指す章に置いた。
+task: inspect-chapter
+target: 07-slides/ch1.yaml
+commit: 9b4f5af
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-14
+  item: ch1-s1
+  verdict: pass
+  quote: 'sources: []。point(章 ch1 から): 受講者は、通知や報告を送る前に数と括弧を見直し、同じ書き方にそろえて直せる'
+- check: K07-25
+  item: ch1-s1
+  verdict: pass
+  quote: 'notes: この回の後で受講者ができることを、一つの文で示す。(消せる語を挙げたが、いずれも消すと範囲が曖昧になる。重複なし。仕組みの文なし)'
+- check: K07-26
+  item: ch1-s1
+  verdict: fail
+  quote: 'body: type: statement, data: {} / notes: 送る前の見直しで、数と括弧の書き方をそろえて直すことが、この回の目標である。'
+  reason: 中身が、章の要点(題「この回の到達目標」の言い直し)だけで、新しい情報がない。前後のスライド(ch2-s1)に統合するか残すかの判断を、設計セッションに求める。到達目標の1枚が必須の定めに当たるかも、設計セッションが見る
+- check: K07-27
+  item: ch1-s1
+  verdict: pass
+  quote: 'ブリーフ: 数字と括弧は先月の研修で1〜2枚触れた程度である。決まりの中身は、この資料で改めて説明する。→ 説明している内容は、この資料が改めて説明する決まりの中身か、この資料の判断で、先月の研修の説明の繰り返しではない'
+- check: K07-28
+  item: ch1-s1
+  verdict: pass
+  quote: 'type: statement(implies: emphasized) / holds: [] / body: data: {}。1文だけの言い切りで、比べる項目がなく、強調は1文そのもの'
+- check: K07-29
+  item: T-kengi
+  verdict: pass
+  quote: 'ブリーフ: 文化審議会の「公用文作成の考え方」(以下、建議)が土台であることも聞いている。'
+- check: K07-29
+  item: T-jukousha
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修を受けた20人。仕事で通知や報告を書く人である。(読み手自身を指す)'
+- check: K07-29
+  item: T-kakite
+  verdict: pass
+  quote: 'ブリーフ: 仕事で通知や報告を書く人である。(一般の意味)'
+- check: K07-29
+  item: T-bunsho
+  verdict: pass
+  quote: 'ch1-s1 の画面: 受講者は、通知や報告を送る前に数と括弧を見直し、同じ書き方にそろえて直せる'
+- check: K07-29
+  item: T-kakikata
+  verdict: pass
+  quote: '題「数と括弧の決まりと選べる点」、ブリーフ: 数字と括弧の書き方'
+- check: K07-29
+  item: T-hidukejikoku
+  verdict: pass
+  quote: 'ブリーフ: 仕事で通知や報告を書く人(日付と時刻は日常の語)'
+- check: K07-29
+  item: T-suuji
+  verdict: pass
+  quote: 'ブリーフ: 仕事で通知や報告を書く人(数字は日常の語)'
+- check: K07-29
+  item: T-kakko
+  verdict: pass
+  quote: 'ブリーフ: 通知や報告での数字と括弧の書き方(括弧は日常の語)'
+- check: K07-29
+  item: T-zenkaku
+  verdict: pass
+  quote: 'ブリーフ: 仕事で通知や報告を書く人(文字の入力で日常に使う語)'
+- check: K07-29
+  item: T-hankaku
+  verdict: pass
+  quote: 'ブリーフ: 仕事で通知や報告を書く人(文字の入力で日常に使う語)'
+- check: K07-29
+  item: T-toutatsu
+  verdict: pass
+  quote: 'ブリーフ: 研修資料(training)で受講者の変化を示す一般の語'
+- check: K07-29
+  item: T-minaoshi
+  verdict: pass
+  quote: 'ch1-s1 の画面: 送る前に数と括弧を見直し、同じ書き方にそろえて直せる'

@@ -1,0 +1,137 @@
+# 検査セッションの判定(1回目)。作業 inspect-chapter、章 ch3。K07-09、K07-14、K07-25〜K07-29 を当てた。
+# 機械の検査(K07-05 の5件と K07-41 ch2-s2)は見直していない。K07-14 は重大な検査で、別のモデルの2回目が要る。
+# K07-29 の item は語彙表の id。no_definition の語は章 ch1 の記録にまとめ、ほかの章の語はその語の defined_in か no_definition が指す章に置いた。
+task: inspect-chapter
+target: 07-slides/ch3.yaml
+commit: 9b4f5af
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-09
+  item: ch3-s1
+  verdict: pass
+  quote: 'highlight: 基本 / focus: 算用数字で書き四桁以上は三桁ごとにコンマで区切るのが原則で、…'
+- check: K07-09
+  item: ch3-s2
+  verdict: pass
+  quote: 'highlight: データや金額の数値は半角 / focus: …データや金額の数値だけは半角と決まっていること'
+- check: K07-09
+  item: ch3-s3
+  verdict: pass
+  quote: 'highlight: （）と「」の句点 / focus: 中で文が終わる括弧と文末の注釈の括弧とで、句点が閉じ括弧の前と後に分かれること'
+- check: K07-09
+  item: ch3-s4
+  verdict: pass
+  quote: 'highlight: 括弧の選べる点 / focus: 括弧で選べるのは、…句点の省略と、標題での括弧の使用の二つであること'
+- check: K07-14
+  item: ch3-s1
+  verdict: pass
+  quote: 'point: 横書きの数は概数と兆・億・万を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る / 葉: 単位の漢字と合わせるとコンマを省ける / notes: コンマを省いてもよい'
+- check: K07-14
+  item: ch3-s2
+  verdict: fail
+  quote: 'not_copied: 場合がある …要点は半角と決まっていることだけを述べ、理由を述べないため関わらない / notes: 全角の数字は、情報処理で数値として認識されない場合があるためである。'
+  reason: not_copied の理由が、このスライドの実際と合わない。F007 の限定「場合がある」は notes に「認識されない場合がある」としてそのまま書かれている。理由は「理由を述べないため関わらない」としており、事実と食い違う。限定は弱まっていないが、理由が実態を述べていない
+- check: K07-14
+  item: ch3-s3
+  verdict: pass
+  quote: 'notes: 法令や公用文で使う括弧は、（）と「」が基本である。…文末の括弧が部分的な注釈なら、閉じた括弧の後に句点を打つ。 / qualifiers: 括弧の中で文が終わる場合、文末に括弧がある場合、部分的な注釈、引用部分や文以外に用いる場合、文が名詞で終わる場合'
+- check: K07-14
+  item: ch3-s4
+  verdict: pass
+  quote: 'point: 解説・広報等では文の終わりがはっきりしているときに限り括弧内の句点を省くことがあり、標題には括弧を使うこともできる / text: 一般の社会生活においては、括弧内の句点を省略することが多い。'
+- check: K07-25
+  item: ch3-s1
+  verdict: pass
+  quote: 'notes: 基本から外れるのは、概数と、兆・億・万の単位である。(飾りの語なし。点と葉の重なりは要点と中身の役割分担)'
+- check: K07-25
+  item: ch3-s2
+  verdict: pass
+  quote: 'notes: コンマを省けるのは、単位の漢字と算用数字を合わせて使う場合だけである。全角の数字は、情報処理で数値として認識されない場合があるためである。(動作の主体は「情報処理」で書かれている)'
+- check: K07-25
+  item: ch3-s3
+  verdict: pass
+  quote: 'text: 閉じ括弧の前に打つ句点を括弧内の句点と呼び、引用部分や文以外、文が名詞で終わる場合は打たない(語の呼び名の導入が新しい情報。葉との重複は「文が名詞で終わる場合」の分だけ増えている)'
+- check: K07-25
+  item: ch3-s4
+  verdict: pass
+  quote: 'notes: 下の説明は建議の文で、一般の社会生活では省くことが多いという様子を書いている。(消せる語なし)'
+- check: K07-26
+  item: ch3-s1
+  verdict: pass
+  quote: '中身に、題と要点にない情報がある: 例「１億 2,644 万 3,000 人」と外れる場合の分け方'
+- check: K07-26
+  item: ch3-s2
+  verdict: fail
+  quote: 'point: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値は半角と決まっている / 葉: 数字の全角と半角（文書内で統一）、コンマの省略（単位の漢字と合わせる場合）、概数を算用数字で書く工夫、データや金額の数値は半角'
+  reason: 木の葉が、要点の語を並べ直したもので、例も新しい数値もない。足している情報は括弧書きの条件と text(F005 の建議の文)だけである。前後のスライド(ch3-s1)に統合するか残すかの判断を、設計セッションに求める
+- check: K07-26
+  item: ch3-s3
+  verdict: pass
+  quote: '中身に、題と要点にない情報がある: 例文「「決める。」と発言した。」「予定している（日程は未定である。）。」'
+- check: K07-26
+  item: ch3-s4
+  verdict: pass
+  quote: '中身に、題と要点にない情報がある: 例文「予定しています（日程は未定です）。」と標題例「進捗状況について（報告）」'
+- check: K07-27
+  item: ch3-s1
+  verdict: pass
+  quote: 'ブリーフ: 数字と括弧は先月の研修で1〜2枚触れた程度である。決まりの中身は、この資料で改めて説明する。→ 説明している内容は、この資料が改めて説明する決まりの中身か、この資料の判断で、先月の研修の説明の繰り返しではない'
+- check: K07-27
+  item: ch3-s2
+  verdict: pass
+  quote: 'ブリーフ: 数字と括弧は先月の研修で1〜2枚触れた程度である。決まりの中身は、この資料で改めて説明する。→ 説明している内容は、この資料が改めて説明する決まりの中身か、この資料の判断で、先月の研修の説明の繰り返しではない'
+- check: K07-27
+  item: ch3-s3
+  verdict: pass
+  quote: 'ブリーフ: 数字と括弧は先月の研修で1〜2枚触れた程度である。決まりの中身は、この資料で改めて説明する。→ 説明している内容は、この資料が改めて説明する決まりの中身か、この資料の判断で、先月の研修の説明の繰り返しではない'
+- check: K07-27
+  item: ch3-s4
+  verdict: pass
+  quote: 'ブリーフ: 数字と括弧は先月の研修で1〜2枚触れた程度である。決まりの中身は、この資料で改めて説明する。→ 説明している内容は、この資料が改めて説明する決まりの中身か、この資料の判断で、先月の研修の説明の繰り返しではない'
+- check: K07-28
+  item: ch3-s1
+  verdict: fail
+  quote: 'holds: [grouped, main-and-sub, hierarchical, connected] / 木: 基本(2葉)と基本から除く場合(3葉)を同じ段・同じ大きさの枠で描く'
+  reason: 木の implies の equal-weight が、holds にない。中身は原則(主)と外れる場合(従)で main-and-sub。同じ段を同じ大きさの枠で描く木は、二つが同じ重みだと伝える。decisions.md の D027 の4にある K06-03 の不合格と同じ点で、依頼者の判断待ち。このスライド仕様の側では直せない
+- check: K07-28
+  item: ch3-s2
+  verdict: fail
+  quote: 'holds: [grouped, opposed, hierarchical, connected, equal-weight] / 木の同じ段: 選べる点(3葉)、決まり(1葉)'
+  reason: 木の implies の equal-weight が、K05-12 の ch3-s2 の不合格(focus が「データや金額の数値だけは半角と決まっている」と1つに重みを置く)と同じ原因で、中身で成り立たない。原因は上流(05-proof.yaml の holds)にある
+- check: K07-28
+  item: ch3-s3
+  verdict: pass
+  quote: 'holds: [comparable, distinct-kinds, hierarchical, connected, grouped, equal-weight] / 木: 三つの場合を同じ観点(句点の位置)で並べ、それぞれに例を置く'
+- check: K07-28
+  item: ch3-s4
+  verdict: pass
+  quote: 'holds: [grouped, distinct-kinds, hierarchical, connected, equal-weight] / 木: 括弧内の句点、括弧の使い方の二つを同じ段に置く'
+- check: K07-29
+  item: T-comma
+  verdict: pass
+  quote: 'notes: 四桁以上の数は、三桁ごとにコンマで区切る。 / text: １億 2,644 万 3,000 人'
+- check: K07-29
+  item: T-gaisuu
+  verdict: pass
+  quote: 'notes: 概数は「二十余人」「数十人」のように漢数字で書く。'
+- check: K07-29
+  item: T-kakkonaikuten
+  verdict: pass
+  quote: 'notes: この句点を、括弧内の句点と呼ぶ。 / text: 閉じ括弧の前に打つ句点を括弧内の句点と呼び…'
+- check: K07-29
+  item: T-hyoudai
+  verdict: pass
+  quote: 'notes: 標題は「何々に関する報告」のほか、「何々について（報告）」のように括弧を使うこともできる。 / 葉: 進捗状況について（報告）'
+- check: K07-29
+  item: T-sanyou
+  verdict: pass
+  quote: 'ch3-s1 text: １億 2,644 万 3,000 人 ／ １億 2644 万 3000 人(字の形を例で示す)'
+- check: K07-29
+  item: T-kansuuji
+  verdict: pass
+  quote: 'ch3-s1 葉: 概数は漢数字 / notes: 「二十余人」「数十人」'
+- check: K07-29
+  item: T-kuten
+  verdict: pass
+  quote: 'ch3-s3 notes: 閉じ括弧の前に句点を打つ(一般の語)'

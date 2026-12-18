@@ -1,0 +1,54 @@
+# 検査セッションの判定(1回目)。作業 inspect-chapter、章 ch4。K07-09、K07-14、K07-25〜K07-29 を当てた。
+# 機械の検査(K07-05 の5件と K07-41 ch2-s2)は見直していない。K07-14 は重大な検査で、別のモデルの2回目が要る。
+# K07-29 の item は語彙表の id。no_definition の語は章 ch1 の記録にまとめ、ほかの章の語はその語の defined_in か no_definition が指す章に置いた。
+task: inspect-chapter
+target: 07-slides/ch4.yaml
+commit: 9b4f5af
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-14
+  item: ch4-s1
+  verdict: fail
+  quote: '葉: 年月日の中で混ざると、フォントによって不ぞろいや不自然な空白が生じ、読み取りにくくなる / notes: 字の幅がそろわず読みにくい。(F006: 読み取りにくくなる場合があることに留意する)'
+  reason: F006 の限定「場合がある」が、スライドの文のどこにもない。葉と notes は「生じ、読み取りにくくなる」「読みにくい」と言い切っており、事実より強い。ch4-s1 の not_copied にも「場合がある」はなく、写した限定として数えられるのは節の要点の qualifiers だけで、スライド上に現れない
+- check: K07-14
+  item: ch4-s2
+  verdict: pass
+  quote: 'notes: どう違うかまでは分かっていない。どちらも、何人がどう書いているかの程度は分かっていない。 / 葉: 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる'
+- check: K07-25
+  item: ch4-s1
+  verdict: pass
+  quote: 'notes: 年月日のように一まとまりの部分で全角と半角が混ざると、字の幅がそろわず読みにくい。(葉と同じ内容は、説明の補足としての繰り返しで新しい例の言い方はない。重複と数えるほどではない)'
+- check: K07-25
+  item: ch4-s2
+  verdict: pass
+  quote: 'notes: 概数の決まりは{ch3-s1}で、括弧と句点の決まりは{ch3-s3}で示した。(参照で、重複ではない)'
+- check: K07-26
+  item: ch4-s1
+  verdict: pass
+  quote: '中身に、題と要点にない情報がある: 架空の例「令和８年12月１８日」と建議の例'
+- check: K07-26
+  item: ch4-s2
+  verdict: pass
+  quote: '中身に、題と要点にない情報がある: 架空の例「二十人ほど」と「20人ほど」'
+- check: K07-27
+  item: ch4-s1
+  verdict: pass
+  quote: 'ブリーフ: 数字と括弧は先月の研修で1〜2枚触れた程度である。決まりの中身は、この資料で改めて説明する。→ 説明している内容は、この資料が改めて説明する決まりの中身か、この資料の判断で、先月の研修の説明の繰り返しではない'
+- check: K07-27
+  item: ch4-s2
+  verdict: pass
+  quote: 'ブリーフ: 数字と括弧は先月の研修で1〜2枚触れた程度である。決まりの中身は、この資料で改めて説明する。→ 説明している内容は、この資料が改めて説明する決まりの中身か、この資料の判断で、先月の研修の説明の繰り返しではない'
+- check: K07-28
+  item: ch4-s1
+  verdict: pass
+  quote: 'type: plain-list(implies: []) / holds: [] / 二つの点を並べ、下に説明と例'
+- check: K07-28
+  item: ch4-s2
+  verdict: pass
+  quote: 'type: plain-list(implies: []) / holds: [] / 二つの点を並べ、下に説明と例'
+- check: K07-29
+  item: T-hosoku
+  verdict: pass
+  quote: 'notes: もう一つは補足の括弧で、文の中で補足を加える（）の使い方が人によってまちまちである。'

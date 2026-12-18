@@ -1,0 +1,37 @@
+# 検査セッションの判定(1回目)。作業 inspect-chapter、章 ch5。K07-09、K07-14、K07-25〜K07-29 を当てた。
+# 機械の検査(K07-05 の5件と K07-41 ch2-s2)は見直していない。K07-14 は重大な検査で、別のモデルの2回目が要る。
+# K07-29 の item は語彙表の id。no_definition の語は章 ch1 の記録にまとめ、ほかの章の語はその語の defined_in か no_definition が指す章に置いた。
+task: inspect-chapter
+target: 07-slides/ch5.yaml
+commit: 9b4f5af
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-09
+  item: ch5-s1
+  verdict: pass
+  quote: 'highlight: 送る前の見直し / focus: 送る前に、この一覧の1段目で三つの箇所を、2段目で選べる点が社内の取り決めの書き方になっているかを確かめること'
+- check: K07-14
+  item: ch5-s1
+  verdict: pass
+  quote: 'text: 選べる点は、文書内でそろえ、社内の取り決めに合わせる / not_copied: 事情に応じて …枝の名前「選べる点」で述べている。枝「次に見る選べる点」の葉は、社内の取り決めで読点を「、」にすることを述べる'
+- check: K07-25
+  item: ch5-s1
+  verdict: pass
+  quote: 'notes: 選べる点の枝には、社内の取り決めで選んだ書き方を置いた。(消せる語なし。point と text の重なりは、text が「そろえ」を足す)'
+- check: K07-26
+  item: ch5-s1
+  verdict: pass
+  quote: '中身に、題と要点にない情報がある: 一覧の各葉の書き方'
+- check: K07-27
+  item: ch5-s1
+  verdict: pass
+  quote: 'ブリーフ: 数字と括弧は先月の研修で1〜2枚触れた程度である。決まりの中身は、この資料で改めて説明する。→ 説明している内容は、この資料が改めて説明する決まりの中身か、この資料の判断で、先月の研修の説明の繰り返しではない'
+- check: K07-28
+  item: ch5-s1
+  verdict: pass
+  quote: 'holds: [grouped, ordered, hierarchical, connected, equal-weight] / 木: levels [見る順, 書き方]。先に見る建議の決まり、次に見る選べる点'
+- check: K07-29
+  item: T-ichiran
+  verdict: pass
+  quote: 'ch5-s1 の題: 迷ったときに見る一覧(最後のスライドそのもの)'

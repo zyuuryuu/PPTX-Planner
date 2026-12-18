@@ -1,0 +1,84 @@
+# 検査セッションの判定(1回目)。作業 inspect-chapter、章 ch2。K07-09、K07-14、K07-25〜K07-29 を当てた。
+# 機械の検査(K07-05 の5件と K07-41 ch2-s2)は見直していない。K07-14 は重大な検査で、別のモデルの2回目が要る。
+# K07-29 の item は語彙表の id。no_definition の語は章 ch1 の記録にまとめ、ほかの章の語はその語の defined_in か no_definition が指す章に置いた。
+task: inspect-chapter
+target: 07-slides/ch2.yaml
+commit: 9b4f5af
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-09
+  item: ch2-s1
+  verdict: pass
+  quote: 'highlight: 建議の決まりが及ぶ箇所 / focus: 送る前に先に見る箇所が、日付と時刻、数、括弧の三つのまとまりに収まること'
+- check: K07-09
+  item: ch2-s2
+  verdict: pass
+  quote: 'highlight: 社内の取り決めに合わせる / focus: …文書内でそろえるだけでなく、社内の取り決めにも合わせること'
+- check: K07-14
+  item: ch2-s1
+  verdict: fail
+  quote: 'not_copied: 元の表記を示すために漢数字を用いる場合もある …要点は見る箇所だけを述べ、書き方を述べないため関わらない / notes: ただし、元の書き方を示すために漢数字を使う場合もある。'
+  reason: not_copied の理由が、このスライドの実際と合わない。F014 の限定「元の表記を示すために漢数字を用いる場合もある」(notes では「元の書き方を示すために…」と言い換え)は notes に書かれていて、葉「縦書きの漢数字の引用も算用数字」の例外として働いているが、理由は「書き方を述べないため関わらない」としている。同じく「特に定めはない」(text に写している)の理由も要点だけを根拠にしている。限定は弱まっていないが、理由が実態を述べていない
+- check: K07-14
+  item: ch2-s2
+  verdict: pass
+  quote: 'notes: 建議は、どれを選んでも一つの文書内でそろえることを求める。…読点は「、」が原則だが、横書きでは「，」も使える / text: 横書きでは事情に応じて「，」…を用いることもできる。 / 葉: 政府全体で又は府省庁等ごとに…共有する(枝: 建議が勧める工夫)'
+- check: K07-25
+  item: ch2-s1
+  verdict: pass
+  quote: 'notes: 三つにまとめたことと先に見る順は、建議ではなく、この研修の判断である。(判断の限定で、消せない。重複なし)'
+- check: K07-25
+  item: ch2-s2
+  verdict: pass
+  quote: 'notes: 社内の取り決めに合わせるのは、建議の求めではなく、この研修の判断である。(限定で、消せない。重複なし)'
+- check: K07-26
+  item: ch2-s1
+  verdict: pass
+  quote: '中身に、題と要点にない情報がある: 箇所ごとの決まり(算用数字、データや金額は半角、概数は漢数字 など)'
+- check: K07-26
+  item: ch2-s2
+  verdict: pass
+  quote: '中身に、題と要点にない情報がある: 社内で選んだ書き方(数字は半角、読点は「、」)'
+- check: K07-27
+  item: ch2-s1
+  verdict: pass
+  quote: 'ブリーフ: 数字と括弧は先月の研修で1〜2枚触れた程度である。決まりの中身は、この資料で改めて説明する。→ 説明している内容は、この資料が改めて説明する決まりの中身か、この資料の判断で、先月の研修の説明の繰り返しではない'
+- check: K07-27
+  item: ch2-s2
+  verdict: pass
+  quote: 'ブリーフ: 数字と括弧は先月の研修で1〜2枚触れた程度である。決まりの中身は、この資料で改めて説明する。→ 説明している内容は、この資料が改めて説明する決まりの中身か、この資料の判断で、先月の研修の説明の繰り返しではない'
+- check: K07-28
+  item: ch2-s1
+  verdict: pass
+  quote: 'holds: [hierarchical, grouped, distinct-kinds, connected, equal-weight] / 木: 箇所の下に決まり。日付と時刻、数、括弧を同じ段に並べる'
+- check: K07-28
+  item: ch2-s2
+  verdict: fail
+  quote: 'holds: [contained, grouped, hierarchical, connected, equal-weight] / 木の同じ段: 文書内で統一（建議が求める）、社内で選んだ書き方、建議が勧める工夫'
+  reason: 木の implies の equal-weight(同じ段を同じ大きさの枠にする)は、K05-12 の ch2-s2 の不合格(「建議が勧める工夫」は外側の枠に「添える」補足)と同じ原因で、中身で成り立たない。原因は上流(05-proof.yaml の holds)にある
+- check: K07-29
+  item: T-kimari
+  verdict: fail
+  quote: 'term: 決まり(定義: 建議が一つの書き方に定めているもの。not: T-erabeten) / ch2-s1: root 建議の決まりが及ぶ箇所、levels [箇所, 決まり]。notes に「決まり」が何かを述べる文がない'
+  reason: 定義の中心である「建議が一つの書き方に定めている」(選べる点との区別)が、ch2-s1 のどこにもない。葉に決まりを並べているだけで、語を説明していない。選べる点との対比は ch2-s2 にあるが、defined_in は ch2-s1
+- check: K07-29
+  item: T-erabeten
+  verdict: pass
+  quote: 'notes: 選べる点は、建議が一つの書き方に定めず、書き手に選ばせている点である。'
+- check: K07-29
+  item: T-torikime
+  verdict: pass
+  quote: 'notes: 社内の取り決めに合わせるのは、建議の求めではなく、この研修の判断である。 / 社内の取り決めでは、数字は半角、読点は「、」にそろえる。'
+- check: K07-29
+  item: T-kasho
+  verdict: pass
+  quote: 'root: 建議の決まりが及ぶ箇所 / point: …日付と時刻、数、括弧の三つにまとめて先に見る / notes: まずこの三つの箇所を見る。'
+- check: K07-29
+  item: T-kazu
+  verdict: pass
+  quote: 'notes: ここでの数は、日付と時刻以外の数を指す。割合や電話番号も算用数字で書き… / 枝: 数（日付と時刻を除く）'
+- check: K07-29
+  item: T-touten
+  verdict: pass
+  quote: 'ch2-s2 text: 読点には「、」…を原則とするが、横書きでは事情に応じて「，」…を用いることもできる。(no_definition が指すスライドで示している)'

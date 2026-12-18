@@ -1,0 +1,39 @@
+# 検査セッションの判定(4回目)。作業 inspect-proof、対象 05-proof.yaml。当てた検査: K05-12 だけ。
+# 工程6で構造・階層の7枚の holds が変わったため(decisions.md の D024、D027、D028)の検査し直し。含意ごとに、docs/visual-grammar.md の問いか、語彙の意味に照らして確かめた。
+# 7枚を1行ずつ書き、不合格の行には、成り立たない含意を reason に挙げた。ほかの検査(K05-05、K05-13 から K05-15)は当てていない。
+task: inspect-proof
+target: 05-proof.yaml
+commit: 9b4f5af
+round: 4
+model: claude-sonnet-5-5
+results:
+- check: K05-12
+  item: ch2-s1
+  verdict: pass
+  quote: 'holds: [hierarchical, grouped, distinct-kinds, connected, equal-weight] / axis: 文書の中で何を書いている箇所か(日付と時刻を書く箇所、日付と時刻以外の数を書く箇所、括弧を使う箇所) / focus: …日付と時刻、数、括弧の三つのまとまりに収まること。hierarchical: 決まりは箇所の一部で、はい。equal-weight: 三つの箇所のどれも補足ではなく、重要さに差がない'
+- check: K05-12
+  item: ch2-s2
+  verdict: fail
+  quote: 'holds: [contained, grouped, hierarchical, connected, equal-weight] / show: 外側の枠には、建議が組織で表記の例を共有する工夫を勧めていることと、内側の二つの例を社内の取り決めでどちらにしたか…を添える / focus: …文書内でそろえるだけでなく、社内の取り決めにも合わせること'
+  reason: equal-weight の申告が正しくない。問い「1つだけ重要な項目、1つだけ補足にすぎない項目はないか」に、「建議が勧める工夫」が当たる。show が「添える」と書く補足で、focus の主題(社内の取り決めにも合わせること)にも入らない。contained(外側の社内の範囲が内側の文書内を含む)、hierarchical、grouped、connected は成り立つ
+- check: K05-12
+  item: ch3-s1
+  verdict: pass
+  quote: 'holds: [grouped, main-and-sub, hierarchical, connected] / show: 外れる場合は原則より小さく置く / axis: 原則か、原則から外れる場合か。main-and-sub: 原則が主、外れる場合が従で、はい。hierarchical: 原則と外れる場合は数の書き方の一部で、はい。equal-weight は申告されておらず、成り立たないことと合う'
+- check: K05-12
+  item: ch3-s2
+  verdict: fail
+  quote: 'holds: [grouped, opposed, hierarchical, connected, equal-weight] / focus: 数字の全角と半角、コンマの省略、概数の書き方は選べるが、データや金額の数値だけは半角と決まっていること / axis: 書き手が選べるか、決まっているか'
+  reason: equal-weight の申告が正しくない。focus が「だけは」で、決まっている1項目(データや金額の数値は半角)だけに重みを置き、ほかの選べる点を前提の側に置いている。問い「1つだけ重要な項目…はないか」に当たる。opposed(選べる/決まっている)、grouped、hierarchical、connected は成り立つ
+- check: K05-12
+  item: ch3-s3
+  verdict: pass
+  quote: 'holds: [comparable, distinct-kinds, hierarchical, connected, grouped, equal-weight] / axis: 括弧の使われ方(中で文が終わる、文末の部分的な注釈、文以外) / show: …それぞれに建議の例文を1つ置き。comparable: 三つとも句点の位置という同じ観点で述べている。equal-weight: 三つの場合は建議が並べた同格の場合分けで、補足にすぎないものはない'
+- check: K05-12
+  item: ch3-s4
+  verdict: pass
+  quote: 'holds: [grouped, distinct-kinds, hierarchical, connected, equal-weight] / focus: 括弧で選べるのは、…句点の省略と、標題での括弧の使用の二つであること / axis: 選べることが括弧内の句点にかかるか、括弧の使い方にかかるか。equal-weight: 二つの選べる点は同じ重み(「一般の社会生活」の様子は添えだが項目ではない)。distinct-kinds: 句点の省略と括弧の使用で種類が違う'
+- check: K05-12
+  item: ch5-s1
+  verdict: pass
+  quote: 'holds: [grouped, ordered, hierarchical, connected, equal-weight] / show: 一覧を二段に分け、見直しの順に上から置く / focus: …1段目で三つの箇所を、2段目で選べる点が社内の取り決めの書き方になっているかを確かめること。ordered: 1段目と2段目を入れ替えると見直しの順が変わり、意味が変わる(選べる点は三つの箇所の後。ch2-s2)。equal-weight: 二段とも確かめる対象で、重みの差はない'
