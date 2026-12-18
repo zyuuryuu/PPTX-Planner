@@ -1,0 +1,27 @@
+scenario: past-feedback
+commit: unknown
+round: 1
+steps:
+  - slide: toc
+    understood: "指摘2を確かめる。節3.2の題は「括弧の決まりと選べる点」で、括弧書きの説明は付いていない。再発なし。節の題に括弧はない"
+  - slide: ch1-cover
+    understood: "指摘1を確かめる。扉の下にあるのは「この章で答える問い」の小さな見出しと、問いの1文。単語を並べただけの小さな文字はない。再発なし"
+  - slide: ch2-cover
+    understood: "同上。再発なし"
+  - slide: ch3-cover
+    understood: "同上。題は「数と括弧の決まりと選べる点」で、下の問いは「数と括弧の書き方について、何を知っておけばよいのか」。単語の並びはない。再発なし"
+  - slide: ch3-s3
+    understood: "節3.2の題に当たるスライド。題は「括弧と句点の決まり」で、括弧書きの説明はない。再発なし"
+  - slide: ch3-s4
+    understood: "題は「括弧の選べる点」で、括弧書きの説明はない。再発なし"
+  - slide: ch4-cover
+    understood: "扉に単語の並びはない。再発なし"
+  - slide: ch5-cover
+    understood: "扉に単語の並びはない。再発なし"
+findings:
+  - slide: toc
+    kind: synonym
+    note: "目次の節3.2「括弧の決まりと選べる点」と、スライドの題「括弧と句点の決まり」「括弧の選べる点」が、2枚に分かれ、題が違う。指摘2の再発ではないが、題の対応が分かりにくい"
+  - slide: ch3-cover
+    kind: convention-change
+    note: "指摘1の「限定」の語の並びは、画像には出ない。ただし、ビルドの記録にある各スライドのノートの欄に「限定:」の語の並びが入っている。本編のスライドの画像には出ていないが、口頭で読む資料の読み手がノートを開くと、語の並びが見える(talk-through--1 の findings も参照)"
