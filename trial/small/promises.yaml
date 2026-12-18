@@ -10,6 +10,9 @@
 # 工程6で、A5-1 の直す点(一覧の「3か所」を半角にそろえる)を PM-11 に書き、A5-1 の「数字や頁は出典のあるものだけ」を PM-08 の from に足した(decisions.md の D024)。
 # 工程6(freeze-terms)で、A6-1 の約束を PM-12〜PM-15 に書き、A6-1 の「数字や頁は、出典のあるものだけ」を PM-08 の from に足した(decisions.md の D026)。
 # PM-15 は、描画の道具の字体が直るまで果たせないため、期限を工程7にした(issues/R6-01.md)。
+# 工程7(decide-handover-fixes)で、引き継ぎの検査の約束の確かめ(PM-02、PM-05 が一部)を受け、依頼者が後の答えで認めた果たし方に文面を合わせた。
+# PM-02 は Q4-1/A4-1(一覧にだけ載せる決まりには例を付けない)と Q5-1/A5-1(例は5〜8枚目の4枚)、PM-05 は Q6-1/A6-1(一覧の注をノートに移す)による。
+# 約束の取り下げではなく、依頼者が承認した範囲を文面に書いたもの(decisions.md の D027)。
 promises:
   - id: PM-01
     what: 「迷ったときに見る一覧」を1枚入れ、資料の最後の1枚にする
@@ -17,8 +20,8 @@ promises:
     due: 4
     fulfilled_by: [ch4-1-s2]
   - id: PM-02
-    what: 決まりごとに、直す前と直した後を並べた例を見せる(演習は入れない)
-    from: requests/A0-1.md
+    what: 本編で取り上げる決まり(社内で分かれる三つの点と、括弧の中で終わる文の句点)ごとに、直す前と直した後を並べた例を見せる(演習は入れない)。一覧にだけ載せる決まりには例を付けない
+    from: requests/A0-1.md, requests/Q4-1.md, requests/A4-1.md, requests/Q5-1.md, requests/A5-1.md
     due: 4
     fulfilled_by: [ch3-2-s1, ch3-2-s2, ch3-2-s3, ch3-2-s4]
   - id: PM-03
@@ -32,8 +35,8 @@ promises:
     due: 4
     fulfilled_by: [ch1-s1, ch3-2]
   - id: PM-05
-    what: 分かれている3つの点を資料の中心にし、残りの決まりは迷ったときに見る一覧で補う
-    from: requests/A1-3.md
+    what: 分かれている3つの点を資料の中心にし、残りの決まりは迷ったときに見る一覧(目次と索引の頁)と、その話し手のノートで補う
+    from: requests/A1-3.md, requests/Q6-1.md, requests/A6-1.md
     due: 4
     fulfilled_by: [ch3-2-s1, ch3-2-s2, ch3-2-s3, ch4-1-s2]
   - id: PM-06
