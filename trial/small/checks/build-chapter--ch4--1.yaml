@@ -1,0 +1,26 @@
+# checks/build-chapter--ch4--1.yaml
+task: build-chapter
+target: 07-slides/ch4.yaml
+commit: 7cc87bb
+round: 1
+results:
+- check: K07-41
+  item: ch4-1-s1
+  verdict: fail
+  quote: build/diagnostics.json
+  reason: 描画の結果がない。先に描く(python3 tools/render.py <資料のディレクトリ>)
+- check: K07-40
+  item: ch4-1-s1
+  verdict: fail
+  quote: build/diagnostics.json
+  reason: 描画の結果がない。先に描く(python3 tools/render.py <資料のディレクトリ>)
+- check: K07-41
+  item: ch4-1-s2
+  verdict: fail
+  quote: build/diagnostics.json
+  reason: 描画の結果がない。先に描く(python3 tools/render.py <資料のディレクトリ>)
+- check: K07-40
+  item: ch4-1-s2
+  verdict: fail
+  quote: build/diagnostics.json
+  reason: 描画の結果がない。先に描く(python3 tools/render.py <資料のディレクトリ>)

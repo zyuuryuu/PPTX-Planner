@@ -1,0 +1,900 @@
+# checks/check-chapter-machine--ch1--1.yaml
+task: check-chapter-machine
+target:
+- 07-slides/ch1.yaml
+- promises.yaml
+commit: 7cc87bb
+round: 1
+results:
+- check: K07-02
+  item: ch1-s1
+  verdict: pass
+  quote: 'title: 到達目標'
+- check: K07-03
+  item: ch1-s1
+  verdict: pass
+  quote: 'body.type: tree、対応表の型: tree'
+- check: K07-04
+  item: ch1-s1
+  verdict: pass
+  quote: 'sources: [''F063'', ''F064'', ''F039'']'
+- check: K07-07
+  item: ch1-s1
+  verdict: pass
+  quote: 'body.type: tree、highlight: 社内の書き方'
+- check: K07-08
+  item: ch1-s1
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-34
+  item: ch1-s1
+  verdict: pass
+  quote: 'body.type: tree'
+- check: K07-05
+  verdict: pass
+  quote: 対象がない
+- check: K07-06
+  verdict: pass
+  quote: 対象がない
+- check: K07-12
+  verdict: pass
+  quote: 対象がない
+- check: K07-16
+  verdict: pass
+  quote: 対象がない
+- check: K07-38
+  verdict: pass
+  quote: 対象がない
+- check: K07-10
+  verdict: pass
+  quote: 対象がない
+- check: K07-43
+  item: ch1-s1 verbatim[0]
+  verdict: pass
+  quote: '例文: 数字は半角にそろえる（例は「12月」）'
+- check: K07-44
+  item: ch1-s1
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-45
+  verdict: pass
+  quote: 対象がない
+- check: K07-46
+  verdict: pass
+  quote: 対象がない
+- check: KX-24
+  item: PM-01
+  verdict: pass
+  quote: '「迷ったときに見る一覧」を1枚入れ、資料の最後の1枚にする、due: 4、fulfilled_by: [''ch4-1-s2'']'
+- check: KX-24
+  item: PM-02
+  verdict: pass
+  quote: '本編で取り上げる決まり(社内で分かれる三つの点と、括弧の中で終わる文の句点)ご…、due: 4、fulfilled_by: [''ch3-2-s1'', ''ch3-2-s2'', ''ch3-2-s3'', ''ch3-2-s4'']'
+- check: KX-24
+  item: PM-03
+  verdict: pass
+  quote: '「次に書く通知や報告から、この書き方で」の1文を、最後の1枚の「迷ったときに見…、due: 4、fulfilled_by: [''ch4-1-s1'']'
+- check: KX-24
+  item: PM-04
+  verdict: pass
+  quote: '資料の前提に、社内で書き方が分かれている点は3つ(全角と半角、算用数字と漢数字…、due: 4、fulfilled_by: [''ch1-s1'', ''ch3-2'']'
+- check: KX-24
+  item: PM-05
+  verdict: pass
+  quote: '分かれている3つの点を資料の中心にし、残りの決まりは迷ったときに見る一覧(目次…、due: 4、fulfilled_by: [''ch3-2-s1'', ''ch3-2-s2'', ''ch3-2-s3'', ''ch4-1-s2'']'
+- check: KX-24
+  item: PM-06
+  verdict: pass
+  quote: '言葉(算用数字、漢数字、概数、全角と半角など)の意味は、「3つ」と「三つ」のよ…、due: 4、fulfilled_by: [''ch3-1-s1'']'
+- check: KX-24
+  item: PM-07
+  verdict: pass
+  quote: '資料の結論を「考え方に沿うだけではそろわない点を、社内で一つの書き方に決める」…、due: 4、fulfilled_by: [''ch1-s1'', ''ch2-s1'', ''ch3-2-s1'', ''ch3-2-s2'', ''ch3-2-s3'']'
+- check: KX-24
+  item: PM-08
+  verdict: fail
+  quote: '出典のない数字や決まりを、資料に載せない、due: 7、fulfilled_by: []'
+  reason: 果たす先(fulfilled_by)がない
+- check: KX-24
+  item: PM-09
+  verdict: pass
+  quote: '社内の書き方の表にない任された点(単位の漢字と合わせるときのコンマ、引用で元の…、due: 4、fulfilled_by: [''ch4-1-s2'']'
+- check: KX-24
+  item: PM-10
+  verdict: pass
+  quote: '資料の中で言葉を揺らさない。語彙表の語を1つの意味でだけ使い、「公用文作成の考…、due: 2、fulfilled_by: [''T-kobun'', ''T-kimari'', ''T-makasareta'', ''T-shain'']'
+- check: KX-24
+  item: PM-11
+  verdict: pass
+  quote: '迷ったときに見る一覧に出す「3か所」を、社内の書き方どおり半角で書く(考え方の…、due: 6、fulfilled_by: [''ch4-1-s2'']'
+- check: KX-24
+  item: PM-12
+  verdict: pass
+  quote: '迷ったときに見る一覧(10枚目)の下には「表にないほかの点は、一つの文書の中で…、due: 6、fulfilled_by: [''ch4-1-s2'']'
+- check: KX-24
+  item: PM-13
+  verdict: pass
+  quote: '数字の全角と半角のスライド(7枚目)の下の注(限定)を、限定の断片を並べず、平…、due: 6、fulfilled_by: [''ch3-2-s3'']'
+- check: KX-24
+  item: PM-14
+  verdict: pass
+  quote: '迷ったときに見る一覧の索引の語の行で、丸括弧の形が読めるように書く(空の「（　…、due: 6、fulfilled_by: [''ch4-1-s2'']'
+- check: KX-24
+  item: PM-15
+  verdict: fail
+  quote: '全角の数字と半角の数字の違いが画像で見分けられるようにしてから、該当するスライ…、due: 7、fulfilled_by: [''ch3-2-s3'', ''ch3-1-s1'']'
+  reason: '果たすスライドの仕様がない: ch3-2-s3、ch3-1-s1'
+- check: K07-47
+  item: ch1-s1
+  verdict: pass
+  quote: 'title: 到達目標、中身で示す事実: なし'
+- check: K07-11
+  item: ch1-s1
+  verdict: pass
+  quote: 'text: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基…'
+- check: K07-24
+  item: ch1-s1
+  verdict: pass
+  quote: '参照: なし'
+- check: K07-18
+  verdict: pass
+  quote: 対象がない
+- check: K07-29
+  item: T-kimari
+  verdict: pass
+  quote: '決まり: defined_in: ch1-s1「決まり」'
+- check: K07-29
+  item: T-shanai
+  verdict: pass
+  quote: '社内の書き方: defined_in: ch1-s1「社内の書き方」'
+- check: K07-29
+  item: T-zenkaku
+  verdict: pass
+  quote: '全角: defined_in: ch1-s1「全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基…」'
+- check: K07-29
+  item: T-hankaku
+  verdict: pass
+  quote: '半角: defined_in: ch1-s1「全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基…」'
+- check: K07-29
+  item: T-sanyo
+  verdict: pass
+  quote: '算用数字: defined_in: ch1-s1「全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基…」'
+- check: K07-29
+  item: T-kansuji
+  verdict: pass
+  quote: '漢数字: defined_in: ch1-s1「全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基…」'
+- check: K07-29
+  item: T-gaisu
+  verdict: pass
+  quote: '概数: defined_in: ch1-s1「全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基…」'
+- check: K07-14
+  item: ch1-s1
+  verdict: pass
+  quote: '根拠の限定 5件: 写した 2件、not_copied 3件(推奨どおり、依頼者は算用数字でよいと思っていたが、出典のある理由が付いているため推奨を受け入れた、依頼者が見た範囲、「分からない」は分かれていない意味ではない、特によく見る順は…'
+- check: KX-02
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-04
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-02
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-04
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-02
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-04
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-02
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-04
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-02
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-04
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-02
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-04
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-02
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-04
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-02
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-04
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-02
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-04
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-02
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-04
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-01
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-01
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-01
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-01
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-01
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-01
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-01
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-01
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-01
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-11
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-11
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-11
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-11
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-11
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-11
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-11
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-11
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-11
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-11
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-13
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-14
+  verdict: pass
+  quote: 対象がない
+- check: KX-15
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-16
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-15
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-16
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-15
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-16
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-15
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-16
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-15
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-16
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-15
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-16
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-15
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-16
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-15
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-16
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-15
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-16
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-15
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-16
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-17
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-18
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-19
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-18
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-19
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-18
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-19
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-18
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-19
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-18
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-19
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-18
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-19
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-18
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-19
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-18
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-19
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-18
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-19
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-18
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-19
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-23
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-23
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-23
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-23
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-23
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-23
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-23
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-23
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-23
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-23
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-03
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-05
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-06
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-07
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-08
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-12
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-20
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-21
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-22
+  item: ch1-s1 title
+  verdict: pass
+  quote: 到達目標
+- check: KX-03
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-05
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-06
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-07
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-08
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-12
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-20
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-21
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-22
+  item: ch1-s1 text
+  verdict: pass
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である
+- check: KX-03
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-05
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-06
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-07
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-08
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-12
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-20
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-21
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-22
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 考え方の決まりに、社内の書き方の二点を足して書く。数字は半角、数える語は漢数字で書く。
+- check: KX-03
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-05
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-06
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-07
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-08
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-12
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-20
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-21
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-22
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 数字と括弧の書き方
+- check: KX-03
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-05
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-06
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-07
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-08
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-12
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-20
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-21
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-22
+  item: ch1-s1 body.data.levels[0]
+  verdict: pass
+  quote: 書き方の出どころ
+- check: KX-03
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-05
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-06
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-07
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-08
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-12
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-20
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-21
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-22
+  item: ch1-s1 body.data.levels[1]
+  verdict: pass
+  quote: 書き方
+- check: KX-03
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-05
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-06
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-07
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-08
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-12
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-20
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-21
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-22
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 決まり
+- check: KX-03
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-05
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-06
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-07
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-08
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-12
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-20
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-21
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-22
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: 考え方が一つに定めた書き方
+- check: KX-03
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-05
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-06
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-07
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-08
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-12
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-20
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-21
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-22
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 社内の書き方
+- check: KX-03
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-05
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-06
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-07
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-08
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-12
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-20
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-21
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
+- check: KX-22
+  item: ch1-s1 body.data.children[1].children[1]
+  verdict: pass
+  quote: 数える語は漢数字で「三つ」と書く
