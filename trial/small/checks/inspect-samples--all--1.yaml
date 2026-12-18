@@ -1,0 +1,46 @@
+task: inspect-samples
+target: build/samples
+commit: 3c05c13
+round: 1
+model: claude-sonnet-5-5
+results:
+  - check: K06-13
+    item: ch3-2-s3
+    verdict: pass
+    quote: "直した後（半角の数字） 12月1日に締め切ります。"
+  - check: K06-13
+    item: ap-s1
+    verdict: pass
+    quote: "考え方を知っていても、文書ごとに書き方が分かれうる"
+  - check: K06-13
+    item: ch4-1-s2
+    verdict: pass
+    quote: "目次の見出し / 索引の語"
+  - check: K06-13
+    item: ch4-1-s1
+    verdict: pass
+    quote: "社員は、次に書く通知や報告から、この書き方で数字と括弧を書く"
+  - check: K06-13
+    item: ch2-s1
+    verdict: pass
+    quote: "データや金額でない数字の全角と半角"
+  - check: K06-14
+    item: ch3-2-s3
+    verdict: pass
+    quote: "直す前 → 直した後"
+  - check: K06-14
+    item: ap-s1
+    verdict: pass
+    quote: "ので"
+  - check: K06-14
+    item: ch4-1-s2
+    verdict: pass
+    quote: "・目次の見出し"
+  - check: K06-14
+    item: ch4-1-s1
+    verdict: pass
+    quote: "社員は、次に書く通知や報告から…"
+  - check: K06-14
+    item: ch2-s1
+    verdict: pass
+    quote: "考え方の扱い / 書き方"
