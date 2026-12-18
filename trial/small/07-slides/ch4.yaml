@@ -1,0 +1,61 @@
+- id: ch4-s1
+  status: done
+  title: 混在とコンマの位置
+  point: null
+  point_from: section          # 節 ch4-1 の要点を引く
+  provenance: cited
+  not_copied:                  # ストーリーラインの not_copied を引き継ぐ
+    - qualifier: 省いてもよい(任意)
+      reason: F004 の、コンマを省くことの強さである。要点は混乱のおそれだけを述べ、省くかどうかを述べないため関わらない
+  body:
+    type: plain-list
+    data:
+      items:
+        - text: 全角と半角の混在
+          sub:
+            - 年月日の中で混ざると、フォントによって不ぞろいや不自然な空白が生じ、読み取りにくくなる
+            - 架空の例は「令和８年12月１８日」
+        - text: 単位の漢字と合わせた数のコンマの位置
+          sub:
+            - 数字だけの場合と、コンマの位置がずれて見える。建議の例は次のとおり
+            - １億 2,644 万 3,000 人
+  sources: [F004, F006, F007]   # F007 は立証の設計の facts にあるが見せない(decisions.md の D022 の 5)
+  verbatim:
+    - {path: "body.data.items[0].sub[1]", kind: example}
+    - {path: "body.data.items[1].sub[1]", kind: quote, fact: F004}
+  notes: >-
+    建議が注意を促している点を二つ挙げる。
+    年月日のように一まとまりの部分で全角と半角が混ざると、字の幅がそろわず読みにくい。
+    単位の漢字と合わせた数では、コンマが三桁ごとの位置に見えず、読み誤りやすい。
+
+- id: ch4-s2
+  status: done
+  title: これまでの文書でのばらつき
+  point: null
+  point_from: section          # 節 ch4-2 の要点を引く
+  provenance: practice
+  not_copied:                  # ストーリーラインの not_copied を引き継ぐ
+    - qualifier: 補足の括弧
+      reason: 要点の「補足の括弧」で述べている
+  body:
+    type: plain-list
+    data:
+      items:
+        - text: 概数の書き方
+          sub:
+            - 「ほど」が付くような数を、漢数字で書く人と算用数字で書く人がいる
+            - 架空の例は「二十人ほど」と「20人ほど」
+        - text: 補足の括弧の使い方
+          sub:
+            - 使い方が人によってまちまちである
+            - どう違うかまでは分かっていない
+  sources: [T001, T002]
+  verbatim:
+    - {path: "body.data.items[0].sub[1]", kind: example}
+  notes: >-
+    これまでに見た文書で、書き方が人によってばらつく点を二つ挙げる。
+    一つは概数で、「ほど」が付くような数を漢数字で書く人と、算用数字で書く人がいる。
+    もう一つは補足の括弧で、文の中で補足を加える（）の使い方が人によってまちまちである。
+    どう違うかまでは分かっていない。
+    どちらも、何人がどう書いているかの程度は分かっていない。
+    概数の決まりは{ch3-s1}で、括弧と句点の決まりは{ch3-s3}で示した。
