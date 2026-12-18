@@ -1,0 +1,10 @@
+# 検査セッションの判定(1回目)。作業 compare-read-back、章 ch1。K07-15 をスライドごとに当てた。
+# 読み戻しは work/answers/read-back-slides-ch1.yaml。どちらが正しいかは決めない。
+# 記録: ch1-s1 の読み戻しは不完全。写しに本文がなく題だけだったため、読み戻しは「本文も図の中身も空」と書いている。スライドは body.data が {} で、要点は章から引く。
+# この点は合否に入れない。そのため ch1-s1 の判定行は書かない(pass/fail のどちらにもしない)。ch1-s1 の sources は空で、比べる事実がない。
+task: compare-read-back
+target: 07-slides/ch1.yaml
+commit: 4da4b77
+round: 1
+model: claude-sonnet-5-5
+results: []

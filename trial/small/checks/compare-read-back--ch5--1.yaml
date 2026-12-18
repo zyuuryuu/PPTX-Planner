@@ -1,0 +1,13 @@
+# 検査セッションの判定(1回目)。作業 compare-read-back、章 ch5。K07-15 をスライドごとに当てた。
+# 読み戻しは work/answers/read-back-slides-ch5.yaml。どちらが正しいかは決めない。
+task: compare-read-back
+target: 07-slides/ch5.yaml
+commit: 4da4b77
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-15
+  item: ch5-s1
+  verdict: pass
+  quote: 'T003 社内の取り決めとして、算用数字は半角、読点は「、」、「万」「億」と合わせた数にもコンマを付け、概数は漢数字、括弧の中で文が終わるときは句点を打つ / T004 標題には括弧を使わず / F005 文書内で統一'
+  reason: 読み戻しは、建議の決まりと選べる点を順に書き、選べる点の中身を社内の取り決めの例と読んでいる。事実にあることだけで、足していない。横書きなどの限定は not_copied に理由がある。誰の取り決めか分からないという指摘は、事実と矛盾しない。
