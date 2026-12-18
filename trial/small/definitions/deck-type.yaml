@@ -1,5 +1,5 @@
 # 資料の型の定義(この資料用)。付属する定義 training(docs/deck-types.md の「研修資料」)を上書きする。
-# 変えたのは required_slides と chapter_order だけである。理由は decisions.md の D001。
+# 変えたのは required_slides と chapter_order(理由は decisions.md の D001)と、annotation の qualifiers(D030)である。
 # - 演習を置かない(依頼者の答え A0-2 の問4)。exercise-guide を外し、chapter_order から演習を外した。
 # - 最後に、迷ったときに見る一覧を1枚置く(A0-2)。quick-reference として足した。
 # この定義は、ブリーフの承認(requests/Q0-3.md)で依頼者の承認を得て使う。
@@ -19,5 +19,6 @@ required_slides:
   - id: quick-reference
     content: 迷ったときに見る一覧
     form: 資料の最後に1枚置く。送る前に見る箇所と、そろえる書き方を、受講者が手元で引ける形で並べる
-annotation: {qualifiers: footnote, provenance: mark}
+# 限定はスライドに出さず、話す人のノートに置く(依頼者の答え A6-1 の4、推奨ア。規則 P009。decisions.md の D030)。
+annotation: {qualifiers: notes, provenance: mark}
 limits: null
