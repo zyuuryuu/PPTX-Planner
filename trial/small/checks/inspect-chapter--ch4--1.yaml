@@ -1,0 +1,63 @@
+task: inspect-chapter
+target: 07-slides/ch4.yaml
+commit: c06a8a8
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-09
+  item: ch4-1-s1
+  verdict: pass
+  quote: 'highlight なし(body は statement、data は空) / focus: 「次に書く通知や報告から」という始める時'
+- check: K07-14
+  item: ch4-1-s1
+  verdict: pass
+  quote: 'sources: [](事実を使わない。限定を写す元がない)'
+- check: K07-25
+  item: ch4-1-s1
+  verdict: pass
+  quote: 'title: 次に書く通知や報告 / point: 社員は、次に書く通知や報告から、この書き方で数字と括弧を書く(body は空。題、要点、中身に重複はない)'
+- check: K07-26
+  item: ch4-1-s1
+  verdict: fail
+  quote: 'body: type statement、data: {}(中身は空) / title: 次に書く通知や報告 / point: 社員は、次に書く通知や報告から、この書き方で数字と括弧を書く'
+  reason: 中身(型のデータと説明)が、題と要点の言い直しだけで新しい情報がない。言い直しの候補として挙げる。統合するか残すかの判断(設計セッションの rule-on-restatements)が decisions.md にまだない。ブリーフの「終わりの1文」の制約で残す理由はありうるが、それを決めるのは設計セッション
+- check: K07-27
+  item: ch4-1-s1
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修で「公用文作成の考え方」の概要を聞いている / このスライドは考え方の概要の説明を含まず、数字と括弧の個別の書き方を扱う'
+- check: K07-28
+  item: ch4-1-s1
+  verdict: pass
+  quote: 'body.type: statement の implies と、立証設計の holds: [[]] が一致し、中身は holds と食い違わない'
+- check: K07-09
+  item: ch4-1-s2
+  verdict: pass
+  quote: 'highlight なし / focus: 迷ったら、目次の見出しか索引の語を引くこと'
+- check: K07-14
+  item: ch4-1-s2
+  verdict: pass
+  quote: 'footnote: 限定: 索引は全ての頁を掲げていない場合がある(節の限定として脚注に出る) / not_copied: F002、F003、F010、F014、F015、F016 はノートで頁を示すためだけに使う'
+- check: K07-25
+  item: ch4-1-s2
+  verdict: pass
+  quote: 'text: 表にないほかの点は、一つの文書の中でそろえる(目次と索引の一覧に、ない点の扱いを足している。重複なし)'
+- check: K07-26
+  item: ch4-1-s2
+  verdict: pass
+  quote: 言い直しの候補に挙がらない(body が題と要点にない例、構造、頁、理由を足している)
+- check: K07-27
+  item: ch4-1-s2
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修で「公用文作成の考え方」の概要を聞いている / このスライドは考え方の概要の説明を含まず、数字と括弧の個別の書き方を扱う'
+- check: K07-28
+  item: ch4-1-s2
+  verdict: pass
+  quote: 'body.type: plain-list の implies と、立証設計の holds: [[]] が一致し、中身は holds と食い違わない'
+- check: K07-29
+  item: ch4-1-s2
+  verdict: pass
+  quote: 'T-ichiran: title: 迷ったときに見る一覧 / body: 目次の見出し、索引の語を並べた欄 / text: 表にないほかの点は、一つの文書の中でそろえる'
+- check: K07-29
+  item: ch4-1-s2
+  verdict: pass
+  quote: 'no_definition: T-hikusaki(スライドの文に「引く先」は出ない)。ch4-1-s2 のスライドに語は現れない'

@@ -1,0 +1,62 @@
+task: inspect-chapter
+target: 07-slides/ch2.yaml
+commit: c06a8a8
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-09
+  item: ch2-s1
+  verdict: pass
+  quote: 'highlight: 任された点の子(データや金額でない数字の全角と半角) / focus: 任された点が、データや金額を除く全角と半角の1つだけであること'
+- check: K07-14
+  item: ch2-s1
+  verdict: fail
+  quote: 'not_copied: 算用数字、文書内で統一する → 要点の「全角と半角は書き手に任される」で述べている / point: データや金額を除く全角と半角は書き手に任される'
+  reason: F005 の限定「文書内で統一する」を、要点は述べていない。「書き手に任される」だけでは自由に選んでよいと読め、限定を弱める。理由は語彙表の定義(読み手には見えない)に頼っており、スライドの文(body は群の名前だけ)では補えない
+- check: K07-25
+  item: ch2-s1
+  verdict: pass
+  quote: 'body: 決まり(5項目)と任された点(1項目)の木。題と要点は図の繰り返しでなく、図が内訳を足している。主体を要する仕組みの文はない'
+- check: K07-26
+  item: ch2-s1
+  verdict: pass
+  quote: 言い直しの候補に挙がらない(body が題と要点にない例、構造、頁、理由を足している)
+- check: K07-27
+  item: ch2-s1
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修で「公用文作成の考え方」の概要を聞いている / このスライドは考え方の概要の説明を含まず、数字と括弧の個別の書き方を扱う'
+- check: K07-28
+  item: ch2-s1
+  verdict: pass
+  quote: 'body.type: tree の implies と、立証設計の holds: [partition, hierarchical, distinct-kinds, grouped] が一致し、中身は holds と食い違わない'
+- check: K07-29
+  item: ch2-s1
+  verdict: fail
+  quote: 'T-makasareta: body.tree: 任された点 → データや金額でない数字の全角と半角(定義: 一つに定めず書き手の判断に任せ、文書の中でそろえることだけを求める点)'
+  reason: defined_in の ch2-s1 は、任された点の中身(全角と半角)を挙げるだけで、「一つに定めていない」「文書の中でそろえることだけを求める」を説明していない。要点は「書き手に任される」までで、そろえる求めが落ちている
+- check: K07-09
+  item: ch2-s2
+  verdict: fail
+  quote: 'highlight: items[1](項目の番号と冒頭の符号) / focus: どの行にも、一つの書き方の定めがなく「文書内で統一する」だけが書かれていること'
+  reason: focus は全ての行に共通することだが、強調は2群のうち「項目の番号と冒頭の符号」だけに付き、「括弧」の群には付かない。注目させる点(全ての行が同じ扱い)に対応しない
+- check: K07-14
+  item: ch2-s2
+  verdict: fail
+  quote: 'not_copied: むやみに使用しないようにする、必要な場合には文書内で用法を統一する、必ずしもこれに従う必要はない / body: （）「」『』【】のほかの括弧の使い方…文書の中で統一する、第1、1、（1）、ア…の順序…文書の中で統一する'
+  reason: not_copied の理由が合わない。「F019 の個別の決まりで、この要点はその決まりを述べない」とあるが、body の行は F019 の決まりを述べている。その行は「必要な場合には」「むやみに使用しない」の条件を落とし、無条件に統一を求める形になっている。また F020 の「例えば次のような順序」「必ずしもこれに従う必要はない」は点の文では述べておらず、順序の行が「統一する」と読める(F020 は統一を述べていない)
+- check: K07-25
+  item: ch2-s2
+  verdict: pass
+  quote: 'body: 括弧と項目の番号の各行が「文書の中で統一する」。要点の繰り返しでなく、行ごとに対象を挙げている。飾りの語はない'
+- check: K07-26
+  item: ch2-s2
+  verdict: pass
+  quote: 言い直しの候補に挙がらない(body が題と要点にない例、構造、頁、理由を足している)
+- check: K07-27
+  item: ch2-s2
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修で「公用文作成の考え方」の概要を聞いている / このスライドは考え方の概要の説明を含まず、数字と括弧の個別の書き方を扱う'
+- check: K07-28
+  item: ch2-s2
+  verdict: pass
+  quote: 'body.type: plain-list の implies と、立証設計の holds: [[]] が一致し、中身は holds と食い違わない'

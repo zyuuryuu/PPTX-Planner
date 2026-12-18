@@ -1,0 +1,133 @@
+task: inspect-chapter
+target: 07-slides/ch3.yaml
+commit: c06a8a8
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-09
+  item: ch3-1-s1
+  verdict: fail
+  quote: 'highlight: items[0](算用数字と漢数字) / focus: 数字の言葉の行は、考え方の説明の欄が全て「説明なし」であること'
+  reason: focus は3行全てが「説明なし」であることだが、強調は1行目(算用数字と漢数字)の見出しだけに付く。他の2行との違いは立証設計にない
+- check: K07-14
+  item: ch3-1-s1
+  verdict: pass
+  quote: 'qualifiers(F027): 「ローマ字」の説明であり、数字の語の説明ではない / footnote: 限定: 「ローマ字」の説明であり、数字の語の説明ではない'
+- check: K07-25
+  item: ch3-1-s1
+  verdict: pass
+  quote: 'text: 考え方にある語の説明は「ローマ字」の説明であり、数字の語の説明ではない(body の「説明…なし」と同じ趣旨だが、F027 の根拠を足す脚注の文で、削ると根拠が消える)'
+- check: K07-26
+  item: ch3-1-s1
+  verdict: pass
+  quote: 言い直しの候補に挙がらない(body が題と要点にない例、構造、頁、理由を足している)
+- check: K07-27
+  item: ch3-1-s1
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修で「公用文作成の考え方」の概要を聞いている / このスライドは考え方の概要の説明を含まず、数字と括弧の個別の書き方を扱う'
+- check: K07-28
+  item: ch3-1-s1
+  verdict: pass
+  quote: 'body.type: plain-list の implies と、立証設計の holds: [[]] が一致し、中身は holds と食い違わない'
+- check: K07-09
+  item: ch3-2-s1
+  verdict: pass
+  quote: 'highlight: after / focus: 広報等で数を数える場合も含め、「3つ」を「三つ」に直すこと'
+- check: K07-14
+  item: ch3-2-s1
+  verdict: pass
+  quote: 'qualifiers: 常用漢字表の訓による数え方(「一つ、二つ、三つ…」)は漢数字で書くのが定め / 広報等で明確に数を数えているような場合などに限る / 「一人、二人」「一日、二日」なども同様 / 横書き'
+- check: K07-25
+  item: ch3-2-s1
+  verdict: pass
+  quote: 'text: 考え方は数える語を漢数字で書くとし、算用数字は広報等で明確に数える場合に限る。「三つ」は、間違えやすい点の一つである(要点と重ならない。消してよい飾りの語はない)'
+- check: K07-26
+  item: ch3-2-s1
+  verdict: pass
+  quote: 言い直しの候補に挙がらない(body が題と要点にない例、構造、頁、理由を足している)
+- check: K07-27
+  item: ch3-2-s1
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修で「公用文作成の考え方」の概要を聞いている / このスライドは考え方の概要の説明を含まず、数字と括弧の個別の書き方を扱う'
+- check: K07-28
+  item: ch3-2-s1
+  verdict: pass
+  quote: 'body.type: before-after の implies と、立証設計の holds: [opposed, ordered, comparable] が一致し、中身は holds と食い違わない'
+- check: K07-29
+  item: ch3-2-s1
+  verdict: fail
+  quote: 'T-machigae: text: 「三つ」は、間違えやすい点の一つである(定義: 社内で書き方が分かれていると分かっている3つの点と、考え方が世の中の慣れた書き方と違うと注意している点)'
+  reason: defined_in の ch3-2-s1 は、語を使うだけで、何を指すかを説明していない。定義に近い文は節のまとめ(ch3-2-summary、4枚の後)にあり、この語が先に出る ch3-2-s1 では未定義
+- check: K07-09
+  item: ch3-2-s2
+  verdict: pass
+  quote: 'highlight: after / focus: 「数10人」を「数十人」に直すこと'
+- check: K07-14
+  item: ch3-2-s2
+  verdict: pass
+  quote: 'qualifiers: 考え方は、算用数字で統一したい場合は「20人余り」「40～50人」などと書き方を工夫するとしている / not_copied: おおよその数 → 要点の「概数」と同じ語である'
+- check: K07-25
+  item: ch3-2-s2
+  verdict: pass
+  quote: 'text: 考え方は概数に漢数字を使うとし「二十余人」「数十人」「四、五十人」を例に挙げる(要点の「数十人」に例を足している)'
+- check: K07-26
+  item: ch3-2-s2
+  verdict: pass
+  quote: 言い直しの候補に挙がらない(body が題と要点にない例、構造、頁、理由を足している)
+- check: K07-27
+  item: ch3-2-s2
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修で「公用文作成の考え方」の概要を聞いている / このスライドは考え方の概要の説明を含まず、数字と括弧の個別の書き方を扱う'
+- check: K07-28
+  item: ch3-2-s2
+  verdict: pass
+  quote: 'body.type: before-after の implies と、立証設計の holds: [opposed, ordered, comparable] が一致し、中身は holds と食い違わない'
+- check: K07-09
+  item: ch3-2-s3
+  verdict: pass
+  quote: 'highlight: after / focus: データや金額でない「１２月」も、半角の「12月」に直すこと'
+- check: K07-14
+  item: ch3-2-s3
+  verdict: fail
+  quote: 'not_copied: 算用数字、文書内で統一する → 要点の「考え方が書き手に任せる場合」で述べている / text: 考え方は、データや金額でない数字の全角と半角を書き手に任せる。混ぜると年月日などで不ぞろいになる場合があり'
+  reason: F005 の限定「文書内で統一する」を、点も説明も述べていない。「書き手に任せる」は自由な選択と読め、限定を弱める。理由は語彙表の定義に頼る。また F031 は「全角と半角が混在すると不ぞろいになる場合があり、とりわけ年月日などでは注意」だが、説明は「年月日などで不ぞろいになる」と範囲を年月日に寄せている
+- check: K07-25
+  item: ch3-2-s3
+  verdict: pass
+  quote: 'text: 考え方は、データや金額でない数字の全角と半角を書き手に任せる。混ぜると年月日などで不ぞろいになる場合があり、全角は情報処理で数値として扱われない場合がある(要点と重なる「書き手に任せる」は理由の前提として残る。仕組みの文だが、「情報処理」の側の主体は F032 の原文と同じ)'
+- check: K07-26
+  item: ch3-2-s3
+  verdict: pass
+  quote: 言い直しの候補に挙がらない(body が題と要点にない例、構造、頁、理由を足している)
+- check: K07-27
+  item: ch3-2-s3
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修で「公用文作成の考え方」の概要を聞いている / このスライドは考え方の概要の説明を含まず、数字と括弧の個別の書き方を扱う'
+- check: K07-28
+  item: ch3-2-s3
+  verdict: pass
+  quote: 'body.type: before-after の implies と、立証設計の holds: [opposed, ordered, comparable] が一致し、中身は holds と食い違わない'
+- check: K07-09
+  item: ch3-2-s4
+  verdict: pass
+  quote: 'highlight: after / focus: 句点なしの書き方を、閉じ括弧の前に句点を打つ書き方に直すこと'
+- check: K07-14
+  item: ch3-2-s4
+  verdict: pass
+  quote: 'qualifiers: 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限る / text: 一般の社会生活では、括弧内の句点を省略することが多い'
+- check: K07-25
+  item: ch3-2-s4
+  verdict: pass
+  quote: 'text: 括弧の中で文が終わる場合、考え方は閉じ括弧の前に句点を打つとする。一般の社会生活では、括弧内の句点を省略することが多い(前半は要点とほぼ同じ内容。後半が新しい)'
+- check: K07-26
+  item: ch3-2-s4
+  verdict: pass
+  quote: 言い直しの候補に挙がらない(body が題と要点にない例、構造、頁、理由を足している)
+- check: K07-27
+  item: ch3-2-s4
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修で「公用文作成の考え方」の概要を聞いている / このスライドは考え方の概要の説明を含まず、数字と括弧の個別の書き方を扱う'
+- check: K07-28
+  item: ch3-2-s4
+  verdict: pass
+  quote: 'body.type: before-after の implies と、立証設計の holds: [opposed, ordered, comparable] が一致し、中身は holds と食い違わない'

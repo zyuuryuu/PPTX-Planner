@@ -1,0 +1,31 @@
+task: inspect-chapter
+target: 07-slides/appendix.yaml
+commit: c06a8a8
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-09
+  item: ap-s1
+  verdict: pass
+  quote: 'highlight: chain[1](考え方を知っていても、文書ごとに書き方が分かれうる) / focus: 知っていても文書ごとに分かれうることが、社内の書き方で一つにする理由であること'
+- check: K07-14
+  item: ap-s1
+  verdict: fail
+  quote: 'not_copied: 算用数字、文書内で統一する → chain の1つ目の「書き手に任せ」が、文書の中での統一だけを求めることを述べる / chain[0]: 考え方は、全角と半角を書き手に任せ、…'
+  reason: chain[0] の「書き手に任せ」は文書の中での統一を述べておらず、理由の記述が事実と合わない。F005 の限定「文書内で統一する」が落ち、自由に選べると読める
+- check: K07-25
+  item: ap-s1
+  verdict: pass
+  quote: 'chain: 考え方は…とする / 考え方を知っていても、文書ごとに書き方が分かれうる / 社内の書き方として、数字は半角、数える語は漢数字に決める(3段の主体が書いてある。要点は chain[1] と chain[2] をまとめた文で、chain[0] の理由を足している)'
+- check: K07-26
+  item: ap-s1
+  verdict: pass
+  quote: 言い直しの候補に挙がらない(body が題と要点にない例、構造、頁、理由を足している)
+- check: K07-27
+  item: ap-s1
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修で「公用文作成の考え方」の概要を聞いている / このスライドは考え方の概要の説明を含まず、数字と括弧の個別の書き方を扱う'
+- check: K07-28
+  item: ap-s1
+  verdict: pass
+  quote: 'body.type: cause-chain の implies と、立証設計の holds: [causal, ordered] が一致し、中身は holds と食い違わない'

@@ -1,0 +1,105 @@
+task: inspect-unsupported-sentences
+target: 07-slides/
+commit: unknown   # 入力は写しで、版の情報がない
+round: 1
+model: claude-sonnet-5-5
+results:
+  - check: K07-13
+    item: ch1-s1.text(幅)
+    verdict: fail
+    quote: "全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。"
+    reason: "sources(F063, F064, F039)に、全角と半角の幅を述べる事実がない"
+  - check: K07-13
+    item: ch1-s1.text(算用数字と漢数字)
+    verdict: fail
+    quote: "算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。"
+    reason: "「基本の数字」「漢数字の形」を述べる事実が sources にない。F001 は sources に載っていない"
+  - check: K07-13
+    item: ch1-s1.text(概数)
+    verdict: fail
+    quote: "概数はおおよその数である"
+    reason: "「おおよその数」は F065 の限定にあるが、ch1-s1 の sources(F063, F064, F039)に F065 がない"
+  - check: K07-13
+    item: ch1-s1.body と notes
+    verdict: pass
+    quote: "数字は半角にそろえる（例は「12月」） / 数える語は漢数字で「三つ」と書く"
+  - check: K07-13
+    item: ch2-s1.body
+    verdict: pass
+    quote: "算用数字を使う / 四桁以上は三桁ごとにコンマ / 兆・億・万は漢字で書く / 概数は漢数字を使う / データや金額は半角"
+  - check: K07-13
+    item: ch2-s2.body(項目の番号)
+    verdict: fail
+    quote: "第1、1、（1）、ア…の順序…文書の中で統一する"
+    reason: "F020 の quote は、順序は例で必ずしも従う必要はないとするだけで、文書内で統一するとは述べていない(統一は F018、F019、F021 の事実)"
+  - check: K07-13
+    item: ch2-s2.notes
+    verdict: fail
+    quote: "どの行も、考え方は一つの書き方を定めていない。求めているのは、一つの文書の中でそろえることだけである。"
+    reason: "「どの行も」「だけ」が F020 の行に及び、F020 は統一を求めると述べていない。F019 は「むやみに使用しない」ことも求める"
+  - check: K07-13
+    item: ch2-s2.body(括弧、符号)
+    verdict: pass
+    quote: "【】は項目を示したり…文書内での用法を統一し / 必要な場合には文書内で用法を統一して使う / 文書内での用法を統一し"
+  - check: K07-13
+    item: ap-s1.chain[0]
+    verdict: pass
+    quote: "特に定めはないが、使い分けの考え方を文書内で統一する / 広報等で明確に数を数えているような場合などに限って、算用数字を用いて表記することがある"
+  - check: K07-13
+    item: ap-s1.chain[1]
+    verdict: pass
+    quote: "判断は書き手に委ねられている"
+  - check: K07-13
+    item: ap-s1.chain[2] と point
+    verdict: fail
+    quote: "社内の書き方として、数字は半角、数える語は漢数字に決める / 半角と「三つ」は社内の書き方で一つにする"
+    reason: "社内の決定は F063、F064 の事実だが、ap-s1 の sources は F005、F009 だけで、この文を裏付けるものがない"
+  - check: K07-13
+    item: ch3-1-s1.text
+    verdict: pass
+    quote: "「ローマ字」の説明であり、数字の語の説明ではない"
+  - check: K07-13
+    item: ch3-1-s1.body と notes(説明なし)
+    verdict: fail
+    quote: "考え方の説明…なし / 三つの言葉とも、考え方には説明がない。"
+    reason: "F027 は「ローマ字」の説明があることを述べるだけで、算用数字と漢数字、概数、全角と半角に説明がないことは述べない。説明がないという否定は事実の裏付けがない"
+  - check: K07-13
+    item: ch3-2-s1.text(1文目)と point
+    verdict: pass
+    quote: "常用漢字表で漢字の訓として整理されていることに従い「一つ、二つ、三つ…」と書く / 「三つ」と書く"
+  - check: K07-13
+    item: ch3-2-s1.text(2文目)
+    verdict: fail
+    quote: "「三つ」は、間違えやすい点の一つである"
+    reason: "間違えやすいことを述べる事実がない。F039 は分かれている点を述べるが sources になく、間違えやすさも述べない"
+  - check: K07-13
+    item: ch3-2-s2
+    verdict: pass
+    quote: "概数は、漢数字を使う例）二十余人 数十人 四、五十人 / 「数十人」と書く(考え方の決まりとして示す)。"
+  - check: K07-13
+    item: ch3-2-s3.text
+    verdict: pass
+    quote: "全角と半角が混在すると…不ぞろいや不自然な空白などが生じ / 全角の数字は、情報処理において数値として認識されない場合がある。"
+  - check: K07-13
+    item: ch3-2-s3.point(社内では半角)
+    verdict: fail
+    quote: "数字は、考え方が書き手に任せる場合も含め、社内では半角にそろえる"
+    reason: "社内で半角にそろえる決定は F063 だが、ch3-2-s3 の sources(F005, F006, F031, F032)にない"
+  - check: K07-13
+    item: ch3-2-s4
+    verdict: pass
+    quote: "括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ。 / 一般の社会生活においては、括弧内の句点を省略することが多い。"
+  - check: K07-13
+    item: ch4-1-s1.point
+    verdict: fail
+    quote: "社員は、次に書く通知や報告から、この書き方で数字と括弧を書く"
+    reason: "sources が空で、裏付ける事実がない。事実の主張でなく呼びかけの文だが、条件は文を事実に裏付けられるかで判定し、言い切れないため不合格とする"
+  - check: K07-13
+    item: ch4-1-s2.text
+    verdict: fail
+    quote: "表にないほかの点は、一つの文書の中でそろえる"
+    reason: "考え方が、表にない全ての点で統一を求めるとする事実がない。F018 から F021 は一部の点に限られ、sources にもない。F039 も sources にない"
+  - check: K07-13
+    item: ch4-1-s2.body と notes
+    verdict: pass
+    quote: "数字の使い方…15 / 概数…(3),15,16 / 三桁ごとのコンマと、兆・億・万は漢字で書くことは解説の15頁"

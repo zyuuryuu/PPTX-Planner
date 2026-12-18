@@ -1,0 +1,63 @@
+task: inspect-chapter
+target: 07-slides/ch1.yaml
+commit: c06a8a8
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-09
+  item: ch1-s1
+  verdict: pass
+  quote: 'highlight: 社内の書き方 / focus: 考え方の決まりに、社内の書き方の2点を足して書くこと'
+- check: K07-14
+  item: ch1-s1
+  verdict: fail
+  quote: 'qualifiers: 社内で書き方が分かれていると分かっているのは、…三つで、ほかの点は分からない / not_copied: 例は「12月」 → 例はスライド ch3-2-s3 の qualifiers に写す'
+  reason: not_copied の理由が事実と合わない。ch3-2-s3 の qualifiers に「例は「12月」」はなく、ch3-2-s3 の not_copied は別の理由(中身の例が示す)を書いている。写し先の指定が誤り(限定そのものは ch1-s1 の body「（例は「12月」）」にある)
+- check: K07-25
+  item: ch1-s1
+  verdict: pass
+  quote: 'text: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。算用数字は横書きの基本の数字で、漢数字は「三つ」の「三」の形である。概数はおおよその数である(語の説明で、題、要点、図の繰り返しではない。消して意味が変わらない語は見当たらない)'
+- check: K07-26
+  item: ch1-s1
+  verdict: pass
+  quote: 言い直しの候補に挙がらない(body が題と要点にない例、構造、頁、理由を足している)
+- check: K07-27
+  item: ch1-s1
+  verdict: pass
+  quote: 'ブリーフ: 先月の研修で「公用文作成の考え方」の概要を聞いている / このスライドは考え方の概要の説明を含まず、数字と括弧の個別の書き方を扱う'
+- check: K07-28
+  item: ch1-s1
+  verdict: pass
+  quote: 'body.type: tree の implies と、立証設計の holds: [hierarchical, distinct-kinds, partition, grouped] が一致し、中身は holds と食い違わない'
+- check: K07-29
+  item: ch1-s1
+  verdict: pass
+  quote: 'T-kimari: tree: 決まり → 考え方が一つに定めた書き方'
+- check: K07-29
+  item: ch1-s1
+  verdict: pass
+  quote: 'T-shanai: tree: 社内の書き方 → 数字は半角にそろえる(例は「12月」)/ 数える語は漢数字で「三つ」と書く'
+- check: K07-29
+  item: ch1-s1
+  verdict: pass
+  quote: 'T-zenkaku: text: 全角の数字は漢字と同じ幅'
+- check: K07-29
+  item: ch1-s1
+  verdict: pass
+  quote: 'T-hankaku: text: 半角の数字はその半分の幅で書く'
+- check: K07-29
+  item: ch1-s1
+  verdict: pass
+  quote: 'T-sanyo: text: 算用数字は横書きの基本の数字で'
+- check: K07-29
+  item: ch1-s1
+  verdict: pass
+  quote: 'T-kansuji: text: 漢数字は「三つ」の「三」の形である'
+- check: K07-29
+  item: ch1-s1
+  verdict: pass
+  quote: 'T-gaisu: text: 概数はおおよその数である / footnote: 概数(おおよその数)'
+- check: K07-29
+  item: ch1-s1
+  verdict: pass
+  quote: 'no_definition: T-kobun(読み手は概要を聞いている)、T-shain、T-kakite、T-suji、T-kakko(一般の語)。ch1-s1 の文は「考え方」「社員」「書き手」を普段の意味で使う'
