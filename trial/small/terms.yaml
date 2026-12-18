@@ -4,6 +4,7 @@
 # 工程6で、残っていた16語の defined_in か no_definition を書いた(decisions.md の D026)。defined_in のスライドは、工程7でその語を文の中で定義する。
 # 工程6の freeze-terms で、依頼者の答え(requests/A6-1.md「全て推奨どおり」)を candidates の decision に書き、推奨どおりに定義と note を直して、語彙表を凍結した(decisions.md の D029)。
 # 凍結の後は、docs/terms.md の「語の登録の手順」を経ない限り、語を足すことも変えることもできない。
+# 工程8の裁定で、コンマ、概数、括弧内の句点、標題の defined_in を、初めて図に出る ch2-s2 に早めた(K08-06。decisions.md の D033)。語と定義は変えていない。依頼者には requests/Q8-1.md で知らせる。
 frozen:
   date: '2026-12-18'
   approved_in: requests/A6-1.md
@@ -132,13 +133,13 @@ terms:
     kind: noun
     definition: 四桁以上の数を三桁ごとに区切る「,」
     note: 読点として使う「，」とは別のものとして扱う。読点に使う「，」は常に「読点の「，」」と書き、「コンマ」と呼ばない。建議の文が「（コンマ）」と呼ぶところは、引用として示す(依頼者の A6-1。TC4)
-    defined_in: ch3-s1
+    defined_in: ch2-s2
     no_definition: null
   - id: T-gaisuu
     term: 概数
     kind: noun
     definition: 「二十余人」「数十人」のような、おおよその数。依頼者は「ほど」が付くような数と呼んだ
-    defined_in: ch3-s1
+    defined_in: ch2-s2
     no_definition: null
   - id: T-toutatsu
     term: 到達目標
@@ -191,14 +192,14 @@ terms:
     kind: noun
     definition: 括弧の中で文が終わるときに、閉じ括弧の前に打つ句点。打つ位置は建議の決まりで、解説・広報等では文の終わりがはっきりしている場合に限って省くことがある(選べる点)
     note: 位置(決まり)と省略(選べる点)のどちらを述べるときも、この語で呼ぶ。「括弧の中で終わる文の句点」とは言わない(依頼者の A5-1。decisions.md の D023)
-    defined_in: ch3-s3
+    defined_in: ch2-s2
     no_definition: null
   - id: T-hyoudai
     term: 標題
     kind: noun
     definition: 通知や報告の文書全体の題。建議は「（報告）」のように括弧を付けることを認める
     note: スライドの題とは別のもの
-    defined_in: ch3-s4
+    defined_in: ch2-s2
     no_definition: null
 banned:                      # 依頼者が requests/A2-2.md で確かめた、登録した語と同じものを指しうる語
   - {term: 表記, reason: 「書き方」と同じものを指す, use: [T-kakikata]}
