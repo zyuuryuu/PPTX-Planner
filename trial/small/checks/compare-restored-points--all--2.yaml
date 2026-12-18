@@ -1,0 +1,20 @@
+# checks/compare-restored-points--all--2.yaml
+task: compare-restored-points
+target:
+- 03-chapters.yaml
+- 04-storyline.yaml
+- work/answers/restore-point-from-proof.yaml
+commit: cfbda4a
+round: 2
+model: claude-sonnet-5-5
+results:
+- check: K05-16
+  item: ch2-s2
+  verdict: fail
+  quote: 元(節 ch2-2 の要点)「括弧の一部の使い方と項目の番号の形は、文書の中でそろえることだけが求められる」
+  reason: 復元「括弧と、項目の番号や符号の使い方は、書き方の定めがなく、文書の中でそろえることだけが求められる」は、対象を括弧の全体と項目の番号や符号の使い方の全体に広げている。元は括弧の一部と項目の番号の形に限る。直した show も括弧の一部(【】、ほかの括弧の類)と項目の番号の形に限るため、直した後の show を読んでも食い違いが残る。復元の答えは前回の版のまま(work/answers/restore-point-from-proof.yaml は前回から変わらない)
+- check: K05-16
+  item: ch4-1-s2
+  verdict: fail
+  quote: 元(章 ch4 の要点)「社員は、この書き方に迷ったら、考え方の目次と索引を引く」
+  reason: 復元「迷ったときに引く語ごとに、考え方の目次と索引の頁が分かる。本編にない決まりも頁つきで引け、ほかの任された点は一つの文書の中でそろえる」は、元にない「ほかの任された点は一つの文書の中でそろえる」を要点として述べ、元の「引く」という行いを「頁が分かる」「引ける」というできることの記述にしている。直した focus「迷ったら、考え方の目次の見出しか索引の語を引くこと」は元と合うが、復元の答えはそれを反映しておらず、食い違いが残る
