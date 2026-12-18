@@ -1,0 +1,5 @@
+# 題と要点から抜き出した語(工程2 extract-terms)。工程表に命令も置き場もないため(decisions.md の D010)、
+# 語彙表が空の状態で tools/check.py の KX-17 が「語彙表にも allowed にもない語」として挙げた語を、そのまま写した。
+# 対象は 02-claims.yaml の answer、summary、C1〜C3 の statement。形態素解析をしないため、送り仮名のある語は漢字の部分だけになる。
+source: python3 tools/check.py trial/small --stage 2(terms: [] のとき)
+words: [受講者, 送, 前, 日付, 時刻, 数, 括弧, 三, 箇所, 建議, 決, 合, 選, 点, 社内, 取, 書, 方, 全角, 半角, 手, 両方, 数字, 知, 必要, 次, 文書全体, 見, コンマ, 位置, 概数, 補足, 誤]

@@ -1,1 +1,130 @@
-terms: []
+# 語彙表(docs/terms.md)。工程2で、主張の骨子の answer、summary、主張から抜き出した語(work/02-terms-extracted.yaml)を分けた。
+# 対象を指す語は terms に、それ以外の一般の語は allowed に入れた。banned は、依頼者の確認(requests/Q2-2.md)の後に入れる。
+# defined_in は、工程4でストーリーラインのスライドが決まってから書く。
+terms:
+  - id: T-kengi
+    term: 建議
+    kind: noun
+    definition: 文化審議会の「公用文作成の考え方」(令和4年1月7日建議)と、付属の解説。この資料の決まりの土台
+    not: [T-torikime]
+    note: 資料の中で、建議のほかの文書を土台に使わない
+    defined_in: null
+    no_definition: ブリーフの「読み手が既に知っていること」に、建議が土台であることを先月の研修で聞いているとある
+  - id: T-jukousha
+    term: 受講者
+    kind: noun
+    definition: この研修を受ける人。先月の研修を受けた20人で、仕事で通知や報告を書く
+    not: [T-kakite]
+    defined_in: null
+    no_definition: 読み手自身を指す語で、定義が要らない
+  - id: T-kakite
+    term: 書き手
+    kind: noun
+    definition: 文書を書く人。建議が書き方を選ばせる相手。この資料では受講者が書き手に当たる
+    not: [T-jukousha]
+    defined_in: null
+    no_definition: 一般の意味で使う
+  - id: T-bunsho
+    term: 文書
+    kind: noun
+    definition: 受講者が書いて送る通知や報告
+    defined_in: null
+    no_definition: ブリーフの目的と問いが通知や報告を対象としている。最初のスライドで「通知や報告」と述べる
+  - id: T-kakikata
+    term: 書き方
+    kind: noun
+    definition: 数字と括弧を文書の中でどう書き表すか(算用数字か漢数字か、全角か半角か、句点を括弧のどこに打つか、など)
+    defined_in: null
+    no_definition: 一般の意味で使う。対象を数字と括弧に限ることは、資料の題で示す
+  - id: T-kimari
+    term: 決まり
+    kind: noun
+    definition: 建議が一つの書き方に定めているもの(横書きでは算用数字を使う、括弧の中で文が終わる場合は閉じ括弧の前に句点を打つ、など)
+    not: [T-erabeten, T-torikime]
+    defined_in: null
+    no_definition: null
+  - id: T-erabeten
+    term: 選べる点
+    kind: noun
+    definition: 建議が一つの書き方に定めず、書き手に選ばせている書き方。この資料では、数字の全角と半角、読点の「、」と「，」、単位の漢字と合わせた数のコンマの省略、概数の書き方、括弧内の句点の省略の5点
+    not: [T-kimari, T-torikime]
+    defined_in: null
+    no_definition: null
+  - id: T-torikime
+    term: 社内の取り決め
+    kind: noun
+    definition: 選べる点のそれぞれについて、社内で一つに決めた書き方
+    not: [T-kimari, T-erabeten, T-kengi]
+    note: 建議が求めたものではなく、社内で決めるもの
+    defined_in: null
+    no_definition: null
+  - id: T-kasho
+    term: 箇所
+    kind: noun
+    definition: 文書の文面の中で、建議の決まりが及ぶ部分。日付と時刻、数、括弧の三つ。文書の決まった欄ではなく、文面から探して見る
+    not: [T-hidukejikoku, T-kazu, T-kakko]
+    defined_in: null
+    no_definition: null
+  - id: T-hidukejikoku
+    term: 日付と時刻
+    kind: noun
+    definition: 見る箇所の一つ。文書の中の日付と時刻
+    not: [T-kazu]
+    defined_in: null
+    no_definition: 一般の意味で使う
+  - id: T-kazu
+    term: 数
+    kind: noun
+    definition: 見る箇所の一つ。文書の中の金額などの数値、人数や件数、割合、電話番号、概数、「か所」「か月」、縦書きの文書から引用した数
+    not: [T-suuji, T-hidukejikoku]
+    note: 書き表す文字のほうは「数字」とする
+    defined_in: null
+    no_definition: null
+  - id: T-suuji
+    term: 数字
+    kind: noun
+    definition: 数を書き表す文字。算用数字と漢数字
+    not: [T-kazu]
+    defined_in: null
+    no_definition: 一般の意味で使う
+  - id: T-kakko
+    term: 括弧
+    kind: noun
+    definition: 見る箇所の一つ。文書の中の（）と「」など。括弧と句点の位置を含む
+    defined_in: null
+    no_definition: 一般の意味で使う
+  - id: T-hosoku
+    term: 補足の括弧
+    kind: noun
+    definition: 文の中で、語句や文に補足を加えるために使う（）。建議の「部分的な注釈」の括弧を含む
+    not: [T-kakko]
+    defined_in: null
+    no_definition: null
+  - id: T-zenkaku
+    term: 全角
+    kind: noun
+    definition: 漢字や仮名と同じ幅で表示する文字(「１２３」)
+    not: [T-hankaku]
+    defined_in: null
+    no_definition: null
+  - id: T-hankaku
+    term: 半角
+    kind: noun
+    definition: 全角の半分の幅で表示する文字(「123」)
+    not: [T-zenkaku]
+    defined_in: null
+    no_definition: null
+  - id: T-comma
+    term: コンマ
+    kind: noun
+    definition: 四桁以上の数を三桁ごとに区切る「,」
+    note: 読点として使う「，」とは別のものとして扱う
+    defined_in: null
+    no_definition: null
+  - id: T-gaisuu
+    term: 概数
+    kind: noun
+    definition: 「二十余人」「数十人」のような、おおよその数。依頼者は「ほど」が付くような数と呼んだ
+    defined_in: null
+    no_definition: null
+allowed: [送る, 前, 次, 三つ, 合わせる, 決める, 選ぶ, 見る, 知る, 誤る, 両方, 必要, 位置, 全体]
