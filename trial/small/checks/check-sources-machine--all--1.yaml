@@ -1,0 +1,715 @@
+# checks/check-sources-machine--all--1.yaml
+task: check-sources-machine
+target:
+- 01-plan.yaml
+- 01-sources.yaml
+- promises.yaml
+commit: 723d36a
+round: 1
+results:
+- check: K01-06
+  item: F001
+  verdict: pass
+  quote: 横書きでは、算用数字を使う
+- check: K01-06
+  item: F002
+  verdict: pass
+  quote: 四桁以上の数は三桁ごとにコンマで区切って書く。
+- check: K01-06
+  item: F003
+  verdict: pass
+  quote: 「５兆、100 億、30 万円」のような場合には、兆・億・万を漢字で書くが、千・百は、例えば「５千」「３百」としないで、「5,000」「300」と書く。
+- check: K01-06
+  item: F004
+  verdict: pass
+  quote: 単位の漢字と算用数字を合わせて使う場合、数字だけの場合とコンマの位置がずれることによる混乱を避けるため、コンマを省いてもよい。
+- check: K01-06
+  item: F005
+  verdict: pass
+  quote: 単位の漢字と算用数字を合わせて使う場合、数字だけの場合とコンマの位置がずれることによる混乱を避けるため、コンマを省いてもよい。
+- check: K01-06
+  item: F006
+  verdict: pass
+  quote: 例）１億 2,644 万 3,000 人 ／ １億 2644 万 3000 人 （126,443,000 人）
+- check: K01-06
+  item: F007
+  verdict: pass
+  quote: 算用数字に全角を用いるか半角を用いるかについて、特に定めはないが、使い分けの考え方を文書内で統一する。
+- check: K01-06
+  item: F008
+  verdict: pass
+  quote: その際、全角と半角が混在すると、印刷文字（フォント）の選択によっては、不ぞろいや不自然な空白などが生じ、読み取りにくくなる場合があることに留意する。
+- check: K01-06
+  item: F009
+  verdict: pass
+  quote: その際、全角と半角が混在すると、印刷文字（フォント）の選択によっては、不ぞろいや不自然な空白などが生じ、読み取りにくくなる場合があることに留意する。とりわけ年月日などの一まとまりの部分では注意が必要である。
+- check: K01-06
+  item: F010
+  verdict: pass
+  quote: また、データや金額等の数値を示す場合には、半角数字を用いる。
+- check: K01-06
+  item: F011
+  verdict: pass
+  quote: また、データや金額等の数値を示す場合には、半角数字を用いる。全角の数字は、情報処理において数値として認識されない場合がある。
+- check: K01-06
+  item: F012
+  verdict: pass
+  quote: オ   概数は、漢数字を使う 例）二十余人       数十人      四、五十人
+- check: K01-06
+  item: F013
+  verdict: pass
+  quote: （算用数字で統一したい場合は、「20 人余り」「40～50 人」などと書き方を工夫する。）
+- check: K01-06
+  item: F014
+  verdict: pass
+  quote: 語を構成する数や常用漢字表の訓による数え方などは、漢数字を使う （ア） 熟語、成語、ことわざを構成する数
+- check: K01-06
+  item: F015
+  verdict: pass
+  quote: （「ひとつ、ふたつ、みっつ…」は和語であり、常用漢字表で漢字の訓として整理されていることに従い「一つ、二つ、三つ…」と書く。このことは学校教育でも同様に扱われている。
+- check: K01-06
+  item: F016
+  verdict: pass
+  quote: ただし、一般の社会生活において、横書きでは算用数字を使った「１つ、２つ、３つ…」という表記が広く使われている。広報等で明確に数を数えているような場合などに限って、算用数字を用いて表記することがある。このことは「一人、二人、三人…」「一日、…
+- check: K01-06
+  item: F017
+  verdict: pass
+  quote: （ウ） 他の数字と置き換えられない数 例）三権分立       六法全書       七福神         二十四節気
+- check: K01-06
+  item: F018
+  verdict: pass
+  quote: （エ） 歴史、伝統文化、宗教等の用語
+- check: K01-06
+  item: F019
+  verdict: pass
+  quote: 常用漢字表には「箇」が採られているが、横書きで算用数字を用いる場合には「３か所」「７か月」と平仮名を用いて書く。
+- check: K01-06
+  item: F020
+  verdict: pass
+  quote: 一般の社会生活でよく使われる「３ヶ所」「７カ月」といった表記はしない。
+- check: K01-06
+  item: F021
+  verdict: pass
+  quote: なお、概数を示すために漢数字を用いる場合には、「数箇所」「数十箇所」のように「箇」を使って書く。また、「何箇所」「何箇月」なども「箇」を用いる。
+- check: K01-06
+  item: F022
+  verdict: pass
+  quote: 同様に、縦書きで漢数字を用いる場合には「三箇所」「七箇月」と書く。これを横書きで引用するときには、「３か所」「７か月」のように直す。
+- check: K01-06
+  item: F023
+  verdict: pass
+  quote: 同様に、縦書きで漢数字を用いる場合には「三箇所」「七箇月」と書く。これを横書きで引用するときには、「３か所」「７か月」のように直す。（必要に応じて、元の縦書きにおける表記と同じにすることもある。）
+- check: K01-06
+  item: F024
+  verdict: pass
+  quote: 算用数字を使う横書きでは、「○か所」「○か月」と書く（ただし、漢数字を用いる場合には「○箇所」「○箇月」のように書く。）。
+- check: K01-06
+  item: F025
+  verdict: pass
+  quote: 法令や公用文で用いる括弧は、（）と「」を基本とする。
+- check: K01-06
+  item: F026
+  verdict: pass
+  quote: （）や「」の中に、更に（）や「」を用いる場合にも、そのまま重ねて用いる。
+- check: K01-06
+  item: F027
+  verdict: pass
+  quote: ただし、解説・広報等では、「」の中で『』（二重かぎ括弧）を使うこともある。また、閉じの丸括弧 ）（片括弧）のみで用いることもある。
+- check: K01-06
+  item: F028
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ。
+- check: K01-06
+  item: F029
+  verdict: pass
+  quote: ただし、引用部分や文以外（名詞、単語としての使用、強調表現、日付等）に用いる場合には打たない。また、文が名詞で終わる場合にも打たない。
+- check: K01-06
+  item: F030
+  verdict: pass
+  quote: 文末に括弧がある場合、それが部分的な注釈であれば閉じた括弧の後に句点を打つ。
+- check: K01-06
+  item: F031
+  verdict: pass
+  quote: さらに、二つ以上の文、又は、文章全体の注釈であれば、最後の文と括弧の間に句点を打つ。
+- check: K01-06
+  item: F032
+  verdict: pass
+  quote: なお、一般の社会生活においては、括弧内の句点を省略することが多い。解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って、括弧内の句点を省略することがある。
+- check: K01-06
+  item: F033
+  verdict: pass
+  quote: 【】は項目を示したり、注意点や強調すべき点を目立たせたりする目的で多く使用される。
+- check: K01-06
+  item: F034
+  verdict: pass
+  quote: 文書内での用法を統一し、効果的に用いる。
+- check: K01-06
+  item: F035
+  verdict: pass
+  quote: （）や「」､『』､【】のほかにも様々な括弧の類があるが、慣用が定着しているとは言い難い面がある。
+- check: K01-06
+  item: F036
+  verdict: pass
+  quote: むやみに使用しないようにし、必要な場合には文書内で用法を統一して使う。
+- check: K01-06
+  item: F037
+  verdict: pass
+  quote: 法令や告示・通知等では、公用文表記の原則に従う必要がある。
+- check: K01-06
+  item: F038
+  verdict: pass
+  quote: ただし、広く一般に向けた解説や広報など、文書の目的や対象となる読み手によっては、国の府省庁等が作成する文書であっても、公用文表記の原則とは異なる表記を用いる方が効果的な場合がある。
+- check: K01-06
+  item: F039
+  verdict: pass
+  quote: ただし、広く一般に向けた解説や広報など、文書の目的や対象となる読み手によっては、国の府省庁等が作成する文書であっても、公用文表記の原則とは異なる表記を用いる方が効果的な場合がある。例えば、常用漢字であっても使用を控えたり、あえて振り仮名等…
+- check: K01-06
+  item: F048
+  verdict: pass
+  quote: 「Ⅰ 表記の原則」では、「現代仮名遣い」（昭和 61 年内閣告示第１号）による漢字平仮名交じり文を基本とし、特別な場合を除いて左横書きすることを前提とした上で、「公用文における漢字使用等について」（平成 22 年内閣訓令第１号）等が示す公…
+- check: K01-06
+  item: F049
+  verdict: pass
+  quote: 以下に示す「公用文作成の考え方」は、国語分科会報告に基づき、「公用文作成の要領」が示してきた理念を生かしつつ、それに代えて政府内で活用されることを目指し取りまとめたものである。これは、法令や告示･通知等に用いられてきた公用文の書き表し方の…
+- check: K01-06
+  item: F050
+  verdict: pass
+  quote: 公用文の中でも、国民に対して一定の影響力を発揮する告示・通知等は、法令と同様に、何よりも正確であることが求められる。したがって、従来の公用文の書き表し方を守り表記の揺れを防ぐとともに、誤読されたり複数の意味に解釈されたりするおそれのない書…
+- check: K01-08
+  item: F001
+  verdict: pass
+  quote: 横書きでは、算用数字を使う
+- check: K01-08
+  item: F002
+  verdict: pass
+  quote: 四桁以上の数は三桁ごとにコンマで区切って書く。
+- check: K01-08
+  item: F003
+  verdict: pass
+  quote: 「５兆、100 億、30 万円」のような場合には、兆・億・万を漢字で書くが、千・百は、例えば「５千…
+- check: K01-08
+  item: F004
+  verdict: pass
+  quote: 単位の漢字と算用数字を合わせて使う場合、数字だけの場合とコンマの位置がずれることによる混乱を避ける…
+- check: K01-08
+  item: F005
+  verdict: pass
+  quote: 単位の漢字と算用数字を合わせて使う場合、数字だけの場合とコンマの位置がずれることによる混乱を避ける…
+- check: K01-08
+  item: F006
+  verdict: pass
+  quote: 例）１億 2,644 万 3,000 人 ／ １億 2644 万 3000 人 （126,443,…
+- check: K01-08
+  item: F007
+  verdict: pass
+  quote: 算用数字に全角を用いるか半角を用いるかについて、特に定めはないが、使い分けの考え方を文書内で統一す…
+- check: K01-08
+  item: F008
+  verdict: pass
+  quote: その際、全角と半角が混在すると、印刷文字（フォント）の選択によっては、不ぞろいや不自然な空白などが…
+- check: K01-08
+  item: F009
+  verdict: pass
+  quote: その際、全角と半角が混在すると、印刷文字（フォント）の選択によっては、不ぞろいや不自然な空白などが…
+- check: K01-08
+  item: F010
+  verdict: pass
+  quote: また、データや金額等の数値を示す場合には、半角数字を用いる。
+- check: K01-08
+  item: F011
+  verdict: pass
+  quote: また、データや金額等の数値を示す場合には、半角数字を用いる。全角の数字は、情報処理において数値とし…
+- check: K01-08
+  item: F012
+  verdict: pass
+  quote: オ   概数は、漢数字を使う 例）二十余人       数十人      四、五十人
+- check: K01-08
+  item: F013
+  verdict: pass
+  quote: （算用数字で統一したい場合は、「20 人余り」「40～50 人」などと書き方を工夫する。）
+- check: K01-08
+  item: F014
+  verdict: pass
+  quote: 語を構成する数や常用漢字表の訓による数え方などは、漢数字を使う （ア） 熟語、成語、ことわざを構成…
+- check: K01-08
+  item: F015
+  verdict: pass
+  quote: （「ひとつ、ふたつ、みっつ…」は和語であり、常用漢字表で漢字の訓として整理されていることに従い「一…
+- check: K01-08
+  item: F016
+  verdict: pass
+  quote: ただし、一般の社会生活において、横書きでは算用数字を使った「１つ、２つ、３つ…」という表記が広く使…
+- check: K01-08
+  item: F017
+  verdict: pass
+  quote: （ウ） 他の数字と置き換えられない数 例）三権分立       六法全書       七福神   …
+- check: K01-08
+  item: F018
+  verdict: pass
+  quote: （エ） 歴史、伝統文化、宗教等の用語
+- check: K01-08
+  item: F019
+  verdict: pass
+  quote: 常用漢字表には「箇」が採られているが、横書きで算用数字を用いる場合には「３か所」「７か月」と平仮名…
+- check: K01-08
+  item: F020
+  verdict: pass
+  quote: 一般の社会生活でよく使われる「３ヶ所」「７カ月」といった表記はしない。
+- check: K01-08
+  item: F021
+  verdict: pass
+  quote: なお、概数を示すために漢数字を用いる場合には、「数箇所」「数十箇所」のように「箇」を使って書く。ま…
+- check: K01-08
+  item: F022
+  verdict: pass
+  quote: 同様に、縦書きで漢数字を用いる場合には「三箇所」「七箇月」と書く。これを横書きで引用するときには、…
+- check: K01-08
+  item: F023
+  verdict: pass
+  quote: 同様に、縦書きで漢数字を用いる場合には「三箇所」「七箇月」と書く。これを横書きで引用するときには、…
+- check: K01-08
+  item: F024
+  verdict: pass
+  quote: 算用数字を使う横書きでは、「○か所」「○か月」と書く（ただし、漢数字を用いる場合には「○箇所」「○…
+- check: K01-08
+  item: F025
+  verdict: pass
+  quote: 法令や公用文で用いる括弧は、（）と「」を基本とする。
+- check: K01-08
+  item: F026
+  verdict: pass
+  quote: （）や「」の中に、更に（）や「」を用いる場合にも、そのまま重ねて用いる。
+- check: K01-08
+  item: F027
+  verdict: pass
+  quote: ただし、解説・広報等では、「」の中で『』（二重かぎ括弧）を使うこともある。また、閉じの丸括弧 ）（…
+- check: K01-08
+  item: F028
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ。
+- check: K01-08
+  item: F029
+  verdict: pass
+  quote: ただし、引用部分や文以外（名詞、単語としての使用、強調表現、日付等）に用いる場合には打たない。また…
+- check: K01-08
+  item: F030
+  verdict: pass
+  quote: 文末に括弧がある場合、それが部分的な注釈であれば閉じた括弧の後に句点を打つ。
+- check: K01-08
+  item: F031
+  verdict: pass
+  quote: さらに、二つ以上の文、又は、文章全体の注釈であれば、最後の文と括弧の間に句点を打つ。
+- check: K01-08
+  item: F032
+  verdict: pass
+  quote: なお、一般の社会生活においては、括弧内の句点を省略することが多い。解説・広報等では、そこで文が終わ…
+- check: K01-08
+  item: F033
+  verdict: pass
+  quote: 【】は項目を示したり、注意点や強調すべき点を目立たせたりする目的で多く使用される。
+- check: K01-08
+  item: F034
+  verdict: pass
+  quote: 文書内での用法を統一し、効果的に用いる。
+- check: K01-08
+  item: F035
+  verdict: pass
+  quote: （）や「」､『』､【】のほかにも様々な括弧の類があるが、慣用が定着しているとは言い難い面がある。
+- check: K01-08
+  item: F036
+  verdict: pass
+  quote: むやみに使用しないようにし、必要な場合には文書内で用法を統一して使う。
+- check: K01-08
+  item: F037
+  verdict: pass
+  quote: 法令や告示・通知等では、公用文表記の原則に従う必要がある。
+- check: K01-08
+  item: F038
+  verdict: pass
+  quote: ただし、広く一般に向けた解説や広報など、文書の目的や対象となる読み手によっては、国の府省庁等が作成…
+- check: K01-08
+  item: F039
+  verdict: pass
+  quote: ただし、広く一般に向けた解説や広報など、文書の目的や対象となる読み手によっては、国の府省庁等が作成…
+- check: K01-08
+  item: F048
+  verdict: pass
+  quote: 「Ⅰ 表記の原則」では、「現代仮名遣い」（昭和 61 年内閣告示第１号）による漢字平仮名交じり文を…
+- check: K01-08
+  item: F049
+  verdict: pass
+  quote: 以下に示す「公用文作成の考え方」は、国語分科会報告に基づき、「公用文作成の要領」が示してきた理念を…
+- check: K01-08
+  item: F050
+  verdict: pass
+  quote: 公用文の中でも、国民に対して一定の影響力を発揮する告示・通知等は、法令と同様に、何よりも正確である…
+- check: K01-09
+  verdict: pass
+  quote: 対象がない
+- check: K01-11
+  verdict: pass
+  quote: 対象がない
+- check: K01-12
+  verdict: pass
+  quote: 対象がない
+- check: K01-13
+  item: F040
+  verdict: pass
+  quote: 研修の担当者(依頼者)の証言。社員の通知や報告を見てきた経験に基づく(聞き取り1回目、requests/A1-2.md)
+- check: K01-13
+  item: F041
+  verdict: pass
+  quote: 研修の担当者(依頼者)の証言。社員の通知や報告を見てきた経験に基づく(聞き取り1回目、requests/A1-2.md)
+- check: K01-13
+  item: F042
+  verdict: pass
+  quote: 研修の担当者(依頼者)の証言。社員の通知や報告を見てきた経験に基づく(聞き取り1回目、requests/A1-2.md)
+- check: K01-13
+  item: F044
+  verdict: pass
+  quote: 研修の担当者(依頼者)の証言。社員の通知や報告を見てきた経験に基づく(聞き取り2回目、requests/A1-3.md)
+- check: K01-13
+  item: F045
+  verdict: pass
+  quote: 研修の担当者(依頼者)の証言。社員の通知や報告を見てきた経験に基づく(聞き取り2回目、requests/A1-3.md)
+- check: K01-13
+  item: F046
+  verdict: pass
+  quote: 研修の担当者(依頼者)の証言。社員の通知や報告を見てきた経験に基づく(聞き取り2回目、requests/A1-3.md)
+- check: K01-13
+  item: F047
+  verdict: pass
+  quote: 研修の担当者(依頼者)の証言。社員の通知や報告を見てきた経験に基づく(聞き取り2回目、requests/A1-3.md)
+- check: K01-14
+  item: Q1.1.5.1
+  verdict: pass
+  quote: 'result: partial'
+- check: K01-14
+  item: Q1.1.5.2
+  verdict: pass
+  quote: 'result: partial'
+- check: K01-14
+  item: Q1.1.5.3
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q1.1.5.4
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q1.1.5.5
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q1.1.5.6
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q1.1.5.8
+  verdict: pass
+  quote: 'result: partial'
+- check: K01-14
+  item: Q1.1.6
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q1.2.5.1
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q1.2.5.2
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q1.2.5.3
+  verdict: pass
+  quote: 'result: partial'
+- check: K01-14
+  item: Q1.2.5.4
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q1.2.5.5
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q1.2.6
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-16
+  item: F001
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F002
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F003
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F004
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''supports'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F005
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''contradicts''}'
+- check: K01-16
+  item: F006
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''supports'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F007
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''supports'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F008
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''contradicts''}'
+- check: K01-16
+  item: F009
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''contradicts''}'
+- check: K01-16
+  item: F010
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F011
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''contradicts''}'
+- check: K01-16
+  item: F012
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F013
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''supports'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F014
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F015
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F016
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''supports'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F017
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F018
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F019
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F020
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F021
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F022
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F023
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F024
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F025
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''supports'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F026
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F027
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''supports'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F028
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F029
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''supports'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F030
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F031
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F032
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''supports'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F033
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F034
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F035
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F036
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F037
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''contradicts'', ''H4'': ''contradicts''}'
+- check: K01-16
+  item: F038
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''supports'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F039
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''contradicts''}'
+- check: K01-16
+  item: F040
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F041
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F042
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F043
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F044
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F045
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F046
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F047
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F048
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F049
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''neutral''}'
+- check: K01-16
+  item: F050
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral'', ''H4'': ''contradicts''}'
+- check: K01-18
+  verdict: fail
+  quote: 重要度が high の問い 12件
+  reason: 重要度が high の問いに、answered でも disputed でもないものがある(Q1.1.5.1、Q1.1.5.2、Q1.1.5.8、Q1.2.5.3)。終了の判断の残りの2つの条件は、機械で確かめられない
+- check: K01-19
+  verdict: pass
+  quote: 対象がない
+- check: K01-24
+  verdict: pass
+  quote: 仕組みの定義がない
+- check: K01-28
+  verdict: pass
+  quote: 仕組みの定義がない
+- check: KX-24
+  item: PM-01
+  verdict: pass
+  quote: 期限は工程4。この工程(1)では見ない
+- check: KX-24
+  item: PM-02
+  verdict: pass
+  quote: 期限は工程4。この工程(1)では見ない
+- check: KX-24
+  item: PM-03
+  verdict: pass
+  quote: 期限は工程4。この工程(1)では見ない
+- check: KX-24
+  item: PM-04
+  verdict: pass
+  quote: 期限は工程5。この工程(1)では見ない
+- check: KX-24
+  item: PM-05
+  verdict: pass
+  quote: 期限は工程5。この工程(1)では見ない
+- check: KX-25
+  item: PM-01
+  verdict: pass
+  quote: 'said: 最後に迷ったときに見る一覧を1枚ください、from: [''requests/A0-1.md'']'
+- check: KX-25
+  item: PM-02
+  verdict: pass
+  quote: 'said: 少数の決まりにしてもらえるなら、最後の一覧にもそのまま使えるので助かります、from: [''requests/A0-2.md'']'
+- check: KX-25
+  item: PM-03
+  verdict: pass
+  quote: 'said: 決まりごとに、よくない書き方と直した書き方を1組ずつでお願いします、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-04
+  verdict: pass
+  quote: 'said: 決まりそのものは「公用文作成の考え方」から取ってください。出典のない決まりや数…、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-05
+  verdict: pass
+  quote: 'said: 止めた後は、この4つを「原典は理由を書いていない」と分かる形で扱う、from: [''requests/Q1-4.md'', ''requests/A1-4.md'']'
+- check: KX-26
+  item: PM-01
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-26
+  item: PM-02
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-26
+  item: PM-03
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 例の文は架空の文で、決まりごとに中身が違う。共通の語で確かめられない。決まりの…'
+- check: KX-26
+  item: PM-04
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 資料全体にかかる約束で、語で確かめられない。決まりと数字の1つ1つに出典の事実…'
+- check: KX-26
+  item: PM-05
+  verdict: pass
+  quote: 期限は工程5。この工程では見ない
+- check: KX-27
+  item: PM-01
+  verdict: pass
+  quote: 'position: last、fulfilled_by: []'

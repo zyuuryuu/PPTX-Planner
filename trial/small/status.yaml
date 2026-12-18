@@ -19,15 +19,20 @@ artifacts:
     checks:
     - checks/check-plan-machine--all--2.yaml
   01-plan.yaml:
-    state: checked
-    commit: 31a3761
+    state: draft
+    commit: 723d36a
     rounds: 2
     checks:
     - checks/check-plan-machine--all--2.yaml
+    - checks/check-sources-machine--all--1.yaml
     - checks/inspect-plan--all--2.yaml
-    carried_over:
-    - record: checks/inspect-plan--all--1.yaml
-      rows: 1
+  01-sources.yaml:
+    state: draft
+    commit: 723d36a
+    rounds: 1
+    checks:
+    - checks/check-sources-machine--all--1.yaml
+    - checks/inspect-sources--all--1.yaml
 slides: {}
 wording:
 - target: 00-brief.md
