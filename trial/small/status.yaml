@@ -54,10 +54,13 @@ artifacts:
     approved_by: user
     approved_on: '2026-12-18'
   03-chapters.yaml:
-    state: draft
-    commit: 08f4c55
+    state: checked
+    commit: 0f614a5
     rounds: 4
     checks:
     - checks/check-chapters-machine--all--4.yaml
-    - checks/inspect-chapters--all--2.yaml
+    - checks/inspect-chapters--all--3.yaml
+    carried_over:
+    - record: checks/inspect-chapters--all--2.yaml
+      rows: 13
 slides: {}
