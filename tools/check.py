@@ -217,6 +217,7 @@ SLIDES = "07-slides/"
 TERMS = "terms.yaml"
 STATUS = "status.yaml"
 DECISIONS = "decisions.md"
+PROMISES = "promises.yaml"
 DECK_TYPE_FILE = "definitions/deck-type.yaml"
 PATTERN_DEFS_FILE = "definitions/patterns.yaml"
 READ_RELATIONS = "work/answers/read-relations-from-sample.yaml"
@@ -235,7 +236,7 @@ RENDER_INPUT_DIRS = ["definitions", "06-samples", "07-slides"]
 
 # 成果物ごとの、作る工程と最上位の型。
 ARTIFACTS = {
-    BRIEF: (0, None), STYLE: (0, dict),
+    BRIEF: (0, None), STYLE: (0, dict), PROMISES: (0, dict),
     HYPS: (1, list), PLAN: (1, list), SOURCES: (1, list), MODEL: (1, dict), TERMS: (1, dict),
     ANSWERS: (2, list), CLAIMS: (2, dict),
     CHAPTERS: (3, dict),
@@ -244,7 +245,7 @@ ARTIFACTS = {
     PATTERNS: (6, list), SAMPLES: (6, None),
     SLIDES: (7, None),
 }
-OPTIONAL = {MODEL}
+OPTIONAL = {MODEL, PROMISES}
 
 FACT_KINDS = {"fact", "derived", "testimony", "image", "inference", "opinion"}
 USABLE_KINDS = {"fact", "derived", "testimony", "image"}
@@ -690,7 +691,7 @@ KANJI = "一-龥々〆ヶ"
 HIRA = "ぁ-ゖ"
 ID_PATTERNS = [
     r"[FACHD]\d+", r"Q\d+(?:\.\d+)*", r"[TERS]-[A-Za-z0-9][A-Za-z0-9-]*", r"R\d{2,}",
-    r"ch\d+(?:-s?\d+)?", r"ap-s\d+", r"K(?:\d\d|X)-\d\d",
+    r"ch\d+(?:-s?\d+)?", r"ap-s\d+", r"K(?:\d\d|X)-\d\d", r"PM-\d+",
 ]
 ID_RE = re.compile(r"(?<![A-Za-z0-9_-])(?:" + "|".join(ID_PATTERNS) + r")(?![A-Za-z0-9_-])")
 REF_RE = re.compile(r"\{([^{}]*)\}")
@@ -2455,6 +2456,42 @@ def k05_16(d, r):
     R.ok(None, f"検査セッションが比べる組は{left}組")
 
 
+# ---------------------------------------------------------------- 依頼者との約束(docs/organization.md の「依頼者との約束」)
+
+def promises(d):
+    doc = d.load(PROMISES) if d.exists(PROMISES) else None
+    return dicts(doc.get("promises")) if isinstance(doc, dict) else []
+
+
+@check("KX-24", partial="果たす先が実在することだけを見る。中身が約束どおりかは、検査セッションが見る")
+def kx_24(d, r):
+    R = r.of("KX-24", PROMISES)
+    items = promises(d)
+    if not items:
+        return R.ok(None, "約束の一覧がないか、約束がない")
+    now = getattr(d, "stage", None)
+    known = d.all_ids()
+    specs = {s.get("id") for _, s in d.slide_specs(chapter=None)} if (d.root / SLIDES).is_dir() else set()
+    for p in items:
+        pid, due = p.get("id"), p.get("due")
+        if p.get("withdrawn"):
+            R.ok(pid, f"取り下げた: {short(p.get('withdrawn'), 40)}")
+            continue
+        if not isinstance(due, int):
+            R.ng(pid, f"due: {due}", "期限の工程(due)が数でない")
+            continue
+        if now is not None and due > now:
+            R.ok(pid, f"期限は工程{due}。この工程({now})では見ない")
+            continue
+        targets = as_list(p.get("fulfilled_by"))
+        missing = [t for t in targets if t not in known]
+        unwritten = [t for t in targets if t in d.story_by_id and due >= 7 and t not in specs]
+        bad = (["果たす先(fulfilled_by)がない"] if not targets else []) + \
+              ([f"果たす先が資料にない: {'、'.join(map(str, missing))}"] if missing else []) + \
+              ([f"果たすスライドの仕様がない: {'、'.join(unwritten)}"] if unwritten else [])
+        R.judge(not bad, pid, f"{short(p.get('what'), 40)}、due: {due}、fulfilled_by: {targets}", "。".join(bad))
+
+
 # ---------------------------------------------------------------- 分類の照合(docs/terms.md の「分類」)
 # 語彙表の excludes(互いに排他の分類)と members(分類が列挙する要素)、素材台帳の事実の class を使う。
 
@@ -3564,6 +3601,16 @@ def check_format(d, names, required):
                     err(STYLE, f"rules[{i}].forbid", "語句の並びでない")
                 elif rule.get("check") != "mechanical":
                     err(STYLE, f"rules[{i}].check", "forbid を持つ規則は、check を mechanical にする")
+    if have(PROMISES):
+        items = dicts((d.load(PROMISES) or {}).get("promises"))
+        unique(PROMISES, [x.get("id") for x in items])
+        for x in items:
+            w = str(x.get("id"))
+            need(PROMISES, x, w, ("id", "what", "from", "due"))
+            if not re.fullmatch(r"PM-\d+", w):
+                err(PROMISES, w, "id が PM-数字 の形でない")
+            if x.get("due") not in range(0, 10):
+                err(PROMISES, w, "due が工程の番号(0から9)でない")
     if have(HYPS):
         items = dicts(d.load(HYPS))
         unique(HYPS, [h.get("id") for h in items])
@@ -4239,6 +4286,7 @@ def run(root, stage=None, task=None, cid=None, chapter=None):
     deck.stage_run = stage is not None
     selection, todo = select(stage, task, cid)
     task_stage = as_list(tasks()[task].get("stage"))[0] if task else None
+    deck.stage = stage if stage is not None else task_stage
     scope_stage = stage if stage is not None else task_stage if task else (max(s for _, s in selection) if cid and selection else None)
     names, required = format_scope(deck, scope_stage, task if task else None)
     errors = check_format(deck, names, required)

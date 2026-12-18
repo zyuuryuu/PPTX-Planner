@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 257
+count: 258
 checks:
 
 # ---- 工程0
@@ -1930,3 +1930,12 @@ checks:
   check: "資料の表現規約の規則の `forbid` にある語句を含まない。規則の `exceptions` にあるスライドは除く"
   judge: machine
   defined_in: style-rules.md#規約の構成
+
+
+- id: KX-24
+  stage: [0, 1, 2, 3, 4, 5, 6, 7]
+  group: "依頼者との約束"
+  target: "約束の一覧: `fulfilled_by`"
+  check: "期限(`due`)がその工程までの約束は、果たす先(`fulfilled_by`)を持ち、果たす先が資料にある。期限が工程7以降でスライドを果たす先にした約束は、そのスライドの仕様がある"
+  judge: machine
+  defined_in: organization.md#依頼者との約束
