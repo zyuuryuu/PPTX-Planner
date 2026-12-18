@@ -1,0 +1,530 @@
+# checks/check-chapter-machine--appendix--4.yaml
+task: check-chapter-machine
+target:
+- 07-slides/appendix.yaml
+- promises.yaml
+commit: f233bbc
+round: 4
+results:
+- check: K07-02
+  item: ap-s1
+  verdict: pass
+  quote: 'title: 習慣で分かれる場合'
+- check: K07-03
+  item: ap-s1
+  verdict: pass
+  quote: 'body.type: cause-chain、対応表の型: cause-chain'
+- check: K07-04
+  item: ap-s1
+  verdict: pass
+  quote: 'sources: [''F005'', ''F009'']'
+- check: K07-07
+  item: ap-s1
+  verdict: pass
+  quote: 'body.type: cause-chain、highlight: chain[1]'
+- check: K07-08
+  item: ap-s1
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-12
+  item: ap-s1
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: K07-34
+  item: ap-s1
+  verdict: pass
+  quote: 'body.type: cause-chain'
+- check: K07-05
+  verdict: pass
+  quote: 対象がない
+- check: K07-06
+  verdict: pass
+  quote: 対象がない
+- check: K07-16
+  verdict: pass
+  quote: 対象がない
+- check: K07-38
+  verdict: pass
+  quote: 対象がない
+- check: K07-10
+  verdict: pass
+  quote: 対象がない
+- check: K07-43
+  verdict: pass
+  quote: 対象がない
+- check: K07-44
+  item: ap-s1
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-45
+  verdict: pass
+  quote: 対象がない
+- check: K07-46
+  verdict: pass
+  quote: 対象がない
+- check: KX-24
+  item: PM-01
+  verdict: pass
+  quote: '「迷ったときに見る一覧」を1枚入れ、資料の最後の1枚にする、due: 4、fulfilled_by: [''ch4-1-s2'']'
+- check: KX-24
+  item: PM-02
+  verdict: pass
+  quote: '本編で取り上げる決まり(社内で分かれる三つの点と、括弧の中で終わる文の句点)ご…、due: 4、fulfilled_by: [''ch3-2-s1'', ''ch3-2-s2'', ''ch3-2-s3'', ''ch3-2-s4'']'
+- check: KX-24
+  item: PM-03
+  verdict: pass
+  quote: '「次に書く通知や報告から、この書き方で」の1文を、最後の1枚の「迷ったときに見…、due: 4、fulfilled_by: [''ch4-1-s1'']'
+- check: KX-24
+  item: PM-04
+  verdict: pass
+  quote: '資料の前提に、社内で書き方が分かれている点は3つ(全角と半角、算用数字と漢数字…、due: 4、fulfilled_by: [''ch1-s1'', ''ch3-2'']'
+- check: KX-24
+  item: PM-05
+  verdict: pass
+  quote: '分かれている3つの点を資料の中心にし、残りの決まりは迷ったときに見る一覧(目次…、due: 4、fulfilled_by: [''ch3-2-s1'', ''ch3-2-s2'', ''ch3-2-s3'', ''ch4-1-s2'']'
+- check: KX-24
+  item: PM-06
+  verdict: pass
+  quote: '言葉(算用数字、漢数字、概数、全角と半角など)の意味は、「3つ」と「三つ」のよ…、due: 4、fulfilled_by: [''ch3-1-s1'']'
+- check: KX-24
+  item: PM-07
+  verdict: pass
+  quote: '資料の結論を「考え方に沿うだけではそろわない点を、社内で一つの書き方に決める」…、due: 4、fulfilled_by: [''ch1-s1'', ''ch2-s1'', ''ch3-2-s1'', ''ch3-2-s2'', ''ch3-2-s3'']'
+- check: KX-24
+  item: PM-08
+  verdict: fail
+  quote: '出典のない数字や決まりを、資料に載せない、due: 7、fulfilled_by: [''ch1-s1'', ''ch2-s1'', ''ch2-s2'', ''ch3-1-s1'', ''ch3-2-s1'', ''ch3-2-s2'', ''ch3-2-s3''…'
+  reason: '果たすスライドの仕様がない: ch1-s1、ch2-s1、ch2-s2、ch3-1-s1、ch3-2-s1、ch3-2-s2、ch3-2-s3、ch3-2-s4、ch4-1-s2'
+- check: KX-24
+  item: PM-09
+  verdict: pass
+  quote: '社内の書き方の表にない任された点(単位の漢字と合わせるときのコンマ、引用で元の…、due: 4、fulfilled_by: [''ch4-1-s2'']'
+- check: KX-24
+  item: PM-10
+  verdict: pass
+  quote: '資料の中で言葉を揺らさない。語彙表の語を1つの意味でだけ使い、「公用文作成の考…、due: 2、fulfilled_by: [''T-kobun'', ''T-kimari'', ''T-makasareta'', ''T-shain'']'
+- check: KX-24
+  item: PM-11
+  verdict: pass
+  quote: '迷ったときに見る一覧に出す「3か所」を、社内の書き方どおり半角で書く(考え方の…、due: 6、fulfilled_by: [''ch4-1-s2'']'
+- check: KX-24
+  item: PM-12
+  verdict: pass
+  quote: '迷ったときに見る一覧(10枚目)の下には「表にないほかの点は、一つの文書の中で…、due: 6、fulfilled_by: [''ch4-1-s2'']'
+- check: KX-24
+  item: PM-13
+  verdict: pass
+  quote: '数字の全角と半角のスライド(7枚目)の下の注(限定)を、限定の断片を並べず、平…、due: 6、fulfilled_by: [''ch3-2-s3'']'
+- check: KX-24
+  item: PM-14
+  verdict: pass
+  quote: '迷ったときに見る一覧の索引の語の行で、丸括弧の形が読めるように書く(空の「（　…、due: 6、fulfilled_by: [''ch4-1-s2'']'
+- check: KX-24
+  item: PM-15
+  verdict: fail
+  quote: '全角の数字と半角の数字の違いが画像で見分けられるようにしてから、該当するスライ…、due: 7、fulfilled_by: [''ch3-2-s3'', ''ch3-1-s1'']'
+  reason: '果たすスライドの仕様がない: ch3-2-s3、ch3-1-s1'
+- check: KX-24
+  item: PM-16
+  verdict: fail
+  quote: '終わりの1文(9枚目)の初めの「社員は」を外し、1文の下に社内で決めた2点(数…、due: 7、fulfilled_by: [''ch4-1-s1'']'
+  reason: '果たすスライドの仕様がない: ch4-1-s1'
+- check: KX-24
+  item: PM-17
+  verdict: fail
+  quote: '添える2点の「数える語」が、これまでの「数字の言葉」と別の言い方に見えないよう…、due: 7、fulfilled_by: [''ch4-1-s1'', ''ch3-1-s1'']'
+  reason: '果たすスライドの仕様がない: ch4-1-s1、ch3-1-s1'
+- check: K07-47
+  item: ap-s1
+  verdict: pass
+  quote: 'title: 習慣で分かれる場合、中身で示す事実: なし'
+- check: K07-11
+  item: ap-s1
+  verdict: pass
+  quote: 'text: '
+- check: K07-24
+  item: ap-s1
+  verdict: pass
+  quote: '参照: なし'
+- check: K07-18
+  verdict: pass
+  quote: 対象がない
+- check: K07-29
+  verdict: pass
+  quote: 対象がない
+- check: K07-14
+  item: ap-s1
+  verdict: pass
+  quote: '根拠の限定 5件: 写した 0件、not_copied 5件(算用数字、文書内で統一する、常用漢字表の訓による数え方(「一つ、二つ、三つ…」)は漢数字で書くのが定め、広報等で明確に数を数えているような場合などに限る、横書き、「一人、二人」…'
+- check: KX-02
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-04
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-02
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-04
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-02
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-04
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-02
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-04
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-02
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-04
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-01
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-01
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-01
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-01
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-11
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-11
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-11
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-11
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-11
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-13
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-14
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-15
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-16
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-15
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-16
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-15
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-16
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-15
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-16
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-15
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-16
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-17
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-18
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-19
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-17
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-18
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-19
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-18
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-19
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-18
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-19
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-18
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-19
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-23
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-23
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-23
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-23
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-23
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-03
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-05
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-06
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-07
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-08
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-12
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-20
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-21
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-22
+  item: ap-s1 title
+  verdict: pass
+  quote: 習慣で分かれる場合
+- check: KX-03
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-05
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-06
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-07
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-08
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-12
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-20
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-21
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-22
+  item: ap-s1 point
+  verdict: pass
+  quote: 知っていても文書ごとに分かれうるため、半角と「三つ」は社内の書き方で一つにする
+- check: KX-03
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-05
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-06
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-07
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-08
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-12
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-20
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-21
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-22
+  item: ap-s1 body.data.chain[0]
+  verdict: pass
+  quote: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。
+- check: KX-03
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-05
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-06
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-07
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-08
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-12
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-20
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-21
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-22
+  item: ap-s1 body.data.chain[1]
+  verdict: pass
+  quote: 考え方に沿っても、文書ごとに書き方が分かれうる
+- check: KX-03
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-05
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-06
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-07
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-08
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-12
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-20
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-21
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+- check: KX-22
+  item: ap-s1 body.data.chain[2]
+  verdict: pass
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
