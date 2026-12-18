@@ -1,10 +1,12 @@
 # 依頼者との約束の一覧。書式は docs/organization.md の「依頼者との約束」
+# 工程3(design-chapters)で、章立てで果たす先が決まる約束に、章と節のIDを書いた(decisions.md の D015)。
+# 工程4で、スライドのIDに置き換えるか足す。PM-02(直す前と後の例)はスライドの単位で決まるため、工程4で書く。
 promises:
   - id: PM-01
     what: 最後に「迷ったときに見る一覧」を1枚入れる
     from: requests/A0-1.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch3-4]
   - id: PM-02
     what: 決まりごとに、直す前と直した後を並べた例を見せる(演習は入れない)
     from: requests/A0-1.md
@@ -14,27 +16,27 @@ promises:
     what: 資料を「次に書く通知や報告から、この書き方で」の1文で終える
     from: requests/A0-2.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch4]
   - id: PM-04
     what: 資料の前提に、社内で書き方が分かれている点は3つ(全角と半角、算用数字と漢数字、おおよその数)と分かっていて、ほかの点は分からないと書く
     from: requests/A1-3.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch3-2]
   - id: PM-05
     what: 分かれている3つの点を資料の中心にし、残りの決まりは迷ったときに見る一覧で補う
     from: requests/A1-3.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch3-2, ch3-4]
   - id: PM-06
     what: 言葉(算用数字、漢数字、概数、全角と半角など)の意味は、「3つ」と「三つ」のような例を並べて見せる。「公用文作成の考え方」の説明としては載せず、出典のない説明も載せない。意味に触れないことはしない
     from: requests/A1-4.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch3-1]
   - id: PM-07
     what: 資料の結論を「考え方に沿うだけではそろわない点を、社内で一つの書き方に決める」とし、考え方の決まりと社内の書き方の両方を示す。社内の書き方は A2-2 の決定どおり、数字は半角にそろえる(「12月」)、「三つ」と書く(漢数字)の2点とし、それぞれに考え方の記述による理由を添える。「数十人」は社内の書き方ではなく、考え方の決まりとして示す
     from: requests/A2-1.md, requests/A2-2.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch1, ch2-1, ch3-2]
   - id: PM-08
     what: 出典のない数字や決まりを、資料に載せない
     from: requests/A2-1.md
@@ -44,7 +46,7 @@ promises:
     what: 社内の書き方の表にない任された点(単位の漢字と合わせるときのコンマ、引用で元の漢数字を残すか、括弧の中の句点を省くか、項目の番号の形など)は、社内では決めず、迷ったときに見る一覧に「一つの文書の中でそろえる」とだけ載せる
     from: requests/A2-2.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch3-4]
   - id: PM-10
     what: 資料の中で言葉を揺らさない。語彙表の語を1つの意味でだけ使い、「公用文作成の考え方」は「考え方」と略す。「ルール」「規則」「選べる点」「職員」は使わない
     from: requests/A2-2.md
