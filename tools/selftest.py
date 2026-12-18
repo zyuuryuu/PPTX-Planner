@@ -488,6 +488,13 @@ def test_status(t):
     for task, want in (("compare-restored-points", 3), ("inspect-final-images", 0), ("inspect-proof", 0)):
         code, out, _ = tool("check.py", deck, "--needed", task)
         t.expect(code == want, f"--needed が、{task} を{'省く' if want == 3 else '要る'}とする", out.strip())
+    (deck / "work" / "answers" / "restore-point-from-proof.yaml").unlink()
+    _, out_stage, _ = tool("check.py", deck, "--stage", "5")
+    code_task, _, _ = tool("check.py", deck, "--task", "narrow-restored-points")
+    code_need, _, _ = tool("check.py", deck, "--needed", "compare-restored-points")
+    t.expect("K05-16 不合格" not in out_stage and code_task == 1 and code_need == 0,
+             "復元の答えがまだない間は、工程5の --stage で K05-16 を不合格にせず、作業 narrow-restored-points では不合格にする",
+             f"{out_stage.strip()[-200:]} task={code_task} needed={code_need}")
     shutil.rmtree(deck.parent)
 
 

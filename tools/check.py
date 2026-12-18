@@ -2366,17 +2366,25 @@ def answers_of(d, name):
     return dicts(yaml.safe_load(path.read_text(encoding="utf-8")))
 
 
+def owns_answers(d, task):
+    """答えを比べる作業そのもの(--task)か、検査のID(--id)を指定して実行したか。
+    工程全体(--stage)の実行では、答えがまだないことを不合格にしない。"""
+    return getattr(d, "task", None) in (task, None) and getattr(d, "stage_run", False) is False
+
+
 def answer_target(t):
     """答えの target。画像のファイル名の通し番号(01-ap-s1)は外す。"""
     return re.sub(r"^\d+-", "", str(t or ""))
 
 
 @check("K06-12", needs=[SAMPLES],
-       partial="関係の読み取りは検査セッションが行う(read-relations-from-sample)。機械は、答えの relations と型の implies の集合の差を取る")
+       partial="関係の読み取りは検査セッションが行う(read-relations-from-sample)。機械は、答えの relations と型の implies の集合の差を取る。答えがまだない間は、工程全体(--stage)の実行では判定しない")
 def k06_12(d, r):
     R = r.of("K06-12", READ_RELATIONS)
     answers = answers_of(d, READ_RELATIONS)
     if answers is None:
+        if not owns_answers(d, "compare-sample-relations"):
+            return R.ok(None, "答えがまだない。この段では判定せず、作業 compare-sample-relations で判定する")
         return R.ng(None, READ_RELATIONS, "見本の画像から読み取った関係の答えがない。先に read-relations-from-sample を行う")
     samples = {x.get("id"): x for specs in d.load_dir(SAMPLES).values() for x in dicts(specs)}
     vocab = implications_vocab()
@@ -2408,11 +2416,13 @@ NEGATION_RE = re.compile(r"ない|なく|ず[、。]|ません|しか")
 
 @check("K05-16", needs=[STORY, CHAPTERS, TERMS],
        partial="要点の復元(restore-point-from-proof)は検査セッションが書く。機械は、復元した要点と元の要点で、語彙表の語の集合と、否定と限定の語(ない、ず、しか)が同じで、"
-               "復元の数値が元の数値に含まれるものを一致とし、残りを、検査セッションが比べる組として挙げる")
+               "復元の数値が元の数値に含まれるものを一致とし、残りを、検査セッションが比べる組として挙げる。答えがまだない間は、工程全体(--stage)の実行では判定しない")
 def k05_16(d, r):
     R = r.of("K05-16", RESTORED_POINTS)
     answers = answers_of(d, RESTORED_POINTS)
     if answers is None:
+        if not owns_answers(d, "narrow-restored-points"):
+            return R.ok(None, "答えがまだない。この段では判定せず、作業 narrow-restored-points で判定する")
         return R.ng(None, RESTORED_POINTS, "復元した要点の答えがない。先に restore-point-from-proof を行う")
     words = sorted({t["term"] for t in d.terms if isinstance(t.get("term"), str)}, key=len, reverse=True)
     num = Numbers(d)
@@ -3978,6 +3988,8 @@ def chapters_with_specs(deck):
 def run(root, stage=None, task=None, cid=None, chapter=None):
     """検査を実行する。(結果の行, 書式の誤り, 実装していない検査のID) を返す。"""
     deck = Deck(root, chapter)
+    deck.task = task
+    deck.stage_run = stage is not None
     selection, todo = select(stage, task, cid)
     task_stage = as_list(tasks()[task].get("stage"))[0] if task else None
     scope_stage = stage if stage is not None else task_stage if task else (max(s for _, s in selection) if cid and selection else None)
@@ -4005,7 +4017,7 @@ def needed(deck_dir, task, chapter=None):
     """AI の作業を起こす前に、対象があるかを機械で決める。(要るか, 理由)。条件を持たない作業は、要るとする。"""
     d = Deck(deck_dir)
     if task == "compare-restored-points":
-        rows, _, _ = run(deck_dir, cid="K05-16")
+        rows, _, _ = run(deck_dir, task="narrow-restored-points")
         if any(row["verdict"] == "fail" for row in rows):
             return True, "機械の絞り込み(K05-16)が不合格である。先に直す"
         left = [row for row in rows if str(row.get("item") or "").endswith("検査セッションが比べる")]
