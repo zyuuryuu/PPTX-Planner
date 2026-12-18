@@ -52,10 +52,12 @@ artifacts:
     - checks/compare-summary-reading--all--2.yaml
     - checks/inspect-claims--all--2.yaml
   03-chapters.yaml:
-    state: checked
+    state: approved
     commit: 12f9187
     rounds: 5
     checks:
     - checks/check-chapters-machine--all--5.yaml
     - checks/inspect-chapters--all--3.yaml
+    approved_by: user
+    approved_on: '2026-12-18'
 slides: {}
