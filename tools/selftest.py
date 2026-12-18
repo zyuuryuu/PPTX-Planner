@@ -571,6 +571,31 @@ def test_carry_over(t):
     code, out, entry = state()
     t.expect(code == 0 and entry.get("state") == "checked" and "carried_over" not in entry,
              "機械の記録は、最後の回だけを使い、前の回の行を引き継がない", f"{entry} {out.strip()[-300:]}")
+
+    # 字句だけの直し(docs/rework.md の「字句だけの直し」)
+    for p in (deck / "checks").glob("*"):
+        p.unlink()
+    record("inspect-chapter--ch1--1.yaml", c3, 1, [{"check": "K07-25", "verdict": "pass", "quote": "全体"}, row("ch1-s1")])
+    text = (deck / "07-slides/ch1.yaml").read_text(encoding="utf-8")
+    (deck / "07-slides/ch1.yaml").write_text(text.replace("着信", "入電"), encoding="utf-8")
+    c4 = commit("4")
+    record("check-chapter-machine--ch1--1.yaml", c4, 1, [row("ch1-s1", "pass", "K07-02")], model=False)
+    code, out, entry = state()
+    t.expect(code == 1 and entry.get("state") == "draft" and "K07-25" in out,
+             "字句を直しただけでも、届け出がなければ item のない行を引き継がず draft にする", f"{entry} {out.strip()[-300:]}")
+    code, out, _ = tool("status.py", "record-wording", deck, "07-slides/ch1.yaml", "--base", c3, "--replace", "着信=電話")
+    t.expect(code == 1 and "置き換え以外の変更がある" in out, "置き換えで説明できない直しは、字句の直しとして届け出られない", out.strip()[-300:])
+    code, out, _ = tool("status.py", "record-wording", deck, "07-slides/ch1.yaml", "--base", c3, "--replace", "着信=入電")
+    code2, out2, entry = state()
+    t.expect(code == 0 and code2 == 0 and entry.get("state") == "checked" and entry.get("commit") == c4
+             and entry.get("carried_over") == [{"record": "checks/inspect-chapter--ch1--1.yaml", "rows": 2}]
+             and "着信→入電" in out2,
+             "字句の直しを届け出ると、検査セッションの行を直した後の版に引き継いで checked にする", f"{out.strip()} {entry} {out2.strip()[-300:]}")
+    record("check-chapter-machine--ch1--1.yaml", c3, 1, [row("ch1-s1", "pass", "K07-02")], model=False)
+    record("inspect-chapter--ch1--1.yaml", c4, 1, [{"check": "K07-25", "verdict": "pass", "quote": "全体"}])
+    code, out, entry = state()
+    t.expect(code == 1 and entry.get("state") == "draft" and "K07-02/ch1-s1" in out,
+             "機械の記録の行は、字句の直しの届け出があっても引き継がない。回し直す", f"{entry} {out.strip()[-300:]}")
     shutil.rmtree(repo)
 
 

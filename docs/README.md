@@ -60,6 +60,7 @@ LLMによるスライド作成は、枚数が増えると次の問題を起こ�
 | 台帳の機械の検査のうち、実装済みと未実装を、工程ごとに出す | `python3 tools/check.py --coverage` |
 | 検査セッションと読み手の役のセッションが書いた記録の書式を確かめる | `python3 tools/check.py --records <資料のディレクトリ>` |
 | 検査の記録から、成果物の状態を `checked` にする。不合格があれば `draft` にする | `python3 tools/status.py record-check <資料のディレクトリ>` |
+| 字句だけの直しを届け出る。置き換えで説明できない変更があれば拒む | `python3 tools/status.py record-wording <資料のディレクトリ> <成果物> --base <直す前の版> --replace 前の語=後の語` |
 | 承認を記録する。成果物が `checked` でなければ拒む | `python3 tools/status.py record-approval <資料のディレクトリ> <成果物> --by user` |
 | 上流が変わったときに、合格が無効になった成果物とスライドを `invalid` にする | `python3 tools/status.py invalidate <資料のディレクトリ>` |
 | 状態の記録を表で出す | `python3 tools/status.py show <資料のディレクトリ>` |
