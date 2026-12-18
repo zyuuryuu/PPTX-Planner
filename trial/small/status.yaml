@@ -18,12 +18,17 @@ artifacts:
     approved_by: user
     approved_on: '2026-12-18'
   01-plan.yaml:
-    state: approved
-    commit: 12e0b13
+    state: draft
+    commit: 39dabb8
     rounds: 3
     checks:
     - checks/check-plan-machine--all--3.yaml
+    - checks/check-sources-machine--all--1.yaml
     - checks/inspect-plan--all--2.yaml
-    approved_by: user
-    approved_on: '2026-12-18'
+  01-sources.yaml:
+    state: checked
+    commit: 39dabb8
+    rounds: 1
+    checks:
+    - checks/check-sources-machine--all--1.yaml
 slides: {}
