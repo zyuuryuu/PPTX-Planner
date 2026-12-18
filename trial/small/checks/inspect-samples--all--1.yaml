@@ -1,0 +1,34 @@
+# 検査セッションの判定(1回目)。作業 inspect-samples、対象 06-samples/(plain-list、statement、tree の3型)。
+# 当てた検査: K06-13(最初に目が行く場所と focus)、K06-14(消しても情報が失われない要素)。画像は build/samples/slides/ の3枚。
+# 機械の検査(build-samples、check-patterns-machine)が合格にした点は見直していない。形からの読み取り(K06-12)は別の作業。
+# 備考(合否に入れない): ch4-s1 の画像は、例の全角と半角の混在(「令和８年12月１８日」「１億 2,644 万 3,000 人」)が、描画で全て同じ幅の数字に見える。この型の判定条件ではないが、上流(型の見本、描画)で確かめる価値がある。
+task: inspect-samples
+target: 06-samples/
+commit: 7bf6a8f
+round: 1
+model: claude-sonnet-5-5
+results:
+  - check: K06-13
+    item: ch4-s1
+    verdict: pass
+    quote: "題「混在とコンマの位置」と太字の要点「建議は、全角と半角の混在と、単位の漢字と合わせた数のコンマの位置に注意を促している」"
+  - check: K06-13
+    item: ch1-s1
+    verdict: pass
+    quote: "中央の大きな太字「受講者は、通知や報告を送る前に数と括弧を見直し、同じ書き方にそろえて直せる」"
+  - check: K06-13
+    item: ch5-s1
+    verdict: pass
+    quote: "題「迷ったときに見る一覧」と太字の要点「…この一覧で三つの箇所と選べる点を確かめる」。木の中では「1段目 建議の決まり」「2段目 選べる点」の2つの枝が並ぶ"
+  - check: K06-14
+    item: ch4-s1
+    verdict: pass
+    quote: "「出典」の印と脚注「限定: データや金額等の数値を示す場合、…」「出典: 文化審議会「公用文作成の考え方」」。どれも出典と限定を運ぶ。項目の「・」は列挙の印"
+  - check: K06-14
+    item: ch1-s1
+    verdict: pass
+    quote: "題、中央の1文、「案」の印、頁番号だけが載る。余白は要素ではない。「案」の印は provenance: proposal を運ぶ"
+  - check: K06-14
+    item: ch5-s1
+    verdict: pass
+    quote: "列見出し「見る順」「書き方」、各枠、結ぶ線、下の1文「選べる点は、文書内でそろえ、社内の取り決めに合わせる」。線は親子を、見出しは段の意味を運ぶ"
