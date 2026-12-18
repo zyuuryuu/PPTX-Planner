@@ -942,6 +942,26 @@ cases:
   - file: promises.yaml
     old: 'fulfilled_by: [ch2-s3]'
     new: 'fulfilled_by: [ch2-s9]'
+- check: KX-25
+  how: 約束の言葉を、記録にない言葉に変える
+  edits:
+  - file: promises.yaml
+    old: 'said: F013 は第2章で示す'
+    new: 'said: F013 は第1章で示す'
+- check: KX-26
+  how: 約束の語に、果たす先にない語を書く
+  stage: 4
+  edits:
+  - file: promises.yaml
+    old: 'look_for: [経費精算システム, 応答率]'
+    new: 'look_for: [経費精算システム, 応答時間]'
+- check: KX-27
+  how: 約束の位置を、果たす先と違う位置にする
+  stage: 4
+  edits:
+  - file: promises.yaml
+    old: 'position: last'
+    new: 'position: first'
 - check: KX-18
   how: 題に banned の語を使う
   stage: 4

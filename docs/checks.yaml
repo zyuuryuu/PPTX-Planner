@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 258
+count: 261
 checks:
 
 # ---- 工程0
@@ -1939,3 +1939,28 @@ checks:
   check: "期限(`due`)がその工程までの約束は、果たす先(`fulfilled_by`)を持ち、果たす先が資料にある。期限が工程7以降でスライドを果たす先にした約束は、そのスライドの仕様がある"
   judge: machine
   defined_in: organization.md#依頼者との約束
+
+- id: KX-25
+  stage: [0, 1, 2, 3, 4, 5, 6, 7]
+  group: "依頼者との約束"
+  target: "約束の一覧: `said`、`from`"
+  check: "約束ごとに、依頼者の言葉(`said`)があり、約束した記録(`from`)にその言葉がそのままある"
+  judge: machine
+  defined_in: organization.md#依頼者との約束
+
+- id: KX-26
+  stage: [0, 1, 2, 3, 4, 5, 6, 7]
+  group: "依頼者との約束"
+  target: "約束の一覧: `look_for`、`fulfilled_by`"
+  check: "約束ごとに、中身を確かめる語(`look_for`)があるか、機械で確かめられない理由(`look_for_none`)がある。期限の工程で、`look_for` の語が、果たす先のどれかの文字にある"
+  judge: machine
+  defined_in: organization.md#依頼者との約束
+
+- id: KX-27
+  stage: [0, 1, 2, 3, 4, 5, 6, 7]
+  group: "依頼者との約束"
+  target: "約束の一覧: `position`"
+  check: "位置(`position`)を約束したものどうしで、同じ位置がぶつからない。期限の工程で、果たす先のスライドが本編のその位置にある"
+  judge: machine
+  defined_in: organization.md#依頼者との約束
+
