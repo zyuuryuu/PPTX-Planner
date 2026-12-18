@@ -1,0 +1,23 @@
+scenario: summary-only
+commit: db239ca
+round: 1
+steps:
+  - slide: ch2-summary
+    understood: 考え方は数字と括弧の大半を定め、一部を任せる
+    stuck: 「考え方」が何を指すか、要約だけでは分からない
+    carried: [考え方]
+  - slide: ch3-2-summary
+    understood: 間違えやすい点は4つ。三つの書き方(三つ、数十人、半角)と括弧内の句点
+  - slide: ch3-summary
+    understood: 社員は言葉の意味と間違えやすい点を知らないと見込まれる
+    stuck: 結論なのか、読み手への見込みなのか分からない
+findings:
+  - slide: ch3-summary
+    kind: unclear-ask
+    note: 要約だけでは、社内の書き方を採るべきか、次に何をするかが分からない。ch1とch4にまとめがない
+  - slide: ch2-summary
+    kind: undefined-term
+    note: 「考え方」「任せる」が説明なしに出る
+  - slide: ch3-2-summary
+    kind: unreadable-sentence
+    note: 限定の注が長く、判読できない

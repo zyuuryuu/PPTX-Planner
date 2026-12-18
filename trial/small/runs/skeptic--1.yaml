@@ -1,0 +1,33 @@
+scenario: skeptic
+commit: db239ca
+round: 1
+steps:
+  - slide: ch1-s1
+    understood: 社内の書き方は半角と「三つ」。「案」の印があり、決定ではない
+  - slide: ch2-s1
+    understood: 全角・半角は考え方が任せている。出典あり
+  - slide: ch3-2-s1
+    understood: 「三つ」は社内の決め。考え方は広報等で算用数字を認める
+    stuck: 「分かれている」とする根拠が示されない
+  - slide: ch3-2-s3
+    understood: 半角にそろえる理由はフォントと情報処理
+    stuck: 通知・報告の文書でも起きる理由として弱い
+  - slide: ch4-1-s2
+    understood: 迷ったら目次と索引
+    stuck: 決まりを示しても書き手がそろえるための手段は、頁案内のみ
+  - slide: ap-s1
+    understood: 習慣で文書ごとに分かれうるので社内で一つにする
+    stuck: 懐疑の核(示してもそろわない)に、そろえる仕組みで答えていない
+findings:
+  - slide: ap-s1
+    kind: unanswered-question
+    note: 「決まりと書き方を示してもそろうのか」に、そろう根拠や仕組み(確認、見本)が出ない。付録で「分かれうる」と述べるだけ
+  - slide: ch3-2-s1
+    kind: leap
+    note: 社内で分かれているという前提が実例・数で示されず、限定の注も「分かっているのは三つ」と弱い。本文は断定
+  - slide: ch1-s1
+    kind: conclusion-drift
+    note: 全体に「案」の印があるのに、結論が決定のように書かれる
+  - slide: ch4-1-s1
+    kind: stall
+    note: 「次から書く」と宣言するだけで、そろえる方法や確認の手が示されない

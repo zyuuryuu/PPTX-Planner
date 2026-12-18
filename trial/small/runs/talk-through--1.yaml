@@ -1,0 +1,23 @@
+scenario: talk-through
+commit: db239ca
+round: 1
+steps:
+  - slide: ch1-s1
+    understood: ノート「考え方の決まりに、社内の書き方の二点を足す」。話として成り立つ
+  - slide: ch2-s2
+    understood: ノート「どの行も、考え方は一つの書き方を定めていない」。話として成り立つ
+  - slide: ch3-1-s1
+    understood: ノート「三つの言葉とも説明がない。例を見て意味を確かめる」
+  - slide: ch4-1-s2
+    understood: ノートが3桁コンマ、兆・億・万、「か所」「か月」、引用や括弧の句点を口頭で補う
+    stuck: 画面にない決まりを口で言うだけで、聞き手は記録できない。「か所」「か月」の表記は他にまったく出ない
+  - slide: other-18
+    understood: 残る18枚はノートがなく、話の台本として読めない
+    stuck: 話す内容が分からない
+findings:
+  - slide: ch4-1-s2
+    kind: premature-premise
+    note: ノートが画面や本編にない決まりを前提とし、聞き手は覚えきれない懸念が増す
+  - slide: ch3-2-s1
+    kind: unkept-promise
+    note: 18枚にノートがなく、発表の通しが成り立たない(ch1-s1のノートが言う「社内の書き方の二点」の後も、話が途切れる)

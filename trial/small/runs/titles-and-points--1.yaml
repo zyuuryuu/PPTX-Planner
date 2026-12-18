@@ -1,0 +1,25 @@
+scenario: titles-and-points
+commit: db239ca
+round: 1
+steps:
+  - slide: stage-1
+    understood: 章の要点の一覧が渡されていない。主張の骨子の answer を導く段を実行できない
+    stuck: 入力に章・節の要点がない
+  - slide: stage-2
+    understood: 節の要点の一覧もない。実行できない
+  - slide: stage-3-ch1-ch2
+    understood: ch1-s1・ch2-s1・ch2-s2・ch3-1-s1・ch4-1-s2の要点がnull。題と役割しか分からず、節の要点を支えるか判断できない
+  - slide: stage-3-ch3-2
+    understood: 4つの要点を順に読むと、「間違えやすい点」は数える語・概数・半角・括弧句点の4つと分かる。流れは自然
+  - slide: stage-3-ch4-ap
+    understood: ch4-1-s1が「次から書く」、ch4-1-s2は役割不明(題は一覧)。ap-s1は付録で段の対象外のはずが一覧に入っている
+findings:
+  - slide: ch3-2-s1
+    kind: abstraction-jump
+    note: ch3-1-s1(語の意味)から、点の話(数える語)へ橋渡しがなく入る。題だけでは順が不自然
+  - slide: ap-s1
+    kind: form-content-mismatch
+    note: 付録の枚が一覧に含まれる(対象外のはず)。「習慣で分かれる場合」は章3の位置づけの題に近い
+  - slide: ch1-s1
+    kind: unclear-focus
+    note: 題「到達目標」の要点がnullで、何を目標とするか題から分からない
