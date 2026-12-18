@@ -1,0 +1,74 @@
+scenario: main-reader
+commit: unknown
+round: 2
+steps:
+  - slide: toc
+    understood: 4章立て。考え方が定める点と任せる点、社員が知らない点、次に書く通知と迷ったときの一覧、付録の順に進む
+  - slide: marks
+    understood: 「出典」「案」「運用」の印で、事実か社内の案かを見分ける
+    carried: [出典, 案, 運用]
+  - slide: ch1-cover
+    understood: 問いは「数字と括弧を、どう書けるようになるのか」
+  - slide: ch1-s1
+    understood: 目標は、考え方の決まりと、数字は半角・数える語は「三つ」という社内の書き方で書けること。社内で分かれるのは全角半角、数える語、概数の三つと分かっている
+    carried: [決まり, 社内の書き方, 概数, 全角と半角]
+    stuck: 「例は…の枚で並べる」の「枚」の言い方が口語的で一瞬迷う。「決まり」に括弧の句点が入っているが、第2章の予告にはない
+  - slide: ch2-cover
+    understood: 問いは「なぜ考え方に沿うだけでは書き方がそろわないのか」
+  - slide: ch2-s1
+    understood: 数字の書き方は大半が定まり、データや金額以外の全角半角は書き手任せ
+    carried: [任された点]
+  - slide: ch2-s2
+    understood: 括弧の一部と項目番号の形も書き手任せで、文書の中で統一する
+  - slide: ch2-summary
+    understood: 考え方は大半を定め、一部を任せている。ここまでで問いの答えは「任された点があるから」と分かる
+  - slide: ch3-cover
+    understood: 問いは「社員は何を知らないと見込まれるのか」
+  - slide: ch3-1-s1
+    understood: 算用数字と漢数字、概数、全角と半角の意味は考え方に説明がない
+    stuck: 題は「意味」だが、意味そのものは書かれていない。受講者は何が違うのかを自分で例から読み取るしかない
+  - slide: ch3-2-s1
+    understood: 数える語は社内では「三つ」。直す前後の例つき
+  - slide: ch3-2-s2
+    understood: 概数は考え方どおり「数十人」
+  - slide: ch3-2-s3
+    understood: 数字は半角にそろえる
+  - slide: ch3-2-s4
+    understood: 括弧の中で終わる文には句点を打つ
+  - slide: ch3-2-summary
+    understood: 4点の要約。数える語、概数、半角、括弧の句点
+  - slide: ch3-summary
+    understood: 社員は意味と間違えやすい点を知らないと見込まれる
+  - slide: ch4-cover
+    understood: 問いは「迷ったら何を見るのか」
+  - slide: ch4-1-s1
+    understood: 次の通知や報告から、半角と「三つ」で書く
+    stuck: 括弧の句点と概数が、ここで繰り返されない
+  - slide: ch4-1-s2
+    understood: 迷ったら考え方の目次と索引を引く。頁の見方の説明あり
+    stuck: 「表にないほかの点」の「表」が、画面の一覧を指すのかが少し分かりにくい
+  - slide: appendix-cover
+    understood: 付録
+  - slide: ap-s1
+    understood: 知っていても文書ごとに分かれうるので、半角と「三つ」を社内で一つにする
+  - slide: sources-1
+    understood: 出典は考え方と、依頼者の決定
+findings:
+  - slide: ch3-1-s1
+    kind: form-content-mismatch
+    note: 題が「意味」で、本文は「説明がない」ことだけを述べる。意味を知りたい読み手の期待と中身が合わない(ch1-s1 の語の説明とも別の場所にある)
+  - slide: ch3-2-s4
+    kind: leap
+    note: 括弧の句点は、ch1-s1 では「決まり」、ch2 では扱われず、ch3 で突然「慣れた書き方と違う点」として出る。ch2 の予告がない
+  - slide: ch4-1-s1
+    kind: stall
+    note: ch3 まとめと同じ内容を2点に縮めて繰り返すだけで、読み手の状態がほとんど変わらない。ほぼ白紙で、依頼の中身も「次から書く」だけ
+  - slide: ch3-2-summary
+    kind: wordy-sentence
+    note: 下の注記が長く、本文と重なる語が多い。読むのに時間がかかる
+  - slide: ch4-1-s2
+    kind: unclear-focus
+    note: 「表にないほかの点」の「表」が一覧のどこを指すか分からない
+  - slide: ch4-1-s2
+    kind: too-technical
+    note: 索引の「(3)(5)」「15,18,19」の読み方の説明が長く、頁が建議か解説か、手元にない場合にどう引くか分からない

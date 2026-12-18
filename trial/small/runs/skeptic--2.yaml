@@ -1,0 +1,35 @@
+scenario: skeptic
+commit: unknown
+round: 2
+steps:
+  - slide: ch1-s1
+    understood: 決まりと社内の書き方で書けるのが目標。「社内で分かれる点は三つと分かっている」と限定
+    stuck: 分かれていることの根拠(調べた数など)が示されない
+  - slide: ch2-s1
+    understood: 任された点がある。決まりが一つに定めない点は確かにある
+  - slide: ch2-s2
+    understood: 括弧と番号も任された点
+  - slide: ch3-2-s1
+    understood: 社内は「三つ」。ただし考え方は広報等で算用数字を認める
+  - slide: ch3-2-s3
+    understood: 半角にそろえる。だが「そろえる」ための手段(確認方法)は示されない
+  - slide: ch4-1-s1
+    understood: 次から書く、という要請のみ
+  - slide: ch4-1-s2
+    understood: 迷ったら目次と索引
+  - slide: ap-s1
+    understood: 「分かれうる」から社内で一つにする
+    stuck: 「分かれうる」は主張で、実際に分かれている証拠は示されない
+findings:
+  - slide: ap-s1
+    kind: leap
+    note: 「決まりを知っていても分かれる」と「示してもそろわない」への答えが「分かれうる」の一言だけ。社内の書き方を示せばそろうと言える根拠が出ていない。しかも付録にあり、本編で懐疑に答えていない
+  - slide: ch4-1-s1
+    kind: unclear-ask
+    note: 「この書き方で書く」とあるが、そろえるための仕組みや確認の方法が示されず、示せばそろうのかが分からない
+  - slide: ch3-2-s2
+    kind: conclusion-drift
+    note: 概数は社内で分かれる点と述べながら「社内では別に決めない」。そろえない点が混ざり、「社内の書き方で一つにする」という結論とずれる
+  - slide: ch1-s1
+    kind: unanswered-question
+    note: 「分かっている」限りの三つという根拠が最後まで出てこない

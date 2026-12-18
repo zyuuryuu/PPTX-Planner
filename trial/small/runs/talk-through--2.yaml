@@ -1,0 +1,44 @@
+scenario: talk-through
+commit: unknown
+round: 2
+steps:
+  - slide: ch1-s1
+    understood: ノートで図の左右を口頭で説明し、次章へつなぐ
+  - slide: ch2-s1
+    understood: 決まり五行、任された点一行。「一枚目の「三つ」と同じ」
+    stuck: 一枚目の「三つ」が、どのスライドか話では分かりにくい
+  - slide: ch2-s2
+    understood: 任された点は統一だけを求める。次は第3章
+  - slide: ch3-1-s1
+    understood: 例の対を読み比べて意味を確かめる
+    stuck: 画面に例の対がない(三つの行の「3つ/三つ」だけ)。「左右に読み比べて」は画面と合わない
+  - slide: ch3-2-s1
+    understood: 四枚を順に見る予告
+  - slide: ch3-2-s2
+    understood: 概数は考え方どおり
+  - slide: ch3-2-s3
+    understood: 半角にそろえる理由
+  - slide: ch3-2-s4
+    understood: 括弧の句点。社内で分かれる点ではない
+  - slide: ch4-1-s1
+    understood: 「終わりの一文を読み上げる」
+  - slide: ch4-1-s2
+    understood: コンマ、兆億万、か所か月、引用の括弧の句点を口頭で補う
+  - slide: ap-s1
+    understood: 質問用。分かれうるので一つに決めた
+findings:
+  - slide: ch4-1-s1
+    kind: unreadable-sentence
+    note: ノートが「終わりの一文を読み上げる」という進行の指示で、話し言葉になっていない
+  - slide: ch4-1-s2
+    kind: premature-premise
+    note: ノートで初めて「か所」「か月」と、括弧に句点を打たない場合の話が出る。画面にも本編にもない新しい決まりを口頭だけで出している
+  - slide: ch3-1-s1
+    kind: point-figure-mismatch
+    note: ノートの「例の対を左右に読み比べて」と、画面の箇条書きが合わない
+  - slide: ch2-s1
+    kind: lost-position
+    note: 「一枚目の三つ」の指す先が話では分からない
+  - slide: ch3-2-summary
+    kind: stall
+    note: ノートがなく、まとめの枚を話す材料がない

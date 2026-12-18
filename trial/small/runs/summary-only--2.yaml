@@ -1,0 +1,21 @@
+scenario: summary-only
+commit: unknown
+round: 2
+steps:
+  - slide: ch2-summary
+    understood: 考え方は数字と括弧の大半を定め、一部を任せる
+  - slide: ch3-2-summary
+    understood: 間違えやすい点は、社内で分かれる三つ(数える語、概数、全角半角)と、括弧の句点
+    stuck: 「三つの点」と「三つ」の語が紛らわしい。下の注記が長い
+  - slide: ch3-summary
+    understood: 社員は意味と間違えやすい点を知らないと見込まれる
+findings:
+  - slide: ch3-summary
+    kind: unclear-ask
+    note: 要約だけでは、社内の書き方(半角と「三つ」)を使う依頼と、迷ったときの見先が出てこない。1章と4章に要約がない
+  - slide: ch3-2-summary
+    kind: wordy-sentence
+    note: 注記が長く、要約として読み切れない
+  - slide: ch3-2-summary
+    kind: meaning-shift
+    note: 「三つの点」と、数える語の例の「三つ」が同じ語で別の意味

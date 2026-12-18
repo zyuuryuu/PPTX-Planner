@@ -1,0 +1,40 @@
+scenario: titles-and-points
+commit: unknown
+round: 2
+steps:
+  - slide: ch1-s1
+    understood: 到達目標。題だけでは何が目標か分からない(要点なし)
+    stuck: 要点がなく、題「到達目標」だけでは中身が読めない
+  - slide: ch2-s1
+    understood: 横書きの数字の書き方。要点なし
+  - slide: ch2-s2
+    understood: 括弧と番号を文書の中でそろえる。要点なし
+  - slide: ch3-1-s1
+    understood: 算用数字と漢数字などの意味。要点なし
+  - slide: ch3-2-s1
+    understood: 数える語は社内で「三つ」
+  - slide: ch3-2-s2
+    understood: 概数は「数十人」
+  - slide: ch3-2-s3
+    understood: 数字は半角
+  - slide: ch3-2-s4
+    understood: 括弧内で終わる文は句点を打つ
+  - slide: ch4-1-s1
+    understood: 次から数字と括弧をこの書き方で。要点なしの題は「次に書く通知や報告」で、中身が読めない
+  - slide: ch4-1-s2
+    understood: 迷ったときに見る一覧。要点なし
+  - slide: ap-s1
+    understood: 習慣で分かれても社内で一つにする(付録で対象外)
+findings:
+  - slide: ch1-s1
+    kind: unclear-focus
+    note: 3段読みの1段目と2段目に使う章と節の要点が一覧にない。章の要点から骨子の answer を導く確かめができない
+  - slide: ch1-s1
+    kind: stall
+    note: 題「到達目標」は、題だけでは何の目標か分からず、読んだ後の状態が変わらない
+  - slide: ch4-1-s1
+    kind: unclear-ask
+    note: 題「次に書く通知や報告」だけでは、依頼が何か分からない
+  - slide: ch2-s1
+    kind: leap
+    note: 第2章の2枚に要点がなく、第3章へなぜ進むかが題から読めない
