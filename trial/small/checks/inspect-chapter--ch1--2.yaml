@@ -1,0 +1,26 @@
+# 検査セッションの判定(2回目)。作業 inspect-chapter、章 ch1。再検査(docs/rework.md の「不合格のときの手順」の5)。
+# 当てたのは、1回目の不合格(K07-26 ch1-s1)と、直したスライドの K07-14、K07-28、依頼者の答え A7-2 の語のそろい(K07-29 の行)。
+# K07-14 は重大な検査の2回目を兼ねる(1回目は claude-sonnet-5-5、この回は別のモデル)。
+# 直していない箇所には新しい指摘を出していない。
+task: inspect-chapter
+target: 07-slides/ch1.yaml
+commit: c44397c
+round: 2
+model: claude-opus-5-5
+results:
+- check: K07-26
+  item: ch1-s1
+  verdict: pass
+  quote: 'decisions.md D031 の 1: ch1-s1 は残す。統合しない(資料の型が求める到達目標のスライド)。/ notes: ここでの数は、日付と時刻も含めた、文書の中の数を指す。'
+- check: K07-14
+  item: ch1-s1
+  verdict: pass
+  quote: 'notes: 送る前の見直しで、数と括弧の書き方をそろえて直すことが、この回の目標である。ここでの数は、日付と時刻も含めた、文書の中の数を指す。(sources は空。限定を持つ事実を使わない。足した文は語彙表 T-kazu の定義どおりで、範囲を広げていない)'
+- check: K07-28
+  item: ch1-s1
+  verdict: pass
+  quote: 'type: statement(implies: emphasized) / holds: [] / body: data: {}。直したのは notes の1文だけで、中身の形は1回目から変わっていない'
+- check: K07-29
+  item: A7-2 語のそろい(ch1-s1)
+  verdict: pass
+  quote: 'notes: 数と括弧の書き方をそろえて直す。「決まり」「取り決め」を使わず、「書き方」は語彙表 T-kakikata の一般の意味で使う'

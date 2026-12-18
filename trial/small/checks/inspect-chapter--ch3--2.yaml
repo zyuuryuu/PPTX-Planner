@@ -1,0 +1,58 @@
+# 検査セッションの判定(2回目)。作業 inspect-chapter、章 ch3。再検査(docs/rework.md の「不合格のときの手順」の5)。
+# 当てたのは、1回目の不合格(K07-14 ch3-s2、K07-26 ch3-s2、K07-28 ch3-s1、K07-28 ch3-s2)と、直したスライド(ch3-s1〜ch3-s4)の K07-09、K07-14、K07-28。
+# 語のそろい(A7-2)は、章をまたぐ指摘として inspect-chapter--ch2--2.yaml の K07-29 の行にまとめた。
+# K07-14 は重大な検査の2回目を兼ねる(1回目は claude-sonnet-5-5、この回は別のモデル)。
+# 描いた結果は build/slides/10-ch3-s1.png、11-ch3-s2.png と build/deck.html で見た。
+task: inspect-chapter
+target: 07-slides/ch3.yaml
+commit: c44397c
+round: 2
+model: claude-opus-5-5
+results:
+- check: K07-09
+  item: ch3-s2
+  verdict: pass
+  quote: 'highlight: 数の書き方(根) / focus: 数の書き方の点が、書き手が選べる点と、決まっている点の二つに分かれること'
+- check: K07-14
+  item: ch3-s1
+  verdict: pass
+  quote: 'point: 横書きの数は概数と兆・億・万の単位を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る / qualifiers: 横書き、四桁以上、横書きで算用数字を用いる場合、兆・億・万の単位を使う場合、概数 / not_copied: 単位の漢字と算用数字を合わせて使う場合 …中身で写す(葉: 単位の漢字と合わせるとコンマを省ける。notes: コンマを省いてもよい)'
+- check: K07-14
+  item: ch3-s2
+  verdict: pass
+  quote: 'not_copied: 場合がある …スライドのノートで「数値として認識されない場合がある」と写している / notes: ただし、データや金額等の数値を示す場合は、半角数字を使うと決まっている。全角の数字は、情報処理で数値として認識されない場合があるためである。'
+- check: K07-14
+  item: ch3-s3
+  verdict: pass
+  quote: 'notes: 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。…文末の括弧が部分的な注釈なら、閉じた括弧の後に句点を打つ。…文が名詞で終わる場合も、打たない。(直したのは段の見出しとノートの1文で、限定の写しは1回目と同じ)'
+- check: K07-14
+  item: ch3-s4
+  verdict: pass
+  quote: 'notes: この研修で扱う括弧の選べる点は、次の二つである。…解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って省くことがある。/ not_copied: 一般の社会生活では …スライドの中身で、様子として写す(text: 一般の社会生活においては、括弧内の句点を省略することが多い。)'
+- check: K07-26
+  item: ch3-s2
+  verdict: pass
+  quote: 'decisions.md D031 の 1: ch3-s2 は残す。統合しない。/ 葉: 「20 人余り」「40～50 人」(F009 の建議の例が新しく載った)'
+- check: K07-28
+  item: ch3-s1
+  verdict: fail
+  quote: 'holds: [grouped, main-and-sub, hierarchical, connected] / 木: 基本(2葉)と基本から外れる場合(4葉)を同じ段・同じ大きさの枠で描く。葉「二十余人 数十人 四、五十人」は葉「概数は漢数字」の例で、同じ大きさの枠に並ぶ'
+  reason: >-
+    木の implies の equal-weight が holds になく、中身で成り立たない(1回目と同じ)。style.yaml の accepted に K07-28 ch3-s1 があり(by: user、D031 の 10)、受け入れ済みの不合格として残す。今回足した例の葉も、外れる場合の一つと同じ重みで描かれる点で同じ扱いになる
+- check: K07-28
+  item: ch3-s2
+  verdict: fail
+  quote: 'holds: [grouped, opposed, hierarchical, connected, equal-weight] / 枝「選べる点」の葉: 数字の全角と半角（文書内で統一）、コンマの省略（単位の漢字と合わせる場合）、概数を算用数字で書く工夫、「20 人余り」「40～50 人」 / 05-proof.yaml の show: 概数を算用数字で書く工夫(「20 人余り」「40～50 人」)を置く'
+  reason: >-
+    1回目の原因(focus の「だけは」)は 05-proof.yaml の直しで解消し、枝「選べる点」と「決まり」の二つは同じ重みで成り立つ。
+    今回の直しで、建議の例「「20 人余り」「40～50 人」」を、葉「概数を算用数字で書く工夫」の子でなく、同じ枝の4つ目の葉として同じ大きさの枠で描いた。
+    木の implies の equal-weight(同じ段を同じ大きさの枠にする)と hierarchical(親の下の子は親の一部)により、例が選べる点の一つとして、ほかの3点と同じ重みで読まれる。
+    例は1つの葉の補足で、選べる点ではない。05-proof.yaml の show も例を工夫に添えるものとして書いており、中身の置き方が holds と食い違う。段の見出し「書き方と建議の例」は、どの葉が例かを示さない
+- check: K07-28
+  item: ch3-s3
+  verdict: pass
+  quote: 'holds: [comparable, distinct-kinds, hierarchical, connected, grouped, equal-weight] / levels: [場合, 句点の位置と建議の例] / 三つの枝がどれも「句点の位置」の葉と「建議の例」の葉を1つずつ持ち、同じ段の葉が同じ役割で並ぶ'
+- check: K07-28
+  item: ch3-s4
+  verdict: pass
+  quote: 'holds: [grouped, distinct-kinds, hierarchical, connected, equal-weight] / 木: 括弧内の句点(省くことがある、建議の例)、括弧の使い方(標題に括弧を使うこともできる、建議の例)。二つの枝が同じ形で、focus「この研修で扱う括弧の選べる点が…二つであること」と合う'

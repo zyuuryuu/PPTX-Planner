@@ -1,0 +1,25 @@
+# 検査セッションの判定(5回目)。作業 inspect-proof、対象 05-proof.yaml。当てた検査: K05-12 だけ。
+# 4回目の不合格(ch2-s2、ch3-s2)を、decisions.md の D031 の 4、5、6、7 による直しの後に検査し直した。直した4枚(ch2-s1、ch2-s2、ch3-s2、ch3-s4)を1行ずつ書いた。
+# K05-13 から K05-16 は当てていない(D031 は直した4枚にこれらの検査し直しが要るとしている)。
+task: inspect-proof
+target: 05-proof.yaml
+commit: c44397c
+round: 5
+model: claude-opus-5-5
+results:
+- check: K05-12
+  item: ch2-s1
+  verdict: pass
+  quote: 'holds: [hierarchical, grouped, distinct-kinds, connected, equal-weight] / show: …標題の括弧は建議が書き手に選ばせている点で、決まりの側に置かない(ch2-s2、ch3-s4 で見せる) / axis: 文書の中で何を書いている箇所か。標題の括弧を外した後も、三つの箇所はどれも補足でなく、決まりは箇所の一部'
+- check: K05-12
+  item: ch2-s2
+  verdict: pass
+  quote: 'holds: [contained, grouped, hierarchical, connected, equal-weight] / show: …外側の枠には、社内の取り決めで選んだ書き方の全てを置く…建議が組織で表記の例を共有する工夫を勧めていることは、図に置かず、話す人のノートで述べる / focus: …文書内でそろえるだけでなく、社内の取り決めにも合わせること。補足だった「建議が勧める工夫」が図から外れ、内側と外側の二つはどちらも focus の主題。contained(社内の範囲が文書内を含む)も成り立つ'
+- check: K05-12
+  item: ch3-s2
+  verdict: pass
+  quote: 'holds: [grouped, opposed, hierarchical, connected, equal-weight] / focus: 数の書き方の点が、書き手が選べる点(…)と、決まっている点(…)の二つに分かれること / axis: 書き手が選べるか、決まっているか。「だけは」がなくなり、二つの側に重みの差を置いていない。建議の例は show で工夫に添えるもので、項目として数えていない'
+- check: K05-12
+  item: ch3-s4
+  verdict: pass
+  quote: 'holds: [grouped, distinct-kinds, hierarchical, connected, equal-weight] / focus: この研修で扱う括弧の選べる点が、…句点の省略と、標題での括弧の使用の二つであること。範囲を研修に限っても、二つの群の重みと種類の違いは変わらない'
