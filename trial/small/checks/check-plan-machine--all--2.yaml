@@ -1,0 +1,67 @@
+# checks/check-plan-machine--all--2.yaml
+task: check-plan-machine
+target:
+- 01-hypotheses.yaml
+- 01-plan.yaml
+commit: 369582a
+round: 2
+results:
+- check: K01-01
+  item: Q1
+  verdict: pass
+  quote: 'axis: 答えを組み立てる部分(何の書き方にそろえるか、社員がその書き方で書くために何が要るか)'
+- check: K01-01
+  item: Q1.1
+  verdict: pass
+  quote: 'axis: 書く対象(数字、括弧、数字と括弧を組み合わせる所)'
+- check: K01-01
+  item: Q1.1.1
+  verdict: pass
+  quote: 'evidence_type: 文献(「公用文作成の考え方」Ⅰ 表記の原則 ４ 数字の使い方。建議と解説の本文)、priority: high'
+- check: K01-01
+  item: Q1.1.2
+  verdict: pass
+  quote: 'evidence_type: 文献(「公用文作成の考え方」Ⅰ 表記の原則 ５ 符号の使い方 (1) 句読点や括弧の使い方。建議と解説の本文)、priority: high'
+- check: K01-01
+  item: Q1.1.3
+  verdict: pass
+  quote: 'evidence_type: 文献(「公用文作成の考え方」の建議と解説の本文)、priority: high'
+- check: K01-01
+  item: Q1.2
+  verdict: pass
+  quote: 'axis: 書けない原因(前提の知識がない、思い違えて誤る、迷ったときに見る先が分からない)'
+- check: K01-01
+  item: Q1.2.1
+  verdict: pass
+  quote: 'axis: 知識の出どころ(「公用文作成の考え方」の用語、先月の研修で扱った内容)'
+- check: K01-01
+  item: Q1.2.1.1
+  verdict: pass
+  quote: 'evidence_type: 文献(「公用文作成の考え方」の建議と解説の本文)、priority: low'
+- check: K01-01
+  item: Q1.2.1.2
+  verdict: pass
+  quote: 'evidence_type: 依頼者への聞き取り(先月の研修資料の確認)、priority: low'
+- check: K01-01
+  item: Q1.2.2
+  verdict: pass
+  quote: 'axis: 誤りの出どころ(「公用文作成の考え方」が注意を促す所、社内の文書で実際にばらつく所)'
+- check: K01-01
+  item: Q1.2.2.1
+  verdict: pass
+  quote: 'evidence_type: 文献(「公用文作成の考え方」の解説の本文)、priority: low'
+- check: K01-01
+  item: Q1.2.2.2
+  verdict: pass
+  quote: 'evidence_type: 依頼者への聞き取り(ばらつきの種類と数、よく見る書き方。文面は出さず、架空の例に置き換える)、priority: high'
+- check: K01-01
+  item: Q1.2.3
+  verdict: pass
+  quote: 'evidence_type: 文献(「公用文作成の考え方」の目次と索引)、priority: low'
+- check: K01-02
+  item: 受講者が陥りやすい誤り
+  verdict: pass
+  quote: 'perspectives: 受講者が陥りやすい誤り'
+- check: K01-17
+  verdict: pass
+  quote: 仮説 3件
