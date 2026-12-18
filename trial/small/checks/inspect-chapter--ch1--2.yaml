@@ -1,0 +1,26 @@
+task: inspect-chapter
+target: 07-slides/ch1.yaml
+commit: b0dac61
+round: 2
+model: claude-sonnet-5-5
+results:
+- check: K07-14
+  item: ch1-s1
+  verdict: pass
+  quote: 'not_copied: 例は「12月」 → 例は中身の社内の書き方の行(「12月」)が示す / body.data.children[1].children[0]: 数字は半角にそろえる（例は「12月」）'
+- check: K07-14
+  item: ch1-s1
+  verdict: pass
+  quote: 'not_copied: 概数 → F007 の決まりに付いた限定で、中身の決まりの行(「概数は漢数字で「数十人」と書く」)が述べる / body: 概数は漢数字で「数十人」と書く'
+- check: K07-14
+  item: ch1-s1
+  verdict: pass
+  quote: 'not_copied: 括弧の中で文が終わる場合 → F013 の決まりに付いた限定で、中身の決まりの行が述べる / body: 括弧の中で終わる文は、閉じ括弧の前に句点を打つ'
+- check: K07-09
+  item: ch1-s1
+  verdict: pass
+  quote: 'highlight: 社内の書き方 / focus: 考え方の決まりに、社内の書き方の2点を足して書くこと'
+- check: K07-29
+  item: ch1-s1
+  verdict: pass
+  quote: 'T-kimari(定義: 考え方が、数字と括弧の書き方を一つに定めている点) / text: 決まりは、考え方が一つに定めた書き方である'

@@ -1,0 +1,20 @@
+task: compare-read-back
+target: 07-slides/ch1.yaml
+commit: b0dac61
+round: 2
+model: claude-sonnet-5-5
+results:
+- check: K07-15
+  item: ch1-s1
+  verdict: fail
+  quote: 'text: 「12月」の「12」は半角の算用数字、…「数十人」は概数（おおよその数）である。全角は半角と対になる書き方で…'
+  reason: '読み戻し(work/answers/read-back-slides-ch1.yaml)の作成は 17:50、スライド仕様の直しは 18:04 で、読み戻しは直す前の文を読んだもの。直した後の文との比べができず、食い違いがないと言い切れない(read-back-slides のやり直しが要る)。読み戻しの該当: 「全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く」(直した後の文にない)'
+- check: K07-13
+  item: ch1-s1
+  verdict: fail
+  quote: 'text: 「数十人」は概数（おおよその数）である / qualifiers: 概数(おおよその数)'
+  reason: 「おおよその数」と概数を結ぶ事実は F065(statement「おおよその数は「数十人」と書く」、限定「おおよその数」)だけで、ch1-s1 の sources(F007、F013)にも立証の設計 05-proof.yaml の ch1-s1 の facts(F063、F064、F039、F007、F013)にもない。F007 の statement は「概数は漢数字を使う」で、概数の意味を述べない
+- check: K07-13
+  item: ch1-s1
+  verdict: pass
+  quote: 'body: 概数は漢数字で「数十人」と書く(F007) / 括弧の中で終わる文は、閉じ括弧の前に句点を打つ(F013) / 数字は半角にそろえる（例は「12月」）(F063) / 数える語は漢数字で「三つ」と書く(F064)。F063、F064 は 05-proof.yaml の facts にあり、D029 の異議(証言の事実は立証の設計の facts を根拠にする)を受け入れる'

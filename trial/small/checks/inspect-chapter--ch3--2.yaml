@@ -1,0 +1,26 @@
+task: inspect-chapter
+target: 07-slides/ch3.yaml
+commit: b0dac61
+round: 2
+model: claude-sonnet-5-5
+results:
+- check: K07-09
+  item: ch3-1-s1
+  verdict: pass
+  quote: 'highlight なし(前回の items[0] を外した) / focus: 数字の言葉の行は、考え方の説明の欄が全て「説明なし」であること'
+- check: K07-29
+  item: ch3-2-s1
+  verdict: pass
+  quote: 'T-machigae(定義: 社内で書き方が分かれていると分かっている3つの点と、考え方が世の中の慣れた書き方と違うと注意している点) / text: 間違えやすい点は、社内で分かれる三つの点と、考え方が慣れた書き方と違うと注意する点である。この枚から順に見る。数える語は、その一つである'
+- check: K07-14
+  item: ch3-2-s1
+  verdict: pass
+  quote: 'not_copied: 依頼者が見た範囲、「分からない」は分かれていない意味ではない… → 節 ch3-2 の限定に、受講者に見せる言葉(「分かっているのは三つの点で、ほかの点は分からない」)で写した / 節のまとめの限定: 社内で書き方が分かれていると分かっているのは三つの点で、ほかの点は分からない'
+- check: K07-14
+  item: ch3-2-s2
+  verdict: pass
+  quote: 'point: 概数は、社内で分かれる点だが、考え方が定めるとおり「数十人」と漢数字で書く / text: 社内では別に決めず、考え方が定めるとおりに書く'
+- check: K07-14
+  item: ch3-2-s3
+  verdict: pass
+  quote: 'not_copied: 算用数字、文書内で統一する → スライドの説明の文が「文書の中でそろえることを求める」と述べる / text: 考え方は、データや金額でない数字の全角と半角を書き手に任せ、文書の中でそろえることを求める。混ぜると不ぞろいになる場合があり、とりわけ年月日などで注意が要る'

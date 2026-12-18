@@ -1,0 +1,15 @@
+task: compare-read-back
+target: 07-slides/appendix.yaml
+commit: b0dac61
+round: 2
+model: claude-sonnet-5-5
+results:
+- check: K07-15
+  item: ap-s1
+  verdict: fail
+  quote: 'chain[0]: 考え方は、全角と半角を書き手に任せ、文書の中でそろえることを求める。数える語は、広報等で算用数字とする場合がある。 / chain[1]: 考え方に沿っても、文書ごとに書き方が分かれうる'
+  reason: '読み戻し(work/answers/read-back-slides-appendix.yaml)の作成は 17:50、スライド仕様の直しは 18:04 で、読み戻しは直す前の文を読んだもの。直した後の文との比べができず、食い違いがないと言い切れない(read-back-slides のやり直しが要る)。読み戻しの該当: 「考え方は、全角と半角を書き手に任せ、数える語も広報等では算用数字で書くことがあるとする」(「文書の中でそろえる」の語がない。鎖の2つ目も直す前の言い方)'
+- check: K07-13
+  item: ap-s1
+  verdict: pass
+  quote: 'chain[2]: 社内の書き方として、数字は半角、数える語は漢数字に決める(F063、F064。05-proof.yaml の facts) / chain[0]: F005、F009。D029 の異議を受け入れる'

@@ -1,0 +1,22 @@
+task: inspect-chapter
+target: 07-slides/ch2.yaml
+commit: b0dac61
+round: 2
+model: claude-sonnet-5-5
+results:
+- check: K07-14
+  item: ch2-s1
+  verdict: pass
+  quote: 'not_copied: 算用数字、文書内で統一する → スライドの説明の文が「文書の中でそろえる」と述べる / text: 任された点は、考え方が一つに定めず、文書の中でそろえることを求める点である'
+- check: K07-29
+  item: ch2-s1
+  verdict: pass
+  quote: 'T-makasareta: body.tree: 任された点 / text: 任された点は、考え方が一つに定めず、文書の中でそろえることを求める点である'
+- check: K07-09
+  item: ch2-s2
+  verdict: pass
+  quote: 'highlight なし(前回の items[1] を外した) / focus: どの行にも、考え方の一つの書き方の定めがないこと'
+- check: K07-14
+  item: ch2-s2
+  verdict: pass
+  quote: 【】の使い方…文書の中で統一する / （）「」『』【】以外の括弧の類…むやみに使わず、必要な場合には文書の中で用法を統一する / 第1、1、（1）、ア…の順序…例で、必ずしも従わなくてよい / 箇条書や見出しの冒頭に置く符号…文書の中で統一する
