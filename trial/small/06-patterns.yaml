@@ -1,0 +1,24 @@
+# 表現の対応表。工程6(map-patterns)。決めた理由は decisions.md の D022。
+# 立証の設計 05-proof.yaml の主張の種類は5つ(structure 2枚、list 3枚、contrast-before-after 4枚、statement 1枚、causality 1枚)。
+# 全て土台なし(base: none)。どの種類も、量の最も多いスライドが型の収容量以内に収まるため、size は any とし、収容量を超えた場合の行は置かない。
+# 型の定義(expresses、implies、収容量)は definitions/patterns.yaml に置いた。
+- relation: structure              # ch1-s1、ch2-s1。分類の軸で分けた上位と下位を、階層の木で見せる
+  size: any
+  base: none
+  pattern: tree
+- relation: list                   # ch2-s2、ch3-1-s1、ch4-1-s2。点の間に関係がない並びを、囲みのない縦の箇条書きで見せる
+  size: any
+  base: none
+  pattern: plain-list
+- relation: contrast-before-after  # ch3-2-s1〜s4。直す前を左、直した後を右に置く
+  size: any
+  base: none
+  pattern: before-after
+- relation: statement              # ch4-1-s1。締めの1文だけを大きく載せる
+  size: any
+  base: none
+  pattern: statement
+- relation: causality              # ap-s1。原因から結果へ、左から右に並べる
+  size: any
+  base: none
+  pattern: cause-chain

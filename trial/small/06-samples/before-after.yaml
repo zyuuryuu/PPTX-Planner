@@ -1,0 +1,30 @@
+# 型の見本: before-after(前後の対比)。contrast-before-after の4枚(ch3-2-s1〜s4)のうち、添える記述が最も多い ch3-2-s3 を選んだ(decisions.md の D024)。
+- id: ch3-2-s3
+  status: done
+  title: 数字の全角と半角
+  point: 数字は、考え方が書き手に任せる場合も含め、社内では半角にそろえる
+  qualifiers:
+    - フォントの選択によっては、場合がある、年月日などの一まとまりの部分
+    - 場合がある、情報処理において
+    - 例は「12月」
+  not_copied:
+    - qualifier: 算用数字、文書内で統一する
+      reason: ストーリーラインの not_copied の通り。要点の「考え方が書き手に任せる場合」で述べている
+    - qualifier: データや金額等の数値を示す場合
+      reason: ストーリーラインの not_copied の通り。要点はデータや金額の場合に限らない
+    - qualifier: 社内の書き方
+      reason: ストーリーラインの not_copied の通り。要点の「社内では」で述べている
+    - qualifier: 推奨どおり
+      reason: ストーリーラインの not_copied の通り。経緯は表現規約 R005 により受講者に見せない
+  provenance: proposal
+  body:
+    type: before-after
+    data:
+      before: {label: 直す前（架空の通知の文、全角の数字）, text: １２月１日に締め切ります。}
+      after: {label: 直した後（半角の数字）, text: 12月1日に締め切ります。}
+    highlight: after
+  text: 考え方は、データや金額でない数字の全角と半角を書き手に任せる。混ぜると年月日などで不ぞろいになる場合があり、全角は情報処理で数値として扱われない場合がある
+  sources: [F005, F006, F031, F032]
+  verbatim:
+    - {path: body.data.before.text, kind: example}
+    - {path: body.data.after.text, kind: example}

@@ -3,6 +3,44 @@
 #   - 資料の型の定義: 付属する定義の研修資料(training。docs/deck-types.md)。limits は null で、写す値がない。
 #     下の limits は、設計セッションが口頭で説明する10枚の資料として置いた仮の値である(decisions.md の D001)。
 #   - 個人の表現規約: 置き場のファイルがない。docs/style-rules.md が定める個人の表現規約の初期値を、rules に写した。
+point_position:
+  # 型ごとの要点の位置。工程6(set-common-rules)。型の定義の既定のまま(decisions.md の D023)
+  default: below-title
+  tree: below-title
+  plain-list: below-title
+  before-after: below-title
+  statement: body
+  cause-chain: below-body
+common:
+  # 資料に共通の規則(docs/stages/06-patterns.md の表)。工程6(set-common-rules)。決めた理由は decisions.md の D023。
+  # テンプレートの置き場がなく、描画の道具 tools/render.py の枠(tools/patterns-data.md の「スライドの枠」)を、テンプレートが定めるものとして扱った。
+  font_min:                       # 文字の大きさの下限。20人の部屋で映すため、道具の既定の値のままとする
+    title: 24pt
+    point: 18pt
+    body: 18pt
+    figure_text: 16pt
+    note: 14pt
+    footnote: 14pt
+  colors:                         # 色の割り当て。複数の図に出る対象。割り当てた色をほかの対象に使わない
+    決まり: '#1D4ED8'              # 考え方が一つに定めている点(ch1-s1、ch2-s1、ap-s1)
+    任された点: '#B45309'          # 考え方が書き手に任せる点(ch2-s1、ap-s1)
+    社内の書き方: '#047857'        # 社内で一つに決めた書き方(ch1-s1、ch3-2 の4枚、ap-s1)
+  emphasis: 注目させる点は、太い黒の線(5px)で囲み、文字を太字にする。色は使わない。1枚に1か所まで(スライド仕様の body.highlight)
+  arrows_and_shapes:
+    arrow: 実線の矢印は、時間の前後(直す前から直した後)と、原因から結果への流れだけに使う
+    box: 角の丸い四角は、項目の1件を表す。囲むことに意味のない囲みは使わない(R008)
+    dashed_box: 破線の四角は、図の外から添える補足(木の aside)にだけ使う
+  flow_direction: 左から右
+  fixed_positions:
+    title: 最上部、1行
+    legend: 使わない(色の割り当てのある対象は、図の中に名前を書く)
+    unit: 値の直後
+    sources: 脚注(最下部、線で区切る)
+    qualifiers_and_provenance: 脚注。出どころは題の行の右端の印(資料の型 training の annotation)
+    notes: スライドの下の説明(text)は中身の直下。口頭で補うことはノート
+  max_hues_per_slide: 3
+  summary_form: 要約の文だけ。読み手に求めること(次に書く通知や報告から、この書き方で書く)は ch4-1-s1 に置き、要約に重ねない
+  file_metadata: 作成者の欄は空にする。題は資料の題だけを入れる。社内の文書の名前と個人の名前を入れない
 limits:
   max_claims: 4                    # 主張(研修資料では、習得する項目)の数の上限。15分・10枚で扱える数
   summary_max_chars: 80            # 要約の文の字数の上限
@@ -69,6 +107,26 @@ rules:
     check: inspection
     issue: null
     exceptions: []
+  # 依頼者の決定(A2-2。社内の書き方)を、読み手に見せる文で機械が止める規則。工程6(set-common-rules)で足した(decisions.md の D023)。
+  # 直す前の例を見せるスライドは exceptions に挙げる。例文と引用は、スライド仕様の verbatim に印を付ければ、文の検査に掛からない。
+  - id: R009
+    rule: 数字は半角で書く。全角の数字を使わない
+    reason: 依頼者が A2-2 で、社内の書き方として数字を半角にそろえると決めた(「12月」)
+    check: mechanical
+    forbid: [０, １, ２, ３, ４, ５, ６, ７, ８, ９]
+    issue: null
+    exceptions:
+      - {slide: ch3-1-s1, reason: 全角の意味を示す例の対(「１２月」)を見せる}
+      - {slide: ch3-2-s3, reason: 直す前の例(「１２月１日」)を見せる}
+  - id: R010
+    rule: 和語の数え方は「三つ」と漢数字で書く。「3つ」と書かない
+    reason: 依頼者が A2-2 で、社内の書き方として「三つ」と書くと決めた
+    check: mechanical
+    forbid: [1つ, 2つ, 3つ, 4つ, 5つ, 6つ, 7つ, 8つ, 9つ]
+    issue: null
+    exceptions:
+      - {slide: ch3-1-s1, reason: 算用数字の意味を示す例の対(「3つ」)を見せる}
+      - {slide: ch3-2-s1, reason: 直す前の例(「3つあります」)を見せる}
 accepted:
   - check: K04-25
     artifact: 04-storyline.yaml

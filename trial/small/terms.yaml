@@ -12,6 +12,9 @@ terms:
     note: 依頼者が A2-2 で、資料の中では「考え方」と略すと決めた。正式な名前「公用文作成の考え方」は、出典の表示と、略称を示す箇所にだけ書く。「使い分けの考え方」のような一般の意味では使わない
     defined_in: null
     no_definition: ブリーフの「読み手が既に知っていること」(先月の研修で概要を聞いている)
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 公用文作成の考え方, banned: false, reason: 正式な名前。出典の表示と、略称を示す箇所でだけ使う(A2-2)}
+      - {term: 建議, banned: false, reason: 建議の本文だけを指す語として、索引の頁の説明に使う。考え方の全体の言い換えには使わない}
   - id: T-shain
     term: 社員
     kind: noun
@@ -20,6 +23,9 @@ terms:
     note: 「職員」とは呼ばない(A0-3)
     defined_in: null
     no_definition: 読み手自身を指す語で、説明が要らない
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 職員, banned: true, reason: 既に banned(A0-3)}
+      - {term: 受講者, banned: false, reason: 資料の文には出さない。ノートで話し手が使う場合だけ}
   - id: T-kakite
     term: 書き手
     kind: noun
@@ -27,72 +33,99 @@ terms:
     not: [T-shain]
     note: 社員一般ではなく、1つの文書を書く人を指す
     defined_in: null
-    no_definition: null
+    no_definition: 一般の語で、ふだんの意味(その文書を書く人)のまま使う
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 作成者, banned: true, reason: 付帯情報の「作成者」の欄と紛れる}
+      - {term: 筆者, banned: true, reason: 社員と書き手の区別がぼやける}
   - id: T-suji
     term: 数字
     kind: noun
     definition: 通知や報告の中で、数を表す文字(算用数字と漢数字)
     not: []
     defined_in: null
-    no_definition: null
+    no_definition: 一般の語で、ふだんの意味のまま使う。種類(算用数字、漢数字)は別の語で定義する
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 数値, banned: false, reason: 考え方の引用(「データや金額等の数値」)にだけ出る。資料の文では使わない}
   - id: T-kakko
     term: 括弧
     kind: noun
     definition: 通知や報告の中で使う、丸括弧、かぎ括弧などの符号
     not: []
     defined_in: null
-    no_definition: null
+    no_definition: 一般の語で、ふだんの意味のまま使う。個々の括弧の名前は、初めに出る所で形を添える(表現規約 R006)
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: かっこ, banned: true, reason: 表記の揺れ。「括弧」にそろえる}
+      - {term: カッコ, banned: true, reason: 表記の揺れ。「括弧」にそろえる}
   - id: T-kimari
     term: 決まり
     kind: noun
     definition: 公用文作成の考え方が、数字と括弧の書き方を一つに定めている点
     excludes: [T-makasareta]
     not: [T-makasareta, T-shanai]
-    defined_in: null
+    defined_in: ch1-s1
     no_definition: null
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: ルール, banned: true, reason: 既に banned(A2-2)}
+      - {term: 規則, banned: true, reason: 既に banned(A2-2)}
+      - {term: 原則, banned: true, reason: 考え方の「表記の原則」(目次の章の名前)と紛れる}
   - id: T-makasareta
     term: 任された点
     kind: noun
     definition: 公用文作成の考え方が、数字と括弧の書き方を一つに定めず、書き手の判断に任せている点。文書の中でそろえることだけを求めている
     not: [T-kimari, T-shanai]
-    defined_in: null
+    defined_in: ch2-s1
     no_definition: null
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 選べる点, banned: true, reason: 既に banned(A2-2)}
+      - {term: 自由な点, banned: true, reason: 「文書の中でそろえる」求めが落ちる}
   - id: T-shanai
     term: 社内の書き方
     kind: noun
     definition: 任された点について、社内で一つに決めた書き方
     not: [T-kimari, T-makasareta]
     note: 依頼者が A2-2 で決めた。数字は半角にそろえる(「12月」)。「三つ」と書く(漢数字)。「数十人」は社内の書き方ではなく、考え方の決まりとして示す。ほかの任された点は社内で決めず、文書の中でそろえる
-    defined_in: null
+    defined_in: ch1-s1
     no_definition: null
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 社内ルール, banned: true, reason: 「ルール」が banned(A2-2)}
+      - {term: 社内の決まり, banned: true, reason: 「決まり」(考え方が定める点)と紛れる}
   - id: T-zenkaku
     term: 全角
     kind: noun
     definition: 文字の幅の種類の一つ。漢字と同じ幅で書く数字や英字(「１２月」の「１２」)
     not: [T-hankaku]
-    defined_in: null
+    defined_in: ch3-1-s1
     no_definition: null
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 全角文字, banned: false, reason: 「全角」の長い形。止めるほどの紛れはない}
   - id: T-hankaku
     term: 半角
     kind: noun
     definition: 文字の幅の種類の一つ。全角の半分の幅で書く数字や英字(「12月」の「12」)
     not: [T-zenkaku]
-    defined_in: null
+    defined_in: ch3-1-s1
     no_definition: null
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 半角文字, banned: false, reason: 「半角」の長い形。止めるほどの紛れはない}
   - id: T-machigae
     term: 間違えやすい点
     kind: noun
     definition: 社内で書き方が分かれていると分かっている3つの点と、考え方が世の中の慣れた書き方と違うと注意している点
     not: [T-makasareta]
-    defined_in: null
+    defined_in: ch3-2-s1
     no_definition: null
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 誤りやすい点, banned: true, reason: 同じ対象の言い換え}
+      - {term: 注意点, banned: true, reason: 考え方が注意する点だけを指すと読まれる}
   - id: T-hikusaki
     term: 引く先
     kind: noun
     definition: 迷ったときに見る、考え方の目次と索引の項目
     not: []
     defined_in: null
-    no_definition: null
+    no_definition: スライドの文に出ない。主張と立証の設計の文でだけ使う(迷ったときに見る一覧が、引く先そのものを見せる)
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 参照先, banned: true, reason: 同じ対象の言い換え}
   - id: T-kenshu
     term: 研修
     kind: noun
@@ -101,38 +134,78 @@ terms:
     note: 工程2の直し(D014)で、主張 C2 の文に入ったため登録した。依頼者には主張の承認の際に確かめる
     defined_in: null
     no_definition: ブリーフの「読み手が既に知っていること」(先月の研修で概要を聞いている)
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 講習, banned: true, reason: 同じ対象の言い換え}
+      - {term: 前回, banned: false, reason: ノートで話し手が使う場合だけ}
   - id: T-sanyo
     term: 算用数字
     kind: noun
     definition: 「1、2、3」の形の数字。横書きの数字の基本(「12月」「3つ」の「12」「3」)
     not: [T-kansuji]
     note: 工程3の章構成(D015)で節の要点に入ったため登録した。依頼者には章立ての承認(Q3-1)で確かめる。意味は「3つ」と「三つ」のような例を並べて示す(PM-06)
-    defined_in: null
+    defined_in: ch3-1-s1
     no_definition: null
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: アラビア数字, banned: true, reason: 同じ対象の言い換え。考え方は「算用数字」と書く}
+      - {term: 洋数字, banned: true, reason: 同じ対象の言い換え}
   - id: T-kansuji
     term: 漢数字
     kind: noun
     definition: 「一、二、三」の形の数字(「三つ」の「三」)
     not: [T-sanyo]
     note: 工程3の章構成(D015)で登録した。依頼者には Q3-1 で確かめる
-    defined_in: null
+    defined_in: ch3-1-s1
     no_definition: null
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 和数字, banned: true, reason: 同じ対象の言い換え}
   - id: T-gaisu
     term: 概数
     kind: noun
     definition: おおよその数(「数十人」「十数人」)
     not: []
     note: 工程3の章構成(D015)で登録した。依頼者の答え(A1-3)の「おおよその数」と同じものを指す。資料では「概数」にそろえ、初めに出る所で「おおよその数」と補う(表現規約 R006)。依頼者には Q3-1 で確かめる
-    defined_in: null
+    defined_in: ch3-1-s1
     no_definition: null
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: おおよその数, banned: false, reason: 初めに出る所でだけ「概数(おおよその数)」と補う。止めると補いが書けない。候補 TC-01 で依頼者が決める}
   - id: T-ichiran
     term: 迷ったときに見る一覧
     kind: noun
     definition: 資料の最後に映す1枚。数字と括弧の決まりと任された点を並べ、引く先(考え方の目次と索引)を示す
     not: []
     note: 依頼者が A0-1 で求めた1枚(PM-01)。工程3の章構成(D015)で節の題に入ったため登録した。依頼者には Q3-1 で確かめる
-    defined_in: null
+    defined_in: ch4-1-s2
     no_definition: null
+    alternatives:   # 同じ対象を指しうる別の語と、banned に入れるか(K06-19。工程6 propose-term-merges の案。依頼者が Q6-1 で決める)
+      - {term: 早見表, banned: true, reason: 同じ対象の言い換え}
+      - {term: まとめ, banned: true, reason: 自動で作る節や章のまとめと紛れる}
+candidates:
+  # 凍結の前に挙げた候補(工程6 propose-term-merges。docs/terms.md の「工程6: 凍結する」)。decision は依頼者の判断(K06-17)。
+  # same: 同じ概念を指していそうな語の組。two-meanings: 2つの意味で使われていそうな語。
+  - id: TC-01
+    kind: same
+    terms: [概数, おおよその数]
+    why: 依頼者の答え(A1-3)と ch1-s1 の限定は「おおよその数」、節と索引は「概数」と書く。同じ数を2つの名前で呼んでいる
+    proposal: 「概数」にそろえる。初めに出る所(ch1-s1 の限定)だけ「概数(おおよその数)」と補う
+    decision: null           # 依頼者が Q6-1 で決める
+  - id: TC-02
+    kind: two-meanings
+    terms: [考え方]
+    why: 略称(公用文作成の考え方)と、一般の意味(「使い分けの考え方」)の2つに読める
+    proposal: 略称の意味だけで使う。一般の意味の「考え方」は、引用の中を除いて書かない
+    decision: 略称の意味だけで使う(依頼者が A2-2 で決めた。T-kobun の note)
+  - id: TC-03
+    kind: two-meanings
+    terms: [括弧]
+    why: 括弧の全体(丸括弧、かぎ括弧、【】など)と、「括弧の中で終わる文」の丸括弧だけの2つに読める
+    proposal: 「括弧」は全体を指す語のまま使う。丸括弧だけを言う所は「丸括弧（）」と形を添えて書く
+    decision: null           # 依頼者が Q6-1 で決める
+  - id: TC-04
+    kind: same
+    terms: [決まり, 社内の書き方]
+    why: どちらも「こう書く」と一つに定めたものを指す。ch1-s1 で並べて見せる
+    proposal: 別の語のまま使う。「決まり」は考え方が定めた点、「社内の書き方」は社内で決めた点に限る(T-kimari と T-shanai の not に既にある)
+    decision: null           # 依頼者が Q6-1 で決める
 banned:
   - term: 職員
     reason: 依頼者が A0-3 で、受講者の呼び方を「社員」にそろえると決めた
