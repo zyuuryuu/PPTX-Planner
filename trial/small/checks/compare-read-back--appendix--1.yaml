@@ -1,0 +1,11 @@
+task: compare-read-back
+target: 07-slides/appendix.yaml
+commit: 8442dae
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-15
+  item: ap-s1
+  verdict: fail
+  quote: 社内の書き方として、数字は半角、数える語は漢数字に決める
+  reason: 読み戻しは「数字は半角、数える語は漢数字に決める」と述べる。sources は F005、F009 のみで、社内で決めた事実(F063、F064)がなく、事実が述べていないことを述べている

@@ -1,0 +1,11 @@
+task: compare-read-back
+target: 07-slides/ch1.yaml
+commit: 8442dae
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-15
+  item: ch1-s1
+  verdict: fail
+  quote: 全角の数字は漢字と同じ幅、半角の数字はその半分の幅で書く。概数はおおよその数である
+  reason: 読み戻しは全角・半角の幅、算用数字・漢数字・概数の意味を述べる。sources は F063、F064、F039 で、幅や語の意味を述べた事実がない(F039 の概数はよく見る点の説明のみ)

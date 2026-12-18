@@ -1,0 +1,31 @@
+task: compare-read-back
+target: 07-slides/ch3.yaml
+commit: 8442dae
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-15
+  item: ch3-1-s1
+  verdict: pass
+  quote: 考え方にある語の説明は「ローマ字」の説明であり、数字の語の説明ではない
+  reason: 読み戻しは F027 とその限定の内容と合う
+- check: K07-15
+  item: ch3-2-s1
+  verdict: pass
+  quote: 数える語を漢数字で書くとし、算用数字は広報等で明確に数える場合に限る
+  reason: F009、F054、F064 と合い、限定も落としていない
+- check: K07-15
+  item: ch3-2-s2
+  verdict: pass
+  quote: 概数は漢数字を使うとし、「二十余人」「数十人」「四、五十人」を例に挙げる
+  reason: F007、F065 と合う
+- check: K07-15
+  item: ch3-2-s3
+  verdict: fail
+  quote: 社内では、任される場合も含め、数字を半角にそろえる
+  reason: 読み戻しは社内で半角にそろえると述べる。sources は F005、F006、F031、F032 で、社内の決定(F063)を含まず、事実が述べていないことを述べている
+- check: K07-15
+  item: ch3-2-s4
+  verdict: pass
+  quote: 括弧の中で文が終わる場合、考え方は閉じ括弧の前に句点を打つ
+  reason: F013、F017 と合い、省略する場合の限定も落としていない

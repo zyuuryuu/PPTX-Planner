@@ -1,0 +1,16 @@
+task: compare-read-back
+target: 07-slides/ch2.yaml
+commit: 8442dae
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-15
+  item: ch2-s1
+  verdict: pass
+  quote: データや金額は半角 / データや金額でない数字の全角と半角
+  reason: 読み戻しは F001、F002、F003、F007、F005、F006 の内容と合い、任せる範囲も落としていない
+- check: K07-15
+  item: ch2-s2
+  verdict: fail
+  quote: 第1、1、（1）、ア…の順序…文書の中で統一する
+  reason: 読み戻しは番号の順序を文書の中で統一すると述べるが、F020 は例の順序で、必ずしも従う必要はないとする。統一するとは述べていない。F019 の「むやみに使用しない」「必要な場合には」も読み戻しにない

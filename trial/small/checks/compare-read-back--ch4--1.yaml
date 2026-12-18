@@ -1,0 +1,16 @@
+task: compare-read-back
+target: 07-slides/ch4.yaml
+commit: 8442dae
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-15
+  item: ch4-1-s1
+  verdict: pass
+  quote: 社員は、次に書く通知や報告から、この書き方で数字と括弧を書く
+  reason: sources がなく、事実の主張を含まない。読み戻しにも事実と食い違う述べ方がない
+- check: K07-15
+  item: ch4-1-s2
+  verdict: fail
+  quote: 目次の見出しと索引の語にある頁を見る
+  reason: F042 から F049 の限定は、索引が全ての頁を掲げていない場合があるとするが、読み戻しは落としている。「表にないほかの点は、一つの文書の中でそろえる」を支える事実も sources にない
