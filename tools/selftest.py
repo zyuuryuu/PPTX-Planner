@@ -602,6 +602,36 @@ def test_overlay(t):
     shutil.rmtree(deck.parent)
 
 
+def test_false_alarms(t):
+    """試行で見つかった誤検出が、もう出ないこと。第3回の試行の記録 trial/run3/findings.md による。"""
+    cases = [
+        ("K07-05", "否定する事実を、中身の数値ではなく、説明に載せた引用(verbatim の fact)で示す",
+         [{"file": "07-slides/ch2.yaml", "old": "      value: F013\n", "new": "      value: F003\n"},
+          {"file": "07-slides/ch2.yaml", "old": "  sources: [F013]\n",
+           "new": "  sources: [F013]\n  text: 出典の文\n  verbatim:\n    - {path: text, kind: quote, fact: F013}\n"}]),
+        ("KX-16", "記号そのもの(「,」「.」)を挙げて説明する",
+         [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である",
+           "new": "text: 前の年度の応答率は{F002}である。区切りに「,」や「.」は使わない"}]),
+        ("K07-11", "章の番号(「第3章」)を書く",
+         [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である",
+           "new": "text: 前の年度の応答率は{F002}である。理由は第3章で扱う"}]),
+    ]
+    for cid, how, edits in cases:
+        deck = broken_copy(edits)
+        code, out = check(deck, "--id", cid, "--stage", 7)
+        rows = [r for r in out.get("results", []) if r["check"] == cid] if isinstance(out, dict) else []
+        t.expect(rows and all(r["verdict"] == "pass" for r in rows), f"{cid} が誤検出しない: {how}",
+                 str([r for r in rows if r["verdict"] == "fail"])[:300])
+        shutil.rmtree(deck.parent)
+    deck = broken_copy([{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": "text: 前の年度の応答率は81%である"}])
+    with open(deck / "style.yaml", "a", encoding="utf-8") as f:
+        f.write("accepted:\n  - {check: K07-11, artifact: 07-slides/ch1.yaml, item: ch1-s1, by: user, reason: 見本の受け入れ}\n")
+    code, out, _ = tool("check.py", deck, "--id", "K07-11")
+    t.expect(code == 0 and "K07-11 受け入れ済み" in out and "受け入れ済み 1件" in out,
+             "check.py は、資料の表現規約の accepted にある不合格を「受け入れ済み」と出し、終了コードの不合格に数えない", out[-300:])
+    shutil.rmtree(deck.parent)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="道具の自己確認。")
     ap.add_argument("--break", dest="brk", nargs=2, metavar=("検査のID", "出力先"), help="壊した版を作る")
@@ -636,6 +666,7 @@ def main(argv=None):
     test_status(t)
     test_carry_over(t)
     test_overlay(t)
+    test_false_alarms(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
     print(f"確かめ {t.ok + len(t.ng)}件のうち、通ったもの {t.ok}件、落ちたもの {len(t.ng)}件")

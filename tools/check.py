@@ -40,7 +40,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 DOCS = HERE.parent / "docs"
 
-VERDICT_JA = {"pass": "合格", "fail": "不合格", "warning": "警告"}
+VERDICT_JA = {"pass": "合格", "fail": "不合格", "warning": "警告", "accepted": "受け入れ済み"}
 
 
 def as_list(x):
@@ -2122,7 +2122,7 @@ def strings_in(x):
 @check("K07-02", "K07-03", "K07-04", "K07-05", "K07-06", "K07-07", "K07-08", "K07-12", "K07-16", "K07-34", "K07-38",
        needs=[STORY, PROOF, PATTERNS, SOURCES],
        partial={"K07-03": "量の区分は決められない。区分によらず型が1つに決まる場合だけ照合し、決まらない場合は不合格とする",
-                "K07-05": "sources がその事実を含み、中身(body)か説明(text)がその事実のIDを参照していることを見る。参照した文が事実を正しく述べているかは、検査セッションが見る",
+                "K07-05": "sources がその事実を含み、中身(body)か説明(text)がその事実のIDを参照しているか、その事実の引用(verbatim の fact)を載せていることを見る。参照した文が事実を正しく述べているかは、検査セッションが見る",
                 "K07-06": "中身(body)に書かれた、仕組みの定義のIDを全て拾って照合する",
                 "K07-07": "図や表を載せる型は、型の定義の区分で決める。箇条書き、言い切り、大きな数字と、画像の区分の型は除く",
                 "K07-34": "body.type が型の定義にあることを見る。立体のグラフは型の定義に置かない",
@@ -2165,6 +2165,8 @@ def k07_each(d, r):
         if story and story.get("contradiction"):
             fid = story["contradiction"]
             cited = [x for x in strings_in([s.get("body"), s.get("text")]) if x == fid or "{" + fid + "}" in x]
+            cited += [v for _, v in verbatim_entries(s)       # その事実の引用を、中身か説明に載せている
+                      if v.get("fact") == fid and str(v.get("path") or "").startswith(("body", "text"))]
             bad = ([f"sources が、結論を否定する事実 {fid} を含まない"] if fid not in as_list(s.get("sources")) else []) + \
                   ([f"中身(body)と説明(text)が、結論を否定する事実 {fid} を参照していない"] if not cited else [])
             R["K07-05"].judge(not bad, sid, f"sources: {s.get('sources')}、中身での参照: {len(cited)}か所", "。".join(bad))
@@ -2453,6 +2455,10 @@ def k05_16(d, r):
     R.ok(None, f"検査セッションが比べる組は{left}組")
 
 
+# 章と節の番号(「第3章」など)。事実の数値でないため、K07-11 で数えない。
+CHAPTER_NO_RE = re.compile(r"第[0-9０-９]+[章節部]")
+
+
 @check("K07-11", "K07-24", needs=[SOURCES, STORY])
 def k07_refs(d, r):
     known = d.all_ids()
@@ -2474,7 +2480,7 @@ def k07_refs(d, r):
                 rest = strip_refs(x)
                 if is_verbatim(s, path):
                     return
-                if x not in known and re.search(r"[0-9０-９]", ID_RE.sub("", rest)):
+                if x not in known and re.search(r"[0-9０-９]", CHAPTER_NO_RE.sub("", ID_RE.sub("", rest))):
                     bad.append(f"{path}: {short(x, 30)}")
             elif isinstance(x, list):
                 for i, v in enumerate(x):
@@ -3123,9 +3129,10 @@ def kx_notation(d, r, texts):
             problems.append("全角の数字がある")
         if re.search(r"[Ａ-Ｚａ-ｚ]", plain):
             problems.append("全角の英字がある")
-        if re.search(r"[()]", plain):
+        mention = re.sub(r"「[^」]{1,3}」", "「」", plain)    # 「,」のように、記号そのものを挙げた箇所は数えない
+        if re.search(r"[()]", mention):
             problems.append("半角の括弧がある")
-        if re.search(r"[､｡]|(?<!\d),|,(?!\d)|(?<![A-Za-z0-9])\.|\.(?![A-Za-z0-9])", plain):
+        if re.search(r"[､｡]|(?<!\d),|,(?!\d)|(?<![A-Za-z0-9])\.|\.(?![A-Za-z0-9])", mention):
             problems.append("半角の句読点がある")
         if t.kind == "body":
             n = plain.count("。")
@@ -3150,6 +3157,22 @@ def kx_vocabulary(d, r, texts):
         r.of("KX-18", t.artifact).judge(not banned, t.where, t.value, "banned の語がある: " + "、".join(banned))
         var = voc.variants(t.value)
         r.of("KX-19", t.artifact).judge(not var, t.where, t.value, "語彙表の語と表記が違う語がある: " + "、".join(var))
+
+
+@check("KX-23", needs=[STYLE])
+def kx_23(d, r, texts):
+    """資料の表現規約の規則のうち、forbid(使わない語句)を持つもの。書式は docs/style-rules.md の「規約の構成」。"""
+    rules = []
+    for rule in dicts((d.load(STYLE) or {}).get("rules") if isinstance(d.load(STYLE), dict) else None):
+        words = [w for w in as_list(rule.get("forbid")) if isinstance(w, str) and w]
+        if words:
+            skip = {e.get("slide") if isinstance(e, dict) else e for e in as_list(rule.get("exceptions"))}
+            rules.append((rule.get("id"), words, skip))
+    if not rules:
+        return r.of("KX-23", STYLE).ok(None, "forbid を持つ規則がない")
+    for t in texts:
+        hits = [f"{rid} の「{w}」" for rid, words, skip in rules if t.item not in skip for w in words if w in t.value]
+        r.of("KX-23", t.artifact).judge(not hits, t.where, t.value, "資料の表現規約で使わないとした語句がある: " + "、".join(hits))
 
 
 # textlint の規則と、検査のIDの対応。辞書(prh)の指摘は、辞書の prh の欄の先頭の [KX-xx] で振り分ける
@@ -3277,7 +3300,7 @@ def kx_textlint(d, r, texts):
             R.judge(not problems, t.where, t.value, "。".join(problems))
 
 
-KX_FUNCTIONS = (kx_measure, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_textlint)
+KX_FUNCTIONS = (kx_measure, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_textlint, kx_23)
 KX_STAGES = (2, 3, 4, 7)
 KX_NEEDS = {2: [CLAIMS], 3: [CHAPTERS], 4: [STORY], 7: [STORY]}
 
@@ -3353,6 +3376,12 @@ def check_format(d, names, required):
         for i, rule in enumerate(dicts(st.get("rules"))):
             need(STYLE, rule, f"rules[{i}]", ("id", "rule", "check"))
             enum(STYLE, f"rules[{i}]", "check", rule.get("check"), {"structure", "mechanical", "inspection"})
+            if "forbid" in rule:
+                words = rule.get("forbid")
+                if not (isinstance(words, list) and words and all(isinstance(w, str) and w for w in words)):
+                    err(STYLE, f"rules[{i}].forbid", "語句の並びでない")
+                elif rule.get("check") != "mechanical":
+                    err(STYLE, f"rules[{i}].check", "forbid を持つ規則は、check を mechanical にする")
     if have(HYPS):
         items = dicts(d.load(HYPS))
         unique(HYPS, [h.get("id") for h in items])
@@ -3709,7 +3738,38 @@ def format_scope(deck, stage=None, task=None):
 def level(row):
     if row["verdict"] == "pass":
         return "pass"
-    return "warning" if is_warning(row["check"]) else "fail"
+    if is_warning(row["check"]):
+        return "warning"
+    return "accepted" if row.get("accepted") else "fail"
+
+
+def accepted_failures(root):
+    """資料の表現規約(style.yaml)の accepted: 受け入れた不合格。(検査のID, 成果物, 対象) の集合。対象が null なら、その成果物の全ての対象。
+    理由(reason)のない行は、受け入れとして扱わない。書式は docs/rework.md の「受け入れた不合格の記録」。"""
+    path = Path(root) / STYLE
+    try:
+        doc = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    except yaml.YAMLError:
+        return set()
+    out = set()
+    for a in dicts((doc or {}).get("accepted") if isinstance(doc, dict) else None):
+        if a.get("check") and a.get("artifact") and a.get("reason"):
+            out.add((a["check"], a["artifact"], a.get("item")))
+    return out
+
+
+def is_accepted(accepted, row, target):
+    cid, item = row.get("check"), row.get("item")
+    return (cid, target, item) in accepted or (cid, target, None) in accepted
+
+
+def mark_accepted(root, rows):
+    """受け入れた不合格の行に印を付ける。印の付いた行は、出力で「受け入れ済み」とし、終了コードの不合格に数えない。検査の記録には書かない。"""
+    accepted = accepted_failures(root)
+    for row in rows:
+        if row["verdict"] == "fail" and row.get("artifact") and is_accepted(accepted, row, row["artifact"]):
+            row["accepted"] = True
+    return rows
 
 
 def print_results(rows, errors, todo, verbose):
@@ -3720,19 +3780,20 @@ def print_results(rows, errors, todo, verbose):
     by = {}
     for row in rows:
         by.setdefault(row["check"], []).append(row)
-    counts = {"pass": 0, "fail": 0, "warning": 0}
+    counts = {"pass": 0, "fail": 0, "warning": 0, "accepted": 0}
     order = list(ledger())
     for cid, items in sorted(by.items(), key=lambda kv: order.index(kv[0])):
-        worst = "fail" if any(level(i) == "fail" for i in items) else "warning" if any(level(i) == "warning" for i in items) else "pass"
+        worst = next((v for v in ("fail", "warning", "accepted") if any(level(i) == v for i in items)), "pass")
         counts[worst] += 1
         bad = [i for i in items if i["verdict"] == "fail"]
         e = ledger()[cid]
         print(f"{cid} {VERDICT_JA[worst]} {e['check']}({len(items)}件のうち、条件を満たさないもの {len(bad)}件)")
         for i in items if verbose else bad:
             where = " ".join(x for x in (i["artifact"], i["item"]) if x) or "全体"
-            mark = "○" if i["verdict"] == "pass" else "×"
+            mark = "○" if i["verdict"] == "pass" else "△" if level(i) == "accepted" else "×"
             print(f"  {mark} {where}: 「{i['quote']}」" + (f" 理由: {i['reason']}" if i["reason"] else ""))
-    print(f"合格 {counts['pass']}件、不合格 {counts['fail']}件、警告 {counts['warning']}件、書式の誤り {len(errors)}件")
+    taken = f"、受け入れ済み {counts['accepted']}件(資料の表現規約の accepted)" if counts["accepted"] else ""
+    print(f"合格 {counts['pass']}件、不合格 {counts['fail']}件、警告 {counts['warning']}件{taken}、書式の誤り {len(errors)}件")
     if todo:
         print(f"実装していない機械の検査 {len(todo)}件: " + "、".join(todo))
 
@@ -3995,13 +4056,13 @@ def run(root, stage=None, task=None, cid=None, chapter=None):
     scope_stage = stage if stage is not None else task_stage if task else (max(s for _, s in selection) if cid and selection else None)
     names, required = format_scope(deck, scope_stage, task if task else None)
     errors = check_format(deck, names, required)
-    rows = run_checks(deck, [p for p in selection if p[0] != "K08-01"])
+    rows = mark_accepted(root, run_checks(deck, [p for p in selection if p[0] != "K08-01"]))
     if any(c == "K08-01" for c, _ in selection):
         inner = Deck(root)
         inner_sel = [(c, s) for s in range(0, 8) for c in machine_ids(s) if c in CHECKS]
         inner_names, inner_req = format_scope(inner, None, None)
         inner_errors = check_format(inner, inner_names, inner_req)
-        inner_rows = run_checks(inner, inner_sel)
+        inner_rows = mark_accepted(root, run_checks(inner, inner_sel))
         bad = sorted({r["check"] for r in inner_rows if level(r) == "fail"})
         ok = not bad and not inner_errors
         why = "機械的な検査に不合格がある: " + "、".join(bad) if bad else f"書式の誤りが {len(inner_errors)}件ある"

@@ -866,6 +866,13 @@ cases:
   - file: 03-chapters.yaml
     old: 'title: 問い合わせの件数'
     new: 'title: 問い合わせの件数の推移'
+- check: KX-23
+  how: 説明に、資料の表現規約の forbid の語句を書く
+  stage: 7
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: 'text: 前の年度の応答率は{F002}である'
+    new: 'text: 依頼者によると、前の年度の応答率は{F002}である'
 - check: KX-18
   how: 題に banned の語を使う
   stage: 4

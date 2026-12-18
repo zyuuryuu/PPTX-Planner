@@ -245,23 +245,8 @@ def carriers(deck, sid):
     return out
 
 
-def accepted_failures(root):
-    """資料の表現規約(style.yaml)の accepted: 受け入れた不合格。(検査のID, 成果物, 対象) の集合。対象が null なら、その成果物の全ての対象。"""
-    path = Path(root) / C.STYLE
-    try:
-        doc = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else {}
-    except yaml.YAMLError:
-        return set()
-    out = set()
-    for a in C.dicts((doc or {}).get("accepted")):
-        if a.get("check") and a.get("artifact") and a.get("reason"):
-            out.add((a["check"], a["artifact"], a.get("item")))
-    return out
-
-
-def is_accepted(accepted, row, target):
-    cid, item = row.get("check"), row.get("item")
-    return (cid, target, item) in accepted or (cid, target, None) in accepted
+accepted_failures = C.accepted_failures
+is_accepted = C.is_accepted
 
 
 def record_check(root, only=None, strict=False):
