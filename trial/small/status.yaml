@@ -1,10 +1,12 @@
 # 状態の記録。機械の命令(tools/status.py、tools/check.py --write)だけが書く。直接は直さない。
 artifacts:
   00-brief.md:
-    state: draft
-    commit: f082e23
+    state: approved
+    commit: d583e41
     rounds: 2
     checks:
     - checks/check-brief-machine--all--2.yaml
-    - checks/inspect-brief--all--1.yaml
+    - checks/inspect-brief--all--2.yaml
+    approved_by: user
+    approved_on: '2026-12-18'
 slides: {}
