@@ -582,6 +582,12 @@ cases:
     new: |-
       holds: [ordered]
         relation_reason: 値が2つの年度
+- check: K05-16
+  how: 復元した要点の答えに、ストーリーラインにないスライドを書く
+  edits:
+  - file: work/answers/restore-point-from-proof.yaml
+    old: "- target: ap-s2\n"
+    new: "- target: ap-s9\n"
 - check: K06-01
   how: 対応表の行を、量の区分が決まらない形にする
   edits:
@@ -623,6 +629,12 @@ cases:
   edits:
   - file: 06-samples/bar-chart.yaml
     delete: true
+- check: K06-12
+  how: 見本の読み取りに、型の implies にない関係を足す
+  edits:
+  - file: work/answers/read-relations-from-sample.yaml
+    old: "  relations: [causal, ordered]\n"
+    new: "  relations: [causal, ordered, grouped]\n"
 - check: K06-18
   how: 対象を指す語の defined_in を消す
   edits:
