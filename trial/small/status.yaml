@@ -1,10 +1,22 @@
 # 状態の記録。機械の命令(tools/status.py、tools/check.py --write)だけが書く。直接は直さない。
 artifacts:
   00-brief.md:
-    state: checked
-    commit: 64626f5
-    rounds: 1
+    state: approved
+    commit: ae3ad4e
+    rounds: 2
     checks:
-    - checks/check-brief-machine--all--1.yaml
+    - checks/check-brief-machine--all--2.yaml
     - checks/inspect-brief--all--1.yaml
+    carried_over:
+    - record: checks/inspect-brief--all--1.yaml
+      rows: 3
+    approved_by: user
+    approved_on: '2026-12-18'
 slides: {}
+wording:
+- target: 00-brief.md
+  base: 64626f5
+  commit: ae3ad4e
+  replace:
+  - old: 前回の研修
+    new: 先月の研修
