@@ -33,13 +33,15 @@ artifacts:
     - checks/check-sources-machine--all--1.yaml
     - checks/inspect-sources--all--2.yaml
   02-answers.yaml:
-    state: checked
+    state: approved
     commit: 6c012eb
     rounds: 3
     checks:
     - checks/check-claims-machine--all--3.yaml
     - checks/compare-summary-reading--all--2.yaml
     - checks/inspect-claims--all--2.yaml
+    approved_by: user
+    approved_on: '2026-12-18'
   02-claims.yaml:
     state: draft
     commit: 6c012eb
