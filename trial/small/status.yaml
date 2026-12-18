@@ -90,11 +90,13 @@ artifacts:
     - checks/check-proof-machine--all--3.yaml
     - checks/inspect-proof--all--2.yaml
   06-patterns.yaml:
-    state: checked
+    state: approved
     commit: 52ca1e8
     rounds: 2
     checks:
     - checks/check-patterns-machine--all--2.yaml
+    approved_by: user
+    approved_on: '2026-12-18'
   style.yaml:
     state: checked
     commit: 52ca1e8
@@ -102,9 +104,11 @@ artifacts:
     checks:
     - checks/check-patterns-machine--all--2.yaml
   terms.yaml:
-    state: checked
+    state: approved
     commit: 52ca1e8
     rounds: 2
     checks:
     - checks/check-patterns-machine--all--2.yaml
+    approved_by: user
+    approved_on: '2026-12-18'
 slides: {}
