@@ -472,6 +472,22 @@ def test_status(t):
              "不合格のある成果物は checked にせず、draft にする", f"{entry}")
     code, out, _ = tool("status.py", "show", deck)
     t.expect(code == 0 and "01-sources.yaml | draft" in out, "状態の記録を表で出す")
+    rec = yaml.safe_load((deck / "checks" / "check-sources-machine--all--2.yaml").read_text(encoding="utf-8"))
+    failed = sorted({r["check"] for r in rec["results"] if r.get("verdict") == "fail"})
+    lines = "".join(f"  - {{check: {c}, artifact: 01-sources.yaml, item: null, by: user}}\n" for c in failed)
+    with open(deck / "style.yaml", "a", encoding="utf-8") as f:
+        f.write("accepted:\n" + lines)
+    code, out, _ = tool("status.py", "record-check", deck)
+    entry = yaml.safe_load((deck / "status.yaml").read_text(encoding="utf-8"))["artifacts"]["01-sources.yaml"]
+    t.expect(entry["state"] == "draft", "理由のない受け入れは、受け入れとして扱わない", f"{entry}")
+    (deck / "style.yaml").write_text((deck / "style.yaml").read_text(encoding="utf-8").replace(", by: user}", ", by: user, reason: 見本の受け入れ}"), encoding="utf-8")
+    code, out, _ = tool("status.py", "record-check", deck)
+    entry = yaml.safe_load((deck / "status.yaml").read_text(encoding="utf-8"))["artifacts"]["01-sources.yaml"]
+    t.expect(failed and entry["state"] == "checked" and "受け入れた不合格" in out,
+             "資料の表現規約の accepted にある不合格は、合否の判定から外す", f"{failed} {entry} {out.strip()[-200:]}")
+    for task, want in (("compare-restored-points", 3), ("inspect-final-images", 0), ("inspect-proof", 0)):
+        code, out, _ = tool("check.py", deck, "--needed", task)
+        t.expect(code == want, f"--needed が、{task} を{'省く' if want == 3 else '要る'}とする", out.strip())
     shutil.rmtree(deck.parent)
 
 

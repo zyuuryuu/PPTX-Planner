@@ -957,7 +957,8 @@ checks:
   stage: 5
   target: "立証の設計: `show`、`focus`、`facts`、`view`"
   check: "要点の復元: 検査セッションに要点を隠して `show`、`focus`、`facts`、`view` だけを見せ、要点を書かせる。元の要点と意味が一致する。対象は、要点を持つスライドとする"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "機械が、復元した要点と元の要点のうち、語彙表の語と、否定と限定の語が同じで、復元の数値が元の数値に含まれる組を一致とする。残りの組だけを、比べる検査セッションが見る。残りがなければ、比べる作業を省く"
 
 - id: K05-17
   stage: 5
@@ -1056,7 +1057,8 @@ checks:
   group: "見本"
   target: "型の見本: 画像"
   check: "形からの読み取り: 検査セッションに見本の画像だけを見せ、項目の間に読み取れる関係を含意の語彙で答えさせる。答えが型の `implies` と合う"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "検査セッションが、見本の画像だけから読み取れる関係を、含意の語彙の識別子(`relations`)で答える。機械が、答えと型の `implies` の集合の差を取る。比べる検査セッションは要らない"
   defined_in: visual-grammar.md#形からの読み取り
 
 - id: K06-13

@@ -219,6 +219,8 @@ STATUS = "status.yaml"
 DECISIONS = "decisions.md"
 DECK_TYPE_FILE = "definitions/deck-type.yaml"
 PATTERN_DEFS_FILE = "definitions/patterns.yaml"
+READ_RELATIONS = "work/answers/read-relations-from-sample.yaml"
+RESTORED_POINTS = "work/answers/restore-point-from-proof.yaml"
 
 # 描画の結果(tools/render.py の出力)の置き場。None なら <資料のディレクトリ>/build。--build で変える。
 BUILD_DIR = None
@@ -2356,6 +2358,91 @@ def k07_mentions(d, r):
                                  "同じ形の表なのに、列の名前が違う(列の番号: 前のスライド / このスライド): " + "、".join(diff))
 
 
+def answers_of(d, name):
+    """独立に書いた答え(work/answers/)。ファイルがなければ None。"""
+    path = d.root / name
+    if not path.is_file():
+        return None
+    return dicts(yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
+def answer_target(t):
+    """答えの target。画像のファイル名の通し番号(01-ap-s1)は外す。"""
+    return re.sub(r"^\d+-", "", str(t or ""))
+
+
+@check("K06-12", needs=[SAMPLES],
+       partial="関係の読み取りは検査セッションが行う(read-relations-from-sample)。機械は、答えの relations と型の implies の集合の差を取る")
+def k06_12(d, r):
+    R = r.of("K06-12", READ_RELATIONS)
+    answers = answers_of(d, READ_RELATIONS)
+    if answers is None:
+        return R.ng(None, READ_RELATIONS, "見本の画像から読み取った関係の答えがない。先に read-relations-from-sample を行う")
+    samples = {x.get("id"): x for specs in d.load_dir(SAMPLES).values() for x in dicts(specs)}
+    vocab = implications_vocab()
+    for a in answers:
+        sid = answer_target(a.get("target"))
+        spec = samples.get(sid)
+        if not spec:
+            R.ng(sid, f"target: {a.get('target')}", "06-samples/ に、この ID の見本がない")
+            continue
+        ptype = (spec.get("body") or {}).get("type")
+        pdef = d.pattern_defs.get(ptype)
+        read = as_list(a.get("relations"))
+        unknown = [x for x in read if x not in vocab]
+        if pdef is None or not isinstance(a.get("relations"), list) or unknown:
+            why = "型の定義にない型である" if pdef is None else \
+                "答えに relations(含意の語彙の識別子の並び)がない" if not isinstance(a.get("relations"), list) else \
+                "relations に含意の語彙にない語がある: " + "、".join(map(str, unknown))
+            R.ng(sid, f"pattern: {ptype}、relations: {a.get('relations')}", why)
+            continue
+        implies = as_list(pdef.get("implies"))
+        only_read, only_def = sorted(set(read) - set(implies)), sorted(set(implies) - set(read))
+        why = "。".join(([f"読み取りにだけある関係: {'、'.join(only_read)}"] if only_read else []) +
+                       ([f"implies にだけある関係: {'、'.join(only_def)}"] if only_def else []))
+        R.judge(not why, f"{sid}:{ptype}", f"implies: {implies}、読み取り: {read}", why)
+
+
+NEGATION_RE = re.compile(r"ない|なく|ず[、。]|ません|しか")
+
+
+@check("K05-16", needs=[STORY, CHAPTERS, TERMS],
+       partial="要点の復元(restore-point-from-proof)は検査セッションが書く。機械は、復元した要点と元の要点で、語彙表の語の集合と、否定と限定の語(ない、ず、しか)が同じで、"
+               "復元の数値が元の数値に含まれるものを一致とし、残りを、検査セッションが比べる組として挙げる")
+def k05_16(d, r):
+    R = r.of("K05-16", RESTORED_POINTS)
+    answers = answers_of(d, RESTORED_POINTS)
+    if answers is None:
+        return R.ng(None, RESTORED_POINTS, "復元した要点の答えがない。先に restore-point-from-proof を行う")
+    words = sorted({t["term"] for t in d.terms if isinstance(t.get("term"), str)}, key=len, reverse=True)
+    num = Numbers(d)
+    left = 0
+    for a in answers:
+        sid = answer_target(a.get("target"))
+        story = d.story_by_id.get(sid)
+        if not story:
+            R.ng(sid, f"target: {a.get('target')}", "ストーリーラインに、この ID のスライドがない")
+            continue
+        point, _ = story_point(d, story)
+        ans = text_of(a.get("answer"))
+        if point is None:
+            continue
+
+        def key(x):
+            x = strip_refs(x)
+            return (terms_in(x, words), {(v, u) for v, u, _ in num.of_text(x)}, set(NEGATION_RE.findall(x)))
+        ka, kp = key(ans), key(point)
+        if ka[0] == kp[0] and ka[1] <= kp[1] and ka[2] == kp[2]:    # 数値を書かないことは、食い違いとしない
+            R.ok(sid, f"機械が一致とした: 元「{short(point, 40)}」/ 復元「{short(ans, 40)}」")
+        else:
+            left += 1
+            diff = "、".join(filter(None, [
+                f"語 -{sorted(kp[0] - ka[0])} +{sorted(ka[0] - kp[0])}" if ka[0] != kp[0] else "",
+                "元にない数値がある" if not ka[1] <= kp[1] else "", "否定や限定の語が違う" if ka[2] != kp[2] else ""]))
+            R.ok(f"{sid} 検査セッションが比べる", f"{diff}。元「{point}」/ 復元「{ans}」")
+    R.ok(None, f"検査セッションが比べる組は{left}組")
+
+
 @check("K07-11", "K07-24", needs=[SOURCES, STORY])
 def k07_refs(d, r):
     known = d.all_ids()
@@ -3912,6 +3999,32 @@ def run(root, stage=None, task=None, cid=None, chapter=None):
     return rows, errors, todo
 
 
+# ---------------------------------------------------------------- 対象のない作業を省く
+
+def needed(deck_dir, task, chapter=None):
+    """AI の作業を起こす前に、対象があるかを機械で決める。(要るか, 理由)。条件を持たない作業は、要るとする。"""
+    d = Deck(deck_dir)
+    if task == "compare-restored-points":
+        rows, _, _ = run(deck_dir, cid="K05-16")
+        if any(row["verdict"] == "fail" for row in rows):
+            return True, "機械の絞り込み(K05-16)が不合格である。先に直す"
+        left = [row for row in rows if str(row.get("item") or "").endswith("検査セッションが比べる")]
+        return (bool(left), f"機械が一致と言えなかった組が{len(left)}組ある" if left else "全ての組を、機械が一致とした")
+    if task in ("inspect-chapter-images", "inspect-final-images"):
+        specs = d.slide_specs(chapter)
+        image = [s.get("id") for _, s in specs
+                 if d.pattern_defs.get((s.get("body") or {}).get("type"), {}).get("group") == "画像"]
+        where = f"章 {chapter} に" if chapter else "資料に"
+        return (bool(image), f"画像の型のスライドがある: {'、'.join(map(str, image))}" if image else f"{where}画像の型のスライドがない")
+    if task == "decide-exploration-limits":
+        open_ = [q["id"] for q in d.leaves() if q.get("priority") == "high" and q.get("result") not in ("answered", "disputed")]
+        return (bool(open_), f"answered にならなかった重要な問いがある: {'、'.join(open_)}" if open_ else "重要な問いは全て answered か disputed である")
+    return True, "この作業には、省く条件を定めていない"
+
+
+SKIPPABLE = ("compare-restored-points", "inspect-chapter-images", "inspect-final-images", "decide-exploration-limits")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="機械の検査。台帳のIDごとに、成果物を検査する。")
     ap.add_argument("deck", nargs="?", help="資料のディレクトリ")
@@ -3925,6 +4038,7 @@ def main(argv=None):
     ap.add_argument("--allow-uncommitted", action="store_true", help="コミットしていない変更があっても記録を書く。commit は null になる")
     ap.add_argument("--coverage", action="store_true", help="台帳の機械の検査の、実装の状況を出す")
     ap.add_argument("--records", action="store_true", help="検査の記録と実行の記録の書式を確かめる")
+    ap.add_argument("--needed", metavar="作業のid", help="AI の作業を起こす前に、対象があるかを出す。要るなら終了コード 0、省けるなら 3")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("-v", "--verbose", action="store_true", help="合格の行も出す")
     args = ap.parse_args(argv)
@@ -3942,6 +4056,10 @@ def main(argv=None):
         ap.error("資料のディレクトリがない")
     if not Path(args.deck).is_dir():
         ap.error(f"{args.deck} はディレクトリでない")
+    if args.needed:
+        ok, why = needed(args.deck, args.needed, args.chapter)
+        print(f"{args.needed}: {'要る' if ok else '省く'}。{why}")
+        return 0 if ok else 3
     if args.records:
         errors = check_records(args.deck)
         if args.json:

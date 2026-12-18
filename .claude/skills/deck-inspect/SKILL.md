@@ -75,16 +75,15 @@ description: スライド資料の検査セッションが、成果物を検査�
 | 16 | `restore-point-from-proof` | 立証の設計だけから要点を書く | 5 | [tasks/restore-point-from-proof.md](tasks/restore-point-from-proof.md) |
 | 17 | `compare-restored-points` | 復元した要点を元の要点と比べる | 5 | [tasks/compare-restored-points.md](tasks/compare-restored-points.md) |
 | 18 | `read-relations-from-sample` | 見本の画像だけから関係を読み取る | 6 | [tasks/read-relations-from-sample.md](tasks/read-relations-from-sample.md) |
-| 19 | `compare-sample-relations` | 見本から読み取った関係を型の定義と比べる | 6 | [tasks/compare-sample-relations.md](tasks/compare-sample-relations.md) |
-| 20 | `inspect-samples` | 型の見本を検査する | 6 | [tasks/inspect-samples.md](tasks/inspect-samples.md) |
-| 21 | `compare-handover` | PMの説明を設計の成果物と比べる | 7 | [tasks/compare-handover.md](tasks/compare-handover.md) |
-| 22 | `inspect-chapter` | 章のスライド仕様を検査する | 7 | [tasks/inspect-chapter.md](tasks/inspect-chapter.md) |
-| 23 | `inspect-unsupported-sentences` | 裏付けのない文がないかを検査する | 7 | [tasks/inspect-unsupported-sentences.md](tasks/inspect-unsupported-sentences.md) |
-| 24 | `read-back-slides` | スライドの文だけを読んで意味を書き直す | 7 | [tasks/read-back-slides.md](tasks/read-back-slides.md) |
-| 25 | `compare-read-back` | 書き直した意味をスライドが使う事実と比べる | 7 | [tasks/compare-read-back.md](tasks/compare-read-back.md) |
-| 26 | `inspect-chapter-images` | 描いた結果の画像を検査する | 7 | [tasks/inspect-chapter-images.md](tasks/inspect-chapter-images.md) |
-| 27 | `inspect-summary-evidence` | 要約に添えた根拠を検査する | 8 | [tasks/inspect-summary-evidence.md](tasks/inspect-summary-evidence.md) |
-| 28 | `inspect-final-images` | 最終の出力の画像の写り込みを検査する | 9 | [tasks/inspect-final-images.md](tasks/inspect-final-images.md) |
+| 19 | `inspect-samples` | 型の見本を検査する | 6 | [tasks/inspect-samples.md](tasks/inspect-samples.md) |
+| 20 | `compare-handover` | PMの説明を設計の成果物と比べる | 7 | [tasks/compare-handover.md](tasks/compare-handover.md) |
+| 21 | `inspect-chapter` | 章のスライド仕様を検査する | 7 | [tasks/inspect-chapter.md](tasks/inspect-chapter.md) |
+| 22 | `inspect-unsupported-sentences` | 裏付けのない文がないかを検査する | 7 | [tasks/inspect-unsupported-sentences.md](tasks/inspect-unsupported-sentences.md) |
+| 23 | `read-back-slides` | スライドの文だけを読んで意味を書き直す | 7 | [tasks/read-back-slides.md](tasks/read-back-slides.md) |
+| 24 | `compare-read-back` | 書き直した意味をスライドが使う事実と比べる | 7 | [tasks/compare-read-back.md](tasks/compare-read-back.md) |
+| 25 | `inspect-chapter-images` | 描いた結果の画像を検査する | 7 | [tasks/inspect-chapter-images.md](tasks/inspect-chapter-images.md) |
+| 26 | `inspect-summary-evidence` | 要約に添えた根拠を検査する | 8 | [tasks/inspect-summary-evidence.md](tasks/inspect-summary-evidence.md) |
+| 27 | `inspect-final-images` | 最終の出力の画像の写り込みを検査する | 9 | [tasks/inspect-final-images.md](tasks/inspect-final-images.md) |
 
 ## 守ること(続き)
 
@@ -105,7 +104,7 @@ description: スライド資料の検査セッションが、成果物を検査�
 | 選択 | 内容 |
 |---|---|
 | 直し方を指示する | 具体的な直し方を示す |
-| 受け入れる | 指摘を残したまま進める。検査の記録に残し、工程9の検査の報告に載せる |
+| 受け入れる | 指摘を残したまま進める。検査の記録に残し、工程9の検査の報告に載せる。機械の検査の不合格を受け入れたときは、資料の表現規約の `accepted` に書く。書式は、この節の後に定める |
 | 上流に戻す | 原因が上流にあると判断し、上流の成果物を直す |
 | 例外を認める | 合格条件から外す。資料の表現規約の例外として、理由とともに記録する |
 

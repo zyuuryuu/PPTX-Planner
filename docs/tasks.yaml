@@ -168,7 +168,7 @@ skills:
     stages: [7, 8]
     description: スライド資料の読み手の役のセッションが、ビルドした実物を通読する手順。作業票の1行目がこの名前のときに使う。
 
-count: 123
+count: 124
 tasks:
 
 # ---- 工程0
@@ -525,6 +525,7 @@ tasks:
   stage: 1
   name: 探索の限界の扱いを決める
   notes:
+    - '起こす前に check.py --needed で確かめる。省くと出たら行わない'
     - '`answered` にならなかった問いが残って終えた場合だけ行う'
   role: user
   skill: null
@@ -1309,16 +1310,35 @@ tasks:
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
   checks: [K05-16]
+  next: [narrow-restored-points]
+
+- id: narrow-restored-points
+  stage: 5
+  name: 復元した要点のうち、機械で一致と言えない組を挙げる
+  notes:
+    - '挙げた組がなければ、compare-restored-points を省く'
+  role: machine
+  skill: null
+  command: 'python3 tools/check.py <資料のディレクトリ> --task narrow-restored-points --write'
+  inputs: [03-chapters.yaml, 04-storyline.yaml, terms.yaml, work/answers/restore-point-from-proof.yaml]
+  outputs: [checks/, status.yaml]
+  sections: []
+  references:
+    - 'checks.md#検査の実行'
+    - 'stages/05-proof.md#復元した要点との比較'
+  checks: [K05-16]
   next: [compare-restored-points]
 
 - id: compare-restored-points
   stage: 5
   name: 復元した要点を元の要点と比べる
   notes:
+    - '起こす前に check.py --needed で確かめる。省くと出たら行わない'
     - '独立に書いたセッション(restore-point-from-proof)とは別の検査セッションが行う'
+    - '機械(narrow-restored-points)が挙げた組だけを比べる。挙げた組がなければ行わない'
   role: inspector
   skill: deck-inspect
-  inputs: [03-chapters.yaml, 04-storyline.yaml, work/answers/restore-point-from-proof.yaml]
+  inputs: [03-chapters.yaml, 04-storyline.yaml, work/answers/restore-point-from-proof.yaml, checks/]
   outputs: [checks/]
   sections:
     - 'checks.md#検査セッションの手順'
@@ -1499,6 +1519,8 @@ tasks:
 - id: read-relations-from-sample
   stage: 6
   name: 見本の画像だけから関係を読み取る
+  notes:
+    - '答えは、見本ごとに relations(含意の語彙の識別子の並び)で書く。書式は stages/06-patterns.md の「形からの読み取りとの比較」による'
   role: inspector
   skill: deck-inspect
   inputs: ['build/#見本の画像']
@@ -1521,24 +1543,17 @@ tasks:
   stage: 6
   name: 見本から読み取った関係を型の定義と比べる
   notes:
-    - '独立に書いたセッション(read-relations-from-sample)とは別の検査セッションが行う。型の定義のファイル名は未決定である'
-  role: inspector
-  skill: deck-inspect
-  inputs: [「型の定義」, 06-patterns.yaml, work/answers/read-relations-from-sample.yaml]
-  outputs: [checks/]
+    - '機械が、答えの relations と型の implies の集合の差を取る'
+  role: machine
+  skill: null
+  command: 'python3 tools/check.py <資料のディレクトリ> --task compare-sample-relations --write'
+  inputs: [「型の定義」, 06-samples/, work/answers/read-relations-from-sample.yaml]
+  outputs: [checks/, status.yaml]
   sections:
-    - 'checks.md#検査セッションの手順'
-    - 'checks.md#比べる'
     - 'stages/06-patterns.md#形からの読み取りとの比較'
   references:
-    - 'organization.md#セッションの分離'
-    - 'rework.md#原則'
-    - 'rework.md#不合格のときの手順'
-    - 'rework.md#記録'
-    - 'rework.md#検査と記録を守る'
+    - 'checks.md#検査の実行'
     - 'visual-grammar.md#含意の語彙'
-    - 'visual-grammar.md#形からの読み取り'
-    - 'patterns.md#定義の項目'
   checks: [K06-12]
   next: [approve-samples, approve-terms]
 
@@ -1900,6 +1915,7 @@ tasks:
   stage: 7
   name: 描いた結果の画像を検査する
   notes:
+    - '起こす前に check.py --needed で確かめる。省くと出たら行わない'
     - '画像の型のスライドがある章だけで行う'
   role: inspector
   skill: deck-inspect
@@ -2388,6 +2404,7 @@ tasks:
   stage: 9
   name: 最終の出力の画像の写り込みを検査する
   notes:
+    - '起こす前に check.py --needed で確かめる。省くと出たら行わない'
     - '画像を使う資料だけで行う'
   role: inspector
   skill: deck-inspect

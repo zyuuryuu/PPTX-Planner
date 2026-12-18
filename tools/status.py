@@ -140,6 +140,25 @@ def carriers(deck, sid):
     return out
 
 
+def accepted_failures(root):
+    """資料の表現規約(style.yaml)の accepted: 受け入れた不合格。(検査のID, 成果物, 対象) の集合。対象が null なら、その成果物の全ての対象。"""
+    path = Path(root) / C.STYLE
+    try:
+        doc = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    except yaml.YAMLError:
+        return set()
+    out = set()
+    for a in C.dicts((doc or {}).get("accepted")):
+        if a.get("check") and a.get("artifact") and a.get("reason"):
+            out.add((a["check"], a["artifact"], a.get("item")))
+    return out
+
+
+def is_accepted(accepted, row, target):
+    cid, item = row.get("check"), row.get("item")
+    return (cid, target, item) in accepted or (cid, target, None) in accepted
+
+
 def record_check(root, only=None, strict=False):
     """検査の記録から、状態の記録を更新する。出した知らせの行の一覧を返す。"""
     root = Path(root)
@@ -161,12 +180,16 @@ def record_check(root, only=None, strict=False):
         only = {o if o.startswith("checks/") else f"checks/{o}" for o in only}
         wanted = {t for t, recs in by.items() if any(n in only for n, _ in recs)}
     status = load_status(root)
+    accepted = accepted_failures(root)
     record_check.failed = False
     for target in sorted(wanted):
         recs = by[target]
-        failing = sorted({row["check"] for _, doc in recs for row in C.dicts(doc.get("results"))
-                          if row.get("verdict") == "fail" and not C.is_warning(row.get("check"))
-                          and concerns(row.get("check"), target)})
+        fails = [row for _, doc in recs for row in C.dicts(doc.get("results"))
+                 if row.get("verdict") == "fail" and not C.is_warning(row.get("check")) and concerns(row.get("check"), target)]
+        failing = sorted({row["check"] for row in fails if not is_accepted(accepted, row, target)})
+        taken = sorted({row["check"] for row in fails if is_accepted(accepted, row, target)})
+        if taken:
+            lines.append(f"{target}: 受け入れた不合格として扱う({'、'.join(taken)})。資料の表現規約の accepted による")
         commits = [doc.get("commit") for _, doc in recs]
         newest = max(recs, key=lambda r: (root / r[0]).stat().st_mtime)[1].get("commit")
         same = all(unchanged_between(root, c, newest, target) for c in commits)

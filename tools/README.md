@@ -28,6 +28,7 @@ python3 tools/check.py <資料のディレクトリ> --id K04-03        検査1�
 python3 tools/check.py <資料のディレクトリ>                    工程0から8の全て
 python3 tools/check.py --coverage                             台帳の機械の検査の、実装の状況
 python3 tools/check.py --records <資料のディレクトリ>           検査の記録と実行の記録の書式の確かめ
+python3 tools/check.py <資料のディレクトリ> --needed <作業のid> AI の作業を起こす前に、対象があるか(省けるなら終了コード 3)
 ```
 
 | 指定 | 内容 |
