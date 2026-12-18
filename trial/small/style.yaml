@@ -72,6 +72,12 @@ rules:
     check: inspection
     issue: null
     exceptions: []
+  - id: P009
+    rule: 要点の限定(qualifiers)を、語を並べた形で本編のスライドに載せない。限定は、本文の文の中で述べる
+    reason: 依頼者が、章扉の下の限定の文字は単語の並びで読めないとし、本編に出さないよう求めた(requests/A3-1.md、decisions.md の D018)
+    check: inspection
+    issue: null
+    exceptions: []
 
 # 覚え書き: この資料は、数字と括弧の誤った書き方を「直す前」の例として載せる。
 # 例の文は全て架空で、スライド仕様の verbatim に印を付ける(docs/stages/07-slide-spec.md の「引用と例文」)。
@@ -98,3 +104,15 @@ accepted:
     reason: 独立の答えでは社内の取り決めが中心にない。設計は受け入れ(D013)、主張 C2 の2つ目の反論と答えで依頼者に示し、依頼者が承認した(requests/A2-3.md)
     by: user
     decision: D013
+  - check: K03-19
+    artifact: 03-chapters.yaml
+    item: ch4
+    reason: 第4章(誤りやすい点)は、抜いても結論の文が成り立つため除去の検査を通らない。依頼者が、第4章を残す案(Q3-1 のア)を承認した(requests/A3-1.md)
+    by: user
+    decision: D018
+  - check: K03-20
+    artifact: 03-chapters.yaml
+    item: 章の分け方
+    reason: 章を手順、決まり、誤りやすい点で分け、手順を先に置く章立てを、依頼者がこのまま進める案(Q3-1 のア)として承認した(requests/A3-1.md)。検査セッションの指摘(手順の章と決まりの章が同じ水準でない)は残る
+    by: user
+    decision: D018
