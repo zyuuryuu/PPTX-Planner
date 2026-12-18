@@ -2407,7 +2407,11 @@ def main(argv=None, level=None):
     ap.add_argument('--out', help='出力先。既定は <資料のディレクトリ>/build(確認用の資料と見本は、その下の toc、skeleton、placeholder、samples)')
     ap.add_argument('--show-ids', action='store_true', help='deck.html の見出しに、スライドのIDと診断の件数を出す(作業用。スライドの中には出さない)')
     ap.add_argument('--patterns', action='store_true', help='描ける型の一覧を出して終わる')
+    ap.add_argument('--overlay', metavar='結果の置き場',
+                    help='入力を限る作業の結果(restricted/<作業のid>/results)を資料の一時の写しに重ねて描く。出力先の既定は、結果の置き場と並ぶ build')
     a = ap.parse_args(argv)
+    if a.overlay:
+        return main_overlay(a, argv if argv is not None else sys.argv[1:])
     if a.patterns:
         print('\n'.join(sorted(RENDERERS)))
         return 0
@@ -2526,6 +2530,37 @@ def main(argv=None, level=None):
     if a.pdf:
         print(out / 'deck.pdf')
     return 1 if summary['error'] else 0
+
+
+
+def main_overlay(a, argv):
+    """--overlay: 結果を重ねた一時の写しを描く。資料のディレクトリには書かない。docs/organization.md の「執筆の確かめ」。"""
+    import overlay
+    if not a.deck:
+        sys.exit('資料のディレクトリが要る')
+    tmp, use, _ = overlay.make(a.deck, a.overlay)
+    out = Path(a.out).resolve() if a.out else Path(a.overlay).resolve().parent / 'build'
+    if not a.out and a.samples:
+        out = out / 'samples'
+    elif not a.out and a.level != 'full':
+        out = out / a.level
+    rest, skip = [], False
+    for x in argv:
+        if skip:
+            skip = False
+            continue
+        if x in ('--overlay', '--out'):
+            skip = True
+            continue
+        if x.startswith(('--overlay=', '--out=')):
+            continue
+        rest.append(x)
+    rest = [str(tmp) if x == a.deck else x for x in rest]
+    print(f'重ねたファイル: {"、".join(use)}。出力先: {out}', file=sys.stderr)
+    try:
+        return main(rest + ['--out', str(out)])
+    finally:
+        overlay.remove(tmp)
 
 
 if __name__ == '__main__':
