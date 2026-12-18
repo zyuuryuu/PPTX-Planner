@@ -2492,6 +2492,115 @@ def kx_24(d, r):
         R.judge(not bad, pid, f"{short(p.get('what'), 40)}、due: {due}、fulfilled_by: {targets}", "。".join(bad))
 
 
+def promise_live(items):
+    return [p for p in items if not p.get("withdrawn")]
+
+
+def promise_due_now(d, p):
+    """期限の工程に達した約束か。工程の指定がない検査(全体)では、達したとみなす。"""
+    now = getattr(d, "stage", None)
+    due = p.get("due")
+    return isinstance(due, int) and (now is None or due <= now)
+
+
+@check("KX-25")
+def kx_25(d, r):
+    """約束の言葉: said は、from の記録にある依頼者の言葉をそのまま写す。what を書き換えても、約束の範囲は said で残る。"""
+    R = r.of("KX-25", PROMISES)
+    items = promise_live(promises(d))
+    if not items:
+        return R.ok(None, "約束の一覧がないか、約束がない")
+    for p in items:
+        pid, said = p.get("id"), p.get("said")
+        if not isinstance(said, str) or not said.strip():
+            R.ng(pid, f"said: {said}", "依頼者の言葉(said)がない")
+            continue
+        files = [str(f) for f in as_list(p.get("from"))]
+        texts = []
+        for f in files:
+            path = d.root / f
+            if path.is_file():
+                texts.append(quote_norm(path.read_text(encoding="utf-8")))
+        found = any(quote_norm(said) in x for x in texts)
+        R.judge(found, pid, f"said: {short(said, 40)}、from: {files}",
+                "said が、from の記録に見つからない" if texts else f"from の記録がない: {'、'.join(files) or 'なし'}")
+
+
+def promise_target_text(d, tid):
+    """果たす先の文字。スライドはストーリーラインの題と要点、立証の設計、スライド仕様の全ての文字。事実と語彙表の語も読む。"""
+    parts = []
+    s = d.story_by_id.get(tid)
+    if s:
+        parts += [s.get("title"), story_point(d, s)[0]]
+        parts += list(strings_in(d.proof.get(tid) or {}))
+        if (d.root / SLIDES).is_dir():
+            for _, spec in d.slide_specs(chapter=None):
+                if spec.get("id") == tid:
+                    parts += list(strings_in(spec))
+    f = d.facts.get(tid)
+    if isinstance(f, dict):
+        parts += [f.get("statement"), f.get("quote")]
+    parts += [t.get("term") for t in d.terms if t.get("id") == tid]
+    sec = d.sections.get(tid) if isinstance(getattr(d, "sections", None), dict) else None
+    if sec:
+        parts += list(strings_in(sec[1] if isinstance(sec, tuple) else sec))
+    return quote_norm(" ".join(x for x in parts if isinstance(x, str)))
+
+
+@check("KX-26")
+def kx_26(d, r):
+    """約束の中身: 期限の工程で、look_for の語が、果たす先のどれかの文字にある。"""
+    R = r.of("KX-26", PROMISES)
+    items = promise_live(promises(d))
+    if not items:
+        return R.ok(None, "約束の一覧がないか、約束がない")
+    for p in items:
+        pid, words = p.get("id"), p.get("look_for")
+        if not isinstance(words, list):
+            R.ng(pid, f"look_for: {words}", "中身を確かめる語(look_for)がない")
+            continue
+        if not words:
+            R.judge(bool(text_of(p.get("look_for_none")).strip()), pid, f"look_for: []、look_for_none: {short(text_of(p.get('look_for_none')), 40)}",
+                    "look_for が空なのに、機械で確かめられない理由(look_for_none)がない")
+            continue
+        if not promise_due_now(d, p):
+            R.ok(pid, f"期限は工程{p.get('due')}。この工程では見ない")
+            continue
+        targets = [str(x) for x in as_list(p.get("fulfilled_by"))]
+        text = "".join(promise_target_text(d, x) for x in targets)
+        lost = [w for w in map(str, words) if quote_norm(w) not in text]
+        R.judge(not lost, pid, f"look_for: {words}、fulfilled_by: {targets}",
+                "果たす先に、約束の語がない: " + "、".join(lost))
+
+
+@check("KX-27")
+def kx_27(d, r):
+    """約束の位置: position(first、last)を持つ約束どうしがぶつからない。期限の工程で、果たす先のスライドが本編のその位置にある。"""
+    R = r.of("KX-27", PROMISES)
+    items = [p for p in promise_live(promises(d)) if p.get("position")]
+    if not items:
+        return R.ok(None, "位置を約束したものがない")
+    by_pos = {}
+    for p in items:
+        by_pos.setdefault(str(p.get("position")), []).append(p.get("id"))
+    chapters = [c.get("id") for c in d.chapters]
+    main = [s.get("id") for s in d.story if s.get("chapter") in chapters]
+    for p in items:
+        pid, pos = p.get("id"), str(p.get("position"))
+        bad = []
+        if pos not in ("first", "last"):
+            bad.append(f"position が first、last のどちらでもない: {pos}")
+        clash = [x for x in by_pos.get(pos, []) if x != pid]
+        if clash:
+            bad.append(f"同じ位置({pos})を約束したものがある: {'、'.join(map(str, clash))}")
+        if not bad and promise_due_now(d, p) and main:
+            at = main[0] if pos == "first" else main[-1]
+            slides = [x for x in as_list(p.get("fulfilled_by")) if x in d.story_by_id]
+            if slides and at not in slides:
+                bad.append(f"本編の{'最初' if pos == 'first' else '最後'}のスライドは {at} で、果たす先 {'、'.join(slides)} でない")
+        R.judge(not bad, pid, f"position: {pos}、fulfilled_by: {as_list(p.get('fulfilled_by'))}", "。".join(bad))
+
+
 # ---------------------------------------------------------------- 分類の照合(docs/terms.md の「分類」)
 # 語彙表の excludes(互いに排他の分類)と members(分類が列挙する要素)、素材台帳の事実の class を使う。
 
