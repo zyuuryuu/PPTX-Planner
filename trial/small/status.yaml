@@ -16,9 +16,10 @@ artifacts:
     checks:
     - checks/check-plan-machine--all--1.yaml
   01-plan.yaml:
-    state: checked
-    commit: f8adf2b
+    state: draft
+    commit: b0300d7
     rounds: 1
     checks:
     - checks/check-plan-machine--all--1.yaml
+    - checks/inspect-plan--all--1.yaml
 slides: {}
