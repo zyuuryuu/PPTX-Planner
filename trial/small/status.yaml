@@ -55,29 +55,29 @@ artifacts:
     approved_on: '2026-12-18'
   03-chapters.yaml:
     state: draft
-    commit: be3da0e
+    commit: 0f614a5
     rounds: 4
     checks:
     - checks/check-chapters-machine--all--4.yaml
-    - checks/check-storyline-machine--all--1.yaml
+    - checks/check-storyline-machine--all--2.yaml
     - checks/inspect-chapters--all--3.yaml
   04-chapter-states.yaml:
     state: checked
-    commit: be3da0e
-    rounds: 1
+    commit: null
+    rounds: 2
     checks:
-    - checks/check-storyline-machine--all--1.yaml
+    - checks/check-storyline-machine--all--2.yaml
   04-scenarios.yaml:
     state: checked
-    commit: be3da0e
-    rounds: 1
+    commit: null
+    rounds: 2
     checks:
-    - checks/check-storyline-machine--all--1.yaml
+    - checks/check-storyline-machine--all--2.yaml
   04-storyline.yaml:
     state: draft
     commit: be3da0e
-    rounds: 1
+    rounds: 2
     checks:
-    - checks/check-storyline-machine--all--1.yaml
+    - checks/check-storyline-machine--all--2.yaml
     - checks/inspect-storyline--all--1.yaml
 slides: {}
