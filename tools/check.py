@@ -2525,11 +2525,17 @@ def fact_classes(d, fid):
 
 
 def class_clash(d, idx, text, fids):
-    """見出しの文が名指す分類と、事実の分類が排他になる組。「F008 は 選べる点(見出しは 決まり)」の形の一覧。"""
+    """見出しの文が名指す分類と、事実の分類が排他になる組。「F008 は 選べる点(見出しは 決まり)」の形の一覧。
+    見出しが分類を名指すのに、class の項目を持たない事実も挙げる。"""
     by, ex, _ = idx
     heads = classes_named(text, by, ex)
     out = []
     for f in fids:
+        fact = d.facts.get(f)
+        if heads and isinstance(fact, dict) and "class" not in fact:
+            # 分類を書き漏らした事実は照合から漏れる。分類に入らない事実は class: [] と書く(terms.md の「分類」)
+            out.append(f"{f} に class がない(見出しは「{'」「'.join(by[h] for h in sorted(heads))}」。分類に入らないなら class: [] と書く)")
+            continue
         for c in sorted(fact_classes(d, f)):
             hit = sorted(h for h in heads if c in ex.get(h, set()))
             if hit:
