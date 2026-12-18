@@ -1463,7 +1463,7 @@ checks:
 - id: K07-44
   stage: 7
   group: "資料の中の言及"
-  target: "スライド仕様: 題、要点、説明、ノート、中身の文(`verbatim` を除く)"
+  target: "スライド仕様: 題、要点、説明、中身の文(ノートと `verbatim` を除く)"
   check: "別の章やスライドを、位置(「次の章」「前のスライド」「後述」など)で指していない。スライドのIDで指す"
   judge: machine
   defined_in: stages/07-slide-spec.md#資料の中の言及

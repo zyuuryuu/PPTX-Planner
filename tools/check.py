@@ -2328,7 +2328,8 @@ def k07_mentions(d, r):
     # K07-44 位置で指す言及
     for name, s, _ in order:
         R = r.of("K07-44", name)
-        hits = [f"{p}: {m.group(0)}" for p, v in spec_strings(s) for m in RELATIVE_RE.finditer(strip_refs(v))]
+        hits = [f"{p}: {m.group(0)}" for p, v in spec_strings(s) if p != "notes"    # ノートは話し手の合図(「次のスライドで」)に使うため見ない
+                for m in RELATIVE_RE.finditer(strip_refs(v))]
         R.judge(not hits, s.get("id"), "、".join(hits) or "位置で指す言及なし",
                 "別の章やスライドを、位置(「次の章」「前のスライド」など)で指している。スライドのID({ch3-s1})で指す: " + "、".join(hits))
     # K07-45 定義した略語を、後で使っているか
