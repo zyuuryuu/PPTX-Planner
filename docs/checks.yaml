@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 251
+count: 252
 checks:
 
 # ---- 工程0
@@ -1883,3 +1883,11 @@ checks:
   check: "1文の中で、逆接の接続助詞「が」を2回以上使っていない"
   judge: machine
   defined_in: writing.md#公用文作成の考え方
+
+- id: KX-23
+  stage: [2, 3, 4, 7]
+  group: "文の機械の検査"
+  target: "読み手に見せる文"
+  check: "資料の表現規約の規則の `forbid` にある語句を含まない。規則の `exceptions` にあるスライドは除く"
+  judge: machine
+  defined_in: style-rules.md#規約の構成
