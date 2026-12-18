@@ -1,0 +1,192 @@
+# checks/inspect-proof--all--1.yaml
+task: inspect-proof
+target: 05-proof.yaml
+commit: 0867717
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K05-05
+  item: ch1-s1
+  verdict: pass
+  quote: 'real: false、base: none。実在の仕組み、画面、組織を写す図はなく、考え方の記述と架空の例文だけを見せる'
+- check: K05-05
+  item: ch2-s1
+  verdict: pass
+  quote: 'real: false、base: none。実在の仕組み、画面、組織を写す図はなく、考え方の記述と架空の例文だけを見せる'
+- check: K05-05
+  item: ch2-s2
+  verdict: pass
+  quote: 'real: false、base: none。実在の仕組み、画面、組織を写す図はなく、考え方の記述と架空の例文だけを見せる'
+- check: K05-05
+  item: ch3-1-s1
+  verdict: pass
+  quote: 'real: false、base: none。実在の仕組み、画面、組織を写す図はなく、考え方の記述と架空の例文だけを見せる'
+- check: K05-05
+  item: ch3-2-s1
+  verdict: pass
+  quote: 'real: false、base: none。実在の仕組み、画面、組織を写す図はなく、考え方の記述と架空の例文だけを見せる'
+- check: K05-05
+  item: ch3-2-s2
+  verdict: pass
+  quote: 'real: false、base: none。実在の仕組み、画面、組織を写す図はなく、考え方の記述と架空の例文だけを見せる'
+- check: K05-05
+  item: ch3-2-s3
+  verdict: pass
+  quote: 'real: false、base: none。実在の仕組み、画面、組織を写す図はなく、考え方の記述と架空の例文だけを見せる'
+- check: K05-05
+  item: ch3-2-s4
+  verdict: pass
+  quote: 'real: false、base: none。実在の仕組み、画面、組織を写す図はなく、考え方の記述と架空の例文だけを見せる'
+- check: K05-05
+  item: ch4-1-s1
+  verdict: pass
+  quote: 'real: false、base: none。実在の仕組み、画面、組織を写す図はなく、考え方の記述と架空の例文だけを見せる'
+- check: K05-05
+  item: ch4-1-s2
+  verdict: pass
+  quote: 'real: false、base: none。実在の仕組み、画面、組織を写す図はなく、考え方の記述と架空の例文だけを見せる'
+- check: K05-05
+  item: ap-s1
+  verdict: pass
+  quote: 'real: false、base: none。実在の仕組み、画面、組織を写す図はなく、考え方の記述と架空の例文だけを見せる'
+- check: K05-12
+  item: ch1-s1
+  verdict: pass
+  quote: 'holds: [hierarchical, distinct-kinds]。show「書き方を、考え方の決まりと、社内の書き方の2点に分けて並べる」。下位の2つは「身に付ける書き方」の一部で、種類が違う'
+- check: K05-12
+  item: ch2-s1
+  verdict: pass
+  quote: 'holds: [partition, distinct-kinds]。axis「考え方が一つに定めているか(決まりか、任された点か)」。データや金額は決まり、それ以外の全角と半角は任された点で、重ならず漏れもない'
+- check: K05-12
+  item: ch3-2-s1
+  verdict: pass
+  quote: 'holds: [opposed, ordered, comparable]。直す前と直した後の同じ1文を左右に置く。入れ替えると意味が変わり、同じ観点で比べられる'
+- check: K05-12
+  item: ch3-2-s2
+  verdict: pass
+  quote: 'holds: [opposed, ordered, comparable]。直す前と直した後の同じ1文を左右に置く。入れ替えると意味が変わり、同じ観点で比べられる'
+- check: K05-12
+  item: ch3-2-s3
+  verdict: pass
+  quote: 'holds: [opposed, ordered, comparable]。直す前と直した後の同じ1文を左右に置く。入れ替えると意味が変わり、同じ観点で比べられる'
+- check: K05-12
+  item: ch3-2-s4
+  verdict: pass
+  quote: 'holds: [opposed, ordered, comparable]。直す前と直した後の同じ1文を左右に置く。入れ替えると意味が変わり、同じ観点で比べられる'
+- check: K05-12
+  item: ap-s1
+  verdict: pass
+  quote: 'holds: [causal, ordered]。「考え方が全角と半角に定めを置かず統一だけを求める」から「知っていても文書ごとに分かれうる」へ。前がなければ後は起きない'
+- check: K05-13
+  item: ch1-s1
+  verdict: pass
+  quote: 要点「考え方の決まりと、…社内の書き方で書くことができる」を2つに分ける。structure と合う
+- check: K05-13
+  item: ch2-s1
+  verdict: pass
+  quote: 要点「大半が定まり、データや金額を除く全角と半角は書き手に任される」を2つに分ける。structure と合う
+- check: K05-13
+  item: ch2-s2
+  verdict: pass
+  quote: 要点「文書の中でそろえることだけが求められる」。全ての点が同じ扱いで、relation_reason が他の種類に当てはまらない理由を述べている
+- check: K05-13
+  item: ch3-1-s1
+  verdict: pass
+  quote: 要点「数字の言葉の意味は考え方に説明がない」。言葉ごとに同じことを述べる list と合う。relation_reason あり
+- check: K05-13
+  item: ch3-2-s1
+  verdict: pass
+  quote: point「数える語は…社内では「三つ」と書く」。直す前後の対比と合う
+- check: K05-13
+  item: ch3-2-s2
+  verdict: pass
+  quote: point「概数は…「数十人」と漢数字で書く」。直す前後の対比と合う
+- check: K05-13
+  item: ch3-2-s3
+  verdict: pass
+  quote: point「数字は…社内では半角にそろえる」。直す前後の対比と合う
+- check: K05-13
+  item: ch3-2-s4
+  verdict: pass
+  quote: point「括弧の中で文が終わるときは…句点を打つ」。直す前後の対比と合う
+- check: K05-13
+  item: ch4-1-s1
+  verdict: pass
+  quote: point「次に書く通知や報告から、この書き方で数字と括弧を書く」。1つの行動を1文で述べる statement と合う
+- check: K05-13
+  item: ch4-1-s2
+  verdict: pass
+  quote: 要点「迷ったら考え方の目次と索引を引く」。引く先の参照用の並びで list と合う。relation_reason あり
+- check: K05-13
+  item: ap-s1
+  verdict: pass
+  quote: point「知っていても文書ごとに分かれうるため、…社内の書き方で一つにする」。理由と結果の関係で causality と合う
+- check: K05-14
+  item: ch1-s1
+  verdict: pass
+  quote: show「下に資料の前提として、…三つの点…ほかの点は分からないことを添える」。節の要点の限定(PM-04)で、落とすと要点が強くなるため、focus の周りに必要な要素
+- check: K05-14
+  item: ch2-s1
+  verdict: pass
+  quote: show の決まり5件は、focus「任された点が…1つだけであること」を示す対照として必要
+- check: K05-14
+  item: ch3-2-s1
+  verdict: pass
+  quote: show「考え方の記述…と、社内では「三つ」と書くことを添える」。focus「広報等で数を数える場合も含め」に関わる
+- check: K05-14
+  item: ch3-2-s2
+  verdict: pass
+  quote: show「算用数字で統一したい場合は「20人余り」「40～50人」…の記述を添える」。要点の限定で、focus に関わる
+- check: K05-14
+  item: ch3-2-s3
+  verdict: pass
+  quote: show「全角と半角を書き手に任せ…混ぜると…不ぞろい…情報処理で数値として扱われない場合」。focus の理由と限定
+- check: K05-14
+  item: ch3-2-s4
+  verdict: pass
+  quote: show「括弧の中で文が終わる場合は…句点を打つ。一般の社会生活では省略することが多い…」。focus と要点の限定に関わる
+- check: K05-14
+  item: ch4-1-s1
+  verdict: pass
+  quote: show は締めの1文だけ
+- check: K05-14
+  item: ch4-1-s2
+  verdict: pass
+  quote: show「本編で扱わなかった数字と括弧の決まり…を、頁とともに短く添える」。PM-05 と PM-09 を果たす要素で、迷ったときに引く先として関わる
+- check: K05-14
+  item: ch2-s2
+  verdict: fail
+  quote: show「括弧の中の句点の省略、…各行に「文書の中でそろえる」と書く」、focus「どの点にも、書き方の定めがなく「文書の中でそろえる」だけが書かれていること」
+  reason: 括弧の中の句点の省略の行は、focus に反する。F013 は「括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ」と定め、F017 は省略を限定つきとする。ch3-2-s4 は同じ点を定めのある点として述べ、storyline の not_copied も句点を ch3-2-s4 に渡している。また「『』と閉じの丸括弧だけの使い方」の行も、F012 は「文書内でそろえる」と述べていない
+- check: K05-14
+  item: ch3-1-s1
+  verdict: fail
+  quote: show「考え方が説明している語の例として、括弧の名称が一例であることと「ローマ字」の説明を脚注に添える」
+  reason: focus は「数字の言葉の行は、考え方の説明の欄が全て「説明なし」であること」。括弧の名称が一例であること(F025、F026)は focus に関係しない。storyline の not_copied も、F025 は括弧の名称の限定で要点は括弧の名称を述べないため関わらないとしている
+- check: K05-14
+  item: ap-s1
+  verdict: fail
+  quote: show「…表にないほかの点は社内では決めないことを示す」、focus「知っていても文書ごとに分かれうることが、社内の書き方で一つにする理由であること」
+  reason: 「表にないほかの点は社内では決めない」(F066)は focus に関係しない。storyline の not_copied は、要点がほかの任された点を述べないため関わらないとし、一覧 ch4-1-s2 で写すとしている
+- check: K05-15
+  item: ch1-s1
+  verdict: pass
+  quote: axis「書き方の出どころ(考え方か、社内か)」。2つの群は軸から決まり、どの項目も1つの群にだけ入る
+- check: K05-15
+  item: ch2-s1
+  verdict: pass
+  quote: axis「考え方が一つに定めているか(決まりか、任された点か)」。2群で、データや金額とそれ以外の全角と半角は条件で分かれ、重ならない
+- check: K05-15
+  item: ch2-s2
+  verdict: fail
+  quote: axis「対象の符号の種類(括弧か、項目の番号と符号か)」、show「括弧(『』と閉じの丸括弧だけの使い方、括弧の中の句点の省略、【】、ほかの括弧の類)」
+  reason: 括弧の欄の項目が同じ水準でない。『』や【】は括弧の種類で、「括弧の中の句点の省略」は括弧の中の句点の扱いであり、軸「符号の種類」に入らない
+- check: K05-15
+  item: ch3-1-s1
+  verdict: pass
+  quote: axis「数字の言葉の種類」。算用数字と漢数字、概数、全角と半角の3行は、どれも要点が挙げた数字の言葉で、行の間で入る群はない
+- check: K05-15
+  item: ch4-1-s2
+  verdict: fail
+  quote: axis「引く語の種類(数字か、括弧と符号か)」、show「迷ったときに引く語(数字の使い方、符号の使い方、概数、算用数字、全角、半角、括弧、括弧と句点の関係、括弧内の句点、箇条書)」
+  reason: 項目が同じ水準でない。「数字の使い方」「符号の使い方」は、概数、全角、半角、括弧などを含む上位の見出しである。「括弧と句点の関係」と「括弧内の句点」は重なり、2群のどちらに入るかを軸から決められない項目がある
