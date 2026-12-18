@@ -1,11 +1,12 @@
 # 資料の型の定義(docs/patterns.md の「定義の項目」)。工程6(map-patterns)で、この資料で使う型だけを置いた(decisions.md の D022)。
 # implies は docs/patterns.md の「付属する型の候補」の表の通り。expresses は、付属する表にない項目のため、
 # docs/visual-grammar.md の手がかりの表から、この資料で選んだ。収容量は tools/patterns-data.md の値を写した(値は道具が測ったもの)。
+# 検査 compare-sample-relations の2回目(K06-12、形からの読み取り)を受けて、tree、before-after、statement の implies を直した(decisions.md の D025)。
 - id: tree
   relations: [structure]
   base: none
   expresses: [hierarchical, partition, grouped, distinct-kinds]
-  implies: [hierarchical]
+  implies: [hierarchical, partition, grouped, distinct-kinds]   # 根から枝に分かれる形は、分割、仲間、種類の違いも伝える(D025)
   data: {root: 根の名前, children: [{name: 子の名前, children: [葉の名前]}]}
   point_position: below-title
   capacity: {leaves: 6, name_chars: 20, depth: 3}
@@ -25,7 +26,7 @@
   relations: [contrast-before-after]
   base: none
   expresses: [opposed, ordered, comparable]
-  implies: [opposed, ordered]
+  implies: [opposed, ordered, comparable]   # 左右に対称に置く形は comparable も強く伝える(D025)
   data: {before: {label: 前の名前, text: 前の文}, after: {label: 後の名前, text: 後の文}}
   point_position: below-title
   capacity: {label_chars: 40, text_chars: 98}
@@ -35,7 +36,7 @@
   relations: [statement]
   base: none
   expresses: [emphasized]
-  implies: [emphasized]
+  implies: []   # 項目が1つで、項目の間の関係を伝えない。emphasized は項目の間の関係でない(K06-03、D025)
   data: {text: 言い切る文}
   point_position: body
   capacity: {point_chars: 68}

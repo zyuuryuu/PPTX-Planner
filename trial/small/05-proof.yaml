@@ -13,7 +13,7 @@
   axis: 書き方の出どころ(考え方か、社内か)
   base: none
   real: false
-  holds: [hierarchical, distinct-kinds]
+  holds: [hierarchical, distinct-kinds, partition, grouped]   # partition、grouped は工程6で足した(decisions.md の D025)
 - id: ch2-s1
   relation: structure
   show: >-
@@ -24,7 +24,7 @@
   axis: 考え方が一つに定めているか(決まりか、任された点か)
   base: none
   real: false
-  holds: [partition, hierarchical, distinct-kinds]   # hierarchical は工程6で足した(decisions.md の D022)
+  holds: [partition, hierarchical, distinct-kinds, grouped]   # hierarchical は工程6で足した(D022)。grouped も工程6で足した(D025)
 - id: ch2-s2
   relation: list
   relation_reason: >-
