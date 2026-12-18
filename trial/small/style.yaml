@@ -1,0 +1,66 @@
+# 資料の表現規約(数字と括弧の書き方の短い研修)
+# 工程0で、資料の型の定義の limits と、個人の表現規約を写して作った(docs/stages/00-brief.md の手順2)。
+deck_type: training          # 資料の定義 definitions/deck-type.yaml(付属する training を上書き。decisions.md の D001)
+delivery: oral
+
+# 資料の型の定義の limits を写す。付属する定義も資料の定義も limits は null であるため、写す値がない。
+# 主張の数、字数などの上限は、使う工程(工程2以降)に入る前に設計セッションが決めて書き足し、decisions.md に残す。
+limits: {}                   # 写す値がないため空にした(null は道具の書式の誤りになる)
+
+# 個人の表現規約を写す。個人の表現規約は「資料のディレクトリの外」に置くとされるが(docs/style-rules.md)、実体のファイルがない。
+# そのため、docs/style-rules.md が定める初期値(禁止と抑制、形についての禁止)を写した。
+# 辞書がある規則(docs/writing.md の表。tools/textlint/ の辞書)は mechanical、ないものは inspection とした。
+rules:
+  - id: P001
+    rule: 情報を足さない飾りの形容を書かない
+    reason: 読み手の注意を、情報のない語に使わせない
+    check: mechanical        # 辞書 tools/textlint/decoration.yml(KX-06)。辞書にない形容は検査セッションが見る
+    issue: null
+    exceptions: []
+  - id: P002
+    rule: 読み手が知っている前提を説明しない
+    reason: ブリーフの「読み手が既に知っていること」(先月の研修の内容)は、この資料で説明しない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P003
+    rule: 本題の前に前置きを書かない
+    reason: 15分の持ち時間を、情報のない文に使わない
+    check: mechanical        # 辞書 tools/textlint/openers.yml(KX-07)。辞書にない前置きは検査セッションが見る
+    issue: null
+    exceptions: []
+  - id: P004
+    rule: 資料自身の狙いや構成を語る文を書かない
+    reason: 構成は目次と章扉で示す。本文で繰り返さない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P005
+    rule: 依頼や検討の経緯を写した文を書かない
+    reason: 受講者に要るのは、書き方と見る箇所で、資料を作った過程ではない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P006
+    rule: 専門用語と略語は、補足なしに使わない
+    reason: 受講者は、建議の決まりを使いこなせる水準ではない(ブリーフの「型ごとの追加の項目」)
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P007
+    rule: 接続詞の代わりに矢印や記号を使わない
+    reason: 記号は、因果、順序、変換のどれを指すかが曖昧になる
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P008
+    rule: 意味を持たないアイコン、見た目のために揃えた項目の数、意味のない囲みを使わない
+    reason: 形は読み手に意味を伝える(docs/visual-grammar.md)
+    check: inspection
+    issue: null
+    exceptions: []
+
+# 覚え書き: この資料は、数字と括弧の誤った書き方を「直す前」の例として載せる。
+# 例の文は全て架空で、スライド仕様の verbatim に印を付ける(docs/stages/07-slide-spec.md の「引用と例文」)。
+# 表記の機械の検査(KX-16、KX-20)が例の文を拾う場合の扱いは、工程7に入る前に決める。
+terms: terms.yaml
