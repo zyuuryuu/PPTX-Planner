@@ -1,0 +1,20 @@
+# checks/compare-sample-relations--all--1.yaml
+task: compare-sample-relations
+target: work/answers/read-relations-from-sample.yaml
+commit: 8459a8a
+round: 1
+results:
+- check: K06-12
+  item: ch4-s1:plain-list
+  verdict: fail
+  quote: 'implies: []、読み取り: [''grouped'', ''equal-weight'', ''main-and-sub'']'
+  reason: '読み取りにだけある関係: equal-weight、grouped、main-and-sub'
+- check: K06-12
+  item: ch1-s1:statement
+  verdict: pass
+  quote: 'implies: [''emphasized'']、読み取り: [''emphasized'']'
+- check: K06-12
+  item: ch5-s1:tree
+  verdict: fail
+  quote: 'implies: [''hierarchical'', ''connected'', ''grouped'', ''equal-weight'']、読み取り: [''hierarchical'', ''connected'', ''grouped'', ''order…'
+  reason: '読み取りにだけある関係: ordered'
