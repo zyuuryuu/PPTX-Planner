@@ -1,0 +1,101 @@
+- id: ch4-1-s1
+  status: done
+  title: 次に書く通知や報告
+  point: 社員は、次に書く通知や報告から、この書き方で数字と括弧を書く
+  provenance: proposal
+  body:
+    type: statement
+    data: {}
+  sources: []
+- id: ch4-1-s2
+  status: done
+  title: 迷ったときに見る一覧
+  point_from: section
+  provenance: cited
+  body:
+    type: plain-list
+    data:
+      items:
+      - text: 目次の見出し
+        sub:
+        - 数字の使い方…15
+        - 符号の使い方…17
+      - text: 索引の語（「(3)」のように丸括弧で囲んだ数は建議の本文の頁、ほかは解説の頁）
+        sub:
+        - 概数…(3),15,16
+        - 算用数字…(3),15,16
+        - 全角…(3)(5),15,18,19
+        - 半角…(3)(5),15,18,19,20
+        - 括弧…(4),10,17,20,23,31
+        - 括弧と句点…(4),17
+        - 箇条書…(4)(8),17,18,30,32
+  text: 表にないほかの点は、一つの文書の中でそろえる
+  not_copied:
+  - qualifier: 目次の表記の原則の中の項目
+    reason: ストーリーラインの not_copied の通り。F040 の個別の場面に付いた限定で、この要点はその場面を述べないため関わらない
+  - qualifier: （１）句読点や括弧の使い方、（２）様々な符号の使い方の小見出しがある
+    reason: ストーリーラインの not_copied の通り
+  - qualifier: 索引は主要な語句だけを選び、全ての頁を掲げていない場合がある、( )内の数は建議の本文の頁、( )なしは解説の頁
+    reason: ストーリーラインの not_copied の通り。前半は節の限定として脚注に出る。後半の頁の数の読み方は、索引の語の行の見出しに書いた
+  - qualifier: 四桁以上
+    reason: F002 はノートで頁を示すためだけに使い、決まりの中身を述べないため関わらない
+  - qualifier: 兆・億・万の単位、千・百は別扱い
+    reason: F003 はノートで頁を示すためだけに使い、決まりの中身を述べないため関わらない
+  - qualifier: 横書きで算用数字を用いる場合
+    reason: F010 はノートで頁を示すためだけに使い、決まりの中身を述べないため関わらない
+  - qualifier: 引用部分、文以外、文が名詞で終わる場合
+    reason: F014 はノートで頁を示すためだけに使い、決まりの中身を述べないため関わらない
+  - qualifier: 文末に括弧がある場合、部分的な注釈
+    reason: F015 はノートで頁を示すためだけに使い、決まりの中身を述べないため関わらない
+  - qualifier: 二つ以上の文、又は文章全体の注釈
+    reason: F016 はノートで頁を示すためだけに使い、決まりの中身を述べないため関わらない
+  notes: 一覧の頁で引けるほかの決まりを口頭で補う。三桁ごとのコンマと、兆・億・万は漢字で書くことは解説の15頁。 「3か所」と書くことは解説の16頁。引用や文以外の括弧に句点を打たないことと、括弧と句点の位置は解説の17頁
+  sources:
+  - F040
+  - F041
+  - F042
+  - F043
+  - F044
+  - F045
+  - F046
+  - F047
+  - F048
+  - F049
+  - F002
+  - F003
+  - F010
+  - F014
+  - F015
+  - F016
+  verbatim:
+  - path: body.data.items[0].sub[0]
+    kind: quote
+    fact: F040
+  - path: body.data.items[0].sub[1]
+    kind: quote
+    fact: F041
+  - path: body.data.items[1].sub[0]
+    kind: quote
+    fact: F042
+  - path: body.data.items[1].sub[1]
+    kind: quote
+    fact: F043
+  - path: body.data.items[1].sub[2]
+    kind: quote
+    fact: F044
+  - path: body.data.items[1].sub[3]
+    kind: quote
+    fact: F045
+  - path: body.data.items[1].sub[4]
+    kind: quote
+    fact: F046
+  - path: body.data.items[1].sub[5]
+    kind: quote
+    fact: F047
+  - path: body.data.items[1].sub[6]
+    kind: quote
+    fact: F049
+  - path: body.data.items[1].text
+    kind: example
+  - path: notes
+    kind: example

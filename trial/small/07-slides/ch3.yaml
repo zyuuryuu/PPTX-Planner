@@ -1,0 +1,180 @@
+- id: ch3-1-s1
+  status: done
+  title: 数字の言葉の意味
+  point_from: section
+  provenance: cited
+  body:
+    type: plain-list
+    data:
+      items:
+      - text: 算用数字と漢数字
+        sub:
+        - 算用数字の「3つ」と、漢数字の「三つ」
+        - 考え方の説明…なし
+      - text: 概数
+        sub:
+        - 概数の「数十人」
+        - 考え方の説明…なし
+      - text: 全角と半角
+        sub:
+        - 半角の「12月」と、全角の「１２月」
+        - 考え方の説明…なし
+    highlight: items[0]
+  text: 考え方にある語の説明は「ローマ字」の説明であり、数字の語の説明ではない
+  sources:
+  - F027
+  verbatim:
+  - path: body.data.items[0].sub[0]
+    kind: example
+  - path: body.data.items[2].sub[0]
+    kind: example
+  notes: 三つの言葉とも、考え方には説明がない。例を見て、意味を確かめる。
+- id: ch3-2-s1
+  status: done
+  title: 数える語の書き方
+  point: 数える語は、考え方が算用数字で書くことがあるとする場合も含め、社内では「三つ」と書く
+  qualifiers:
+  - 常用漢字表の訓による数え方(「一つ、二つ、三つ…」)は漢数字で書くのが定め
+  - 広報等で明確に数を数えているような場合などに限る
+  - 「一人、二人」「一日、二日」なども同様
+  - 横書き
+  not_copied:
+  - qualifier: 社内の書き方
+    reason: 要点の「社内では」で述べている
+  - qualifier: 推奨どおり
+    reason: 社内の書き方を決めた経緯で、要点の範囲を狭めないため関わらない。経緯は表現規約 R005 により受講者に見せない
+  - qualifier: 依頼者は算用数字でよいと思っていたが、出典のある理由が付いているため推奨を受け入れた
+    reason: 社内の書き方を決めた経緯で、要点の範囲を狭めないため関わらない。出典のある理由は qualifiers の1行目に写した
+  - qualifier: 和語の数え方
+    reason: 要点の「数える語」で述べている
+  - qualifier: 常用漢字表の訓の整理に従う
+    reason: F054 の、漢数字で書く理由に付いた限定で、要点の範囲を狭めないため関わらない。理由は qualifiers の「常用漢字表の訓による数え方…」で写した
+  provenance: proposal
+  body:
+    type: before-after
+    data:
+      before:
+        label: 直す前（架空の通知の文、算用数字）
+        text: 確認する点は3つあります。
+      after:
+        label: 直した後（漢数字）
+        text: 確認する点は三つあります。
+    highlight: after
+  text: 考え方は数える語を漢数字で書くとし、算用数字は広報等で明確に数える場合に限る。「三つ」は、間違えやすい点の一つである
+  sources:
+  - F009
+  - F054
+  - F064
+  verbatim:
+  - path: body.data.before.text
+    kind: example
+  - path: body.data.after.text
+    kind: example
+- id: ch3-2-s2
+  status: done
+  title: 概数の書き方
+  point: 概数は、考え方が定めるとおり「数十人」と漢数字で書く
+  qualifiers:
+  - 考え方は、算用数字で統一したい場合は「20人余り」「40～50人」などと書き方を工夫するとしている
+  not_copied:
+  - qualifier: 概数
+    reason: 要点の「概数は」で述べている
+  - qualifier: 算用数字で統一したい場合
+    reason: qualifiers の1行目に、考え方の記述として文字列のまま含めて写した
+  - qualifier: 考え方の決まりとして示す
+    reason: 要点の「考え方が定めるとおり」で述べている
+  - qualifier: 推奨どおり
+    reason: 書き方を決めた経緯で、要点の範囲を狭めないため関わらない。経緯は表現規約 R005 により受講者に見せない
+  - qualifier: おおよその数
+    reason: 要点の「概数」と同じ語である。「概数」は初めに「おおよその数」と補う(A3-1)
+  provenance: cited
+  body:
+    type: before-after
+    data:
+      before:
+        label: 直す前（架空の通知の文、算用数字）
+        text: 参加者は数10人の見込みです。
+      after:
+        label: 直した後（漢数字）
+        text: 参加者は数十人の見込みです。
+    highlight: after
+  text: 考え方は概数に漢数字を使うとし「二十余人」「数十人」「四、五十人」を例に挙げる
+  sources:
+  - F007
+  - F008
+  - F065
+  verbatim:
+  - path: body.data.before.text
+    kind: example
+  - path: body.data.after.text
+    kind: example
+- id: ch3-2-s3
+  status: done
+  title: 数字の全角と半角
+  point: 数字は、考え方が書き手に任せる場合も含め、社内では半角にそろえる
+  qualifiers:
+  - 不ぞろいは使うフォントによって出る場合があり、全角が数値として扱われない場合があるのは情報処理の場面である
+  not_copied:
+  - qualifier: フォントの選択によっては、場合がある、年月日などの一まとまりの部分
+    reason: F031 の限定。qualifiers の「使うフォントによって出る場合があり」で述べている。年月日などの一まとまりの部分は、不ぞろいが特に目立つ所を示すもので、要点の範囲を狭めないため関わらない(スライドでは説明の文が「年月日などで」と述べる)。依頼者が A6-1 で、限定の断片を並べた注は読めないと指摘したため、1文に言い換えた(decisions.md の D026)
+  - qualifier: 場合がある、情報処理において
+    reason: F032 の限定。qualifiers の「数値として扱われない場合があるのは情報処理の場面である」で述べている(decisions.md の D026)
+  - qualifier: 算用数字、文書内で統一する
+    reason: ストーリーラインの not_copied の通り。要点の「考え方が書き手に任せる場合」で述べている
+  - qualifier: データや金額等の数値を示す場合
+    reason: ストーリーラインの not_copied の通り。要点はデータや金額の場合に限らない
+  - qualifier: 社内の書き方
+    reason: ストーリーラインの not_copied の通り。要点の「社内では」で述べている
+  - qualifier: 推奨どおり
+    reason: ストーリーラインの not_copied の通り。経緯は表現規約 R005 により受講者に見せない
+  provenance: proposal
+  body:
+    type: before-after
+    data:
+      before:
+        label: 直す前（架空の通知の文、全角の数字）
+        text: １２月１日に締め切ります。
+      after:
+        label: 直した後（半角の数字）
+        text: 12月1日に締め切ります。
+    highlight: after
+  text: 考え方は、データや金額でない数字の全角と半角を書き手に任せる。混ぜると年月日などで不ぞろいになる場合があり、全角は情報処理で数値として扱われない場合がある
+  sources:
+  - F005
+  - F006
+  - F031
+  - F032
+  verbatim:
+  - path: body.data.before.text
+    kind: example
+  - path: body.data.after.text
+    kind: example
+- id: ch3-2-s4
+  status: done
+  title: 括弧の中で終わる文
+  point: 括弧の中で文が終わるときは、世の中の慣れた書き方と違い、句点を打つ
+  qualifiers:
+  - 解説・広報等では、そこで文が終わっていることがはっきりしている場合に限る
+  not_copied:
+  - qualifier: 括弧の中で文が終わる場合
+    reason: 要点の「括弧の中で文が終わるとき」で述べている
+  provenance: cited
+  body:
+    type: before-after
+    data:
+      before:
+        label: 直す前（架空の通知の文、句点なし）
+        text: （詳しくは別紙を御覧ください）
+      after:
+        label: 直した後（閉じ括弧の前に句点あり）
+        text: （詳しくは別紙を御覧ください。）
+    highlight: after
+  text: 括弧の中で文が終わる場合、考え方は閉じ括弧の前に句点を打つとする。一般の社会生活では、括弧内の句点を省略することが多い
+  sources:
+  - F013
+  - F017
+  verbatim:
+  - path: body.data.before.text
+    kind: example
+  - path: body.data.after.text
+    kind: example

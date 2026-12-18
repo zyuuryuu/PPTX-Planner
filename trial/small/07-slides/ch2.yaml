@@ -1,0 +1,88 @@
+- id: ch2-s1
+  status: done
+  title: 横書きの数字の書き方
+  point_from: section
+  provenance: cited
+  not_copied:
+  - qualifier: 四桁以上
+    reason: F002 の個別の決まりに付いた限定で、この要点はその決まりを述べないため関わらない
+  - qualifier: 兆・億・万の単位、千・百は別扱い
+    reason: F003 の個別の決まりに付いた限定で、この要点はその決まりを述べないため関わらない
+  - qualifier: 概数
+    reason: F007 の個別の決まりに付いた限定で、この要点はその決まりを述べないため関わらない
+  - qualifier: 算用数字、文書内で統一する
+    reason: 要点の「全角と半角は書き手に任される」で述べている
+  - qualifier: データや金額等の数値を示す場合
+    reason: 要点の「データや金額を除く」で述べている
+  body:
+    type: tree
+    data:
+      root: 横書きの数字の書き方
+      levels:
+      - 考え方の扱い
+      - 書き方
+      children:
+      - name: 決まり
+        children:
+        - 算用数字を使う
+        - 四桁以上は三桁ごとにコンマ
+        - 兆・億・万は漢字で書く
+        - 概数は漢数字を使う
+        - データや金額は半角
+      - name: 任された点
+        children:
+        - データや金額でない数字の全角と半角
+    highlight: データや金額でない数字の全角と半角
+  sources:
+  - F001
+  - F002
+  - F003
+  - F007
+  - F005
+  - F006
+- id: ch2-s2
+  status: done
+  title: 文書の中でそろえる括弧と番号
+  point_from: section
+  not_copied:
+  - qualifier: 文書内で用法を統一する
+    reason: 要点の「文書の中でそろえることだけが求められる」で述べている
+  - qualifier: （）や「」､『』､【】のほかの括弧の類
+    reason: F019 の個別の決まりに付いた限定で、この要点はその決まりを述べないため関わらない
+  - qualifier: むやみに使用しないようにする
+    reason: F019 の個別の決まりに付いた限定で、この要点はその決まりを述べないため関わらない
+  - qualifier: 必要な場合には文書内で用法を統一する
+    reason: 要点の「文書の中でそろえることだけが求められる」で述べている
+  - qualifier: 例えば次のような順序
+    reason: 順序が例にとどまることは、要点の「文書の中でそろえることだけが求められる」で述べている
+  - qualifier: 横書きの場合の例
+    reason: 「横書き」は節の qualifiers に写した。順序が例にとどまることは、要点の「文書の中でそろえることだけが求められる」で述べている
+  - qualifier: 必ずしもこれに従う必要はない
+    reason: 要点の「文書の中でそろえることだけが求められる」で述べている
+  - qualifier: ローマ数字（Ⅰ,Ⅱ,Ⅲ…）やローマ字（A,a,B,b,C,c…）等を用いることもできる
+    reason: 要点の「文書の中でそろえることだけが求められる」で述べている
+  - qualifier: 矢印、箇条書や見出しの冒頭に置く符号、文書内で統一する
+    reason: 要点の「文書の中でそろえることだけが求められる」で述べている
+  provenance: cited
+  body:
+    type: plain-list
+    data:
+      items:
+      - text: 括弧
+        sub:
+        - 【】の使い方…文書の中で統一する
+        - （）「」『』【】のほかの括弧の使い方…文書の中で統一する
+      - text: 項目の番号と冒頭の符号
+        sub:
+        - 第1、1、（1）、ア…の順序…文書の中で統一する
+        - 箇条書や見出しの冒頭に置く符号…文書の中で統一する
+    highlight: items[1]
+  sources:
+  - F018
+  - F019
+  - F020
+  - F021
+  verbatim:
+  - path: body.data.items[1].sub[0]
+    kind: example
+  notes: どの行も、考え方は一つの書き方を定めていない。求めているのは、一つの文書の中でそろえることだけである。
