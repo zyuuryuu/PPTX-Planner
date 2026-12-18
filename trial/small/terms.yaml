@@ -2,6 +2,12 @@
 # 対象を指す語は terms に、それ以外の一般の語は allowed に入れた。banned は、依頼者が requests/A2-2.md で確かめた語を入れた(decisions.md の D011)。
 # defined_in は、工程4でストーリーラインのスライドが決まってから書く。
 # 工程6で、残っていた16語の defined_in か no_definition を書いた(decisions.md の D026)。defined_in のスライドは、工程7でその語を文の中で定義する。
+# 工程6の freeze-terms で、依頼者の答え(requests/A6-1.md「全て推奨どおり」)を candidates の decision に書き、推奨どおりに定義と note を直して、語彙表を凍結した(decisions.md の D029)。
+# 凍結の後は、docs/terms.md の「語の登録の手順」を経ない限り、語を足すことも変えることもできない。
+frozen:
+  date: '2026-12-18'
+  approved_in: requests/A6-1.md
+  by: user
 terms:
   - id: T-kengi
     term: 建議
@@ -28,7 +34,8 @@ terms:
   - id: T-bunsho
     term: 文書
     kind: noun
-    definition: 受講者が書いて送る通知や報告
+    definition: 書き方をそろえる範囲としての、一つの文書(建議の「文書内でそろえる」の文書)。受講者が書いて送る通知や報告もこれに当たる
+    note: 受講者が送るものを具体的に言うときは「通知や報告」と書く。そろえる範囲を言うときに「文書」(文書内でそろえる)と書く(依頼者の A6-1。TC3)
     defined_in: null
     no_definition: ブリーフの目的と問いが通知や報告を対象としている。最初のスライドで「通知や報告」と述べる
   - id: T-kakikata
@@ -62,8 +69,9 @@ terms:
   - id: T-kasho
     term: 箇所
     kind: noun
-    definition: 文書の文面の中で、建議の決まりが及ぶ部分。日付と時刻、数、括弧の三つ。文書の決まった欄ではなく、文面から探して見る
+    definition: 文書の文面の中で、建議の決まりが及ぶ部分。日付と時刻、数、括弧の三つだけを指す。文書の決まった欄ではなく、文面から探して見る
     not: [T-hidukejikoku, T-kazu, T-kakko]
+    note: 三つの下の細かな部分(割合や電話番号を書く部分など)と、ばらつくところ(概数、補足の括弧)は「箇所」と呼ばず、「点」(一般の語)と書く(依頼者の A6-1。TC2)
     defined_in: ch2-s1
     no_definition: null
   - id: T-hidukejikoku
@@ -76,9 +84,12 @@ terms:
   - id: T-kazu
     term: 数
     kind: noun
-    definition: 見る箇所の一つ。文書の中の金額などの数値、人数や件数、割合、電話番号、概数、「か所」「か月」、縦書きの文書から引用した数
+    definition: 文書の中の数。日付と時刻を含む広い意味で使う(金額などの数値、人数や件数、割合、電話番号、概数、「か所」「か月」、縦書きの文書から引用した数、日付と時刻)
     not: [T-suuji, T-hidukejikoku]
-    note: 書き表す文字のほうは「数字」とする。見る箇所や書き方の対象を指すときは「数」と「括弧」と呼び、「数字と括弧」としない(依頼者の A2-2)
+    note: >-
+      書き表す文字のほうは「数字」とする。書き方の対象を指すときは「数」と「括弧」と呼び、「数字と括弧」としない(依頼者の A2-2)。
+      見る箇所の一つ(日付と時刻を除く)を指すときは、スライドの文で「日付と時刻以外の数」と書く。承認済みの要点(章 ch2 の「日付と時刻、数、括弧の三つの箇所」)は変えない(依頼者の A6-1。TC1)。
+      not の T-hidukejikoku は、見る箇所としての区別を示す
     defined_in: ch2-s1
     no_definition: null
   - id: T-suuji
@@ -120,7 +131,7 @@ terms:
     term: コンマ
     kind: noun
     definition: 四桁以上の数を三桁ごとに区切る「,」
-    note: 読点として使う「，」とは別のものとして扱う
+    note: 読点として使う「，」とは別のものとして扱う。読点に使う「，」は常に「読点の「，」」と書き、「コンマ」と呼ばない。建議の文が「（コンマ）」と呼ぶところは、引用として示す(依頼者の A6-1。TC4)
     defined_in: ch3-s1
     no_definition: null
   - id: T-gaisuu
@@ -172,6 +183,7 @@ terms:
     kind: noun
     definition: 文の中の区切りに打つ「、」。建議は横書きで「，」も認める
     not: [T-comma]
+    note: 「，」を指すときは「読点の「，」」と書き、「コンマ」と呼ばない(依頼者の A6-1。TC4)
     defined_in: null
     no_definition: 一般の意味で使う。「，」も読点に使えることは、選べる点のスライド(ch2-s2)で例とともに示す
   - id: T-kakkonaikuten
@@ -206,7 +218,7 @@ allowed: [送る, 前, 次, 三つ, 合わせる, 決める, 選ぶ, 見る, 知
           兆, 億, 万, 解説, 広報等]     # 検査の指摘(K04-19)を受けて要点に限定を入れた際に足した(D020)
 
 # 語彙表の重なりの候補(工程6の propose-term-merges。docs/terms.md の「工程6: 凍結する」)。依頼者の判断が要るものだけを置く。
-# 項目の名前は docs に定めがないため、設計セッションが決めた(decisions.md の D026)。decision は依頼者の答えを書く。問いはまだ出していない。
+# 項目の名前は docs に定めがないため、設計セッションが決めた(decisions.md の D026)。decision は依頼者の答えを書く。問いは requests/Q6-1.md の5、答えは requests/A6-1.md(全て推奨どおり)。
 candidates:
   - id: TC1
     kind: two-meanings         # same-concept(同じ概念を指していそうな語の組) / two-meanings(2つの意味で使われていそうな語)
@@ -218,7 +230,7 @@ candidates:
       「数」を日付と時刻を含む広い意味とし、定義にそう書く。見る箇所を指すときだけ、スライドの文で「日付と時刻以外の数」と書く。承認済みの要点は変えない
     alternatives:
       - 見る箇所を指す語を別に登録する(例「日付と時刻以外の数」)。章 ch2 の要点の「数」は変えずに、定義で見る箇所の意味に限る
-    decision: null
+    decision: recommendation   # 依頼者の A6-1「全て推奨どおり」(2026-12-18)
   - id: TC2
     kind: two-meanings
     terms: [T-kasho]
@@ -229,7 +241,7 @@ candidates:
       「箇所」は三つだけを指すことに限る。三つの下の部分と、ばらつくところは、スライドの文で「点」(一般の語)と書く
     alternatives:
       - 「箇所」を文書の中の部分を広く指す語とし、三つは「三つの箇所」とだけ呼ぶ。定義を直す
-    decision: null
+    decision: recommendation   # 依頼者の A6-1「全て推奨どおり」(2026-12-18)
   - id: TC3
     kind: same-concept
     terms: [T-bunsho]
@@ -239,7 +251,7 @@ candidates:
       両方を残す。「通知や報告」は受講者が送るものを具体的に呼ぶときに、「文書」はそろえる範囲(文書内)を言うときに使い分け、定義をそのように直す
     alternatives:
       - 「通知や報告」にそろえ、「文書内でそろえる」も「一つの通知や報告の中でそろえる」と書く
-    decision: null
+    decision: recommendation   # 依頼者の A6-1「全て推奨どおり」(2026-12-18)
   - id: TC4
     kind: two-meanings
     terms: [T-comma, T-touten]
@@ -250,5 +262,5 @@ candidates:
       今の語のままとする。読点に使う「，」は常に「読点の「，」」と書き、「コンマ」と呼ばない。建議の引用で「（コンマ）」が出る箇所は引用として示す
     alternatives:
       - 区切りのほうを「桁区切りのコンマ」として登録し直し、「コンマ」を使わない語にする。承認済みの要点の「三桁ごとのコンマ」「コンマの省略」も変わる
-    decision: null
+    decision: recommendation   # 依頼者の A6-1「全て推奨どおり」(2026-12-18)
 
