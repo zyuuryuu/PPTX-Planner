@@ -1,0 +1,20 @@
+task: compare-summary-reading
+target:
+- 02-claims.yaml
+- work/answers/read-summary-alone.yaml
+commit: c99dd32
+round: 2
+model: claude-sonnet-5-5
+results:
+- check: K02-23
+  item: answer
+  verdict: pass
+  quote: "社員は考え方の決まりと、数字を半角にし「三つ」と書く社内の書き方に沿って、数字と括弧を書ける / 読み取りの結論: 公用文の「考え方」の決まりに沿って書く。ただし数字の半角と「三つ」(漢数字)は社内の書き方に合わせる。考え方が任せているほかの点は、文書の中で表記をそろえる。(向きと範囲が合う)"
+- check: K02-23
+  item: C1
+  verdict: pass
+  quote: "考え方は、…一部を書き手に任せる。任された点には、データや金額を除く数字の全角と半角がある / 読み取りの理由: 考え方がデータや金額を除く数字の全角・半角などを任せていること"
+- check: K02-23
+  item: C2
+  verdict: pass
+  quote: "決まりや間違えやすい点を知らないためと見込まれる / 読み取りの理由: 社員が決まりや間違えやすい点を知らないと見込まれること"

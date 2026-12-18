@@ -1,0 +1,22 @@
+task: compare-derived-answer
+target:
+- 02-claims.yaml
+- work/answers/derive-answer-independently.yaml
+commit: c99dd32
+round: 2
+model: claude-sonnet-5-5
+# 独立した導出の答え(derive-answer-independently.yaml)は1回目から変わっていない。1回目の3件を、直した answer と C1 に当て直した。
+results:
+- check: K02-18
+  item: answer
+  verdict: pass
+  quote: "社員は考え方の決まりと、数字を半角にし「三つ」と書く社内の書き方に沿って、数字と括弧を書ける"
+- check: K02-18
+  item: C1
+  verdict: pass
+  quote: "任された点には、データや金額を除く数字の全角と半角がある"
+- check: K02-18
+  item: answer
+  verdict: fail
+  quote: "数字を半角にし「三つ」と書く社内の書き方に沿って(answer)/ ほかの任された点は文書の中でそろえて書く(summary)"
+  reason: '独立の答え「建議が書き手に任せている点は、社内の規則として1つに決め、文書内で統一する」「決める点は、全角か半角、数え方の「1つ」か「一つ」、概数の書き方、括弧内の句点、符号の用法である」は、任された点の全てを社内で決める。answer と summary は、社内で決めるのを数字の半角と「三つ」に限り、ほかは文書内でそろえるだけとする。社内で決める範囲が違う。独立の答えは A2-2 を読んでいない。どちらが正しいかは決めない。承認の際にユーザーに示す。'
