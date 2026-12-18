@@ -50,11 +50,15 @@ def load_status(root):
     for key in ("artifacts", "slides"):
         if not isinstance(doc[key], dict):
             doc[key] = {}
+    if not isinstance(doc.get("wording"), list):
+        doc["wording"] = []
     return doc
 
 
 def save_status(root, doc):
     out = {"artifacts": doc.get("artifacts") or {}, "slides": doc.get("slides") or {}}
+    if doc.get("wording"):
+        out["wording"] = doc["wording"]
     text = yaml.safe_dump(out, allow_unicode=True, sort_keys=False, width=1000)
     (Path(root) / C.STATUS).write_text(HEADER + text, encoding="utf-8")
 
@@ -151,14 +155,36 @@ def find_item(doc, item):
     return hits or None
 
 
-def carried_rows(root, target, groups, newest):
+def wording_path(root, target, wording, start, newest):
+    """start の版から newest の版まで、字句の直しの届け出だけでたどれるか。たどれれば、使った届け出の並び。"""
+    cur, used = start, []
+    for _ in range(len(wording) + 1):
+        if unchanged_between(root, cur, newest, target):
+            return used
+        step = next((w for w in wording if w.get("target") == target and w not in used
+                     and unchanged_between(root, cur, w.get("base"), target)), None)
+        if step is None:
+            return None
+        used.append(step)
+        cur = step.get("commit")
+    return None
+
+
+def apply_wording(text, replace):
+    for pair in replace:
+        text = text.replace(pair["old"], pair["new"])
+    return text
+
+
+def carried_rows(root, target, groups, newest, wording=()):
     """成果物について、今の版(newest)に当てはまる検査の行を集める。docs/rework.md の「前の回の合格の引き継ぎ」。
     各作業の最後の回の行に加えて、検査セッションの記録では、前の回にあって最後の回が見ていない行も集める。
     行の版が newest と違うときは、成果物の全体か、行の item が指す部分が変わっていなければ、その行を引き継ぐ。
     item が消えた行は捨てる。前の回の行で引き継げないものは、最後の回が見直したものとして捨てる。
     最後の回の行で引き継げないものは、引き継げない行として返す。
-    戻り値は (当てはまる行, {記録: 引き継いだ行の数}, [(記録, 引き継げない行)], {記録: 捨てた前の回の行の数})。"""
-    rows, carried, stale, dropped, trees = [], {}, [], {}, {}
+    検査セッションの行は、記録の版から newest まで字句の直しの届け出(wording)だけでたどれれば、引き継ぐ。
+    戻り値は (当てはまる行, {記録: 引き継いだ行の数}, [(記録, 引き継げない行)], {記録: 捨てた前の回の行の数}, 使った届け出)。"""
+    rows, carried, stale, dropped, trees, used = [], {}, [], {}, {}, []
 
     def tree(commit):
         if commit not in trees:
@@ -185,6 +211,7 @@ def carried_rows(root, target, groups, newest):
                 break
             c = doc.get("commit")
             whole = unchanged_between(root, c, newest, target)
+            words = None if whole or "model" not in doc else wording_path(root, target, wording, c, newest)
             for row in C.dicts(doc.get("results")):
                 item = row.get("item")
                 key = (row.get("check"), None if item is None else str(item))
@@ -203,11 +230,15 @@ def carried_rows(root, target, groups, newest):
                     carried[name] = carried.get(name, 0) + 1
                 elif before is not None and after is None and tree(newest) is not None:
                     continue                    # 項目が消えた
+                elif words is not None:
+                    rows.append(row)            # 字句の直しだけ
+                    carried[name] = carried.get(name, 0) + 1
+                    used += [w for w in words if w not in used]
                 elif i > 0:
                     dropped[name] = dropped.get(name, 0) + 1    # 前の回の行は、最後の回が見直したものとして捨てる
                 else:
                     stale.append((name, row))
-    return rows, carried, stale, dropped
+    return rows, carried, stale, dropped, used
 
 
 def ledger_checks_for(name):
@@ -277,7 +308,7 @@ def record_check(root, only=None, strict=False):
         recs = by[target]
         commits = [doc.get("commit") for _, doc in recs]
         newest = newest_commit(root, commits) or max(recs, key=lambda r: (root / r[0]).stat().st_mtime)[1].get("commit")
-        rows, carried, stale_rows, dropped = carried_rows(root, target, groups, newest)
+        rows, carried, stale_rows, dropped, used = carried_rows(root, target, groups, newest, status["wording"])
         stale_rows = [(n, r) for n, r in stale_rows if concerns(r.get("check"), target)]
         fails = [row for row in rows
                  if row.get("verdict") == "fail" and not C.is_warning(row.get("check")) and concerns(row.get("check"), target)]
@@ -331,6 +362,9 @@ def record_check(root, only=None, strict=False):
             lines.append(f"  前の回の行のうち、項目が変わったため引き継がなかったもの: {'、'.join(f'{n} {k}行' for n, k in sorted(dropped.items()))}")
         if carried and not stale_rows:
             lines.append(f"  前の版の記録から、変わっていない項目の行を引き継いだ({'、'.join(f'{n} {k}行' for n, k in sorted(carried.items()))})")
+            if used:
+                pairs = "、".join(f"{p['old']}→{p['new']}" for w in used for p in w.get("replace", []))
+                lines.append(f"  うち、字句の直しの届け出({pairs})で変わった部分の、検査セッションの行を含む")
         if open_ and not failing:
             lines.append(f"  検査の記録にない、合否にする検査: {'、'.join(open_)}")
         status["artifacts"][target] = new
@@ -342,6 +376,39 @@ def record_check(root, only=None, strict=False):
             lines.append(f"スライド {sid}: 無効を解いた。ストーリーライン、立証の設計、スライド仕様が検査に通っている")
     save_status(root, status)
     return lines
+
+
+def record_wording(root, target, base, replace):
+    """字句の直しを届け出る。base の版の文面に置き換えを当てると、今の版(HEAD)の文面と一致するときだけ記録する。
+    docs/rework.md の「字句だけの直し」。"""
+    root = Path(root)
+    pairs = []
+    for item in replace:
+        old, sep, new = item.partition("=")
+        if not sep or not old or old == new:
+            return [f"--replace {item} が「前の語=後の語」の形でない"], False
+        pairs.append({"old": old, "new": new})
+    head = git(root, "rev-parse", "--short", "HEAD")
+    if head is None or head.returncode != 0:
+        return ["Gitの版が得られない"], False
+    head = head.stdout.strip()
+    if git(root, "status", "--porcelain", "--", target).stdout.strip():
+        return [f"{target}: コミットしていない変更がある。コミットしてから届け出る"], False
+    before, after = old_text(root, None, base, target), old_text(root, None, head, target)
+    if before is None or after is None:
+        return [f"{target}: 版 {base} か {head} の文面が得られない"], False
+    if before == after:
+        return [f"{target}: 版 {base} から変わっていない。届け出は要らない"], False
+    if apply_wording(before, pairs) != after:
+        return [f"{target}: 版 {base} の文面に置き換えを当てても、版 {head} の文面にならない。置き換え以外の変更がある"], False
+    missing = [p["old"] for p in pairs if p["old"] not in before]
+    if missing:
+        return [f"{target}: 版 {base} に「{'」「'.join(missing)}」がない"], False
+    status = load_status(root)
+    status["wording"].append({"target": target, "base": base, "commit": head, "replace": pairs})
+    save_status(root, status)
+    shown = "、".join(f"{p['old']}→{p['new']}" for p in pairs)
+    return [f"{target}: 字句の直しを記録した(版 {base}→{head}、{shown})。機械の検査は回し直す"], True
 
 
 def record_approval(root, artifacts, by, on):
@@ -657,6 +724,11 @@ def main(argv=None):
     p = sub.add_parser("record-check", help="検査の記録から、成果物の状態を checked にする")
     p.add_argument("deck")
     p.add_argument("--strict", action="store_true", help="検査の記録にない検査(実装していない機械の検査を除く)があれば、checked にしない")
+    p = sub.add_parser("record-wording", help="字句だけの直しを届け出る。検査セッションの行を、直した後の版に引き継げるようにする")
+    p.add_argument("deck")
+    p.add_argument("artifact", help="成果物のファイル名(資料のディレクトリからの相対)")
+    p.add_argument("--base", required=True, help="直す前の版(検査の記録の commit)")
+    p.add_argument("--replace", action="append", required=True, metavar="前の語=後の語", help="置き換え。いくつでも")
     p = sub.add_parser("record-approval", help="承認を記録する")
     p.add_argument("deck")
     p.add_argument("artifacts", nargs="+", help="成果物のファイル名(資料のディレクトリからの相対)")
@@ -677,6 +749,10 @@ def main(argv=None):
         lines = record_check(args.deck, strict=args.strict)
         print("\n".join(lines) if lines else "検査の記録がない。")
         return 1 if record_check.failed else 0
+    if args.command == "record-wording":
+        lines, ok = record_wording(args.deck, args.artifact, args.base, args.replace)
+        print("\n".join(lines))
+        return 0 if ok else 1
     if args.command == "record-approval":
         on = args.on or datetime.date.today().isoformat()
         try:
