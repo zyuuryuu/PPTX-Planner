@@ -1,0 +1,67 @@
+# 検査セッションの判定(3回目)。作業 inspect-proof、対象 05-proof.yaml。設計の直し(decisions.md の D023)の後の再検査。
+# 当てた検査: 前回不合格の4件(K05-14 ch4-s1、K05-15 ch3-s1、ch3-s4、ch5-s1)と、
+#   直した5枚(ch2-s1、ch3-s1、ch3-s4、ch4-s1、ch5-s1)の K05-12、K05-13。
+# 三つのまとまり(ch2-s1、ch5-s1)は依頼者が案アで確定(A5-1)。その点は判定していない。
+# 直していない箇所には新しい指摘を出していない。K05-12 の ch4-s1 は holds が空で、確かめる含意がない。
+task: inspect-proof
+target: 05-proof.yaml
+commit: 9b95c3a
+round: 3
+model: claude-sonnet-5-5
+results:
+- check: K05-14
+  item: ch4-s1
+  verdict: pass
+  quote: 'show: …コンマの位置は、単位の漢字と合わせた数でコンマの位置がずれて見える建議の例「１億 2,644 万 3,000 人」で示す / focus: 年月日の中の全角と半角の混在と、単位の漢字と合わせた数のコンマの位置の二つ。「省いてもよい」は show から外れ、show の全てが要点の二つの点(混在、コンマの位置)に関わる'
+- check: K05-15
+  item: ch3-s1
+  verdict: pass
+  quote: 'axis: 原則か、原則から外れる場合か / show: 原則に、算用数字で書くことと三桁ごとのコンマ…外れる場合に、概数は漢数字、兆・億・万は漢字の単位、単位の漢字と合わせるときはコンマを省いてもよいこと。軸を一言で言え、群の数は軸から2つに決まり、各項目はどちらか一方だけに入る'
+- check: K05-15
+  item: ch3-s4
+  verdict: pass
+  quote: 'axis: 選べることが括弧内の句点にかかるか、括弧の使い方にかかるか / show: 括弧内の句点の群に句点の省略、括弧の使い方の群に標題の括弧。軸を一言で言え、群は2つに決まり、同じ項目が両方に入らず、どちらも書き手が選べる点で水準が合う'
+- check: K05-15
+  item: ch5-s1
+  verdict: pass
+  quote: 'axis: 書き方を建議が一つに定めているか、書き手に選ばせているか / show: 1段目…単位の漢字と合わせない四桁以上の数の三桁ごとのコンマ…括弧内の句点の位置 / 2段目…単位の漢字と合わせた数のコンマの省略、概数の書き方、括弧内の句点の省略。群は軸から2つに決まり、概数は2段目だけ、コンマは場合を分けて両段に重ならない。1段目の中の三つのまとまりは判定していない(A5-1)'
+- check: K05-12
+  item: ch2-s1
+  verdict: pass
+  quote: 'holds: [hierarchical, grouped, distinct-kinds] / show: 三つのまとまりに分け、それぞれの下に建議の決まりが及ぶ箇所を例とともに置く。下の箇所は上のまとまりの一部(hierarchical)、まとまり内の箇所は同じ仲間(grouped)、三つは種類が違う(distinct-kinds)'
+- check: K05-12
+  item: ch3-s1
+  verdict: pass
+  quote: 'holds: [grouped, main-and-sub] / show: 原則と、原則から外れる場合の二つに分け…外れる場合は原則より小さく置く。原則が主で外れる場合が補足(main-and-sub)、各群の項目は同じ仲間(grouped)'
+- check: K05-12
+  item: ch3-s4
+  verdict: pass
+  quote: 'holds: [grouped, distinct-kinds] / show: 括弧内の句点の群と括弧の使い方の群。どちらも書き手が選べること(grouped)で、句点の省略と標題の括弧は種類が違う(distinct-kinds)'
+- check: K05-12
+  item: ch4-s1
+  verdict: pass
+  quote: 'holds: [](申告する含意がない)。show は二つの点を並べるだけの列挙で、申告と食い違う箇所がない'
+- check: K05-12
+  item: ch5-s1
+  verdict: pass
+  quote: 'holds: [grouped, ordered] / show: 一覧を二段に分け、見直しの順に上から置く。各段の項目は同じ仲間(grouped)で、1段目と2段目を入れ替えると見直しの順が変わる(ordered)'
+- check: K05-13
+  item: ch2-s1
+  verdict: pass
+  quote: '要点: 建議の決まりが及ぶ箇所を、この研修では日付と時刻、数、括弧の三つにまとめて先に見る / relation: structure。show は三つのまとまりと、その下の箇所で、全体と部分に分かれる'
+- check: K05-13
+  item: ch3-s1
+  verdict: pass
+  quote: '要点: 横書きの数は概数と兆・億・万を除いて算用数字で書き、四桁以上は三桁ごとにコンマで区切る / relation: structure。show は原則と、原則から外れる場合の二つ'
+- check: K05-13
+  item: ch3-s4
+  verdict: pass
+  quote: '要点: …括弧内の句点を省くことがあり、標題には括弧を使うこともできる / relation: structure。show は選べることを二つの群に分ける'
+- check: K05-13
+  item: ch4-s1
+  verdict: pass
+  quote: '要点: 建議は、全角と半角の混在と、単位の漢字と合わせた数のコンマの位置に注意を促している / relation: list。show は二つの点を並べる列挙で、relation_reason のとおり前後の変化も順序も全体と部分もない'
+- check: K05-13
+  item: ch5-s1
+  verdict: pass
+  quote: '要点: 受講者は次に送る通知や報告から、送る前にこの一覧で三つの箇所と選べる点を確かめる / relation: structure。show は一覧を決まりの段と選べる点の段に分ける'
