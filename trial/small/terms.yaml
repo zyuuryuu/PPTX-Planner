@@ -1,5 +1,5 @@
 # 語彙表(docs/terms.md)。工程2で、主張の骨子の answer、summary、主張から抜き出した語(work/02-terms-extracted.yaml)を分けた。
-# 対象を指す語は terms に、それ以外の一般の語は allowed に入れた。banned は、依頼者の確認(requests/Q2-2.md)の後に入れる。
+# 対象を指す語は terms に、それ以外の一般の語は allowed に入れた。banned は、依頼者が requests/A2-2.md で確かめた語を入れた(decisions.md の D011)。
 # defined_in は、工程4でストーリーラインのスライドが決まってから書く。
 terms:
   - id: T-kengi
@@ -33,7 +33,7 @@ terms:
   - id: T-kakikata
     term: 書き方
     kind: noun
-    definition: 数字と括弧を文書の中でどう書き表すか(算用数字か漢数字か、全角か半角か、句点を括弧のどこに打つか、など)
+    definition: 数と括弧を文書の中でどう書き表すか(算用数字か漢数字か、全角か半角か、句点を括弧のどこに打つか、など)
     defined_in: null
     no_definition: 一般の意味で使う。対象を数字と括弧に限ることは、資料の題で示す
   - id: T-kimari
@@ -77,13 +77,14 @@ terms:
     kind: noun
     definition: 見る箇所の一つ。文書の中の金額などの数値、人数や件数、割合、電話番号、概数、「か所」「か月」、縦書きの文書から引用した数
     not: [T-suuji, T-hidukejikoku]
-    note: 書き表す文字のほうは「数字」とする
+    note: 書き表す文字のほうは「数字」とする。見る箇所や書き方の対象を指すときは「数」と「括弧」と呼び、「数字と括弧」としない(依頼者の A2-2)
     defined_in: null
     no_definition: null
   - id: T-suuji
     term: 数字
     kind: noun
     definition: 数を書き表す文字。算用数字と漢数字
+    note: 文字そのもの(算用数字か漢数字か、全角か半角か)を指すときだけ使う。見る箇所を指すときは「数」とする(依頼者の A2-2)
     not: [T-kazu]
     defined_in: null
     no_definition: 一般の意味で使う
@@ -127,4 +128,13 @@ terms:
     definition: 「二十余人」「数十人」のような、おおよその数。依頼者は「ほど」が付くような数と呼んだ
     defined_in: null
     no_definition: null
-allowed: [送る, 前, 次, 三つ, 合わせる, 決める, 選ぶ, 見る, 知る, 誤る, 両方, 必要, 位置, 全体]
+banned:                      # 依頼者が requests/A2-2.md で確かめた、登録した語と同じものを指しうる語
+  - {term: 表記, reason: 「書き方」と同じものを指す, use: [T-kakikata]}
+  - {term: ルール, reason: 「決まり」と同じものを指す。「社内の取り決め」とも紛れる, use: [T-kimari]}
+  - {term: 規則, reason: 「決まり」と同じものを指す, use: [T-kimari]}
+  - {term: 社内ルール, reason: 「社内の取り決め」と同じものを指す, use: [T-torikime]}
+  - {term: 参加者, reason: 「受講者」と同じものを指す, use: [T-jukousha]}
+  - {term: 書類, reason: 「文書」と同じものを指す, use: [T-bunsho]}
+  - {term: 欄, reason: 「箇所」と紛れる。箇所は文書の決まった欄ではない, use: [T-kasho]}
+  - {term: カンマ, reason: 「コンマ」の別の書き方, use: [T-comma]}
+allowed: [送る, 前, 次, 三つ, 合わせる, 決める, 選ぶ, 見る, 知る, 誤る, 両方, 必要, 位置, 全体, 一部]

@@ -32,15 +32,19 @@ artifacts:
     checks:
     - checks/check-sources-machine--all--1.yaml
   02-answers.yaml:
-    state: checked
+    state: draft
     commit: null
-    rounds: 1
+    rounds: 2
     checks:
-    - checks/check-claims-machine--all--1.yaml
+    - checks/check-claims-machine--all--2.yaml
+    - checks/inspect-claims--all--1.yaml
   02-claims.yaml:
-    state: checked
+    state: draft
     commit: null
-    rounds: 1
+    rounds: 2
     checks:
-    - checks/check-claims-machine--all--1.yaml
+    - checks/check-claims-machine--all--2.yaml
+    - checks/compare-derived-answer--all--1.yaml
+    - checks/compare-summary-reading--all--1.yaml
+    - checks/inspect-claims--all--1.yaml
 slides: {}
