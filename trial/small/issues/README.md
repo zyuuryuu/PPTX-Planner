@@ -19,3 +19,32 @@
 | R7-02 | 直しの指示(執筆へ。工程7の検査と読み手の指摘の裁定) | なし(D028、D029) | 未対応 |
 | R7-03 | 調査依頼(F054 の出典の書き方をそろえる) | なし(出典の一覧) | 未対応 |
 | R7-04 | 直しの指示(執筆へ。工程7の2回目の裁定と A7-1) | なし(D031) | 未対応 |
+| E8-01 | エラーの候補(main-reader、form-content-mismatch) | なし(ch1-s1) | 裁定済み。重大度 中。直す |
+| E8-02 | エラーの候補(main-reader、premature-premise) | なし(ch1-s1) | 裁定済み。重大度 —(エラーでない。仮に認めても低)。直さない |
+| E8-03 | エラーの候補(main-reader、contradiction) | なし(ch2-s1) | 裁定済み。重大度 中。直す |
+| E8-04 | エラーの候補(main-reader、stall) | なし(ch2-summary) | 裁定済み。重大度 —(設計はエラーでない)。直さない |
+| E8-05 | エラーの候補(main-reader、unclear-focus) | なし(ch3-cover) | 裁定済み。重大度 —(エラーでない)。直さない |
+| E8-06 | エラーの候補(main-reader、repetition) | なし(ch3-1-s1) | 裁定済み。重大度 —(エラーでない。仮に認めても低)。直さない |
+| E8-07 | エラーの候補(main-reader、form-content-mismatch) | なし(ch3-2-s4) | 裁定済み。重大度 低。直す |
+| E8-08 | エラーの候補(main-reader、unreadable-sentence) | なし(ch3-2-summary) | 裁定済み。重大度 中。直す |
+| E8-09 | エラーの候補(main-reader、unclear-ask) | なし(ch4-1-s2) | 裁定済み。重大度 —(エラーでない)。直さない |
+| E8-10 | エラーの候補(main-reader、convention-change) | なし(ch1-s1) | 裁定済み。重大度 —(エラーでない)。直さない |
+| E8-11 | エラーの候補(main-reader、lost-position) | なし(ch1-cover) | 裁定済み。重大度 低。直す |
+| E8-12 | エラーの候補(skeptic、unanswered-question) | なし(ap-s1) | 裁定済み。重大度 —(エラーでない)。直さない |
+| E8-13 | エラーの候補(skeptic、leap) | なし(ch3-2-s1) | 裁定済み。重大度 —(エラーでない)。直さない |
+| E8-14 | エラーの候補(skeptic、conclusion-drift) | なし(ch1-s1) | 裁定済み。重大度 中。直す |
+| E8-15 | エラーの候補(skeptic、stall) | なし(ch4-1-s1) | 裁定済み。重大度 —(エラーでない)。直さない |
+| E8-16 | エラーの候補(summary-only、unclear-ask) | なし(ch3-summary ほか) | 裁定済み。重大度 高。直す |
+| E8-17 | エラーの候補(summary-only、undefined-term) | なし(ch2-summary) | 裁定済み。重大度 —(エラーでない)。直さない |
+| E8-18 | エラーの候補(summary-only、unreadable-sentence) | なし(ch3-2-summary) | 裁定済み。重大度 中。E8-08 にまとめる |
+| E8-19 | エラーの候補(talk-through、premature-premise) | なし(ch4-1-s2) | 裁定済み。重大度 —(エラーでない)。直さない |
+| E8-20 | エラーの候補(talk-through、unkept-promise) | なし(ch3-2-s1 ほか) | 裁定済み。重大度 中。直す |
+| E8-21 | エラーの候補(titles-and-points、abstraction-jump) | なし(ch3-2-s1) | 裁定済み。重大度 —(判定できない)。直さない |
+| E8-22 | エラーの候補(titles-and-points、form-content-mismatch) | なし(ap-s1) | 裁定済み。重大度 —(エラーでない)。直さない |
+| E8-23 | エラーの候補(titles-and-points、unclear-focus) | なし(ch1-s1) | 裁定済み。重大度 —(エラーでない)。直さない |
+| E8-24 | エラーの候補(titles-and-points、—(場面の実行の不備)) | なし(場面の全体) | 裁定済み。重大度 —。場面をやり直す |
+| E8-25 | エラーの候補(設計セッションが裁定中に見つけた、残骸) | なし(sources-1) | 裁定済み。重大度 高。直す |
+| R8-01 | 直しの指示(執筆へ。工程8の通読の指摘の裁定) | なし(D032) | 未対応 |
+| R8-02 | 道具と場面の実行への要望(進行役とPMへ) | なし(D032) | 未対応 |
+
+E8-xx は工程8の通読(runs/)で挙がったエラーの候補を、1件1ファイルで記録したもの。重大度と混入した工程は設計セッションが裁定で決めた(D032)。
