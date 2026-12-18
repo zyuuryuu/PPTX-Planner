@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 251
+count: 252
 checks:
 
 # ---- 工程0
@@ -1117,6 +1117,16 @@ checks:
   target: "語彙表: 全体"
   check: "語彙表の内容に同意する"
   judge: user
+
+- id: K06-21
+  stage: 6
+  group: "語彙表"
+  target: "語彙表: `definition`"
+  check: "定義が循環していない。定義の文に、自分の語と、`banned` の語がない。当たれば警告とする"
+  judge: machine
+  level: warning
+  defined_in: terms.md
+  note: "強さは、警告の件数を見てから決める(2026-12-18 オーナー)。定義の原則は ISO 704 による。"
 
 # ---- 工程7
 

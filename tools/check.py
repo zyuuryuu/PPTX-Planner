@@ -2079,6 +2079,58 @@ def k06_18(d, r):
                     "defined_in も、定義が要らない理由(no_definition)もない")
 
 
+def definition_problems(terms, banned):
+    """語彙表の定義の問題を、(語のID, 理由)の一覧で返す。
+
+    定義の文に現れる登録した語を、長い語から順に探して消す(「応答率の変化」の中の「応答率」は数えない)。
+    自分の語が現れる定義、定義をたどると自分に戻る語の組(循環)、使わない語を含む定義を挙げる。
+    """
+    rows = [t for t in terms if isinstance(t.get("term"), str) and isinstance(t.get("definition"), str)]
+    by_term = {t["term"]: str(t.get("id")) for t in rows}
+    words = sorted(by_term, key=len, reverse=True)
+    uses, out = {}, []
+    for t in rows:
+        tid, text, found = str(t.get("id")), t["definition"], []
+        for w in words:
+            if w in text:
+                found.append(by_term[w])
+                text = text.replace(w, "\0")
+        for b in banned:
+            if isinstance(b, str) and b and b in text:
+                out.append((tid, f"定義に、使わない語「{b}」がある"))
+        if tid in found:
+            out.append((tid, "定義が、自分の語を使っている"))
+        uses[tid] = [x for x in found if x != tid]
+    reported = set()
+    for start in uses:
+        stack = [(start, [start])]
+        while stack:
+            node, path = stack.pop()
+            for nxt in uses.get(node, []):
+                if nxt == start:
+                    key = frozenset(path)
+                    if key not in reported:
+                        reported.add(key)
+                        out.append((start, "定義が循環している: " + " → ".join(path + [start])))
+                elif nxt not in path and nxt > start:
+                    stack.append((nxt, path + [nxt]))
+    return out
+
+
+@check("K06-21", needs=[TERMS],
+       partial="定義の文に現れる登録した語を、長い語から順に探す(形態素解析をしない)。言い換えた語や、活用した語は見つけない")
+def k06_21(d, r):
+    R = r.of("K06-21", TERMS)
+    banned = [b.get("term") for b in dicts(d.terms_doc.get("banned"))]
+    problems = {}
+    for tid, reason in definition_problems(d.terms, banned):
+        problems.setdefault(tid, []).append(reason)
+    for t in d.terms:
+        if isinstance(t.get("definition"), str):
+            tid = str(t.get("id"))
+            R.judge(tid not in problems, tid, f"{t.get('term')}: {t['definition']}", "。".join(problems.get(tid, [])))
+
+
 # ---------------------------------------------------------------- 工程7
 
 FLAT_PATTERNS = {"plain-list", "statement", "big-number"}
