@@ -541,7 +541,7 @@ def test_carry_over(t):
     record("inspect-chapter--ch1--2.yaml", c2, 2, [row("ch1-s2")])
     code, out, entry = state()
     t.expect(code == 0 and entry.get("state") == "checked" and entry.get("commit") == c2
-             and entry.get("carried") == [{"record": "checks/inspect-chapter--ch1--1.yaml", "rows": 2}],
+             and entry.get("carried_over") == [{"record": "checks/inspect-chapter--ch1--1.yaml", "rows": 2}],
              "直した項目だけを再検査すると、前の回の変わっていない項目の合格を引き継いで checked にする", f"{entry} {out.strip()[-300:]}")
     record("inspect-chapter--ch1--1.yaml", c1, 1, [row("ch1-s1"), row("ch1-s2", "fail"), row("ch1-s3"),
                                                     {"check": "K07-25", "verdict": "pass", "quote": "全体"}])
@@ -569,9 +569,37 @@ def test_carry_over(t):
     record("check-chapter-machine--ch1--1.yaml", c1, 1, [row("ch1-s6", "fail", "K07-02")], model=False)
     record("check-chapter-machine--ch1--2.yaml", c3, 2, [row("ch1-s1", "pass", "K07-02")], model=False)
     code, out, entry = state()
-    t.expect(code == 0 and entry.get("state") == "checked" and "carried" not in entry,
+    t.expect(code == 0 and entry.get("state") == "checked" and "carried_over" not in entry,
              "機械の記録は、最後の回だけを使い、前の回の行を引き継がない", f"{entry} {out.strip()[-300:]}")
     shutil.rmtree(repo)
+
+
+def test_overlay(t):
+    """執筆のセッションが、写しと結果の置き場の結果を資料に重ねて、機械の検査と描画を回す。資料のディレクトリには書かない。"""
+    deck = broken_copy([])
+    place = deck.parent / "restricted" / "write-chapter-slides"
+    (place / "results" / "07-slides").mkdir(parents=True)
+    spec = (deck / "07-slides" / "ch1.yaml").read_text(encoding="utf-8")
+    long = "応答率の数え方を、ここで丁寧に詳しく説明するための長い題"
+    (place / "results" / "07-slides" / "ch1.yaml").write_text(spec.replace("title: 応答率の数え方\n", f"title: {long}\n"), encoding="utf-8")
+    (place / "results" / "checks").mkdir()
+    (place / "results" / "checks" / "x--all--1.yaml").write_text("{}\n", encoding="utf-8")
+    before = {p: p.read_bytes() for p in deck.rglob("*") if p.is_file()}
+    code, out, err = tool("render.py", deck, "--overlay", place / "results", "--no-png")
+    t.expect(code == 0 and (place / "build" / "diagnostics.json").is_file(), "--overlay で、結果を重ねて描き、結果の置き場と並ぶ build に出す",
+             (out + err)[-300:])
+    code, out, err = tool("check.py", deck, "--stage", 7, "--chapter", "ch1", "--overlay", place / "results")
+    t.expect(code == 1 and f"ch1-s2 title: 「{long}」" in out and "KX-13 不合格" in out,
+             "--overlay で、重ねた結果の不合格を出す", out[-300:])
+    t.expect("重ねたファイル: 07-slides/ch1.yaml" in out and "checks/x--all--1.yaml" in out and "K07-10 不合格" not in out
+             and not any(line.startswith("  × ") and "07-slides/ch1.yaml" not in line for line in out.splitlines()),
+             "--overlay は、重ねたファイルの行だけを出し、記録の置き場と章のブランチの検査を持ち込まない", out[:400])
+    code, _, _ = tool("check.py", deck, "--stage", 7, "--overlay", place / "results", "--write")
+    t.expect(code == 2, "--overlay では、検査の記録を書かない")
+    after = {p: p.read_bytes() for p in deck.rglob("*") if p.is_file()}
+    t.expect(after == before, "--overlay は、資料のディレクトリに何も書かない",
+             f"{sorted(set(map(str, after)) ^ set(map(str, before)))[:5]}")
+    shutil.rmtree(deck.parent)
 
 
 def main(argv=None):
@@ -607,6 +635,7 @@ def main(argv=None):
     uncovered = test_tables(t, breaks, rendered)
     test_status(t)
     test_carry_over(t)
+    test_overlay(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
     print(f"確かめ {t.ok + len(t.ng)}件のうち、通ったもの {t.ok}件、落ちたもの {len(t.ng)}件")

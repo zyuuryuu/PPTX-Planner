@@ -12,6 +12,7 @@
 | `render.py` | スライド仕様から、型ごとの描画の関数でスライドを描く。自動で作るスライド(目次、章扉、まとめ、出典の一覧)も作る。HTML、PNG、PDF と、描画上の診断を出す。書式と収容量は [patterns-data.md](patterns-data.md) |
 | `build.py` | 確認用の資料(目次と章扉、骨組み、仮置き)をビルドする。描くのは `render.py` である |
 | `render_shot.js` | `render.py` の補助。Playwright の Chromium で診断を取り、PNG を撮り、PDF を作る |
+| `overlay.py` | `check.py --overlay` と `render.py --overlay` の補助。入力を限る作業の結果を、資料の一時の写しに重ねる |
 | `checks_table.py` | 検査の台帳(`docs/checks.yaml`)から、文書の合格条件を作る。使い方は [docs/README.md](../docs/README.md) |
 | `tasks_table.py` | 工程表(`docs/tasks.yaml`)を確かめ、作業の一覧を文書に書き出す。使い方は [docs/README.md](../docs/README.md) |
 | `build_skills.py` | 工程表、工程の文書、検査の台帳から、スキル(`.claude/skills/`)を作る。使い方は [docs/README.md](../docs/README.md) |
@@ -29,6 +30,8 @@ python3 tools/check.py <資料のディレクトリ>                    工程0�
 python3 tools/check.py --coverage                             台帳の機械の検査の、実装の状況
 python3 tools/check.py --records <資料のディレクトリ>           検査の記録と実行の記録の書式の確かめ
 python3 tools/check.py <資料のディレクトリ> --needed <作業のid> AI の作業を起こす前に、対象があるか(省けるなら終了コード 3)
+python3 tools/check.py <資料のディレクトリ> --stage 7 --chapter <章のID> --overlay <置き場>/results
+                                                              執筆の結果を重ねた一時の写しの検査(記録を書かない)
 ```
 
 | 指定 | 内容 |
@@ -40,6 +43,7 @@ python3 tools/check.py <資料のディレクトリ> --needed <作業のid> AI �
 | `--base <版>` | 章のブランチを分けた元の版(ブランチの名前など)。`K07-10` が、ここからの変更を調べる。`--chapter` が要る |
 | `--build <置き場>` | 描画の結果(`render.py` の出力)の置き場。既定は `<資料のディレクトリ>/build` |
 | `--write` | 結果を検査の記録に書き、状態の記録を更新する。`--task` か `--stage` と使う |
+| `--overlay <置き場>` | 入力を限る作業の結果(`restricted/<作業のid>/results`)を、資料の一時の写しに重ねて検査する。重ねたファイルの行だけを出し、ほかの行は件数だけを出す。`checks/`、`runs/`、`build/`、`status.yaml` は重ねない。`K07-10` は見ない。描画の結果は、`--build` がなければ置き場と並ぶ `build/` を読む。`--write`、`--base`、`--records`、`--needed` とは使えない。使い方は[執筆の確かめ](../docs/organization.md#執筆の確かめ) |
 | `--json` | 結果をJSONで出す |
 | `-v` | 合格の行も出す |
 
@@ -244,7 +248,7 @@ python3 tools/status.py show <資料のディレクトリ> [--invalid]
 `record-check` の決まり:
 
 - 記録の書式に誤りがあれば、何も書かない(`check.py --records` と同じ確かめ)。
-- 記録ごとに対象の版が違う場合は、前の版の記録の行のうち、成果物の全体か、行の `item` が指す部分が変わっていないものを引き継ぐ。検査セッションの記録では、前の回にあって最後の回が見ていない行も同じように引き継ぐ。決まりは[前の回の合格の引き継ぎ](../docs/rework.md#前の回の合格の引き継ぎ)。最後の回の行で引き継げないものがあれば `draft` にし、その行を挙げる。引き継いだ行の数は `carried` に書く。
+- 記録ごとに対象の版が違う場合は、前の版の記録の行のうち、成果物の全体か、行の `item` が指す部分が変わっていないものを引き継ぐ。検査セッションの記録では、前の回にあって最後の回が見ていない行も同じように引き継ぐ。決まりは[前の回の合格の引き継ぎ](../docs/rework.md#前の回の合格の引き継ぎ)。最後の回の行で引き継げないものがあれば `draft` にし、その行を挙げる。引き継いだ行の数は `carried_over` に書く。
 - その成果物を対象にする、工程0から7の検査が1件も記録にない場合は、状態を変えない。
 - `invalid` の成果物は、無効になる前の記録が1つでも残っていれば、`invalid` のままにする。全ての作業で検査し直すと、解ける。
 - 承認した版が検査に通っている場合は、`approved` のままにする。
@@ -319,6 +323,7 @@ python3 tools/selftest.py --list                   壊し方の一覧を出す
 ```
 python3 tools/render.py <資料のディレクトリ> [--pdf] [--chapter <章のID>] [--only <ID> ...] [--no-png] [--out <出力先>] [--show-ids]
 python3 tools/render.py <資料のディレクトリ> --samples
+python3 tools/render.py <資料のディレクトリ> --overlay <置き場>/results [--chapter <章のID>]
 python3 tools/build.py  <資料のディレクトリ> --level toc|skeleton|placeholder [--pdf] [--no-png] [--out <出力先>]
 python3 tools/render.py --patterns
 ```
@@ -342,6 +347,7 @@ python3 tools/render.py --patterns
 
 - 限定と出どころの置き場は、ブリーフで選んだ資料の型の定義の `annotation` から決める。資料用の定義は `definitions/deck-type.yaml` に置く(`check.py` と同じ読み方)。
 - `--chapter` と `--only` は、指定したスライドだけを描き直し、診断を取り直す。`deck.html` と `deck.pdf` は、全体で作り直す。ほかのスライドの診断は、前の結果を残す。
+- `--overlay <置き場>/results` は、結果を資料の一時の写しに重ねて描く。資料のディレクトリには書かない。出力先の既定は、置き場と並ぶ `build/`(`<置き場>/build/`)である。重ねる道具は `overlay.py` で、`check.py --overlay` と共通である。
 - 終了コードは、描画上の診断にエラーがあれば1。
 - 枠、自動で作るスライド、型ごとのデータの書式、収容量、診断の種類は、[patterns-data.md](patterns-data.md)にある。
 

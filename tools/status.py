@@ -308,7 +308,7 @@ def record_check(root, only=None, strict=False):
         new = {"commit": newest, "rounds": max(int(doc.get("round") or 1) for _, doc in recs),
                "checks": sorted(n for n, _ in recs)}
         if carried and not stale_rows:
-            new["carried"] = [{"record": n, "rows": k} for n, k in sorted(carried.items())]
+            new["carried_over"] = [{"record": n, "rows": k} for n, k in sorted(carried.items())]
         if not failing and not done & set(ledger_checks_for(target)):
             lines.append(f"{target}: 状態を変えない。この成果物を対象にする、工程0から7の検査の記録がない")
             continue

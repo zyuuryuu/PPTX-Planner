@@ -4051,9 +4051,13 @@ def main(argv=None):
     ap.add_argument("--coverage", action="store_true", help="台帳の機械の検査の、実装の状況を出す")
     ap.add_argument("--records", action="store_true", help="検査の記録と実行の記録の書式を確かめる")
     ap.add_argument("--needed", metavar="作業のid", help="AI の作業を起こす前に、対象があるかを出す。要るなら終了コード 0、省けるなら 3")
+    ap.add_argument("--overlay", metavar="結果の置き場",
+                    help="入力を限る作業の結果(restricted/<作業のid>/results)を資料の一時の写しに重ねて検査し、重ねたファイルの行だけを出す。記録は書かない")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("-v", "--verbose", action="store_true", help="合格の行も出す")
     args = ap.parse_args(argv)
+    if args.overlay and (args.write or args.base or args.records or args.needed or args.coverage or args.allow_uncommitted):
+        ap.error("--overlay には --write、--allow-uncommitted、--base、--records、--needed、--coverage を付けない。重ねた写しは記録の対象でない")
 
     if args.coverage:
         return print_coverage()
@@ -4089,6 +4093,9 @@ def main(argv=None):
         ap.error(f"{args.cid} は、検査の台帳にない")
     if args.write and args.task is None and args.stage is None:
         ap.error("--write には、--task か --stage が要る")
+
+    if args.overlay:
+        return main_overlay(args)
 
     rows, errors, todo = run(args.deck, args.stage, args.task, args.cid, args.chapter)
     written = []
@@ -4133,6 +4140,46 @@ def main(argv=None):
         print_results(rows, errors, todo, args.verbose)
         for p in written:
             print(f"検査の記録を書いた: {p}")
+    return 1 if errors or any(level(r) == "fail" for r in rows) else 0
+
+
+# 重ねた写しでは判定できない検査。Git の版の差分を見る。
+OVERLAY_SKIP = {"K07-10"}
+
+
+def main_overlay(args):
+    """--overlay: 結果を重ねた一時の写しを検査し、重ねたファイルの行だけを出す。docs/organization.md の「執筆の確かめ」。"""
+    global BUILD_DIR
+    import overlay
+    tmp, use, skipped = overlay.make(args.deck, args.overlay)
+    if not args.build:
+        build = Path(args.overlay).resolve().parent / "build"
+        BUILD_DIR = str(build) if build.is_dir() else None
+    try:
+        rows, errors, todo = run(str(tmp), args.stage, args.task, args.cid, args.chapter)
+    finally:
+        overlay.remove(tmp)
+    mine = set(use)
+    branch = [r for r in rows if r["check"] in OVERLAY_SKIP]
+    rows = [r for r in rows if r["check"] not in OVERLAY_SKIP]
+    hidden = sum(1 for r in rows if r["artifact"] not in mine)
+    rows = [r for r in rows if r["artifact"] in mine]
+    errors = [e for e in errors if e[0] in mine]
+    notes = [f"重ねたファイル: {'、'.join(use)}"]
+    if skipped:
+        notes.append(f"重ねなかったもの(検査と描画の記録の置き場): {'、'.join(skipped)}")
+    if hidden:
+        notes.append(f"重ねたファイルでない成果物の行 {hidden}件は出さない")
+    if branch:
+        notes.append(f"{'、'.join(sorted({r['check'] for r in branch}))}(章のブランチの変更)は、重ねた写しでは見ない。受け入れる側が作業のブランチで見る")
+    if args.json:
+        print(json.dumps({"results": [dict(r, level=level(r)) for r in rows],
+                          "format_errors": [{"artifact": a, "where": w, "error": m} for a, w, m in errors],
+                          "not_implemented": todo, "overlay": use, "hidden": hidden}, ensure_ascii=False, indent=2))
+    else:
+        for line in notes:
+            print(line)
+        print_results(rows, errors, todo, args.verbose)
     return 1 if errors or any(level(r) == "fail" for r in rows) else 0
 
 
