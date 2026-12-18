@@ -1,3 +1,4 @@
 - 工程0 inspect-brief: 写しだけを読む検査では、検査の記録の commit が分からず "unknown" になった。status.py の版が None になる。進行役が取り込むときに版を補うか、work_order.py が写しの元の版を作業票に書くとよい。
 - 工程0 inspect-brief: K00-06(判定者がユーザー)の判定待ちを書く欄が、検査の記録の書式にない。
 - 工程0: definitions/deck-type.yaml と style.yaml は状態の記録になく、承認を記録できない。工程0の成果物としての扱い(検査の対象か)が工程表で決まっていない。
+- 工程1: 進行役が write-hypotheses の作業票を渡し忘れた(進行役の誤り)。設計は手順から仮説の一覧を作った。
