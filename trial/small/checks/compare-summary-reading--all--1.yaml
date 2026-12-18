@@ -1,0 +1,20 @@
+task: compare-summary-reading
+target:
+- 02-claims.yaml
+- work/answers/read-summary-alone.yaml
+commit: fe30e4d
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K02-23
+  item: answer
+  verdict: pass
+  quote: '社員は公用文作成の考え方の決まりと社内の書き方に沿って、数字と括弧をそろえて書ける / 読み取り: 同書が書き手に任せている点(全角と半角など)を社内で一つに決めて書けば、数字と括弧の書き方はそろう。(結論の向きと範囲が合う)'
+- check: K02-23
+  item: C1
+  verdict: pass
+  quote: '考え方が全角と半角をはじめ一部を書き手に任せる / 読み取りの理由: 同書が全角と半角をはじめ一部を書き手に任せており'
+- check: K02-23
+  item: C2
+  verdict: pass
+  quote: '決まりと言葉の意味や間違えやすい点、迷ったときに引く先を知らない / 読み取りの理由: 社員が決まり、間違えやすい点、迷ったときに引く先を知らない'

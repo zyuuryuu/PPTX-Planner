@@ -1,0 +1,23 @@
+task: compare-derived-answer
+target:
+- 02-claims.yaml
+- work/answers/derive-answer-independently.yaml
+commit: fe30e4d
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K02-18
+  item: answer
+  verdict: fail
+  quote: 社員は公用文作成の考え方の決まりと社内の書き方に沿って、数字と括弧をそろえて書ける
+  reason: '独立の答え「建議が書き手に任せている点は、社内の規則として1つに決め、文書内で統一する」と向きは同じ。食い違い: 独立の答えは原因(研修、間違えやすい点、引く先)に触れず、社内の分かれ方の件数も研修の内容も「分からない」とする。answer は社員が知らないことを補えば書けると述べる。'
+- check: K02-18
+  item: C1
+  verdict: fail
+  quote: 全角と半角をはじめ一部を書き手に任せる
+  reason: 独立の答え「データや金額等の数値は半角数字にする(F006)」「全角か半角か。定めはなく、文書内で統一する(F005)」と両方を載せる。C1 は F006 を載せず、範囲が違う。
+- check: K02-18
+  item: answer
+  verdict: fail
+  quote: 任された点を社内で一つに決め(summary)
+  reason: 独立の答え「決める点は、全角か半角、数え方、概数の書き方、括弧内の句点、符号の用法」と、任された点を全て社内で決める。依頼者の最新の答え A2-2 は、決めるのは3点で、ほかの任された点は文書内でそろえるだけ。独立の答えも answer も A2-2 と範囲が違う。
