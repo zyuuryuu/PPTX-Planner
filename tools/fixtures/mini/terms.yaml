@@ -107,6 +107,20 @@ terms:
     definition: 増えた問い合わせのうち、ある内容の問い合わせが占める割合
     defined_in: null
     no_definition: 指標の名前で、資料の文には出さない
+  - id: T-main-cause
+    term: 主な原因
+    kind: noun
+    definition: 応答率が下がったことを、最も多く説明する事情
+    excludes: [T-other-factor]
+    defined_in: null
+    no_definition: 分類の名前で、一般の語として読める
+  - id: T-other-factor
+    term: ほかの要因
+    kind: noun
+    definition: 主な原因のほかに、応答率に関わる事情
+    members: [T-staff-count]
+    defined_in: null
+    no_definition: 分類の名前で、一般の語として読める
 banned:
   - term: ヘルプデスク
     reason: 窓口と同じ対象を指しうる

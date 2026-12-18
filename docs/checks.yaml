@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 252
+count: 257
 checks:
 
 # ---- 工程0
@@ -487,6 +487,14 @@ checks:
   check: "`summary` の文面に同意する"
   judge: user
 
+- id: K02-27
+  stage: 2
+  group: "主張の骨子"
+  target: "素材台帳: `class`"
+  check: "1つの事実の `class` に、語彙表で互いに排他(`excludes`)の分類が並ばない"
+  judge: machine
+  defined_in: terms.md#分類
+
 # ---- 工程3
 
 - id: K03-01
@@ -852,6 +860,22 @@ checks:
   judge: machine
   defined_in: vocabulary.md#要点のないスライド
 
+- id: K04-32
+  stage: 4
+  group: "構造"
+  target: "ストーリーライン: `title`、`point`、`evidence`"
+  check: "題か要点が分類の語を含むとき、`evidence` の事実の `class` が、その分類と排他でない"
+  judge: machine
+  defined_in: terms.md#分類
+
+- id: K04-33
+  stage: 4
+  group: "構造"
+  target: "章構成: 章と節の `qualifiers`、`not_copied`"
+  check: "節の要点がスライドの要点の限定を、章の要点が節の要点の限定を、写すか `not_copied` に理由を書いている"
+  judge: machine
+  defined_in: writing.md#限定の引き継ぎ
+
 # ---- 工程5
 
 - id: K05-01
@@ -965,6 +989,13 @@ checks:
   target: "仮置きの資料"
   check: "仮置きの資料を見て、見せ方に同意する"
   judge: user
+
+- id: K05-18
+  stage: 5
+  target: "立証の設計: `show`、`focus`、`axis`、`facts`"
+  check: "見せるもの、注目させる点、分類の軸が分類の語を含むとき、`facts` の事実の `class` が、その分類と排他でない"
+  judge: machine
+  defined_in: terms.md#分類
 
 # ---- 工程6
 
@@ -1485,6 +1516,14 @@ checks:
   check: "同じ節で続く2枚が、同じ型で、列の数が同じで、半分以上の列の名前が同じ表なら、全ての列の名前が同じである"
   judge: machine
   defined_in: stages/07-slide-spec.md#資料の中の言及
+
+- id: K07-47
+  stage: 7
+  group: "上流との一致"
+  target: "スライド仕様: `title`、`point`、中身"
+  check: "題か要点が分類の語を含むとき、中身と説明で示す事実の `class` がその分類と排他でない。型のデータの見出しの下に、排他の分類の要素(`members`)の語を置かない"
+  judge: machine
+  defined_in: terms.md#分類
 
 # ---- 工程8
 

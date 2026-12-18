@@ -261,6 +261,12 @@ cases:
     old: |
       summary_qualifiers: [2025年度, 代表番号への着信, 2024年度から2025年度]
     new: ''
+- check: K02-27
+  how: 事実に、互いに排他の分類を並べる
+  edits:
+  - file: 01-sources.yaml
+    old: 'class: [T-other-factor]'
+    new: 'class: [T-other-factor, T-main-cause]'
 - check: K03-01
   how: 主張の割り当てを消す
   edits:
@@ -509,6 +515,20 @@ cases:
     old: |2
         expected: 応答率が下がったことと、その原因が問い合わせの増加であることを述べられる
     new: ''
+- check: K04-32
+  how: 題に、根拠の事実と排他の分類の語を書く
+  edits:
+  - file: 04-storyline.yaml
+    old: 'title: 増えた問い合わせの内訳'
+    new: 'title: ほかの要因の内訳'
+- check: K04-33
+  how: 節の要点が、スライドの限定を写さず、not_copied も書かない
+  edits:
+  - file: 03-chapters.yaml
+    old: |2
+              not_copied:
+                - {qualifier: 同じ番号から30分以内, reason: ch1-s3 のかけ直しの数え方の限定で、節の要点の応答率の変化に関わらない}
+    new: ''
 - check: K05-01
   how: relation を語彙にない値にする
   edits:
@@ -588,6 +608,12 @@ cases:
   - file: work/answers/restore-point-from-proof.yaml
     old: "- target: ap-s2\n"
     new: "- target: ap-s9\n"
+- check: K05-18
+  how: 見せるものに、使う事実と排他の分類の語を書く
+  edits:
+  - file: 05-proof.yaml
+    old: 'show: 増えた問い合わせを、内容で分ける'
+    new: 'show: ほかの要因として、増えた問い合わせを内容で分ける'
 - check: K06-01
   how: 対応表の行を、量の区分が決まらない形にする
   edits:
@@ -786,6 +812,12 @@ cases:
   - file: 07-slides/ch1.yaml
     old: "    type: statement\n    data:\n      value: F003\n"
     new: "    type: table\n    data:\n      columns: [項目, 数え方, 範囲]\n      value: F003\n"
+- check: K07-47
+  how: スライド仕様の題に、中身で示す事実と排他の分類の語を書く
+  edits:
+  - file: 07-slides/ch2.yaml
+    old: 'title: 増えた問い合わせの内訳'
+    new: 'title: ほかの要因の内訳'
 - check: K08-01
   how: 工程2の検査を不合格にする
   edits:
