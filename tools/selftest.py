@@ -498,6 +498,82 @@ def test_status(t):
     shutil.rmtree(deck.parent)
 
 
+def test_carry_over(t):
+    """直した後の再検査で、前の版の記録のうち、変わっていない項目の行を引き継ぐ。docs/rework.md の「前の回の合格の引き継ぎ」。"""
+    repo = Path(tempfile.mkdtemp(prefix="selftest-"))
+    deck = broken_copy([], repo / "deck")
+    for path in (deck / "checks").glob("*"):
+        path.unlink()
+
+    def git(*args):
+        p = subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+                           capture_output=True, text=True)
+        return p.stdout.strip()
+
+    def commit(message):
+        git("add", "-A")
+        git("commit", "-q", "-m", message)
+        return git("rev-parse", "--short", "HEAD")
+
+    def record(name, commit_, rnd, rows, model=True):
+        doc = {"task": name.split("--")[0], "target": "07-slides/ch1.yaml", "commit": commit_, "round": rnd}
+        if model:
+            doc["model"] = "claude-sonnet-5-5"
+        doc["results"] = rows
+        (deck / "checks" / name).write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+    def state():
+        code, out, _ = tool("status.py", "record-check", deck)
+        entry = yaml.safe_load((deck / "status.yaml").read_text(encoding="utf-8"))["artifacts"].get("07-slides/ch1.yaml", {})
+        return code, out, entry
+
+    def row(item, verdict="pass", check="K07-09"):
+        out = {"check": check, "item": item, "verdict": verdict, "quote": "引用"}
+        if verdict == "fail":
+            out["reason"] = "理由"
+        return out
+
+    git("init", "-q")
+    c1 = commit("1")
+    record("inspect-chapter--ch1--1.yaml", c1, 1, [row("ch1-s1"), row("ch1-s2", "fail"), row("ch1-s3")])
+    apply_edits(deck, [{"file": "07-slides/ch1.yaml", "old": "title: 応答率の数え方", "new": "title: 応答率の数え方の定義"}])
+    c2 = commit("2")
+    record("inspect-chapter--ch1--2.yaml", c2, 2, [row("ch1-s2")])
+    code, out, entry = state()
+    t.expect(code == 0 and entry.get("state") == "checked" and entry.get("commit") == c2
+             and entry.get("carried") == [{"record": "checks/inspect-chapter--ch1--1.yaml", "rows": 2}],
+             "直した項目だけを再検査すると、前の回の変わっていない項目の合格を引き継いで checked にする", f"{entry} {out.strip()[-300:]}")
+    record("inspect-chapter--ch1--1.yaml", c1, 1, [row("ch1-s1"), row("ch1-s2", "fail"), row("ch1-s3"),
+                                                    {"check": "K07-25", "verdict": "pass", "quote": "全体"}])
+    code, out, entry = state()
+    t.expect(code == 0 and entry.get("state") == "checked" and "引き継がなかったもの: checks/inspect-chapter--ch1--1.yaml 1行" in out,
+             "前の回の item のない行は、成果物が変わっていれば引き継がず、その数を知らせる", f"{entry} {out.strip()[-300:]}")
+    record("inspect-chapter--ch1--1.yaml", c1, 1, [row("ch1-s1"), row("ch1-s2", "fail"), row("ch1-s3")])
+    apply_edits(deck, [{"file": "07-slides/ch1.yaml", "old": "title: 年度ごとの応答率", "new": "title: 年度ごとの応答率の推移"}])
+    c3 = commit("3")
+    record("inspect-chapter--ch1--3.yaml", c3, 3, [row("ch1-s2")])
+    record("check-chapter-machine--ch1--1.yaml", c2, 1, [row("ch1-s1", "pass", "K07-02"), row("ch1-s3", "pass", "K07-02"),
+                                                          row("ch1-s1 と ch1-s3", "pass", "K07-05")], model=False)
+    code, out, entry = state()
+    t.expect(code == 1 and entry.get("state") == "draft" and "K07-02/ch1-s1" in out and "K07-02/ch1-s3" not in out
+             and "K07-05/ch1-s1 と ch1-s3" in out,
+             "別の作業の記録の版が古く、その行の項目が変わっていれば、引き継がず draft にする。組の item は全ての項目を見る",
+             f"{entry} {out.strip()[-300:]}")
+    (deck / "checks" / "check-chapter-machine--ch1--1.yaml").unlink()
+    record("inspect-chapter--ch1--3.yaml", c3, 3, [row("ch1-s2"), row("ch1-s1", "fail")])
+    code, out, entry = state()
+    t.expect(code == 1 and entry.get("state") == "draft" and "K07-09" in out and "引き継げない" not in out,
+             "最後の回の不合格は、前の回の合格より優先する", f"{entry} {out.strip()[-300:]}")
+    for p in (deck / "checks").glob("inspect-*"):
+        p.unlink()
+    record("check-chapter-machine--ch1--1.yaml", c1, 1, [row("ch1-s6", "fail", "K07-02")], model=False)
+    record("check-chapter-machine--ch1--2.yaml", c3, 2, [row("ch1-s1", "pass", "K07-02")], model=False)
+    code, out, entry = state()
+    t.expect(code == 0 and entry.get("state") == "checked" and "carried" not in entry,
+             "機械の記録は、最後の回だけを使い、前の回の行を引き継がない", f"{entry} {out.strip()[-300:]}")
+    shutil.rmtree(repo)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="道具の自己確認。")
     ap.add_argument("--break", dest="brk", nargs=2, metavar=("検査のID", "出力先"), help="壊した版を作る")
@@ -530,6 +606,7 @@ def main(argv=None):
     rendered = set(test_render(t)) | set(test_built_text(t)) | set(test_annotations(t)) | set(test_branch(t))
     uncovered = test_tables(t, breaks, rendered)
     test_status(t)
+    test_carry_over(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
     print(f"確かめ {t.ok + len(t.ng)}件のうち、通ったもの {t.ok}件、落ちたもの {len(t.ng)}件")

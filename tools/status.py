@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""状態の記録(status.yaml)を書く機械の命令。書式と決まりは docs/rework.md の「状態の記録」「承認の記録」「上流が変わったとき」。
+"""状態の記録(status.yaml)を書く機械の命令。書式と決まりは docs/rework.md の「状態の記録」「前の回の合格の引き継ぎ」「承認の記録」「上流が変わったとき」。
 
 使い方:
   python3 tools/status.py record-check <資料のディレクトリ> [--strict]
@@ -86,23 +86,128 @@ def unchanged_since(root, commit, name):
     return out.returncode == 0
 
 
-def latest_records(root):
-    """作業と対象ごとの、最後の回の検査の記録。(ファイル名, 中身) の一覧。"""
-    best = {}
+def all_rounds(root):
+    """作業と対象ごとの、全ての回の検査の記録。{(作業, 対象): [(回, ファイル名, 中身), ...]}。回の昇順。"""
+    groups = {}
     base = Path(root) / "checks"
     for path in sorted(base.glob("*.yaml")) if base.is_dir() else []:
         m = C.re.fullmatch(r"(.+?)--(.+?)--(\d+)\.yaml", path.name)
         if not m:
             continue
-        key, rnd = (m.group(1), m.group(2)), int(m.group(3))
-        if key not in best or rnd > best[key][0]:
-            best[key] = (rnd, path)
-    out = []
-    for rnd, path in best.values():
         doc = yaml.safe_load(path.read_text(encoding="utf-8"))
         if isinstance(doc, dict):
-            out.append((f"checks/{path.name}", doc))
-    return out
+            groups.setdefault((m.group(1), m.group(2)), []).append((int(m.group(3)), f"checks/{path.name}", doc))
+    return {k: sorted(v, key=lambda r: r[0]) for k, v in groups.items()}
+
+
+def latest_records(root):
+    """作業と対象ごとの、最後の回の検査の記録。(ファイル名, 中身) の一覧。"""
+    return [(name, doc) for rounds in all_rounds(root).values() for _, name, doc in rounds[-1:]]
+
+
+def newest_commit(root, commits):
+    """記録の版のうち、ほかの全ての版を祖先に持つもの。決められなければ None。"""
+    known = sorted({c for c in commits if c is not None})
+    for c in known:
+        ok = True
+        for o in known:
+            out = git(root, "merge-base", "--is-ancestor", o, c)
+            if out is None or out.returncode != 0:
+                ok = False
+                break
+        if ok:
+            return c
+    return None
+
+
+def find_item(doc, item):
+    """成果物の中で、検査の記録の item が指す部分の一覧。見つからなければ None。
+    id がその値の項目、その名前の鍵の値、ドットでつないだ道(order.conclusion など)の順に探す。"""
+    hits = []
+
+    def walk(x):
+        if isinstance(x, dict):
+            if str(x.get("id")) == item:
+                hits.append(x)
+            if item in x:
+                hits.append({item: x[item]})
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(doc)
+    if not hits and "." in item:
+        cur, found = doc, True
+        for part in item.split("."):
+            if isinstance(cur, dict) and part in cur:
+                cur = cur[part]
+            else:
+                found = False
+                break
+        if found:
+            hits.append(cur)
+    return hits or None
+
+
+def carried_rows(root, target, groups, newest):
+    """成果物について、今の版(newest)に当てはまる検査の行を集める。docs/rework.md の「前の回の合格の引き継ぎ」。
+    各作業の最後の回の行に加えて、検査セッションの記録では、前の回にあって最後の回が見ていない行も集める。
+    行の版が newest と違うときは、成果物の全体か、行の item が指す部分が変わっていなければ、その行を引き継ぐ。
+    item が消えた行は捨てる。前の回の行で引き継げないものは、最後の回が見直したものとして捨てる。
+    最後の回の行で引き継げないものは、引き継げない行として返す。
+    戻り値は (当てはまる行, {記録: 引き継いだ行の数}, [(記録, 引き継げない行)], {記録: 捨てた前の回の行の数})。"""
+    rows, carried, stale, dropped, trees = [], {}, [], {}, {}
+
+    def tree(commit):
+        if commit not in trees:
+            trees[commit] = parse(old_text(root, None, commit, target))
+        return trees[commit]
+
+    def located(commit, item):
+        """item が指す部分。「ch1-s1 と ch2-s1」のように組を指す item は、それぞれの部分の並び。"""
+        doc = tree(commit)
+        if doc is None:
+            return None
+        parts = [p.strip() for p in C.re.split(r" と |、|,", item) if p.strip()]
+        found = [find_item(doc, p) for p in parts]
+        return None if not found or any(f is None for f in found) else found
+
+    for rounds in groups:
+        rounds = [r for r in rounds if target in C.target_files(r[2].get("target"))]
+        if not rounds:
+            continue
+        machine = "model" not in rounds[-1][2]     # 機械の記録は、最後の回が全てを見ている
+        seen = set()
+        for i, (_, name, doc) in enumerate(reversed(rounds)):
+            if i > 0 and machine:
+                break
+            c = doc.get("commit")
+            whole = unchanged_between(root, c, newest, target)
+            for row in C.dicts(doc.get("results")):
+                item = row.get("item")
+                key = (row.get("check"), None if item is None else str(item))
+                if key in seen:
+                    continue
+                seen.add(key)
+                if whole:
+                    rows.append(row)
+                    if i > 0:
+                        carried[name] = carried.get(name, 0) + 1
+                    continue
+                before = located(c, key[1]) if item is not None else None
+                after = located(newest, key[1]) if before is not None else None
+                if before is not None and after == before:
+                    rows.append(row)
+                    carried[name] = carried.get(name, 0) + 1
+                elif before is not None and after is None and tree(newest) is not None:
+                    continue                    # 項目が消えた
+                elif i > 0:
+                    dropped[name] = dropped.get(name, 0) + 1    # 前の回の行は、最後の回が見直したものとして捨てる
+                else:
+                    stale.append((name, row))
+    return rows, carried, stale, dropped
 
 
 def ledger_checks_for(name):
@@ -169,7 +274,8 @@ def record_check(root, only=None, strict=False):
         lines += [f"  {f} {w}: {m}" for f, w, m in errors]
         record_check.failed = True
         return lines
-    records = latest_records(root)
+    groups = list(all_rounds(root).values())
+    records = [(name, doc) for rounds in groups for _, name, doc in rounds[-1:]]
     by = {}
     for name, doc in records:
         for target in C.target_files(doc.get("target")):
@@ -184,22 +290,25 @@ def record_check(root, only=None, strict=False):
     record_check.failed = False
     for target in sorted(wanted):
         recs = by[target]
-        fails = [row for _, doc in recs for row in C.dicts(doc.get("results"))
+        commits = [doc.get("commit") for _, doc in recs]
+        newest = newest_commit(root, commits) or max(recs, key=lambda r: (root / r[0]).stat().st_mtime)[1].get("commit")
+        rows, carried, stale_rows, dropped = carried_rows(root, target, groups, newest)
+        stale_rows = [(n, r) for n, r in stale_rows if concerns(r.get("check"), target)]
+        fails = [row for row in rows
                  if row.get("verdict") == "fail" and not C.is_warning(row.get("check")) and concerns(row.get("check"), target)]
         failing = sorted({row["check"] for row in fails if not is_accepted(accepted, row, target)})
         taken = sorted({row["check"] for row in fails if is_accepted(accepted, row, target)})
         if taken:
             lines.append(f"{target}: 受け入れた不合格として扱う({'、'.join(taken)})。資料の表現規約の accepted による")
-        commits = [doc.get("commit") for _, doc in recs]
-        newest = max(recs, key=lambda r: (root / r[0]).stat().st_mtime)[1].get("commit")
-        same = all(unchanged_between(root, c, newest, target) for c in commits)
-        done = {row.get("check") for _, doc in recs for row in C.dicts(doc.get("results"))}
+        done = {row.get("check") for row in rows}
         open_ = [c for c in ledger_checks_for(target) if c not in done]
         waiting = [c for c in open_ if not (C.is_machine(C.ledger()[c]) and c not in C.CHECKS)]
         entry = dict(status["artifacts"].get(target) or {})
         was = entry.get("state")
         new = {"commit": newest, "rounds": max(int(doc.get("round") or 1) for _, doc in recs),
                "checks": sorted(n for n, _ in recs)}
+        if carried and not stale_rows:
+            new["carried"] = [{"record": n, "rows": k} for n, k in sorted(carried.items())]
         if not failing and not done & set(ledger_checks_for(target)):
             lines.append(f"{target}: 状態を変えない。この成果物を対象にする、工程0から7の検査の記録がない")
             continue
@@ -208,13 +317,19 @@ def record_check(root, only=None, strict=False):
             lines.append(f"{target}: invalid のまま。無効になる前の検査の記録が残っている({'、'.join(stale)})。検査し直す")
             record_check.failed = True
             continue
+        shown = [f"{n} {r.get('check')}{'/' + str(r['item']) if r.get('item') is not None else ''}" for n, r in stale_rows[:8]]
+        more = f" ほか{len(stale_rows) - 8}行" if len(stale_rows) > 8 else ""
+        stale_text = (f"版 {newest or 'なし'} に引き継げない検査の行がある({'、'.join(shown)}{more})。"
+                      f"記録の版({'、'.join(sorted(set(map(str, commits))))})から、成果物の全体か、行の item が指す部分が変わった。検査し直す")
         if failing:
             new = {"state": "draft", **new}
             lines.append(f"{target}: draft。不合格の検査がある({'、'.join(failing)})")
+            if stale_rows:
+                lines.append(f"  ほかに、{stale_text}")
             record_check.failed = True
-        elif not same:
+        elif stale_rows:
             new = {"state": "draft", **new}
-            lines.append(f"{target}: draft。検査の記録ごとに対象の版が違い、同じ内容だと確かめられない({'、'.join(map(str, commits))})")
+            lines.append(f"{target}: draft。{stale_text}")
             record_check.failed = True
         elif strict and waiting:
             new = {"state": "draft", **new}
@@ -227,6 +342,10 @@ def record_check(root, only=None, strict=False):
         else:
             new = {"state": "checked", **new}
             lines.append(f"{target}: checked(版 {newest or 'なし'}、{new['rounds']}回目)")
+        if dropped and not stale_rows:
+            lines.append(f"  前の回の行のうち、項目が変わったため引き継がなかったもの: {'、'.join(f'{n} {k}行' for n, k in sorted(dropped.items()))}")
+        if carried and not stale_rows:
+            lines.append(f"  前の版の記録から、変わっていない項目の行を引き継いだ({'、'.join(f'{n} {k}行' for n, k in sorted(carried.items()))})")
         if open_ and not failing:
             lines.append(f"  検査の記録にない、合否にする検査: {'、'.join(open_)}")
         status["artifacts"][target] = new
