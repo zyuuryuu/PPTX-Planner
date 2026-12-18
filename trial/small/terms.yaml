@@ -173,6 +173,13 @@ terms:
     not: [T-comma]
     defined_in: null
     no_definition: null
+  - id: T-kakkonaikuten
+    term: 括弧内の句点
+    kind: noun
+    definition: 括弧の中で文が終わるときに、閉じ括弧の前に打つ句点。打つ位置は建議の決まりで、解説・広報等では文の終わりがはっきりしている場合に限って省くことがある(選べる点)
+    note: 位置(決まり)と省略(選べる点)のどちらを述べるときも、この語で呼ぶ。「括弧の中で終わる文の句点」とは言わない(依頼者の A5-1。decisions.md の D023)
+    defined_in: null
+    no_definition: null
   - id: T-hyoudai
     term: 標題
     kind: noun
@@ -189,6 +196,7 @@ banned:                      # 依頼者が requests/A2-2.md で確かめた、�
   - {term: 書類, reason: 「文書」と同じものを指す, use: [T-bunsho]}
   - {term: 欄, reason: 「箇所」と紛れる。箇所は文書の決まった欄ではない, use: [T-kasho]}
   - {term: カンマ, reason: 「コンマ」の別の書き方, use: [T-comma]}
+  - {term: 括弧の中で終わる文の句点, reason: 「括弧内の句点」と同じものを指す。依頼者が requests/A5-1.md で、言い方をそろえるよう求めた(D023), use: [T-kakkonaikuten]}
 allowed: [送る, 前, 次, 三つ, 合わせる, 決める, 選ぶ, 見る, 知る, 誤る, 両方, 必要, 位置, 全体, 一部,
           通知, 報告, 回, 同じ, 直す, 手順, 先, 後, 及ぶ, 統一, 一つ, 定める, 横書き, 使う, 四桁, 三桁, 以上, 区切る, 書く,
           省略, 基本, 中, 文, 終わる, 場合, 閉じる, 打つ, 内, 点, 注意, 促す, 混在, 単位, 漢字, 方, 人, 迷う, 確かめる,
