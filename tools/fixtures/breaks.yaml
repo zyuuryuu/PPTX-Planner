@@ -59,6 +59,14 @@ cases:
   - file: 01-sources.yaml
     old: 'quote: "2025年度の応答率は62%"'
     new: 'quote: null'
+- check: K01-08
+  how: 出典の文字のファイルを指すが、そのファイルに quote がない
+  edits:
+  - file: sources/report.txt
+    write: "窓口の通話記録。2025年度の応答率は集計中である。"
+  - file: 01-sources.yaml
+    old: "  quote: \"2025年度の応答率は62%\"\n"
+    new: "  quote: \"2025年度の応答率は62%\"\n  source_file: sources/report.txt\n"
 - check: K01-09
   how: quote の数値を value と食い違わせる
   edits:
@@ -231,11 +239,11 @@ cases:
         verified: true
       - id: F009
 - check: K02-20
-  how: summary を2文にする
+  how: summary を3文にする
   edits:
   - file: 02-claims.yaml
     old: 'summary: 窓口の応答率が62%まで下がったのは、担当者が8人のまま、'
-    new: 'summary: 窓口の応答率は62%まで下がった。原因は、担当者が8人のまま、'
+    new: 'summary: 窓口の応答率は62%まで下がった。担当者は増えていない。原因は、担当者が8人のまま、'
 - check: K02-21
   how: summary の数値を主張と食い違わせる
   edits:
@@ -458,6 +466,12 @@ cases:
     old: |2
           - {qualifier: 多くは, reason: 要点は、かけ直す社員の割合を述べず、かけ直しが着信を増やすことだけを述べる}
     new: ''
+- check: K04-31
+  how: ブリーフの制約に例の行がないまま、スライドの役割を例にする
+  edits:
+  - file: 04-storyline.yaml
+    old: "  title: 応答率の数え方\n  point: null\n  role: detail\n"
+    new: "  title: 応答率の数え方\n  point: null\n  role: example\n"
 - check: K04-26
   how: 前の章の出口にない主張を、入口に置く
   edits:
@@ -733,6 +747,33 @@ cases:
     new: |-
       - id: ch2-s3
         status: blocked
+- check: K07-43
+  how: 引用の印を付けた文が、指した事実の quote にない
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: "  sources: [F002, F003]\n"
+    new: "  sources: [F002, F003]\n  verbatim:\n  - {path: text, kind: quote, fact: F002}\n"
+- check: K07-44
+  how: 説明の文で、別の章を位置で指す
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: "  text: 前の年度の応答率は{F002}である\n"
+    new: "  text: 前の年度の応答率は{F002}である。理由は次の章で述べる\n"
+- check: K07-45
+  how: 略語を定義して、後で使わない
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: "  text: 前の年度の応答率は{F002}である\n"
+    new: "  text: 前の年度の応答率(以下「前年度率」という。)は{F002}である\n"
+- check: K07-46
+  how: 同じ節で続く2枚を同じ形の表にし、列の名前を1つだけ変える
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: "    type: plain-list\n    data:\n      items:\n        - 応答率は、着信のうち"
+    new: "    type: table\n    data:\n      columns: [項目, 数え方, 対象]\n      items:\n        - 応答率は、着信のうち"
+  - file: 07-slides/ch1.yaml
+    old: "    type: statement\n    data:\n      value: F003\n"
+    new: "    type: table\n    data:\n      columns: [項目, 数え方, 範囲]\n      value: F003\n"
 - check: K08-01
   how: 工程2の検査を不合格にする
   edits:
@@ -820,6 +861,16 @@ cases:
   - file: 04-storyline.yaml
     old: 'title: 窓口の担当者の人数'
     new: 'title: ヘルプデスクの担当者の人数'
+- check: KX-18
+  how: 登録した短い語(窓口)を含む、使わない語を題に使う
+  stage: 4
+  edits:
+  - file: terms.yaml
+    old: "    use: [T-incoming-call]\n"
+    new: "    use: [T-incoming-call]\n  - term: 窓口係\n    reason: 担当者と同じ対象を指しうる\n    use: [T-agent]\n"
+  - file: 04-storyline.yaml
+    old: 'title: 窓口の担当者の人数'
+    new: 'title: 窓口係の人数'
 - check: KX-19
   how: 題の語の送り仮名を変える
   stage: 4

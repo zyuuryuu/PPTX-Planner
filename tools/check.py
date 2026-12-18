@@ -740,6 +740,39 @@ def body_strings(body, known_ids):
     return out
 
 
+def verbatim_entries(slide):
+    """スライド仕様の verbatim(資料の書き手の文でない文: 引用と例文)。(項目の位置の正規表現, 1件) の並び。
+    位置は body.data.rows[*][1] のように書き、[*] はどの番号にも当たる。位置より下の文も含む。"""
+    out = []
+    for v in dicts(slide.get("verbatim")):
+        path = v.get("path")
+        if isinstance(path, str) and path:
+            pat = re.escape(path).replace(r"\[\*\]", r"\[\d+\]")
+            out.append((re.compile(pat + r"(?:$|[.\[])"), v))
+    return out
+
+
+def is_verbatim(slide, path):
+    return any(rx.match(path) for rx, _ in verbatim_entries(slide))
+
+
+def quote_norm(x):
+    """引用の照合のための正規化。全角と半角を揃え、空白と改行を除く。"""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", x or ""))
+
+
+def quote_found(part, whole):
+    """part の文が、省略の印(…、...、(略))で区切った断片ごとに、順に whole にあるか。"""
+    pieces = [quote_norm(p) for p in re.split(r"…+|\.{3,}|[（(]略[）)]", part)]
+    text, pos = quote_norm(whole), 0
+    for p in (p for p in pieces if p):
+        i = text.find(p, pos)
+        if i < 0:
+            return False
+        pos = i + len(p)
+    return True
+
+
 def stage_texts(deck, stage):
     """工程ごとの、読み手に見せる文。"""
     out = []
@@ -769,10 +802,11 @@ def stage_texts(deck, stage):
             known |= {r.get("id") for r in dicts(f.get("regions"))}
         for name, s in deck.slide_specs():
             for field, kind in (("title", "title"), ("point", "point"), ("text", "text"), ("notes", "notes")):
-                if isinstance(s.get(field), str):
+                if isinstance(s.get(field), str) and not is_verbatim(s, field):
                     out.append(Text(name, s.get("id"), field, kind, s[field]))
             for path, value in body_strings(s.get("body"), known):
-                out.append(Text(name, s.get("id"), path, "body", value))
+                if not is_verbatim(s, path):    # 引用と例文は、資料の書き手の文でないため、文の検査に掛けない
+                    out.append(Text(name, s.get("id"), path, "body", value))
     return out
 
 
@@ -815,8 +849,18 @@ class Vocabulary:
         return re.findall(rf"[{KANJI}]+|[ァ-ヴー]+|[A-Za-z][A-Za-z0-9-]*", masked)
 
     def banned_in(self, s):
-        masked = self.mask(s, stems=False)
-        return [b for b in self.banned if b in masked]
+        """使わない語を含むか。使わない語を一部に含む、より長い登録の語(「構成図」の中の「構成」)だけを消して探す。
+        登録した短い語(「文」)を先に消すと、それを含む使わない語(「1文」「文章」)を見逃すため。"""
+        plain = strip_refs(s)
+        found = []
+        for b in self.banned:
+            m = plain
+            for w in self.words:
+                if b in w and w != b:
+                    m = m.replace(w, "\0")
+            if b in m:
+                found.append(b)
+        return found
 
     def variants(self, s):
         """語彙表の語の、表記の揺れ。長音の有無、全角と半角、漢字の間の送り仮名を正規化して比べる。"""
@@ -995,6 +1039,28 @@ def k01_06(d, r):
         if f.get("kind") == "fact":
             lack = [k for k in ("source", "locator", "quote") if not f.get(k)]
             R.judge(not lack, f["id"], f.get("quote") or f.get("statement"), "、".join(lack) + " がない")
+
+
+@check("K01-08", needs=[SOURCES],
+       partial="出典の文字のファイル(source_file)を持つ事実だけ、quote が、空白を除いてそのファイルにあるかを見る。"
+               "切り取り方が前後の条件、範囲、主体を落としていないかと、source_file のない事実は、検査セッションが見る")
+def k01_08(d, r):
+    R = r.of("K01-08", SOURCES)
+    cache = {}
+    for fid, f in d.facts.items():
+        src = f.get("source_file")
+        if f.get("kind") != "fact" or not src:
+            continue
+        if src not in cache:
+            path = d.root / src
+            cache[src] = path.read_text(encoding="utf-8") if path.is_file() else None
+        whole = cache[src]
+        if whole is None:
+            R.ng(fid, f"source_file: {src}", "出典の文字のファイルがない。資料のディレクトリからの位置で書く")
+            continue
+        quote = text_of(f.get("quote"))
+        R.judge(bool(quote) and quote_found(quote, whole), fid, short(quote, 50),
+                f"quote が、出典の文字({src})にない(空白を除いて照合した)。ルビや改行の混入でないかを確かめ、quote を出典の文字のとおりに直す")
 
 
 @check("K01-09", needs=[SOURCES])
@@ -1347,12 +1413,15 @@ def k02_summary(d, r):
     problems = []
     if not s:
         problems.append("summary がない")
-    if len(sentences(s)) > 1:
-        problems.append("1文でない")
+    parts = sentences(s)
+    if len(parts) > 2:
+        problems.append(f"{len(parts)}文ある。結論の1文と、理由の1文までとする")
     if limit is None:
-        problems.append("資料の表現規約に、要約の文の字数の上限(limits.summary_max_chars)がない")
-    elif len(s) > limit:
-        problems.append(f"{len(s)}字で、上限の{limit}字を超える")
+        problems.append("資料の表現規約に、要約の文の1文の字数の上限(limits.summary_max_chars)がない")
+    else:
+        for i, p in enumerate(parts[:2]):
+            if len(p) > limit:
+                problems.append(f"{('結論', '理由')[i]}の文が{len(p)}字で、上限の{limit}字を超える")
     R20.judge(not problems, None, s, "。".join(problems))
     num = Numbers(d)
     in_claims, in_facts = set(), set()
@@ -1551,6 +1620,17 @@ def k04_shape(d, r):
         if d.has_point(s):
             R13.judge(isinstance(s.get("question"), str) and bool(s["question"].strip()), sid,
                       s.get("question") or s.get("title"), "要点を持つスライドに、問いが1つない")
+
+
+@check("K04-31", needs=[STORY, BRIEF])
+def k04_31(d, r):
+    R = r.of("K04-31", STORY)
+    for s in d.story:
+        role = s.get("role")
+        key = {"example": "例", "exercise": "演習"}.get(role)
+        if key:
+            R.judge(bool(d.brief_attrs("制約", key)), s.get("id"), f"role: {role}",
+                    f"役割が {role} だが、ブリーフの制約に「{key}」の行(依頼者が求めた{key})がない")
 
 
 @check("K04-02", needs=[STORY, BRIEF])
@@ -2179,6 +2259,103 @@ def k07_10(d, r):
                 f"章 {chapter} のスライド仕様({prefix}{SLIDES}{chapter}.yaml)以外のファイルを変えている")
 
 
+def slide_value(slide, path):
+    """スライド仕様の、位置(body.data.rows[*][1] など)に当たる文を全て返す。"""
+    known = set()
+    vals = [(f, slide.get(f)) for f in ("title", "point", "text", "notes") if isinstance(slide.get(f), str)]
+    vals += body_strings(slide.get("body"), known)
+    rx = re.compile(re.escape(path).replace(r"\[\*\]", r"\[\d+\]") + r"(?:$|[.\[])")
+    return [v for p, v in vals if rx.match(p)]
+
+
+@check("K07-43", needs=[SOURCES])
+def k07_43(d, r):
+    for name, s in d.slide_specs():
+        R = r.of("K07-43", name)
+        sid = s.get("id")
+        for i, v in enumerate(as_list(s.get("verbatim"))):
+            where = f"{sid} verbatim[{i}]"
+            if not isinstance(v, dict):
+                R.ng(where, str(v), "verbatim の1件が、path と kind を持つ形でない")
+                continue
+            path, kind = v.get("path"), v.get("kind")
+            values = slide_value(s, path) if isinstance(path, str) else []
+            if not values:
+                R.ng(where, f"path: {path}", "path に当たる文がスライド仕様にない")
+                continue
+            if kind == "example":
+                R.ok(where, f"例文: {short(values[0], 40)}")
+            elif kind == "quote":
+                fid = v.get("fact")
+                fact = d.facts.get(fid)
+                if fid not in as_list(s.get("sources")) or not fact:
+                    R.ng(where, f"fact: {fid}", "引用の fact が、このスライドの sources の事実でない")
+                    continue
+                miss = [x for x in values if not quote_found(x, text_of(fact.get("quote")))]
+                R.judge(not miss, where, f"{fid}: {short(values[0], 40)}",
+                        f"引用の文が、事実 {fid} の quote にない(省略の印「…」で区切った断片ごとに、空白を除いて照合した): " + "、".join(short(x, 30) for x in miss))
+            else:
+                R.ng(where, f"kind: {kind}", "kind が quote(引用)でも example(例文)でもない")
+
+
+def ordered_specs(d):
+    """スライド仕様を、ストーリーラインの順に (ファイル名, スライド仕様, ストーリーラインの1件) で返す。"""
+    specs = {s.get("id"): (name, s) for name, s in d.slide_specs()}
+    return [(specs[x.get("id")][0], specs[x.get("id")][1], x) for x in d.story if x.get("id") in specs]
+
+
+def spec_strings(slide, with_verbatim=False):
+    """スライド仕様の、読み手が目にする文(題、要点、説明、ノート、中身)を (位置, 文) で返す。"""
+    out = [(f, slide[f]) for f in ("title", "point", "text", "notes") if isinstance(slide.get(f), str)]
+    out += body_strings(slide.get("body"), set())
+    return out if with_verbatim else [(p, v) for p, v in out if not is_verbatim(slide, p)]
+
+
+RELATIVE_RE = re.compile(r"(?:次|前|後|先|上|下|以下|以上)の(?:章|節|スライド|ページ)|前章|次章|後述|前述|後掲|前掲")
+ABBREV_RE = re.compile(r"以下[、,]?[「『]([^」』]{1,20})[」』](?:という|とする|と呼ぶ)")
+
+
+@check("K07-44", "K07-45", "K07-46", needs=[STORY],
+       partial={"K07-46": "同じ節で続く2枚が同じ型で、列の数が同じ、かつ半分以上の列の名前が同じ表を、同じ形の表とみなす。それ以外の表どうしは比べない"})
+def k07_mentions(d, r):
+    order = ordered_specs(d)
+    # K07-44 位置で指す言及
+    for name, s, _ in order:
+        R = r.of("K07-44", name)
+        hits = [f"{p}: {m.group(0)}" for p, v in spec_strings(s) if p != "notes"    # ノートは話し手の合図(「次のスライドで」)に使うため見ない
+                for m in RELATIVE_RE.finditer(strip_refs(v))]
+        R.judge(not hits, s.get("id"), "、".join(hits) or "位置で指す言及なし",
+                "別の章やスライドを、位置(「次の章」「前のスライド」など)で指している。スライドのID({ch3-s1})で指す: " + "、".join(hits))
+    # K07-45 定義した略語を、後で使っているか
+    flat = [(name, s.get("id"), p, v) for name, s, _ in order for p, v in spec_strings(s, with_verbatim=True)]
+    for i, (name, sid, p, v) in enumerate(flat):
+        for m in ABBREV_RE.finditer(v):
+            ab = m.group(1)
+            later = v[m.end():].count(ab) + sum(x[3].count(ab) for x in flat[i + 1:])
+            r.of("K07-45", name).judge(later > 0, f"{sid} {p}", short(v, 50),
+                                         f"略語「{ab}」を定義したが、後で使っていない。略語を定義せずに元の語を書く")
+    # K07-46 同じ形の表の列の名前
+    def cols(s):
+        body = s.get("body") if isinstance(s.get("body"), dict) else {}
+        data = body.get("data") if isinstance(body.get("data"), dict) else {}
+        c = data.get("columns")
+        if not isinstance(c, list):
+            return None
+        return [x.get("name") if isinstance(x, dict) else x for x in c]
+    for (n1, a, sa), (n2, b, sb) in zip(order, order[1:]):
+        ca, cb = cols(a), cols(b)
+        same_place = sa.get("section") == sb.get("section") and sa.get("section")
+        same_type = (a.get("body") or {}).get("type") == (b.get("body") or {}).get("type")
+        if not (ca and cb and same_place and same_type and len(ca) == len(cb)):
+            continue
+        same = sum(x == y for x, y in zip(ca, cb))
+        if same * 2 < len(ca):
+            continue
+        diff = [f"{i}: {x} / {y}" for i, (x, y) in enumerate(zip(ca, cb)) if x != y]
+        r.of("K07-46", n2).judge(not diff, f"{a.get('id')} と {b.get('id')}", "列: " + "、".join(map(str, cb)),
+                                 "同じ形の表なのに、列の名前が違う(列の番号: 前のスライド / このスライド): " + "、".join(diff))
+
+
 @check("K07-11", "K07-24", needs=[SOURCES, STORY])
 def k07_refs(d, r):
     known = d.all_ids()
@@ -2198,6 +2375,8 @@ def k07_refs(d, r):
                 bad.append(f"{path}: {x}")
             elif isinstance(x, str):
                 rest = strip_refs(x)
+                if is_verbatim(s, path):
+                    return
                 if x not in known and re.search(r"[0-9０-９]", ID_RE.sub("", rest)):
                     bad.append(f"{path}: {short(x, 30)}")
             elif isinstance(x, list):

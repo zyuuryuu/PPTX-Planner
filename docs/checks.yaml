@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 246
+count: 251
 checks:
 
 # ---- 工程0
@@ -118,7 +118,8 @@ checks:
   group: "素材台帳"
   target: "素材台帳: `fact` の `quote`"
   check: "`fact` の `quote` が出典に実在する。`quote` の切り取り方が、出典の前後にある条件、範囲、主体を落としていない。落としている場合は、`quote` を広げる"
-  judge: inspector
+  judge: [machine, inspector]
+  judge_text: "事実に出典の文字のファイル(`source_file`)があれば、機械が `quote` を空白を除いて照合する。検査セッションは、機械が見つけられなかったものと、切り取り方が条件、範囲、主体を落としていないか、`source_file` のない事実を見る"
   critical: true
   note: "確認できないものは `verified: false` のまま残す。"
 
@@ -438,7 +439,7 @@ checks:
   stage: 2
   group: "主張の骨子"
   target: "主張の骨子: `summary`"
-  check: "`summary` が1文である。字数が、資料の表現規約が定める上限以下である"
+  check: "`summary` が、結論の1文か、結論の1文と理由の1文である。それぞれの文の字数が、資料の表現規約が定める上限(`limits.summary_max_chars`)以下である"
   judge: machine
 
 - id: K02-21
@@ -804,7 +805,7 @@ checks:
   stage: 4
   group: "題と要点"
   target: "ストーリーライン: 本編のスライド"
-  check: "本編の全てのスライドが除去の検査を通る。通らないスライドは、付録に回すか捨てる"
+  check: "本編の全てのスライドが除去の検査を通る。通らないスライドは、付録に回すか捨てる。役割が例(`example`)と演習(`exercise`)のスライドは見ない"
   judge: inspector
   defined_in: checks.md#意味の検査
 
@@ -842,6 +843,14 @@ checks:
   target: "骨組みの資料"
   check: "骨組みの資料を見て、章ごとに、題、要点、出どころに同意する"
   judge: user
+
+- id: K04-31
+  stage: 4
+  group: "構造"
+  target: "ストーリーライン: `role` が `example`、`exercise` のスライド"
+  check: "役割が例(`example`)のスライドがあれば、ブリーフの制約に `例` の行がある。役割が演習(`exercise`)のスライドがあれば、ブリーフの制約に `演習` の行がある"
+  judge: machine
+  defined_in: vocabulary.md#要点のないスライド
 
 # ---- 工程5
 
@@ -1442,6 +1451,38 @@ checks:
   judge: [reader, machine]
   judge_text: "読み手の役のセッションが読み、PMが出口の状態と到達点を機械的に照合する"
   defined_in: stages/08-integration.md#実行の方法
+
+- id: K07-43
+  stage: 7
+  group: "引用と例文"
+  target: "スライド仕様: `verbatim`"
+  check: "`verbatim` の各項目の `path` に当たる文がある。`kind` が `quote` なら、`fact` がスライドの `sources` の事実で、文が省略の印で区切った断片ごとにその事実の `quote` にある"
+  judge: machine
+  defined_in: stages/07-slide-spec.md#引用と例文
+
+- id: K07-44
+  stage: 7
+  group: "資料の中の言及"
+  target: "スライド仕様: 題、要点、説明、中身の文(ノートと `verbatim` を除く)"
+  check: "別の章やスライドを、位置(「次の章」「前のスライド」「後述」など)で指していない。スライドのIDで指す"
+  judge: machine
+  defined_in: stages/07-slide-spec.md#資料の中の言及
+
+- id: K07-45
+  stage: 7
+  group: "資料の中の言及"
+  target: "スライド仕様: 略語の定義(「以下「〇〇」という」)"
+  check: "定義した略語を、定義した後に1回以上使っている"
+  judge: machine
+  defined_in: stages/07-slide-spec.md#資料の中の言及
+
+- id: K07-46
+  stage: 7
+  group: "資料の中の言及"
+  target: "スライド仕様: 同じ節で続く、同じ形の表の列の名前"
+  check: "同じ節で続く2枚が、同じ型で、列の数が同じで、半分以上の列の名前が同じ表なら、全ての列の名前が同じである"
+  judge: machine
+  defined_in: stages/07-slide-spec.md#資料の中の言及
 
 # ---- 工程8
 
