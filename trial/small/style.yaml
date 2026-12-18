@@ -64,3 +64,12 @@ rules:
 # 例の文は全て架空で、スライド仕様の verbatim に印を付ける(docs/stages/07-slide-spec.md の「引用と例文」)。
 # 表記の機械の検査(KX-16、KX-20)が例の文を拾う場合の扱いは、工程7に入る前に決める。
 terms: terms.yaml
+
+# 受け入れた不合格(docs/rework.md の「受け入れた不合格の記録」)。
+accepted:
+  - check: K01-18
+    artifact: 01-plan.yaml
+    item: null               # 道具がこの検査の対象を null で記録するため、null のほかに書けない
+    reason: 残る不合格の理由は Q1.3.1 の partial だけで、その後半(数か所に絞れるか)は依頼者が探索の限界として受け入れた(requests/A1-3.md)。絞れるかは工程2で設計セッションが判断し、理由と一緒に依頼者に見せる
+    by: user
+    decision: D005
