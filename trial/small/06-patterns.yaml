@@ -3,6 +3,7 @@
 # 型の定義は definitions/patterns.yaml(付属する型の候補 docs/patterns.md に、資料の定義を重ねる)。
 # 描ける型は tools/render.py --patterns の13種。構造・階層に使える型は tree だけで、表(table)は comparable を伝えるため、
 # comparable を holds に持たない6枚で偽の含意になる。型を tree に決めた経緯は decisions.md の D024。
+# 形からの読み取りを受けて tree の implies を足し、ch3-s1 が K06-03 に落ちる扱いは D027(依頼者の判断待ち)。
 # 収容量: 各型の収容量(tools/patterns-data.md)を超えるスライドはない見込みで、size: over の行は置かない。
 #   最も量の多い ch5-s1(構造・階層)は、葉を6つにまとめて tree の収容量(葉6、3段)に収めた(06-samples/tree.yaml)。
 #   ch2-s1 は葉が5つ(日付と時刻1、数2、括弧2)で収まる。並列の列挙の2枚は2項目で、箇条書きの収容量(2行の項目で4項目)に収まる。

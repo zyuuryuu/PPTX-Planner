@@ -1,5 +1,6 @@
 # 資料の型の定義(docs/patterns.md の「定義の項目」)。この資料で使う型だけを置き、付属する型の候補に重ねる。
-# implies は付属する型の候補の表のまま変えていない。expresses は、この資料で描く形(tools/render.py)から決めた(decisions.md の D024)。
+# implies は付属する型の候補の表から始め、形からの読み取り(K06-12)を受けて tree に3つ足した(decisions.md の D027)。
+# expresses は、この資料で描く形(tools/render.py)から決めた(decisions.md の D024、D027)。
 # capacity は tools/patterns-data.md の収容量の値(描画の道具が決めた値)を写した。
 - id: statement
   relations: [statement]
@@ -15,6 +16,8 @@
   relations: [list]
   base: none
   expresses: []              # 囲まずに縦に並べる形。項目の間の関係を表さない
+  # implies を空のままとする。見本の読み取り(grouped、equal-weight、main-and-sub)は見出しと下の項目の形から来て、
+  # 中身にも当てはまるが、並列の列挙の holds は空と決まっている(K05-11)ため、implies に足すと K06-03 に落ちる(D027)。
   implies: []
   data: {items: [{text: 項目, sub: [下の項目]}]}
   point_position: below-title
@@ -28,8 +31,12 @@
   # hierarchical: 段を下げて親につなぐ。contained、grouped: 同じ親の下に子を集め、親が子を含む。
   # comparable: 同じ段の節を、段の見出し(levels)の同じ観点で述べ、端を揃えて縦に並べる。
   # distinct-kinds: 親を分けることで、種類の違う子を別の枝に置く(色相や形は変えない)。
-  expresses: [hierarchical, contained, grouped, comparable, distinct-kinds]
-  implies: [hierarchical]
+  # connected、equal-weight: 親と子を線でつなぎ、同じ段の節と葉を同じ大きさの枠で描く。
+  # implies: 木の形が、中身によらず必ず伝える関係。段を下げて線でつなぐ(hierarchical、connected。線でつなぐは connected が強い)、
+  #   同じ親の下に子を集める(grouped。近くに置くは強い)、同じ段を同じ大きさの枠にする(equal-weight。同じ大きさにするは強い)。
+  #   見本の読み取りにあった ordered は、見本の中身の「1段目」「2段目」「見る順」の文字から来たもので、型の形からではない(D027)。
+  expresses: [hierarchical, connected, contained, grouped, equal-weight, comparable, distinct-kinds]
+  implies: [hierarchical, connected, grouped, equal-weight]
   data: {root: 根の名前, levels: [段の見出し], children: [{name: 節の名前, children: [葉の名前]}]}
   point_position: below-title
   capacity: {leaves: 6, name_chars: 20, depth: 3}
