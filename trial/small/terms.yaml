@@ -3,6 +3,8 @@
 # 対象を指す語は terms に、一般の語は allowed に入れた。対象を指す語の一覧は、依頼者が確認した(requests/Q2-3.md、A2-3.md。decisions.md D015)。
 # A2-3 の直し2点(社員の意味に使わない語を使わない、書名や文書名に社内の文書の題名を入れる)を反映した。
 # banned は、依頼者が使わないと言った語を入れた(A2-3 の3で、受講者、カンマ、社内ルール、社内規定を足した)。
+# 凍結: 2026-12-19。依頼者が型の見本とあわせて承認した(requests/Q6-1.md、A6-1.md。decisions.md D029)。
+# 凍結の後は、docs/terms.md の「語の登録の手順」を経ずに、語を足すことも変えることもしない。
 terms:
   - id: T-shain
     term: 社員
@@ -175,8 +177,24 @@ terms:
     note: 依頼者の言葉(A0-1、A0-6、A2-4)。工程3で登録した(D018)。文の中で「一覧」と縮めて呼ぶ
     defined_in: null
     no_definition: 資料の最後のスライドそのもので、映せば分かる
+  - id: T-go-kousei
+    term: 語を構成する数
+    kind: noun
+    definition: 「二者択一」の「二」のように、語の一部になっている数
+    not: [T-mittsu]
+    note: 依頼者が A5-1 で社員に見せる言い方に決め、A6-1 の2で登録を認めた(候補 TC-05、約束 PM-42)。例の「二者択一」などは例として添える
+    defined_in: ch2-s1
+    no_definition: null
+  - id: T-kenshu-tantou
+    term: 研修の担当者
+    kind: noun
+    definition: この研修と先月の研修を受け持ち、社員の通知や報告を直してきた社内の人
+    not: [T-shain]
+    note: 依頼者自身。依頼者が A4-1 で、スライドでは「研修の担当者」と書くよう求め、A6-1 の3で先月の研修の講師と同じ人だと答えた(候補 TC-07、約束 PM-38、PM-45)
+    defined_in: null
+    no_definition: 読み手にとって、前回に続いて教える人で、説明が要らない
 # 凍結の前の候補(工程6の propose-term-merges、decisions.md D027)。同じ概念を指していそうな語の組(same)と、2つの意味で使われていそうな語(two-meanings)。
-# 判断(decision)は依頼者の答えを書く。答えがまだのものは null。候補と判断の置き場は docs に定めがないため、項目の名前は設計セッションが決めた。
+# 判断(decision)は依頼者の答えを書く。choice の proposal は、proposal の案のとおりに決めたことを示す。全て A5-1 か A6-1 で答えが出た。候補と判断の置き場は docs に定めがないため、項目の名前は設計セッションが決めた。
 candidates:
   - id: TC-01
     kind: same
@@ -184,21 +202,21 @@ candidates:
     found_in: 語彙表の T-kangaekata、素材台帳の出典と事実の文
     proposal: スライドの文では「考え方」と括弧付きで書き、最初に出るところで正式の名前を添える(今の注記のまま)。出典の欄は正式の名前のまま
     alternative: どのスライドでも正式の名前で書く
-    decision: null
+    decision: {choice: proposal, by: user, from: requests/A6-1.md}
   - id: TC-02
     kind: same
     words: [書名や文書名, 題名]
     found_in: 語彙表の T-shomei(定義に「題名」を使う)、ch3-s3 の見せ方(本の書名、社内の文書の題名)
     proposal: 決まりが当たる対象をまとめて指すときは「書名や文書名」、例で一つずつ言うときは「本の書名」「社内の文書の題名」と一般の語の「題名」を使う。別の概念として分ける
     alternative: 「題名」も「書名や文書名」にそろえる(「社内の文書の書名や文書名」のようになり、言いにくい)
-    decision: null
+    decision: {choice: proposal, by: user, from: requests/A6-1.md, note: 見本の ch1-s2 の「曜日や書名の括弧」を「曜日や書名や文書名の括弧」に直した(依頼者の指摘)}
   - id: TC-03
     kind: same
     words: [迷ったときに見る一覧, 一覧]
     found_in: 語彙表の T-ichiran の注記、allowed の「一覧」
     proposal: 題では「迷ったときに見る一覧」、文の中では「一覧」と縮める(今の注記のまま)
     alternative: 文の中でも縮めない
-    decision: null
+    decision: {choice: proposal, by: user, from: requests/A6-1.md}
   - id: TC-04
     kind: same
     words: [句点, 括弧の中の「。」]
@@ -212,35 +230,35 @@ candidates:
     found_in: requests/Q5-1.md の表と、ch2-s1 の要点
     proposal: 「語を構成する数」にそろえ、「二者択一」などは例として添える。あわせて「語を構成する数」を対象を指す語として登録する(定義の案は「「二者択一」の「二」のように、語の一部になっている数」)
     alternative: 登録せず、「語」と「構成」を一般の語のまま使う
-    decision: {choice: 語を構成する数, by: user, from: requests/A5-1.md, note: 登録するかはまだ聞いていない}
+    decision: {choice: 語を構成する数, by: user, from: requests/A5-1.md, note: 登録は A6-1 の2で認めた(T-go-kousei)}
   - id: TC-06
     kind: same
     words: [三つ, 「三つ」のような数え方, 常用漢字表の訓による数え方]
     found_in: 語彙表の T-mittsu、ch2-s3 の要点、ch2-s1 の脚注の限定(素材台帳の文字列)
     proposal: スライドの文では「「三つ」のような数え方」と書く。「常用漢字表の訓による数え方」は脚注の限定(台帳の文字列)にだけ残り、脚注を整理するときに扱う(約束 PM-41)
     alternative: スライドの文でも「常用漢字表の訓による数え方」を使う
-    decision: null
+    decision: {choice: proposal, by: user, from: requests/A6-1.md}
   - id: TC-07
     kind: same
     words: [研修の担当者, 依頼者, 先月の研修の講師]
     found_in: 素材台帳の出典(「研修の担当者(先月の研修の講師、または研修の担当者)」)と事実の文(「依頼者によると」)。見本の脚注に出る
     proposal: 「研修の担当者」を対象を指す語として登録し、台帳の置き換えの後に「依頼者」を使わない語に入れる(約束 PM-38)。「先月の研修の講師」と「研修の担当者」が同じ人かを依頼者に確かめ、同じなら出典の括弧書きを除く
     alternative: 出典の括弧書きを残す
-    decision: null
+    decision: {choice: 研修の担当者, by: user, from: requests/A6-1.md, note: 先月の研修の講師と同じ人。T-kenshu-tantou を登録し、「先月の研修の講師」を banned に入れた。「依頼者」は素材台帳の事実の文などに残るため、置き換えの後に banned に入れる(約束 PM-38、工程7)}
   - id: TC-08
     kind: two-meanings
     words: [決まり]
     found_in: 1章の節の題「二つの決まり」、見本の文「社内で一つに決めた決まり」
     proposal: 単独の「決まり」は、二つの決まりをまとめて指すときと、決まりの文の一つ一つを指すときだけに使い、どちらか一方の種類を指すときは必ず「「考え方」の決まり」「社内の決まり」と書く
     alternative: 単独の「決まり」を使わない
-    decision: null
+    decision: {choice: proposal, by: user, from: requests/A6-1.md}
   - id: TC-09
     kind: same
     words: [日付, 年月日]
     found_in: 語彙表の T-hizuke、ch2-s3 の脚注の限定「とりわけ年月日などの一まとまりの部分」(素材台帳の文字列)
     proposal: スライドの文では「日付」と書く。「年月日」は台帳の文字列の限定にだけ残る
     alternative: null
-    decision: null
+    decision: {choice: proposal, by: user, from: requests/A6-1.md}
 banned:
   - term: 職員
     reason: 依頼者が、資料の全体で「社員」にそろえると決めた(requests/A0-1.md、約束 PM-01)
@@ -266,6 +284,9 @@ banned:
     reason: 依頼者が「身についたか」でよいと決めた(requests/A0-7.md、約束 PM-14)
   - term: 数か所
     reason: 依頼者が、同じものを指す「数か所」と「点」を「点」にそろえると決めた(requests/A2-4.md の言い方の1、約束 PM-33)。「点」は対象を指す語ではなく allowed にある
+  - term: 先月の研修の講師
+    reason: 依頼者が、研修の担当者と同じ人で「研修の担当者」に統一すると決めた(requests/A6-1.md の3、約束 PM-45)
+    use: [T-kenshu-tantou]
 allowed:
   - 書き方
   - 一つ

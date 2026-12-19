@@ -343,5 +343,32 @@ promises:
     due: 7
     fulfilled_by: [ch2-s1]
     look_for: [語を構成する数]
+  - id: PM-43
+    what: 社員の書き方の様子の出どころは、スライド(脚注と出典の一覧を含む)で「研修の担当者の印象」と書き、「依頼者の感覚」「研修の担当者の証言」と書かない
+    said: 社員に見せるので「研修の担当者の印象」にそろえてください。
+    from: requests/A6-1.md
+    due: 7
+    fulfilled_by: [ch1-s2]
+    look_for: [研修の担当者の印象]
+    must_not: [依頼者の感覚, 研修の担当者の証言]
+    must_not_in: deck
+    # 素材台帳の出典と限定を置き換え、写した先も同じ置き換えにした(字句だけの直しの届け出。decisions.md D029)
+  - id: PM-44
+    what: スライドの下の小さな文字(限定の脚注)に言葉の切れ端を並べない。残すなら読める文にし、読めないなら外す
+    said: 残すなら読める文にしてください。読めないなら外してください。
+    from: requests/A6-1.md
+    due: 7
+    fulfilled_by: [ch1-s1, ch1-s2, ch2-s1, ch2-s2, ch2-s3, ch2-s4, ch3-s1, ch3-s2, ch3-s3, ch4-s1]
+    look_for: []
+    look_for_none: 文として読めるかは語では確かめられない。スライド仕様の qualifiers と、ビルドした脚注を、検査セッションと依頼者が読む。見本の ch2-s3、および ch2-s4、ch3-s3、ch3-1 の断片は not_copied に移した(decisions.md D029)。ch2-s1、ch2-s2、ch3-1、ch3-2 などには、素材台帳の限定を文字列のまま写した切れ端が残る
+  - id: PM-45
+    what: 先月の研修の講師と研修の担当者は同じ人で、スライドでは「研修の担当者」に統一し、「先月の研修の講師」と書かない
+    said: 先月の研修の講師も、研修の担当者も私です。「研修の担当者」に統一してください。
+    from: requests/A6-1.md
+    due: 7
+    fulfilled_by: []
+    look_for: []
+    must_not: [先月の研修の講師]
+    must_not_in: deck
 not_promised:
   - {answer: requests/A1-2.md, reason: 受講者の書き方で見たことの証言と、社内に書き方の決まりがないことの答えで、資料に入れるもの・入れないものの指定はない。証言は素材台帳に testimony として入れる(decisions.md D008)}

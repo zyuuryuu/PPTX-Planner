@@ -181,6 +181,51 @@ wording:
     new: (職員、受講者、カンマ
   - old: 社内規定、文書名、数か所
     new: 社内規定、資料名、数か所
+- target: 01-sources.yaml
+  base: 188f97e
+  commit: a5e5859
+  replace:
+  - &id003
+    old: 数えた結果ではなく依頼者の感覚
+    new: 数えた結果ではなく研修の担当者の印象
+  - old: 研修の担当者の証言(数えた結果ではない)。社員の通知や報告を見て直してきた中での印象
+    new: 研修の担当者の印象(社員の通知や報告を直してきた中でのもので、数えた結果ではない)
+  - old: 研修の担当者の証言(数えた結果ではない)。社内の文書とひな形についての依頼者の知識による
+    new: 研修の担当者の話(数えた結果ではない)。社内の文書とひな形についての研修の担当者の知識による
+  - &id004
+    old: (依頼者の見方)
+    new: (研修の担当者の見方)
+  - old: 依頼者自身の行い
+    new: 研修の担当者自身の行い
+- target: 02-answers.yaml
+  base: 188f97e
+  commit: a5e5859
+  replace:
+  - *id003
+  - *id004
+- target: 02-claims.yaml
+  base: 188f97e
+  commit: a5e5859
+  replace:
+  - *id003
+  - *id004
+- target: 03-chapters.yaml
+  base: 188f97e
+  commit: a5e5859
+  replace:
+  - *id003
+  - *id004
+- target: 04-storyline.yaml
+  base: 188f97e
+  commit: a5e5859
+  replace:
+  - *id004
+- target: 06-samples/cause-chain.yaml
+  base: 188f97e
+  commit: a5e5859
+  replace:
+  - old: 曜日や書名の括弧
+    new: 曜日や書名や文書名の括弧
 fixed:
 - record: checks/inspect-brief--all--1.yaml
   target: 00-brief.md
