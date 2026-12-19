@@ -696,6 +696,29 @@ def test_carry_over(t):
     got = {w["target"]: [p["old"] for p in w["replace"]] for w in wordings()[n:]}
     t.expect(code == 0 and got == {"07-slides/ch1.yaml": ["入電"], "04-storyline.yaml": ["着信"]},
              "複数の成果物を1回で届け出られる。成果物ごとに、直す前の版にある語の置き換えだけを記録する", f"{out.strip()[-300:]} {got}")
+
+    # 直しの届け出(docs/rework.md の「直しの届け出」)。検査セッションは成果物ごとに1回で、起こし直さない
+    for p in (deck / "checks").glob("*"):
+        p.unlink()
+    record("inspect-chapter--ch1--1.yaml", c5, 1, [row("ch1-s2", "fail"), row("ch1-s3")])
+    code, out, _ = tool("status.py", "record-fix", deck, "inspect-chapter--ch1--1.yaml", "--row", "K07-09/ch1-s2", "--note", "題を直した")
+    t.expect(code == 1 and "直していない" in out, "指す部分が記録の版から変わっていなければ、直しを届け出られない", out.strip()[-300:])
+    apply_edits(deck, [{"file": "07-slides/ch1.yaml", "old": "title: 応答率の数え方の定義", "new": "title: 応答率を数える決まり"}])
+    c6 = commit("6")
+    record("check-chapter-machine--ch1--1.yaml", c6, 1, [row("ch1-s1", "pass", "K07-02")], model=False)
+    code, out, entry = state()
+    t.expect(code == 1 and entry.get("state") == "draft", "直しを届け出るまでは、検査セッションの不合格で draft のまま", f"{entry} {out.strip()[-300:]}")
+    code, out, _ = tool("status.py", "record-fix", deck, "inspect-chapter--ch1--1.yaml", "--row", "K07-09/ch1-s9", "--note", "x")
+    t.expect(code == 1 and "この行がない" in out, "記録にない行は届け出られない", out.strip()[-300:])
+    code, out, _ = tool("status.py", "record-fix", deck, "inspect-chapter--ch1--1.yaml", "--row", "K07-09/ch1-s2", "--note", "題を直した")
+    code2, out2, entry = state()
+    t.expect(code == 0 and code2 == 0 and entry.get("state") == "checked" and entry.get("commit") == c6,
+             "直しを届け出ると、検査セッションを起こし直さずに、その行を合格として引き継いで checked にする", f"{out.strip()} {entry} {out2.strip()[-300:]}")
+    apply_edits(deck, [{"file": "07-slides/ch1.yaml", "old": "title: 応答率を数える決まり", "new": "title: 応答率を数える方法"}])
+    c7 = commit("7")
+    record("check-chapter-machine--ch1--1.yaml", c7, 1, [row("ch1-s1", "pass", "K07-02")], model=False)
+    code, out, entry = state()
+    t.expect(code == 1 and entry.get("state") == "draft", "届け出の後にまた変えた部分は、届け出し直すまで draft にする", f"{entry} {out.strip()[-300:]}")
     shutil.rmtree(repo)
 
 

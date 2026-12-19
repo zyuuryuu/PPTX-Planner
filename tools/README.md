@@ -244,6 +244,7 @@ docs に書き方の定めがないため、道具が次の書式で読む。
 
 ```
 python3 tools/status.py record-check <資料のディレクトリ> [--strict]
+python3 tools/status.py record-fix <資料のディレクトリ> <検査の記録> --row <検査のID>[/<item>] ... --note <直した内容>
 python3 tools/status.py record-approval <資料のディレクトリ> <成果物>... --by user|pm [--on 日付]
 python3 tools/status.py invalidate <資料のディレクトリ> [--old <前の版のディレクトリ>] [--dry-run]
 python3 tools/status.py show <資料のディレクトリ> [--invalid]
@@ -289,6 +290,7 @@ python3 tools/status.py show <資料のディレクトリ> [--invalid]
 | ブリーフの「外に出せない情報」 | 素材台帳 |
 
 `invalid` にするのは、状態が `checked` か `approved` の成果物だけである。ブリーフのほかの項目、資料の表現規約、テストの場面、要約の文、スライドの順序の変更は、機械で範囲を導けないため、知らせだけを出す。
+- `record-fix` は、検査セッションの指摘を直したことを届け出る。行の指す部分が記録の版から変わっていなければ拒む。届け出は `status.yaml` の `fixed` に残り、`record-check` がその行を合格として引き継ぐ。決まりは[直しの届け出](../docs/rework.md#直しの届け出)。
 
 ## trial/(通しの試行の記録と費用)
 
