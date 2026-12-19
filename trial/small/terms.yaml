@@ -1,7 +1,7 @@
 # 語彙表(工程2で作成)。書式は docs/terms.md。
 # 主張の骨子 02-claims.yaml の answer、summary、主張から、名詞と動作を指す語を抜き出し(work/extract-terms.yaml)、
 # 対象を指す語を terms に、一般の語を allowed に分けた(decisions.md の D010)。
-# 対象を指す語の一覧は、依頼者の確認を待っている(requests/Q2-2.md)。banned の候補も、同じ問いで確かめる。
+# 対象を指す語の一覧と banned の候補は、依頼者が案Aで認めた(requests/A2-2.md)。同じ答えの直し2点を入れた(decisions.md の D011)。
 terms:
   # ---- 人と文書
   - id: T-shain
@@ -12,19 +12,12 @@ terms:
     note: 依頼者の指定で、前回の資料と同じ「社員」にそろえる(requests/A0-1.md、表現規約の R001)
     defined_in: null
     no_definition: 読み手自身を指す語で、説明が要らない
-  - id: T-tsuchi
-    term: 通知
+  - id: T-tsuchi-hokoku
+    term: 通知や報告
     kind: noun
-    definition: 社員が書く、知らせるための文書
-    not: [T-hokoku]
-    note: 「公用文作成の考え方」の「告示・通知等」の通知(国の文書)とは別。社員の文書を指すときは「通知や報告」と並べて書く
-    defined_in: null
-    no_definition: ブリーフの「読み手が既に知っていること」(通知や報告の普段の書き方)にある
-  - id: T-hokoku
-    term: 報告
-    kind: noun
-    definition: 社員が書く、報告のための文書
-    not: [T-tsuchi]
+    definition: 社員が書く文書。知らせるための通知と、報告のための文書を合わせて指す
+    not: []
+    note: 依頼者の指定で、いつも「通知や報告」と並べて書く(requests/A2-2.md、decisions.md の D011)。「通知」だけ、「報告」だけでは書かない。「通知」は「公用文作成の考え方」の「告示・通知等」(国の文書)にも出てきて、2つの意味に取れるため
     defined_in: null
     no_definition: ブリーフの「読み手が既に知っていること」(通知や報告の普段の書き方)にある
   - id: T-kobun
@@ -125,6 +118,7 @@ terms:
     kind: noun
     definition: 文の終わりに打つ「。」
     not: [T-kakko]
+    note: 依頼者の指定で、資料の文では「句点」と書き、「「。」を打つ」とは書かない(requests/A2-2.md、表現規約の R003、decisions.md の D011)。例文(verbatim)の中の「。」は対象外
     defined_in: null
     no_definition: 先月の研修で表記の基本を聞いている。「公用文作成の考え方」と同じ語
   - id: T-chushaku
@@ -142,6 +136,45 @@ banned:
   - term: 幅を残した決まり
     reason: 「言い添え」のある決まりを指す、もう1つの言い方。「幅を残さない決まり」をやめるのに合わせてやめる(requests/Q1-4.md で使った)
     use: [T-iisoe, T-erabeten]
+
+  # ---- requests/Q2-2.md で示した「代わりに使わない言葉」。依頼者が案Aで、資料で使わない言葉にすると決めた(requests/A2-2.md)
+  - term: 職員
+    reason: 「社員」と同じ人を指す。依頼者が「社員」にそろえるよう求めた(requests/A0-1.md、表現規約の R001)
+    use: [T-shain]
+  - term: 受講者
+    reason: 「社員」と同じ人を指す(requests/A2-2.md)
+    use: [T-shain]
+  - term: 土台の資料
+    reason: 「公用文作成の考え方」と同じものを指す(requests/A0-3.md、表現規約の R002)
+    use: [T-kobun]
+  - term: 原典
+    reason: 「公用文作成の考え方」と同じものを指す(requests/A1-4.md、表現規約の R002)
+    use: [T-kobun]
+  - term: ルール
+    reason: 「決まり」と同じものを指す(requests/A2-2.md)
+    use: [T-kimari]
+  - term: アラビア数字
+    reason: 「算用数字」と同じものを指す(requests/A2-2.md)
+    use: [T-sanyo]
+  - term: カッコ
+    reason: 「括弧」の表記の揺れ(requests/A2-2.md)
+    use: [T-kakko]
+  - term: かっこ
+    reason: 「括弧」の表記の揺れ(requests/A2-2.md)
+    use: [T-kakko]
+  - term: 丸
+    reason: 「句点」と同じものを指す(requests/A2-2.md)
+    use: [T-kuten]
+  - term: マル
+    reason: 「句点」と同じものを指す(requests/A2-2.md)
+    use: [T-kuten]
+  # ---- 依頼者が「通知や報告」と並べて書くよう求めた(requests/A2-2.md、decisions.md の D011)
+  - term: 通知
+    reason: 「公用文作成の考え方」の「告示・通知等」(国の文書)と、社員の文書の2つの意味に取れる。社員の文書は「通知や報告」と並べて書く。並べた「通知や報告」の中の「通知」は止まらない
+    use: [T-tsuchi-hokoku]
+  - term: 報告
+    reason: 依頼者の指定で、社員の文書は「通知や報告」と並べて書き、「報告」だけでは書かない。並べた「通知や報告」の中の「報告」は止まらない
+    use: [T-tsuchi-hokoku]
 
 allowed:
   # 動作と様子の一般の語
