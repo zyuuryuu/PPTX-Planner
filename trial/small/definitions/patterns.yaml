@@ -1,7 +1,10 @@
 # 資料の型の定義(工程6)。docs/patterns.md の「付属する型の候補」の表に重ねる。
 # 表に expresses の欄がないため、この資料で使う型の expresses をここに書く。implies は表のまま変えない(型の形から決まる)。
+# ただし before-after は、見本の画像からの読み取り(K06-12)で comparable が読まれ、docs/visual-grammar.md の配置の表も
+# 「左右に2つを対称に置く」は opposed と comparable(強)を伝えるとするので、implies に comparable を足した(decisions.md の D024)。
 # 設計の判断は decisions.md の D022。
 - id: before-after
+  implies: [opposed, ordered, comparable]     # 表の opposed、ordered に、左右の対称の配置が伝える comparable を足した(D024)
   expresses: [opposed, comparable, ordered]   # 左右に対称に置いた2つの箱(opposed、comparable)と、前から後への矢印(ordered)
   point_position: below-title
 - id: tree

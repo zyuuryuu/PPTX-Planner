@@ -2,6 +2,9 @@
 # 主張の骨子 02-claims.yaml の answer、summary、主張から、名詞と動作を指す語を抜き出し(work/extract-terms.yaml)、
 # 対象を指す語を terms に、一般の語を allowed に分けた(decisions.md の D010)。
 # 対象を指す語の一覧と banned の候補は、依頼者が案Aで認めた(requests/A2-2.md)。同じ答えの直し2点を入れた(decisions.md の D011)。
+# 凍結(工程6、freeze-terms): 依頼者が型の見本とあわせて語彙表を承認した(requests/Q6-1.md、A6-1.md)。
+# 直し(「言い添え」と「選べる点」の呼び方を1つに)は、スライドでは「言い添え」にそろえて入れた(decisions.md の D024)。
+# この版で凍結する。凍結の後は、docs/terms.md の「語の登録の手順」を経ない限り、語を足すことも変えることもしない。
 terms:
   # ---- 人と文書
   - id: T-shain
@@ -51,7 +54,8 @@ terms:
     kind: noun
     definition: 「公用文作成の考え方」が決まりに添えて、ほかの書き方も認める文。「基本とする」「特に定めはない」「〜てもよい」「〜こともある」など
     not: []
-    defined_in: ap-s1             # 付録の表の列の名前に「ほかの書き方も認める文」と添える。本編では語を使わず、範囲を示す(工程6、D022)
+    note: スライドでは、同じ箇所をこの語だけで呼ぶ。「選べる点」とは呼ばない(requests/A6-1.md、decisions.md の D024)。最初に出す全角と半角の決まりのスライドと、付録の表の列の名前に「ほかの書き方も認める文」と添える
+    defined_in: ch2-s2            # 全角と半角の決まりのスライドで、上の段の名前に「ほかの書き方も認める文」と添える(D024)
     no_definition: null
   - id: T-iisoe-nashi
     term: 言い添えのない決まり
@@ -63,12 +67,13 @@ terms:
     defined_in: ap-s1             # 付録の表と、その下の説明で示す。本編では使わない(工程6、D022)
     no_definition: null
   - id: T-erabeten
-    term: 選べる点
+    term: 言い添えが認める書き方
     kind: noun
     definition: 言い添えによって、ほかの書き方も認められている点。全角と半角のどちらを使うか、解説や広報で括弧の中で終わる文の句点を省くことなど
     not: [T-hissu, T-iisoe-nashi]
-    defined_in: ch2-s2            # 全角と半角の決まりのスライドで、選べる点(どちらを使うか)を示す(工程6、D022)
-    no_definition: null
+    note: 素材台帳の事実の分類(class)に使う語。もとは「選べる点」と呼んだが、依頼者が「言い添え」と呼び方を1つにするよう求めたので、語を改め、「選べる点」を使わない語にした(requests/A6-1.md、decisions.md の D024)。スライドでは、この語を書かず、「言い添え」で示す
+    defined_in: null
+    no_definition: 事実の分類にだけ使う語で、スライドに書かない。スライドでは T-iisoe(言い添え)で示す
 
   # ---- 数字と括弧の表記
   - id: T-sanyo
@@ -131,7 +136,7 @@ terms:
     no_definition: null
 
   # ---- 決まりの呼び名(依頼者が、章立て、スライド、一覧、付録で1つの言い方にそろえるよう求めた。requests/A3-1.md、decisions.md の D015)
-  # 呼び名は章構成の節の題と同じにする。T-hissu の members には入れない(「選べる点」を見出しに持つスライドで範囲を示すと、機械の分類の照合に掛かるため)
+  # 呼び名は章構成の節の題と同じにする。T-hissu の members には入れない(言い添えが認める書き方(旧「選べる点」)を見出しに持つスライドで範囲を示すと、機械の分類の照合に掛かるため)
   - id: T-r-zenkaku
     term: 全角と半角
     kind: noun
@@ -260,33 +265,37 @@ banned:
   - term: 漢数字で書くもの
     reason: 「漢数字で書く数え方」と同じものを指す。依頼者が揺れを指摘し、1つにそろえるよう求めた(requests/A5-1.md)
     use: [T-kansuji-kazoekata]
+  # ---- 工程6で足す(依頼者が A6-1 で、同じ箇所の呼び方を1つにするよう求めた。decisions.md の D024)
+  - term: 選べる点
+    reason: 付録の「言い添え」と同じ箇所を、本編で別の名前で呼んでいた。依頼者が「付録だけ別の名前だと、受講者は別のものだと思います」と、1つにするよう求めた(requests/A6-1.md)
+    use: [T-iisoe, T-erabeten]
 
-# ---- 語彙表の重なりの候補(工程6、propose-term-merges)。依頼者の判断は requests/Q6-1.md の答えで decision に書く
+# ---- 語彙表の重なりの候補(工程6、propose-term-merges)。依頼者の判断は requests/A6-1.md の答えを decision に書いた
 merge_candidates:
   - id: MC-1
     kind: same-concept            # same-concept(同じ概念を指していそう) / two-meanings(2つの意味で使われていそう)
     terms: [T-iisoe, T-erabeten]
     observation: 「言い添え」は「公用文作成の考え方」の文そのもの、「選べる点」はその文が認めている書き方の幅を指す。付録では言い添え、本編では選べる点と、同じ箇所を2つの語で指す
     proposal: 2つの語のままにする。言い添えは付録の表だけで使い、本編は選べる点だけを使う
-    decision: null
+    decision: {choice: merge, by: user, on: 2026-12-19, from: requests/A6-1.md, note: "おすすめを退け、呼び方を1つにするよう求めた。スライドでは「言い添え」にそろえ、「選べる点」を使わない語にした。T-erabeten は事実の分類の語として「言い添えが認める書き方」に改めた(decisions.md の D024)"}
   - id: MC-2
     kind: two-meanings
     terms: [T-r-bunmatsu, T-chushaku]
     observation: 「文末の注釈」は決まりの呼び名だが、文の終わりの括弧そのもの(注釈)としても読める
     proposal: 呼び名のままにする。決まりを指すときは、題のように「文末の注釈の決まり」と書くか、一覧の行の頭に置く。括弧そのものは「文末の括弧」と書く
-    decision: null
+    decision: {choice: keep, by: user, on: 2026-12-19, from: requests/A6-1.md, note: おすすめのとおり}
   - id: MC-3
     kind: same-concept
     terms: [T-hissu, T-kimari]
     observation: 「決まり」と「必ず守る決まり」は、本編では同じ4つを指すことが多い
     proposal: 2つの語のままにする。「決まり」は「公用文作成の考え方」の決まり全体、「必ず守る決まり」はこの資料が選んだ4つ
-    decision: null
+    decision: {choice: keep, by: user, on: 2026-12-19, from: requests/A6-1.md, note: おすすめのとおり}
   - id: MC-4
     kind: same-concept
     terms: [T-kansuji-kazoekata]
     observation: 「漢数字で書く数え方」と「漢数字で書くもの」が、お願いの文とスライドの枠で揺れていた(requests/A5-1.md)
     proposal: 「漢数字で書く数え方」にそろえ、「漢数字で書くもの」を使わない語にする。対の語は「算用数字で書くもの」
-    decision: null
+    decision: {choice: merge, by: user, on: 2026-12-19, from: requests/A6-1.md, note: 依頼者の A5-1 の求めどおり。A6-1 で、言葉の一覧の追加とあわせて認めた}
 
 allowed:
   # 動作と様子の一般の語
