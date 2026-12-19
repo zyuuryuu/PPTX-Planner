@@ -5,7 +5,7 @@
 #   表紙の日付は「令和４年１月７日 文化審議会」。
 # source_file は pdftotext -layout で抜き出した文字。縦書きの例は抜き出すと崩れるため、quote に使っていない。
 # 依頼7、依頼8(依頼者の証言)と、依頼者が提出する資料は、まだ届いていないので手を付けていない。
-# stance は設計セッションが書いた(F001〜F029 は decisions.md D009、F030〜F050 は D010)。
+# stance は設計セッションが書いた(F001〜F029 は decisions.md D009、F030〜F050 は D010、F051〜F052 は D011)。
 
 # ---- Q1.1.1.1 数字の書き方を1つに決めている箇所 ----
 
@@ -119,7 +119,7 @@
   origin: 文化審議会
   answers: [Q1.1.1.1]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
-  verified: true
+  verified: false
 
 - id: F009
   statement: 「公用文作成の考え方」の解説は、データや金額等の数値を示す場合には半角数字を用いるとしている
@@ -177,7 +177,7 @@
   origin: 文化審議会
   answers: [Q1.1.1.2]
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
-  verified: true
+  verified: false
 
 - id: F013
   statement: 「公用文作成の考え方」の解説は、横書きの「１つ、２つ、３つ…」が一般に広く使われているとし、広報等で明確に数を数えている場合などに限って算用数字で書くことがあるとしている
@@ -205,7 +205,7 @@
   origin: 文化審議会
   answers: [Q1.1.1.2]
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
-  verified: true
+  verified: false
 
 - id: F015
   statement: 「公用文作成の考え方」の解説は、広報等の縦書きでは、告示等と異なる書き方をすることがあるとしている
@@ -219,7 +219,7 @@
   origin: 文化審議会
   answers: [Q1.1.1.2]
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
-  verified: true
+  verified: false
 
 - id: F016
   statement: 「公用文作成の考え方」の解説は、縦書きの漢数字を横書きで引用するとき、元の表記を示すために漢数字を用いる場合もあるとしている
@@ -233,7 +233,7 @@
   origin: 文化審議会
   answers: [Q1.1.1.2]
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
-  verified: true
+  verified: false
 
 - id: F017
   statement: 「公用文作成の考え方」の解説は、縦書きの「三箇所」「七箇月」を横書きで引用するときは「３か所」「７か月」に直すが、必要に応じて元の表記と同じにすることもあるとしている
@@ -405,7 +405,7 @@
   origin: 文化審議会
   answers: [Q1.2.1.1, Q1.2.1.2]
   stance: {H1: neutral, H2: supports, H3: neutral, H4: neutral}
-  verified: true
+  verified: false
 
 # ---- Q1.2.1.2 括弧で、複数の書き方を認めている箇所、定めのない箇所 ----
 
@@ -758,8 +758,10 @@
   qualifiers: [委員一人の発言(小委員会の結論ではない), たたき台の段階の議論, "余りにも使うと(使いすぎた場合)", "「混乱させるような」で、どう読み違えるかの具体例は述べていない", 混乱させる括弧として名指したのはダブルクオテーションと読める(明示はしていない), "「印象は受けました」「検討は必要かと思いました」(感想と提案)"]
   origin: 文化審議会国語分科会国語課題小委員会の委員
   answers: [Q1.2.3]
-  verified: true
+  stance: {H1: neutral, H2: neutral, H3: neutral, H4: contradicts}
+  verified: false
 
+  source_file: sources/bunka-kokugo-kadai-31.txt
 - id: F052
   statement: 第30回国語課題小委員会で、委員の一人が、たたき台の「数字の使い方」の「４桁」という書き方について、普通の算用数字だと何か読みづらい感じもすると述べた
   kind: fact
@@ -770,4 +772,6 @@
   qualifiers: [委員一人の発言(小委員会の結論ではない), たたき台の段階の議論, 読み違いではなく読みづらさ, "「何か読みづらい感じも」「これは特殊ですかね」(感想と問いかけ)", 算用数字の後ろに「桁」が来る場合]
   origin: 文化審議会国語分科会国語課題小委員会の委員
   answers: [Q1.1.3]
+  stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
   verified: true
+  source_file: sources/bunka-kokugo-kadai-30.txt
