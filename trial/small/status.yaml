@@ -62,31 +62,37 @@ artifacts:
     - checks/check-sources-machine--all--1.yaml
   03-chapters.yaml:
     state: draft
-    commit: c5dbdfa
-    rounds: 4
+    commit: 82f55ef
+    rounds: 5
     checks:
-    - checks/check-chapters-machine--all--4.yaml
-    - checks/check-storyline-machine--all--2.yaml
-    - checks/inspect-chapters--all--2.yaml
+    - checks/check-chapters-machine--all--5.yaml
+    - checks/check-storyline-machine--all--3.yaml
+    - checks/inspect-chapters--all--3.yaml
   04-chapter-states.yaml:
     state: checked
-    commit: c5dbdfa
-    rounds: 2
+    commit: 82f55ef
+    rounds: 3
     checks:
-    - checks/check-storyline-machine--all--2.yaml
+    - checks/check-storyline-machine--all--3.yaml
   04-scenarios.yaml:
     state: checked
-    commit: c5dbdfa
-    rounds: 2
+    commit: 82f55ef
+    rounds: 3
     checks:
-    - checks/check-storyline-machine--all--2.yaml
+    - checks/check-storyline-machine--all--3.yaml
   04-storyline.yaml:
     state: draft
-    commit: c5dbdfa
-    rounds: 2
+    commit: 82f55ef
+    rounds: 3
     checks:
-    - checks/check-storyline-machine--all--2.yaml
-    - checks/inspect-storyline--all--1.yaml
+    - checks/check-storyline-machine--all--3.yaml
+    - checks/inspect-storyline--all--2.yaml
+  05-proof.yaml:
+    state: checked
+    commit: 82f55ef
+    rounds: 1
+    checks:
+    - checks/check-proof-machine--all--1.yaml
 slides: {}
 wording:
 - target: 00-brief.md
