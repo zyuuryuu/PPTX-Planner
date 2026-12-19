@@ -28,29 +28,37 @@ artifacts:
     - checks/inspect-plan--all--2.yaml
   01-sources.yaml:
     state: draft
-    commit: 67cd5df
-    rounds: 3
+    commit: 80c3818
+    rounds: 4
     checks:
-    - checks/check-claims-machine--all--3.yaml
+    - checks/check-claims-machine--all--4.yaml
     - checks/check-sources-machine--all--1.yaml
-    - checks/inspect-claims--all--2.yaml
+    - checks/inspect-claims--all--3.yaml
     - checks/inspect-sources--all--2.yaml
   02-answers.yaml:
     state: draft
-    commit: 67cd5df
-    rounds: 3
+    commit: 80c3818
+    rounds: 4
     checks:
-    - checks/check-claims-machine--all--3.yaml
-    - checks/inspect-claims--all--2.yaml
+    - checks/check-claims-machine--all--4.yaml
+    - checks/inspect-claims--all--3.yaml
   02-claims.yaml:
     state: draft
-    commit: 67cd5df
-    rounds: 3
+    commit: 80c3818
+    rounds: 4
     checks:
-    - checks/check-claims-machine--all--3.yaml
+    - checks/check-claims-machine--all--4.yaml
     - checks/compare-derived-answer--all--2.yaml
     - checks/compare-summary-reading--all--2.yaml
-    - checks/inspect-claims--all--2.yaml
+    - checks/inspect-claims--all--3.yaml
+  promises.yaml:
+    state: draft
+    commit: 80c3818
+    rounds: 4
+    checks:
+    - checks/check-brief-machine--all--2.yaml
+    - checks/check-claims-machine--all--4.yaml
+    - checks/check-sources-machine--all--1.yaml
 slides: {}
 wording:
 - target: 00-brief.md
@@ -59,3 +67,9 @@ wording:
   replace:
   - old: 前回の研修
     new: 先月の研修
+- target: 02-claims.yaml
+  base: e05aa07
+  commit: 80c3818
+  replace:
+  - old: 'summary: 全角と半角は'
+    new: 'summary: 数字の全角と半角は'
