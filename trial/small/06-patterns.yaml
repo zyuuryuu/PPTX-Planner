@@ -4,12 +4,13 @@
 #   - 前後の対比 4枚(例): 左右の2つの文。before-after の収容量(文98字まで)の内
 #   - 構造・階層 5枚(到達目標と4つの決まり): 葉は多くて4つ(ch1-s1)。tree の収容量(葉6つ、名前20字、3段)の内
 #   - 2案の対比 1枚(付録): 4行3列。table の収容量(3列、16字のセルで5行)の内
-#   - 並列の列挙 1枚(最後の一覧): 2行になる4項目。plain-list の収容量(80字の項目で4項目)の内
+#   - 並列の列挙 1枚(最後の一覧): 呼び名と決まりの文の2段の4項目。plain-list の収容量(80字の項目で4項目)の内
+#   - 言い切り 1枚(括弧の中で終わる文の決まり): 決まりの文1つ。statement の収容量の内(decisions.md の D023 で、構造・階層から移した)
 - relation: contrast-before-after   # 前後の対比。よくない書き方を左、直した書き方を右に置き、矢印でつなぐ
   size: any
   base: none
   pattern: before-after
-- relation: structure               # 構造・階層。分ける基準で枝分かれさせ、種類ごとの中身を右に置く
+- relation: structure               # 構造・階層。分ける基準で枝分かれさせ、種類ごとの中身を右に置く(到達目標と3つの決まり)
   size: any
   base: none
   pattern: tree
@@ -21,3 +22,7 @@
   size: any
   base: none
   pattern: plain-list
+- relation: statement               # 言い切り。決まりの文1つを、図や表を使わずに大きく示す(D023)
+  size: any
+  base: none
+  pattern: statement
