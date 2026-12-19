@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 266
+count: 268
 checks:
 
 # ---- 工程0
@@ -494,6 +494,15 @@ checks:
   check: "1つの事実の `class` に、語彙表で互いに排他(`excludes`)の分類が並ばない"
   judge: machine
   defined_in: terms.md#分類
+
+- id: K02-28
+  stage: 2
+  group: "主張の骨子"
+  target: "主張の骨子: `why`"
+  check: "理由(`why`)の1件ずつが、理由の対象(`about`、語彙表の語)、理由の文(`text`)、根拠の事実(`evidence`)を持ち、要約の文(`summary`)が理由の文を文字列のまま含む"
+  judge: machine
+  defined_in: stages/02-claims.md#理由
+  note: "通しの試行(第5回)で、決まりを選んだ理由の言い方がスライドごとに違い、工程7まで残ったため足した。"
 
 # ---- 工程3
 
@@ -2000,6 +2009,16 @@ checks:
   judge: machine
   defined_in: organization.md#依頼者との約束
   note: "通しの試行(第5回)で、依頼者が一覧の置き場所を答えた記録(A8-1)を誰も約束に載せず、最後の承認の条件に残ったため足した。"
+
+- id: KX-32
+  stage: [2, 3, 4, 7]
+  group: "語彙の検査"
+  target: "読み手に見せる文と、語彙表の語の定義(工程2): 理由を述べる文"
+  check: "理由の対象(`why` の `about`)の語と、理由の印(ため、ので、からである、理由、防ぐなど)を含む文が、`why` の理由の文を文字列のまま含む。含まなければ警告とする"
+  judge: machine
+  level: warning
+  defined_in: stages/02-claims.md#理由
+  note: "通しの試行(第5回)で、決まりを選んだ理由を「読み違いを防ぐ」と「書き方がそろっていない」の2通りに書き、工程7の読み手まで止まらなかったため足した。強さは、警告の件数を見てから決める。"
 
 - id: KX-28
   stage: [2, 3, 4, 7]
