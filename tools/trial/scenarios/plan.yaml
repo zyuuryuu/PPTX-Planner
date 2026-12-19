@@ -1,0 +1,31 @@
+# 費用を下げる打ち手を、第5回の試行の記録に順に当てる案。2026-12-19。
+# 伸び方(scale)と各変更の効き目は仮定であり、確かめていない。確かめは通しの試行の記録で行う。
+name: 費用を下げる打ち手(1〜4)を順に当てる
+base_slides: 10          # 第5回の試行の本編の枚数
+slides: 200              # 目標の規模
+target_yen: [10000, 20000]   # docs/decision-criteria.md の目標
+scale:                   # 工程ごとの、枚数に対する伸び方(仮定)
+  0: fixed     # 依頼の確定。枚数によらない
+  1: sqrt      # 探索。素材は増えるが、枚数ほどは増えない
+  2: sqrt      # 主張の整理
+  3: sqrt      # 章立て
+  4: linear    # ストーリーライン。スライドの題と要点が枚数に比例
+  5: linear    # 立証設計。スライドごと
+  6: sqrt      # 表現設計。型の数は枚数ほど増えない
+  7: linear    # スライド仕様。章ごと
+  8: linear    # 全体検査
+  9: linear    # 仕上げ
+steps:
+  - label: 依頼者役を除く(本番は人が答える)
+    match: {role: requester}
+    drop: true
+  - label: 工程0〜7の検査セッションを除く(機械の照合へ)
+    match: {role: inspector, stage: [0, 1, 2, 3, 4, 5, 6, 7]}
+    drop: true
+  - label: 最後のAI確認を1回足す(10枚で1回、章ごとに分ける)
+    add: {stage: 8, role: inspector, task: final-ai-check, tokens: 150000, tool_uses: 20, count: 1}
+  - label: 設計の往復を半分に(抜粋の同梱、検査を1コマンドで)
+    match: {role: [designer, pm]}
+    turns: 0.5
+  - label: 全ての役を Sonnet に
+    model: sonnet
