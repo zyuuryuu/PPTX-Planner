@@ -14,10 +14,14 @@ artifacts:
     approved_on: '2026-12-19'
   promises.yaml:
     state: draft
-    commit: 0af4bed
-    rounds: 1
+    commit: 5038bbe
+    rounds: 6
     checks:
-    - checks/check-brief-machine--all--1.yaml
+    - checks/check-brief-machine--all--2.yaml
+    - checks/check-chapters-machine--all--6.yaml
+    - checks/check-claims-machine--all--5.yaml
+    - checks/check-sources-machine--all--5.yaml
+    - checks/check-storyline-machine--all--3.yaml
   01-hypotheses.yaml:
     state: checked
     commit: 3e86036
@@ -58,10 +62,10 @@ artifacts:
     - checks/inspect-claims--all--1.yaml
   03-chapters.yaml:
     state: draft
-    commit: a61b6a3
-    rounds: 5
+    commit: 5038bbe
+    rounds: 6
     checks:
-    - checks/check-chapters-machine--all--5.yaml
+    - checks/check-chapters-machine--all--6.yaml
     - checks/check-storyline-machine--all--3.yaml
     - checks/inspect-chapters--all--1.yaml
   04-chapter-states.yaml:
@@ -83,6 +87,14 @@ artifacts:
     checks:
     - checks/check-storyline-machine--all--3.yaml
     - checks/inspect-storyline--all--1.yaml
+  style.yaml:
+    state: draft
+    commit: 5038bbe
+    rounds: 6
+    checks:
+    - checks/check-chapters-machine--all--6.yaml
+    - checks/check-claims-machine--all--5.yaml
+    - checks/check-storyline-machine--all--3.yaml
 slides: {}
 wording:
 - target: 02-claims.yaml
