@@ -6,6 +6,7 @@
 # source_file は pdftotext -layout で抜き出した文字。縦書きの例は抜き出すと崩れるため、quote に使っていない。
 # 依頼7、依頼8(依頼者の証言)と、依頼者が提出する資料は、まだ届いていないので手を付けていない。
 # stance は設計セッションが書いた(F001〜F029 は decisions.md D009、F030〜F050 は D010、F051〜F052 は D011)。
+# class は工程2で設計セッションが書いた(docs/terms.md「分類」、decisions.md D014)。「考え方」が一つに決めている箇所(Q1.1.1.1、Q1.2.1.1 の根拠)を「考え方」の決まりとし、ほかは class: [] とした。
 
 # ---- Q1.1.1.1 数字の書き方を1つに決めている箇所 ----
 
@@ -20,6 +21,7 @@
   qualifiers: [横書きの場合, 留意する点として示す]
   origin: 文化審議会
   answers: [Q1.1.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -34,6 +36,7 @@
   qualifiers: [四桁以上の数]
   origin: 文化審議会
   answers: [Q1.1.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -48,6 +51,7 @@
   qualifiers: ["「５兆、100 億、30 万円」のような場合"]
   origin: 文化審議会
   answers: [Q1.1.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -62,6 +66,7 @@
   qualifiers: [概数の場合]
   origin: 文化審議会
   answers: [Q1.1.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -76,6 +81,7 @@
   qualifiers: [語を構成する数, 常用漢字表の訓による数え方, "「など」とあり、列挙は限定でない"]
   origin: 文化審議会
   answers: [Q1.1.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -90,6 +96,7 @@
   qualifiers: [縦書きの場合, 縦書きの漢数字を横書きで引用する場合, 原則として]
   origin: 文化審議会
   answers: [Q1.1.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -104,6 +111,7 @@
   qualifiers: [算用数字を使う横書きの場合, 漢数字を用いる場合は別の書き方]
   origin: 文化審議会
   answers: [Q1.1.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -118,8 +126,9 @@
   qualifiers: [横書きで算用数字を用いる場合, 概数を示すために漢数字を用いる場合, "「何箇所」「何箇月」など"]
   origin: 文化審議会
   answers: [Q1.1.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
-  verified: false
+  verified: true
 
 - id: F009
   statement: 「公用文作成の考え方」の解説は、データや金額等の数値を示す場合には半角数字を用いるとしている
@@ -132,6 +141,7 @@
   qualifiers: [データや金額等の数値を示す場合]
   origin: 文化審議会
   answers: [Q1.1.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -148,6 +158,7 @@
   qualifiers: [単位の漢字と算用数字を合わせて使う場合, 省いて「もよい」(任意)]
   origin: 文化審議会
   answers: [Q1.1.1.2, Q1.1.3]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: contradicts}
   verified: true
 
@@ -162,6 +173,7 @@
   qualifiers: [算用数字, 文書内で, データや金額等の数値は半角(F009)]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -176,8 +188,9 @@
   qualifiers: [概数, 算用数字で統一したい場合]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
-  verified: false
+  verified: true
 
 - id: F013
   statement: 「公用文作成の考え方」の解説は、横書きの「１つ、２つ、３つ…」が一般に広く使われているとし、広報等で明確に数を数えている場合などに限って算用数字で書くことがあるとしている
@@ -190,6 +203,7 @@
   qualifiers: [横書き, 広報等で明確に数を数えているような場合などに限って, 一般の社会生活での実態の記述を含む]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -204,8 +218,9 @@
   qualifiers: [縦書き, 告示や質問主意書に対する答弁書等, 原則として]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
-  verified: false
+  verified: true
 
 - id: F015
   statement: 「公用文作成の考え方」の解説は、広報等の縦書きでは、続く例に示す書き方をすることがあるとしている(どう書くかは縦書きの例にあり、quote は述べていない)
@@ -218,8 +233,9 @@
   qualifiers: [広報等, 縦書き, "「ことがある」(任意)"]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
-  verified: false
+  verified: true
 
 - id: F016
   statement: 「公用文作成の考え方」の解説は、縦書きの漢数字を横書きで引用するとき、元の表記を示すために漢数字を用いる場合もあるとしている
@@ -232,6 +248,7 @@
   qualifiers: [縦書きの漢数字を横書きで引用する場合, 元の表記を示すため]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: false
 
@@ -246,6 +263,7 @@
   qualifiers: [縦書きの表記を横書きで引用する場合, 必要に応じて]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -260,6 +278,7 @@
   qualifiers: [項目の細別と階層, 例えば, 必ずしもこれに従う必要はなく, 縦書きの場合の例は別に示されている]
   origin: 文化審議会
   answers: [Q1.1.1.2, Q1.2.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -274,6 +293,7 @@
   qualifiers: [単位を表す符号, 「度」「パーセント」などと書く代わりに用いる場合, 文書内で]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -288,6 +308,7 @@
   qualifiers: [符号の用い方, 慣用に倣い, 文書内で, 例は「呼称・使用法の例」として示される]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -304,6 +325,7 @@
   qualifiers: [全角と半角が混在する場合, 印刷文字の選択によっては, 場合がある, とりわけ年月日などの一まとまりの部分, 後半は人ではなく情報処理での認識]
   origin: 文化審議会
   answers: [Q1.1.3]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: contradicts}
   verified: true
 
@@ -318,6 +340,7 @@
   qualifiers: [電子的な情報交換, 情報機器の日本語入力システムの環境や設定によっては, "「難しいものがある」(全てではない)", 読み違いではなく伝達の問題]
   origin: 文化審議会
   answers: [Q1.1.3]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -334,6 +357,7 @@
   qualifiers: [基本とする, 解説・広報等の扱いは F026]
   origin: 文化審議会
   answers: [Q1.2.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -348,6 +372,7 @@
   qualifiers: [括弧の中で文が終わる場合, ただし引用部分や文以外に用いる場合を除く, 文が名詞で終わる場合を除く, 解説・広報等の扱いは F027]
   origin: 文化審議会
   answers: [Q1.2.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -362,6 +387,7 @@
   qualifiers: [文末に括弧がある場合, 部分的な注釈か、二つ以上の文又は文章全体の注釈かで分ける]
   origin: 文化審議会
   answers: [Q1.2.1.1]
+  class: [T-kangaekata-kimari]
   stance: {H1: supports, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -376,6 +402,7 @@
   qualifiers: [法令や公用文, ただし解説・広報等では, "「こともある」(任意)", 片括弧の用法の場面は限定されていない]
   origin: 文化審議会
   answers: [Q1.2.1.1, Q1.2.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -390,6 +417,7 @@
   qualifiers: [一般の社会生活での実態の記述, 解説・広報等, 文が終わっていることがはっきりしている場合に限って, "「ことがある」(任意)"]
   origin: 文化審議会
   answers: [Q1.2.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -404,8 +432,9 @@
   qualifiers: [項目を示す, 注意点や強調すべき点を目立たせる, "「多く使用される」は使われ方の記述", 文書内での用法を統一]
   origin: 文化審議会
   answers: [Q1.2.1.1, Q1.2.1.2]
+  class: []
   stance: {H1: neutral, H2: supports, H3: neutral, H4: neutral}
-  verified: false
+  verified: true
 
 # ---- Q1.2.1.2 括弧で、複数の書き方を認めている箇所、定めのない箇所 ----
 
@@ -420,6 +449,7 @@
   qualifiers: [（）「」『』【】以外の括弧, 必要な場合には, 文書内で]
   origin: 文化審議会
   answers: [Q1.2.1.2]
+  class: []
   stance: {H1: neutral, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -446,6 +476,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 半角が多い, 同じ文書の中で混ざっているのを「よく見る」]
   origin: 依頼者の見聞
   answers: [Q1.1.2]
+  class: []
   stance: {H1: neutral, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -460,6 +491,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 金額は付ける人が「多い」, 人数や件数は付けない人が「多い」, 同じ文書の中でそろっていない「こともある」]
   origin: 依頼者の見聞
   answers: [Q1.1.2]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -474,6 +506,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 「半々くらい」]
   origin: 依頼者の見聞
   answers: [Q1.1.2]
+  class: []
   stance: {H1: neutral, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -488,6 +521,7 @@
   qualifiers: [依頼者の考え, 横書きの場合, 直すときにそう言ってきたという依頼者自身の行いを含む]
   origin: 依頼者の考え
   answers: [Q1.1.2]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
   verified: false
 
@@ -502,6 +536,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 「~」が「多い」]
   origin: 依頼者の見聞
   answers: [Q1.1.2]
+  class: []
   stance: {H1: neutral, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -516,6 +551,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 度合い(どちらが多いか)は述べていない, 同じ文の時刻は F036]
   origin: 依頼者の見聞
   answers: [Q1.1.2]
+  class: []
   stance: {H1: neutral, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -530,6 +566,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 度合い(どちらが多いか)は述べていない, 同じ文の日付は F035]
   origin: 依頼者の見聞
   answers: [Q1.1.2]
+  class: []
   stance: {H1: neutral, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -544,6 +581,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 「ばらばら」, どの括弧が使われているかは述べていない]
   origin: 依頼者の見聞
   answers: [Q1.1.2, Q1.2.2]
+  class: []
   stance: {H1: neutral, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -560,6 +598,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 書名や資料名の場合, 「半々くらい」, 見出しに()があるが()については述べていない]
   origin: 依頼者の見聞
   answers: [Q1.2.2]
+  class: []
   stance: {H1: neutral, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -574,6 +613,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 括弧の中の文の終わり, 付けない人が「多い」]
   origin: 依頼者の見聞
   answers: [Q1.2.2]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -588,6 +628,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 「あまり気にしたことがない」, 誤りがないとは述べておらず「目立った誤りは覚えていない」]
   origin: 依頼者の見聞
   answers: [Q1.2.2]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -602,6 +643,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 件名や見出し, 使う人が「多い」]
   origin: 依頼者の見聞
   answers: [Q1.2.2]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -616,6 +658,7 @@
   qualifiers: [数えた結果ではなく依頼者の感覚, 受講者の通知や報告, 「ほとんど見ない」]
   origin: 依頼者の見聞
   answers: [Q1.2.2]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -632,6 +675,7 @@
   qualifiers: [社内, 数字や括弧の書き方, 文書とひな形, 答えの冒頭に「感覚で書きます」とある]
   origin: 依頼者の知識
   answers: [Q1.1.1.2, Q1.2.1.2]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -649,6 +693,7 @@
   qualifiers: [「以下は呼称・使用法の例」として示す(定めではない), 符号の用い方に特に定めはない(F020), "「等」とあり列挙は限定でない", 日付の例はこの項にない]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -663,6 +708,7 @@
   qualifiers: [「以下は呼称・使用法の例」として示す(定めではない), 符号の用い方に特に定めはない(F020), "「等」とあり列挙は限定でない", 時刻の例はこの項にない]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -677,6 +723,7 @@
   qualifiers: [例の中の書き方で、時刻や日付の書き方を定める文はない, 「～」の呼称・使用法の例として示す, 符号の用い方に特に定めはない(F020)]
   origin: 文化審議会
   answers: [Q1.1.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -691,6 +738,7 @@
   qualifiers: [標題の書き方の例の中の書き方で、日付を括弧で添えることを定める文はない, 曜日は添えていない, 日付は「年」「月」「日」で書いている]
   origin: 文化審議会
   answers: [Q1.1.1.2, Q1.2.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -705,6 +753,7 @@
   qualifiers: [建議の本文自身の書き方で、資料名の括弧を定める文はない, 『』は使っていない, 括弧を重ねる書き方は F023 の定めと合う, 日付は「年」「月」「日」で書いている]
   origin: 文化審議会
   answers: [Q1.1.1.2, Q1.2.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -719,6 +768,7 @@
   qualifiers: [解説自身の書き方で、資料名の括弧を定める文はない, 『』は使っていない, 解説の表記は従来の公用文表記の基準に従う(F050)]
   origin: 文化審議会
   answers: [Q1.2.1.2]
+  class: []
   stance: {H1: contradicts, H2: supports, H3: neutral, H4: neutral}
   verified: true
 
@@ -733,6 +783,7 @@
   qualifiers: [解説の表記について, ただし読点を除く]
   origin: 文化審議会
   answers: [Q1.1.1.2, Q1.2.1.2]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
   verified: true
 
@@ -759,8 +810,9 @@
   qualifiers: [委員一人の発言(小委員会の結論ではない), たたき台の段階の議論, "「基本とするんですか」は問いかけ", "隅付き括弧が増えているとする根拠は「実際の調査」(どの調査かは述べていない)", "欧文でのダブルクオテーションの使用は問題にしていない(「もちろん欧文では…あり得ると思いますが」)", "余りにも使うと(使いすぎた場合)", "「混乱させるような」で、どう読み違えるかの具体例は述べていない", 混乱させる括弧として名指したのはダブルクオテーションと読める(明示はしていない), かなり定着しているものとして名指したのは隅付き括弧と読める(明示はしていない), "「不安です」「印象は受けました」「検討は必要かと思いました」(感想と提案)"]
   origin: 文化審議会国語分科会国語課題小委員会の委員
   answers: [Q1.2.3]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: contradicts}
-  verified: false
+  verified: true
 
 - id: F052
   statement: 第30回国語課題小委員会で、委員の一人が、たたき台の「数字の使い方」の「４桁」という書き方について、普通の算用数字だと何か読みづらい感じもすると述べた
@@ -772,6 +824,7 @@
   qualifiers: [委員一人の発言(小委員会の結論ではない), たたき台の段階の議論, 読み違いではなく読みづらさ, "「何か読みづらい感じも」「これは特殊ですかね」(感想と問いかけ)", 算用数字の後ろに「桁」が来る場合]
   origin: 文化審議会国語分科会国語課題小委員会の委員
   answers: [Q1.1.3]
+  class: []
   stance: {H1: neutral, H2: neutral, H3: neutral, H4: neutral}
   verified: true
   source_file: sources/bunka-kokugo-kadai-30.txt
