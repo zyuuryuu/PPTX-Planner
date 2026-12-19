@@ -246,6 +246,8 @@ ARTIFACTS = {
     SLIDES: (7, None),
 }
 OPTIONAL = {MODEL, PROMISES}
+# この工程までの検査では、なければ空とみなす成果物。語の登録は工程2から4で行う(docs/terms.md の「設計の時期: 登録する」)。
+EMPTY_UNTIL = {TERMS: (1, {})}
 
 FACT_KINDS = {"fact", "derived", "testimony", "image", "inference", "opinion"}
 USABLE_KINDS = {"fact", "derived", "testimony", "image"}
@@ -4456,6 +4458,10 @@ def run(root, stage=None, task=None, cid=None, chapter=None):
     deck.stage = stage if stage is not None else task_stage
     scope_stage = stage if stage is not None else task_stage if task else (max(s for _, s in selection) if cid and selection else None)
     names, required = format_scope(deck, scope_stage, task if task else None)
+    for name, (last, empty) in EMPTY_UNTIL.items():
+        if scope_stage is not None and scope_stage <= last and not deck.exists(name):
+            deck._data[name] = empty
+            required.discard(name)
     errors = check_format(deck, names, required)
     rows = mark_accepted(root, run_checks(deck, [p for p in selection if p[0] != "K08-01"]))
     if any(c == "K08-01" for c, _ in selection):
