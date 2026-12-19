@@ -14,6 +14,7 @@
   5. 状態の記録の命令(tools/status.py)が、決まりの通りに書き、拒む。
   6. 描画の道具(tools/render.py、tools/build.py)が見本を診断なしで描き、描画の結果を読む検査が、壊した版で不合格になる。
   7. 章のブランチの検査(K07-10)が、一時のGitのリポジトリに作った章のブランチで、合格と不合格になる。
+  8. 語彙表のない資料で、工程1の検査が書式の誤りを出さない。作業票の道具の --input が、決まりの通りに写し、拒む。
 終了コード: 確かめに落ちたものがあれば1。
 描画の確かめには、Node.js と Playwright の Chromium が要る(tools/patterns-data.md)。見本の検査は、一時の置き場に描いた結果で行う。
 """
@@ -686,6 +687,54 @@ def test_promises(t):
     shutil.rmtree(deck.parent)
 
 
+def test_empty_terms(t):
+    """工程1以前では、語彙表がなくても書式の誤りにしない。語の登録は工程2から4で行う(docs/terms.md)。"""
+    deck = broken_copy([{"file": "terms.yaml", "delete": True}])
+    for args in (("--stage", 1), ("--task", "check-sources-machine")):
+        _, out = check(deck, *args)
+        rows = [r for r in out.get("results", []) if r["check"] == "K01-11"] if isinstance(out, dict) else []
+        t.expect(isinstance(out, dict) and not out.get("format_errors") and rows
+                 and all("成果物がない" not in (r.get("reason") or "") for r in rows),
+                 f"語彙表のない資料で、{' '.join(map(str, args))} が書式の誤りを出さず、空の語彙表とみなす", str(out)[:300])
+    _, out = check(deck, "--stage", 2)
+    rows = [r for r in out.get("results", []) if r["check"] == "KX-18"] if isinstance(out, dict) else []
+    t.expect(rows and all("成果物がない" in (r.get("reason") or "") for r in rows),
+             "工程2の検査では、語彙表がないことを、これまでどおり「成果物がない」とする", str(rows)[:300])
+    shutil.rmtree(deck.parent)
+
+
+def test_work_order(t):
+    """work_order.py --input が、ファイル名の決まらない入力を写しの置き場に複製する(docs/organization.md の「限った入力の写し」)。"""
+    base = Path(tempfile.mkdtemp(prefix="selftest-wo-"))
+    (base / "repo" / ".git").mkdir(parents=True)
+    (base / "repo" / "deck").mkdir()
+    (base / "src" / "ext").mkdir(parents=True)
+    (base / "src" / "request.md").write_text("調査依頼\n", encoding="utf-8")
+    (base / "src" / "ext" / "a.txt").write_text("外部の資料\n", encoding="utf-8")
+    views = base / "repo" / "restricted" / "collect-facts" / "views"
+    given = ("--input", f"調査依頼={base / 'src' / 'request.md'}", "--input", f"「外部の資料」={base / 'src' / 'ext'}")
+    code, out, err = tool("work_order.py", "collect-facts", "--make-views", base / "repo" / "deck", *given)
+    t.expect(code == 0 and (views / "request.md").is_file() and (views / "ext" / "a.txt").is_file()
+             and "`restricted/collect-facts/views/request.md`(写し。「調査依頼」の `request.md`" in out
+             and "`restricted/collect-facts/views/ext/`(写し。「外部の資料」の `ext`" in out,
+             "--input で、ファイル名の決まらない入力を写しの置き場に複製し、作業票の入力に写しのパスを書く", (out + err)[-400:])
+    t.expect("元を指定していない入力: 「ユーザーが提出した資料」" in err and "「調査依頼」" not in err.split("元を指定していない入力")[1].split("\n")[0],
+             "元を指定していない名前の決まらない入力を、起こす側の手順に挙げる", err[:400])
+    code, out, err = tool("work_order.py", "collect-facts", "--make-views", base / "repo" / "deck", *given)
+    t.expect(code == 0 and (views / "request.md").is_file() and (views / "ext" / "a.txt").is_file(),
+             "写しを作り直しても、--input の複製は残る")
+    for bad, why in ((("--input", f"仮説={base / 'src' / 'request.md'}"), "作業にない名前"),
+                     (("--input", f"調査依頼={base / 'src' / 'none.md'}"), "ない元"),
+                     (("--input", "調査依頼"), "「名前=パス」の形でない指定"),
+                     (("--input", f"調査依頼={base / 'src' / 'request.md'}", "--input", f"外部の資料={base / 'src' / 'request.md'}"),
+                      "写しの名前が重なる指定")):
+        code, _, _ = tool("work_order.py", "collect-facts", "--make-views", base / "repo" / "deck", *bad)
+        t.expect(code == 2, f"--input の誤りを拒む: {why}")
+    code, _, _ = tool("work_order.py", "collect-facts", "--input", f"調査依頼={base / 'src' / 'request.md'}")
+    t.expect(code == 2, "--input は --make-views なしでは拒む")
+    shutil.rmtree(base)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="道具の自己確認。")
     ap.add_argument("--break", dest="brk", nargs=2, metavar=("検査のID", "出力先"), help="壊した版を作る")
@@ -723,6 +772,8 @@ def main(argv=None):
     test_false_alarms(t)
     test_classes(t)
     test_promises(t)
+    test_empty_terms(t)
+    test_work_order(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
     print(f"確かめ {t.ok + len(t.ng)}件のうち、通ったもの {t.ok}件、落ちたもの {len(t.ng)}件")

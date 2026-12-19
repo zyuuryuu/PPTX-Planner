@@ -4,6 +4,7 @@
 使い方:
   python3 tools/work_order.py <作業のid> [--chapter ch2] [--target <ファイルやコミットなど>]
   python3 tools/work_order.py <作業のid> --make-views <資料のディレクトリ> [--chapter ch2] [--views-dir <置き場>]
+                              [--input 「名前」=<パス> ...]
   python3 tools/work_order.py --list      作業の一覧を、順序つきで出す
 
 作業票は、子セッションを起こすときの最初のメッセージにする。
@@ -28,6 +29,11 @@
   この道具は、Git を実行しない。リポジトリの根は、資料のディレクトリから上にたどって、.git のある場所とする。
   --views-dir は、置き場を <置き場>/<作業のid>/ に変える。起こす側の手順に、リポジトリの置き場へ写す命令が加わる。
   設計セッションとPMが自分で行う作業は、起こす側の手順を出さない。項目まで絞った入力の写しだけを作る。
+
+--input は、ファイル名が決まっていない入力(工程表の「調査依頼」など)に、元のファイルかディレクトリを指定する。
+  形は「名前=パス」。名前の「」は省いてよい。何回でも書け、同じ名前に複数のパスを挙げてよい。
+  写しは views/ の下に、元と同じ名前で置く。項目まで絞った入力では、元から項目を抜き出す。
+  写しは作り直すたびに消えるため、作業票を出すたびに同じ指定を付ける。--make-views と一緒に使う。
 """
 import argparse
 import os
@@ -249,15 +255,56 @@ def view_whole(deck, name, dest):
     return ""
 
 
-def make_views(task, deck, folder, chapter):
+def parse_inputs(task, specs):
+    """--input の指定を、名前の決まらない入力ごとのパスの一覧にする。誤りは Unmakeable で返す。"""
+    undecided = [name for name, _ in grouped_inputs(task) if name.startswith("「")]
+    out, used = {}, set()
+    for spec in specs:
+        name, sep, path = spec.partition("=")
+        name = name if name.startswith("「") else f"「{name}」"
+        if not sep or not path:
+            raise Unmakeable(f"--input {spec} の形が違う。「名前=パス」と書く")
+        if name not in undecided:
+            raise Unmakeable(f"--input の{name}は、この作業の名前の決まらない入力にない。"
+                             + ("当たるもの: " + "、".join(undecided) if undecided else "この作業には、名前の決まらない入力がない"))
+        if not os.path.exists(path):
+            raise Unmakeable(f"--input の `{path}` がない")
+        base = os.path.basename(os.path.normpath(path))
+        if base in used or any(base == n.rstrip("/") for n, _ in grouped_inputs(task)):
+            raise Unmakeable(f"--input の写しの名前 `{base}` が、ほかの入力と重なる")
+        used.add(base)
+        out.setdefault(name, []).append(os.path.normpath(path))
+    return out
+
+
+def view_given(path, items, dest, chapter):
+    """--input で指定された元から、写しを作る。項目まで絞った入力では、項目を抜き出す。"""
+    base = os.path.basename(path)
+    if items:
+        return view_by_items(os.path.dirname(os.path.abspath(path)), base, items, dest, chapter)
+    return view_whole(os.path.dirname(os.path.abspath(path)), base, dest)
+
+
+def make_views(task, deck, folder, chapter, given=None):
     """作業1件の写しを folder に作る。入力ごとの (ファイル名, 項目, 写しのパス, 作れない理由か None, 覚え書き) を返す。
-    写しにしない入力は、写しのパスも理由も None にする。"""
+    写しにしない入力は、写しのパスも理由も None にする。given は、名前の決まらない入力ごとの元のパスの一覧(--input)。"""
     if os.path.isdir(folder):
         shutil.rmtree(folder)
+    given = given or {}
     results = []
     for name, items in grouped_inputs(task):
+        for path in given.get(name, []):
+            base = os.path.basename(path) + ("/" if os.path.isdir(path) else "")
+            dest = os.path.join(folder, base.rstrip("/"))
+            try:
+                memo = view_given(path, items, dest, chapter)
+                results.append((name, items, dest + ("/" if base.endswith("/") else ""), None, memo, base))
+            except Unmakeable as error:
+                results.append((name, items, None, f"`{path}` から作れない。{error}", "", base))
+        if name in given:
+            continue
         if not has_view(task, name, items) and not (items and name.startswith("「")):
-            results.append((name, items, None, None, ""))
+            results.append((name, items, None, None, "", name))
             continue
         dest = os.path.join(folder, name.rstrip("/"))
         try:
@@ -272,13 +319,13 @@ def make_views(task, deck, folder, chapter):
                 memo = maker(deck, name, dest, chapter)
             else:
                 memo = view_by_items(deck, name, items, dest, chapter)
-            results.append((name, items, dest + ("/" if name.endswith("/") else ""), None, memo))
+            results.append((name, items, dest + ("/" if name.endswith("/") else ""), None, memo, name))
         except Unmakeable as error:
             if os.path.isdir(dest):
                 shutil.rmtree(dest)
             elif os.path.isfile(dest):
                 os.remove(dest)
-            results.append((name, items, None, str(error), ""))
+            results.append((name, items, None, str(error), "", name))
     return results
 
 
@@ -290,13 +337,15 @@ def view_lines(task, args):
             out += ["写しは、まだ作っていない。`--make-views <資料のディレクトリ>` を付けて作業票を出すと、作られる。"]
         return out
     out = []
-    for name, items, path, reason, memo in make_views(task, args.make_views, os.path.join(handoff(task, args), "views"), args.chapter):
+    made = make_views(task, args.make_views, os.path.join(handoff(task, args), "views"), args.chapter, args.given)
+    for name, items, path, reason, memo, base in made:
         if reason:
             out.append(f"- 写しを作れない: `{name}` {build_skills.item_text(items)}。理由: {reason}。元のファイルを代わりに渡さない。")
         elif not path:
             out.append("- " + input_text(task, name, items, args.chapter))
         else:
-            out.append(f"- `{view_path(task, name, args.chapter)}`(写し。`{name}` {build_skills.item_text(items)})" + (f"。{memo}" if memo else ""))
+            source = name if not name.startswith("「") else f"{name}の `{base.rstrip('/')}`"
+            out.append(f"- `{view_path(task, base, args.chapter)}`(写し。{source} {build_skills.item_text(items)})" + (f"。{memo}" if memo else ""))
     return out
 
 
@@ -345,8 +394,12 @@ def launch_lines(task, args):
              "git push origin HEAD"]
     out = [f"起こす側の手順(作業 `{tid}`)",
            "決まりは docs/organization.md の「限った入力の写し」、取得するフォルダの指定は docs/environments/claude-code.md にある。",
-           "命令は、リポジトリの根で、作業のブランチのまま実行する。ブランチを作らない。この道具は実行していない。",
-           "", "子セッションを起こす前(前の回の結果を消し、写しをコミットして、プッシュする):"]
+           "命令は、リポジトリの根で、作業のブランチのまま実行する。ブランチを作らない。この道具は実行していない。"]
+    missing = [name for name, _ in grouped_inputs(task) if name.startswith("「") and name not in args.given]
+    if missing:
+        out += ["", "元を指定していない入力: " + "、".join(missing) + "。",
+                "  元がある場合は、`--input 「名前」=<パス>` を付けて出し直す。手で置いた複製は、写しを作り直すと消える。"]
+    out += ["", "子セッションを起こす前(前の回の結果を消し、写しをコミットして、プッシュする):"]
     out += [f"  {line}" for line in before]
     out += ["", "子セッションを起こす。作業票を最初のメッセージにする。",
             "  版の指定: 作業のブランチの名前",
@@ -454,6 +507,8 @@ def main():
     parser.add_argument("--list", action="store_true", help="作業の一覧を出す")
     parser.add_argument("--make-views", metavar="資料のディレクトリ", help="入力を限る作業の写しを作り、入力に写しのパスを書く")
     parser.add_argument("--views-dir", metavar="置き場", help="写しを書き出すディレクトリ。省くと、リポジトリの根の restricted")
+    parser.add_argument("--input", action="append", default=[], metavar="「名前」=パス",
+                        help="ファイル名が決まっていない入力の元。何回でも書ける。--make-views と一緒に使う")
     parser.add_argument("--root", default=os.path.join(here, ".."), help="リポジトリの根")
     args = parser.parse_args()
 
@@ -470,6 +525,14 @@ def main():
         return 1
     if args.make_views and not task.get("restricted"):
         print(f"作業 {args.task} は、入力を限る作業でない。写しは作らない", file=sys.stderr)
+    if args.input and not (args.make_views and task.get("restricted")):
+        print("--input は、入力を限る作業で --make-views と一緒に使う", file=sys.stderr)
+        return 2
+    try:
+        args.given = parse_inputs(task, args.input)
+    except Unmakeable as error:
+        print(error, file=sys.stderr)
+        return 2
     make = {"machine": for_machine, "user": for_user}.get(task["role"], for_session)
     print("\n".join(make(src, task, args)))
     if args.make_views and by_child(task):
