@@ -4543,7 +4543,62 @@ def mark_accepted(root, rows):
     return rows
 
 
-def print_results(rows, errors, todo, verbose):
+BRIEF_SHOW = 3      # --brief で、同じ理由の不合格を何件まで並べるか
+BRIEF_LINES = 10    # --brief で、1件の検査について何行まで出すか
+BRIEF_QUOTE = 40    # --brief で、引用を何字で切るか
+BRIEF_REASON = 150  # --brief で、理由を何字で切るか
+BRIEF_ERRORS = 10   # --brief で、書式の誤りを何種類まで並べるか
+
+
+def print_brief(rows, errors, todo):
+    """直す人に返す、短い出力。不合格と警告だけを、理由ごとにまとめて出す。全件は --id で出す。"""
+    if errors:
+        groups = {}
+        for name, where, message in errors:
+            groups.setdefault(message, []).append(f"{name} {where}".strip())
+        print(f"書式: 誤り {len(errors)}件")
+        for message, places in list(groups.items())[:BRIEF_ERRORS]:
+            more = f" ほか{len(places) - 1}件" if len(places) > 1 else ""
+            print(f"  {places[0]}{more}: {message}")
+        if len(groups) > BRIEF_ERRORS:
+            print(f"  ほか{len(groups) - BRIEF_ERRORS}種類")
+    by = {}
+    for row in rows:
+        by.setdefault(row["check"], []).append(row)
+    counts = {"pass": 0, "fail": 0, "warning": 0, "accepted": 0}
+    order = list(ledger())
+    for cid, items in sorted(by.items(), key=lambda kv: order.index(kv[0])):
+        worst = next((v for v in ("fail", "warning", "accepted") if any(level(i) == v for i in items)), "pass")
+        counts[worst] += 1
+        if worst in ("pass", "accepted"):
+            continue
+        bad = [i for i in items if level(i) == worst]
+        print(f"{cid} {VERDICT_JA[worst]} {ledger()[cid]['check']}({len(items)}件のうち {len(bad)}件)")
+        groups = {}
+        for i in bad:
+            groups.setdefault(i["reason"] or "", []).append(i)
+        for n, (reason, same) in enumerate(groups.items()):
+            if n == BRIEF_LINES:
+                rest = sum(len(v) for v in list(groups.values())[BRIEF_LINES:])
+                print(f"  ほか{rest}件。全件は --id {cid} で出す")
+                break
+            shown = []
+            for i in same[:BRIEF_SHOW]:
+                where = " ".join(x for x in (i["artifact"], i["item"]) if x) or "全体"
+                q = str(i["quote"] or "")
+                q = q if len(q) <= BRIEF_QUOTE else q[:BRIEF_QUOTE] + "…"
+                shown.append(f"{where}「{q}」" if q else where)
+            more = f" ほか{len(same) - BRIEF_SHOW}件" if len(same) > BRIEF_SHOW else ""
+            reason = reason if len(reason) <= BRIEF_REASON else reason[:BRIEF_REASON] + "…"
+            print(f"  × {'、'.join(shown)}{more}" + (f" 理由: {reason}" if reason else ""))
+    taken = f"、受け入れ済み {counts['accepted']}件" if counts["accepted"] else ""
+    print(f"合格 {counts['pass']}件、不合格 {counts['fail']}件、警告 {counts['warning']}件{taken}、書式の誤り {len(errors)}件"
+          + (f"、未実装 {len(todo)}件" if todo else "") + "。1件の全ての行は --id <検査のID> で出す")
+
+
+def print_results(rows, errors, todo, verbose, brief=False):
+    if brief:
+        return print_brief(rows, errors, todo)
     if errors:
         print(f"書式: 誤り {len(errors)}件")
         for name, where, message in errors:
@@ -4892,6 +4947,8 @@ def main(argv=None):
                     help="入力を限る作業の結果(restricted/<作業のid>/results)を資料の一時の写しに重ねて検査し、重ねたファイルの行だけを出す。記録は書かない")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("-v", "--verbose", action="store_true", help="合格の行も出す")
+    ap.add_argument("--brief", action="store_true",
+                    help="不合格と警告だけを、理由ごとにまとめて短く出す。直す人に返す出力に使う。--verbose より優先する")
     args = ap.parse_args(argv)
     if args.overlay and (args.write or args.base or args.records or args.needed or args.coverage or args.allow_uncommitted):
         ap.error("--overlay には --write、--allow-uncommitted、--base、--records、--needed、--coverage を付けない。重ねた写しは記録の対象でない")
@@ -4974,7 +5031,7 @@ def main(argv=None):
                           "not_implemented": todo,
                           "written": [str(p) for p in written]}, ensure_ascii=False, indent=2))
     else:
-        print_results(rows, errors, todo, args.verbose)
+        print_results(rows, errors, todo, args.verbose, args.brief)
         for p in written:
             print(f"検査の記録を書いた: {p}")
     return 1 if errors or any(level(r) == "fail" for r in rows) else 0
@@ -5016,7 +5073,7 @@ def main_overlay(args):
     else:
         for line in notes:
             print(line)
-        print_results(rows, errors, todo, args.verbose)
+        print_results(rows, errors, todo, args.verbose, args.brief)
     return 1 if errors or any(level(r) == "fail" for r in rows) else 0
 
 

@@ -21,6 +21,7 @@
 """
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -838,6 +839,22 @@ def test_empty_terms(t):
     shutil.rmtree(deck.parent)
 
 
+def test_brief(t):
+    """--brief は、不合格の検査を全て出し、1件の検査の行を上限までに抑え、元の出力より短い。"""
+    edits = [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": "text: 前の年度の応答率は81%である"}]
+    deck = broken_copy(edits)
+    args = ("--stage", 7, "--build", fixture_build())
+    _, full, _ = tool("check.py", deck, *args)
+    code, brief, _ = tool("check.py", deck, *args, "--brief")
+    failed_full = set(re.findall(r"^(K[0-9X]+-[0-9]+) 不合格", full, re.M))
+    failed_brief = set(re.findall(r"^(K[0-9X]+-[0-9]+) 不合格", brief, re.M))
+    t.expect(code == 1 and failed_full and failed_full == failed_brief,
+             "--brief は、元の出力と同じ検査を不合格と出し、終了コードも同じ", f"{sorted(failed_full)} {sorted(failed_brief)}")
+    t.expect(len(brief) < len(full) and " 合格 " not in brief.split("\n")[0],
+             "--brief は、合格の検査の行を出さず、元の出力より短い", brief[:300])
+    shutil.rmtree(deck.parent)
+
+
 def test_work_order(t):
     """work_order.py --input が、ファイル名の決まらない入力を写しの置き場に複製する(docs/organization.md の「限った入力の写し」)。"""
     base = Path(tempfile.mkdtemp(prefix="selftest-wo-"))
@@ -911,6 +928,7 @@ def main(argv=None):
     test_claim_why(t)
     test_empty_terms(t)
     test_k05_16(t)
+    test_brief(t)
     test_work_order(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
