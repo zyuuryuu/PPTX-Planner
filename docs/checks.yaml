@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 265
+count: 266
 checks:
 
 # ---- 工程0
@@ -1991,6 +1991,15 @@ checks:
   judge: machine
   defined_in: organization.md#依頼者との約束
   note: "通しの試行(第5回)で、設計が KX-26 を通すために期限を3件ずらしたため足した。Git のリポジトリの外では判定しない。"
+
+- id: KX-31
+  stage: [0, 1, 2, 3, 4, 5, 6, 7]
+  group: "依頼者との約束"
+  target: "依頼者の答えの記録 `requests/A*.md`、約束の一覧: `from`、`not_promised`"
+  check: "依頼者の答えの記録の全てが、約束の `from` か、`not_promised`(約束にしない答えと理由)にある。`not_promised` の答えは理由を持ち、記録が実在する"
+  judge: machine
+  defined_in: organization.md#依頼者との約束
+  note: "通しの試行(第5回)で、依頼者が一覧の置き場所を答えた記録(A8-1)を誰も約束に載せず、最後の承認の条件に残ったため足した。"
 
 - id: KX-28
   stage: [2, 3, 4, 7]

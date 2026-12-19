@@ -982,6 +982,13 @@ cases:
   - file: promises.yaml
     old: 'position: last'
     new: 'position: first'
+- check: KX-31
+  how: 依頼者の答えの記録を足し、約束にも not_promised にも書かない
+  edits:
+  - file: requests/A1-1.md
+    write: |
+      # 依頼者の答え
+      最後に、問い合わせの多い時間帯の表を1枚ください。
 - check: KX-28
   how: 節の題を、その節のスライドの題と最後の語だけ違えて書く
   stage: 4
