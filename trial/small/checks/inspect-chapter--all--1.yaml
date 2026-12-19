@@ -1,0 +1,354 @@
+# 章のスライド仕様の検査(工程7、検査セッション、1回目)。対象は全ての章(ch1〜ch4 と付録)。描画は build/slides/ を見た。
+# 07-slides/ は 0325b7d から HEAD(9cc6413)まで変わっていない。機械の検査(check-chapter-machine)の行は書かない。K07-10 は試行では判定しない。
+# K07-14 は重大な検査で、別のモデルによる2回目が要る(この記録は1回目)。
+# 約束の一覧で期限が工程7のものは PM-17 だけで、果たす先は事実(F040〜F047)であり、スライドではない。参考に描いた出典を見た:
+#   21-sources-1 と各スライドの出典は「研修の担当者の証言。社員の通知や報告を見てきた経験に基づく」で、「requests/」「聞き取り」はない(said「作業用のファイル名は外してください」どおり)。
+#   約束の中身を判定する検査セッションの検査のIDが台帳にも作業 inspect-chapter にもないので、行にせず、ここに残す。
+# 参考(この作業の条件の外): 自動で作る章のまとめ(10-ch2-summary、16-ch3-summary)の脚注に、限定の語句が読点で並び、同じ語句が2回載っている(「ただし(例外)」など)。ch2-s2、ch3-s4 の脚注も語句の並び。
+task: inspect-chapter
+target:
+- 07-slides/ch1.yaml
+- 07-slides/ch2.yaml
+- 07-slides/ch3.yaml
+- 07-slides/ch4.yaml
+- 07-slides/appendix.yaml
+commit: 9cc6413
+round: 1
+model: claude-opus-5-5
+results:
+# ---- K07-05 contradiction
+- check: K07-05
+  verdict: pass
+  quote: '04-storyline.yaml のどのスライドも contradiction を持たない(03-chapters.yaml も contradictions: [])。対象のスライドがない'
+
+# ---- K07-09 強調と注目させる点
+- check: K07-09
+  item: ch1-s1
+  verdict: pass
+  quote: 'highlight: 必ず守る決まり(根)/ focus: 通知や報告の数字と括弧の書き方が、4つの決まりにまとまっていること。4つの葉をまとめる根を強調している'
+- check: K07-09
+  item: ch2-s1
+  verdict: pass
+  quote: 'highlight: after / focus: 直した書き方では、同じ文書の中の数字が全て半角にそろっていること'
+- check: K07-09
+  item: ch2-s2
+  verdict: pass
+  quote: 'highlight: 必ず守る決まり(子は「文書内で統一する」「数値は半角にする」)/ focus: 選べるのはどちらを使うかだけで、文書内でそろえることと数値を半角にすることは選べないこと'
+- check: K07-09
+  item: ch2-s3
+  verdict: pass
+  quote: 'highlight: after / focus: 直した書き方では、数は算用数字のまま、数え方だけが漢数字になっていること'
+- check: K07-09
+  item: ch2-s4
+  verdict: pass
+  quote: 'highlight: 漢数字で書く数え方 / focus: 横書きでも、「一つ」「一人」のような数え方は漢数字で書くこと'
+- check: K07-09
+  item: ch3-s1
+  verdict: pass
+  quote: 'highlight: after / focus: 直した書き方では、閉じ括弧の前に句点があること'
+- check: K07-09
+  item: ch3-s2
+  verdict: pass
+  quote: 'body.type: statement、highlight なし。決まりの文を1文で大きく示し(描画 13-ch3-s2)、focus「括弧の中で文が終わるときは、閉じ括弧の前に句点を打つこと」と同じ文が中央にある'
+- check: K07-09
+  item: ch3-s3
+  verdict: pass
+  quote: 'highlight: after / focus: 直した書き方では、部分的な注釈の閉じ括弧の後に句点があること'
+- check: K07-09
+  item: ch3-s4
+  verdict: fail
+  quote: 'highlight: 文末の括弧(根)/ focus: 部分的な注釈と文章全体の注釈で、句点が括弧の後と前に入れ替わること'
+  reason: 強調したのは2つの枝をまとめる根「文末の括弧」で、注目させる点である2つの枝(部分的な注釈と文章全体の注釈)の句点の位置の違いに当たらない。描画 15-ch3-s4 でも太枠は根だけにあり、枝と見本は強調されていない
+- check: K07-09
+  item: ch4-s1
+  verdict: pass
+  quote: 'body.type: plain-list、highlight なし。focus「迷った書き方の呼び名の行で、決まりの文を引けること」に対し、各行が呼び名と決まりの文の2段で並ぶ。1つを目立たせる注目点がない'
+- check: K07-09
+  item: ap-s1
+  verdict: pass
+  quote: 'highlight: columns[2](社員の通知や報告の書き方)/ focus: 書き方の列では4つとも当てはまり、言い添えの列では文末の注釈しか当てはまらないこと'
+
+# ---- K07-14 限定の残存(重大な検査、1回目)
+- check: K07-14
+  item: ch1-s1
+  verdict: pass
+  quote: 'not_copied: 横書きでは/算用数字/特に定めはない/文書内で/部分的な注釈であれば「このスライドは決まりを呼び名で並べるだけで、決まりの中身を述べない」。body は呼び名だけ(全角と半角、横書きの数字と数え方、括弧の中で終わる文、文末の注釈)で、決まりの中身を述べる文がない。理由は正しい'
+- check: K07-14
+  item: ch2-s1
+  verdict: fail
+  quote: 'not_copied: {qualifier: 社員の通知や報告では, reason: 例は架空の文で、社員の文書の様子を述べない}、{qualifier: いちばんよく見る, reason: 例は多さを述べないので関わらない} / notes: 社員の通知や報告で、数字の書き方の違いとしていちばんよく見るのが、この混ざり方である。'
+  reason: notes が F040 の社員の文書の様子と多さ(「社員の通知や報告で」「いちばんよく見る」)を述べており、not_copied の「社員の文書の様子を述べない」「多さを述べない」という理由が、スライドの文と合わない。限定は notes に残っているが、not_copied の理由が正しくない
+- check: K07-14
+  item: ch2-s2
+  verdict: pass
+  quote: '要点(節 ch2-1)「…特に定めはないが、文書内でそろえ、数値は半角にする」と節の限定「データや金額等の数値を示す場合」ほか。text「全角と半角が混在すると、印刷文字（フォント）の選択によっては、読み取りにくくなる場合がある。」notes「全角の数字は、情報処理で数値として認識されない場合がある」。F008、F011 の「場合がある」を残し、言い切りに強めていない'
+- check: K07-14
+  item: ch2-s3
+  verdict: pass
+  quote: 'not_copied: 横書きでは「例の文は横書きで示し」、常用漢字表の訓、付表の語を用いた数え方「例の「三つ」がこの数え方に当たり」、社員の通知や報告では「説明の「社員の通知や報告に」で述べている」。スライドは F041 の社員の文書の様子を述べず(notes「左の文では、数え方に算用数字と漢数字が混ざっている」)、限定を弱める文がない'
+- check: K07-14
+  item: ch2-s4
+  verdict: fail
+  quote: 'notes: 「一つ」「一人」のように、常用漢字表の訓や付表の語で数える言い方だけが漢数字になる。/ not_copied: {qualifier: 語を構成する数, reason: F014 の限定。…語を構成する数の部分は要点の述べる範囲に関わらない}'
+  reason: notes が「…数える言い方だけが漢数字になる」と言い切り、F014(語を構成する数や常用漢字表の訓による数え方などは、漢数字を使う)の「語を構成する数」「など」を落として、漢数字で書くものを数え方だけに狭めて強く述べている。スライドが語を構成する数に触れる以上、「範囲に関わらない」という not_copied の理由は正しくない
+- check: K07-14
+  item: ch3-s1
+  verdict: fail
+  quote: 'not_copied: {qualifier: よく見る, reason: 違いの多さを述べる語で、例は多さを述べないので関わらない} / notes: 社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。'
+  reason: notes が F044 の多さ(「よく見る」)をそのまま述べており、「例は多さを述べない」という not_copied の理由がスライドの文と合わない。社員の通知や報告では の理由「説明の「社員の通知や報告に」で述べている」も、text の当てはめの注記を指していて、notes の社員の文書の様子の文を指していない
+- check: K07-14
+  item: ch3-s2
+  verdict: fail
+  quote: 'notes: 解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。'
+  reason: notes が F032 の「文が終わっていることがはっきりしている場合に限って」を落として「解説や広報では省くことがある」と広く述べ、F037 の「法令や告示・通知等では」を「法令や国の文書では」に言い換えて、通知を含むという範囲を変えている。脚注には文字列のまま載るが、口頭で読む notes が言い換えで限定を弱めている
+- check: K07-14
+  item: ch3-s3
+  verdict: fail
+  quote: 'not_copied: {qualifier: 社員の通知や報告では, reason: F045 の限定。例は架空の文で、社員の文書の様子を述べない} / notes: 社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。'
+  reason: notes が F045 の社員の文書の様子を「社員の通知や報告では」のまま述べており、「社員の文書の様子を述べない」という not_copied の理由がスライドの文と合わない
+- check: K07-14
+  item: ch3-s4
+  verdict: pass
+  quote: 'not_copied の F030、F031 は節の要点「文末の括弧が部分的な注釈なら…文章全体の注釈なら…」で、F050 は決まりの理由の側の事実で句点の位置の範囲を限らないとし、節の限定として脚注に文字列のまま載る(描画 15-ch3-s4)。notes「括弧がその前の二つ以上の文や文章全体を補うなら」も F031 の範囲を保つ'
+- check: K07-14
+  item: ch4-s1
+  verdict: pass
+  quote: 'not_copied: データや金額等の数値を示す場合「一覧の「数値は半角にする」の「数値」で述べている」、常用漢字表の訓、付表の語を用いた数え方「「一つ」「一人」のような数え方」、F030/F031「部分的な注釈なら」「文章全体の注釈なら」。一覧の文は節の要点と同じ言い方で、節の要点より強めていない'
+- check: K07-14
+  item: ap-s1
+  verdict: pass
+  quote: 'qualifiers: [社員の通知や報告では](脚注に載る)。F016、F032 の語句は「表の「ある」がこの言い添えを指す」、F001、F007、F030 は「この表は…決まりの範囲を述べない」。表は言い添えの有無と書き方の揃いだけを述べ、決まりの範囲を述べる文がない。notes「全角と半角は、どちらを使うかに定めがない」も F007 の範囲のまま'
+
+# ---- K07-25 削る検査、重複の検査、主体の検査
+- check: K07-25
+  item: ch1-s1
+  verdict: pass
+  quote: 'text: 必ず守る決まりは、通知や報告で読み違いを防ぐために、この資料が「公用文作成の考え方」から選んだ決まりである。消せる飾りがなく、選んだ主体(この資料)がある。要点(到達目標)、中身(呼び名の木)、説明(語の意味)が別のことを述べる'
+- check: K07-25
+  item: ch2-s1
+  verdict: pass
+  quote: 'text: 直した書き方では、文書内で日付と定員の数字を半角にそろえた。「文書内で」は限定で消さない。例の文(中身)が見せる変化を、何をそろえたか(日付と定員の数字)で述べ、繰り返しではない'
+- check: K07-25
+  item: ch2-s2
+  verdict: pass
+  quote: '要点「…特に定めはないが、文書内でそろえ、数値は半角にする」に対し、木はどこが言い添えでどこが必ず守る決まりかの分け方を足し、text「全角と半角が混在すると、…読み取りにくくなる場合がある。」は混在の影響を足す。主体(全角と半角が混在すると)がある'
+- check: K07-25
+  item: ch2-s3
+  verdict: pass
+  quote: 'text: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。消すと出どころの区別が消える語だけで、例の文と重ならない'
+- check: K07-25
+  item: ch2-s4
+  verdict: pass
+  quote: 'text: 「公用文作成の考え方」は、横書きで算用数字を使う理由を書いていない。社員の通知や報告に当てはめるのは、この資料の判断である。木は分け方と見本、aside は言い添えを述べ、要点と別の情報を足す'
+- check: K07-25
+  item: ch3-s1
+  verdict: pass
+  quote: 'text: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。例の文と重ならない'
+- check: K07-25
+  item: ch3-s2
+  verdict: pass
+  quote: '要点「括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ」と text「社員の通知や報告に当てはめるのは、…この資料の判断である。」は別のことを述べる。消せる飾りがない'
+- check: K07-25
+  item: ch3-s3
+  verdict: pass
+  quote: 'text: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。直した書き方の理由(部分的な注釈)を足し、例の文の繰り返しではない'
+- check: K07-25
+  item: ch3-s4
+  verdict: pass
+  quote: 'text: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。木は見本を足し、要点と重ならない。消せる飾りがない'
+- check: K07-25
+  item: ch4-s1
+  verdict: pass
+  quote: '要点「社員は通知や報告を書くとき、…迷えば一覧の決まりを見る」に対し、各行が呼び名と決まりの文を足す。主体(社員)がある'
+- check: K07-25
+  item: ap-s1
+  verdict: pass
+  quote: 'text: 言い添えのない決まりで選ぶと文末の注釈しか残らず、書き方がそろっていないもので選ぶと全ての決まりが残る。表の2つの列から、選び方ごとに残る決まりを導き、要点と表の繰り返しではない'
+
+# ---- K07-26 言い直しの検査
+- check: K07-26
+  verdict: pass
+  quote: 中身が題と要点の言い直しだけのスライドは挙がらない。要点を持つ7枚(ch1-s1、ch2-s2、ch2-s4、ch3-s2、ch3-s4、ch4-s1、ap-s1)は、それぞれ呼び名、分け方、見本、当てはめの注記、決まりの文、表の値を足す。例の4枚は要点を持たない。設計セッションに渡すスライドはない
+
+# ---- K07-27 読み手が既に知っている内容
+- check: K07-27
+  item: ch1-s1
+  verdict: pass
+  quote: 'text は「必ず守る決まり」の意味を述べ、「公用文作成の考え方」が何かや先月の研修の内容を説明しない'
+- check: K07-27
+  item: ch2-s1
+  verdict: pass
+  quote: 'text: 直した書き方では、文書内で日付と定員の数字を半角にそろえた。'
+- check: K07-27
+  item: ch2-s2
+  verdict: pass
+  quote: 'text: 全角と半角が混在すると、…読み取りにくくなる場合がある。notes は「言い添え」の意味を述べる。既知の内容(先月の研修、「公用文作成の考え方」があること、普段の書き方)の説明はない'
+- check: K07-27
+  item: ch2-s3
+  verdict: pass
+  quote: 'text: 社員の通知や報告にこの決まりを当てはめるのは、…この資料の判断である。'
+- check: K07-27
+  item: ch2-s4
+  verdict: pass
+  quote: 'text: 「公用文作成の考え方」は、横書きで算用数字を使う理由を書いていない。…'
+- check: K07-27
+  item: ch3-s1
+  verdict: pass
+  quote: 'text: 社員の通知や報告にこの決まりを当てはめるのは、…この資料の判断である。'
+- check: K07-27
+  item: ch3-s2
+  verdict: pass
+  quote: 'text: 社員の通知や報告に当てはめるのは、…この資料の判断である。'
+- check: K07-27
+  item: ch3-s3
+  verdict: pass
+  quote: 'text: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。'
+- check: K07-27
+  item: ch3-s4
+  verdict: pass
+  quote: 'text: 注釈とは文の後ろに括弧を付けて添える補足を指し、…。「注釈」はブリーフの既知の内容にない'
+- check: K07-27
+  item: ch4-s1
+  verdict: pass
+  quote: 説明の文(text)がなく、body は呼び名と決まりの文だけ
+- check: K07-27
+  item: ap-s1
+  verdict: pass
+  quote: 'text: 言い添えのない決まりで選ぶと文末の注釈しか残らず、…全ての決まりが残る。'
+
+# ---- K07-28 型の implies と holds
+- check: K07-28
+  item: ch1-s1
+  verdict: pass
+  quote: 'tree(implies: hierarchical)。根「必ず守る決まり」→ 数字/括弧 → 4つの呼び名。holds: [partition, hierarchical, grouped] と合い、4つが数字と括弧に重なりなく分かれる'
+- check: K07-28
+  item: ch2-s1
+  verdict: pass
+  quote: 'before-after(implies: opposed、ordered)。同じ文の、全角の混ざる前と半角にそろえた後。holds: [opposed, comparable, ordered]'
+- check: K07-28
+  item: ch2-s2
+  verdict: pass
+  quote: 'tree。全角と半角 → 言い添え/必ず守る決まり → 中身。holds: [distinct-kinds, grouped, hierarchical]'
+- check: K07-28
+  item: ch2-s3
+  verdict: pass
+  quote: 'before-after。「会場は3つで」→「会場は三つで」、ほかは同じ文。holds: [opposed, comparable, ordered]'
+- check: K07-28
+  item: ch2-s4
+  verdict: pass
+  quote: 'tree。横書きの数字 → 漢数字で書く数え方「一つ」「一人」/算用数字で書くもの「3件」「20名」、aside に言い添え。holds: [distinct-kinds, main-and-sub, hierarchical]'
+- check: K07-28
+  item: ch3-s1
+  verdict: pass
+  quote: 'before-after。「（駐車場はありません）」→「（駐車場はありません。）」。holds: [opposed, comparable, ordered]'
+- check: K07-28
+  item: ch3-s2
+  verdict: pass
+  quote: 'statement(implies: emphasized)。決まりの文1つを大きく示し、ほかの項目を並べない。holds: [] と食い違う項目の関係を書いていない'
+- check: K07-28
+  item: ch3-s3
+  verdict: pass
+  quote: 'before-after。「です。（祝日の場合は木曜日）」→「です（祝日の場合は木曜日）。」。holds: [opposed, comparable, ordered]'
+- check: K07-28
+  item: ch3-s4
+  verdict: pass
+  quote: 'tree。文末の括弧 → 部分的な注釈「締切は金曜日です（必着）。」/文章全体の注釈「会場を変えます。時間は同じです。（詳細は別紙）」。句点が括弧の後と前で対になる。holds: [opposed, distinct-kinds, hierarchical]'
+- check: K07-28
+  item: ch4-s1
+  verdict: pass
+  quote: 'plain-list(implies なし)。4行に順序や比べる関係を付けていない。holds: []'
+- check: K07-28
+  item: ap-s1
+  verdict: pass
+  quote: 'table(implies: comparable)。4つの決まりを同じ2つの列(言い添え、社員の通知や報告の書き方)で比べる。holds: [opposed, comparable]'
+
+# ---- K07-29 defined_in と no_definition
+- check: K07-29
+  item: T-hissu
+  verdict: pass
+  quote: 'ch1-s1 text: 必ず守る決まりは、通知や報告で読み違いを防ぐために、この資料が「公用文作成の考え方」から選んだ決まりである。'
+- check: K07-29
+  item: T-iisoe
+  verdict: pass
+  quote: 'ch2-s2 木の段の名前「言い添え（ほかの書き方も認める文）」、notes「言い添えは、「公用文作成の考え方」が決まりに添えて、ほかの書き方も認める文である。」'
+- check: K07-29
+  item: T-iisoe-nashi
+  verdict: pass
+  quote: 'ap-s1 表の列「言い添え（ほかの書き方も認める文）」で文末の注釈だけが「ない」、text「言い添えのない決まりで選ぶと文末の注釈しか残らず」'
+- check: K07-29
+  item: T-chushaku
+  verdict: pass
+  quote: 'ch3-s4 text: 注釈とは文の後ろに括弧を付けて添える補足を指し、…'
+- check: K07-29
+  item: T-r-zenkaku
+  verdict: pass
+  quote: 'ch2-s2 要点: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする'
+- check: K07-29
+  item: T-r-yokogaki
+  verdict: pass
+  quote: 'ch2-s4 要点: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く'
+- check: K07-29
+  item: T-r-kakko-naka
+  verdict: pass
+  quote: 'ch3-s2 要点: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ'
+- check: K07-29
+  item: T-r-bunmatsu
+  verdict: pass
+  quote: 'ch3-s4 要点: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ'
+- check: K07-29
+  item: T-kansuji-kazoekata
+  verdict: pass
+  quote: 'ch2-s4 木の枝「漢数字で書く数え方」→「「一つ」「一人」」、notes「常用漢字表の訓や付表の語で数える言い方」'
+- check: K07-29
+  item: T-sanyo-mono
+  verdict: fail
+  quote: 'ch2-s4 notes: 件数や人数のように助数詞を付けた数は、算用数字で書く。/ 木: 漢数字で書く数え方「一つ」「一人」'
+  reason: 「算用数字で書くもの」の説明が「人数のように助数詞を付けた数は、算用数字で書く」で、同じスライドで漢数字で書く数え方に挙げた「一人」(人数に助数詞「人」を付けた数)もこれに当たって読める。説明が語の範囲(漢数字で書く数え方以外の横書きの数)を正しく示していない
+- check: K07-29
+  item: T-shain
+  verdict: pass
+  quote: 'no_definition: 読み手自身を指す語で、説明が要らない(ブリーフ: 呼び方「受講者は「社員」と呼ぶ」)'
+- check: K07-29
+  item: T-tsuchi-hokoku
+  verdict: pass
+  quote: 'no_definition: ブリーフの「読み手が既に知っていること」(通知や報告の普段の書き方)にある'
+- check: K07-29
+  item: T-kobun
+  verdict: pass
+  quote: 'no_definition: ブリーフの「読み手が既に知っていること」(この資料があること)にある'
+- check: K07-29
+  item: T-kimari
+  verdict: pass
+  quote: 'no_definition: 一般の意味のまま使う'
+- check: K07-29
+  item: T-erabeten
+  verdict: pass
+  quote: 'no_definition: 事実の分類にだけ使う語で、スライドに書かない。07-slides/ に「言い添えが認める書き方」はない'
+- check: K07-29
+  item: T-sanyo
+  verdict: pass
+  quote: 'no_definition: 先月の研修で表記の基本を聞いている(ブリーフ: 公用文の表記の基本は聞いている)'
+- check: K07-29
+  item: T-kansuji
+  verdict: pass
+  quote: 'no_definition: 先月の研修で表記の基本を聞いている'
+- check: K07-29
+  item: T-zenkaku
+  verdict: pass
+  quote: 'no_definition: 社員が普段の文書作りで使う語(ブリーフ: 通知や報告の普段の書き方)'
+- check: K07-29
+  item: T-hankaku
+  verdict: pass
+  quote: 'no_definition: 社員が普段の文書作りで使う語'
+- check: K07-29
+  item: T-yokogaki
+  verdict: pass
+  quote: 'no_definition: 一般の意味のまま使う'
+- check: K07-29
+  item: T-kakko
+  verdict: pass
+  quote: 'no_definition: 一般の意味のまま使う'
+- check: K07-29
+  item: T-kuten
+  verdict: pass
+  quote: 'no_definition: 先月の研修で表記の基本を聞いている。「公用文作成の考え方」と同じ語'
