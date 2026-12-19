@@ -1,0 +1,49 @@
+# 題と要点から抜き出した語(工程2の作業 extract-terms)。
+# 工程表に道具(command)も置き場(outputs)もないため、設計セッションが tools/check.py の Vocabulary(KX-17 と同じ抜き出し方)を、
+# 語彙表を空にして 02-claims.yaml の answer、summary、主張に当て、ここに置いた(decisions.md の D010)。
+# 工程2の時点の文は6つ(answer、summary、主張4つ)。工程3と4で、章と節とスライドの題と要点から抜き出し直す。
+# 抜き出しは形態素解析をしないので、動詞は語幹(「使」「書」)で出る。分けた先の欄は、設計セッションが書いた。
+source: 02-claims.yaml
+extracted:
+  - {word: 社員, to: terms, id: T-shain}
+  - {word: 通知, to: terms, id: T-tsuchi}
+  - {word: 報告, to: terms, id: T-hokoku}
+  - {word: 決, to: terms, id: T-kimari, note: 「決まり」の語幹。「必ず守る決まり」(T-hissu)の一部としても出る}
+  - {word: 算用数字, to: terms, id: T-sanyo}
+  - {word: 漢数字, to: terms, id: T-kansuji}
+  - {word: 全角, to: terms, id: T-zenkaku}
+  - {word: 半角, to: terms, id: T-hankaku}
+  - {word: 横書, to: terms, id: T-yokogaki}
+  - {word: 括弧, to: terms, id: T-kakko}
+  - {word: 句点, to: terms, id: T-kuten}
+  - {word: 注釈, to: terms, id: T-chushaku}
+  - {word: 受講後, to: allowed, as: 受講}
+  - {word: 必, to: allowed, as: 必ず}
+  - {word: 守, to: allowed, as: 守る}
+  - {word: 書, to: allowed, as: [書く, 書き方]}
+  - {word: 方, to: allowed, as: [書き方, 数え方]}
+  - {word: 使, to: allowed, as: 使う}
+  - {word: 打, to: allowed, as: 打つ}
+  - {word: 終, to: allowed, as: 終わる}
+  - {word: 閉, to: allowed, as: 閉じる}
+  - {word: 違, to: allowed, as: 違う}
+  - {word: 特, to: allowed, as: 特に}
+  - {word: 定, to: allowed, as: 定め}
+  - {word: 数, to: allowed, as: 数え方}
+  - {word: 統一, to: allowed}
+  - {word: 数字, to: allowed}
+  - {word: 数値, to: allowed}
+  - {word: 文, to: allowed}
+  - {word: 文末, to: allowed}
+  - {word: 文章全体, to: allowed, as: [文章, 全体]}
+  - {word: 文書内, to: allowed}
+  - {word: 部分的, to: allowed}
+  - {word: 場合, to: allowed}
+  - {word: 中, to: allowed}
+  - {word: 前, to: allowed}
+  - {word: 後, to: allowed}
+  - {word: 順, to: allowed}
+  - {word: 一, to: allowed, as: 一つ, note: 括弧で示す例「一つ」}
+  - {word: 一人, to: allowed, note: 括弧で示す例「一人」}
+# 文に出ないが登録した語: 「公用文作成の考え方」(T-kobun)、言い添え(T-iisoe)、言い添えのない決まり(T-iisoe-nashi)、選べる点(T-erabeten)。
+# 前の3つは依頼者が言い方をそろえるよう求めた語(requests/A0-3.md、A1-4.md、A2-1.md)、選べる点は分類の排他の相手(D009)。

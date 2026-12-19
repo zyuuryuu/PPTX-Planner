@@ -1,1 +1,178 @@
-terms: []
+# 語彙表(工程2で作成)。書式は docs/terms.md。
+# 主張の骨子 02-claims.yaml の answer、summary、主張から、名詞と動作を指す語を抜き出し(work/extract-terms.yaml)、
+# 対象を指す語を terms に、一般の語を allowed に分けた(decisions.md の D010)。
+# 対象を指す語の一覧は、依頼者の確認を待っている(requests/Q2-2.md)。banned の候補も、同じ問いで確かめる。
+terms:
+  # ---- 人と文書
+  - id: T-shain
+    term: 社員
+    kind: noun
+    definition: 通知や報告を書く、入社2〜5年目の社員。資料の主な読み手
+    not: []
+    note: 依頼者の指定で、前回の資料と同じ「社員」にそろえる(requests/A0-1.md、表現規約の R001)
+    defined_in: null
+    no_definition: 読み手自身を指す語で、説明が要らない
+  - id: T-tsuchi
+    term: 通知
+    kind: noun
+    definition: 社員が書く、知らせるための文書
+    not: [T-hokoku]
+    note: 「公用文作成の考え方」の「告示・通知等」の通知(国の文書)とは別。社員の文書を指すときは「通知や報告」と並べて書く
+    defined_in: null
+    no_definition: ブリーフの「読み手が既に知っていること」(通知や報告の普段の書き方)にある
+  - id: T-hokoku
+    term: 報告
+    kind: noun
+    definition: 社員が書く、報告のための文書
+    not: [T-tsuchi]
+    defined_in: null
+    no_definition: ブリーフの「読み手が既に知っていること」(通知や報告の普段の書き方)にある
+  - id: T-kobun
+    term: 「公用文作成の考え方」
+    kind: noun
+    definition: 令和4年に文化審議会が建議した、公用文の書き方の指針。資料で示す決まりは全てここから取る
+    not: []
+    note: 依頼者の指定で、ほかの言い方をしない(requests/A0-3.md、A1-4.md、表現規約の R002)
+    defined_in: null
+    no_definition: ブリーフの「読み手が既に知っていること」(この資料があること)にある
+
+  # ---- 決まりの分類(docs/terms.md の「分類」)
+  - id: T-kimari
+    term: 決まり
+    kind: noun
+    definition: 「公用文作成の考え方」が示す、数字や括弧の書き方の1つ1つ
+    not: [T-hissu, T-iisoe-nashi]
+    defined_in: null
+    no_definition: 一般の意味のまま使う
+  - id: T-hissu
+    term: 必ず守る決まり
+    kind: noun
+    definition: 通知や報告で読み違いを防ぐために、社員が必ず守るとして、この資料が選んだ決まり。全角と半角の統一、横書きの算用数字、括弧の中の句点、文末の括弧と句点の順
+    not: [T-iisoe-nashi]
+    note: 言い添えのない決まりと同じではない。全角と半角の統一と括弧の中の句点は、項目に言い添えがある(requests/Q2-1.md の案B)
+    excludes: [T-erabeten]
+    defined_in: null              # 工程4で、決まりを示すスライドを書く
+    no_definition: null
+  - id: T-iisoe
+    term: 言い添え
+    kind: noun
+    definition: 「公用文作成の考え方」が決まりに添えて、ほかの書き方も認める文。「基本とする」「特に定めはない」「〜てもよい」「〜こともある」など
+    not: []
+    defined_in: null              # 工程4で決める
+    no_definition: null
+  - id: T-iisoe-nashi
+    term: 言い添えのない決まり
+    kind: noun
+    definition: 「公用文作成の考え方」の項目の中に、言い添えが1つもない決まり。横書きの算用数字、三桁ごとのコンマ、「か所」「か月」、文末の括弧と句点の順の4つ
+    not: [T-hissu]
+    note: 依頼者が「幅を残さない決まり」との揺れを指摘し、こちらにそろえた(requests/A2-1.md、decisions.md の D010)
+    excludes: [T-erabeten]
+    defined_in: null              # 工程4で決める
+    no_definition: null
+  - id: T-erabeten
+    term: 選べる点
+    kind: noun
+    definition: 言い添えによって、ほかの書き方も認められている点。全角と半角のどちらを使うか、解説や広報で括弧の中の句点を省くことなど
+    not: [T-hissu, T-iisoe-nashi]
+    defined_in: null              # 工程4で決める
+    no_definition: null
+
+  # ---- 数字と括弧の表記
+  - id: T-sanyo
+    term: 算用数字
+    kind: noun
+    definition: 0から9の数字(1、2、3)
+    not: [T-kansuji]
+    defined_in: null
+    no_definition: 先月の研修で表記の基本を聞いている。「公用文作成の考え方」と同じ語
+  - id: T-kansuji
+    term: 漢数字
+    kind: noun
+    definition: 一、二、三のような漢字の数字
+    not: [T-sanyo]
+    defined_in: null
+    no_definition: 先月の研修で表記の基本を聞いている。「公用文作成の考え方」と同じ語
+  - id: T-zenkaku
+    term: 全角
+    kind: noun
+    definition: 漢字1字と同じ幅の文字(「１２」)
+    not: [T-hankaku]
+    defined_in: null
+    no_definition: 社員が普段の文書作りで使う語
+  - id: T-hankaku
+    term: 半角
+    kind: noun
+    definition: 全角の半分の幅の文字(「12」)
+    not: [T-zenkaku]
+    defined_in: null
+    no_definition: 社員が普段の文書作りで使う語
+  - id: T-yokogaki
+    term: 横書き
+    kind: noun
+    definition: 文字を左から右へ並べる書き方
+    not: []
+    defined_in: null
+    no_definition: 一般の意味のまま使う
+  - id: T-kakko
+    term: 括弧
+    kind: noun
+    definition: 「（ ）」「「 」」などの、語句や文を囲む符号
+    not: [T-kuten]
+    defined_in: null
+    no_definition: 一般の意味のまま使う
+  - id: T-kuten
+    term: 句点
+    kind: noun
+    definition: 文の終わりに打つ「。」
+    not: [T-kakko]
+    defined_in: null
+    no_definition: 先月の研修で表記の基本を聞いている。「公用文作成の考え方」と同じ語
+  - id: T-chushaku
+    term: 注釈
+    kind: noun
+    definition: 文の後ろに括弧で添える補足。文の一部への注釈と、文章全体への注釈を分ける
+    not: []
+    defined_in: null              # 工程4で、文末の括弧と句点の順を示すスライドを書く
+    no_definition: null
+
+banned:
+  - term: 幅を残さない決まり
+    reason: 「言い添えのない決まり」と同じものを指す。依頼者が揺れを指摘し、片方にそろえるよう求めた(requests/A2-1.md)
+    use: [T-iisoe-nashi]
+  - term: 幅を残した決まり
+    reason: 「言い添え」のある決まりを指す、もう1つの言い方。「幅を残さない決まり」をやめるのに合わせてやめる(requests/Q1-4.md で使った)
+    use: [T-iisoe, T-erabeten]
+
+allowed:
+  # 動作と様子の一般の語
+  - 使う
+  - 書く
+  - 書き方
+  - 打つ
+  - 守る
+  - 終わる
+  - 閉じる
+  - 違う
+  - 必ず
+  - 特に
+  - 定め
+  - 数え方
+  - 統一
+  - 受講
+  # 位置と範囲の一般の語
+  - 中
+  - 前
+  - 後
+  - 順
+  - 文
+  - 文末
+  - 文章
+  - 全体
+  - 部分的
+  - 場合
+  - 文書内
+  - 数字
+  - 数値
+  # 例として括弧で示す語
+  - 一つ
+  - 一人
