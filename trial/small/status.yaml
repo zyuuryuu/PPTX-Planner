@@ -62,30 +62,30 @@ artifacts:
     - checks/inspect-claims--all--1.yaml
   03-chapters.yaml:
     state: draft
-    commit: 2fd529f
+    commit: b10ba3b
     rounds: 7
     checks:
     - checks/check-chapters-machine--all--7.yaml
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-storyline-machine--all--4.yaml
     - checks/inspect-chapters--all--1.yaml
   04-chapter-states.yaml:
     state: checked
-    commit: a61b6a3
-    rounds: 3
+    commit: b10ba3b
+    rounds: 4
     checks:
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-storyline-machine--all--4.yaml
   04-scenarios.yaml:
     state: checked
-    commit: a61b6a3
-    rounds: 3
+    commit: b10ba3b
+    rounds: 4
     checks:
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-storyline-machine--all--4.yaml
   04-storyline.yaml:
     state: draft
-    commit: a61b6a3
-    rounds: 3
+    commit: b10ba3b
+    rounds: 4
     checks:
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-storyline-machine--all--4.yaml
     - checks/inspect-storyline--all--1.yaml
   style.yaml:
     state: draft
@@ -95,6 +95,12 @@ artifacts:
     - checks/check-chapters-machine--all--6.yaml
     - checks/check-claims-machine--all--5.yaml
     - checks/check-storyline-machine--all--3.yaml
+  05-proof.yaml:
+    state: checked
+    commit: b10ba3b
+    rounds: 1
+    checks:
+    - checks/check-proof-machine--all--1.yaml
 slides: {}
 wording:
 - target: 02-claims.yaml
