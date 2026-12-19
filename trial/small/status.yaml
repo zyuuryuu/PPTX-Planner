@@ -89,11 +89,11 @@ artifacts:
     - checks/inspect-storyline--all--2.yaml
   05-proof.yaml:
     state: draft
-    commit: 768c356
-    rounds: 2
+    commit: f5113a0
+    rounds: 3
     checks:
-    - checks/check-proof-machine--all--2.yaml
-    - checks/inspect-proof--all--1.yaml
+    - checks/check-proof-machine--all--3.yaml
+    - checks/inspect-proof--all--2.yaml
 slides: {}
 wording:
 - target: 00-brief.md
@@ -108,3 +108,9 @@ wording:
   replace:
   - old: 'title: 決まりの一覧'
     new: 'title: 迷ったときに見る一覧'
+- target: 05-proof.yaml
+  base: c534a88
+  commit: f5113a0
+  replace:
+  - old: 漢数字で書くもの
+    new: 漢数字で書く数え方
