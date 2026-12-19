@@ -66,6 +66,7 @@ artifacts:
     rounds: 3
     checks:
     - checks/check-chapters-machine--all--3.yaml
+    - checks/check-storyline-machine--all--1.yaml
     - checks/inspect-chapters--all--2.yaml
     carried_over:
     - record: checks/inspect-chapters--all--1.yaml
@@ -74,6 +75,24 @@ artifacts:
       rows: 1
     approved_by: user
     approved_on: '2026-12-19'
+  04-chapter-states.yaml:
+    state: checked
+    commit: a917cfe
+    rounds: 1
+    checks:
+    - checks/check-storyline-machine--all--1.yaml
+  04-scenarios.yaml:
+    state: checked
+    commit: a917cfe
+    rounds: 1
+    checks:
+    - checks/check-storyline-machine--all--1.yaml
+  04-storyline.yaml:
+    state: checked
+    commit: a917cfe
+    rounds: 1
+    checks:
+    - checks/check-storyline-machine--all--1.yaml
 slides: {}
 wording:
 - target: 00-brief.md
