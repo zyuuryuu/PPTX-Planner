@@ -1,0 +1,26 @@
+# checks/compare-sample-relations--all--1.yaml
+task: compare-sample-relations
+target: work/answers/read-relations-from-sample.yaml
+commit: 800b226
+round: 1
+results:
+- check: K06-12
+  item: ch2-s3:before-after
+  verdict: fail
+  quote: 'implies: [''opposed'', ''ordered'']、読み取り: [''ordered'', ''opposed'', ''comparable'', ''emphasized'']'
+  reason: '読み取りにだけある関係: comparable、emphasized'
+- check: K06-12
+  item: ch2-s4:tree
+  verdict: fail
+  quote: 'implies: [''hierarchical'']、読み取り: [''hierarchical'', ''partition'', ''emphasized'', ''main-and-sub'']'
+  reason: '読み取りにだけある関係: emphasized、main-and-sub、partition'
+- check: K06-12
+  item: ap-s1:table
+  verdict: fail
+  quote: 'implies: [''comparable'']、読み取り: [''comparable'', ''equal-weight'', ''emphasized'']'
+  reason: '読み取りにだけある関係: emphasized、equal-weight'
+- check: K06-12
+  item: ch4-s1:plain-list
+  verdict: fail
+  quote: 'implies: []、読み取り: [''grouped'', ''equal-weight'']'
+  reason: '読み取りにだけある関係: equal-weight、grouped'
