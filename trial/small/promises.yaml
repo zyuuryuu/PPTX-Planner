@@ -124,3 +124,19 @@ promises:
     fulfilled_by: [F040, F041, F042, F043, F044, F045, F046, F047]
     look_for: []
     look_for_none: 載せない約束なので、語があることでは確かめられない。描いた出典に「requests/」「聞き取り」がないことを検査セッションが見る
+  - id: PM-18
+    what: 受講者に見せる文に、資料を作る作業の言葉(脚注の「(探索の限界)」など)を載せない
+    said: 受講者には意味が通じない、作業の言葉です。外してください。
+    from: requests/A6-2.md        # 9枚目(節 ch2-2 の限定)の「(探索の限界)」を外した(status.yaml の wording、commit cc769d6。decisions.md の D025)
+    due: 6                        # 型の見本(ch2-s4)。製造の時期の全スライドの脚注に掛かる
+    fulfilled_by: [ch2-2, ch3-1]
+    look_for: []
+    look_for_none: 載せない約束なので、語があることでは確かめられない。描いた脚注に作業の言葉がないことを検査セッションが見る
+  - id: PM-19
+    what: 決まりのスライドの脚注で、ほかの書き方を認める文を「(許容)」と呼ばず、外すか「言い添え」にする
+    said: 外すか、「言い添え」にしてください。
+    from: requests/A6-2.md        # 13枚目(節 ch3-1 の限定)の「(許容)」を「(言い添え)」にした(status.yaml の wording、commit cc769d6。decisions.md の D025)。PM-15 と同じ向きの約束
+    due: 6                        # 型の見本(ch3-s2)
+    fulfilled_by: [ch3-1]
+    look_for: []
+    look_for_none: 載せない約束なので、語があることでは確かめられない。描いた脚注に「(許容)」がないことを検査セッションが見る

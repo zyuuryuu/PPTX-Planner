@@ -142,3 +142,47 @@ accepted:
     reason: 依頼者が A0-1 で「演習は入れません。15分しかないので」と決めた。演習の進め方のスライドは置かない
     by: user
     on: 2026-12-19
+  # K06-12(見本の関係の照合)。依頼者が A6-2 で「図の読まれ方は、表のとおりでいいです。直さなくて構いません。」と答えた(decisions.md の D025)
+  - check: K06-12
+    artifact: work/answers/read-relations-from-sample.yaml
+    item: ch2-s3:before-after
+    reason: 読まれた emphasized は、注目させる点の太い枠から読まれたもので、狙いどおりである。依頼者が受け入れた(requests/Q6-2.md の表、A6-2.md)
+    by: user
+    decision: D025
+    on: 2026-12-19
+  - check: K06-12
+    artifact: work/answers/read-relations-from-sample.yaml
+    item: ch2-s4:tree
+    reason: 読まれた partition、distinct-kinds、main-and-sub、emphasized は、どれもこのスライドの中身のとおりで、偽の含意ではない。依頼者が受け入れた(requests/Q6-2.md の表、A6-2.md)
+    by: user
+    decision: D025
+    on: 2026-12-19
+  - check: K06-12
+    artifact: work/answers/read-relations-from-sample.yaml
+    item: ap-s1:table
+    reason: 読まれた equal-weight(4つの決まりは同じ重さ)と emphasized(太い枠)は、中身と狙いのとおりである。依頼者が受け入れた(requests/Q6-2.md の表、A6-2.md)
+    by: user
+    decision: D025
+    on: 2026-12-19
+  - check: K06-12
+    artifact: work/answers/read-relations-from-sample.yaml
+    item: ch4-s1:plain-list
+    reason: 読まれた grouped、equal-weight と、呼び名とその下の決まりの文の main-and-sub は、中身と狙いのとおりである。依頼者が受け入れた(requests/Q6-2.md の表、A6-2.md)
+    by: user
+    decision: D025
+    on: 2026-12-19
+  - check: K06-12
+    artifact: work/answers/read-relations-from-sample.yaml
+    item: ch3-s2:statement
+    reason: 読まれた main-and-sub は、決まりの文とその下の注記の関係で、中身のとおりである。emphasized が読まれなかったのは、大きな文1つのため強調として答えられなかったもので、伝えたくない関係が読まれたのではない。依頼者が受け入れた(requests/Q6-2.md の表、A6-2.md)
+    by: user
+    decision: D025
+    on: 2026-12-19
+  # K02-18(独立に導いた答えとの食い違い)。依頼者が Q2-4 の1で「A. 2つの違いを残したまま進める」を選んだ(requests/A2-4.md、decisions.md の D013、D025)
+  - check: K02-18
+    artifact: 02-claims.yaml
+    item: null
+    reason: 独立に導いた答えが C2 を選ばないことと、社員の通知や報告への当てはめを分からないとすることの2つの違いを、依頼者が残したまま進めると決めた(requests/A2-4.md の「1はA」)
+    by: user
+    decision: D025
+    on: 2026-12-19
