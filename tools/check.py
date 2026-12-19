@@ -2597,51 +2597,192 @@ def kx_25(d, r):
                 "said が、from の記録に見つからない" if texts else f"from の記録がない: {'、'.join(files) or 'なし'}")
 
 
-def promise_target_text(d, tid):
-    """果たす先の文字。スライドはストーリーラインの題と要点、立証の設計、スライド仕様の全ての文字。事実と語彙表の語も読む。"""
+HIDDEN_KEYS = {"not_copied", "summary_not_copied", "reason", "class", "verified", "stance", "answers", "kind"}
+
+
+def shown_strings(x):
+    """読み手に見せうる文字。写さない限定の理由や分類のような、作業の項目と、項目の名前は読まない。"""
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, list):
+        for v in x:
+            yield from shown_strings(v)
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            if k not in HIDDEN_KEYS:
+                yield from shown_strings(v)
+
+
+def promise_target_text(d, tid, shown=False):
+    """果たす先の文字。スライドはストーリーラインの題と要点、立証の設計、スライド仕様の全ての文字。事実と語彙表の語も読む。
+    shown なら、読み手に見せうる文字だけを読む(載せない約束の照合)。事実は文(statement)と出典(source)、
+    節とスライドは、写さない限定の理由(not_copied)のような作業の項目を除く。"""
+    walk = shown_strings if shown else strings_in
     parts = []
     s = d.story_by_id.get(tid)
     if s:
-        parts += [s.get("title"), story_point(d, s)[0]]
-        parts += list(strings_in(d.proof.get(tid) or {}))
+        parts += [s.get("title"), story_point(d, s)[0]] + (list(shown_strings(s.get("qualifiers"))) if shown else [])
+        parts += list(walk(d.proof.get(tid) or {}))
         if (d.root / SLIDES).is_dir():
             for _, spec in d.slide_specs(chapter=None):
                 if spec.get("id") == tid:
-                    parts += list(strings_in(spec))
+                    parts += list(walk(spec))
     f = d.facts.get(tid)
     if isinstance(f, dict):
-        parts += [f.get("statement"), f.get("quote")]
+        parts += [f.get("statement"), text_of(f.get("source"))] if shown else [f.get("statement"), f.get("quote")]
     parts += [t.get("term") for t in d.terms if t.get("id") == tid]
     sec = d.sections.get(tid) if isinstance(getattr(d, "sections", None), dict) else None
     if sec:
-        parts += list(strings_in(sec[1] if isinstance(sec, tuple) else sec))
+        parts += list(walk(sec[1] if isinstance(sec, tuple) else sec))
     return quote_norm(" ".join(x for x in parts if isinstance(x, str)))
+
+
+def promise_look_for(p):
+    """look_for を {果たす先: 語の並び} にする。並びなら、全ての果たす先に全ての語を求める。形が違えば None。"""
+    targets = [str(x) for x in as_list(p.get("fulfilled_by"))]
+    words = p.get("look_for")
+    if isinstance(words, list):
+        return {t: [str(w) for w in words] for t in targets}
+    if isinstance(words, dict) and all(isinstance(v, list) for v in words.values()):
+        return {str(k): [str(w) for w in v] for k, v in words.items()}
+    return None
 
 
 @check("KX-26")
 def kx_26(d, r):
-    """約束の中身: 期限の工程で、look_for の語が、果たす先のどれかの文字にある。"""
+    """約束の中身: 期限の工程で、look_for の語が、果たす先の全てにある。
+    果たす先ごとに語が違う約束は、look_for を {果たす先: [語]} で書く。"""
     R = r.of("KX-26", PROMISES)
     items = promise_live(promises(d))
     if not items:
         return R.ok(None, "約束の一覧がないか、約束がない")
     for p in items:
         pid, words = p.get("id"), p.get("look_for")
-        if not isinstance(words, list):
-            R.ng(pid, f"look_for: {words}", "中身を確かめる語(look_for)がない")
+        want = promise_look_for(p)
+        if want is None:
+            R.ng(pid, f"look_for: {words}", "中身を確かめる語(look_for)がないか、語の並びでも {果たす先: [語]} でもない")
             continue
-        if not words:
-            R.judge(bool(text_of(p.get("look_for_none")).strip()), pid, f"look_for: []、look_for_none: {short(text_of(p.get('look_for_none')), 40)}",
-                    "look_for が空なのに、機械で確かめられない理由(look_for_none)がない")
+        if not any(want.values()):
+            ok = bool(text_of(p.get("look_for_none")).strip()) or bool(as_list(p.get("must_not")))
+            R.judge(ok, pid, f"look_for: []、look_for_none: {short(text_of(p.get('look_for_none')), 40)}",
+                    "look_for が空なのに、載せない語(must_not)も、機械で確かめられない理由(look_for_none)もない")
+            continue
+        targets = [str(x) for x in as_list(p.get("fulfilled_by"))]
+        if isinstance(words, dict):
+            extra, bare = sorted(set(want) - set(targets)), [t for t in targets if not want.get(t)]
+            if extra or bare:
+                R.ng(pid, f"look_for: {words}、fulfilled_by: {targets}", "。".join(filter(None, [
+                    f"果たす先にない ID に語を書いた: {'、'.join(extra)}" if extra else "",
+                    f"語を書いていない果たす先がある: {'、'.join(bare)}" if bare else ""])))
+                continue
+        if not promise_due_now(d, p):
+            R.ok(pid, f"期限は工程{p.get('due')}。この工程では見ない")
+            continue
+        lost = [f"{t} に {'、'.join(w for w in ws if quote_norm(w) not in promise_target_text(d, t))}"
+                for t, ws in want.items() if any(quote_norm(w) not in promise_target_text(d, t) for w in ws)]
+        R.judge(not lost, pid, f"look_for: {words}、fulfilled_by: {targets}",
+                "果たす先に、約束の語がない: " + "。".join(lost))
+
+
+def deck_text_ids(d):
+    """資料全体を読むときの ID: 節、スライド、事実、語彙表の語。"""
+    return list(d.sections) + list(d.story_by_id) + list(d.facts) + [t.get("id") for t in d.terms if t.get("id")]
+
+
+@check("KX-29")
+def kx_29(d, r):
+    """載せない約束: 期限の工程で、must_not の語が、果たす先(must_not_in: deck なら資料全体)のどこにもない。"""
+    R = r.of("KX-29", PROMISES)
+    items = [p for p in promise_live(promises(d)) if "must_not" in p]
+    if not items:
+        return R.ok(None, "載せない約束がない")
+    for p in items:
+        pid, words, scope = p.get("id"), p.get("must_not"), p.get("must_not_in", "targets")
+        if not isinstance(words, list) or not words or scope not in ("targets", "deck"):
+            R.ng(pid, f"must_not: {words}、must_not_in: {scope}",
+                 "載せない語(must_not)が語の並びでないか空である。または must_not_in が targets、deck のどちらでもない")
             continue
         if not promise_due_now(d, p):
             R.ok(pid, f"期限は工程{p.get('due')}。この工程では見ない")
             continue
-        targets = [str(x) for x in as_list(p.get("fulfilled_by"))]
-        text = "".join(promise_target_text(d, x) for x in targets)
-        lost = [w for w in map(str, words) if quote_norm(w) not in text]
-        R.judge(not lost, pid, f"look_for: {words}、fulfilled_by: {targets}",
-                "果たす先に、約束の語がない: " + "、".join(lost))
+        ids = deck_text_ids(d) if scope == "deck" else [str(x) for x in as_list(p.get("fulfilled_by"))]
+        hits = []
+        for i in ids:
+            text = promise_target_text(d, i, shown=True)
+            found = [str(w) for w in words if quote_norm(str(w)) in text]
+            if found:
+                hits.append(f"{i} に {'、'.join(found)}")
+        R.judge(not hits, pid, f"must_not: {words}、must_not_in: {scope}", "載せないと約束した語がある: " + "。".join(hits))
+
+
+def promise_history(root):
+    """約束の一覧の、コミットした版の古い順の並び [(版, {ID: 約束})]。Git がなければ (None, 理由)。"""
+    commits, why = git_lines(root, "log", "--reverse", "--format=%h", "-z", "--", PROMISES)
+    if commits is None:
+        return None, why
+    out = []
+    for h in [c.strip() for c in commits if c.strip()]:
+        try:
+            raw = subprocess.run(["git", "-C", str(root), "show", f"{h}:./{PROMISES}"], capture_output=True)
+        except OSError:
+            return None, "git を実行できない"
+        if raw.returncode != 0:
+            continue    # その版では消えていた
+        try:
+            doc = yaml.safe_load(raw.stdout.decode("utf-8", "replace"))
+        except yaml.YAMLError:
+            continue
+        items = dicts(doc.get("promises")) if isinstance(doc, dict) else []
+        out.append((h, {p.get("id"): p for p in items if p.get("id")}))
+    return out, None
+
+
+def decision_ids(d):
+    path = d.root / "decisions.md"
+    if not path.is_file():
+        return set()
+    return set(re.findall(r"^#+\s*(D\d+)", path.read_text(encoding="utf-8"), re.M))
+
+
+@check("KX-30")
+def kx_30(d, r):
+    """約束の期限と取り下げ: コミットした版で一度載せた約束を、一覧から消さない。
+    期限(due)を最初に載せたときより後ろへずらしたら、due_moved に、ずらした先の工程と記録(依頼者とのやり取りか decisions.md の判断)を書く。"""
+    R = r.of("KX-30", PROMISES)
+    history, why = promise_history(d.root)
+    if history is None:
+        return R.ok(None, f"約束の一覧の履歴を読めない({why})。この検査は Git のリポジトリの中で判定する")
+    if not history:
+        return R.ok(None, "約束の一覧をまだコミットしていない")
+    now = {p.get("id"): p for p in promises(d) if p.get("id")}
+    first, seen_at = {}, {}
+    for h, items in history:
+        for pid, p in items.items():
+            if pid not in first:
+                first[pid], seen_at[pid] = p.get("due"), h
+    decisions = decision_ids(d)
+    for pid in sorted(first):
+        p = now.get(pid)
+        if p is None:
+            R.ng(pid, f"{seen_at[pid]} の版にあった", "一覧から消えた。取り下げるなら、消さずに、ユーザーに確かめたうえで withdrawn に理由を書く")
+            continue
+        due, was = p.get("due"), first[pid]
+        if p.get("withdrawn") or not isinstance(due, int) or not isinstance(was, int) or due <= was:
+            R.ok(pid, f"due: {due}(最初の版 {seen_at[pid]} では {was})")
+            continue
+        moves = [m for m in dicts(p.get("due_moved"))]
+        bad, at = [], was
+        for m in moves:
+            to, rec = m.get("to"), str(m.get("record") or "")
+            if not isinstance(to, int) or to <= at:
+                bad.append(f"due_moved の to が、前の期限({at})より後ろの工程の数でない: {to}")
+                break
+            if not ((rec.startswith("requests/") and (d.root / rec).is_file()) or rec in decisions):
+                bad.append(f"due_moved の記録が、requests/ のファイルにも decisions.md の判断にもない: {rec or 'なし'}")
+            at = to
+        if not bad and at != due:
+            bad.append(f"期限を工程{was}から{due}にずらしたが、due_moved でたどれるのは工程{at}まで")
+        R.judge(not bad, pid, f"due: {due}(最初の版 {seen_at[pid]} では {was})、due_moved: {moves}", "。".join(bad))
 
 
 @check("KX-27")

@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 263
+count: 265
 checks:
 
 # ---- 工程0
@@ -1962,7 +1962,7 @@ checks:
   stage: [0, 1, 2, 3, 4, 5, 6, 7]
   group: "依頼者との約束"
   target: "約束の一覧: `look_for`、`fulfilled_by`"
-  check: "約束ごとに、中身を確かめる語(`look_for`)があるか、機械で確かめられない理由(`look_for_none`)がある。期限の工程で、`look_for` の語が、果たす先のどれかの文字にある"
+  check: "約束ごとに、中身を確かめる語(`look_for`)があるか、載せない語(`must_not`)か機械で確かめられない理由(`look_for_none`)がある。期限の工程で、`look_for` の語が、果たす先の全ての文字にある(果たす先ごとに語を分けたときは、それぞれの語が、その果たす先にある)"
   judge: machine
   defined_in: organization.md#依頼者との約束
 
@@ -1973,6 +1973,24 @@ checks:
   check: "位置(`position`)を約束したものどうしで、同じ位置がぶつからない。期限の工程で、果たす先のスライドが本編のその位置にある"
   judge: machine
   defined_in: organization.md#依頼者との約束
+
+- id: KX-29
+  stage: [0, 1, 2, 3, 4, 5, 6, 7]
+  group: "依頼者との約束"
+  target: "約束の一覧: `must_not`、`must_not_in`"
+  check: "載せないと約束した語(`must_not`)が、期限の工程で、果たす先(`must_not_in: deck` なら資料全体の節、スライド、事実、語彙表の語)のどこにもない。読むのは読み手に見せうる文字で、事実は文と出典、節とスライドは写さない限定の理由のような作業の項目を除く"
+  judge: machine
+  defined_in: organization.md#依頼者との約束
+  note: "通しの試行(第5回)で、載せない約束6件が look_for_none になり、機械で確かめられなかったため足した。"
+
+- id: KX-30
+  stage: [0, 1, 2, 3, 4, 5, 6, 7]
+  group: "依頼者との約束"
+  target: "約束の一覧: `due`、`due_moved`"
+  check: "コミットした版で一度載せた約束が、一覧に残っている。期限(`due`)を最初に載せたときより後ろの工程にずらした約束は、`due_moved` に、ずらした先の工程と記録(`requests/` のやり取りか `decisions.md` の判断)があり、最初の期限から今の期限までたどれる"
+  judge: machine
+  defined_in: organization.md#依頼者との約束
+  note: "通しの試行(第5回)で、設計が KX-26 を通すために期限を3件ずらしたため足した。Git のリポジトリの外では判定しない。"
 
 - id: KX-28
   stage: [2, 3, 4, 7]
