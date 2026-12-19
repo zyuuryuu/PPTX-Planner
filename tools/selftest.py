@@ -361,6 +361,20 @@ def test_annotations(t):
     return [cid]
 
 
+def test_banned_copy(t):
+    """使わない語(KX-18)は、根拠の事実の限定を文字列のまま写した部分を見ない。"""
+    q = "入電の記録がある日"
+    deck = broken_copy([{"file": "01-sources.yaml", "old": "応答率は62%\"\n  qualifiers: [2025年度, 代表番号への着信]", "new": f"応答率は62%\"\n  qualifiers: [2025年度, 代表番号への着信, {q}]"},
+                        {"file": "04-storyline.yaml", "old": "point: 応答率は、2024年度の81%から19ポイント下がった", "new": f"point: 応答率は、2024年度の81%から19ポイント下がった。{q}に限る"}])
+    _, out = check(deck, "--id", "KX-18", "--stage", 4)
+    bad = [r for r in out.get("results", []) if r["verdict"] == "fail"] if isinstance(out, dict) else out
+    t.expect(not bad, "KX-18 は、根拠の事実の限定を文字列のまま写した部分の使わない語を見ない", str(bad)[:300])
+    deck = broken_copy([{"file": "04-storyline.yaml", "old": "point: 応答率は、2024年度の81%から19ポイント下がった", "new": f"point: 応答率は、2024年度の81%から19ポイント下がった。{q}に限る"}])
+    _, out = check(deck, "--id", "KX-18", "--stage", 4)
+    bad = [r for r in out.get("results", []) if r["verdict"] == "fail"] if isinstance(out, dict) else out
+    t.expect(bool(bad), "事実の限定にない使わない語は、KX-18 が止める", str(out)[:300])
+
+
 def test_promise_history(t):
     """約束の期限と取り下げ(KX-30)。一時のリポジトリに約束の一覧の版を残して確かめる。確かめた検査のIDを返す。"""
     repo = Path(tempfile.mkdtemp(prefix="selftest-git-")) / "repo"
@@ -857,6 +871,7 @@ def main(argv=None):
     test_false_alarms(t)
     test_classes(t)
     test_promises(t)
+    test_banned_copy(t)
     test_empty_terms(t)
     test_k05_16(t)
     test_work_order(t)

@@ -829,6 +829,9 @@ class Vocabulary:
         names = [e["name"] for e in deck.model_ids("elements").values() if isinstance(e.get("name"), str)]
         self.allowed = [a for a in as_list(doc.get("allowed")) if isinstance(a, str)]
         self.banned = [b["term"] for b in dicts(doc.get("banned")) if isinstance(b.get("term"), str)]
+        # 根拠の事実の限定。文字列のまま写した部分は、使わない語の照合から外す(docs/terms.md の「厳しさの段階」)
+        self.copied = sorted({q for f in deck.facts.values() if isinstance(f, dict)
+                              for q in as_list(f.get("qualifiers")) if isinstance(q, str) and len(q) >= 2}, key=len, reverse=True)
         self.words = sorted(set(self.terms + names + self.allowed), key=len, reverse=True)
         stems = set()
         for w in self.words:
@@ -858,6 +861,8 @@ class Vocabulary:
         """使わない語を含むか。使わない語を一部に含む、より長い登録の語(「構成図」の中の「構成」)だけを消して探す。
         登録した短い語(「文」)を先に消すと、それを含む使わない語(「1文」「文章」)を見逃すため。"""
         plain = strip_refs(s)
+        for q in self.copied:
+            plain = plain.replace(q, "\0")
         found = []
         for b in self.banned:
             m = plain
