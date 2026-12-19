@@ -961,6 +961,20 @@ cases:
   - file: promises.yaml
     old: 'look_for: [経費精算システム, 応答率]'
     new: 'look_for: [経費精算システム, 応答時間]'
+- check: KX-26
+  how: 果たす先を2つにし、片方にだけ約束の語を書く
+  stage: 4
+  edits:
+  - file: promises.yaml
+    old: "fulfilled_by: [ch2-s3]\n    look_for: [経費精算システム"
+    new: "fulfilled_by: [ch2-s3, ch1-s1]\n    look_for: [経費精算システム"
+- check: KX-29
+  how: 載せないと約束した語を、果たす先の要点に書く
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 経費精算システムの問い合わせを除いても、午前の応答率は55%にとどまる'
+    new: 'point: 経費精算システムの問い合わせを除いても、午前の応答率は55%にとどまり、原因は複数ある'
 - check: KX-27
   how: 約束の位置を、果たす先と違う位置にする
   stage: 4

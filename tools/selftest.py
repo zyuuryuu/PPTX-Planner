@@ -14,6 +14,7 @@
   5. 状態の記録の命令(tools/status.py)が、決まりの通りに書き、拒む。
   6. 描画の道具(tools/render.py、tools/build.py)が見本を診断なしで描き、描画の結果を読む検査が、壊した版で不合格になる。
   7. 章のブランチの検査(K07-10)が、一時のGitのリポジトリに作った章のブランチで、合格と不合格になる。
+     約束の期限と取り下げの検査(KX-30)が、一時のGitのリポジトリに残した約束の一覧の版で、合格と不合格になる。
   8. 語彙表のない資料で、工程1の検査が書式の誤りを出さない。作業票の道具の --input が、決まりの通りに写し、拒む。
 終了コード: 確かめに落ちたものがあれば1。
 描画の確かめには、Node.js と Playwright の Chromium が要る(tools/patterns-data.md)。見本の検査は、一時の置き場に描いた結果で行う。
@@ -360,6 +361,53 @@ def test_annotations(t):
     return [cid]
 
 
+def test_promise_history(t):
+    """約束の期限と取り下げ(KX-30)。一時のリポジトリに約束の一覧の版を残して確かめる。確かめた検査のIDを返す。"""
+    repo = Path(tempfile.mkdtemp(prefix="selftest-git-")) / "repo"
+    deck = repo / "deck"
+    shutil.copytree(MINI, deck)
+    path = deck / "promises.yaml"
+    base = path.read_text(encoding="utf-8")
+
+    def git(*args):
+        subprocess.run(["git", "-C", str(repo), "-c", "user.name=selftest", "-c", "user.email=selftest@example.invalid",
+                        "-c", "commit.gpgsign=false", *args], check=True, capture_output=True)
+
+    def rows():
+        code, out, err = tool("check.py", deck, "--json", "--id", "KX-30", "--stage", "7")
+        try:
+            return {r["item"]: r for r in json.loads(out)["results"] if r["check"] == "KX-30"}
+        except ValueError:
+            return {None: {"verdict": "fail", "reason": (out + err)[-200:]}}
+
+    got = rows()
+    t.expect(set(got) == {None} and got[None]["verdict"] == "pass" and "Git" in (got[None].get("quote") or ""),
+             "Gitのリポジトリの外では、KX-30 が判定しない", f"{got}")
+    git("-c", "init.defaultBranch=main", "init", "-q")
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    t.expect(all(r["verdict"] == "pass" for r in rows().values()), "載せたときのままの約束で、KX-30 が合格になる", f"{rows()}")
+    path.write_text(base.replace("due: 4\n    fulfilled_by: [ch2-s3]\n    look_for: [経費", "due: 6\n    fulfilled_by: [ch2-s3]\n    look_for: [経費", 1),
+                    encoding="utf-8")
+    got = rows().get("PM-01") or {}
+    t.expect(got.get("verdict") == "fail" and "due_moved" in (got.get("reason") or ""),
+             "期限を記録なしで後ろへずらすと、KX-30 が不合格になる", f"{got}")
+    path.write_text(path.read_text(encoding="utf-8").replace("    position: last\n",
+                    "    position: last\n    due_moved:\n      - {to: 6, record: D001}\n", 1), encoding="utf-8")
+    got = rows().get("PM-01") or {}
+    t.expect(got.get("verdict") == "pass", "ずらした先と記録(decisions.md の判断)を due_moved に書くと、KX-30 が合格になる", f"{got}")
+    path.write_text(path.read_text(encoding="utf-8").replace("record: D001", "record: D999"), encoding="utf-8")
+    got = rows().get("PM-01") or {}
+    t.expect(got.get("verdict") == "fail" and "記録" in (got.get("reason") or ""),
+             "due_moved の記録が資料にないと、KX-30 が不合格になる", f"{got}")
+    path.write_text(base[:base.index("  - id: PM-02")], encoding="utf-8")
+    got = rows().get("PM-02") or {}
+    t.expect(got.get("verdict") == "fail" and "withdrawn" in (got.get("reason") or ""),
+             "コミットした約束を一覧から消すと、KX-30 が不合格になる", f"{got}")
+    shutil.rmtree(repo.parent)
+    return ["KX-30"]
+
+
 def test_branch(t):
     """章のブランチの変更(K07-10)。一時のリポジトリに見本を置き、章のブランチを作って確かめる。確かめた検査のIDを返す。"""
     repo = Path(tempfile.mkdtemp(prefix="selftest-git-")) / "repo"
@@ -682,8 +730,15 @@ def test_promises(t):
     codes = {}
     for stage in (4, 7):
         _, out = check(deck, "--id", "KX-24", "--stage", stage)
-        codes[stage] = [r["verdict"] for r in out.get("results", [])] if isinstance(out, dict) else out
+        codes[stage] = [r["verdict"] for r in out.get("results", []) if r.get("item") == "PM-01"] if isinstance(out, dict) else out
     t.expect(codes[4] == ["pass"] and codes[7] == ["fail"], "約束は、期限の工程より前には不合格にせず、期限の工程で果たす先を求める", str(codes))
+    split = "fulfilled_by: [ch2-s3, ch1-s1]\n    look_for: {ch2-s3: [経費精算システム], ch1-s1: [応答率]}"
+    for new, want, what in [(split, "pass", "果たす先ごとに語を分けると、それぞれの果たす先だけで語を探す"),
+                            (split.replace(", ch1-s1: [応答率]", ""), "fail", "語を分けたのに、語を書いていない果たす先があると止める")]:
+        deck = broken_copy([{"file": "promises.yaml", "old": "fulfilled_by: [ch2-s3]\n    look_for: [経費精算システム, 応答率]", "new": new}])
+        _, out = check(deck, "--id", "KX-26", "--stage", 4)
+        got = [r["verdict"] for r in out.get("results", []) if r.get("item") == "PM-01"] if isinstance(out, dict) else out
+        t.expect(got == [want], "KX-26: " + what, str(out)[:300] if got != [want] else "")
     shutil.rmtree(deck.parent)
 
 
@@ -786,7 +841,7 @@ def main(argv=None):
     test_fixture(t)
     test_cases(t, breaks)
     test_format(t, breaks)
-    rendered = set(test_render(t)) | set(test_built_text(t)) | set(test_annotations(t)) | set(test_branch(t))
+    rendered = set(test_render(t)) | set(test_built_text(t)) | set(test_annotations(t)) | set(test_branch(t)) | set(test_promise_history(t))
     uncovered = test_tables(t, breaks, rendered)
     test_status(t)
     test_carry_over(t)
