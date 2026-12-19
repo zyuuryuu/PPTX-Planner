@@ -20,25 +20,38 @@ artifacts:
     - checks/check-brief-machine--all--1.yaml
   01-hypotheses.yaml:
     state: checked
-    commit: 7ebf088
-    rounds: 2
-    checks:
-    - checks/check-plan-machine--all--2.yaml
-  01-plan.yaml:
-    state: draft
-    commit: 1e5ff41
+    commit: 3e86036
     rounds: 3
     checks:
-    - checks/check-plan-machine--all--2.yaml
+    - checks/check-plan-machine--all--3.yaml
+  01-plan.yaml:
+    state: draft
+    commit: 3e86036
+    rounds: 3
+    checks:
+    - checks/check-plan-machine--all--3.yaml
     - checks/check-sources-machine--all--3.yaml
     - checks/inspect-plan--all--1.yaml
   01-sources.yaml:
     state: draft
-    commit: 1e5ff41
+    commit: 3e86036
     rounds: 3
     checks:
+    - checks/check-claims-machine--all--1.yaml
     - checks/check-sources-machine--all--3.yaml
     - checks/inspect-sources--all--1.yaml
+  02-answers.yaml:
+    state: checked
+    commit: 3e86036
+    rounds: 1
+    checks:
+    - checks/check-claims-machine--all--1.yaml
+  02-claims.yaml:
+    state: checked
+    commit: 3e86036
+    rounds: 1
+    checks:
+    - checks/check-claims-machine--all--1.yaml
 slides: {}
 fixed:
 - record: checks/inspect-brief--all--1.yaml

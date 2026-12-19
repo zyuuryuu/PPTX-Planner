@@ -1,0 +1,67 @@
+# checks/check-plan-machine--all--3.yaml
+task: check-plan-machine
+target:
+- 01-hypotheses.yaml
+- 01-plan.yaml
+commit: 3e86036
+round: 3
+results:
+- check: K01-01
+  item: Q1
+  verdict: pass
+  quote: 'axis: 書く対象(数字、括弧)'
+- check: K01-01
+  item: Q1.1
+  verdict: pass
+  quote: 'axis: 書き方に関わる人の役(書き方を定める側、書く人、読む人)'
+- check: K01-01
+  item: Q1.1.1
+  verdict: pass
+  quote: 'axis: 「公用文作成の考え方」の定めの強さ(書き方を1つに決めている、1つに決めていない)'
+- check: K01-01
+  item: Q1.1.1.1
+  verdict: pass
+  quote: 'evidence_type: 公開文書の本文(「公用文作成の考え方」の数字を扱う箇所の、書き方を定める文と例。版と日付を含む)、priority: high'
+- check: K01-01
+  item: Q1.1.1.2
+  verdict: pass
+  quote: 'evidence_type: 公開文書の本文(「公用文作成の考え方」の数字を扱う箇所と、同じ文書が示す例)と、依頼者が決めた、社内でそろえる書き方(決めるときは Q1.1.2 と Q1.1.3 の答えを示す)、priority: high'
+- check: K01-01
+  item: Q1.1.2
+  verdict: pass
+  quote: 'evidence_type: 依頼者の証言(受講者の通知や報告で見た誤りとばらつき)、priority: low'
+- check: K01-01
+  item: Q1.1.3
+  verdict: pass
+  quote: 'evidence_type: 公的な文書や手引き(「公用文作成の考え方」を含む)が示す、読み違いの例と、書き方を定める理由、priority: high'
+- check: K01-01
+  item: Q1.2
+  verdict: pass
+  quote: 'axis: 書き方に関わる人の役(書き方を定める側、書く人、読む人)'
+- check: K01-01
+  item: Q1.2.1
+  verdict: pass
+  quote: 'axis: 「公用文作成の考え方」の定めの強さ(書き方を1つに決めている、1つに決めていない)'
+- check: K01-01
+  item: Q1.2.1.1
+  verdict: pass
+  quote: 'evidence_type: 公開文書の本文(「公用文作成の考え方」の括弧を扱う箇所の、書き方を定める文と例。版と日付を含む)、priority: high'
+- check: K01-01
+  item: Q1.2.1.2
+  verdict: pass
+  quote: 'evidence_type: 公開文書の本文(「公用文作成の考え方」の括弧を扱う箇所と、同じ文書が示す例)と、依頼者が決めた、社内でそろえる書き方(決めるときは Q1.2.2 と Q1.2.3 の答えを示す)、priority: high'
+- check: K01-01
+  item: Q1.2.2
+  verdict: pass
+  quote: 'evidence_type: 依頼者の証言(受講者の通知や報告で見た誤りとばらつき)、priority: low'
+- check: K01-01
+  item: Q1.2.3
+  verdict: pass
+  quote: 'evidence_type: 公的な文書や手引き(「公用文作成の考え方」を含む)が示す、読み違いの例と、書き方を定める理由、priority: high'
+- check: K01-02
+  item: 受講者が陥りやすい誤り
+  verdict: pass
+  quote: 'perspectives: 受講者が陥りやすい誤り'
+- check: K01-17
+  verdict: pass
+  quote: 仮説 4件
