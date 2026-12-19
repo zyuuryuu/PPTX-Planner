@@ -2669,7 +2669,7 @@ def kx_26(d, r):
         if want is None:
             R.ng(pid, f"look_for: {words}", "中身を確かめる語(look_for)がないか、語の並びでも {果たす先: [語]} でもない")
             continue
-        if not any(want.values()):
+        if not (any(want.values()) or (isinstance(words, list) and words)):   # 果たす先がまだない約束の語の並びは空ではない
             ok = bool(text_of(p.get("look_for_none")).strip()) or bool(as_list(p.get("must_not")))
             R.judge(ok, pid, f"look_for: []、look_for_none: {short(text_of(p.get('look_for_none')), 40)}",
                     "look_for が空なのに、載せない語(must_not)も、機械で確かめられない理由(look_for_none)もない")
