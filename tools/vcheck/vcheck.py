@@ -9,6 +9,7 @@
 
 命令:
   run      1〜4 を順に試し、要約と、AI が見るべき切り出しの画像を出す。記録を JSONL に足す
+  shot     Web の画面を PNG に撮り、同じ画面の文字も出す(run --url の下ごしらえ)
   dom      段階1だけ
   diff     段階2だけ
   ocr      段階3だけ
@@ -68,11 +69,12 @@ def file_image_tokens(path, tier="high"):
 
 
 # ---------------------------------------------------------------- 段階1 構造
-def dom_text(target, mode="text", width=1280, height=720):
+def dom_text(target, mode="text", width=1280, height=720, out=None, full=False):
     node = shutil.which("node")
     if not node:
         raise RuntimeError("node が見つからない")
-    r = subprocess.run([node, str(HERE / "dom.js"), str(target), mode, str(width), str(height)],
+    extra = [str(out), "full" if full else ""] if mode == "shot" else []
+    r = subprocess.run([node, str(HERE / "dom.js"), str(target), mode, str(width), str(height)] + extra,
                        capture_output=True, text=True, timeout=120)
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip() or "dom.js が失敗した")
@@ -365,6 +367,16 @@ def pair(path_dir, stem, exts):
 
 
 def cmd_run(a):
+    if a.url:
+        # Web の画面: 撮った PNG を対象にし、同じ URL を構造として読む
+        a.image = a.image or str(Path(a.crops or ".") / "_vcheck" / "shot.png")
+        Path(a.image).parent.mkdir(parents=True, exist_ok=True)
+        w, h = a.size.split("x")
+        dom_text(a.url, "shot", w, h, a.image, a.full)
+        a.html = a.url
+    if not a.image:
+        print("PNG か --url を指定する", file=sys.stderr)
+        return 2
     imgs = sorted(Path(a.image).glob("*.png")) if Path(a.image).is_dir() else [Path(a.image)]
     crops_dir = a.crops or (Path(a.image) if Path(a.image).is_dir() else Path(a.image).parent) / "_vcheck"
     reports, printed = [], []
@@ -467,6 +479,18 @@ def cmd_selftest(_a):
         check("run: 差がなければ止まる", rep["verdict"] == "unchanged" and not rep["view"])
     else:
         print("skip OCR(tesseract がない)")
+    if shutil.which("node"):
+        page = d / "ui.html"
+        page.write_text('<!doctype html><meta charset="utf-8"><body><h1>Expense</h1><input value="1200"><button>Submit</button></body>', encoding="utf-8")
+        try:
+            t = dom_text(page, "shot", 400, 200, d / "ui.png")
+            check("shot: 撮影と、入力欄の値を含む文字", (d / "ui.png").exists() and "[input] 1200" in t and "Submit" in t)
+            a = dom_text(page, "aria", 400, 200)
+            check("dom --mode aria: ボタンの役割", 'button "Submit"' in a)
+        except RuntimeError as e:
+            print(f"skip shot(Playwright が使えない: {e})")
+    else:
+        print("skip shot(node がない)")
     shutil.rmtree(d, ignore_errors=True)
     print(f"{'合格' if not fails else '不合格 ' + str(len(fails)) + '件'}")
     return 1 if fails else 0
@@ -477,7 +501,10 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
 
     r = sub.add_parser("run", help="段階1〜4を順に試す")
-    r.add_argument("image", help="確かめる PNG か、PNG のディレクトリ")
+    r.add_argument("image", nargs="?", help="確かめる PNG か、PNG のディレクトリ(--url のときは撮った画像の置き場)")
+    r.add_argument("--url", help="Web の画面の URL か HTML。撮ってから確かめる")
+    r.add_argument("--size", default="1280x720", help="--url の画面の大きさ")
+    r.add_argument("--full", action="store_true", help="--url でページ全体を撮る")
     r.add_argument("--base", help="前回の正しい PNG か、そのディレクトリ(同じ名前で対にする)")
     r.add_argument("--html", help="同じ画面の HTML か URL か、HTML のディレクトリ")
     r.add_argument("--expect", action="append", help="画面にあるはずの文字(何度でも)")
@@ -491,6 +518,18 @@ def main():
     r.add_argument("--quiet", action="store_true", help="変化なしと合格は表示しない")
     r.add_argument("--show-text", action="store_true", help="読んだ文字も表示する")
     r.set_defaults(fn=cmd_run)
+
+    s = sub.add_parser("shot", help="Web の画面を PNG に撮る")
+    s.add_argument("url")
+    s.add_argument("--out", required=True)
+    s.add_argument("--size", default="1280x720")
+    s.add_argument("--full", action="store_true")
+    s.add_argument("--print-text", action="store_true", help="画面の文字も出す")
+    def _shot(a):
+        t = dom_text(a.url, "shot", *a.size.split("x"), a.out, a.full)
+        print(t if a.print_text else a.out)
+        return 0
+    s.set_defaults(fn=_shot)
 
     s = sub.add_parser("dom", help="段階1: 画面の文字を位置つきで読む")
     s.add_argument("target")
