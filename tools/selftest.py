@@ -727,6 +727,17 @@ def test_carry_over(t):
     commit("8")
     code, out, _ = tool("status.py", "record-fix", deck, "inspect-brief--all--1.yaml", "--row", "K00-03", "--note", "項目を足した")
     t.expect(code == 0 and "直しを記録した" in out, "Markdown のブリーフの直しも届け出られる", out.strip()[-300:])
+    pair = {"task": "inspect-claims", "target": ["02-answers.yaml", "02-claims.yaml"], "commit": commit("9"), "round": 1,
+            "model": "claude-sonnet-5-5", "results": [{"check": "K02-03", "item": "Q1.1", "verdict": "fail", "quote": "引用", "reason": "理由"},
+                                                      {"check": "K02-03", "item": "Q1.2", "verdict": "pass", "quote": "引用"}]}
+    (deck / "checks" / "inspect-claims--all--1.yaml").write_text(yaml.safe_dump(pair, allow_unicode=True), encoding="utf-8")
+    apply_edits(deck, [{"file": "02-answers.yaml", "old": "2025年度の62%に下がった", "new": "2025年度の62%に下がった。下げ幅は19ポイント"}])
+    commit("10")
+    code, out, _ = tool("status.py", "record-fix", deck, "inspect-claims--all--1.yaml", "--row", "K02-03/Q1.1", "--note", "答えを直した")
+    got = [f.get("target") for f in (yaml.safe_load((deck / "status.yaml").read_text(encoding="utf-8")) or {}).get("fixed", [])
+           if f.get("record") == "checks/inspect-claims--all--1.yaml"]
+    t.expect(code == 0 and got == ["02-answers.yaml"],
+             "対象が2つの検査の記録でも届け出られる。問いごとの答えの行は question で探し、行の指す部分がある成果物にだけ記録する", f"{out.strip()[-300:]} {got}")
     shutil.rmtree(repo)
 
 
