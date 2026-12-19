@@ -25,7 +25,7 @@ artifacts:
     checks:
     - checks/check-plan-machine--all--2.yaml
   01-plan.yaml:
-    state: checked
+    state: approved
     commit: 7ebf088
     rounds: 2
     checks:
@@ -34,6 +34,8 @@ artifacts:
     carried_over:
     - record: checks/inspect-plan--all--1.yaml
       rows: 6
+    approved_by: user
+    approved_on: '2026-12-19'
 slides: {}
 fixed:
 - record: checks/inspect-brief--all--1.yaml
