@@ -30,19 +30,19 @@ artifacts:
     - checks/check-plan-machine--all--3.yaml
   01-plan.yaml:
     state: draft
-    commit: 65732b2
-    rounds: 5
+    commit: ce52bee
+    rounds: 6
     checks:
     - checks/check-plan-machine--all--3.yaml
-    - checks/check-sources-machine--all--5.yaml
+    - checks/check-sources-machine--all--6.yaml
     - checks/inspect-plan--all--1.yaml
   01-sources.yaml:
     state: draft
-    commit: b2edc43
+    commit: ce52bee
     rounds: 6
     checks:
     - checks/check-claims-machine--all--6.yaml
-    - checks/check-sources-machine--all--5.yaml
+    - checks/check-sources-machine--all--6.yaml
     - checks/inspect-sources--all--1.yaml
   02-answers.yaml:
     state: draft
