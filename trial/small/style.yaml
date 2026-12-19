@@ -1,0 +1,62 @@
+# 資料の表現規約(数字と括弧の書き方の短い研修)
+# 写したもの: 資料の型の定義(docs/deck-types.md の training)の limits と、個人の表現規約(D002)。
+deck_type: training
+delivery: oral          # 口頭で説明する(ブリーフの「伝え方」)
+
+# 資料の型の定義 training の limits は null で、写す値がない。
+# 値は、使う工程に入る前に、設計セッションが決めて書き足し、decisions.md に残す(D002)。
+limits: {}
+
+# 個人の表現規約: 置き場(資料のディレクトリの外)に実体がないため、
+# docs/style-rules.md が定める初期値を、ここに写す(D002)。
+# 辞書が語を持つものは mechanical、残りは inspection とする(docs/writing.md の辞書の一覧)。
+# 依頼者が載せないと言った語(職員、質疑、演習、練習問題)は、約束の一覧の must_not で機械が見るため、ここに重ねない。
+rules:
+  - id: P001
+    rule: 情報を足さない飾りの形容を書かない
+    reason: 読み手の注意を、情報のない語に使わせない
+    check: mechanical      # 辞書 decoration.yml(KX-06)
+    issue: null
+    exceptions: []
+  - id: P002
+    rule: 読み手が知っている前提を説明しない
+    reason: ブリーフの「読み手が既に知っていること」(先月の研修の内容、「公用文作成の考え方」が土台であること)は資料で説明しない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P003
+    rule: 本題の前に前置きを書かない
+    reason: 説明は12分ほどしかない。情報のない文で時間を使わない
+    check: mechanical      # 辞書 openers.yml(KX-07)
+    issue: null
+    exceptions: []
+  - id: P004
+    rule: 資料自身の狙いや構成を語る文を書かない
+    reason: 構成は並びで示す。本文で繰り返さない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P005
+    rule: 依頼や検討の経緯を写した文を書かない
+    reason: 受講者に要るのは書き方で、資料を作る過程ではない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P006
+    rule: 専門用語と略語は、補足なしに使わない
+    reason: 受講者は決まりがあることは知っているが、細かいところは覚えていない。用語を知っている前提にしない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P007
+    rule: 接続詞の代わりに矢印や記号を使わない
+    reason: 記号は、因果、順序、変換のどれを指すかが曖昧になる
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P008
+    rule: 意味を持たないアイコン、見た目のために揃えた項目の数、意味のない囲みを使わない
+    reason: 形は読み手に意味を伝える(docs/visual-grammar.md)
+    check: inspection
+    issue: null
+    exceptions: []
