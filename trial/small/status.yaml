@@ -62,40 +62,40 @@ artifacts:
     - checks/inspect-claims--all--1.yaml
   03-chapters.yaml:
     state: draft
-    commit: a63df41
+    commit: '0133406'
     rounds: 8
     checks:
     - checks/check-chapters-machine--all--8.yaml
-    - checks/check-storyline-machine--all--6.yaml
+    - checks/check-storyline-machine--all--7.yaml
     - checks/inspect-chapters--all--1.yaml
   04-chapter-states.yaml:
     state: checked
-    commit: a63df41
-    rounds: 6
+    commit: '0133406'
+    rounds: 7
     checks:
-    - checks/check-storyline-machine--all--6.yaml
+    - checks/check-storyline-machine--all--7.yaml
   04-scenarios.yaml:
     state: checked
-    commit: a63df41
-    rounds: 6
+    commit: '0133406'
+    rounds: 7
     checks:
-    - checks/check-storyline-machine--all--6.yaml
+    - checks/check-storyline-machine--all--7.yaml
   04-storyline.yaml:
     state: draft
-    commit: a63df41
-    rounds: 6
+    commit: '0133406'
+    rounds: 7
     checks:
-    - checks/check-storyline-machine--all--6.yaml
+    - checks/check-storyline-machine--all--7.yaml
     - checks/inspect-storyline--all--1.yaml
   style.yaml:
     state: checked
-    commit: a63df41
+    commit: '0133406'
     rounds: 8
     checks:
     - checks/check-chapters-machine--all--8.yaml
     - checks/check-claims-machine--all--6.yaml
     - checks/check-patterns-machine--all--4.yaml
-    - checks/check-storyline-machine--all--6.yaml
+    - checks/check-storyline-machine--all--7.yaml
   05-proof.yaml:
     state: draft
     commit: 0c04700
@@ -119,6 +119,12 @@ artifacts:
     - checks/check-patterns-machine--all--4.yaml
     approved_by: user
     approved_on: '2026-12-19'
+  work/answers/handover-check.yaml:
+    state: draft
+    commit: b837968
+    rounds: 1
+    checks:
+    - checks/compare-handover--all--1.yaml
 slides: {}
 wording:
 - target: 02-claims.yaml
@@ -1601,3 +1607,45 @@ fixed:
   base: 13280c1
   commit: c02dd9f
   note: 'D025: show に決まりの出どころ(「考え方」の決まり、社内の決まり)を書き、ch1-s1 に到達目標と対象(通知や報告の数字と括弧)、ch2-s2 に四桁以上の大きな数、ch3-s3 に公的な機関が出した文書の題名の例を足し、ch4-s1 の focus から「迷ったら」を除いた。ch2-s3 は合格の行で、同じ書き出しを足したため挙げる'
+- record: checks/inspect-storyline--all--1.yaml
+  target: 04-storyline.yaml
+  check: K04-17
+  item: ch2-s1
+  base: af18bb9
+  commit: '0133406'
+  note: 'D030: ch2-s1 の限定の切れ端3件を理由を書いて not_copied に移した(U2、約束 PM-44)。題と要点は変えていない。K04-24/ch2-s1 は D022 の直しのまま。ほかは直しで指す部分が変わった合格の行。K04-18 の組の行は ch2-s3 が変わっていないので挙げない'
+- record: checks/inspect-storyline--all--1.yaml
+  target: 04-storyline.yaml
+  check: K04-19
+  item: ch2-s1
+  base: af18bb9
+  commit: '0133406'
+  note: 'D030: ch2-s1 の限定の切れ端3件を理由を書いて not_copied に移した(U2、約束 PM-44)。題と要点は変えていない。K04-24/ch2-s1 は D022 の直しのまま。ほかは直しで指す部分が変わった合格の行。K04-18 の組の行は ch2-s3 が変わっていないので挙げない'
+- record: checks/inspect-storyline--all--1.yaml
+  target: 04-storyline.yaml
+  check: K04-20
+  item: ch2-s1
+  base: af18bb9
+  commit: '0133406'
+  note: 'D030: ch2-s1 の限定の切れ端3件を理由を書いて not_copied に移した(U2、約束 PM-44)。題と要点は変えていない。K04-24/ch2-s1 は D022 の直しのまま。ほかは直しで指す部分が変わった合格の行。K04-18 の組の行は ch2-s3 が変わっていないので挙げない'
+- record: checks/inspect-storyline--all--1.yaml
+  target: 04-storyline.yaml
+  check: K04-21
+  item: ch2-s1
+  base: af18bb9
+  commit: '0133406'
+  note: 'D030: ch2-s1 の限定の切れ端3件を理由を書いて not_copied に移した(U2、約束 PM-44)。題と要点は変えていない。K04-24/ch2-s1 は D022 の直しのまま。ほかは直しで指す部分が変わった合格の行。K04-18 の組の行は ch2-s3 が変わっていないので挙げない'
+- record: checks/inspect-storyline--all--1.yaml
+  target: 04-storyline.yaml
+  check: K04-24
+  item: ch2-s1
+  base: af18bb9
+  commit: '0133406'
+  note: 'D030: ch2-s1 の限定の切れ端3件を理由を書いて not_copied に移した(U2、約束 PM-44)。題と要点は変えていない。K04-24/ch2-s1 は D022 の直しのまま。ほかは直しで指す部分が変わった合格の行。K04-18 の組の行は ch2-s3 が変わっていないので挙げない'
+- record: checks/inspect-storyline--all--1.yaml
+  target: 04-storyline.yaml
+  check: K04-25
+  item: ch2-s1
+  base: af18bb9
+  commit: '0133406'
+  note: 'D030: ch2-s1 の限定の切れ端3件を理由を書いて not_copied に移した(U2、約束 PM-44)。題と要点は変えていない。K04-24/ch2-s1 は D022 の直しのまま。ほかは直しで指す部分が変わった合格の行。K04-18 の組の行は ch2-s3 が変わっていないので挙げない'
