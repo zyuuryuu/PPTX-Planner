@@ -691,6 +691,12 @@ cases:
           defined_in: null
           no_definition: null
         - id: T-answer-rate
+- check: K06-21
+  how: 社員の定義に窓口を使い、窓口の定義との循環を作る
+  edits:
+  - file: terms.yaml
+    old: '    definition: 当社に雇われて働く人'
+    new: '    definition: 窓口に問い合わせる人'
 - check: K07-02
   how: スライド仕様の題を、ストーリーラインと変える
   edits:
