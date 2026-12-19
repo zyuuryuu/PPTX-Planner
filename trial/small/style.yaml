@@ -5,7 +5,17 @@ delivery: oral          # 口頭で説明する(ブリーフの「伝え方」)
 
 # 資料の型の定義 training の limits は null で、写す値がない。
 # 値は、使う工程に入る前に、設計セッションが決めて書き足し、decisions.md に残す(D002)。
-limits: {}
+# 工程2の値は D014 で決めた。題と要点、節の上限は工程3と4に入る前に書き足す。
+limits:
+  max_claims: 3               # 10枚ほど、説明12分ほどの研修で、主張は問いの木の根の直下の数(2)を超えない見込み
+  summary_max_chars: 60       # docs/stages/02-claims.md の「7. 要約の文を書く」の値
+  sentence_max_chars:         # 「公用文作成の考え方」は50から60字ほどで読みにくさを意識するとする
+    default: 60
+    claim: 80                 # 主張は、決まりの点を挙げるため長くなる。スライドに載る題と要点は default で見る
+  max_commas: 3
+  max_kanji_run: 6
+  max_same_word: 2
+  max_no_chain: 2
 
 # 個人の表現規約: 置き場(資料のディレクトリの外)に実体がないため、
 # docs/style-rules.md が定める初期値を、ここに写す(D002)。

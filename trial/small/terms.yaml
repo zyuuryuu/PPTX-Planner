@@ -1,1 +1,180 @@
-terms: []
+# 語彙表(資料の表現規約の一部)。工程2で、要約の文、answer、主張、理由の文から語を抜き出して登録した(decisions.md D014)。
+# 抜き出しの道具(作業 extract-terms)はまだないため、形態素解析(tools/textlint/tokenize.js)で名詞と動詞を全て抜き出した。一覧は work/terms-extracted-2.txt。
+# 対象を指す語は terms に、一般の語は allowed に入れた。対象を指す語の一覧は、依頼者の確認を求めている(requests/Q2-3.md)。
+# banned は、依頼者がすでに使わないと言った語だけを入れた。同じ対象を指しうる別の語の候補は、依頼者の確認の後に入れる。
+terms:
+  - id: T-shain
+    term: 社員
+    kind: noun
+    definition: 通知や報告を書く立場にある、この会社に勤める人。研修では先月の受講者を指す
+    not: []
+    note: 依頼者の指定で、資料の全体でこの語にそろえる(約束 PM-01)
+    defined_in: null
+    no_definition: ブリーフの「主な読み手」で、読み手自身を指す語として依頼者が決めた。読み手には説明が要らない
+  - id: T-tsuchi
+    term: 通知
+    kind: noun
+    definition: 社員が書く文書のうち、相手に事柄を知らせるもの
+    not: [T-houkoku]
+    note: null
+    defined_in: null
+    no_definition: 読み手が日々書いている文書の種類で、説明が要らない
+  - id: T-houkoku
+    term: 報告
+    kind: noun
+    definition: 社員が書く文書のうち、行ったことや分かったことを伝えるもの
+    not: [T-tsuchi]
+    note: null
+    defined_in: null
+    no_definition: 読み手が日々書いている文書の種類で、説明が要らない
+  - id: T-suji
+    term: 数字
+    kind: noun
+    definition: 文の中で数を表す字。算用数字と漢数字の両方を含む
+    not: []
+    note: null
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う
+  - id: T-kakko
+    term: 括弧
+    kind: noun
+    definition: 語句や文を囲む符号。（）「」『』【】など
+    not: []
+    note: null
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う
+  - id: T-kangaekata
+    term: 考え方
+    kind: noun
+    definition: 文化審議会が令和4年に建議した「公用文作成の考え方」と、その解説
+    not: []
+    note: スライドでは「「考え方」」と括弧付きで書く。最初に出るところで正式の名前を添える
+    defined_in: null
+    no_definition: ブリーフの「読み手が既に知っていること」(書き方の土台であること)にある
+  - id: T-kangaekata-kimari
+    term: 「考え方」の決まり
+    kind: noun
+    definition: 数字と括弧の書き方のうち、「考え方」が一つに決めているもの
+    excludes: [T-shanai-kimari]
+    members: [T-comma]
+    not: [T-shanai-kimari]
+    note: 社内の決まりと見分けられるように示す(約束 PM-19)
+    defined_in: null
+    no_definition: null
+  - id: T-shanai-kimari
+    term: 社内の決まり
+    kind: noun
+    definition: 数字と括弧の書き方のうち、「考え方」が一つに決めていない点について、依頼者が社内でそろえると決めたもの
+    members: [T-mittsu, T-youbi, T-haba, T-shomei]
+    not: [T-kangaekata-kimari]
+    note: 「考え方」の決まりのように見せない(約束 PM-19)
+    defined_in: null
+    no_definition: null
+  - id: T-zenkaku
+    term: 全角
+    kind: noun
+    definition: 漢字や仮名と同じ幅で表示する数字や英字の字形
+    not: [T-hankaku]
+    note: null
+    defined_in: null
+    no_definition: 通知や報告を打つときに読み手が選んでいる字形で、説明が要らない
+  - id: T-hankaku
+    term: 半角
+    kind: noun
+    definition: 漢字や仮名の半分の幅で表示する数字や英字の字形
+    not: [T-zenkaku]
+    note: 「考え方」の決まり(データや金額)と社内の決まり(それ以外の数字)の両方に出るので、どちらの分類の members にも入れない
+    defined_in: null
+    no_definition: 通知や報告を打つときに読み手が選んでいる字形で、説明が要らない
+  - id: T-mittsu
+    term: 三つ
+    kind: noun
+    definition: 「一つ、二つ」のように、物を数える和語の数の書き方の例。社内の決まりでは漢数字で書く
+    not: []
+    note: 「3つ」と書く書き方と並べて示す
+    defined_in: null
+    no_definition: null
+  - id: T-hizuke
+    term: 日付
+    kind: noun
+    definition: 年、月、日で示す暦の上の日
+    not: [T-youbi]
+    note: null
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う
+  - id: T-jikoku
+    term: 時刻
+    kind: noun
+    definition: 時と分で示す一日の中の時点
+    not: []
+    note: null
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う
+  - id: T-youbi
+    term: 曜日
+    kind: noun
+    definition: 日付に添えて示す、月から日までの七つの日の名前
+    not: [T-hizuke]
+    note: 社内の決まりでは（）に入れて日付に添える。「考え方」の例が（）に入れて添えているのは日付で、取り違えない(約束 PM-26)
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う
+  - id: T-haba
+    term: 幅
+    kind: noun
+    definition: 「10時～12時」のように、始めと終わりを「～」でつないで示す時刻や日付の範囲
+    not: []
+    note: 依頼者とのやり取り(Q2-2、A2-2)で使った語。スライドで定義が要るかは工程4で決める
+    defined_in: null
+    no_definition: null
+  - id: T-comma
+    term: コンマ
+    kind: noun
+    definition: 4桁以上の数を3桁ごとに区切る「,」の符号
+    not: []
+    note: 決まりの言い方は、スライドの全体で一つにそろえる(約束 PM-28)
+    defined_in: null
+    no_definition: null
+  - id: T-shomei
+    term: 書名や文書名
+    kind: noun
+    definition: 本や、公的な機関が出した文書の題名
+    not: []
+    note: 依頼者の指定で、「資料名」と書かない(約束 PM-27)
+    defined_in: null
+    no_definition: null
+banned:
+  - term: 職員
+    reason: 依頼者が、資料の全体で「社員」にそろえると決めた(requests/A0-1.md、約束 PM-01)
+    use: [T-shain]
+  - term: 資料名
+    reason: 審議会の配布資料と紛らわしいと依頼者が指摘し、「書名や文書名」と書くと決めた(requests/A2-2.md、約束 PM-27)
+    use: [T-shomei]
+  - term: 質疑
+    reason: 依頼者が「質問の時間」でそろえると決めた(requests/A0-4.md、約束 PM-09)
+  - term: 習得
+    reason: 依頼者が「身についたか」でよいと決めた(requests/A0-7.md、約束 PM-14)
+allowed:
+  - 書き方
+  - 一つ
+  - 点
+  - 文書
+  - 単位
+  - 漢字
+  - 位置
+  - ずれ
+  - 混乱
+  - 混在
+  - 読み取りにくさ
+  - 理由
+  - 沿う
+  - 書く
+  - 書ける
+  - 決める
+  - 置く
+  - 分かれる
+  - 組む
+  - 挙げる
+  - 添える
+  - 使う
+  - 使い方
+  - 示す

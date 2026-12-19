@@ -1,0 +1,43 @@
+# 作業 extract-terms の代わりに、設計セッションが tools/textlint/tokenize.js(kuromojin)で抜き出した語の一覧(工程2、decisions.md D014)。
+# 対象: 02-claims.yaml の answer、summary、主張の statement、why の text。名詞(数、非自立、接尾を除く)と動詞(非自立を除く)。
+# 「日付」は「日」「付」に、「書名や文書名」は「書名」「文書」「名」に分かれるなど、接尾の語は除いたので、続けて読んだ形で語彙表に登録した。
+# 語	品詞	品詞細分類	出た文	行き先
+そろえる	動詞	自立	answer	ひらがなのみ(照合の対象外)
+使う	動詞	自立	C2	allowed
+分かれる	動詞	自立	summary,why	allowed
+挙げる	動詞	自立	C1	allowed
+書く	動詞	自立	C1,summary	allowed
+書ける	動詞	自立	answer	allowed
+決める	動詞	自立	C1,C2,summary,why	allowed
+沿う	動詞	自立	C1,C2,answer,summary	allowed
+添える	動詞	自立	C1,C2	allowed
+示す	動詞	自立	C2	allowed
+置く	動詞	自立	summary	allowed
+読み取る	動詞	自立	C1	allowed(「読み取りにくさ」として)
+ずれ	名詞	一般	C1	allowed
+コンマ	名詞	一般	C1	terms
+一つ	名詞	一般	C1,C2,summary,why	allowed
+三つ	名詞	一般	C1	terms
+位置	名詞	サ変接続	C1	allowed
+使い方	名詞	一般	C2	allowed
+全角	名詞	一般	C1	terms
+半角	名詞	一般	C1	terms
+単位	名詞	一般	C1	allowed
+報告	名詞	サ変接続	answer	terms
+幅	名詞	一般	C1	terms
+括弧	名詞	サ変接続	C2,answer,summary	terms
+数字	名詞	一般	C1,answer,summary	terms
+文書	名詞	一般	C2	terms
+時刻	名詞	一般	C1	terms
+曜日	名詞	一般	C2	terms
+書き方	名詞	一般	C1,summary,why	allowed
+書名	名詞	一般	C2	terms
+決まり	名詞	一般	C1,C2,answer,summary	terms
+混乱	名詞	サ変接続	C1	allowed
+混在	名詞	サ変接続	C1	allowed
+漢字	名詞	一般	C1	allowed
+理由	名詞	一般	C1	allowed
+社内	名詞	一般	C1,C2,answer,summary	terms
+社員	名詞	一般	answer,summary,why	terms
+考え方	名詞	一般	C1,C2,answer,summary,why	terms
+通知	名詞	サ変接続	answer	terms
