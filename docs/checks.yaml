@@ -426,6 +426,7 @@ checks:
   target: "主張の骨子: `answer`"
   check: "独立した導出: 仮説の一覧を読んでいない検査セッションに、ブリーフの問いと、`stance` を除いた素材台帳だけを渡して答えを書かせる。別の検査セッションが `answer` と比べる。食い違う場合は、違いをユーザーに示す"
   judge: inspector
+  judge_text: "検査セッション。食い違いをユーザーに示し、ユーザーが違いを残すと決めたら、資料の表現規約の `accepted` に書いて受け入れる(不合格と修正の手順の「受け入れた不合格の記録」)"
 
 - id: K02-19
   stage: 2
@@ -455,7 +456,7 @@ checks:
   target: "主張の骨子: `summary`"
   check: "`summary` が、`answer` と主張より強いこと、広いことを述べていない。主張の限定を落としていない"
   judge: [machine, inspector]
-  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る"
+  judge_text: "機械が限定を写したか、写さない理由があるかを見て、検査セッションが理由と強さを見る。`summary_qualifiers` に写した限定は、`summary` の文の範囲を狭めるものとして読む"
   critical: true
 
 - id: K02-23
