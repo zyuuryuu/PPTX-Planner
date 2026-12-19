@@ -38,25 +38,25 @@ artifacts:
     - checks/inspect-plan--all--1.yaml
   01-sources.yaml:
     state: draft
-    commit: 65732b2
-    rounds: 5
+    commit: b2edc43
+    rounds: 6
     checks:
-    - checks/check-claims-machine--all--5.yaml
+    - checks/check-claims-machine--all--6.yaml
     - checks/check-sources-machine--all--5.yaml
     - checks/inspect-sources--all--1.yaml
   02-answers.yaml:
     state: draft
-    commit: 65732b2
-    rounds: 5
+    commit: b2edc43
+    rounds: 6
     checks:
-    - checks/check-claims-machine--all--5.yaml
+    - checks/check-claims-machine--all--6.yaml
     - checks/inspect-claims--all--1.yaml
   02-claims.yaml:
     state: draft
-    commit: 65732b2
-    rounds: 5
+    commit: b2edc43
+    rounds: 6
     checks:
-    - checks/check-claims-machine--all--5.yaml
+    - checks/check-claims-machine--all--6.yaml
     - checks/compare-derived-answer--all--1.yaml
     - checks/compare-summary-reading--all--1.yaml
     - checks/inspect-claims--all--1.yaml
@@ -88,12 +88,12 @@ artifacts:
     - checks/check-storyline-machine--all--5.yaml
     - checks/inspect-storyline--all--1.yaml
   style.yaml:
-    state: draft
-    commit: ea25442
+    state: checked
+    commit: b2edc43
     rounds: 8
     checks:
     - checks/check-chapters-machine--all--8.yaml
-    - checks/check-claims-machine--all--5.yaml
+    - checks/check-claims-machine--all--6.yaml
     - checks/check-patterns-machine--all--4.yaml
     - checks/check-storyline-machine--all--5.yaml
   05-proof.yaml:
@@ -111,11 +111,11 @@ artifacts:
     checks:
     - checks/check-patterns-machine--all--4.yaml
   terms.yaml:
-    state: draft
-    commit: 027a8c6
-    rounds: 5
+    state: checked
+    commit: b2edc43
+    rounds: 6
     checks:
-    - checks/check-claims-machine--all--5.yaml
+    - checks/check-claims-machine--all--6.yaml
     - checks/check-patterns-machine--all--4.yaml
 slides: {}
 wording:
