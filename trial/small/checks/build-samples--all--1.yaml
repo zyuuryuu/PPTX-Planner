@@ -1,0 +1,42 @@
+# checks/build-samples--all--1.yaml
+task: build-samples
+target: 06-samples/
+commit: 0c04700
+round: 1
+results:
+- check: K06-11
+  item: ch1-s2
+  verdict: fail
+  quote: '描画上の診断 19件: overflow: 図の高さ 276px が、使える高さ -504px を越える、internal-id: 内部のID F002 が、読み手に見える文に出ている、internal-id: 内部のID F009 が、…'
+  reason: 見本の描画上の診断がある
+- check: K06-11
+  item: ch2-s3
+  verdict: fail
+  quote: '描画上の診断 2件: internal-id: 内部のID F009 が、読み手に見える文に出ている、internal-id: 内部のID F033 が、読み手に見える文に出ている'
+  reason: 見本の描画上の診断がある
+- check: K06-11
+  item: ch3-s2
+  verdict: fail
+  quote: '描画上の診断 2件: internal-id: 内部のID F047 が、読み手に見える文に出ている、internal-id: 内部のID F055 が、読み手に見える文に出ている'
+  reason: 見本の描画上の診断がある
+- check: K06-11
+  item: ch1-s1
+  verdict: fail
+  quote: '描画上の診断 19件: overflow: 図の高さ 436px が、使える高さ -447px を越える、internal-id: 内部のID F002 が、読み手に見える文に出ている、internal-id: 内部のID F009 が、…'
+  reason: 見本の描画上の診断がある
+- check: K06-15
+  item: ch1-s2
+  verdict: pass
+  quote: '型: cause-chain、決めた位置: below-body、描いた位置: below-body'
+- check: K06-15
+  item: ch2-s3
+  verdict: pass
+  quote: '型: plain-list、決めた位置: below-title、描いた位置: below-title'
+- check: K06-15
+  item: ch3-s2
+  verdict: pass
+  quote: '型: statement、決めた位置: body、描いた位置: body'
+- check: K06-15
+  item: ch1-s1
+  verdict: pass
+  quote: '型: tree、決めた位置: below-title、描いた位置: below-title'
