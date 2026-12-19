@@ -1,0 +1,15 @@
+# 資料の型の定義(工程6)。docs/patterns.md の「付属する型の候補」の表に重ねる。
+# 表に expresses の欄がないため、この資料で使う型の expresses をここに書く。implies は表のまま変えない(型の形から決まる)。
+# 設計の判断は decisions.md の D022。
+- id: before-after
+  expresses: [opposed, comparable, ordered]   # 左右に対称に置いた2つの箱(opposed、comparable)と、前から後への矢印(ordered)
+  point_position: below-title
+- id: tree
+  expresses: [hierarchical, partition, distinct-kinds, main-and-sub, opposed]   # 根から枝分かれした節で、全体を分けた種類と、種類ごとの中身を表せる。右の破線の枠(aside)で補足を添えられる
+  point_position: below-title
+- id: table
+  expresses: [comparable, opposed]            # 行を同じ列の観点で述べる(comparable)。2つの列を並べて、列どうしの結果を対にできる(opposed)
+  point_position: below-title
+- id: plain-list
+  expresses: []                               # 項目の間の関係を表さない
+  point_position: below-title

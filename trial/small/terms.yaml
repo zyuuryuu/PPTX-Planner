@@ -44,14 +44,14 @@ terms:
     not: [T-iisoe-nashi]
     note: 言い添えのない決まりと同じではない。全角と半角、横書きの数字と数え方(数え方の部分)、括弧の中で終わる文は、項目に言い添えがある(requests/Q2-1.md の案B)
     excludes: [T-erabeten]
-    defined_in: null              # 工程4で、決まりを示すスライドを書く
+    defined_in: ch1-s1            # 到達目標のスライドで、4つの決まりを呼び名で並べて示す(工程6、D022)
     no_definition: null
   - id: T-iisoe
     term: 言い添え
     kind: noun
     definition: 「公用文作成の考え方」が決まりに添えて、ほかの書き方も認める文。「基本とする」「特に定めはない」「〜てもよい」「〜こともある」など
     not: []
-    defined_in: null              # 工程4で決める
+    defined_in: ap-s1             # 付録の表の列の名前に「ほかの書き方も認める文」と添える。本編では語を使わず、範囲を示す(工程6、D022)
     no_definition: null
   - id: T-iisoe-nashi
     term: 言い添えのない決まり
@@ -60,14 +60,14 @@ terms:
     not: [T-hissu]
     note: 依頼者が「幅を残さない決まり」との揺れを指摘し、こちらにそろえた(requests/A2-1.md、decisions.md の D010)
     excludes: [T-erabeten]
-    defined_in: null              # 工程4で決める
+    defined_in: ap-s1             # 付録の表と、その下の説明で示す。本編では使わない(工程6、D022)
     no_definition: null
   - id: T-erabeten
     term: 選べる点
     kind: noun
     definition: 言い添えによって、ほかの書き方も認められている点。全角と半角のどちらを使うか、解説や広報で括弧の中で終わる文の句点を省くことなど
     not: [T-hissu, T-iisoe-nashi]
-    defined_in: null              # 工程4で決める
+    defined_in: ch2-s2            # 全角と半角の決まりのスライドで、選べる点(どちらを使うか)を示す(工程6、D022)
     no_definition: null
 
   # ---- 数字と括弧の表記
@@ -127,7 +127,7 @@ terms:
     definition: 文の後ろに括弧で添える補足。部分的な注釈と、文章全体の注釈を分ける
     note: 依頼者の指定で、要約の文、決まりを示すスライド、最後の一覧で、言い方を「部分的な注釈」「文章全体の注釈」にそろえる(requests/A2-3.md、decisions.md の D013)
     not: []
-    defined_in: null              # 工程4で、文末の括弧と句点の順を示すスライドを書く
+    defined_in: ch3-s4            # 文末の注釈の決まりのスライドで、部分的な注釈と文章全体の注釈に分けて示す(工程6、D022)
     no_definition: null
 
   # ---- 決まりの呼び名(依頼者が、章立て、スライド、一覧、付録で1つの言い方にそろえるよう求めた。requests/A3-1.md、decisions.md の D015)
@@ -138,7 +138,7 @@ terms:
     definition: 必ず守る決まりの1つ。算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする(主張 C1、節 ch2-1)
     not: [T-r-yokogaki, T-r-kakko-naka, T-r-bunmatsu]
     note: 「全角と半角の統一」と呼ばない(requests/A3-1.md)
-    defined_in: null              # 工程4で、決まりを示すスライドを書く
+    defined_in: ch2-s2            # 決まりのスライド(工程6、D022)
     no_definition: null
   - id: T-r-yokogaki
     term: 横書きの数字と数え方
@@ -146,7 +146,7 @@ terms:
     definition: 必ず守る決まりの1つ。横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く(主張 C2、節 ch2-2)
     not: [T-r-zenkaku, T-r-kakko-naka, T-r-bunmatsu]
     note: 「横書きの算用数字」「「一つ」などの漢数字」と呼ばない。決まりの前半か後半だけを指すときは、「横書きの数字と数え方のうち、数え方」のように呼び名を添える(requests/A3-1.md)
-    defined_in: null              # 工程4で、決まりを示すスライドを書く
+    defined_in: ch2-s4            # 決まりのスライド(工程6、D022)
     no_definition: null
   - id: T-r-kakko-naka
     term: 括弧の中で終わる文
@@ -154,7 +154,7 @@ terms:
     definition: 必ず守る決まりの1つ。括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ(主張 C3、節 ch3-1)
     not: [T-r-zenkaku, T-r-yokogaki, T-r-bunmatsu]
     note: 「括弧の中の句点」「括弧内の句点」と呼ばない(requests/A3-1.md)。要約の文の「括弧内で終わる文」は依頼者が認めた縮めた言い方で、要約の文だけに残す(requests/A2-4.md)
-    defined_in: null              # 工程4で、決まりを示すスライドを書く
+    defined_in: ch3-s2            # 決まりのスライド(工程6、D022)
     no_definition: null
   - id: T-r-bunmatsu
     term: 文末の注釈
@@ -162,7 +162,23 @@ terms:
     definition: 必ず守る決まりの1つ。文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ(主張 C4、節 ch3-2)
     not: [T-r-zenkaku, T-r-yokogaki, T-r-kakko-naka]
     note: 「文末の括弧と句点の順」と呼ばない(requests/A3-1.md)。注釈の言い方は T-chushaku のとおり「部分的な注釈」「文章全体の注釈」
-    defined_in: null              # 工程4で、決まりを示すスライドを書く
+    defined_in: ch3-s4            # 決まりのスライド(工程6、D022)
+    no_definition: null
+
+  # ---- 横書きの数字と数え方の2つの分け方(工程6で登録。依頼者が呼び方を1つにそろえるよう求めた。requests/A5-1.md、promises.yaml の PM-14、decisions.md の D022)
+  - id: T-kansuji-kazoekata
+    term: 漢数字で書く数え方
+    kind: noun
+    definition: 横書きの数字と数え方のうち、漢数字で書くもの。常用漢字表の訓や付表の語による数え方(「一つ」「一人」)
+    not: [T-sanyo-mono]
+    defined_in: ch2-s4
+    no_definition: null
+  - id: T-sanyo-mono
+    term: 算用数字で書くもの
+    kind: noun
+    definition: 横書きの数字と数え方のうち、算用数字で書くもの。漢数字で書く数え方以外の横書きの数で、「3件」のように助数詞を付けた数も含む
+    not: [T-kansuji-kazoekata]
+    defined_in: ch2-s4
     no_definition: null
 
 banned:
@@ -240,6 +256,38 @@ banned:
     reason: 決まり「文末の注釈」の別の呼び方
     use: [T-r-bunmatsu]
 
+  # ---- 工程6で足す(依頼者が A5-1 で、2つの分け方の呼び方をそろえるよう求めた。decisions.md の D022)
+  - term: 漢数字で書くもの
+    reason: 「漢数字で書く数え方」と同じものを指す。依頼者が揺れを指摘し、1つにそろえるよう求めた(requests/A5-1.md)
+    use: [T-kansuji-kazoekata]
+
+# ---- 語彙表の重なりの候補(工程6、propose-term-merges)。依頼者の判断は requests/Q6-1.md の答えで decision に書く
+merge_candidates:
+  - id: MC-1
+    kind: same-concept            # same-concept(同じ概念を指していそう) / two-meanings(2つの意味で使われていそう)
+    terms: [T-iisoe, T-erabeten]
+    observation: 「言い添え」は「公用文作成の考え方」の文そのもの、「選べる点」はその文が認めている書き方の幅を指す。付録では言い添え、本編では選べる点と、同じ箇所を2つの語で指す
+    proposal: 2つの語のままにする。言い添えは付録の表だけで使い、本編は選べる点だけを使う
+    decision: null
+  - id: MC-2
+    kind: two-meanings
+    terms: [T-r-bunmatsu, T-chushaku]
+    observation: 「文末の注釈」は決まりの呼び名だが、文の終わりの括弧そのもの(注釈)としても読める
+    proposal: 呼び名のままにする。決まりを指すときは、題のように「文末の注釈の決まり」と書くか、一覧の行の頭に置く。括弧そのものは「文末の括弧」と書く
+    decision: null
+  - id: MC-3
+    kind: same-concept
+    terms: [T-hissu, T-kimari]
+    observation: 「決まり」と「必ず守る決まり」は、本編では同じ4つを指すことが多い
+    proposal: 2つの語のままにする。「決まり」は「公用文作成の考え方」の決まり全体、「必ず守る決まり」はこの資料が選んだ4つ
+    decision: null
+  - id: MC-4
+    kind: same-concept
+    terms: [T-kansuji-kazoekata]
+    observation: 「漢数字で書く数え方」と「漢数字で書くもの」が、お願いの文とスライドの枠で揺れていた(requests/A5-1.md)
+    proposal: 「漢数字で書く数え方」にそろえ、「漢数字で書くもの」を使わない語にする。対の語は「算用数字で書くもの」
+    decision: null
+
 allowed:
   # 動作と様子の一般の語
   - 使う
@@ -286,3 +334,9 @@ allowed:
   - 選ぶ
   - 理由
   - 含む
+  # 工程6の型の見本の図の札と表の見出しから足した一般の語(decisions.md の D022)
+  - 直す
+  - 架空
+  - 当てはめる
+  - 判断
+  - 部分

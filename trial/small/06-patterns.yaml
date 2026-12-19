@@ -1,0 +1,23 @@
+# 表現の対応表(工程6)。立証の設計 05-proof.yaml の主張の種類ごとに、主な型を1つ選んだ。設計の判断は decisions.md の D022。
+# 型の expresses は definitions/patterns.yaml、implies は docs/patterns.md の表による。描ける型は python3 tools/render.py --patterns の一覧から選んだ。
+# どの種類も、型の収容量を超えるスライドがないので、size は any とし、収容量を超えた場合の行を置かない。
+#   - 前後の対比 4枚(例): 左右の2つの文。before-after の収容量(文98字まで)の内
+#   - 構造・階層 5枚(到達目標と4つの決まり): 葉は多くて4つ(ch1-s1)。tree の収容量(葉6つ、名前20字、3段)の内
+#   - 2案の対比 1枚(付録): 4行3列。table の収容量(3列、16字のセルで5行)の内
+#   - 並列の列挙 1枚(最後の一覧): 2行になる4項目。plain-list の収容量(80字の項目で4項目)の内
+- relation: contrast-before-after   # 前後の対比。よくない書き方を左、直した書き方を右に置き、矢印でつなぐ
+  size: any
+  base: none
+  pattern: before-after
+- relation: structure               # 構造・階層。分ける基準で枝分かれさせ、種類ごとの中身を右に置く
+  size: any
+  base: none
+  pattern: tree
+- relation: contrast-options        # 2案の対比。2つの基準を列に、4つの決まりを行にする
+  size: any
+  base: none
+  pattern: table
+- relation: list                    # 並列の列挙。囲まない縦の箇条書き
+  size: any
+  base: none
+  pattern: plain-list

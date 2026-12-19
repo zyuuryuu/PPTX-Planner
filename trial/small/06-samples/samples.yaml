@@ -1,0 +1,94 @@
+# 型の見本のスライド仕様(工程6)。型ごとに、その型を使うスライドのうち量が最も多い1枚を選んだ(decisions.md の D022)。
+# 工程7では、この仕様をそのまま使う。題、要点、限定、出どころは 04-storyline.yaml の通りに写した。
+
+# ---- 前後の対比(before-after)。例4枚のうち、例の下に注記を持ち、文が最も長い ch2-s3
+- id: ch2-s3
+  status: done
+  title: 横書きの数字と数え方の例
+  point: null
+  role: example
+  qualifiers: [社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断]
+  not_copied: []
+  provenance: cited
+  body:
+    type: before-after
+    data:
+      before:
+        label: よくない書き方(架空の例)
+        text: 会場は3つで、説明は三つの部に分け、定員は各部20名です。
+      after:
+        label: 直した書き方(架空の例)
+        text: 会場は三つで、説明は三つの部に分け、定員は各部20名です。
+    highlight: after
+  text: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+  sources: [F001, F015, F041]
+  verbatim:
+    - {path: body.data.before.text, kind: example}
+    - {path: body.data.after.text, kind: example}
+  notes: 左の文では「3つ」と「三つ」が混ざっている。右の文では、数え方の「三つ」を漢数字にそろえ、「20名」は算用数字のままにした。
+
+# ---- 構造・階層(tree)。決まりと目標の5枚のうち、見せるものが最も多い ch2-s4(2つの分け方、書き方の例、範囲、注記2つ)
+- id: ch2-s4
+  status: done
+  title: 横書きの数字と数え方の決まり
+  point_from: section
+  qualifiers: [常用漢字表の訓、付表の語を用いた数え方, 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断]
+  not_copied: []
+  provenance: cited
+  body:
+    type: tree
+    data:
+      root: 横書きの数字
+      children:
+        - name: 漢数字で書く数え方
+          children: [「一つ」「一人」]
+        - name: 算用数字で書くもの
+          children: [「3件」「20名」]
+      aside:
+        text: 漢数字で書く数え方も、広報などで明確に数を数えているときに限って、算用数字で書くことがある
+    highlight: 漢数字で書く数え方
+  text: 「公用文作成の考え方」は、横書きで算用数字を使う理由を書いていない。社員の通知や報告に当てはめるのは、この資料の判断である。
+  sources: [F001, F014, F015, F016, F050]
+  verbatim:
+    - {path: "body.data.children[*].children[*]", kind: example}
+  notes: 「一つ」「一人」のように、常用漢字表の訓や付表の語で数える言い方だけが漢数字になる。「3件」のように助数詞を付けた数は算用数字で書く。
+
+# ---- 2案の対比(table)。この種類は付録の ap-s1 の1枚だけ
+- id: ap-s1
+  status: done
+  title: 言い添えのある決まりを選んだ理由
+  point: 必ず守る決まりは、言い添えがあるかどうかでなく、社員の通知や報告で書き方がそろっていないものから選んだ
+  qualifiers: [社員の通知や報告では, 同じ文書の中でも, いちばんよく見る, 括弧の中で文が終わるとき, よく見る, 文の終わりで]
+  not_copied: []
+  provenance: proposal
+  body:
+    type: table
+    data:
+      columns: [決まり, 言い添え(ほかの書き方も認める文), 社員の通知や報告の書き方]
+      rows:
+        - [全角と半角, ある, そろっていない]
+        - [横書きの数字と数え方, ある(数え方の部分), そろっていない]
+        - [括弧の中で終わる文, ある, そろっていない]
+        - [文末の注釈, ない, そろっていない]
+    highlight: columns[2]
+  text: 言い添えのない決まりで選ぶと文末の注釈しか残らず、書き方がそろっていないもので選ぶと全ての決まりが残る。
+  sources: [F001, F007, F016, F032, F030, F040, F041, F044, F045]
+  notes: 全角と半角は、どちらを使うかに定めがない。横書きの数字と数え方は、横書きで算用数字を使う部分には言い添えがなく、数え方の部分にある。括弧の中で終わる文は、解説や広報で句点を省くことがある。
+
+# ---- 並列の列挙(plain-list)。この種類は最後の一覧 ch4-s1 の1枚だけ
+- id: ch4-s1
+  status: done
+  title: 迷ったときに見る一覧
+  point_from: section
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  body:
+    type: plain-list
+    data:
+      items:
+        - 全角と半角は、文書内でそろえ、数値は半角にする
+        - 横書きの数字と数え方は、横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+        - 括弧の中で終わる文は、括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+        - 文末の注釈は、文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+  sources: [F001, F007, F010, F015, F028, F030, F031]
