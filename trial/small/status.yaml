@@ -131,6 +131,22 @@ wording:
   replace:
   - *id001
   - *id002
+- target: 03-chapters.yaml
+  base: 856d133
+  commit: feecdd2
+  replace:
+  - old: 今日の目標と二つの決まり
+    new: 今日の到達目標と二つの決まり
+  - old: 社員は、通知や報告の数字と括弧を「考え方」の決まりで書き、「考え方」が一つに決めていない一部の点は社内の決まりで書ける
+    new: 通知や報告の数字と括弧を「考え方」の決まりに沿い、「考え方」が一つに決めていない一部の点は社内の決まりに沿って書ける
+- target: 04-scenarios.yaml
+  base: 856d133
+  commit: feecdd2
+  replace:
+  - old: (職員、社員、カンマ
+    new: (職員、受講者、カンマ
+  - old: 社内規定、文書名、数か所
+    new: 社内規定、資料名、数か所
 fixed:
 - record: checks/inspect-brief--all--1.yaml
   target: 00-brief.md
