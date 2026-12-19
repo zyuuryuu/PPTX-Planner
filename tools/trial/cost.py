@@ -23,6 +23,32 @@ FIELDS = ("input", "output", "cache_write_5m", "cache_write_1h", "cache_read")
 HERE = Path(__file__).resolve().parent
 
 
+def price(p, model):
+    """モデルの単価(米ドル / 100万トークン)。別名も引く。"""
+    m = p["aliases"].get(model, model)
+    if m not in p["models"]:
+        raise SystemExit(f"単価のないモデル: {model}。--model で指定するか、pricing.yaml に足す")
+    return p["models"][m]
+
+
+def guess(est, tok, uses):
+    """内訳のない呼び出しの課金の内訳を見積もる。前提はこのファイルの先頭の説明と pricing.yaml の estimate。"""
+    turns = (uses or 0) + 1
+    base = min(est["base_context"], tok)
+    read = turns * (base + tok) / 2
+    out = tok * est["output_share"]
+    return {"input": 0, "output": out, "cache_write_5m": tok, "cache_write_1h": 0, "cache_read": max(read - tok, 0)}
+
+
+def call_cost(c, model, p):
+    """呼び出し1行の (米ドル, 課金のトークン, 内訳どおりか)。"""
+    r = price(p, model)
+    u = c.get("usage") or {}
+    exact = all(u.get(f) is not None for f in FIELDS)
+    parts = {f: u[f] for f in FIELDS} if exact else guess(p["estimate"], c.get("tokens") or 0, c.get("tool_uses"))
+    return sum(parts[f] * r[f] for f in FIELDS) / 1e6, sum(parts[f] for f in FIELDS), exact
+
+
 def main():
     ap = argparse.ArgumentParser(description="試行の記録を金額に直す")
     ap.add_argument("metrics")
@@ -35,20 +61,7 @@ def main():
     yen = a.yen or p.get("yen_per_usd", 150)
     calls = (yaml.safe_load(open(a.metrics, encoding="utf-8")) or {}).get("calls") or []
 
-    def price(model):
-        m = p["aliases"].get(model, model)
-        if m not in p["models"]:
-            raise SystemExit(f"単価のないモデル: {model}。--model で指定するか、pricing.yaml に足す")
-        return p["models"][m]
-
     est = p["estimate"]
-
-    def guess(tok, uses):
-        turns = (uses or 0) + 1
-        base = min(est["base_context"], tok)
-        read = turns * (base + tok) / 2
-        out = tok * est["output_share"]
-        return {"input": 0, "output": out, "cache_write_5m": tok, "cache_write_1h": 0, "cache_read": max(read - tok, 0)}
 
     groups = collections.OrderedDict()
     sums = collections.Counter()
@@ -56,14 +69,9 @@ def main():
         model = c.get("model") or a.model
         if not model:
             raise SystemExit(f"model のない行がある({c.get('task')})。--model で指定する")
-        r = price(model)
         tok = c.get("tokens") or 0
-        u = c.get("usage") or {}
-        exact = all(u.get(f) is not None for f in FIELDS)
-        parts = {f: u[f] for f in FIELDS} if exact else guess(tok, c.get("tool_uses"))
-        usd = sum(parts[f] * r[f] for f in FIELDS) / 1e6
-        billed = sum(parts[f] for f in FIELDS)
-        flat = tok * r["input"] / 1e6
+        usd, billed, exact = call_cost(c, model, p)
+        flat = tok * price(p, model)["input"] / 1e6
         g = groups.setdefault(str(c.get(a.by)), collections.Counter())
         for k, v in (("calls", 1), ("tokens", tok), ("billed", billed), ("usd", usd), ("flat", flat), ("exact", usd if exact else 0)):
             g[k] += v
