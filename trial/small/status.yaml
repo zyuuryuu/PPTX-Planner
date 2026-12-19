@@ -61,38 +61,32 @@ artifacts:
     - checks/check-claims-machine--all--4.yaml
     - checks/check-sources-machine--all--1.yaml
   03-chapters.yaml:
-    state: approved
-    commit: 2f43d76
-    rounds: 3
+    state: draft
+    commit: c5dbdfa
+    rounds: 4
     checks:
-    - checks/check-chapters-machine--all--3.yaml
-    - checks/check-storyline-machine--all--1.yaml
+    - checks/check-chapters-machine--all--4.yaml
+    - checks/check-storyline-machine--all--2.yaml
     - checks/inspect-chapters--all--2.yaml
-    carried_over:
-    - record: checks/inspect-chapters--all--1.yaml
-      rows: 30
-    - record: checks/inspect-chapters--all--2.yaml
-      rows: 1
-    approved_by: user
-    approved_on: '2026-12-19'
   04-chapter-states.yaml:
     state: checked
-    commit: a917cfe
-    rounds: 1
+    commit: c5dbdfa
+    rounds: 2
     checks:
-    - checks/check-storyline-machine--all--1.yaml
+    - checks/check-storyline-machine--all--2.yaml
   04-scenarios.yaml:
     state: checked
-    commit: a917cfe
-    rounds: 1
+    commit: c5dbdfa
+    rounds: 2
     checks:
-    - checks/check-storyline-machine--all--1.yaml
+    - checks/check-storyline-machine--all--2.yaml
   04-storyline.yaml:
-    state: checked
-    commit: a917cfe
-    rounds: 1
+    state: draft
+    commit: c5dbdfa
+    rounds: 2
     checks:
-    - checks/check-storyline-machine--all--1.yaml
+    - checks/check-storyline-machine--all--2.yaml
+    - checks/inspect-storyline--all--1.yaml
 slides: {}
 wording:
 - target: 00-brief.md

@@ -1,0 +1,1802 @@
+# checks/check-chapters-machine--all--4.yaml
+task: check-chapters-machine
+target:
+- 03-chapters.yaml
+- promises.yaml
+commit: c5dbdfa
+round: 4
+results:
+- check: K03-08
+  item: ch2
+  verdict: pass
+  quote: '根拠の限定 20件: 写した 20件、not_copied 0件'
+- check: K03-09
+  item: ch2-1
+  verdict: pass
+  quote: '根拠の限定 11件: 写した 11件、not_copied 0件'
+- check: K03-09
+  item: ch2-2
+  verdict: pass
+  quote: '根拠の限定 11件: 写した 9件、not_copied 2件(語を構成する数、など)'
+- check: K03-08
+  item: ch3
+  verdict: pass
+  quote: '根拠の限定 20件: 写した 20件、not_copied 0件'
+- check: K03-09
+  item: ch3-1
+  verdict: pass
+  quote: '根拠の限定 9件: 写した 9件、not_copied 0件'
+- check: K03-09
+  item: ch3-2
+  verdict: pass
+  quote: '根拠の限定 6件: 写した 6件、not_copied 0件'
+- check: K03-01
+  item: C1
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: K03-01
+  item: C2
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: K03-01
+  item: C3
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: K03-01
+  item: C4
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: K03-02
+  item: ch1
+  verdict: pass
+  quote: 'kind: intro、claims: None'
+- check: K03-02
+  item: ch2
+  verdict: pass
+  quote: 'kind: body、claims: [''C1'', ''C2'']'
+- check: K03-02
+  item: ch3
+  verdict: pass
+  quote: 'kind: body、claims: [''C3'', ''C4'']'
+- check: K03-02
+  item: ch4
+  verdict: pass
+  quote: 'kind: closing、claims: None'
+- check: K03-03
+  item: Q1.1.5.2
+  verdict: pass
+  quote: 'to: drop、reason: 三桁ごとのコンマは社員の間で目立つほど違わず、必ず守る決まりに選んでいない'
+- check: K03-03
+  item: Q1.1.5.3
+  verdict: pass
+  quote: 'to: drop、reason: 兆・億・万の書き方は社員の間で目立つほど違わず、必ず守る決まりに選んでいない'
+- check: K03-03
+  item: Q1.1.5.5
+  verdict: pass
+  quote: 'to: drop、reason: 概数の書き方は社員の書き方の違いに挙がっておらず、必ず守る決まりに選んでいない'
+- check: K03-03
+  item: Q1.1.5.8
+  verdict: pass
+  quote: 'to: drop、reason: 「か所」「か月」は社員の間で目立つほど違わず、必ず守る決まりに選んでいない'
+- check: K03-03
+  item: Q1.2.5.1
+  verdict: pass
+  quote: 'to: drop、reason: 括弧の種類は社員の書き方の違いに挙がっておらず、必ず守る決まりに選んでいない'
+- check: K03-03
+  item: Q1.2.5.4
+  verdict: pass
+  quote: 'to: drop、reason: 【】の使い方の違いは社員の間であまり見ず、必ず守る決まりに選んでいない'
+- check: K03-03
+  item: Q1.2.5.5
+  verdict: pass
+  quote: 'to: drop、reason: ほかの括弧の類は社員の間であまり見ず、必ず守る決まりに選んでいない'
+- check: K03-03
+  item: Q1.1.6
+  verdict: pass
+  quote: 'to: drop、reason: 節の要点にはしない。社員の書き方がそろっていないことは、主張の根拠の事実として、決まりを示すスライドと例で使う'
+- check: K03-03
+  item: Q1.2.6
+  verdict: pass
+  quote: 'to: drop、reason: 節の要点にはしない。社員の書き方がそろっていないことは、主張の根拠の事実として、決まりを示すスライドと例で使う'
+- check: K03-04
+  item: ch1
+  verdict: pass
+  quote: この回の目標
+- check: K03-04
+  item: ch1-1
+  verdict: pass
+  quote: 'title: 受講後にできる書き方、point_from: chapter'
+- check: K03-04
+  item: ch2
+  verdict: pass
+  quote: 数字の書き方
+- check: K03-04
+  item: ch2-1
+  verdict: pass
+  quote: 'title: 全角と半角、point: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする'
+- check: K03-04
+  item: ch2-2
+  verdict: pass
+  quote: 'title: 横書きの数字と数え方、point: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く'
+- check: K03-04
+  item: ch3
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: K03-04
+  item: ch3-1
+  verdict: pass
+  quote: 'title: 括弧の中で終わる文、point: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ'
+- check: K03-04
+  item: ch3-2
+  verdict: pass
+  quote: 'title: 文末の注釈、point: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ'
+- check: K03-04
+  item: ch4
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: K03-04
+  item: ch4-1
+  verdict: pass
+  quote: 'title: 迷ったときに見る一覧、point_from: chapter'
+- check: K03-05
+  item: ch2-1
+  verdict: pass
+  quote: 'from: [''Q1.1.5.4'']'
+- check: K03-05
+  item: ch2-2
+  verdict: pass
+  quote: 'from: [''Q1.1.5.1'', ''Q1.1.5.6'']'
+- check: K03-05
+  item: ch3-1
+  verdict: pass
+  quote: 'from: [''Q1.2.5.2'']'
+- check: K03-05
+  item: ch3-2
+  verdict: pass
+  quote: 'from: [''Q1.2.5.3'']'
+- check: K03-06
+  item: ch1
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: K03-06
+  item: ch2
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: K03-06
+  item: ch2-1
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: K03-06
+  item: ch2-2
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: K03-06
+  item: ch3
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: K03-06
+  item: ch3-1
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: K03-06
+  item: ch3-2
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: K03-06
+  item: ch4
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: K03-12
+  item: C1 objections[0]
+  verdict: pass
+  quote: 「公用文作成の考え方」は全角と半角のどちらを使うかに特に定めはないとしており、必ず守る決まりとは言えない。混ざると読み取りにくくなる場合があるとするだけで、社員の文書で読み違いが起きたかも確かめていない
+- check: K03-12
+  item: C1 objections[1]
+  verdict: pass
+  quote: answer が挙げる4つのうち3つ(全角と半角をそろえる決まり、「一つ」などを漢数字で書く決まり、括弧の中の句点の決まり)は、「公用文作成の考え方」がほかの書き方を認める言い添えを付けた決まりである。問いごとの答えも、言い添えのない決ま…
+- check: K03-12
+  item: C2 objections[0]
+  verdict: pass
+  quote: 広報等では「１つ」のように算用数字で数えることがあり、横書きの算用数字の決まりにも、守らないと読み違いが起きるという理由が書かれていない。必ず守る決まりとは言えない
+- check: K03-12
+  item: C2 objections[1]
+  verdict: pass
+  quote: 誤読されない書き方に努めるという記述は、国民に対して一定の影響力を発揮する告示・通知等についてのもので、社員の通知や報告は対象外である
+- check: K03-12
+  item: C3 objections[0]
+  verdict: pass
+  quote: 一般の社会生活では括弧内の句点を省略することが多く、解説・広報等でも省略することがあるとされている。必ず守る決まりとは言えない
+- check: K03-12
+  item: C3 objections[1]
+  verdict: pass
+  quote: 原則に従う必要があるとされるのは法令や告示・通知等で、社員の通知や報告はむしろ、読み手によっては原則と異なる表記を用いる方が効果的な場合がある側に当たりうる
+- check: K03-12
+  item: C4 objections[0]
+  verdict: pass
+  quote: 文末の括弧と句点の順の決まりには、守らないと読み違いが起きるという理由が書かれておらず、誤読されない書き方に努めるという記述も告示・通知等についてのものである
+- check: K03-10
+  verdict: pass
+  quote: 対象がない
+- check: K03-13
+  verdict: pass
+  quote: 枚数の合計 10、ブリーフの枚数の目安 10
+- check: K03-14
+  item: ch1
+  verdict: pass
+  quote: 結論と到達目標を先に示すだけなので、1枚にする
+- check: K03-14
+  item: ch2
+  verdict: pass
+  quote: 社員の書き方が最もそろっていない領域なので、決まりごとに説明と例の2枚ずつ充てる
+- check: K03-14
+  item: ch3
+  verdict: pass
+  quote: 括弧の中で終わる文の句点を打つかどうかと、文末の注釈の句点の位置が社員の間で違うので、決まりごとに説明と例の2枚ずつ充てる
+- check: K03-14
+  item: ch4
+  verdict: pass
+  quote: 依頼者が最後に一覧を1枚と指定したため、1枚にする
+- check: K03-16
+  item: order.conclusion
+  verdict: pass
+  quote: '立場: 中立、order.conclusion: first'
+- check: KX-24
+  item: PM-01
+  verdict: pass
+  quote: 期限は工程4。この工程(3)では見ない
+- check: KX-24
+  item: PM-02
+  verdict: pass
+  quote: 期限は工程4。この工程(3)では見ない
+- check: KX-24
+  item: PM-03
+  verdict: pass
+  quote: 期限は工程4。この工程(3)では見ない
+- check: KX-24
+  item: PM-04
+  verdict: pass
+  quote: 期限は工程5。この工程(3)では見ない
+- check: KX-24
+  item: PM-05
+  verdict: pass
+  quote: 期限は工程5。この工程(3)では見ない
+- check: KX-24
+  item: PM-06
+  verdict: pass
+  quote: 期限は工程4。この工程(3)では見ない
+- check: KX-24
+  item: PM-07
+  verdict: pass
+  quote: 期限は工程4。この工程(3)では見ない
+- check: KX-24
+  item: PM-08
+  verdict: pass
+  quote: 期限は工程4。この工程(3)では見ない
+- check: KX-24
+  item: PM-09
+  verdict: pass
+  quote: 期限は工程4。この工程(3)では見ない
+- check: KX-24
+  item: PM-10
+  verdict: pass
+  quote: 期限は工程4。この工程(3)では見ない
+- check: KX-24
+  item: PM-11
+  verdict: pass
+  quote: 期限は工程5。この工程(3)では見ない
+- check: KX-24
+  item: PM-12
+  verdict: pass
+  quote: 期限は工程4。この工程(3)では見ない
+- check: KX-24
+  item: PM-13
+  verdict: pass
+  quote: 期限は工程4。この工程(3)では見ない
+- check: KX-25
+  item: PM-01
+  verdict: pass
+  quote: 'said: 最後に迷ったときに見る一覧を1枚ください、from: [''requests/A0-1.md'']'
+- check: KX-25
+  item: PM-02
+  verdict: pass
+  quote: 'said: 少数の決まりにしてもらえるなら、最後の一覧にもそのまま使えるので助かります、from: [''requests/A0-2.md'']'
+- check: KX-25
+  item: PM-03
+  verdict: pass
+  quote: 'said: 決まりごとに、よくない書き方と直した書き方を1組ずつでお願いします、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-04
+  verdict: pass
+  quote: 'said: 決まりそのものは「公用文作成の考え方」から取ってください。出典のない決まりや数…、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-05
+  verdict: pass
+  quote: 'said: 止めた後は、この4つを「原典は理由を書いていない」と分かる形で扱う、from: [''requests/Q1-4.md'', ''requests/A1-4.md'']'
+- check: KX-25
+  item: PM-06
+  verdict: pass
+  quote: 'said: 「公用文作成の考え方」に書いてあるなら載せてください、from: [''requests/Q2-1.md'', ''requests/A2-1.md'']'
+- check: KX-25
+  item: PM-07
+  verdict: pass
+  quote: 'said: 資料ではこの範囲をそのまま示します、from: [''requests/Q2-1.md'', ''requests/A2-1.md'']'
+- check: KX-25
+  item: PM-08
+  verdict: pass
+  quote: 'said: 次の2点は要約の文に入れず、それぞれの決まりを示すスライドで示します、from: [''requests/Q2-3.md'']'
+- check: KX-25
+  item: PM-09
+  verdict: pass
+  quote: 'said: 80字に収まらないなら、要約は今の短い言い方のままで、決まりのスライドと一覧も…、from: [''requests/A2-3.md'']'
+- check: KX-25
+  item: PM-10
+  verdict: pass
+  quote: 'said: 要約は短いままでいいので、決まりのスライドと一覧はどちらか一つの言い方にそろえ…、from: [''requests/A2-4.md'']'
+- check: KX-25
+  item: PM-11
+  verdict: pass
+  quote: 'said: 資料でも、当てはめは「公用文作成の考え方」の言葉ではないと分かる形にします、from: [''requests/Q2-4.md'', ''requests/A2-4.md'']'
+- check: KX-25
+  item: PM-12
+  verdict: pass
+  quote: 'said: 言い添えと範囲は本編の決まりのスライドで見えるので、「なぜこの4つを選んだのか…、from: [''requests/Q2-4.md'', ''requests/Q3-1.md'', ''requests/A3-1.md'']'
+- check: KX-25
+  item: PM-13
+  verdict: pass
+  quote: 'said: 同じ決まりなら、章立て、スライド、一覧、付録で一つの言い方にそろえてください、from: [''requests/A3-1.md'']'
+- check: KX-26
+  item: PM-01
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-26
+  item: PM-02
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-26
+  item: PM-03
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 例の文は架空の文で、決まりごとに中身が違う。共通の語で確かめられない。決まりの…'
+- check: KX-26
+  item: PM-04
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 資料全体にかかる約束で、語で確かめられない。決まりと数字の1つ1つに出典の事実…'
+- check: KX-26
+  item: PM-05
+  verdict: pass
+  quote: 期限は工程5。この工程では見ない
+- check: KX-26
+  item: PM-06
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-26
+  item: PM-07
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-26
+  item: PM-08
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-26
+  item: PM-09
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-26
+  item: PM-10
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-26
+  item: PM-11
+  verdict: pass
+  quote: 期限は工程5。この工程では見ない
+- check: KX-26
+  item: PM-12
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-26
+  item: PM-13
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-27
+  item: PM-01
+  verdict: pass
+  quote: 'position: last、fulfilled_by: [''ch4-s1'']'
+- check: KX-02
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-04
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-02
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-04
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-02
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-04
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-02
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-04
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-02
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-04
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-02
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-04
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-02
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-04
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-02
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-04
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-02
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-04
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-02
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-04
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-02
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-04
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-02
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-04
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-02
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-04
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-02
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-04
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-02
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-04
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-02
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-04
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-02
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-04
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-02
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-04
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-01
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-01
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-01
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-01
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-01
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-01
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-01
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-01
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-11
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-11
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-11
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-11
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-11
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-11
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-11
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-11
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-11
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-11
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-11
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-11
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-11
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-11
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-11
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-11
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-11
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-11
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-13
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-14
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-13
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-13
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-14
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-13
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-14
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-13
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-14
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-13
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-14
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-13
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-14
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-13
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-14
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-13
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-14
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-13
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-15
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-16
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-15
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-16
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-15
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-16
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-15
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-16
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-15
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-16
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-15
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-16
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-15
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-16
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-15
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-16
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-15
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-16
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-15
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-16
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-15
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-16
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-15
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-16
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-15
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-16
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-15
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-16
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-15
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-16
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-15
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-16
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-15
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-16
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-15
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-16
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-17
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-18
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-19
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-17
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-18
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-19
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-17
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-18
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-19
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-17
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-18
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-19
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-17
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-18
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-19
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-17
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-18
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-19
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-17
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-18
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-19
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-17
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-18
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-19
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-17
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-18
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-19
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-17
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-18
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-19
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-17
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-18
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-19
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-17
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-18
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-19
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-17
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-18
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-19
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-17
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-18
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-19
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-17
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-18
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-19
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-17
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-18
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-19
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-17
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-18
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-19
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-17
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-18
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-19
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-23
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-23
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-23
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-23
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-23
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-23
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-23
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-23
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-23
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-23
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-23
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-23
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-23
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-23
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-23
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-23
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-23
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-23
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-03
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-05
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-06
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-07
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-08
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-12
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-20
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-21
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-22
+  item: ch1 title
+  verdict: pass
+  quote: この回の目標
+- check: KX-03
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-05
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-06
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-07
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-08
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-12
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-20
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-21
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-22
+  item: ch1 point
+  verdict: pass
+  quote: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける
+- check: KX-03
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-05
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-06
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-07
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-08
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-12
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-20
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-21
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-22
+  item: ch1-1 title
+  verdict: pass
+  quote: 受講後にできる書き方
+- check: KX-03
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-05
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-06
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-07
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-08
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-12
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-20
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-21
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-22
+  item: ch2 title
+  verdict: pass
+  quote: 数字の書き方
+- check: KX-03
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-05
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-06
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-07
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-08
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-12
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-20
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-21
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-22
+  item: ch2 point
+  verdict: pass
+  quote: 数字は、全角と半角を文書内でそろえ、横書きでは算用数字で書き、「一つ」などの数え方は漢数字にする
+- check: KX-03
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-05
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-06
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-07
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-08
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-12
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-20
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-21
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-22
+  item: ch2-1 title
+  verdict: pass
+  quote: 全角と半角
+- check: KX-03
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-05
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-06
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-07
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-08
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-12
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-20
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-21
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-22
+  item: ch2-1 point
+  verdict: pass
+  quote: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする
+- check: KX-03
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-05
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-06
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-07
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-08
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-12
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-20
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-21
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-22
+  item: ch2-2 title
+  verdict: pass
+  quote: 横書きの数字と数え方
+- check: KX-03
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-05
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-06
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-07
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-08
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-12
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-20
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-21
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-22
+  item: ch2-2 point
+  verdict: pass
+  quote: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く
+- check: KX-03
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-05
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-06
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-07
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-08
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-12
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-20
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-21
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-22
+  item: ch3 title
+  verdict: pass
+  quote: 括弧と句点の書き方
+- check: KX-03
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-05
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-06
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-07
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-08
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-12
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-20
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-21
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-22
+  item: ch3 point
+  verdict: pass
+  quote: 句点は、括弧の中で終わる文では閉じ括弧の前、文末の括弧が部分的な注釈ならその後、文章全体の注釈なら前に打つ
+- check: KX-03
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-05
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-06
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-07
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-08
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-12
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-20
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-21
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-22
+  item: ch3-1 title
+  verdict: pass
+  quote: 括弧の中で終わる文
+- check: KX-03
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-05
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-06
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-07
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-08
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-12
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-20
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-21
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-22
+  item: ch3-1 point
+  verdict: pass
+  quote: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ
+- check: KX-03
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-05
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-06
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-07
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-08
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-12
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-20
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-21
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-22
+  item: ch3-2 title
+  verdict: pass
+  quote: 文末の注釈
+- check: KX-03
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-05
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-06
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-07
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-08
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-12
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-20
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-21
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-22
+  item: ch3-2 point
+  verdict: pass
+  quote: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: KX-03
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-05
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-06
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-07
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-08
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-12
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-20
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-21
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-22
+  item: ch4 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-03
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-05
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-06
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-07
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-08
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-12
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-20
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-21
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-22
+  item: ch4 point
+  verdict: pass
+  quote: 社員は、通知や報告を書くとき、括弧の中で終わる文や部分的な注釈と文章全体の注釈の句点、数字に迷えば一覧の決まりで確かめる
+- check: KX-03
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-05
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-06
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-07
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-08
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-12
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-20
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-21
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: KX-22
+  item: ch4-1 title
+  verdict: pass
+  quote: 迷ったときに見る一覧
