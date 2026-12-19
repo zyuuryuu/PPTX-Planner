@@ -1,0 +1,98 @@
+- id: ch3-s1
+  status: done
+  title: 括弧の中で終わる文の例
+  point: null
+  role: example
+  qualifiers: []
+  not_copied:
+    - {qualifier: 括弧の中で文が終わる場合, reason: F028 の限定。例の括弧の中は文として終わっており、例の範囲を狭めない}
+    - {qualifier: 社員の通知や報告では, reason: F044 の限定。説明の「社員の通知や報告に」で述べている}
+    - {qualifier: 括弧の中で文が終わるとき, reason: F044 の限定。例の括弧の中は文として終わっており、例の範囲を狭めない}
+    - {qualifier: よく見る, reason: F044 の限定。違いの多さを述べる語で、例は多さを述べないので関わらない}
+  provenance: cited
+  body:
+    type: before-after
+    data:
+      before:
+        label: よくない書き方（架空の例）
+        text: 会場は本館です。（駐車場はありません）
+      after:
+        label: 直した書き方（架空の例）
+        text: 会場は本館です。（駐車場はありません。）
+    highlight: after
+  text: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+  sources: [F028, F044]
+  verbatim:
+    - {path: body.data.before.text, kind: example}
+    - {path: body.data.after.text, kind: example}
+  notes: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+
+- id: ch3-s2
+  status: done
+  title: 括弧の中で終わる文の決まり
+  point_from: section
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: statement
+  text: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+  sources: [F028, F029, F032, F037]
+  notes: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+
+- id: ch3-s3
+  status: done
+  title: 文末の注釈の例
+  point: null
+  role: example
+  not_copied:
+    - {qualifier: 文末に括弧がある場合, reason: F030 の限定。例の括弧は文末にあり、例の範囲を狭めない}
+    - {qualifier: 部分的な注釈であれば, reason: F030 の限定。説明の「部分的な注釈なので」で述べている}
+    - {qualifier: 二つ以上の文、又は、文章全体の注釈であれば, reason: F031 の限定。例は部分的な注釈だけを見せ、文章全体の注釈は ch3-s4 で示すので関わらない}
+    - {qualifier: 社員の通知や報告では, reason: F045 の限定。例は架空の文で、社員の文書の様子を述べない}
+    - {qualifier: 文の終わりで, reason: F045 の限定。例の括弧は文の終わりにあり、例の範囲を狭めない}
+  provenance: cited
+  body:
+    type: before-after
+    data:
+      before:
+        label: よくない書き方（架空の例）
+        text: 締切は金曜日です。（祝日の場合は木曜日）
+      after:
+        label: 直した書き方（架空の例）
+        text: 締切は金曜日です（祝日の場合は木曜日）。
+    highlight: after
+  text: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+  sources: [F030, F031, F045]
+  verbatim:
+    - {path: body.data.before.text, kind: example}
+    - {path: body.data.after.text, kind: example}
+  notes: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+
+- id: ch3-s4
+  status: done
+  title: 文末の注釈の決まり
+  point_from: section
+  not_copied:
+    - {qualifier: 文末に括弧がある場合, reason: F030 の限定。節の要点の「文末の括弧が」で述べている}
+    - {qualifier: 部分的な注釈であれば, reason: F030 の限定。節の要点の「部分的な注釈なら」で述べている}
+    - {qualifier: 二つ以上の文、又は、文章全体の注釈であれば, reason: F031 の限定。節の要点の「文章全体の注釈なら」で述べ、節の限定にも文字列のまま載る}
+    - {qualifier: 国民に対して一定の影響力を発揮する告示・通知等は, reason: F050 の限定。決まりの理由の側の事実で、句点の位置の範囲を限らない。節の限定に文字列のまま載る}
+    - {qualifier: 法令と同様に, reason: F050 の限定。告示・通知等の書き方を法令に並べる語で、句点の位置の範囲に関わらない。節の限定に文字列のまま載る}
+    - {qualifier: 努める, reason: F050 の限定。告示・通知等で表記の揺れを防ぐ努力を述べる語で、句点の位置の範囲に関わらない。節の限定に文字列のまま載る}
+  provenance: cited
+  body:
+    type: tree
+    data:
+      root: 文末の括弧
+      children:
+        - name: 部分的な注釈
+          children: [締切は金曜日です（必着）。]
+        - name: 文章全体の注釈
+          children: [会場を変えます。時間は同じです。（詳細は別紙）]
+    highlight: 文末の括弧
+  text: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+  sources: [F030, F031, F050]
+  verbatim:
+    - {path: "body.data.children[*].children[*]", kind: example}
+  notes: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
