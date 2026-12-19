@@ -1,14 +1,15 @@
 # 語彙表(資料の表現規約の一部)。工程2で、要約の文、answer、主張、理由の文から語を抜き出して登録した(decisions.md D014)。
 # 抜き出しの道具(作業 extract-terms)はまだないため、形態素解析(tools/textlint/tokenize.js)で名詞と動詞を全て抜き出した。一覧は work/terms-extracted-2.txt。
-# 対象を指す語は terms に、一般の語は allowed に入れた。対象を指す語の一覧は、依頼者の確認を求めている(requests/Q2-3.md)。
-# banned は、依頼者がすでに使わないと言った語だけを入れた。同じ対象を指しうる別の語の候補は、依頼者の確認の後に入れる。
+# 対象を指す語は terms に、一般の語は allowed に入れた。対象を指す語の一覧は、依頼者が確認した(requests/Q2-3.md、A2-3.md。decisions.md D015)。
+# A2-3 の直し2点(社員の意味に使わない語を使わない、書名や文書名に社内の文書の題名を入れる)を反映した。
+# banned は、依頼者が使わないと言った語を入れた(A2-3 の3で、受講者、カンマ、社内ルール、社内規定を足した)。
 terms:
   - id: T-shain
     term: 社員
     kind: noun
-    definition: 通知や報告を書く立場にある、この会社に勤める人。研修では先月の受講者を指す
+    definition: 通知や報告を書く立場にある、この会社に勤める人。研修では、先月の研修に出た社員を指す
     not: []
-    note: 依頼者の指定で、資料の全体でこの語にそろえる(約束 PM-01)
+    note: 依頼者の指定で、資料の全体でこの語にそろえる(約束 PM-01)。「受講者」と書かない(約束 PM-29)
     defined_in: null
     no_definition: ブリーフの「主な読み手」で、読み手自身を指す語として依頼者が決めた。読み手には説明が要らない
   - id: T-tsuchi
@@ -58,7 +59,7 @@ terms:
     excludes: [T-shanai-kimari]
     members: [T-comma]
     not: [T-shanai-kimari]
-    note: 社内の決まりと見分けられるように示す(約束 PM-19)
+    note: 社内の決まりと見分けられるように示す(約束 PM-19)。呼び名は依頼者が確認した(A2-3)
     defined_in: null
     no_definition: null
   - id: T-shanai-kimari
@@ -67,7 +68,7 @@ terms:
     definition: 数字と括弧の書き方のうち、「考え方」が一つに決めていない点について、依頼者が社内でそろえると決めたもの
     members: [T-mittsu, T-youbi, T-haba, T-shomei]
     not: [T-kangaekata-kimari]
-    note: 「考え方」の決まりのように見せない(約束 PM-19)
+    note: 「考え方」の決まりのように見せない(約束 PM-19)。呼び名は依頼者が確認した(A2-3)。「社内ルール」「社内規定」と書かない(約束 PM-29)
     defined_in: null
     no_definition: null
   - id: T-zenkaku
@@ -123,7 +124,7 @@ terms:
     kind: noun
     definition: 「10時～12時」のように、始めと終わりを「～」でつないで示す時刻や日付の範囲
     not: []
-    note: 依頼者とのやり取り(Q2-2、A2-2)で使った語。スライドで定義が要るかは工程4で決める
+    note: 依頼者とのやり取り(Q2-2、A2-2)で使った語。依頼者が「範囲」に替えずこのままでよいとした(A2-3)。スライドで定義が要るかは工程4で決める
     defined_in: null
     no_definition: null
   - id: T-comma
@@ -131,15 +132,15 @@ terms:
     kind: noun
     definition: 4桁以上の数を3桁ごとに区切る「,」の符号
     not: []
-    note: 決まりの言い方は、スライドの全体で一つにそろえる(約束 PM-28)
+    note: 決まりの言い方は、スライドの全体で一つにそろえる(約束 PM-28)。「カンマ」と書かない(約束 PM-29)
     defined_in: null
     no_definition: null
   - id: T-shomei
     term: 書名や文書名
     kind: noun
-    definition: 本や、公的な機関が出した文書の題名
+    definition: 本や、公的な機関が出した文書や、社内の文書の題名
     not: []
-    note: 依頼者の指定で、「資料名」と書かない(約束 PM-27)
+    note: 依頼者の指定で、「資料名」と書かない(約束 PM-27)。社内の文書の題名も含める(依頼者の A2-3、約束 PM-30)
     defined_in: null
     no_definition: null
 banned:
@@ -149,6 +150,18 @@ banned:
   - term: 資料名
     reason: 審議会の配布資料と紛らわしいと依頼者が指摘し、「書名や文書名」と書くと決めた(requests/A2-2.md、約束 PM-27)
     use: [T-shomei]
+  - term: 受講者
+    reason: 依頼者が、「社員」にそろえ使わない言葉にすると決めた(requests/A2-3.md の3、約束 PM-29)
+    use: [T-shain]
+  - term: カンマ
+    reason: 依頼者が、「コンマ」にそろえ使わない言葉にすると決めた(requests/A2-3.md の3、約束 PM-29)
+    use: [T-comma]
+  - term: 社内ルール
+    reason: 依頼者が、「社内の決まり」にそろえ使わない言葉にすると決めた(requests/A2-3.md の3、約束 PM-29)
+    use: [T-shanai-kimari]
+  - term: 社内規定
+    reason: 依頼者が、「社内の決まり」にそろえ使わない言葉にすると決めた(requests/A2-3.md の3、約束 PM-29)
+    use: [T-shanai-kimari]
   - term: 質疑
     reason: 依頼者が「質問の時間」でそろえると決めた(requests/A0-4.md、約束 PM-09)
   - term: 習得
