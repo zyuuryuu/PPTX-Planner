@@ -668,6 +668,26 @@ def test_carry_over(t):
     code, out, entry = state()
     t.expect(code == 1 and entry.get("state") == "draft" and "K07-02/ch1-s1" in out,
              "機械の記録の行は、字句の直しの届け出があっても引き継がない。回し直す", f"{entry} {out.strip()[-300:]}")
+
+    def wordings():
+        return yaml.safe_load((deck / "status.yaml").read_text(encoding="utf-8")).get("wording") or []
+
+    n = len(wordings())
+    for name, old in (("07-slides/ch1.yaml", "入電"), ("04-storyline.yaml", "着信")):
+        text = (deck / name).read_text(encoding="utf-8")
+        (deck / name).write_text(text.replace(old, "受電"), encoding="utf-8")
+    text = (deck / "05-proof.yaml").read_text(encoding="utf-8")
+    (deck / "05-proof.yaml").write_text(text.replace("着信", "受電").replace("応答率", "応答の率", 1), encoding="utf-8")
+    c5 = commit("5")
+    code, out, _ = tool("status.py", "record-wording", deck, "07-slides/ch1.yaml", "04-storyline.yaml", "05-proof.yaml",
+                        "--base", c4, "--replace", "入電=受電", "--replace", "着信=受電")
+    t.expect(code == 1 and "05-proof.yaml: " in out and "置き換え以外の変更がある" in out and len(wordings()) == n,
+             "複数の成果物の届け出で、1つでも置き換えで説明できなければ、どれも記録しない", out.strip()[-300:])
+    code, out, _ = tool("status.py", "record-wording", deck, "07-slides/ch1.yaml", "04-storyline.yaml",
+                        "--base", c4, "--replace", "入電=受電", "--replace", "着信=受電")
+    got = {w["target"]: [p["old"] for p in w["replace"]] for w in wordings()[n:]}
+    t.expect(code == 0 and got == {"07-slides/ch1.yaml": ["入電"], "04-storyline.yaml": ["着信"]},
+             "複数の成果物を1回で届け出られる。成果物ごとに、直す前の版にある語の置き換えだけを記録する", f"{out.strip()[-300:]} {got}")
     shutil.rmtree(repo)
 
 
