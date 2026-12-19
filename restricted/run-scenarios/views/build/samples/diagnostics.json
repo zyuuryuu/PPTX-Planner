@@ -1,0 +1,179 @@
+{
+ "tool": "tools/render.py",
+ "level": "samples",
+ "inputs_hash": "9b30f3a03eca3fbe65413cfc89b98fcc0393ef2d",
+ "count": 4,
+ "measures": [
+  "text-contrast",
+  "adjacent-contrast",
+  "hue-count"
+ ],
+ "patterns": [
+  "annotated-image-steps",
+  "architecture-diagram",
+  "bar-chart",
+  "before-after",
+  "cause-chain",
+  "er-diagram",
+  "flowchart",
+  "pie-chart",
+  "plain-list",
+  "statement",
+  "step-flow",
+  "table",
+  "tree"
+ ],
+ "pdf": null,
+ "summary": {
+  "error": 0,
+  "warning": 1,
+  "info": 0
+ },
+ "slides": [
+  {
+   "id": "ch1-s2",
+   "no": 1,
+   "kind": "見本",
+   "chapter": "ch1",
+   "mode": "spec",
+   "spec": "06-samples/cause-chain.yaml",
+   "type": "cause-chain",
+   "file": "slides/01-ch1-s2",
+   "title": [
+    "社内の決まりを置く理由"
+   ],
+   "point": [
+    "社内の決まりを置くのは、「考え方」が一つに決めていない点で、社員の書き方が分かれているためである"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [
+    "chain[0]"
+   ],
+   "notes": "社員の書き方の様子は、研修の担当者が通知や報告を直してきた中での印象で、数えた結果ではない",
+   "inputs_hash": "9b30f3a03eca3fbe65413cfc89b98fcc0393ef2d",
+   "diagnostics": [
+    {
+     "slide": "ch1-s2",
+     "kind": "footnote-lines",
+     "severity": "warning",
+     "target": "footnote",
+     "message": "脚注が 3 行になった(目安は2行まで)"
+    }
+   ],
+   "wraps": [
+    {
+     "target": "chain[0]",
+     "lines": [
+      "「考え方」が一つに",
+      "決めていない点がある",
+      "(全角と半角、「三つ」、",
+      "日付や時刻や幅、曜日や",
+      "書名や文書名の括弧)"
+     ]
+    },
+    {
+     "target": "chain[1]",
+     "lines": [
+      "社員の書き方が分かれて",
+      "いる(研修の担当者の印象)"
+     ]
+    },
+    {
+     "target": "chain[2]",
+     "lines": [
+      "社内の決まりを置いて、",
+      "一つの書き方にそろえる"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch2-s3",
+   "no": 2,
+   "kind": "見本",
+   "chapter": "ch2",
+   "mode": "spec",
+   "spec": "06-samples/plain-list.yaml",
+   "type": "plain-list",
+   "file": "slides/02-ch2-s3",
+   "title": [
+    "全角と半角、「三つ」のような数え方"
+   ],
+   "point": [
+    "社内の決まりとして、数字はすべて半角で書き、「三つ」のような数え方は漢数字で書く"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [
+    "title"
+   ],
+   "notes": "",
+   "inputs_hash": "9b30f3a03eca3fbe65413cfc89b98fcc0393ef2d",
+   "diagnostics": [],
+   "wraps": []
+  },
+  {
+   "id": "ch3-s2",
+   "no": 3,
+   "kind": "見本",
+   "chapter": "ch3",
+   "mode": "spec",
+   "spec": "06-samples/statement.yaml",
+   "type": "statement",
+   "file": "slides/03-ch3-s2",
+   "title": [
+    "曜日の括弧"
+   ],
+   "point": [
+    "社内の決まりとして、曜日は（）に入れて日付に添える"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [
+    "point"
+   ],
+   "notes": "",
+   "inputs_hash": "9b30f3a03eca3fbe65413cfc89b98fcc0393ef2d",
+   "diagnostics": [],
+   "wraps": []
+  },
+  {
+   "id": "ch1-s1",
+   "no": 4,
+   "kind": "見本",
+   "chapter": "ch1",
+   "mode": "spec",
+   "spec": "06-samples/tree.yaml",
+   "type": "tree",
+   "file": "slides/04-ch1-s1",
+   "title": [
+    "今日の到達目標"
+   ],
+   "point": [
+    "通知や報告の数字と括弧を「考え方」の決まりに沿い、「考え方」が一つに決めていない一部の点は社内の決まりに沿って書ける"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [
+    "社内の決まりに沿う点"
+   ],
+   "notes": "社内の決まりを置いた五つの点は、「考え方」が一つに決めていない点の一部である。そのほかの点は「考え方」の決まりに沿って書く",
+   "inputs_hash": "9b30f3a03eca3fbe65413cfc89b98fcc0393ef2d",
+   "diagnostics": [],
+   "wraps": []
+  }
+ ]
+}
