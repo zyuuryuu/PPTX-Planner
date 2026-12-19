@@ -2441,7 +2441,7 @@ def answer_target(t):
 
 
 @check("K06-12", needs=[SAMPLES],
-       partial="関係の読み取りは検査セッションが行う(read-relations-from-sample)。機械は、答えの relations と型の implies の集合の差を取る。答えがまだない間は、工程全体(--stage)の実行では判定しない")
+       partial="関係の読み取りは検査セッションが行う(read-relations-from-sample)。機械は、答えの relations と型の implies の集合の差を取る。見本が強調する要素(body.highlight)を持つときは、読み取りの emphasized を差に数えない(強調はスライド仕様の指定で付くもので、型の含意ではない)。答えがまだない間は、工程全体(--stage)の実行では判定しない")
 def k06_12(d, r):
     R = r.of("K06-12", READ_RELATIONS)
     answers = answers_of(d, READ_RELATIONS)
@@ -2468,7 +2468,9 @@ def k06_12(d, r):
             R.ng(sid, f"pattern: {ptype}、relations: {a.get('relations')}", why)
             continue
         implies = as_list(pdef.get("implies"))
-        only_read, only_def = sorted(set(read) - set(implies)), sorted(set(implies) - set(read))
+        from_highlight = {"emphasized"} if count_highlight(spec.get("body") or {}) else set()
+        only_read = sorted(set(read) - set(implies) - from_highlight)
+        only_def = sorted(set(implies) - set(read))
         why = "。".join(([f"読み取りにだけある関係: {'、'.join(only_read)}"] if only_read else []) +
                        ([f"implies にだけある関係: {'、'.join(only_def)}"] if only_def else []))
         R.judge(not why, f"{sid}:{ptype}", f"implies: {implies}、読み取り: {read}", why)

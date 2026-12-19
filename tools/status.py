@@ -378,10 +378,13 @@ def record_check(root, only=None, strict=False):
     return lines
 
 
-def record_wording(root, target, base, replace):
+def record_wording(root, targets, base, replace):
     """字句の直しを届け出る。base の版の文面に置き換えを当てると、今の版(HEAD)の文面と一致するときだけ記録する。
-    docs/rework.md の「字句だけの直し」。"""
+    docs/rework.md の「字句だけの直し」。成果物はいくつでも指定できる。成果物ごとに、直す前の版にある語の置き換えだけを当てる。
+    どれか1つでも通らなければ、どれも記録しない。"""
     root = Path(root)
+    if isinstance(targets, str):
+        targets = [targets]
     pairs = []
     for item in replace:
         old, sep, new = item.partition("=")
@@ -392,23 +395,40 @@ def record_wording(root, target, base, replace):
     if head is None or head.returncode != 0:
         return ["Gitの版が得られない"], False
     head = head.stdout.strip()
-    if git(root, "status", "--porcelain", "--", target).stdout.strip():
-        return [f"{target}: コミットしていない変更がある。コミットしてから届け出る"], False
-    before, after = old_text(root, None, base, target), old_text(root, None, head, target)
-    if before is None or after is None:
-        return [f"{target}: 版 {base} か {head} の文面が得られない"], False
-    if before == after:
-        return [f"{target}: 版 {base} から変わっていない。届け出は要らない"], False
-    if apply_wording(before, pairs) != after:
-        return [f"{target}: 版 {base} の文面に置き換えを当てても、版 {head} の文面にならない。置き換え以外の変更がある"], False
-    missing = [p["old"] for p in pairs if p["old"] not in before]
-    if missing:
-        return [f"{target}: 版 {base} に「{'」「'.join(missing)}」がない"], False
+    problems, entries, seen = [], [], set()
+    for target in dict.fromkeys(targets):
+        if git(root, "status", "--porcelain", "--", target).stdout.strip():
+            problems.append(f"{target}: コミットしていない変更がある。コミットしてから届け出る")
+            continue
+        before, after = old_text(root, None, base, target), old_text(root, None, head, target)
+        if before is None or after is None:
+            problems.append(f"{target}: 版 {base} か {head} の文面が得られない")
+            continue
+        if before == after:
+            problems.append(f"{target}: 版 {base} から変わっていない。届け出は要らない")
+            continue
+        used = [p for p in pairs if p["old"] in before]
+        seen.update(p["old"] for p in used)
+        if not used:
+            problems.append(f"{target}: 版 {base} に、置き換える前の語がどれもない")
+            continue
+        if apply_wording(before, used) != after:
+            problems.append(f"{target}: 版 {base} の文面に置き換えを当てても、版 {head} の文面にならない。置き換え以外の変更がある")
+            continue
+        entries.append({"target": target, "base": base, "commit": head, "replace": used})
+    missing = [p["old"] for p in pairs if p["old"] not in seen]
+    if missing and not problems:
+        problems.append(f"版 {base} のどの成果物にも「{'」「'.join(missing)}」がない")
+    if problems:
+        return problems + ["どの成果物も記録していない"], False
     status = load_status(root)
-    status["wording"].append({"target": target, "base": base, "commit": head, "replace": pairs})
+    status["wording"].extend(entries)
     save_status(root, status)
-    shown = "、".join(f"{p['old']}→{p['new']}" for p in pairs)
-    return [f"{target}: 字句の直しを記録した(版 {base}→{head}、{shown})。機械の検査は回し直す"], True
+    lines = []
+    for e in entries:
+        shown = "、".join(f"{p['old']}→{p['new']}" for p in e["replace"])
+        lines.append(f"{e['target']}: 字句の直しを記録した(版 {base}→{head}、{shown})")
+    return lines + ["機械の検査は回し直す"], True
 
 
 def record_approval(root, artifacts, by, on):
@@ -726,7 +746,7 @@ def main(argv=None):
     p.add_argument("--strict", action="store_true", help="検査の記録にない検査(実装していない機械の検査を除く)があれば、checked にしない")
     p = sub.add_parser("record-wording", help="字句だけの直しを届け出る。検査セッションの行を、直した後の版に引き継げるようにする")
     p.add_argument("deck")
-    p.add_argument("artifact", help="成果物のファイル名(資料のディレクトリからの相対)")
+    p.add_argument("artifacts", nargs="+", help="成果物のファイル名(資料のディレクトリからの相対)。いくつでも")
     p.add_argument("--base", required=True, help="直す前の版(検査の記録の commit)")
     p.add_argument("--replace", action="append", required=True, metavar="前の語=後の語", help="置き換え。いくつでも")
     p = sub.add_parser("record-approval", help="承認を記録する")
@@ -750,7 +770,7 @@ def main(argv=None):
         print("\n".join(lines) if lines else "検査の記録がない。")
         return 1 if record_check.failed else 0
     if args.command == "record-wording":
-        lines, ok = record_wording(args.deck, args.artifact, args.base, args.replace)
+        lines, ok = record_wording(args.deck, args.artifacts, args.base, args.replace)
         print("\n".join(lines))
         return 0 if ok else 1
     if args.command == "record-approval":
