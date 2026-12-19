@@ -1,5 +1,6 @@
 # 章のスライド仕様(工程7、執筆のセッション)。工程7の指摘の裁定(rule-on-defects-7.md)に合わせて直した。
 # 直す前と後の例文は作った文で、出典のある事実ではない(見本と同じ扱い)。verbatim の example で位置を示す。
+# 工程8の裁定(rule-on-defects-8.md)の直しを入れた。囲みの見出しは、全てのスライドに付け、章構成の節の題の言い方にそろえた(#11、#12)。
 - id: ch3-s1
   status: done
   title: 括弧の重ね方と括弧の中の句点
@@ -21,7 +22,7 @@
   body:
     type: plain-list
     data:
-      title: 社内の決まりを置かない括弧の使い方
+      title: 「考え方」の決まりで使う括弧
       items:
       - text: （）と「」を基本に、そのまま重ねて使う
         sub:
@@ -61,18 +62,21 @@
   body:
     type: plain-list
     data:
+      title: 社内の決まりで使う括弧
       items:
-      - text: 日付に曜日を添える
+      - text: 直す前
         sub:
-        - '直す前: 12月19日 土曜'
-        - '直す前: 12/19土'
-        - '直した後: 12月19日（土）'
-    highlight: items[0].sub[2]
+        - 12月19日 土曜
+        - 12/19土
+      - text: 直した後
+        sub:
+        - 12月19日（土）
+    highlight: items[1]
   sources:
   - F056
   verbatim:
-  - {path: "body.data.items[0].sub[*]", kind: example}
-  notes: 曜日は、日付の後ろに（）に入れて添える。例文は作った文である
+  - {path: "body.data.items[*].sub[*]", kind: example}
+  notes: 直す前の一つ目は、曜日を括弧で囲まず、日付から離して書いている。二つ目は、曜日を括弧で囲まず、日付にそのまま続けている。直した後は、曜日を（）で囲み、日付のすぐ後ろに添える。例文は作った文である
 - id: ch3-s3
   status: done
   title: 書名や文書名の括弧
@@ -91,6 +95,7 @@
   body:
     type: plain-list
     data:
+      title: 社内の決まりで使う括弧
       items:
       - text: 本の書名
         sub:
@@ -110,4 +115,4 @@
   - F059
   verbatim:
   - {path: "body.data.items[*].sub[*]", kind: example}
-  notes: 研修の担当者の見方では、社員が書くのは社内の文書の題名のほうが多い。そのため、社内の文書の題名も「」で書く。例文の題名は作ったものである
+  notes: 研修の担当者は、「」で書く対象に、社内の文書の題名も入れるよう求めた。入れた理由は、研修の担当者の見方では、社員が書くのは社内の文書の題名のほうが多いことである。例文の題名は作ったものである
