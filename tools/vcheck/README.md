@@ -18,6 +18,8 @@
 ```
 python3 tools/vcheck/vcheck.py run <PNG かディレクトリ> [--base <前回の PNG かディレクトリ>] [--html <HTML かディレクトリ か URL>]
         [--expect <あるはずの文字> ...] [--log <記録.jsonl>] [--label <名前>] [--quiet] [--show-text]
+python3 tools/vcheck/vcheck.py run [<撮った画像の置き場>] --url <URL> [--size 1280x720] [--full] [--base <前回の PNG>] [--expect ...]
+python3 tools/vcheck/vcheck.py shot <URL か HTML> --out <PNG> [--size 1280x720] [--full]
 python3 tools/vcheck/vcheck.py dom <URL か HTML> [--mode text|aria] [--size 1280x720]
 python3 tools/vcheck/vcheck.py diff <新しい PNG> <前回の PNG>
 python3 tools/vcheck/vcheck.py ocr <画像> [--box x,y,w,h] [--lang jpn+eng]
@@ -28,6 +30,8 @@ python3 tools/vcheck/vcheck.py selftest
 ```
 
 - ディレクトリを渡すと、同じ名前の PNG と HTML を対にする。`--expect` は、全体のどこかにあるかを確かめる。
+- `--url` は、Web の画面を撮ってから確かめる。撮った画像を対象にし、同じ URL を構造として読む。前回の撮影を `--base` に渡せば、変わった箇所だけを切り出す。
+- 構造の文字には、入力欄の値、選択肢、画像の代わりの文字(alt)も入る。パスワードは伏せる。
 - 結果の印: `unchanged`(前回と同じ)、`ok`(文字を確かめ、見る画像なし)、`look`(「見る」の画像を AI が見る)、`missing-text`(あるはずの文字がない)。終了コードは、`look` か `missing-text` があれば1。
 - `look` の画像だけを AI が開く。「差の中の文字」で判断できれば、画像は開かなくてよい。
 - `--log` の記録に、この方法のトークン数と、全画像を見る場合のトークン数を1行ずつ足す。`report` で集計する。
@@ -57,12 +61,26 @@ Tesseract は、このコンテナに入れただけで、環境の設定(セッ
 
 ## ほかのプロジェクトで使う
 
-このディレクトリは、ほかのファイルに依存しない。`vcheck.py` と `dom.js` の2つを写せば動く。写すときは、版を固定するため、コミットを指定して取る。
+このディレクトリは、ほかのファイルに依存しない。`vcheck.py` と `dom.js` を写せば動く。PPTX-Planner は公開リポジトリなので、認証なしで取れる。
 
 ```
+REF=claude/jolly-hamilton-8253us   # 版を固定するときは、コミットの SHA にする
 mkdir -p tools/vcheck
 for f in vcheck.py dom.js README.md; do
-  curl -fsSL -o tools/vcheck/$f https://raw.githubusercontent.com/zyuuryuu/PPTX-Planner/<コミット>/tools/vcheck/$f
+  curl -fsSL -o tools/vcheck/$f https://raw.githubusercontent.com/zyuuryuu/PPTX-Planner/$REF/tools/vcheck/$f
 done
 python3 tools/vcheck/vcheck.py selftest
 ```
+
+- 自己確認は、使えない段階(Tesseract がない、Playwright がない)を `skip` と出して続ける。
+- Playwright は、そのプロジェクトの `node_modules` にあればそれを使い、なければグローバルに入ったものを使う。
+- Tesseract などのソフトを入れるかは、そのプロジェクトの決まりに従う。
+
+### 場面ごとの使い方
+
+| 場面 | 命令の例 |
+|---|---|
+| Web アプリの画面(UI) | `run --url http://localhost:3000/form --base shots/form.png --expect 送信する` |
+| 描き直したスライドや帳票(HTML あり) | `run build/slides --base prev/slides --html build/slides --quiet` |
+| 証拠のスクリーンショット(構造なし) | `run evidence.png --expect "エラー 0件"`(OCR で探す) |
+| UI の部品の名前と役割 | `dom http://localhost:3000 --mode aria` |
