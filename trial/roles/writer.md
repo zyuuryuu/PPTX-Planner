@@ -27,7 +27,7 @@
 
 ## 終えたら
 
-- `python tools/render.py trial/deck` を実行し、自分の章のスライドが描け、診断が0件であることを確かめる。描いた画像を自分で開いて見る。
+- `python tools/render.py trial/deck` を実行し、自分の章のスライドが描け、診断が0件であることを確かめる。描く前の `build/slides/` を比較の相手に残し、`python3 tools/vcheck/vcheck.py run build/slides --base <前の slides> --html build/slides --quiet` で確かめる。開く画像は、結果が `look` の切り出しだけにする。
 - 自分の章のファイルだけをコミットし、`git pull --rebase origin claude/trial-soc` の後に、`claude/trial-soc` にプッシュする。
 - 依頼元に `mcp__claude-code-remote__send_message` で報告する。状態(完了、一部、停止)、診断の結果、保留にしたスライドと理由、判断に迷った点。
 - 検査の指摘を受けて直すときは、指摘された箇所だけを直す。指摘に同意できない場合は、理由を添えて依頼元に伝える。

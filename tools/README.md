@@ -13,6 +13,7 @@
 | `render.py` | スライド仕様から、型ごとの描画の関数でスライドを描く。自動で作るスライド(目次、章扉、まとめ、出典の一覧)も作る。HTML、PNG、PDF と、描画上の診断を出す。書式と収容量は [patterns-data.md](patterns-data.md) |
 | `build.py` | 確認用の資料(目次と章扉、骨組み、仮置き)をビルドする。描くのは `render.py` である |
 | `render_shot.js` | `render.py` の補助。Playwright の Chromium で診断を取り、PNG を撮り、PDF を作る |
+| `vcheck/` | 目視の確認を、安い方法から順に試す(構造の文字、前回の画像との差、OCR、差の部分の切り出し)。画像を AI に見せるのは最後にする。使い方は [vcheck/README.md](vcheck/README.md) |
 | `overlay.py` | `check.py --overlay` と `render.py --overlay` の補助。入力を限る作業の結果を、資料の一時の写しに重ねる |
 | `checks_table.py` | 検査の台帳(`docs/checks.yaml`)から、文書の合格条件を作る。使い方は [docs/README.md](../docs/README.md) |
 | `tasks_table.py` | 工程表(`docs/tasks.yaml`)を確かめ、作業の一覧を文書に書き出す。使い方は [docs/README.md](../docs/README.md) |

@@ -1925,6 +1925,7 @@ tasks:
   notes:
     - '起こす前に check.py --needed で確かめる。省くと出たら行わない'
     - '画像の型のスライドがある章だけで行う'
+    - '画像は tools/vcheck/vcheck.py の crop で、印の周辺を切り出して見る。全体の画像は、切り出しで判断できないときだけ開く'
   role: inspector
   skill: deck-inspect
   inputs: [build/, 01-sources.yaml, 07-slides/]
@@ -1975,6 +1976,7 @@ tasks:
   notes:
     - '入口の状態は、前の章が未完成の場合だけ渡す'
     - 'K07-42 は重大度が高のエラーがないことを求める。章の受け入れの時点で重大度を決める者は未決定である'
+    - '実物は tools/vcheck/vcheck.py run --html で抜き出した文字で読む。見た目で判断が要るスライドだけ、切り出しの画像を見る'
   role: reader
   skill: deck-read
   inputs: ['00-brief.md#主な読み手', '00-brief.md#読み手が既に知っていること', '00-brief.md#読み手の立場と懸念', build/, '04-chapter-states.yaml#entry']
@@ -2190,6 +2192,7 @@ tasks:
   notes:
     - '期待する結果を読まない。題と要点の一覧は、「題と要点だけ」の場面だけで渡す'
     - '前の章が未完成の場合と、途中の章から読む場合は、その章の入口の状態も渡される(stages/08-integration.md#渡すもの)'
+    - '実物は tools/vcheck/vcheck.py run --html で抜き出した文字で読む。見た目で判断が要るスライドだけ、切り出しの画像を見る'
   role: reader
   skill: deck-read
   inputs: ['00-brief.md#主な読み手', '00-brief.md#読み手が既に知っていること', '00-brief.md#読み手の立場と懸念', build/, '04-scenarios.yaml#-expected', '「題と要点の一覧」']
