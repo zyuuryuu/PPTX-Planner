@@ -111,12 +111,14 @@ artifacts:
     checks:
     - checks/check-patterns-machine--all--4.yaml
   terms.yaml:
-    state: checked
+    state: approved
     commit: b2edc43
     rounds: 6
     checks:
     - checks/check-claims-machine--all--6.yaml
     - checks/check-patterns-machine--all--4.yaml
+    approved_by: user
+    approved_on: '2026-12-19'
 slides: {}
 wording:
 - target: 02-claims.yaml
