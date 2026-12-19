@@ -1,0 +1,155 @@
+# 引き継ぎの検査で、PMの説明(work/answers/handover-check.yaml)を、主張の骨子、章構成、設計の判断の記録と比べた(compare-handover)。
+# K07-01 の判定者はPM。この記録は食い違いと分からない点を挙げるもので、合否は決めない。どちらが正しいかも決めない。
+# あわせて、作業の指示により、約束の一覧(promises.yaml)の約束が果たす先(04-storyline.yaml、05-proof.yaml、03-chapters.yaml)で
+# 依頼者の言葉(said)どおりに果たされているか、約束どうしが食い違わないかを見た。台帳に約束の中身を見る検査セッションのIDがないので、K07-01 の行に書いた。
+task: compare-handover
+target: work/answers/handover-check.yaml
+commit: 4d594e0
+round: 1
+model: claude-opus-5-5
+results:
+  # ---- 結論
+  - check: K07-01
+    item: explanation.conclusion
+    verdict: fail
+    quote: "answer: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける(02-claims.yaml)。C1 の反論への答え「主張は読み違いが起きているとは述べない」。C2、C4 の限定「守らないと読み違いが起きるという理由は書かれていない」"
+    reason: "PMの説明は結論を「読み違いの起きない決まった書き方で書けるようにする研修資料である」とする。主張の骨子の answer と章 ch1 の要点は「必ず守る決まりどおりに書ける」で、決まりを守れば読み違いが起きないとは述べない。4つのうち2つ(C2、C4)は、守らないと読み違いが起きるという理由が「公用文作成の考え方」に書かれていないことを限定に持ち、約束 PM-05 でもそう示すとしている。説明の結論は成果物の結論より強い(ブリーフの目的の言い方に近い)"
+  - check: K07-01
+    item: explanation.conclusion
+    verdict: fail
+    quote: "C2: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く。節 ch2-2 の not_copied「語を構成する数: 項目カのうち、主張が選んだのは数え方の部分だけで、語を構成する数(「一般」「四角」など)の部分は要点の述べる範囲に関わらない」"
+    reason: "PMの説明は「横書きでは算用数字を使い「一つ」「一人」のような数え方だけ漢数字にすること」とする。主張 C2 と節 ch2-2 の要点に「だけ」はない。章構成は、語を構成する数(「一般」「四角」など)も漢数字とする項目カの部分を範囲の外として外しただけで、漢数字にするのが数え方だけだとは述べていない。説明の「だけ」は、成果物が述べない限りを足している"
+  # ---- 章の構成と各章の要点
+  - check: K07-01
+    item: explanation.structure.order
+    verdict: pass
+    quote: "order: {conclusion: first, basis: structure}。D014 の章の並びから演習(依頼者の指定で入れない)と全体像(目標の章で足りる)を外した(03-chapters.yaml の冒頭)"
+  - check: K07-01
+    item: ch1
+    verdict: pass
+    quote: "ch1 point: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける。slides: 1"
+  - check: K07-01
+    item: ch2
+    verdict: pass
+    quote: "ch2-1 point: 算用数字の全角と半角は、どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする。ch2-2 point: 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く。ch2-2 qualifiers: ただし(例外)…広報等で明確に数を数えているような場合などに限って、算用数字で表記することがある。…理由は書かれていない。slides: 4"
+  - check: K07-01
+    item: ch3
+    verdict: pass
+    quote: "ch3-1 point: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ。ch3-1 qualifiers(引用部分や文以外、名詞で終わる場合、解説・広報等、法令や告示・通知等)。ch3-2 point: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ。slides: 4"
+  - check: K07-01
+    item: ch4
+    verdict: pass
+    quote: "ch4 point: 社員は通知や報告を書くとき、全角と半角や横書きの数字と数え方、括弧の中で終わる文、文末の注釈に迷えば一覧の決まりを見る。slides: 1"
+  - check: K07-01
+    item: appendix
+    verdict: pass
+    quote: "objections: {claim: C1, index: 1, to: appendix}(03-chapters.yaml)。D015、D018: 付録の要点「必ず守る決まりは、言い添えがあるかどうかでなく、社員の通知や報告で書き方がそろっていないものから選んだ」"
+  # ---- 却下した案
+  - check: K07-01
+    item: changes_wanted
+    verdict: pass
+    quote: "changes_wanted: [](handover-check.yaml)。rejected_options_acknowledged に挙げた9件は、D014、D016、D017、D020〜D024 の却下した案と合い、変えたい点に却下した案に当たるものはない"
+  # ---- PMが挙げた分からない点(設計セッションに示す)
+  - check: K07-01
+    item: U1
+    verdict: fail
+    quote: "D024: K06-12 は、依頼者の裁定まで不合格のまま残る。裁定で受け入れたら、style.yaml の accepted に書く。style.yaml の accepted は K04-07 だけ"
+    reason: "PMの分からない点 U1。依頼者の答え requests/A6-2.md(「B です。図の読まれ方は、表のとおりでいいです。直さなくて構いません。」)はあるが、PMの入力になく、設計の判断の記録に A6-2 を受けた記録(D024 の後の判断)がなく、style.yaml の accepted に K06-12 がない。A6-2 で求められた「(探索の限界)」「(許容)」の直しは成果物に入っている(status.yaml の wording、commit cc769d6)が、決めた記録が設計の判断の記録にない。依頼者は記号で B(直してほしい点がある)を選んでおり、裁定を受け入れとして扱うかは設計セッションが決める"
+  - check: K07-01
+    item: U2
+    verdict: fail
+    quote: "D022〜D024 の受け入れた影響: 承認済みの成果物を変えた。…依頼者の承認の取り直しを requests/Q6-1.md に含める。…record-wording で届け出られる"
+    reason: "PMの分からない点 U2。状態の記録(status.yaml)では、02-claims.yaml、03-chapters.yaml、04-storyline.yaml、promises.yaml、06-samples/samples.yaml が draft のままで、承認(approved_by)の記録がない。D024 が届け出るとした 05-proof.yaml の字句(「選べる点」から「言い添え」)は wording にない。承認の取り直しが済んだかは成果物から言い切れない"
+  - check: K07-01
+    item: U3
+    verdict: fail
+    quote: "D020: 仕組みの定義(01-model.yaml)はない。実在の仕組み、業務、画面を写すスライドはない。D022: この資料には仕組みの定義がない(D020)"
+    reason: "PMの分からない点 U3。設計の判断の記録は、仕組みの定義を作らないことを D020、D022 に書いており、PMの読みと合う。作業票が 01-model.yaml を入力に挙げることとの食い違いが残るので、設計セッションに示す"
+  - check: K07-01
+    item: U4
+    verdict: fail
+    quote: "D024: 見本の再検査(K06-13、K06-14)は、描き直した ch2-s4、ch3-s2 と、脚注が変わったことに限って当てる。ch2-s3、ap-s1 は出典の直しの後に当てる"
+    reason: "PMの分からない点 U4。checks/ には inspect-samples--all--2.yaml までしかなく、D024 の直しと出典の直し(commit cc769d6。F040〜F047 の source からファイル名と聞き取りの回が消えた)の後の見本の再検査の記録がない。依頼者も A6-2 で「8 と 20 の出典は、直ったものを見てから判断します」と答えており、PM-17 の依頼者の確認も済んでいない"
+  - check: K07-01
+    item: U5
+    verdict: fail
+    quote: "D022: 工程7で、写さない限定(not_copied)を検討する。D024: 脚注は ch2-s4、ap-s1、ch3-s2 で3行になった(警告。目安は2行)"
+    reason: "PMの分からない点 U5。D023、D024 は脚注がスライド仕様から変えられないとし、依頼者は ch2-s4 の脚注の例外を残してよいと答えた(A6-1)。3行の警告を工程7で減らすか受け入れるかは、設計の判断の記録で決まっていない"
+  - check: K07-01
+    item: U6
+    verdict: fail
+    quote: "06-patterns.yaml 5行目「構造・階層 5枚(到達目標と4つの決まり)」、13行目「(到達目標と3つの決まり)」"
+    reason: "PMの分からない点 U6。tree を使うのは ch1-s1、ch2-s2、ch2-s4、ch3-s4 の4枚(05-proof.yaml)で、5行目の「5枚(到達目標と4つの決まり)」は D023 の後の数と合わない。13行目の「到達目標と3つの決まり」は今の数と合っており、PMの「どちらも古い」という読みは一部違う"
+  # ---- 約束(promises.yaml)の果たし方
+  - check: K07-01
+    item: PM-01
+    verdict: pass
+    quote: "ch4-s1 title: 迷ったときに見る一覧。本編の最後のスライド(04-storyline.yaml。付録 ap-s1 は本編の外)"
+  - check: K07-01
+    item: PM-02
+    verdict: pass
+    quote: "ch4-s1 show: 4つの決まりを…並べる。…決まりの文は決まりのスライドと同じ言い方で書く。全角と半角は、文書内でそろえ、数値は半角にする。…"
+  - check: K07-01
+    item: PM-03
+    verdict: pass
+    quote: "ch2-s1、ch2-s3、ch3-s1、ch3-s3 の show: 架空の通知や報告の1文で、…よくない書き方と、…直した書き方を、左右に並べる(決まり4つに例4枚、各1組)"
+  - check: K07-01
+    item: PM-04
+    verdict: pass
+    quote: "4つの決まりのスライドの facts: ch2-s2 [F007, F008, F010, F011]、ch2-s4 [F001, F014, F015, F016, F050]、ch3-s2 [F028, F029, F032, F037]、ch3-s4 [F030, F031, F050]。source はどれも 公用文作成の考え方"
+  - check: K07-01
+    item: PM-05
+    verdict: pass
+    quote: "ch2-s4 show: 「公用文作成の考え方」は、横書きで算用数字を使う理由を書いていないことを示す。ch3-s4 show: 「公用文作成の考え方」は、この決まりの理由を書いていないことを示す"
+  - check: K07-01
+    item: PM-06
+    verdict: pass
+    quote: "ch2-2 point(ch2-s4 が引く): 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く"
+  - check: K07-01
+    item: PM-07
+    verdict: pass
+    quote: "ch2-s2 show: 上の段は言い添え(…全角と半角のどちらを使うかに特に定めはない)、下の段は必ず守る決まりの部分(文書内でそろえる…)。ch3-1 qualifiers: …解説・広報等では、…省略することがある(言い添え)。法令や告示・通知等では、公用文表記の原則に従う必要がある"
+  - check: K07-01
+    item: PM-08
+    verdict: pass
+    quote: "ch2-s2 show: データや金額などの数値は半角にする。ch3-1 qualifiers: ただし(例外)、引用部分や文以外に用いる場合と、文が名詞で終わる場合には、句点を打たない"
+  - check: K07-01
+    item: PM-09
+    verdict: pass
+    quote: "ch3-2 point(ch3-s4 が引く)と ch4-s1 show: 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ"
+  - check: K07-01
+    item: PM-10
+    verdict: pass
+    quote: "ch3-1 point(ch3-s2 が引く)と ch4-s1 show: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ"
+  - check: K07-01
+    item: PM-11
+    verdict: pass
+    quote: "ch2-s3、ch3-s1 show: 例の下に、社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断であることを注記する。ch2-s4、ch3-s2 show にも同じ注記"
+  - check: K07-01
+    item: PM-12
+    verdict: pass
+    quote: "ap-s1 title: 言い添えのある決まりを選んだ理由(appendix_of: ch1-s1)。本編は ch1〜ch4 の10枚"
+  - check: K07-01
+    item: PM-13
+    verdict: pass
+    quote: "節の題: 全角と半角、横書きの数字と数え方、括弧の中で終わる文、文末の注釈。決まりのスライドの題「(呼び名)の決まり」、ch4 point と ap-s1 show に4つの呼び名"
+  - check: K07-01
+    item: PM-14
+    verdict: pass
+    quote: "ch2-s4 show: 漢数字で書く数え方(…)と、算用数字で書くもの(…)の2つに分けて"
+  - check: K07-01
+    item: PM-15
+    verdict: pass
+    quote: "ch2-s2 show: 上の段は言い添え(段の名前に「ほかの書き方も認める文」と添える…)。ap-s1 show: 言い添えがないこと…言い添えの列。02〜05 に「選べる点」はない"
+  - check: K07-01
+    item: PM-16
+    verdict: pass
+    quote: "ch2-2 qualifiers: ただし(例外)、一般の社会生活においては横書きで算用数字を使った数え方が広く使われており、…算用数字で表記することがある。「公用文作成の考え方」には、守らないと読み違いが起きるという理由は書かれていない。ch3-1 qualifiers も3つの文"
+  - check: K07-01
+    item: PM-17
+    verdict: pass
+    quote: "01-sources.yaml の F040〜F047 の source: 研修の担当者の証言。社員の通知や報告を見てきた経験に基づく(または 研修の担当者の意見)。build/samples/deck.html の出典に「requests/」「聞き取り」はない"
+  - check: K07-01
+    item: promises-consistency
+    verdict: pass
+    quote: "PM-09、PM-10(決まりの文の言い方)と PM-13(呼び名)は D019 で、決まりの文を ch4-s1 の show、呼び名を ch4 の要点に分けて両立した。PM-11 の示し方は D023 で本文の注記だけにし、PM-16 の脚注の文と重ならない。PM-07、PM-08 の範囲を ch3-s2 の脚注に置くことは、依頼者が Q6-1 の変わった点1で示されて A6-1 で認めた"
