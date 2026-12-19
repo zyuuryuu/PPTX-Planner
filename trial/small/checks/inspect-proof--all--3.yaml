@@ -1,0 +1,78 @@
+# 立証の設計の再検査(工程5、検査セッション、3回目)。decisions.md の D022 で、工程6の型の照合から戻って直した箇所に限って見た。
+#   - holds を直した8枚(ch2-s1、ch2-s2、ch2-s3、ch2-s4、ch3-s1、ch3-s2、ch3-s3、ch3-s4)に K05-12。足した含意(例4枚の ordered、4枚の hierarchical)は含意の問いで確かめた。
+#   - 種類を分岐のある流れから構造・階層にした ch3-s2、ch3-s4 に K05-13、K05-15(新しく axis を持った)と、show の書き換えに依存する K05-05、K05-14。
+# ch4-s1 の show の変更(表から箇条書き)は、依頼の範囲(holds と2枚の種類)の外なので当てていない。直していないほかの条件とスライドにも当てていない。
+# docs/stages/05-proof.md の「型に合わせて後から書き足さない」は K05-12 の条件の文ではないので、判定は holds が成り立つかだけで行った(足した経緯は D022 が記録している)。
+task: inspect-proof
+target:
+- 05-proof.yaml
+commit: 115ed41
+round: 3
+model: claude-opus-5-5
+results:
+- check: K05-12
+  item: ch2-s1
+  verdict: pass
+  quote: 'holds: [opposed, comparable, ordered] / show: …全角と半角の数字が混ざったよくない書き方と、文書内でそろえて数値を半角にした直した書き方を、左右に並べる。ordered の問い「入れ替えると意味が変わるか」に、はい(よくない書き方から直した書き方への直しの向きがあり、逆にすると半角を全角混じりに戻す直しになる)'
+- check: K05-12
+  item: ch2-s2
+  verdict: pass
+  quote: 'holds: [distinct-kinds, grouped, hierarchical] / show: 全角と半角の決まりを2段に分けて示す。上の段は選べる点(…特に定めはない)、下の段は必ず守る決まりの部分(文書内でそろえる、データや金額などの数値は半角にする)。hierarchical の問い「下位の項目は上位の項目の一部か」に、はい(2つの段は全角と半角の決まりの部分で、「文書内でそろえる」「数値は半角にする」は必ず守る部分の一部)'
+- check: K05-12
+  item: ch2-s3
+  verdict: pass
+  quote: 'holds: [opposed, comparable, ordered] / show: 「3つ」と「三つ」が混ざったよくない書き方と、…数え方は漢数字にした直した書き方を、左右に並べる。ordered の問いに、はい(直した書き方を直す前として見せると、逆の直しになる)'
+- check: K05-12
+  item: ch2-s4
+  verdict: pass
+  quote: 'holds: [distinct-kinds, main-and-sub, hierarchical] / show: 横書きの数字を、漢数字で書く数え方(…「一つ」「一人」…)と、算用数字で書くもの(…「3件」…)の2つに分けて、それぞれに書き方の見本を添える。hierarchical の問いに、はい(2つは横書きの数字の一部で、見本はそれぞれの一部)'
+- check: K05-12
+  item: ch3-s1
+  verdict: pass
+  quote: 'holds: [opposed, comparable, ordered] / show: 括弧の中で文が終わるのに句点のないよくない書き方と、閉じ括弧の前に句点を打った直した書き方を、左右に並べる。ordered の問いに、はい(入れ替えると、句点を消す直しになる)'
+- check: K05-12
+  item: ch3-s2
+  verdict: pass
+  quote: 'holds: [distinct-kinds, main-and-sub, hierarchical] / show: 括弧の使い方を、括弧の中で文が終わるかどうかで枝分かれさせて示す。文が終わるなら閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うときと、文が名詞で終わるときは、句点を打たない。打つ枝と打たない枝は種類が違い(distinct-kinds)、打たない側は F029 の「ただし(例外)」で主の決まりの補足(main-and-sub)、どちらの枝も括弧の使い方の一部(hierarchical の問いに、はい)'
+- check: K05-12
+  item: ch3-s3
+  verdict: pass
+  quote: 'holds: [opposed, comparable, ordered] / show: 文末の括弧と句点の位置を取り違えたよくない書き方と、部分的な注釈なら括弧の後に句点を打った直した書き方を、左右に並べる。ordered の問いに、はい(入れ替えると、正しい位置を取り違えた位置に直すことになる)'
+- check: K05-12
+  item: ch3-s4
+  verdict: pass
+  quote: 'holds: [opposed, distinct-kinds, hierarchical] / show: 文末の括弧を、何の注釈かで枝分かれさせて示す。部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ。2つの枝に、句点の位置の見本を1つずつ添える。hierarchical の問いに、はい(2つの枝は文末の括弧の場合の一部で、見本は各枝の一部)'
+- check: K05-13
+  item: ch3-s2
+  verdict: fail
+  quote: 'relation: structure / 要点(節 ch3-1): 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ'
+  reason: 要点は1つの場合(括弧の中で文が終わる場合)の書き方を述べており、「AはBとCに分かれる、AはBの一部である」(docs/stages/05-proof.md の構造・階層)を述べていない。打たない側の枝は要点ではなく、show が F029 の例外から加えたもので、種類が要点の述べていることと合うとは言い切れない
+- check: K05-13
+  item: ch3-s4
+  verdict: pass
+  quote: 'relation: structure / 要点(節 ch3-2): 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ。要点が文末の括弧を2つの場合に分けて述べており、「AはBとCに分かれる」に合う'
+- check: K05-15
+  item: ch3-s2
+  verdict: fail
+  quote: 'axis: 括弧の中で文が終わるかどうか(引用部分や文以外に括弧を使うときと、文が名詞で終わるときは、句点を打たない側に入る) / F029 quote: ただし、引用部分や文以外(…)に用いる場合には打たない。また、文が名詞で終わる場合にも打たない。'
+  reason: 括弧の中の名詞で終わる文と、括弧で引用した文は、どちらも括弧の中で文が終わるので、軸「文が終わるかどうか」では打つ側に入るが、括弧書きで打たない側に入るとしており、1つの項目が2つのグループに入りうる。括弧書きで軸の外の基準(括弧の用途、文末の語の種類)を足しており、分けた基準を一言で言えない
+- check: K05-15
+  item: ch3-s4
+  verdict: pass
+  quote: 'axis: 文末の括弧が何の注釈か(部分的な注釈か、文章全体の注釈か)。基準は一言で言え、2つの枝は同じ水準で、グループの数2は軸の値の数から決まる。F031 の「二つ以上の文」の注釈はこのスライドの項目にない(節 ch3-2 の要点も「文章全体の注釈」と述べる)'
+- check: K05-05
+  item: ch3-s2
+  verdict: pass
+  quote: 'base: none / show: 括弧の使い方を、括弧の中で文が終わるかどうかで枝分かれさせて示す。実在の仕組み、画面、文書を写すものではない'
+- check: K05-05
+  item: ch3-s4
+  verdict: pass
+  quote: 'base: none / show: 文末の括弧を、何の注釈かで枝分かれさせて示す。実在の仕組み、画面、文書を写すものではない'
+- check: K05-14
+  item: ch3-s2
+  verdict: pass
+  quote: 'show の要素は前回(1回目で合格)と同じで、書き換えは「流れを描く」から「枝分かれさせて示す」だけ。打たない枝は focus「閉じ括弧の前に句点を打つ枝」の範囲を区切り、範囲と注記は storyline ch3-s2 の evidence(F032、F037)と qualifiers にある'
+- check: K05-14
+  item: ch3-s4
+  verdict: pass
+  quote: 'show の要素は前回(1回目で合格)と同じで、書き換えは「流れを描く」から「枝分かれさせて示す」だけ。2つの枝と見本は focus「句点が括弧の後と前に入れ替わること」を示し、理由を書いていないことは F050 と節 ch3-2 の qualifiers にある'

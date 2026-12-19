@@ -1,0 +1,33 @@
+# read-relations-from-sample: 見本の画像だけから読み取った関係(含意の語彙の識別子)
+# 入力: restricted/read-relations-from-sample/views/ の画像4枚だけ。
+# target は画像のファイル名から取った(番号を除く)。各見本がどの型の見本かは、画像からは分からない。
+# 書式: 「形からの読み取りとの比較」(stages/06-patterns.md)の写しが作業のファイルにないため、
+#       作業のファイルの「独立に書く」の例(target, answer)に relations を加えた形で書いた。
+- target: ch2-s3
+  image: 01-ch2-s3.png
+  relations: [ordered, opposed, comparable, emphasized]
+  answer: >-
+    左右2つの箱を矢印でつなぐ。左が「よくない書き方」、右が「直した書き方」で、
+    左から右への順序(直す前から直した後)、対になる2つ、同じ観点で比べられる2つと読める。
+    右の箱だけ太い枠で、右がより重要と読める。矢印が原因と結果を表すとは読めない。
+- target: ch2-s4
+  image: 02-ch2-s4.png
+  relations: [hierarchical, partition, emphasized, main-and-sub]
+  answer: >-
+    左の「横書きの数字」から2つの枝(漢数字で書く数え方、算用数字で書くもの)に分かれ、
+    それぞれの右に例が付く木の形で、上位と下位の関係がある。2つの枝は1つの基準(漢数字か算用数字か)で
+    全体を分けていると読める。漢数字の枝だけ太い枠で強調される。右端の破線の箱は例外の補足で、
+    主に対する補足と読める。漏れなく分けているかは、画像だけからは確かめられない。
+- target: ap-s1
+  image: 03-ap-s1.png
+  relations: [comparable, equal-weight, emphasized]
+  answer: >-
+    4つの決まりを行に、2つの観点(言い添え、社員の通知や報告の書き方)を列にした表で、
+    行どうしを同じ観点で比べられる。行は同じ書式で並び、同じ重みと読める。
+    右の列だけ太い枠で囲まれ、その観点がより重要と読める。2つの列が独立した軸かは分からない。
+- target: ch4-s1
+  image: 04-ch4-s1.png
+  relations: [grouped, equal-weight]
+  answer: >-
+    4つの決まりを同じ書式の箇条で並べ、同じ仲間で、同じ重みと読める。
+    並びに順序や優先があるかは、画像からは分からない。
