@@ -1,0 +1,213 @@
+# 立証の設計の検査(工程5、検査セッション)。機械の検査(check-proof-machine--all--1.yaml)の不合格は K05-09 の警告14件だけで、それに通ったものを見た。
+# 01-model.yaml はない(decisions.md の D020: 仕組みの定義はない)。real: true のスライドも画像の素材を写すスライドもないので、K05-05 は11枚全てを検査セッションが見た。
+# K05-15 は axis を持つ、項目をまとめる5枚(ch1-s1、ch2-s2、ch2-s4、ch4-s1、ap-s1)に当てた。
+# K05-14 は、docs/checks.md の除去の検査の定義(上位の主張や要点、要点のないスライドでは節の要点)に、storyline が承認した qualifiers と割り当てた objection を含めて当てた。
+#   PM-11 の「この資料の判断」の注記と PM-05 の「理由を書いていない」ことは focus の文そのものには関係しないが、それぞれのスライドの qualifiers と objection にあるので、関係するとした。
+# promises.yaml の約束の中身は、この作業の判定する検査(K05-05、K05-12〜K05-15)に約束を見る条件がないので、行を書いていない。
+task: inspect-proof
+target:
+- 05-proof.yaml
+commit: 82f55ef
+round: 1
+model: claude-opus-5-5
+results:
+- check: K05-05
+  item: ch1-s1
+  verdict: pass
+  quote: 受講後に書けるようになる4つの決まりを、数字の2つ(全角と半角、横書きの数字と数え方)と括弧の2つ(括弧の中で終わる文、文末の注釈)に分けて、呼び名で並べる
+- check: K05-05
+  item: ch2-s1
+  verdict: pass
+  quote: 架空の通知や報告の1文で、全角と半角の数字が混ざったよくない書き方と、文書内でそろえて数値を半角にした直した書き方を、左右に並べる
+- check: K05-05
+  item: ch2-s2
+  verdict: pass
+  quote: 全角と半角の決まりを2段に分けて示す。上の段は選べる点(全角と半角のどちらを使うかに特に定めはない)、 下の段は必ず守る決まりの部分(文書内でそろえる、データや金額などの数値は半角にする)。 下の段に、混ざると読み取りにくくなる場合があることを添える
+- check: K05-05
+  item: ch2-s3
+  verdict: pass
+  quote: 架空の通知や報告の1文で、「3つ」と「三つ」が混ざったよくない書き方と、横書きの数は算用数字、「一つ」のような数え方は漢数字にした直した書き方を、左右に並べる。 例の下に、社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断であることを注記する
+- check: K05-05
+  item: ch2-s4
+  verdict: pass
+  quote: 横書きの数字を、算用数字で書くもの(横書きの数)と、漢数字で書くもの(「一つ」「一人」のような数え方)の2つに分けて、それぞれに書き方の見本を添える。 広報などで数を数えているときに限って算用数字にすることがある、という言い添えを範囲として添える。 「公用文作成の考え方」は、横書きで算用数字を使う理由を書いていないことを示す。 社員の通知や報告に当てはめるのは、この資料の判断であることを注記する
+- check: K05-05
+  item: ch3-s1
+  verdict: pass
+  quote: 架空の通知や報告の1文で、括弧の中で文が終わるのに句点のないよくない書き方と、閉じ括弧の前に句点を打った直した書き方を、左右に並べる。 例の下に、社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断であることを注記する
+- check: K05-05
+  item: ch3-s2
+  verdict: pass
+  quote: 括弧の中で文が終わるかどうかで分かれる流れを描く。文が終わるなら閉じ括弧の前に句点を打つ。 引用部分や文以外に括弧を使うときと、文が名詞で終わるときは、句点を打たない。 解説や広報では句点を省くことがあり、法令や国の文書では原則どおりに打つという範囲を添える。 社員の通知や報告に当てはめるのは、この資料の判断であることを注記する
+- check: K05-05
+  item: ch3-s3
+  verdict: pass
+  quote: 架空の通知や報告の1文で、文末の括弧と句点の位置を取り違えたよくない書き方と、部分的な注釈なら括弧の後に句点を打った直した書き方を、左右に並べる
+- check: K05-05
+  item: ch3-s4
+  verdict: pass
+  quote: 文末の括弧が何の注釈かで分かれる流れを描く。部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ。 2つの枝に、句点の位置の見本を1つずつ添える。 「公用文作成の考え方」は、この決まりの理由を書いていないことを示す
+- check: K05-05
+  item: ch4-s1
+  verdict: pass
+  quote: 4つの決まりを、呼び名と決まりの文の2列の表で並べる。決まりの文は決まりのスライドと同じ言い方で書く。 全角と半角は、文書内でそろえ、数値は半角にする。 横書きの数字と数え方は、横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く。 括弧の中で終わる文は、括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ。 文末の注釈は、文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ
+- check: K05-05
+  item: ap-s1
+  verdict: pass
+  quote: 4つの決まりを行に、言い添えがあるかと、社員の通知や報告で書き方がそろっていないかを列にした表を示す。 言い添えの列は決まりごとに違い、書き方の列は4つともそろっていない
+- check: K05-12
+  item: ch1-s1
+  verdict: pass
+  quote: 'holds: [partition, hierarchical, grouped] / axis: 決まりが扱う対象(数字か括弧か)'
+- check: K05-12
+  item: ch2-s1
+  verdict: pass
+  quote: 'holds: [opposed, comparable] / よくない書き方と、文書内でそろえて数値を半角にした直した書き方を、左右に並べる'
+- check: K05-12
+  item: ch2-s2
+  verdict: pass
+  quote: 'holds: [distinct-kinds, grouped] / 上の段は選べる点…下の段は必ず守る決まりの部分(文書内でそろえる、データや金額などの数値は半角にする)'
+- check: K05-12
+  item: ch2-s3
+  verdict: pass
+  quote: 'holds: [opposed, comparable] / 「3つ」と「三つ」が混ざったよくない書き方と…直した書き方を、左右に並べる'
+- check: K05-12
+  item: ch2-s4
+  verdict: pass
+  quote: 'holds: [distinct-kinds, main-and-sub] / 算用数字で書くもの(横書きの数)と、漢数字で書くもの…言い添えを範囲として添える'
+- check: K05-12
+  item: ch3-s1
+  verdict: pass
+  quote: 'holds: [opposed, comparable] / 句点のないよくない書き方と、閉じ括弧の前に句点を打った直した書き方を、左右に並べる'
+- check: K05-12
+  item: ch3-s2
+  verdict: pass
+  quote: 'holds: [distinct-kinds, main-and-sub] / 文が終わるなら閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うときと、文が名詞で終わるときは、句点を打たない'
+- check: K05-12
+  item: ch3-s3
+  verdict: pass
+  quote: 'holds: [opposed, comparable] / 位置を取り違えたよくない書き方と、部分的な注釈なら括弧の後に句点を打った直した書き方を、左右に並べる'
+- check: K05-12
+  item: ch3-s4
+  verdict: pass
+  quote: 'holds: [opposed, distinct-kinds] / 部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ'
+- check: K05-12
+  item: ch4-s1
+  verdict: pass
+  quote: 'holds: [] / 4つの決まりは互いに順序、因果、比べる関係を持たない'
+- check: K05-12
+  item: ap-s1
+  verdict: fail
+  quote: 'holds: [] / relation_reason: 比べるのは決まりどうしでなく、2つの列(言い添えの有無と書き方の違い)の揃い方である / focus: 言い添えの列が決まりごとに違っても、書き方がそろっていない列は4つとも同じであること'
+  reason: holds を空とし、項目の間に関係がないと申告しているが、relation_reason と focus 自身が、4つの決まりを同じ2つの観点(言い添えの有無、書き方がそろっているか)で述べ、2つの列を比べると書いている。comparable の問い「全ての項目を、同じ観点で述べているか」に、はいと答えられる関係が成り立っており、空の申告は成り立つ関係を落としている
+- check: K05-13
+  item: ch1-s1
+  verdict: pass
+  quote: 'relation: structure / 要点(章 ch1): 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける / show: 数字の2つ…と括弧の2つ…に分けて'
+- check: K05-13
+  item: ch2-s1
+  verdict: pass
+  quote: 'relation: contrast-before-after / 要点なし(role: example) / show: よくない書き方と…直した書き方を、左右に並べる'
+- check: K05-13
+  item: ch2-s2
+  verdict: pass
+  quote: 'relation: structure / 要点(節 ch2-1): どちらを使うかに特に定めはないが、文書内でそろえ、数値は半角にする'
+- check: K05-13
+  item: ch2-s3
+  verdict: pass
+  quote: 'relation: contrast-before-after / 要点なし(role: example) / show: よくない書き方と…直した書き方を、左右に並べる'
+- check: K05-13
+  item: ch2-s4
+  verdict: pass
+  quote: 'relation: structure / 要点(節 ch2-2): 横書きでは算用数字を使うが、「一つ」「一人」のような数え方は漢数字で書く'
+- check: K05-13
+  item: ch3-s1
+  verdict: pass
+  quote: 'relation: contrast-before-after / 要点なし(role: example) / show: よくない書き方と…直した書き方を、左右に並べる'
+- check: K05-13
+  item: ch3-s2
+  verdict: pass
+  quote: 'relation: branching-flow / 要点(節 ch3-1): 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ'
+- check: K05-13
+  item: ch3-s3
+  verdict: pass
+  quote: 'relation: contrast-before-after / 要点なし(role: example) / show: よくない書き方と…直した書き方を、左右に並べる'
+- check: K05-13
+  item: ch3-s4
+  verdict: pass
+  quote: 'relation: branching-flow / 要点(節 ch3-2): 文末の括弧が部分的な注釈なら括弧の後に、文章全体の注釈なら括弧の前に句点を打つ'
+- check: K05-13
+  item: ch4-s1
+  verdict: pass
+  quote: 'relation: list / 要点(章 ch4): …に迷えば一覧の決まりを見る / relation_reason: どの決まりを引くかは読み手が迷った箇所で決まり'
+- check: K05-13
+  item: ap-s1
+  verdict: fail
+  quote: 'relation: list / point: 必ず守る決まりは、言い添えがあるかどうかでなく、社員の通知や報告で書き方がそろっていないものから選んだ / relation_reason: 比べるのは決まりどうしでなく、2つの列(言い添えの有無と書き方の違い)の揃い方である'
+  reason: 要点は「AでなくBで選んだ」と、選ぶ基準の2つを対にして述べており、並列の列挙(項目の間に関係がない)と合わない。relation_reason は、ほかの種類に当てはまらない理由として決まりどうしの関係がないことを挙げるが、同じ文で2つの列を比べると認めており、要点が述べる関係(2つの基準の対比)が並列の列挙の外にあることを自ら示している
+- check: K05-14
+  item: ch1-s1
+  verdict: pass
+  quote: 'show: 4つの決まりを…呼び名で並べる / focus: 通知や報告の数字と括弧の書き方が、4つの決まりにまとまっていること'
+- check: K05-14
+  item: ch2-s1
+  verdict: pass
+  quote: 'show: 全角と半角の数字が混ざったよくない書き方と…直した書き方 / focus: 同じ文書の中の数字が全て半角にそろっていること'
+- check: K05-14
+  item: ch2-s2
+  verdict: pass
+  quote: 'show: 上の段は選べる点…下の段は必ず守る決まりの部分…混ざると読み取りにくくなる場合があることを添える / focus: 選べるのはどちらを使うかだけで…選べないこと。添える注意は節 ch2-1 の qualifiers(全角と半角が混在すると、場合がある)にある'
+- check: K05-14
+  item: ch2-s3
+  verdict: pass
+  quote: 'show: 例の下に…この資料の判断であることを注記する。storyline の ch2-s3 は qualifiers にこの限定を持ち、objection {claim: C2, index: 1}(告示・通知等が対象で社員の文書は対象外)を割り当てられている'
+- check: K05-14
+  item: ch2-s4
+  verdict: pass
+  quote: 'show: 言い添えを範囲として添える。理由を書いていないことを示す。この資料の判断であることを注記する。いずれも節 ch2-2 と storyline ch2-s4 の qualifiers(広報等で…限って、理由は書かれていない、この資料の判断)にある'
+- check: K05-14
+  item: ch3-s1
+  verdict: pass
+  quote: 'show: 例の下に…この資料の判断であることを注記する。storyline の ch3-s1 は qualifiers にこの限定を持ち、objection {claim: C3, index: 1} を割り当てられている'
+- check: K05-14
+  item: ch3-s2
+  verdict: pass
+  quote: 'show: 引用部分や文以外…名詞で終わるときは、句点を打たない。解説や広報では句点を省くことがあり…範囲を添える。この資料の判断であることを注記する。いずれも節 ch3-1 と storyline ch3-s2 の qualifiers にある'
+- check: K05-14
+  item: ch3-s3
+  verdict: pass
+  quote: 'show: 位置を取り違えたよくない書き方と、部分的な注釈なら括弧の後に句点を打った直した書き方 / focus: 部分的な注釈の閉じ括弧の後に句点があること'
+- check: K05-14
+  item: ch3-s4
+  verdict: pass
+  quote: 'show: 2つの枝に、句点の位置の見本…理由を書いていないことを示す(節 ch3-2 の qualifiers: 理由は書かれていない) / focus: 句点が括弧の後と前に入れ替わること'
+- check: K05-14
+  item: ch4-s1
+  verdict: pass
+  quote: 'show: 4つの決まりを、呼び名と決まりの文の2列の表で並べる / focus: 迷った書き方の呼び名の行で、決まりの文を引けること'
+- check: K05-14
+  item: ap-s1
+  verdict: pass
+  quote: 'show: 4つの決まりを行に、言い添えがあるかと…書き方がそろっていないかを列にした表 / focus: 言い添えの列が…違っても、書き方がそろっていない列は4つとも同じ'
+- check: K05-15
+  item: ch1-s1
+  verdict: pass
+  quote: 'axis: 決まりが扱う対象(数字か括弧か) / 数字の2つ(全角と半角、横書きの数字と数え方)と括弧の2つ(括弧の中で終わる文、文末の注釈)'
+- check: K05-15
+  item: ch2-s2
+  verdict: pass
+  quote: 'axis: 「公用文作成の考え方」がほかの書き方を認めているか / 上の段は選べる点(…特に定めはない)、下の段は必ず守る決まりの部分(文書内でそろえる、データや金額などの数値は半角にする)'
+- check: K05-15
+  item: ch2-s4
+  verdict: fail
+  quote: 'axis: 数の使い方(数そのものか、数え方か) / 算用数字で書くもの(横書きの数)と、漢数字で書くもの(「一つ」「一人」のような数え方)'
+  reason: '分ける基準「数そのものか、数え方か」では、「3件」「5人」のような助数詞を付けた数え方が、数え方として漢数字の側にも、横書きの数として算用数字の側にも入り、1つの項目が2つのグループに入らないと言い切れない。出典が漢数字にするのは「常用漢字表の訓による数え方」(F014 の quote: 語を構成する数や常用漢字表の訓による数え方などは、漢数字を使う。F015: 和語であり、常用漢字表で漢字の訓として整理されている)で、axis はこの限りを持たない'
+- check: K05-15
+  item: ch4-s1
+  verdict: pass
+  quote: 'axis: 決まりの呼び名 / 4つの決まりを、呼び名と決まりの文の2列の表で並べる(4つの呼び名は同じ水準で、1つの決まりが2つの行に入らない)'
+- check: K05-15
+  item: ap-s1
+  verdict: fail
+  quote: 'show: 4つの決まりを行に、言い添えがあるかと…を列にした表 / 言い添えの列は決まりごとに違い / facts: [F007, F016, F032, F030, …]'
+  reason: '言い添えの有無で行を分ける列で、横書きの数字と数え方は1つの項目が「ある」と「ない」の両方に入る。前半の横書きでは算用数字を使う決まりは言い添えのない決まり(F001 の class: T-hissu, T-iisoe-nashi)で、数え方の部分には言い添えがある(F016 の class: T-erabeten、quote: 広報等で…限って、算用数字を用いて表記することがある)。ap-s1 の facts は F016 を持ち F001 を持たず、この行をどちらに入れるかを axis と show から一言で決められない'
