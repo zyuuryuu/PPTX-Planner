@@ -2914,6 +2914,67 @@ def k02_27(d, r):
         R.judge(not bad, fid, f"class: {cs}", "互いに排他の分類が並んでいる: " + "、".join(bad))
 
 
+# ---------------------------------------------------------------- 理由の固定(docs/stages/02-claims.md の「理由」)
+# 主張の骨子の why: [{about: [語彙表のID], text: 理由の文, evidence: [事実のID]}]。理由の言い方を工程2で1つに決め、後の工程は写す。
+REASON_RE = re.compile(r"ため|ので|からである|から、|理由|防ぐ|防ぎ|防止")
+
+
+def claim_whys(d):
+    doc = d.claims_doc if isinstance(getattr(d, "claims_doc", None), dict) else {}
+    return dicts(doc.get("why"))
+
+
+def why_about_words(d, w):
+    by = {t.get("id"): t.get("term") for t in d.terms if isinstance(t.get("term"), str)}
+    return [by[i] for i in map(str, as_list(w.get("about"))) if i in by]
+
+
+@check("K02-28", needs=[CLAIMS])
+def k02_28(d, r):
+    """理由の書式: why の1件ずつが、理由の対象(about、語彙表の語)、理由の文(text)、根拠の事実(evidence)を持つ。
+    text は要約の文(summary)に文字列のまま含む。"""
+    R = r.of("K02-28", CLAIMS)
+    whys = claim_whys(d)
+    if not whys:
+        return R.ok(None, "理由(why)を書いていない")
+    summary = quote_norm(text_of(d.claims_doc.get("summary")))
+    by = {t.get("id") for t in d.terms}
+    for i, w in enumerate(whys, 1):
+        text, about, ev = text_of(w.get("text")).strip(), [str(x) for x in as_list(w.get("about"))], [str(x) for x in as_list(w.get("evidence"))]
+        bad = (["理由の文(text)がない"] if not text else []) + \
+              (["理由の対象(about)がない"] if not about else []) + \
+              ([f"about に語彙表にない ID がある: {'、'.join(x for x in about if x not in by)}"] if any(x not in by for x in about) else []) + \
+              (["根拠の事実(evidence)がない"] if not ev else []) + \
+              ([f"evidence に素材台帳にない ID がある: {'、'.join(x for x in ev if x not in d.facts)}"] if any(x not in d.facts for x in ev) else []) + \
+              (["要約の文(summary)が、理由の文を文字列のまま含まない"] if text and quote_norm(text) not in summary else [])
+        R.judge(not bad, f"why[{i}]", f"about: {about}、text: {short(text, 40)}", "。".join(bad))
+
+
+@check("KX-32", needs=[CLAIMS, TERMS])
+def kx_32(d, r, texts):
+    """理由の言い換え: 理由の対象の語と理由の印(ため、ので、理由、防ぐなど)を含む文が、why の理由の文を文字列のまま含まなければ警告する。
+    工程2では、語彙表の語の定義も見る。理由の対象の語の自分の定義は、語を含まなくても見る。"""
+    whys = [(w, why_about_words(d, w), quote_norm(text_of(w.get("text")).strip())) for w in claim_whys(d)]
+    whys = [x for x in whys if x[1] and x[2]]
+    if not whys or not texts:
+        return
+    pool = list(texts)
+    if texts[0].artifact == CLAIMS:
+        pool += [Text(TERMS, t.get("id"), "definition", "text", t["definition"]) for t in d.terms if isinstance(t.get("definition"), str)]
+    for t in pool:
+        problems = []
+        for sentence in sentences(strip_refs(t.value)):
+            if not REASON_RE.search(sentence):
+                continue
+            for w, words, text in whys:
+                own = t.artifact == TERMS and t.item in map(str, as_list(w.get("about")))    # 理由の対象の語の、自分の定義
+                hit = [x for x in words if x in sentence] or (words[:1] if own else [])
+                if hit and text not in quote_norm(sentence):
+                    problems.append(f"「{hit[0]}」の理由を述べる文「{short(sentence, 40)}」が、決めた理由「{short(w.get('text'), 40)}」を含まない。"
+                                    "同じ理由なら文字列のまま写し、別の理由なら why に足すか消す")
+        r.of("KX-32", t.artifact).judge(not problems, t.where, t.value, "。".join(dict.fromkeys(problems)))
+
+
 @check("K04-32", needs=[STORY, SOURCES, TERMS])
 def k04_32(d, r):
     R = r.of("K04-32", STORY)
@@ -3994,7 +4055,7 @@ def kx_textlint(d, r, texts):
             R.judge(not problems, t.where, t.value, "。".join(problems))
 
 
-KX_FUNCTIONS = (kx_measure, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_term_drift, kx_textlint, kx_23)
+KX_FUNCTIONS = (kx_measure, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_term_drift, kx_textlint, kx_23, kx_32)
 KX_STAGES = (2, 3, 4, 7)
 KX_NEEDS = {2: [CLAIMS], 3: [CHAPTERS], 4: [STORY], 7: [STORY]}
 

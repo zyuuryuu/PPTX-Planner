@@ -375,6 +375,15 @@ def test_banned_copy(t):
     t.expect(bool(bad), "事実の限定にない使わない語は、KX-18 が止める", str(out)[:300])
 
 
+def test_claim_why(t):
+    """理由の言い換え(KX-32)は、工程2で、理由の対象の語の自分の定義を、語を含まなくても見る。"""
+    deck = broken_copy([{"file": "terms.yaml", "old": "definition: 代表番号への着信のうち、担当者が応答した着信の割合",
+                         "new": "definition: 担当者が足りないため下がりやすい、代表番号への着信のうち、担当者が応答した着信の割合"}])
+    _, out = check(deck, "--id", "KX-32", "--stage", 2)
+    rows = [r for r in out.get("results", []) if str(r.get("item")).startswith("T-answer-rate")] if isinstance(out, dict) else out
+    t.expect(rows and rows[0]["verdict"] != "pass", "KX-32 は、理由の対象の語の定義が別の理由を述べると警告する", str(out)[:300])
+
+
 def test_promise_history(t):
     """約束の期限と取り下げ(KX-30)。一時のリポジトリに約束の一覧の版を残して確かめる。確かめた検査のIDを返す。"""
     repo = Path(tempfile.mkdtemp(prefix="selftest-git-")) / "repo"
@@ -872,6 +881,7 @@ def main(argv=None):
     test_classes(t)
     test_promises(t)
     test_banned_copy(t)
+    test_claim_why(t)
     test_empty_terms(t)
     test_k05_16(t)
     test_work_order(t)
