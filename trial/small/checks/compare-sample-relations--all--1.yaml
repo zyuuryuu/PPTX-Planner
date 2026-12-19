@@ -1,0 +1,25 @@
+# checks/compare-sample-relations--all--1.yaml
+task: compare-sample-relations
+target: work/answers/read-relations-from-sample.yaml
+commit: caeb0c8
+round: 1
+results:
+- check: K06-12
+  item: ch1-s2:cause-chain
+  verdict: pass
+  quote: 'implies: [''causal'', ''ordered'']、読み取り: [''ordered'', ''causal'', ''emphasized'']'
+- check: K06-12
+  item: ch2-s3:plain-list
+  verdict: fail
+  quote: 'implies: []、読み取り: [''main-and-sub'', ''grouped'', ''equal-weight'']'
+  reason: '読み取りにだけある関係: equal-weight、grouped、main-and-sub'
+- check: K06-12
+  item: ch3-s2:statement
+  verdict: fail
+  quote: 'implies: [''emphasized'']、読み取り: [''emphasized'', ''main-and-sub'']'
+  reason: '読み取りにだけある関係: main-and-sub'
+- check: K06-12
+  item: ch1-s1:tree
+  verdict: fail
+  quote: 'implies: [''hierarchical'']、読み取り: [''hierarchical'', ''grouped'', ''partition'', ''emphasized'']'
+  reason: '読み取りにだけある関係: grouped、partition'
