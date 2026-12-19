@@ -1,0 +1,11 @@
+# 案B: AI 検査を成果物ごとに1回にする(再検査をやめ、直した後は機械の照合だけ)。plan.yaml の案A(工程0〜7の検査を全てやめ、最後に1回)と比べる。2026-12-19。
+name: 案B 成果物ごとに AI 検査1回(再検査なし)
+base_slides: 10
+slides: 200
+target_yen: [10000, 20000]
+scale: {0: fixed, 1: sqrt, 2: sqrt, 3: sqrt, 4: linear, 5: linear, 6: sqrt, 7: linear, 8: linear, 9: linear}
+steps:
+  - {label: 依頼者役を除く(本番は人が答える), match: {role: requester}, drop: true}
+  - {label: 検査セッションの再検査(2回目以降)を除く, match: {role: inspector, task: '-[2-9]'}, drop: true}
+  - {label: 設計と PM の道具の使用回数を半分に, match: {role: [designer, pm]}, turns: 0.5}
+  - {label: 全ての役を Sonnet に, model: sonnet}
