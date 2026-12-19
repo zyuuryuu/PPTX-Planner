@@ -2715,6 +2715,35 @@ def kx_29(d, r):
         R.judge(not hits, pid, f"must_not: {words}、must_not_in: {scope}", "載せないと約束した語がある: " + "。".join(hits))
 
 
+ANSWER_RE = re.compile(r"^A\d+-\d+\.md$")
+
+
+@check("KX-31")
+def kx_31(d, r):
+    """依頼者の答えの行き先: requests/ の答えの記録(A<工程>-<番号>.md)の全てを、約束の from か、
+    約束の一覧の not_promised(約束にしない答えと、その理由)のどちらかに書く。"""
+    R = r.of("KX-31", PROMISES)
+    folder = d.root / "requests"
+    answers = sorted(f"requests/{p.name}" for p in folder.iterdir() if ANSWER_RE.match(p.name)) if folder.is_dir() else []
+    if not answers:
+        return R.ok(None, "依頼者の答えの記録(requests/A*.md)がない")
+    doc = d.load(PROMISES) if d.exists(PROMISES) else None
+    cited = {str(f) for p in promises(d) for f in as_list(p.get("from"))}
+    skipped = {}
+    for x in dicts(doc.get("not_promised")) if isinstance(doc, dict) else []:
+        skipped[str(x.get("answer"))] = text_of(x.get("reason")).strip()
+    for a in answers:
+        if a in cited:
+            R.ok(a, "約束の from にある")
+        elif a in skipped:
+            R.judge(bool(skipped[a]), a, f"not_promised: {short(skipped[a], 40)}", "約束にしない答えに、理由(reason)がない")
+        else:
+            R.ng(a, a, "この答えが、どの約束の from にも、not_promised にもない。資料に何かを入れると約束した答えなら約束に載せ、"
+                       "そうでなければ not_promised に理由を書く")
+    for a in sorted(set(skipped) - set(answers)):
+        R.ng(a, f"not_promised: {a}", "not_promised に書いた答えの記録が、requests/ にない")
+
+
 def promise_history(root):
     """約束の一覧の、コミットした版の古い順の並び [(版, {ID: 約束})]。Git がなければ (None, 理由)。"""
     commits, why = git_lines(root, "log", "--reverse", "--format=%h", "-z", "--", PROMISES)

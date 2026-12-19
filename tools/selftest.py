@@ -739,6 +739,14 @@ def test_promises(t):
         _, out = check(deck, "--id", "KX-26", "--stage", 4)
         got = [r["verdict"] for r in out.get("results", []) if r.get("item") == "PM-01"] if isinstance(out, dict) else out
         t.expect(got == [want], "KX-26: " + what, str(out)[:300] if got != [want] else "")
+    answer = {"file": "requests/A1-1.md", "write": "# 依頼者の答え\n探索の範囲は、これでよいです。\n"}
+    for extra, want, what in [([], "fail", "行き先のない依頼者の答えを止める"),
+                              ([{"file": "promises.yaml", "old": "promises:\n", "new": "not_promised:\n  - {answer: requests/A1-1.md, reason: 探索の範囲の承認だけ}\npromises:\n"}],
+                               "pass", "約束にしない答えは、理由を付けて not_promised に書けば通す")]:
+        deck = broken_copy([answer, *extra])
+        _, out = check(deck, "--id", "KX-31")
+        got = [r["verdict"] for r in out.get("results", []) if r.get("item") == "requests/A1-1.md"] if isinstance(out, dict) else out
+        t.expect(got == [want], "KX-31: " + what, str(out)[:300] if got != [want] else "")
     shutil.rmtree(deck.parent)
 
 
