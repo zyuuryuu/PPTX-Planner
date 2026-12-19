@@ -906,6 +906,15 @@ def test_ruling_packet(t):
              "ruling_packet.py は、実行の記録の指摘と、指すスライドと出典の事実を抜き出す", (out + err)[-300:])
 
 
+def test_chapter_render_diag(t):
+    """直した後の機械の確かめ(check-chapter-machine)が、描画上の診断も止める(通しの試行 第6回)。"""
+    import yaml as _y
+    tasks = _y.safe_load((HERE.parent / "docs" / "tasks.yaml").read_text(encoding="utf-8"))["tasks"]
+    task = next(x for x in tasks if x["id"] == "check-chapter-machine")
+    t.expect({"K07-40", "K07-41"} <= set(task["checks"]) and task["command"].startswith("python3 tools/render.py"),
+             "check-chapter-machine は、先に章を描き、描画上の診断の検査(K07-40、K07-41)を含む", task["command"])
+
+
 def test_work_order(t):
     """work_order.py --input が、ファイル名の決まらない入力を写しの置き場に複製する(docs/organization.md の「限った入力の写し」)。"""
     base = Path(tempfile.mkdtemp(prefix="selftest-wo-"))
@@ -981,6 +990,7 @@ def main(argv=None):
     test_k05_16(t)
     test_brief(t)
     test_ruling_packet(t)
+    test_chapter_render_diag(t)
     test_work_order(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
