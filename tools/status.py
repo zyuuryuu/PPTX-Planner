@@ -479,7 +479,8 @@ def record_fix(root, record, rows, note):
     head = head.stdout.strip()
     if git(root, "status", "--porcelain", "--", target).stdout.strip():
         return [f"{target}: コミットしていない変更がある。コミットしてから届け出る"], False
-    before, after = parse(old_text(root, None, base, target)), parse(old_text(root, None, head, target))
+    read = (lambda t: brief_items_of(t) if t is not None else None) if target.endswith(".md") else parse   # ブリーフは Markdown
+    before, after = read(old_text(root, None, base, target)), read(old_text(root, None, head, target))
     if before is None or after is None:
         return [f"{target}: 版 {base} か {head} の文面が得られない"], False
     have = {(r.get("check"), None if r.get("item") is None else str(r["item"])) for r in C.dicts(doc.get("results"))}
