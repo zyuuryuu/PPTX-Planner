@@ -186,3 +186,11 @@ accepted:
     by: user
     decision: D025
     on: 2026-12-19
+  # K07-15(読み戻しとの比較)。依頼者が A7-2 で、18枚目は決まりのスライドと同じ言い方にし、「二つ以上の文」は15枚目の注で読めれば十分と答えた(requests/Q7-2.md の「そのままにしたい点」の1、decisions.md の D026、D028)
+  - check: K07-15
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s1
+    reason: 一覧の文末の注釈の行に「二つ以上の文」がない。一覧の決まりの文は決まりのスライドと同じ言い方にし(PM-09)、二つ以上の文の注釈は ch3-s4 の脚注と説明の文で読める。依頼者が受け入れた(requests/A7-2.md)
+    by: user
+    decision: D028
+    on: 2026-12-19
