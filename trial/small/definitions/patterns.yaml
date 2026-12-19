@@ -1,0 +1,43 @@
+# 資料の型の定義(docs/patterns.md の項目)。この資料で使う型だけを置く(工程6、decisions.md D027)。
+# implies は docs/patterns.md の「付属する型の候補」の含意のまま。expresses は docs/visual-grammar.md の手がかりの表から、その形で表せる関係を挙げた。
+# 収容量は tools/patterns-data.md の値(合成したデータで診断のエラーが出なかった最大の値)を写した。docs では未確定である。
+- id: tree
+  relations: [structure]
+  base: none
+  expresses: [hierarchical, contained, grouped, partition]
+  implies: [hierarchical]
+  data: {root: 根の名前, children: ['子の名前、または {name, children}'], levels: [階層ごとの見出し], aside: {text: 木の右に置く説明}}
+  point_position: below-title
+  capacity: {leaves: 6, name_chars: 20, depth: 3}
+  overflow_to: null
+  renderers: {tools/render.py: r_tree}
+- id: cause-chain
+  relations: [causality]
+  base: none
+  expresses: [causal, ordered]
+  implies: [causal, ordered]
+  data: {chain: [原因から結果への順の項目], link: 矢印に添える語, example: 図の下の1行}
+  point_position: below-body
+  capacity: {chain: 4, item_chars: 60}
+  overflow_to: null
+  renderers: {tools/render.py: r_cause_chain}
+- id: plain-list
+  relations: [list]
+  base: none
+  expresses: []
+  implies: []
+  data: {items: ['項目、または {text, sub: [下の項目]}']}
+  point_position: below-title
+  capacity: {items: 9, item_chars: 42, two_line_items: 4, two_line_item_chars: 80}
+  overflow_to: table
+  renderers: {tools/render.py: r_plain_list}
+- id: statement
+  relations: [statement]
+  base: none
+  expresses: [emphasized]
+  implies: [emphasized]
+  data: {value: 大きく示す値, text: 値の説明, caveat: 但し書き}
+  point_position: body
+  capacity: {point_chars: 68, text_chars: 50, caveat_chars: 48}
+  overflow_to: null
+  renderers: {tools/render.py: r_statement}
