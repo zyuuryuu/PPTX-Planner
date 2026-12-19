@@ -88,19 +88,30 @@ artifacts:
     - checks/check-storyline-machine--all--3.yaml
     - checks/inspect-storyline--all--2.yaml
   05-proof.yaml:
-    state: approved
-    commit: f5113a0
-    rounds: 3
+    state: draft
+    commit: 115ed41
+    rounds: 4
     checks:
-    - checks/check-proof-machine--all--3.yaml
+    - checks/check-proof-machine--all--4.yaml
     - checks/inspect-proof--all--2.yaml
-    carried_over:
-    - record: checks/inspect-proof--all--1.yaml
-      rows: 39
-    - record: checks/inspect-proof--all--2.yaml
-      rows: 10
-    approved_by: user
-    approved_on: '2026-12-19'
+  06-patterns.yaml:
+    state: checked
+    commit: 115ed41
+    rounds: 1
+    checks:
+    - checks/check-patterns-machine--all--1.yaml
+  style.yaml:
+    state: checked
+    commit: 115ed41
+    rounds: 1
+    checks:
+    - checks/check-patterns-machine--all--1.yaml
+  terms.yaml:
+    state: checked
+    commit: 115ed41
+    rounds: 1
+    checks:
+    - checks/check-patterns-machine--all--1.yaml
 slides: {}
 wording:
 - target: 00-brief.md
