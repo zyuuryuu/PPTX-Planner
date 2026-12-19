@@ -687,6 +687,28 @@ def test_promises(t):
     shutil.rmtree(deck.parent)
 
 
+def test_k05_16(t):
+    """K05-16 の機械の絞り込み: 主語の欠け、1語の書き足し、数え上げの数、否定の語の誤検出を一致とし、それ以外を比べる組に残す。"""
+    cases = {
+        "ch1-s1": ("2024年度の81%から19ポイント下がった", True, "文頭の主語の語(応答率)が欠けても一致とする"),
+        "ch1-s4": ("2025年度は、窓口への着信の38%に応答できなかった", True, "語彙表の語の書き足しが1語なら一致とする"),
+        "ch1-s6": ("午前の応答率は48%で、2つの時間帯のうち午後の74%より低い", True, "9以下の「つ」の数え上げは数値の食い違いとしない"),
+        "ch2-s1": ("問い合わせの件数は、月平均3,000件から4,200件に増えた。見出しか表で示す", True, "「見出しか」の「しか」を限定の語としない"),
+        "ch1-s3": ("応答できなかった社員のかけ直しが、窓口の担当者への着信を増やしている", False, "語彙表の語の書き足しが2語なら比べる組に残す"),
+        "ch2-s2": ("増えた1,200件のうち900件は、操作についての問い合わせである", False, "元の語(主語でないもの)が欠けたら比べる組に残す"),
+        "ap-s2": ("社員の数は2%増えた", False, "限定の語(しか、ない)が消えたら比べる組に残す"),
+    }
+    deck = broken_copy([])
+    path = deck / "work" / "answers" / "restore-point-from-proof.yaml"
+    path.write_text(yaml.safe_dump([{"target": k, "answer": v[0]} for k, v in cases.items()], allow_unicode=True), encoding="utf-8")
+    _, out = check(deck, "--task", "narrow-restored-points")
+    rows = [r for r in out["results"] if r["check"] == "K05-16" and r.get("item")]
+    left = {r["item"].split()[0] for r in rows if "比べる" in r["item"]}
+    for sid, (_, matched, name) in cases.items():
+        t.expect((sid not in left) == matched, f"K05-16: {name}", f"{sid} 比べる組: {sorted(left)}")
+    shutil.rmtree(deck.parent)
+
+
 def test_empty_terms(t):
     """工程1以前では、語彙表がなくても書式の誤りにしない。語の登録は工程2から4で行う(docs/terms.md)。"""
     deck = broken_copy([{"file": "terms.yaml", "delete": True}])
@@ -773,6 +795,7 @@ def main(argv=None):
     test_classes(t)
     test_promises(t)
     test_empty_terms(t)
+    test_k05_16(t)
     test_work_order(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
