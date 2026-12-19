@@ -1,0 +1,87 @@
+# checks/inspect-chapter--ch3--1.yaml
+task: inspect-chapter
+target: 07-slides/ch3.yaml
+commit: 1197de0
+round: 1
+model: claude-opus-5-5
+results:
+- check: K07-05
+  verdict: pass
+  quote: ストーリーラインのこの章のスライドに contradiction を持つものはない(04-storyline.yaml に contradiction の項目がない)。当てるスライドがない
+- check: K07-09
+  item: ch3-s1
+  verdict: pass
+  quote: 'highlight: title「「考え方」の決まりのとおりに使う括弧」 / focus: どちらも「考え方」が決めている決まりで、社内で別に決めずにそのとおりに書けばよいこと'
+- check: K07-09
+  item: ch3-s2
+  verdict: pass
+  quote: 'highlight: point「社内の決まりとして、曜日は（）に入れて日付に添える」 / focus: 曜日を（）に入れて、日付の後ろに添える形'
+- check: K07-09
+  item: ch3-s3
+  verdict: pass
+  quote: 'highlight: items[2](社内の文書の題名) / focus: 社内の文書の題名も「」で書くこと'
+- check: K07-14
+  item: ch3-s1
+  verdict: pass
+  quote: 節 ch3-1 の qualifiers「基本とする」「括弧の中で文が終わる場合」「ただし引用部分や文以外に用いる場合を除く」「文が名詞で終わる場合を除く」… / items「（）と「」を基本に、そのまま重ねて使う」「括弧の中で文が終わるときは句点を打つ」、notes「括弧の中が文でなく語句なら、句点は打たない」。not_copied の2件は別の事実を指す参照で、理由が正しい
+- check: K07-14
+  item: ch3-s2
+  verdict: pass
+  quote: not_copied「答えの文は「「考え方」の例に合わせる」だが、…曜日の括弧は選択肢 A の例による」→ 理由「要点の「社内の決まりとして」で述べている」。理由が正しく、文が限定を弱めていない
+- check: K07-14
+  item: ch3-s3
+  verdict: pass
+  quote: not_copied「書名や文書名の場合」→「要点の「書名や文書名は」で述べている」、「社員が書くのは社内の文書の題名のほうが「多い」」は notes「研修の担当者の見方では、社員が書くのは社内の文書の題名のほうが多い」に残る。理由が正しく、文が限定を弱めていない
+- check: K07-25
+  item: ch3-s1
+  verdict: fail
+  quote: point(節 ch3-1)「括弧は「考え方」の決まりのとおり、（）と「」を基本に重ねて使い、…」 / body.data.title「「考え方」の決まりのとおりに使う括弧」
+  reason: 重複の検査に反する。中身の題が要点の「括弧は「考え方」の決まりのとおり」を繰り返し、新しい情報を足していない
+- check: K07-25
+  item: ch3-s2
+  verdict: pass
+  quote: 'point「社内の決まりとして、曜日は（）に入れて日付に添える」 / caveat「直した後: 12月19日（土）　直す前: 12月19日 土曜、12/19土」。中身は例だけで要点を繰り返さない。飾りの語はない'
+- check: K07-25
+  item: ch3-s3
+  verdict: fail
+  quote: point「社内の決まりとして、書名や文書名は、社内の文書の題名も含めて「」で書く」 / body.data.title「社内の決まりで、「」で書く題名」
+  reason: 重複の検査に反する。中身の題が要点の「社内の決まり」「「」で書く」を繰り返し、新しい情報を足していない
+- check: K07-26
+  item: ch3-s1
+  verdict: pass
+  quote: items の例文「「新しい「受付の手順」の案」を配る」「「明日から始めます。」と伝えた」が、要点にない直す前と後を足している。言い直しの検査に挙がらない
+- check: K07-26
+  item: ch3-s2
+  verdict: pass
+  quote: caveat の例「12月19日（土）」「12月19日 土曜、12/19土」が、要点にない直す前と後を足している。言い直しの検査に挙がらない
+- check: K07-26
+  item: ch3-s3
+  verdict: pass
+  quote: items の三つの題名の種類と例文(「文章の書き方の入門」「公用文作成の考え方」「出張の手引き」)が、要点にない情報を足している。言い直しの検査に挙がらない
+- check: K07-27
+  item: ch3-s1
+  verdict: pass
+  quote: notes「二つとも「考え方」の決まりで、社内で別に決めてはいない。括弧の中が文でなく語句なら、句点は打たない。…」。読み手が既に知っている内容の説明はない
+- check: K07-27
+  item: ch3-s2
+  verdict: pass
+  quote: 説明の文はなく、中身は例だけ
+- check: K07-27
+  item: ch3-s3
+  verdict: pass
+  quote: items[1] の例文「「公用文作成の考え方」に沿って書く」は例文で、「考え方」が土台であることを説明する文ではない
+- check: K07-28
+  item: ch3-s1
+  verdict: pass
+  quote: 'type: plain-list(implies: []) / holds: []。二つの「考え方」の決まりを並べるだけ'
+- check: K07-28
+  item: ch3-s2
+  verdict: pass
+  quote: 'type: statement(implies: emphasized) / highlight: point。要点の1文を強調する中身で、holds: [] と食い違わない'
+- check: K07-28
+  item: ch3-s3
+  verdict: pass
+  quote: 'type: plain-list(implies: []) / holds: []。三つの題名の種類を並べるだけ'
+- check: K07-29
+  verdict: pass
+  quote: この章のスライドを defined_in に持つ語はない。この章で初めて出る対象を指す語はない

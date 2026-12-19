@@ -1,0 +1,119 @@
+# checks/inspect-chapter--ch2--1.yaml
+task: inspect-chapter
+target: 07-slides/ch2.yaml
+commit: 1197de0
+round: 1
+model: claude-opus-5-5
+results:
+- check: K07-05
+  verdict: pass
+  quote: ストーリーラインのこの章のスライドに contradiction を持つものはない(04-storyline.yaml に contradiction の項目がない)。当てるスライドがない
+- check: K07-09
+  item: ch2-s1
+  verdict: pass
+  quote: 'highlight: 漢数字で書く数 / focus: 横書きでも漢数字で書くのは、概数と語を構成する数であること'
+- check: K07-09
+  item: ch2-s2
+  verdict: pass
+  quote: 'highlight: items[1](人数や件数) / focus: 人数や件数のような数にも、金額と同じくコンマを付けること'
+- check: K07-09
+  item: ch2-s3
+  verdict: pass
+  quote: 'highlight: title「「考え方」が一つに決めていない点を、社内で一つに決めた決まり」 / focus: どちらも「考え方」が一つに決めていない点を、社内で一つの書き方に決めたものであること'
+- check: K07-09
+  item: ch2-s4
+  verdict: fail
+  quote: 'highlight: items[3](「考え方」の例: 10時～12時、～10月4日) / focus: 直した後の書き方が、「考え方」の例と同じ形であること'
+  reason: 注目させる点は、直した後の書き方と「考え方」の例が同じ形であるという二つの間の対応だが、強調は「考え方」の例の項目だけに付き、直した後の書き方(items[0]〜[2] の sub[1])には付いていない。見せ方(show)は例を「直した後の側に」添えるとするが、中身では例が日付、時刻、幅と並ぶ4つ目の項目として離れており、強調が対応を指すと言い切れない
+- check: K07-14
+  item: ch2-s1
+  verdict: fail
+  quote: 'not_copied: {qualifier: "「など」とあり、列挙は限定でない", reason: "…要点は概数と語を構成する数を漢数字で書くと述べ、それだけだとは述べないので、要点の範囲に関わらない"} / notes「太い枠の「漢数字で書く数」は、概数と語を構成する数の二つである。そのほかの数は、横書きなら算用数字で書く」'
+  reason: not_copied の理由が、説明の文(notes)と食い違う。notes は漢数字で書く数を「二つである」とし、「そのほかの数は、横書きなら算用数字で書く」と列挙を閉じている。F005 は「語を構成する数や常用漢字表の訓による数え方などは、漢数字を使う」で列挙が閉じておらず、「三つ」のような数え方も漢数字としている。限定を落とした結果、文が事実より広い(そのほかは全て算用数字という)主張になっている
+- check: K07-14
+  item: ch2-s2
+  verdict: pass
+  quote: 'qualifiers: ["四桁以上の数"] / point「大きな数は、金額でも人数や件数でも三桁ごとにコンマで区切る」。F002 の限定を qualifiers に写している'
+- check: K07-14
+  item: ch2-s3
+  verdict: fail
+  quote: 'body.data.title「「考え方」が一つに決めていない点を、社内で一つに決めた決まり」(items[1]「「三つ」のような数え方は漢数字で書く」に当たる) / not_copied: {qualifier: "広報等で明確に数を数えているような場合などに限って", reason: "…要点の社内の決まりは、この場合も含めていつも漢数字で書くので、範囲に関わらない"}'
+  reason: 理由は要点の社内の決まりの範囲についてだけ述べ、中身の題が「三つ」を「考え方」が一つに決めていない点だとすることに触れていない。F013 は算用数字で書くのを「広報等で明確に数を数えているような場合などに限って」とし、F054 の限定「「考え方」の基本がそうなら、それに合わせます」も「考え方」に基本の書き方があることを示す。この限定を落とした中身の題は、事実より広い主張になる。見せ方(show)と語彙表(T-shanai-kimari の members に T-mittsu)が同じ分け方をしており、原因が上流にあるおそれがある
+- check: K07-14
+  item: ch2-s4
+  verdict: pass
+  quote: not_copied「例の中の書き方で、時刻や日付の書き方を定める文はない」→ 要点「「考え方」の例に合わせて」、notes「「考え方」は、日付や時刻の書き方を定める文を置いていない。「～」の使い方の例の中に、この形が出ている」。理由が正しく、文が限定を弱めていない
+- check: K07-25
+  item: ch2-s1
+  verdict: pass
+  quote: tree の葉は直す前と後の例文で、要点にない情報を足す。text「「三つ」のような数え方は、「{ch2-s3}」で扱う」。消しても意味が変わらない飾りの語はない。主体は「「考え方」の決まりでは」と書かれている
+- check: K07-25
+  item: ch2-s2
+  verdict: fail
+  quote: title「大きな数のコンマ」 / point「「考え方」の決まりでは、大きな数は、金額でも人数や件数でも三桁ごとにコンマで区切る」 / body.data.title「「考え方」の決まりでコンマを付ける大きな数」
+  reason: 重複の検査に反する。中身の題が、題と要点の「「考え方」の決まり」「大きな数」「コンマ」を繰り返し、新しい情報を足していない
+- check: K07-25
+  item: ch2-s3
+  verdict: pass
+  quote: body.data.title「「考え方」が一つに決めていない点を、社内で一つに決めた決まり」は要点にない「一つに決めていない点」を足す。items は例文と「考え方」が挙げる理由を足す。飾りの語はない。主体は「社内の決まりとして」「「考え方」は」と書かれている
+- check: K07-25
+  item: ch2-s4
+  verdict: fail
+  quote: point「社内の決まりとして、日付や時刻や「～」でつなぐ幅は、「考え方」の例に合わせて書く」 / body.data.title「社内の決まりで、「考え方」の例に合わせて書くもの」 / notes「社内では、直した後の形にそろえる」
+  reason: 重複の検査に反する。中身の題が要点の「社内の決まり」「「考え方」の例に合わせて書く」をそのまま繰り返している
+- check: K07-26
+  item: ch2-s1
+  verdict: pass
+  quote: 概数、語を構成する数、算用数字のそれぞれに直す前と後の例文(「参加は二十数人でした」「二者択一で決めます」「参加は25人でした」)を足している。言い直しの検査に挙がらない
+- check: K07-26
+  item: ch2-s2
+  verdict: pass
+  quote: items の例文「費用は12,000円です」「参加は1,200人、問い合わせは3,500件でした」が、要点にない直す前と後を足している。言い直しの検査に挙がらない
+- check: K07-26
+  item: ch2-s3
+  verdict: pass
+  quote: items の例文と「「考え方」は、全角と半角が混ざると読み取りにくくなる場合があるとする」が、要点にない情報を足している。言い直しの検査に挙がらない
+- check: K07-26
+  item: ch2-s4
+  verdict: pass
+  quote: items の直す前と後(「12/19」→「12月19日」、「9:30」→「9時30分」、「10-12時」→「10時～12時」)と「考え方」の例を足している。言い直しの検査に挙がらない
+- check: K07-27
+  item: ch2-s1
+  verdict: pass
+  quote: notes「太い枠の「漢数字で書く数」は、…例文は作った文である」。読み手が既に知っている内容の説明はない
+- check: K07-27
+  item: ch2-s2
+  verdict: pass
+  quote: notes「金額にはコンマを付けても、人数や件数には付けない書き方を直す。…」。読み手が既に知っている内容の説明はない
+- check: K07-27
+  item: ch2-s3
+  verdict: pass
+  quote: items[0].sub[2]「「考え方」は、全角と半角が混ざると読み取りにくくなる場合があるとする」。「考え方」が土台であることの説明ではない
+- check: K07-27
+  item: ch2-s4
+  verdict: pass
+  quote: notes「「考え方」は、日付や時刻の書き方を定める文を置いていない。…」。読み手が既に知っている内容の説明はない
+- check: K07-28
+  item: ch2-s1
+  verdict: pass
+  quote: 'type: tree(implies: hierarchical) / root「横書きの数」→「漢数字で書く数」(概数、語を構成する数)、「算用数字で書く数」→ 例文。上下の関係が成り立ち、holds の hierarchical、main-and-sub、grouped と食い違わない'
+- check: K07-28
+  item: ch2-s2
+  verdict: pass
+  quote: 'type: plain-list(implies: []) / holds: []。items「金額」「人数や件数」を並べるだけで、食い違う関係を書いていない'
+- check: K07-28
+  item: ch2-s3
+  verdict: pass
+  quote: 'type: plain-list(implies: []) / holds: []。二つの社内の決まりを並べるだけ'
+- check: K07-28
+  item: ch2-s4
+  verdict: pass
+  quote: 'type: plain-list(implies: []) / holds: []。日付、時刻、幅、「考え方」の例を並べるだけ'
+- check: K07-29
+  item: ch2-s1
+  verdict: pass
+  quote: 'terms.yaml T-go-kousei: defined_in: ch2-s1 / 「語を構成する数」の下に「直す前: 2者択一で決めます」「直した後: 二者択一で決めます」。例で、語の一部になっている数を示している'
+- check: K07-29
+  item: ch2-s1
+  verdict: pass
+  quote: 'T-sanyou、T-kansuuji: no_definition「先月の研修で扱った語で、読み手が知っている」。通知や報告を書く社員が知る一般的な語で、水準に合う。ただし「先月の研修で扱った」はブリーフに書かれておらず、確かめられない'

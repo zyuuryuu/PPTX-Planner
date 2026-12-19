@@ -1,0 +1,58 @@
+# checks/inspect-chapter--ch4--1.yaml
+task: inspect-chapter
+target: 07-slides/ch4.yaml
+commit: 1197de0
+round: 1
+model: claude-opus-5-5
+results:
+- check: K07-05
+  verdict: pass
+  quote: ストーリーラインのこの章のスライドに contradiction を持つものはない(04-storyline.yaml に contradiction の項目がない)。当てるスライドがない
+- check: K07-09
+  item: ch4-s1
+  verdict: pass
+  quote: 'highlight: point(章 ch4 の要点「社員は、次に書く通知や報告から、書いた後にこの一覧で数字と括弧の書き方を見直す」) / focus: 次に書く通知や報告から、書いた後はこの一覧で数字と括弧の書き方を見直すこと'
+- check: K07-14
+  item: ch4-s1
+  verdict: fail
+  quote: 'rows「大きな数は三桁ごとにコンマで区切る」 / not_copied: {qualifier: "四桁以上の数", reason: "…表の行の「大きな数は」で述べている。四桁以上であることは、本論のスライド(ch2-s2)の qualifiers で示す"}'
+  reason: not_copied の理由が正しくない。「大きな数」は「四桁以上の数」の言い換えにならず、範囲が曖昧になる。別のスライドの qualifiers で示すことは、写さない理由として認められた2つ(別の言い方で述べている、文の範囲に関わらない)のどちらにも当たらない。一覧は書いた後の見直しに単独で使う表で、ch2-s2 は手元にない
+- check: K07-14
+  item: ch4-s1
+  verdict: fail
+  quote: 'rows「括弧の中で文が終わるときは句点を打つ」 / not_copied: {qualifier: "ただし引用部分や文以外に用いる場合を除く", reason: "…引用部分の例外は表の行に入れず、本論のスライド(ch3-s1)の節の qualifiers で示す"}'
+  reason: not_copied の理由が正しくない。表の行は引用部分の例外を述べず、F024 より強い(引用部分にも句点を打つと読める)文になっている。別のスライドで示すことは、写さない理由として認められたものに当たらない
+- check: K07-14
+  item: ch4-s1
+  verdict: fail
+  quote: 'rows「括弧の中で文が終わるときは句点を打つ」 / not_copied: {qualifier: "文が名詞で終わる場合を除く", reason: "表の行には入れず、本論のスライド(ch3-s1)の節の qualifiers で示す"}'
+  reason: not_copied の理由が正しくない。表の行は名詞で終わる文の例外を述べず、F024 より強い文になっている。別のスライドで示すことは、写さない理由として認められたものに当たらない
+- check: K07-14
+  item: ch4-s1
+  verdict: fail
+  quote: 'rows の社内の決まりの列「「三つ」のような数え方は漢数字で書く」 / not_copied: {qualifier: "常用漢字表の訓による数え方", reason: "F005 の限定で、…表の社内の決まりの欄の「「三つ」のような数え方は」で述べている"}'
+  reason: not_copied の理由が正しくない。F005 の限定は「考え方」の決まり(訓による数え方は漢数字)についてのもので、社内の決まりの欄に置いた行は同じことを述べない。「考え方」の決まりの列には置かれず、表は「三つ」を「考え方」が決めていない点として示す。F013 の「広報等で…に限って」も not_copied にも sources にもなく扱われていない。見せ方(show)が「社内の決まりの欄にだけ置く」としており、原因が上流にあるおそれがある
+- check: K07-14
+  item: ch4-s1
+  verdict: pass
+  quote: caveat「「考え方」は、文書の中でそろえればよいとしている」 / not_copied「項目の細別と階層」「単位を表す符号」「符号の用い方」「（）「」『』【】以外の括弧」→ notes「表の下の文は、単位を表す符号、項目の番号の順序、【】やそのほかの括弧の使い方を指す」。caveat が当たる点の限定は説明の文で述べられている(この行は F018、F019、F020、F028、F029 の限定についての判定)
+- check: K07-25
+  item: ch4-s1
+  verdict: pass
+  quote: rows は決まりを1つずつ1文で書き、題「迷ったときに見る数字と括弧の一覧」と要点を繰り返さない。飾りの語はない。caveat の主体は「「考え方」は」と書かれている
+- check: K07-26
+  item: ch4-s1
+  verdict: pass
+  quote: table の10の決まりと caveat が、要点にない情報を足している。言い直しの検査に挙がらない
+- check: K07-27
+  item: ch4-s1
+  verdict: pass
+  quote: notes「通知や報告を書いた後に、この一覧の行を上から順に見て、自分の文と比べる。…」。読み手が既に知っている内容の説明はない
+- check: K07-28
+  item: ch4-s1
+  verdict: pass
+  quote: 'type: statement(implies: emphasized) / highlight: point。要点の1文を強調し、表を添える中身で、holds: [] と食い違わない'
+- check: K07-29
+  item: ch4-s1
+  verdict: pass
+  quote: 'T-ichiran: no_definition「資料の最後のスライドそのもので、映せば分かる」 / title「迷ったときに見る数字と括弧の一覧」。スライド自身が一覧で、理由が成り立つ'

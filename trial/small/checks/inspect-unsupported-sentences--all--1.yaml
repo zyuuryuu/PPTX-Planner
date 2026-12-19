@@ -1,0 +1,154 @@
+# checks/inspect-unsupported-sentences--all--1.yaml
+# 入力: restricted/inspect-unsupported-sentences/views/07-slides/(ch1〜ch4、10枚)と views/01-sources.yaml(写し)
+# point_from: section のスライド(ch1-s1、ch1-s2、ch3-s1、ch4-s1)の要点の文は、入力の写しに含まれないため判定していない。
+# 例文(verbatim の kind: example)は作った文なので、事実の言明としてではなく、そのスライドの決まりと事実に合うかで見た。
+task: inspect-unsupported-sentences
+target: 07-slides/
+commit: 1197de0
+round: 1
+model: claude-opus-5-5
+results:
+  # ---- ch1-s1 ----
+  - check: K07-13
+    item: ch1-s1/notes
+    verdict: fail
+    quote: "社内の決まりを置いた五つの点は、「考え方」が一つに決めていない点の一部である"
+    reason: このスライドの sources は空([])で、使う事実がない。「「考え方」が一つに決めていない点」という「考え方」についての言明(中身の levels の「「考え方」が一つに決めていない点の一部」も同じ)を裏付ける事実が、このスライドに渡されていない
+  - check: K07-13
+    item: ch1-s1/body.data.children
+    verdict: fail
+    quote: "社内の決まりに沿う点: 全角と半角 / 「三つ」のような数え方 / 日付や時刻や幅 / 曜日 / 書名や文書名"
+    reason: sources が空で、社内の決まりがこの五つの点に置かれたことを裏付ける事実がこのスライドに渡されていない
+  # ---- ch1-s2 ----
+  - check: K07-13
+    item: ch1-s2/body.data.chain[0]
+    verdict: fail
+    quote: "「考え方」が一つに決めていない点がある（全角と半角、「三つ」、日付や時刻や幅、曜日や書名や文書名の括弧）"
+    reason: 全角と半角(F011)、幅(F020)、書名や文書名の括弧(F048)は裏付けがある。しかし「日付や時刻」を「考え方」が決めていないとする事実が、このスライドの sources にない。F047 の限定は「日付を括弧で添えることを定める文はない」で日付や時刻の書き方には触れず、定める文がないとする F046 は sources にない。「曜日」の括弧も、F047 は例に曜日がないことを述べるだけで、決めていないとまでは述べていない
+  - check: K07-13
+    item: ch1-s2/body.data.chain[1]
+    verdict: pass
+    quote: "社員の書き方が分かれている（研修の担当者の印象）"
+  - check: K07-13
+    item: ch1-s2/body.data.chain[2]
+    verdict: pass
+    quote: "社内の決まりを置いて、一つの書き方にそろえる"
+  - check: K07-13
+    item: ch1-s2/body.data.example
+    verdict: fail
+    quote: "コンマや括弧の中の句点は、書き方が分かれていても「考え方」の決まりでそろうので、社内の決まりを置かない"
+    reason: 書き方が分かれていることは F031、F039 で裏付けられる。しかし「「考え方」の決まりでそろう」の根拠になるコンマの決まり(F002)と括弧の中の句点の決まり(F024)が、このスライドの sources にない
+  - check: K07-13
+    item: ch1-s2/notes
+    verdict: pass
+    quote: "社員の書き方の様子は、研修の担当者が通知や報告を直してきた中での印象で、数えた結果ではない"
+  # ---- ch2-s1 ----
+  - check: K07-13
+    item: ch2-s1/point
+    verdict: pass
+    quote: "「考え方」の決まりでは、横書きは算用数字で書き、概数や語を構成する数は漢数字で書く"
+  - check: K07-13
+    item: ch2-s1/body.data
+    verdict: pass
+    quote: "直した後: 参加は二十数人でした / 直した後: 二者択一で決めます / 直した後: 参加は25人でした"
+  - check: K07-13
+    item: ch2-s1/text
+    verdict: pass
+    quote: "「三つ」のような数え方は、「{ch2-s3}」で扱う"
+  - check: K07-13
+    item: ch2-s1/notes
+    verdict: fail
+    quote: "太い枠の「漢数字で書く数」は、概数と語を構成する数の二つである。そのほかの数は、横書きなら算用数字で書く"
+    reason: F005 は「語を構成する数や常用漢字表の訓による数え方などは、漢数字を使う」とし、「など」で列挙を閉じていない(限定「「など」とあり、列挙は限定でない」)。漢数字で書く数を「二つである」と言い切り、「そのほかの数は」算用数字で書くとする文は、事実より狭く(漢数字)、広く(算用数字)述べ、F005 の「常用漢字表の訓による数え方」(例「一つ、二つ」)とも食い違う
+  # ---- ch2-s2 ----
+  - check: K07-13
+    item: ch2-s2/point
+    verdict: pass
+    quote: "「考え方」の決まりでは、大きな数は、金額でも人数や件数でも三桁ごとにコンマで区切る"
+  - check: K07-13
+    item: ch2-s2/body.data
+    verdict: pass
+    quote: "「考え方」の決まりでコンマを付ける大きな数 / 金額 / 人数や件数"
+  - check: K07-13
+    item: ch2-s2/notes
+    verdict: pass
+    quote: "何を表す数でも、大きな数には同じようにコンマを付ける"
+  # ---- ch2-s3 ----
+  - check: K07-13
+    item: ch2-s3/point
+    verdict: pass
+    quote: "社内の決まりとして、数字はすべて半角で書き、「三つ」のような数え方は漢数字で書く"
+  - check: K07-13
+    item: ch2-s3/body.data.title
+    verdict: pass
+    quote: "「考え方」が一つに決めていない点を、社内で一つに決めた決まり"
+  - check: K07-13
+    item: ch2-s3/body.data.items[0].sub[2]
+    verdict: pass
+    quote: "「考え方」は、全角と半角が混ざると読み取りにくくなる場合があるとする"
+  - check: K07-13
+    item: ch2-s3/body.data.items
+    verdict: pass
+    quote: "数字はすべて半角で書く / 「三つ」のような数え方は漢数字で書く"
+  # ---- ch2-s4 ----
+  - check: K07-13
+    item: ch2-s4/point
+    verdict: pass
+    quote: "社内の決まりとして、日付や時刻や「～」でつなぐ幅は、「考え方」の例に合わせて書く"
+  - check: K07-13
+    item: ch2-s4/body.data
+    verdict: pass
+    quote: "「考え方」の例: 10時～12時 / ～10月4日"
+  - check: K07-13
+    item: ch2-s4/notes
+    verdict: pass
+    quote: "「考え方」は、日付や時刻の書き方を定める文を置いていない。「～」の使い方の例の中に、この形が出ている。社内では、直した後の形にそろえる"
+  # ---- ch3-s1 ----
+  - check: K07-13
+    item: ch3-s1/body.data.items[0]
+    verdict: pass
+    quote: "（）と「」を基本に、そのまま重ねて使う"
+  - check: K07-13
+    item: ch3-s1/body.data.items[1]
+    verdict: pass
+    quote: "括弧の中で文が終わるときは句点を打つ"
+  - check: K07-13
+    item: ch3-s1/notes
+    verdict: pass
+    quote: "二つとも「考え方」の決まりで、社内で別に決めてはいない。括弧の中が文でなく語句なら、句点は打たない"
+  # ---- ch3-s2 ----
+  - check: K07-13
+    item: ch3-s2/point
+    verdict: pass
+    quote: "社内の決まりとして、曜日は（）に入れて日付に添える"
+  - check: K07-13
+    item: ch3-s2/body.data.caveat
+    verdict: pass
+    quote: "直した後: 12月19日（土）"
+  # ---- ch3-s3 ----
+  - check: K07-13
+    item: ch3-s3/point
+    verdict: pass
+    quote: "社内の決まりとして、書名や文書名は、社内の文書の題名も含めて「」で書く"
+  - check: K07-13
+    item: ch3-s3/body.data
+    verdict: pass
+    quote: "本の書名 / 公的な機関が出した文書の題名 / 社内の文書の題名"
+  - check: K07-13
+    item: ch3-s3/notes
+    verdict: pass
+    quote: "研修の担当者の見方では、社員が書くのは社内の文書の題名のほうが多い。そのため、社内の文書の題名も「」で書く"
+  # ---- ch4-s1 ----
+  - check: K07-13
+    item: ch4-s1/body.data.table.rows
+    verdict: pass
+    quote: "横書きは算用数字で書く / 概数と語を構成する数は漢数字で書く / 大きな数は三桁ごとにコンマで区切る / （）と「」を基本に、そのまま重ねて使う / 括弧の中で文が終わるときは句点を打つ / 数字はすべて半角で書く / 「三つ」のような数え方は漢数字で書く / 日付や時刻や幅は「考え方」の例に合わせる / 曜日は（）に入れて日付に添える / 書名や文書名は社内の文書の題名も含めて「」で書く"
+  - check: K07-13
+    item: ch4-s1/body.data.caveat
+    verdict: fail
+    quote: "「考え方」は、文書の中でそろえればよいとしている"
+    reason: ノートはこの文が項目の番号の順序を指すとするが、F018 は「必ずしもこれに従う必要はなく」と述べるだけで、文書の中でそろえるとは述べていない。また F019「慣用に従う」、F020「慣用に倣い」「むやみに多用しない」、F029「むやみに使用しない」「必要な場合には」は、そろえること以外も求めており、「そろえればよい」は事実より弱く広く述べる。対象を限らない文のため、表に挙げた「考え方」の決まりまで含む一般化としても読める
+  - check: K07-13
+    item: ch4-s1/notes
+    verdict: pass
+    quote: "表の下の文は、単位を表す符号、項目の番号の順序、【】やそのほかの括弧の使い方を指す"
