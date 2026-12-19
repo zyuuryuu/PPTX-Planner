@@ -1,0 +1,54 @@
+# 読んだもの: build/slides/*.png の 11-ch3-cover から最後まで。文字の確かめに *.html を併せて読んだ
+# 入口の状態は渡されていない。ブリーフの読み手の知識(先月の研修、「公用文作成の考え方」があること)だけを持って読み始めた
+scenario: mid-entry
+commit: b4ea678
+round: 1
+steps:
+  - slide: ch3-cover
+    understood: 第3章「括弧と句点の書き方」。問いは、括弧のある文の句点の位置
+    carried: [句点, 公用文作成の考え方]
+  - slide: ch3-s1
+    understood: 括弧の中で文が終わるところに句点を打つ例。社員の通知や報告に当てはめるのは、この資料の判断
+    stuck: 右上の「出典」の印の意味が分からない(印の説明は2枚目にある)
+  - slide: ch3-s2
+    understood: 括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ。例外と、省いてよい場面がある
+    carried: [閉じ括弧]
+    stuck: 下の注の「限定:」と「(言い添え)」が何か分からない
+  - slide: ch3-s3
+    understood: 注釈は、文の後ろに括弧で添える補足。部分的な注釈なら閉じ括弧の後に句点
+    carried: [注釈, 部分的な注釈]
+  - slide: ch3-s4
+    understood: 文章全体の注釈なら括弧の前に句点
+    carried: [文章全体の注釈]
+    stuck: ch3-s2の「閉じ括弧の前」とここの「括弧の前」の違いで迷う
+  - slide: ch3-summary
+    understood: 第3章のまとめ
+  - slide: ch4-cover
+    understood: 迷ったときに見るもの
+  - slide: ch4-s1
+    understood: 4つの決まりの一覧。全角と半角、横書きの数字と数え方の行は、第2章を読んでいないので例を見ていないが、決まりの文としては読める
+    stuck: 一覧の決まりが、なぜこの4つなのか(第1章を読んでいないので分からない)。一覧がどこにあるのかも分からない
+  - slide: appendix-cover
+    understood: 付録
+  - slide: ap-s1
+    understood: 必ず守る決まりは、そろっていないものから選んだ
+    carried: [必ず守る決まり]
+    stuck: 「必ず守る決まり」と「言い添え」は、この入口からは説明を受けていない
+  - slide: sources-1
+    understood: 出典
+findings:
+  - slide: ch3-s2
+    kind: undefined-term
+    note: 「言い添え」はch2-s2で説明され、第3章では説明がない。第3章から読むと、ch3-s2の下の注とap-s1で分からない
+  - slide: ap-s1
+    kind: undefined-term
+    note: 「必ず守る決まり」はch1-s1で定義され、第3章以降では説明がない。ch4-s1の「一覧の決まり」との関係も分からない
+  - slide: ch3-s2
+    kind: undefined-term
+    note: 下の注の「限定:」の見出しは、どこにも説明がない(main-readerと同じ)
+  - slide: ch3-s4
+    kind: meaning-shift
+    note: 「閉じ括弧の前」(ch3-s2)と「括弧の前」(ch3-s4)が別の位置を指す(main-readerと同じ)
+  - slide: ch3-cover
+    kind: lost-position
+    note: 章扉に、この回の目標(必ず守る決まり)と、第3章がその何番目かの話かを示すものがない。途中から読むと、第3章の決まりがなぜ選ばれたのかが分からない(軽い)

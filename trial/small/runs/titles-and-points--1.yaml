@@ -1,0 +1,53 @@
+# 読んだもの: views/titles-and-points.md だけ
+# 段1と段2は行えなかった。渡された一覧にスライドの題と要点しかなく、章の要点と節の要点がない。主張の骨子の answer も渡されていない
+# 節の区切りは、スライドのIDの章の番号と、一覧の題から推した(一覧に節の題がない)
+scenario: titles-and-points
+commit: b4ea678
+round: 1
+steps:
+  - slide: stage-1
+    understood: 行えなかった。章の要点が一覧にない
+    stuck: 章の要点と、主張の骨子の answer が渡されていない
+  - slide: stage-2
+    understood: 行えなかった。節の要点が一覧にない
+    stuck: 節の要点が渡されていない
+  - slide: ch1-s1
+    understood: 受講後に、通知や報告の数字と括弧を、必ず守る決まりどおりに書ける。第1章はこの1枚
+    carried: [必ず守る決まり, 通知や報告]
+  - slide: ch2-s1
+    understood: 全角と半角の例(要点なし。題から、次の決まりの例と分かる)
+  - slide: ch2-s2
+    understood: 全角と半角は定めはないが、文書内でそろえ、数値は半角。ch2-s1と組で、全角と半角の節を支える
+    carried: [算用数字, 全角と半角]
+  - slide: ch2-s3
+    understood: 横書きの数字と数え方の例(要点なし)
+  - slide: ch2-s4
+    understood: 横書きは算用数字、数え方は漢数字。ch2-s3と組で節を支える
+    carried: [数え方]
+  - slide: ch3-s1
+    understood: 括弧の中で終わる文の例(要点なし)
+  - slide: ch3-s2
+    understood: 括弧の中で文が終わるなら閉じ括弧の前に句点
+    carried: [句点, 閉じ括弧]
+  - slide: ch3-s3
+    understood: 文末の注釈の例(要点なし)
+  - slide: ch3-s4
+    understood: 部分的な注釈なら括弧の後、文章全体の注釈なら括弧の前に句点
+    carried: [注釈, 部分的な注釈, 文章全体の注釈]
+    stuck: 「括弧の前」が、ch3-s2の「閉じ括弧の前」と同じ位置か違う位置か、題と要点だけでは判断できない
+  - slide: ch4-s1
+    understood: 4つの話題に迷えば一覧の決まりを見る。ch1-s1の「必ず守る決まり」が、ここでは「一覧の決まり」になる
+    stuck: 「必ず守る決まり」と「一覧の決まり」が同じものか
+findings:
+  - slide: ch3-s4
+    kind: meaning-shift
+    note: ch3-s2の「閉じ括弧の前」(括弧の内)と、ch3-s4の「括弧の前」が、要点の並びでは同じ位置にも別の位置にも読める
+  - slide: ch4-s1
+    kind: synonym
+    note: ch1-s1の「必ず守る決まり」と、ch4-s1の「一覧の決まり」が同じ4つを指すように読める。呼び方がそろっていない
+  - slide: ch4-s1
+    kind: wordy-sentence
+    note: 要点「…全角と半角や横書きの数字と数え方、括弧の中で終わる文、文末の注釈に迷えば…」が、4つの呼び名を全て並べて長い。「や」と「、」が混ざり、並びの切れ目が読みにくい
+  - slide: ch1-s1
+    kind: repetition
+    note: 題を目次のように並べると、第4章、節4.1、ch4-s1の題がどれも「迷ったときに見る一覧」、第1章の節1.1とch1-s1の題が「受講後にできる書き方」で重なる。一覧には章と節の題がないので、章と節の題は、別の場面で読んだ実物の目次(toc)から補った。この場面の入力だけでは確かめられない

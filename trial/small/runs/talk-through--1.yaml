@@ -1,0 +1,73 @@
+# 読んだもの: build/deck.html のノート(class="notes")を話として、画像 build/slides/*.png と合わせて順に読んだ
+# ノートがあるのは10枚(ch1-s1、ch2-s1〜s4、ch3-s1〜s4、ap-s1)。目次、印、章扉、まとめ、ch4-s1、出典にはノートがない
+scenario: talk-through
+commit: b4ea678
+round: 1
+steps:
+  - slide: toc
+    understood: (ノートなし)画面だけ。4章の話題
+  - slide: marks
+    understood: (ノートなし)画面だけ。印の説明
+  - slide: ch1-cover
+    understood: (ノートなし)
+  - slide: ch1-s1
+    understood: 話では、左の根が必ず守る決まりで、数字と括弧に分かれる。右の端の呼び名は後の決まりのスライドと最後の一覧でも同じ言い方。決まりごとに、よくない書き方と直した書き方を見せる、と約束した
+    carried: [必ず守る決まり, 公用文作成の考え方]
+  - slide: ch2-cover
+    understood: (ノートなし)
+  - slide: ch2-s1
+    understood: 話で「左は日付が全角、定員が半角」と聞いて、初めて違いが分かった。社員の通知や報告でいちばんよく見る混ざり方
+  - slide: ch2-s2
+    understood: 言い添えは、ほかの書き方も認める文。認めるのは全角か半角かの選択だけで、そろえることと数値を半角にすることは選べない。全角の数字は情報処理で数値として認識されない場合がある
+    carried: [言い添え]
+  - slide: ch2-s3
+    understood: 数え方に算用数字と漢数字が混ざった例を、漢数字にそろえた
+  - slide: ch2-s4
+    understood: 常用漢字表の訓や付表の語で数える言い方は漢数字。「3件」「20名」はそうでないので算用数字
+    stuck: 「常用漢字表の訓や付表の語」は、話で聞くだけでは入社2〜5年目の社員には難しい
+  - slide: ch2-summary
+    understood: (ノートなし)画面のまとめだけ
+  - slide: ch3-cover
+    understood: (ノートなし)
+  - slide: ch3-s1
+    understood: 括弧の中の文が終わっているので句点を付ける。付ける人と付けない人がいる
+  - slide: ch3-s2
+    understood: 例外(引用、文以外、名詞で終わる文)と、解説・広報では省いてよい。法令や告示・通知等では原則に従う
+    stuck: 話が下の注をほぼそのまま読み上げる形になる
+  - slide: ch3-s3
+    understood: 括弧の中は締切の文だけを補うので、句点は閉じ括弧の後
+  - slide: ch3-s4
+    understood: 前の文だけを補うなら閉じ括弧の後、二つ以上の文や文章全体を補うなら最後の文と括弧の間。話では「最後の文と括弧の間」と言うので、位置が画面より分かりやすい
+    stuck: 「右の枝の見本」が、画面の右側にある2つの見本のどちらを指すか、聞いただけでは迷う(文章全体の注釈は下の枝)
+  - slide: ch3-summary
+    understood: (ノートなし)
+  - slide: ch4-cover
+    understood: (ノートなし)
+  - slide: ch4-s1
+    understood: (ノートなし)画面だけ。迷ったら一覧を見る
+    stuck: この回の結論で依頼の場面なのに、話す内容がない。一覧がどこにあるかを話で聞けない
+  - slide: appendix-cover
+    understood: (ノートなし)
+  - slide: ap-s1
+    understood: 言い添えの有無の説明(全角と半角は定めがない、数え方の部分に言い添え、括弧の中の文は解説や広報で省く)
+  - slide: sources-1
+    understood: (ノートなし)
+findings:
+  - slide: ch4-s1
+    kind: unclear-ask
+    note: 結論と依頼のスライドにノートがない。発表で、一覧をどこで見られるか、何をしてほしいかが話されない。章扉とまとめにもノートがなく、発表の通しでは話がつながらない
+  - slide: ch2-s1
+    kind: point-figure-mismatch
+    note: ノートは「左は日付が全角」と説明するが、画面では左右が同じに見える。話を聞かないと例が分からない
+  - slide: ch2-s4
+    kind: too-technical
+    note: ノートの「常用漢字表の訓や付表の語で数える言い方」は、口頭では入社2〜5年目の社員に伝わりにくい
+  - slide: ch3-s4
+    kind: unclear-focus
+    note: ノートの「右の枝の見本」が、図のどの見本かが分からない。図では文章全体の注釈は下の枝で、見本はどちらも右にある
+  - slide: ch3-s2
+    kind: repetition
+    note: ノートが下の注(限定)の文をほぼそのまま繰り返し、画面の要点にない話を足していない
+  - slide: ch2-s2
+    kind: premature-premise
+    note: ノートの「全角の数字は情報処理で数値として認識されない場合がある」は、画面にも出典の注にも出ていない理由で、配布の資料だけを読む人には届かない(軽い)
