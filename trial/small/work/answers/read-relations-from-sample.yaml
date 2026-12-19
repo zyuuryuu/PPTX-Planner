@@ -1,33 +1,20 @@
-# read-relations-from-sample: 見本の画像だけから読み取った関係(含意の語彙の識別子)
-# 入力: restricted/read-relations-from-sample/views/ の画像4枚だけ。
-# target は画像のファイル名から取った(番号を除く)。各見本がどの型の見本かは、画像からは分からない。
-# 書式: 「形からの読み取りとの比較」(stages/06-patterns.md)の写しが作業のファイルにないため、
-#       作業のファイルの「独立に書く」の例(target, answer)に relations を加えた形で書いた。
+# read-relations-from-sample: 見本の画像だけから読み取った関係
+# 入力: restricted/read-relations-from-sample/views/ の画像5枚だけ。
+# target は画像のファイル名から取ったスライドのID。どの型の見本かは、画像から分からない。
+# 書式の正本(stages/06-patterns.md の「形からの読み取りとの比較」)は作業のファイルに写されておらず、開いていない。
+# そのため、手順の例の target に relations を加えた形で書いた。
 - target: ch2-s3
-  image: 01-ch2-s3.png
-  relations: [ordered, opposed, comparable, emphasized]
-  answer: >-
-    左右2つの箱を矢印でつなぐ。左が「よくない書き方」、右が「直した書き方」で、
-    左から右への順序(直す前から直した後)、対になる2つ、同じ観点で比べられる2つと読める。
-    右の箱だけ太い枠で、右がより重要と読める。矢印が原因と結果を表すとは読めない。
+  relations: [comparable, opposed, ordered, emphasized]
+  answer: 左右に同じ大きさの箱が2つ並び、左から右へ矢印がある。左が「よくない書き方」、右が「直した書き方」で、同じ文の対になっている(opposed、comparable)。矢印は直す前から直した後への順を示す(ordered)。右の箱だけ枠が太く、直した側が重要と読める(emphasized)。
 - target: ch2-s4
-  image: 02-ch2-s4.png
-  relations: [hierarchical, partition, emphasized, main-and-sub]
-  answer: >-
-    左の「横書きの数字」から2つの枝(漢数字で書く数え方、算用数字で書くもの)に分かれ、
-    それぞれの右に例が付く木の形で、上位と下位の関係がある。2つの枝は1つの基準(漢数字か算用数字か)で
-    全体を分けていると読める。漢数字の枝だけ太い枠で強調される。右端の破線の箱は例外の補足で、
-    主に対する補足と読める。漏れなく分けているかは、画像だけからは確かめられない。
+  relations: [hierarchical, partition, distinct-kinds, emphasized, main-and-sub]
+  answer: 左の「横書きの数字」から2本の枝が分かれる木の形で、上位と下位がある(hierarchical)。枝の2つ「漢数字で書く数え方」と「算用数字で書くもの」は、横書きの数字を1つの基準で分けているように見え(partition)、種類が違う(distinct-kinds)。各枝の右に例の箱が線でつながる。「漢数字で書く数え方」だけ枠が太い(emphasized)。右の破線の箱は例外の補足と読める(main-and-sub)。2つに分けたことが漏れなく重なりないかは、画像だけからは確かめられない。
 - target: ap-s1
-  image: 03-ap-s1.png
   relations: [comparable, equal-weight, emphasized]
-  answer: >-
-    4つの決まりを行に、2つの観点(言い添え、社員の通知や報告の書き方)を列にした表で、
-    行どうしを同じ観点で比べられる。行は同じ書式で並び、同じ重みと読める。
-    右の列だけ太い枠で囲まれ、その観点がより重要と読める。2つの列が独立した軸かは分からない。
+  answer: 決まり4つを行、観点2つを列にした表で、4つの決まりを同じ観点で比べられる(comparable)。行は同じ書式で、互いに同じ重み(equal-weight)。右の列「社員の通知や報告の書き方」だけ太い枠で囲まれ、この観点が重要と読める(emphasized)。
 - target: ch4-s1
-  image: 04-ch4-s1.png
-  relations: [grouped, equal-weight]
-  answer: >-
-    4つの決まりを同じ書式の箇条で並べ、同じ仲間で、同じ重みと読める。
-    並びに順序や優先があるかは、画像からは分からない。
+  relations: [grouped, equal-weight, main-and-sub]
+  answer: 4つの項目を同じ書式の箇条書きで並べ、同じ仲間で(grouped)、互いに同じ重み(equal-weight)。各項目の下に字下げした小さい文があり、項目の名前が主、その下の文が補足と読める(main-and-sub)。並びの順に意味があるかは、画像から分からない。
+- target: ch3-s2
+  relations: [main-and-sub]
+  answer: 大きな太字の文が1つと、その下に小さい文が1つある。大きな文が主で、下の文が補足と読める(main-and-sub)。項目は1つだけで、項目の間の関係はほかに読み取れない。
