@@ -636,6 +636,13 @@ def test_carry_over(t):
     code, out, entry = state()
     t.expect(code == 1 and entry.get("state") == "draft" and "K07-09" in out and "引き継げない" not in out,
              "最後の回の不合格は、前の回の合格より優先する", f"{entry} {out.strip()[-300:]}")
+    style_text = (deck / "style.yaml").read_text(encoding="utf-8")
+    (deck / "style.yaml").write_text(style_text + "accepted:\n  - {check: K07-09, artifact: 07-slides/ch1.yaml, item: ch1-s1, by: user, "
+                                     "reason: 依頼者が違いを見て残すと決めた, decision: D001}\n", encoding="utf-8")
+    code, out, entry = state()
+    t.expect(code == 0 and entry.get("state") == "checked" and "受け入れた不合格として扱う(K07-09)" in out,
+             "検査セッションの不合格も、資料の表現規約の accepted にあれば合否の判定から外す", f"{entry} {out.strip()[-300:]}")
+    (deck / "style.yaml").write_text(style_text, encoding="utf-8")
     for p in (deck / "checks").glob("inspect-*"):
         p.unlink()
     record("check-chapter-machine--ch1--1.yaml", c1, 1, [row("ch1-s6", "fail", "K07-02")], model=False)
