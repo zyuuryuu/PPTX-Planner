@@ -1776,17 +1776,19 @@ tasks:
   name: 章のスライド仕様を機械で検査する
   notes:
     - '執筆のセッションが書き終えたときと、PMが受け入れるときの2回実行する(checks.md#検査の実行)'
+    - '先にその章を描く。描画上の診断(あふれ、描かれなかった内容など)も、直した後の機械の確かめで止める(K07-40、K07-41)。通しの試行(第6回)で、直しの後のはみ出しと描けない強調が、検査1回のため最後まで残ったため足した'
   role: machine
   skill: null
-  command: 'python3 tools/check.py <資料のディレクトリ> --task check-chapter-machine --chapter <章のID> --base <章のブランチを分けた元のブランチ> --write --brief'
+  command: 'python3 tools/render.py <資料のディレクトリ> --chapter <章のID> ; python3 tools/check.py <資料のディレクトリ> --task check-chapter-machine --chapter <章のID> --base <章のブランチを分けた元のブランチ> --write --brief'
   inputs: [01-sources.yaml, 01-model.yaml, 04-storyline.yaml, 05-proof.yaml, 06-patterns.yaml, 07-slides/, style.yaml, terms.yaml]
   outputs: [checks/, status.yaml]
   sections: []
   references:
     - 'checks.md#検査の実行'
+    - 'rendering.md#ビルド'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-10, K07-11, K07-12, K07-14, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-29, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, K07-43, K07-44, K07-45, K07-46, K07-47, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22, KX-23, KX-24, KX-25, KX-26, KX-27, KX-28, KX-29, KX-30, KX-31, KX-32]
+  checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-10, K07-11, K07-12, K07-14, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-29, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, K07-40, K07-41, K07-43, K07-44, K07-45, K07-46, K07-47, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22, KX-23, KX-24, KX-25, KX-26, KX-27, KX-28, KX-29, KX-30, KX-31, KX-32]
   next: [inspect-chapter, read-back-slides, build-chapter, inspect-unsupported-sentences]
 
 - id: inspect-chapter
