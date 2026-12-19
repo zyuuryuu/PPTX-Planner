@@ -1,0 +1,154 @@
+# 資料の表現規約(数字と括弧の書き方の短い研修)
+# 写したもの: 資料の型の定義(docs/deck-types.md の training)の limits と、個人の表現規約(D002)。
+deck_type: training
+delivery: oral          # 口頭で説明する(ブリーフの「伝え方」)
+
+# 資料の型の定義 training の limits は null で、写す値がない。
+# 値は、使う工程に入る前に、設計セッションが決めて書き足し、decisions.md に残す(D002)。
+# 工程2の値は D014 で決めた。題と要点、節の上限は工程3で足した(D018)。
+limits:
+  max_claims: 3               # 10枚ほど、説明12分ほどの研修で、主張は問いの木の根の直下の数(2)を超えない見込み
+  summary_max_chars: 60       # docs/stages/02-claims.md の「7. 要約の文を書く」の値
+  sentence_max_chars:         # 「公用文作成の考え方」は50から60字ほどで読みにくさを意識するとする
+    default: 60
+    claim: 80                 # 主張は、決まりの点を挙げるため長くなる。スライドに載る題と要点は default で見る
+  max_commas: 3
+  max_kanji_run: 6
+  max_same_word: 2
+  max_no_chain: 2
+  # 工程3で足した(D018)。映して大きな文字で読むため、題は短く、要点は2行に収める
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 2          # 10枚ほどで節が5つほどになるため、1節に3枚以上は充てない
+  section_summary_min_slides: 4  # docs/open-items.md の仮の値。1節が2枚までなので、節のまとめは置かない
+
+# 工程6で足した(decisions.md D027)。型ごとの要点の位置は、型の定義の既定のまま。
+point_position:
+  default: below-title
+  tree: below-title
+  plain-list: below-title
+  cause-chain: below-body       # 原因から結果へ追った先に、要点(社内の決まりを置く理由)が来る
+  statement: body
+
+# 資料に共通の規則(docs/stages/06-patterns.md の「資料に共通の規則」)。工程6で決めた(D027)。
+# テンプレートはまだない(描画は tools/render.py の仮の枠)。枠が決めている大きさと位置は、枠に従って写した。
+common:
+  # 文字の大きさの下限。画面に映して読むため(約束 PM-05)、題と要点は既定(24pt、18pt)より上げ、枠が描く大きさに合わせた
+  font_min:
+    title: 27pt          # 枠は 36px
+    point: 20pt          # 枠は 27px(中身そのものの位置では 34px)
+    body: 18pt           # 枠は 24px
+    figure_text: 16pt    # 枠は 22px
+    note: 14pt           # 枠は 19px
+    footnote: 14pt       # 枠は 19px
+  # 色の割り当て。複数の図に出る対象は、二つの決まりの出どころ(到達目標の図、理由の図、最後の一覧の表)。
+  # 仕組みの定義はない。ほかの対象には色を割り当てず、灰色と黒で描く
+  colors:
+    「考え方」の決まり: '#1D4ED8'
+    社内の決まり: '#B45309'
+  max_hues_per_slide: 2          # 色を持つ対象が二つの決まりだけのため
+  emphasis: 注目させる点(立証の設計の focus)に当たる1か所だけを、太い黒の線(5px)で囲み、文字を太字にする。強調に色を使わない。1枚に1か所まで
+  arrows_and_shapes: 矢印は因果だけに使う(原因から結果へ、太い黒の線。添える語は「ので」)。手順と時間の流れのスライドはない。線は階層の木の親と子をつなぐ灰色の線だけで、上位と下位を示す。図形は角の丸くない四角だけを使い、形で種類を分けない。破線の枠は、図の本体に添える説明に限る
+  flow_direction: left-to-right  # 因果と階層は左から右へ流す
+  positions: 題は最上部、要点は型ごとの位置(point_position)、中身は題と要点の下、限定と出典は最下部の脚注(線で区切る)、出どころの印は題の行の右端、ページ番号は脚注の右端。凡例と単位を要する図はない
+  summary: 要約は要約の文だけとし、根拠を添えない(既定のまま)。読み手に求めること(書いた後に一覧で見直す)は要約に載せず、最後の一覧のスライドの要点で述べる。節は2枚までなので節のまとめは置かない
+  metadata: 出力するファイルの題は資料の題とし、作成者の欄は空にする(誰の名前を入れるかを依頼者に聞いていない)。作成の過程の語(依頼者、工程の名前など)は入れない
+
+# 個人の表現規約: 置き場(資料のディレクトリの外)に実体がないため、
+# docs/style-rules.md が定める初期値を、ここに写す(D002)。
+# 辞書が語を持つものは mechanical、残りは inspection とする(docs/writing.md の辞書の一覧)。
+# 依頼者が載せないと言った語(職員、質疑、演習、練習問題)は、約束の一覧の must_not で機械が見るため、ここに重ねない。
+rules:
+  - id: P001
+    rule: 情報を足さない飾りの形容を書かない
+    reason: 読み手の注意を、情報のない語に使わせない
+    check: mechanical      # 辞書 decoration.yml(KX-06)
+    issue: null
+    exceptions: []
+  - id: P002
+    rule: 読み手が知っている前提を説明しない
+    reason: ブリーフの「読み手が既に知っていること」(先月の研修の内容、「公用文作成の考え方」が土台であること)は資料で説明しない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P003
+    rule: 本題の前に前置きを書かない
+    reason: 説明は12分ほどしかない。情報のない文で時間を使わない
+    check: mechanical      # 辞書 openers.yml(KX-07)
+    issue: null
+    exceptions: []
+  - id: P004
+    rule: 資料自身の狙いや構成を語る文を書かない
+    reason: 構成は並びで示す。本文で繰り返さない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P005
+    rule: 依頼や検討の経緯を写した文を書かない
+    reason: 受講者に要るのは書き方で、資料を作る過程ではない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P006
+    rule: 専門用語と略語は、補足なしに使わない
+    reason: 受講者は決まりがあることは知っているが、細かいところは覚えていない。用語を知っている前提にしない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P007
+    rule: 接続詞の代わりに矢印や記号を使わない
+    reason: 記号は、因果、順序、変換のどれを指すかが曖昧になる
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P008
+    rule: 意味を持たないアイコン、見た目のために揃えた項目の数、意味のない囲みを使わない
+    reason: 形は読み手に意味を伝える(docs/visual-grammar.md)
+    check: inspection
+    issue: null
+    exceptions: []
+
+# 受け入れた不合格(docs/rework.md の「受け入れた不合格の記録」)。依頼者が requests/A2-4.md で違いを残すと決めたもの(D017)。
+accepted:
+  - check: K02-18
+    artifact: 02-claims.yaml
+    item: 書き方がそろうか
+    reason: 研修の後に社員の書き方がそろうかは確かめておらず、前提に置くことを依頼者に示し(Q2-4 の2の前提と限界)、依頼者はこの柱のままで進めると答えた
+    by: user
+    decision: D017
+  - check: K02-18
+    artifact: 02-claims.yaml
+    item: 読み違い
+    reason: 読み違えた例が見つかっていないことは主張に書き、スライドでは触れないこと(A1-4)を依頼者に示し(Q2-4 の2)、依頼者はこの柱のままで進めると答えた
+    by: user
+    decision: D017
+  - check: K02-18
+    artifact: 02-claims.yaml
+    item: 社内の決まりの範囲(コンマの省略)
+    reason: どちらの決まりもない点として依頼者に示し、依頼者は研修では扱わないと決めた(最後の一覧に「考え方」は文書の中でそろえればよいとしていると1行入れる。約束 PM-31)
+    by: user
+    decision: D017
+  - check: K02-18
+    artifact: 02-claims.yaml
+    item: 社内の決まりの範囲(単位の符号)
+    reason: どちらの決まりもない点として依頼者に示し、依頼者は研修では扱わないと決めた(約束 PM-31)
+    by: user
+    decision: D017
+  - check: K02-18
+    artifact: 02-claims.yaml
+    item: 【】とそのほかの括弧
+    reason: どちらの決まりもない点として依頼者に示し、依頼者は研修では扱わないと決めた(約束 PM-31)
+    by: user
+    decision: D017
+  - check: K02-23
+    artifact: 02-claims.yaml
+    item: 分からないこと
+    reason: どの点が社内の決まりかを要約の文に並べる代案を依頼者に示し、依頼者は柱のスライドで分かれば足りるとして要約の文をこのまま使うと決めた
+    by: user
+    decision: D017
+  - check: K04-07
+    artifact: 04-storyline.yaml
+    item: exercise-guide
+    reason: 研修資料の型が必ず置くとする「演習の進め方」は、依頼者が演習と練習問題を入れないと決めたため置かない(requests/A0-1.md、約束 PM-02)
+    by: user
+    decision: D003

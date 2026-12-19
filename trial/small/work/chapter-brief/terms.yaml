@@ -1,0 +1,366 @@
+# 語彙表(資料の表現規約の一部)。工程2で、要約の文、answer、主張、理由の文から語を抜き出して登録した(decisions.md D014)。
+# 抜き出しの道具(作業 extract-terms)はまだないため、形態素解析(tools/textlint/tokenize.js)で名詞と動詞を全て抜き出した。一覧は work/terms-extracted-2.txt。
+# 対象を指す語は terms に、一般の語は allowed に入れた。対象を指す語の一覧は、依頼者が確認した(requests/Q2-3.md、A2-3.md。decisions.md D015)。
+# A2-3 の直し2点(社員の意味に使わない語を使わない、書名や文書名に社内の文書の題名を入れる)を反映した。
+# banned は、依頼者が使わないと言った語を入れた(A2-3 の3で、受講者、カンマ、社内ルール、社内規定を足した)。
+# 凍結: 2026-12-19。依頼者が型の見本とあわせて承認した(requests/Q6-1.md、A6-1.md。decisions.md D029)。
+# 凍結の後は、docs/terms.md の「語の登録の手順」を経ずに、語を足すことも変えることもしない。
+terms:
+  - id: T-shain
+    term: 社員
+    kind: noun
+    definition: この会社に勤め、仕事の文書を書く人。研修では、先月の研修に出た人を指す
+    not: []
+    note: 依頼者の指定で、資料の全体でこの語にそろえる(約束 PM-01)。「受講者」と書かない(約束 PM-29)
+    defined_in: null
+    no_definition: ブリーフの「主な読み手」で、読み手自身を指す語として依頼者が決めた。読み手には説明が要らない
+  - id: T-tsuchi
+    term: 通知
+    kind: noun
+    definition: 仕事の文書のうち、相手に事柄を知らせるもの
+    not: [T-houkoku]
+    note: null
+    defined_in: null
+    no_definition: 読み手が日々書いている文書の種類で、説明が要らない
+  - id: T-houkoku
+    term: 報告
+    kind: noun
+    definition: 仕事の文書のうち、行ったことや分かったことを伝えるもの
+    not: [T-tsuchi]
+    note: null
+    defined_in: null
+    no_definition: 読み手が日々書いている文書の種類で、説明が要らない
+  - id: T-suji
+    term: 数字
+    kind: noun
+    definition: 文の中で数を表す字
+    not: []
+    note: null
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う
+  - id: T-kakko
+    term: 括弧
+    kind: noun
+    definition: 語句や文を囲む符号。（）「」『』【】など
+    not: []
+    note: null
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う
+  - id: T-kangaekata
+    term: 考え方
+    kind: noun
+    definition: 文化審議会が令和4年に建議した「公用文作成の考え方」と、その解説
+    not: []
+    note: スライドでは「「考え方」」と括弧付きで書く。最初に出るところで正式の名前を添える
+    defined_in: null
+    no_definition: ブリーフの「読み手が既に知っていること」(書き方の土台であること)にある
+  - id: T-kangaekata-kimari
+    term: 「考え方」の決まり
+    kind: noun
+    definition: 数字と括弧の書き方のうち、「考え方」が一つに決めているもの
+    excludes: [T-shanai-kimari]
+    members: [T-comma]
+    not: [T-shanai-kimari]
+    note: 社内の決まりと見分けられるように示す(約束 PM-19)。呼び名は依頼者が確認した(A2-3)
+    defined_in: ch1-s1
+    no_definition: null
+  - id: T-shanai-kimari
+    term: 社内の決まり
+    kind: noun
+    definition: 数字と括弧の書き方のうち、「考え方」が一つに決めていない点について、依頼者が社内でそろえると決めたもの
+    members: [T-mittsu, T-youbi, T-haba, T-shomei]
+    not: [T-kangaekata-kimari]
+    note: 「考え方」の決まりのように見せない(約束 PM-19)。呼び名は依頼者が確認した(A2-3)。「社内ルール」「社内規定」と書かない(約束 PM-29)
+    defined_in: ch1-s1
+    no_definition: null
+  - id: T-zenkaku
+    term: 全角
+    kind: noun
+    definition: 漢字や仮名と同じ幅で表示する数字や英字の字形
+    not: [T-hankaku]
+    note: null
+    defined_in: null
+    no_definition: 通知や報告を打つときに読み手が選んでいる字形で、説明が要らない
+  - id: T-hankaku
+    term: 半角
+    kind: noun
+    definition: 漢字や仮名の半分の幅で表示する数字や英字の字形
+    not: [T-zenkaku]
+    note: 「考え方」の決まり(データや金額)と社内の決まり(それ以外の数字)の両方に出るので、どちらの分類の members にも入れない
+    defined_in: null
+    no_definition: 通知や報告を打つときに読み手が選んでいる字形で、説明が要らない
+  - id: T-mittsu
+    term: 三つ
+    kind: noun
+    definition: 「一つ、二つ」のように、物を数える和語の数の書き方の例。社内の決まりでは漢数字で書く
+    not: []
+    note: 「3つ」と書く書き方と並べて示す
+    defined_in: null
+    no_definition: 和語で物を数える書き方の例として挙げる語で、先月の研修で扱っており読み手が知っている(工程6で決めた。D027)
+  - id: T-hizuke
+    term: 日付
+    kind: noun
+    definition: 年、月、日で示す暦の上の日
+    not: [T-youbi]
+    note: null
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う
+  - id: T-jikoku
+    term: 時刻
+    kind: noun
+    definition: 時と分で示す一日の中の時点
+    not: []
+    note: null
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う
+  - id: T-youbi
+    term: 曜日
+    kind: noun
+    definition: 日付に添えて示す、月から日までの七つの日の名前
+    not: [T-hizuke]
+    note: 社内の決まりでは（）に入れて日付に添える。「考え方」の例が（）に入れて添えているのは日付で、取り違えない(約束 PM-26)
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う
+  - id: T-haba
+    term: 幅
+    kind: noun
+    definition: 「10時～12時」のように、始めと終わりを「～」でつないで示す時刻や日付の範囲
+    not: []
+    note: 依頼者とのやり取り(Q2-2、A2-2)で使った語。依頼者が「範囲」に替えずこのままでよいとした(A2-3)。スライドで定義が要るかは工程4で決める
+    defined_in: null
+    no_definition: 「10時～12時」のような書き方を指す一般の語の意味で使い、書き方は ch2-s4 の例で見せる。ch1-s1 から使うため defined_in を置かない(工程6で決めた。D027)
+  - id: T-comma
+    term: コンマ
+    kind: noun
+    definition: 4桁以上の数を3桁ごとに区切る「,」の符号
+    not: []
+    note: 決まりの言い方は、スライドの全体で一つにそろえる(約束 PM-28)。「カンマ」と書かない(約束 PM-29)
+    defined_in: null
+    no_definition: 先月の研修で扱った符号で、読み手が知っている。ch1-s2 から使うため defined_in を置かない(工程6で決めた。D027)
+  - id: T-shomei
+    term: 書名や文書名
+    kind: noun
+    definition: 本や、公的な機関が出した文書や、社内の文書の題名
+    not: []
+    note: 依頼者の指定で、「資料名」と書かない(約束 PM-27)。社内の文書の題名も含める(依頼者の A2-3、約束 PM-30)
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う。社内の文書の題名を含むことは ch3-s3 の要点で示す。ch1-s1 から使うため defined_in を置かない(工程6で決めた。D027)
+  - id: T-sanyou
+    term: 算用数字
+    kind: noun
+    definition: 「1、2、3」のような数字
+    not: [T-kansuuji]
+    note: 工程3で章構成の要点から登録した(D018)。対象を指す語の一覧として、依頼者が章構成の確認で認めた(requests/A3-1.md の3)
+    defined_in: null
+    no_definition: 先月の研修で扱った語で、読み手が知っている
+  - id: T-kansuuji
+    term: 漢数字
+    kind: noun
+    definition: 「一、二、三」のような漢字の数字
+    not: [T-sanyou]
+    note: 工程3で章構成の要点から登録した(D018)。対象を指す語の一覧として、依頼者が章構成の確認で認めた(requests/A3-1.md の3)
+    defined_in: null
+    no_definition: 先月の研修で扱った語で、読み手が知っている
+  - id: T-kuten
+    term: 句点
+    kind: noun
+    definition: 文の終わりに打つ「。」
+    not: []
+    note: 工程3で章構成の要点から登録した(D018)。対象を指す語の一覧として、依頼者が章構成の確認で認めた(requests/A3-1.md の3)
+    defined_in: null
+    no_definition: 一般の語の意味のまま使う
+  - id: T-ichiran
+    term: 迷ったときに見る一覧
+    kind: noun
+    definition: 研修の最後に映す1枚で、数字と括弧の決まりを、社員が書いた後に見直せるようにまとめたもの
+    not: []
+    note: 依頼者の言葉(A0-1、A0-6、A2-4)。工程3で登録した(D018)。文の中で「一覧」と縮めて呼ぶ
+    defined_in: null
+    no_definition: 資料の最後のスライドそのもので、映せば分かる
+  - id: T-go-kousei
+    term: 語を構成する数
+    kind: noun
+    definition: 「二者択一」の「二」のように、語の一部になっている数
+    not: [T-mittsu]
+    note: 依頼者が A5-1 で社員に見せる言い方に決め、A6-1 の2で登録を認めた(候補 TC-05、約束 PM-42)。例の「二者択一」などは例として添える
+    defined_in: ch2-s1
+    no_definition: null
+  - id: T-kenshu-tantou
+    term: 研修の担当者
+    kind: noun
+    definition: この研修と先月の研修を受け持ち、社員の通知や報告を直してきた社内の人
+    not: [T-shain]
+    note: 依頼者自身。依頼者が A4-1 で、スライドでは「研修の担当者」と書くよう求め、A6-1 の3で先月の研修の講師と同じ人だと答えた(候補 TC-07、約束 PM-38、PM-45)
+    defined_in: null
+    no_definition: 読み手にとって、前回に続いて教える人で、説明が要らない
+# 凍結の前の候補(工程6の propose-term-merges、decisions.md D027)。同じ概念を指していそうな語の組(same)と、2つの意味で使われていそうな語(two-meanings)。
+# 判断(decision)は依頼者の答えを書く。choice の proposal は、proposal の案のとおりに決めたことを示す。全て A5-1 か A6-1 で答えが出た。候補と判断の置き場は docs に定めがないため、項目の名前は設計セッションが決めた。
+candidates:
+  - id: TC-01
+    kind: same
+    words: [考え方, 公用文作成の考え方]
+    found_in: 語彙表の T-kangaekata、素材台帳の出典と事実の文
+    proposal: スライドの文では「考え方」と括弧付きで書き、最初に出るところで正式の名前を添える(今の注記のまま)。出典の欄は正式の名前のまま
+    alternative: どのスライドでも正式の名前で書く
+    decision: {choice: proposal, by: user, from: requests/A6-1.md}
+  - id: TC-02
+    kind: same
+    words: [書名や文書名, 題名]
+    found_in: 語彙表の T-shomei(定義に「題名」を使う)、ch3-s3 の見せ方(本の書名、社内の文書の題名)
+    proposal: 決まりが当たる対象をまとめて指すときは「書名や文書名」、例で一つずつ言うときは「本の書名」「社内の文書の題名」と一般の語の「題名」を使う。別の概念として分ける
+    alternative: 「題名」も「書名や文書名」にそろえる(「社内の文書の書名や文書名」のようになり、言いにくい)
+    decision: {choice: proposal, by: user, from: requests/A6-1.md, note: 見本の ch1-s2 の「曜日や書名の括弧」を「曜日や書名や文書名の括弧」に直した(依頼者の指摘)}
+  - id: TC-03
+    kind: same
+    words: [迷ったときに見る一覧, 一覧]
+    found_in: 語彙表の T-ichiran の注記、allowed の「一覧」
+    proposal: 題では「迷ったときに見る一覧」、文の中では「一覧」と縮める(今の注記のまま)
+    alternative: 文の中でも縮めない
+    decision: {choice: proposal, by: user, from: requests/A6-1.md}
+  - id: TC-04
+    kind: same
+    words: [句点, 括弧の中の「。」]
+    found_in: requests/Q5-1.md の表(依頼者に見せた文)とスライドの文
+    proposal: 「句点」にそろえる
+    alternative: null
+    decision: {choice: 句点, by: user, from: requests/A5-1.md}
+  - id: TC-05
+    kind: same
+    words: [語を構成する数, 「二者択一」「一つ」のような数]
+    found_in: requests/Q5-1.md の表と、ch2-s1 の要点
+    proposal: 「語を構成する数」にそろえ、「二者択一」などは例として添える。あわせて「語を構成する数」を対象を指す語として登録する(定義の案は「「二者択一」の「二」のように、語の一部になっている数」)
+    alternative: 登録せず、「語」と「構成」を一般の語のまま使う
+    decision: {choice: 語を構成する数, by: user, from: requests/A5-1.md, note: 登録は A6-1 の2で認めた(T-go-kousei)}
+  - id: TC-06
+    kind: same
+    words: [三つ, 「三つ」のような数え方, 常用漢字表の訓による数え方]
+    found_in: 語彙表の T-mittsu、ch2-s3 の要点、ch2-s1 の脚注の限定(素材台帳の文字列)
+    proposal: スライドの文では「「三つ」のような数え方」と書く。「常用漢字表の訓による数え方」は脚注の限定(台帳の文字列)にだけ残り、脚注を整理するときに扱う(約束 PM-41)
+    alternative: スライドの文でも「常用漢字表の訓による数え方」を使う
+    decision: {choice: proposal, by: user, from: requests/A6-1.md}
+  - id: TC-07
+    kind: same
+    words: [研修の担当者, 依頼者, 先月の研修の講師]
+    found_in: 素材台帳の出典(「研修の担当者(先月の研修の講師、または研修の担当者)」)と事実の文(「依頼者によると」)。見本の脚注に出る
+    proposal: 「研修の担当者」を対象を指す語として登録し、台帳の置き換えの後に「依頼者」を使わない語に入れる(約束 PM-38)。「先月の研修の講師」と「研修の担当者」が同じ人かを依頼者に確かめ、同じなら出典の括弧書きを除く
+    alternative: 出典の括弧書きを残す
+    decision: {choice: 研修の担当者, by: user, from: requests/A6-1.md, note: 先月の研修の講師と同じ人。T-kenshu-tantou を登録し、「先月の研修の講師」を banned に入れた。「依頼者」は素材台帳の事実の文などに残るため、置き換えの後に banned に入れる(約束 PM-38、工程7)}
+  - id: TC-08
+    kind: two-meanings
+    words: [決まり]
+    found_in: 1章の節の題「二つの決まり」、見本の文「社内で一つに決めた決まり」
+    proposal: 単独の「決まり」は、二つの決まりをまとめて指すときと、決まりの文の一つ一つを指すときだけに使い、どちらか一方の種類を指すときは必ず「「考え方」の決まり」「社内の決まり」と書く
+    alternative: 単独の「決まり」を使わない
+    decision: {choice: proposal, by: user, from: requests/A6-1.md}
+  - id: TC-09
+    kind: same
+    words: [日付, 年月日]
+    found_in: 語彙表の T-hizuke、ch2-s3 の脚注の限定「とりわけ年月日などの一まとまりの部分」(素材台帳の文字列)
+    proposal: スライドの文では「日付」と書く。「年月日」は台帳の文字列の限定にだけ残る
+    alternative: null
+    decision: {choice: proposal, by: user, from: requests/A6-1.md}
+banned:
+  - term: 職員
+    reason: 依頼者が、資料の全体で「社員」にそろえると決めた(requests/A0-1.md、約束 PM-01)
+    use: [T-shain]
+  - term: 資料名
+    reason: 審議会の配布資料と紛らわしいと依頼者が指摘し、「書名や文書名」と書くと決めた(requests/A2-2.md、約束 PM-27)
+    use: [T-shomei]
+  - term: 受講者
+    reason: 依頼者が、「社員」にそろえ使わない言葉にすると決めた(requests/A2-3.md の3、約束 PM-29)
+    use: [T-shain]
+  - term: カンマ
+    reason: 依頼者が、「コンマ」にそろえ使わない言葉にすると決めた(requests/A2-3.md の3、約束 PM-29)
+    use: [T-comma]
+  - term: 社内ルール
+    reason: 依頼者が、「社内の決まり」にそろえ使わない言葉にすると決めた(requests/A2-3.md の3、約束 PM-29)
+    use: [T-shanai-kimari]
+  - term: 社内規定
+    reason: 依頼者が、「社内の決まり」にそろえ使わない言葉にすると決めた(requests/A2-3.md の3、約束 PM-29)
+    use: [T-shanai-kimari]
+  - term: 質疑
+    reason: 依頼者が「質問の時間」でそろえると決めた(requests/A0-4.md、約束 PM-09)
+  - term: 習得
+    reason: 依頼者が「身についたか」でよいと決めた(requests/A0-7.md、約束 PM-14)
+  - term: 数か所
+    reason: 依頼者が、同じものを指す「数か所」と「点」を「点」にそろえると決めた(requests/A2-4.md の言い方の1、約束 PM-33)。「点」は対象を指す語ではなく allowed にある
+  - term: 先月の研修の講師
+    reason: 依頼者が、研修の担当者と同じ人で「研修の担当者」に統一すると決めた(requests/A6-1.md の3、約束 PM-45)
+    use: [T-kenshu-tantou]
+allowed:
+  - 書き方
+  - 一つ
+  - 点
+  - 文書
+  - 単位
+  - 漢字
+  - 位置
+  - ずれ
+  - 混乱
+  - 混在
+  - 読み取りにくさ
+  - 理由
+  - 沿う
+  - 書く
+  - 書ける
+  - 決める
+  - 置く
+  - 分かれる
+  - 組む
+  - 挙げる
+  - 添える
+  - 使う
+  - 使い方
+  - 示す
+  - 違い
+  - 人
+  - 読み違える
+  - 例
+  - 見つかる
+  - 印刷文字
+  - 場合
+  - 避ける
+  - 省く
+  - 起きる
+  - 答える
+  - 一部
+  - 今日
+  - 目標
+  - 二つ
+  - 横書き
+  - 付け方
+  - 合わせる
+  - 触れる
+  - 基本
+  - 重ねる
+  - 中
+  - 文
+  - 終わる
+  - 打つ
+  - 入れる
+  - 社内
+  - 題名
+  - 含める
+  - 迷う
+  - 一覧
+  - 次
+  - 後
+  - 見直す
+  - 読み違い
+  # 工程4でストーリーラインの題と要点から足した一般の語(D021)
+  - 到達
+  - 概数
+  - 大
+  - 数
+  - 金額
+  - 件数
+  - 三桁
+  - 区切る
+  - 区切
+  - 方
+  - 月
+  - 日
+  - 時
+  # inspect-storyline の直しで、ch2-s1 の要点に「考え方」の語「語を構成する数」(F005)を入れたために足した語(D022)
+  - 語
+  - 構成
