@@ -1,0 +1,24 @@
+# runs/past-feedback--1.yaml
+# 入力に、過去に受けた指摘の一覧がない(04-scenarios.yaml の写しは場面の識別子だけ)。
+# 入力の中で過去の指摘に当たるものは、00-brief.md の「資料の中の呼び方は「社員」でそろえる(依頼者の指定)」だけだった。
+# この指定が守られているかを、読み手を呼ぶ箇所で確かめた。ほかの過去の指摘は確かめていない。
+scenario: past-feedback
+commit: 722c2d5
+round: 1
+steps:
+  - slide: toc
+    understood: 1.2「社員の書き方が分かれている点」で、読み手を「社員」と呼んでいる
+    carried: [社員]
+  - slide: ch1-s2
+    understood: 要点と因果の箱で「社員の書き方」と呼んでいる。「職員」「受講者」などの別の呼び方はない
+  - slide: ch1-summary
+    understood: 要点で「社員が、…書ける」と呼んでいる
+  - slide: ch2-summary
+    understood: 脚注の発言の中にも「社員」とあり、別の呼び方はない
+  - slide: ch3-summary
+    understood: 脚注の中も「社員」で、別の呼び方はない
+  - slide: ch4-s1
+    understood: 要点で「社員は、…見直す」と呼んでいる
+  - slide: sources-1
+    understood: 出典の名前の中で「社員の通知や報告」とある。全20枚で、読み手の呼び方は「社員」にそろっている
+findings: []

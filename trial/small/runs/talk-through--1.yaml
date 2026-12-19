@@ -1,0 +1,70 @@
+# runs/talk-through--1.yaml
+# 読んだもの: build/slides/ の PNG(20枚)と、build/diagnostics.json の各スライドの notes(ノート)
+# ノートを、映したスライドに添えて話す言葉として、順に読んだ
+scenario: talk-through
+commit: 722c2d5
+round: 1
+steps:
+  - slide: toc
+    understood: (ノートなし)画面だけ。4章の構成と、二つの決まりで分けて話すという約束
+    carried: [「考え方」, 二つの決まり, 社内の決まり]
+  - slide: marks
+    understood: (ノートなし)印は出典、案、今の運用の三つ
+    carried: [出典, 案, 運用]
+    stuck: 話の中でも「案」の意味が説明されない
+  - slide: ch1-cover
+    understood: (ノートなし)第1章の問いは、この研修で何ができるようになるか
+  - slide: ch1-s1
+    understood: 話で、「考え方」は「公用文作成の考え方」を指し、「考え方」の決まりは「考え方」が一つに決めている書き方だと説明される。「幅」は「～」でつなぐ書き方。画面の到達目標と5点の木と合わせて理解できた
+    carried: [「考え方」の決まり, 社内の決まりに沿う点, 幅]
+  - slide: ch1-s2
+    understood: 話で、「考え方」が一つに決めていない点の中身(全角と半角はそろえるとだけ、数え方は漢数字が基本で広報では算用数字も、幅と日付と時刻は例だけ、曜日と書名は定めなし)が説明され、書き方の様子は担当者の印象だと断られる。画面の因果の3つの箱を支えている
+    carried: [コンマ, 括弧の中の句点]
+  - slide: ch1-summary
+    understood: (ノートなし)要点は読めるが、画面は本文と脚注が重なっていて、話す側も読み上げられない
+  - slide: ch2-cover
+    understood: (ノートなし)第2章の問いは数字の書き方
+  - slide: ch2-s1
+    understood: 話で、太い枠が横書きでも漢数字で書く数であり、「考え方」は図の二つに限らず「など」と挙げていると補われる。例文は作った文
+    carried: [算用数字, 漢数字, 概数, 語を構成する数]
+  - slide: ch2-s2
+    understood: 話で、人数や件数にも金額と同じくコンマを付け、太い枠がそれを指すと説明される
+  - slide: ch2-s3
+    understood: 話で、二つとも「考え方」だけではそろわない点を社内で一つに決めたものと説明される。ch1-s2 の話とつながる
+    carried: [全角, 半角]
+    stuck: 画面の「12345(全角)」と「12345(半角)」の違いが見えず、話でも補われない
+  - slide: ch2-s4
+    understood: 話で、直した後の形は「考え方」が「～」の例に出している時刻と日付の形と同じで、社内ではこの形にそろえると説明される
+  - slide: ch2-summary
+    understood: (ノートなし)要点は読めるが、画面は本文と脚注が重なり、発言のような脚注が映る
+  - slide: ch3-cover
+    understood: (ノートなし)第3章の問いは括弧の使い方
+  - slide: ch3-s1
+    understood: 話で、二つとも「考え方」の決まりで社内では別に決めないこと、括弧の中が語句なら句点を打たないことが補われる
+    carried: [括弧の重ね方]
+  - slide: ch3-s2
+    understood: 話は「曜日は、日付の後ろに（）に入れて添える」で、画面の要点と同じことを言い直している
+  - slide: ch3-s3
+    understood: 話で、担当者の見方では社員が書くのは社内の文書の題名が多いので、社内の文書の題名も「」で書くと説明される
+    stuck: 社内の文書の題名が多いことが、なぜ「」を選ぶ理由になるのかが分からない
+  - slide: ch3-summary
+    understood: (ノートなし)本文2行は読めるが、脚注は読めない
+  - slide: ch4-cover
+    understood: (ノートなし)第4章の問いは、書いた後に迷ったら何を見るか
+  - slide: ch4-s1
+    understood: 話で、書いた後にこの一覧を上から順に見て自分の文と比べると、使い方が示される。何をすればよいかが分かる。懸念「覚えられない」「見る先がほしい」に答えている
+  - slide: sources-1
+    understood: (ノートなし)出典の一覧
+findings:
+  - slide: ch3-s3
+    kind: leap
+    note: ノートの「社員が書くのは社内の文書の題名のほうが多い。そのため、社内の文書の題名も「」で書く」で、多いことから「」を選ぶことへのつながりが分からない
+  - slide: ch3-s2
+    kind: stall
+    note: ノートが画面の要点「曜日は（）に入れて日付に添える」をほぼそのまま言い直すだけで、話を聞いても理解が深まらない
+  - slide: ch1-summary
+    kind: unreadable-sentence
+    note: 本文と脚注が重なった画面を映すことになり、話す側も読み上げられない。ch2-summary、ch3-summary も同じ
+  - slide: ch2-s3
+    kind: point-figure-mismatch
+    note: 全角と半角の例が画面で同じに見え、ノートも違いを補わない

@@ -1,0 +1,80 @@
+# runs/skeptic--1.yaml
+# 読んだもの: build/slides/ の PNG(20枚)。結論(社内の決まりを置き、それに沿って書く)に懐疑的な社員として読む
+scenario: skeptic
+commit: 722c2d5
+round: 1
+steps:
+  - slide: toc
+    understood: 「考え方」に加えて社内の決まりを覚えさせる資料らしい。決まりが増えると、かえって覚えられないのではと疑う
+    carried: [「考え方」, 二つの決まり, 社内の決まり]
+  - slide: marks
+    understood: 印は出典、案、今の運用の三つ
+    carried: [出典, 案, 運用]
+    stuck: 「案」の決まりに従う必要があるのか、まだ意見を言えるのかが分からない
+  - slide: ch1-cover
+    understood: 第1章の問いは「この研修で何ができるようになるか」
+  - slide: ch1-s1
+    understood: 社内の決まりに沿うのは5点に限られ、ほかは「考え方」どおり。増えるのは5点だけと分かり、疑いは少し和らぐ。ただし到達目標の印は「案」
+    carried: [「考え方」の決まり, 社内の決まりに沿う点, 幅]
+  - slide: ch1-s2
+    understood: 社内の決まりの理由は、書き方が分かれていること。ただしその根拠は研修の担当者の印象で、数えた結果ではないと明示されている。正直だが、根拠としては弱い。コンマと句点は「考え方」でそろうので社内の決まりを置かない、という線引きは納得できる
+    carried: [コンマ, 括弧の中の句点]
+    stuck: 書き方が分かれていて困った例(読み手の誤解など)が示されず、そろえる必要の強さが分からない
+  - slide: ch1-summary
+    understood: 要点は読める。脚注は読めず、作りかけの資料に見えて信頼が下がる
+  - slide: ch2-cover
+    understood: 第2章の問いは数字の書き方
+  - slide: ch2-s1
+    understood: 「考え方」の決まりで、横書きは算用数字、概数と語を構成する数は漢数字。出典があり、異論はない
+    carried: [算用数字, 漢数字, 概数, 語を構成する数]
+  - slide: ch2-s2
+    understood: 大きな数は三桁ごとにコンマ。出典があり、異論はない
+  - slide: ch2-s3
+    understood: 社内の決まりで、数字はすべて半角、「三つ」は漢数字。「考え方」もデータや金額は半角とし、数え方は漢数字を基本とするので、その範囲で一つに決めたと分かる
+    carried: [全角, 半角]
+    stuck: 「考え方」が広報などで算用数字も認める中で、社内で漢数字に限る理由は述べられていない
+  - slide: ch2-s4
+    understood: 日付、時刻、幅は「考え方」の例の形に合わせる。「考え方」の例に合わせるので、根拠として受け入れやすい
+  - slide: ch2-summary
+    understood: 要点は読める。脚注に「私の考えとは違いますが、「考え方」の基本がそうなら、それに合わせます」のような発言が見え、社内で異論があったのかと疑う
+  - slide: ch3-cover
+    understood: 第3章の問いは括弧の使い方
+  - slide: ch3-s1
+    understood: 括弧の重ね方と句点は「考え方」の決まりで、社内では別に決めない。出典があり、異論はない
+    carried: [括弧の重ね方]
+  - slide: ch3-s2
+    understood: 曜日は（）に入れる。「考え方」に定めがない点を、社内で決めたもの
+    stuck: なぜ（）なのか、理由が述べられていない
+  - slide: ch3-s3
+    understood: 書名や文書名は「」で書く。『』を使わない
+    stuck: 『』でなく「」を選んだ理由が述べられていない。この資料自身の脚注は文書名を「」で囲んでいない
+  - slide: ch3-summary
+    understood: 本文2行は ch3-s1〜s3 と同じ。脚注は読めない
+  - slide: ch4-cover
+    understood: 第4章の問いは、書いた後に迷ったら何を見るか
+  - slide: ch4-s1
+    understood: 一覧の8項目を、書いた後に見直す。覚えなくてよいので負担は小さい。ただし一覧は「案」の印で、決まったものかは分からない
+  - slide: sources-1
+    understood: 社内の決まりの出典は、研修の担当者が決めたこと、求めたこと、印象の3件
+findings:
+  - slide: ch1-s1
+    kind: contradiction
+    note: 社内の決まりの節(ch1-s1、ch2-s3、ch2-s4、ch3-s2、ch3-s3、ch4-s1)の印が「案」だが、脚注と sources-1 の出典は「研修の担当者が、社内でそろえる書き方として決めたこと」で、決まったものか案かが食い違う
+  - slide: ch3-s3
+    kind: leap
+    note: 社内の決まりで書名や文書名を「」にするが、『』でなく「」を選ぶ理由が示されない。ch3-s2 の曜日の（）も同じ
+  - slide: ch3-s3
+    kind: contradiction
+    note: 書名や文書名は「」で書くとしながら、この資料の脚注と sources-1 は「公用文作成の考え方(文化審議会建議)」を「」で囲まない
+  - slide: ch2-summary
+    kind: unreadable-sentence
+    note: 脚注に内部の番号と、検討中の発言(「私の考えとは違いますが」「表で困る声が出たら、そのとき考えます」)が出ている。読み手には決まりに異論があるように読める
+  - slide: ch1-summary
+    kind: unreadable-sentence
+    note: 本文と脚注が重なり、脚注は内部の番号を含む語句の羅列で読めない
+  - slide: ch3-summary
+    kind: unreadable-sentence
+    note: 脚注が内部の番号(F023、A2-3.md など)を含む語句の羅列で読めない
+  - slide: ch4-s1
+    kind: abandoned-framework
+    note: ch1-s1 の二分(「考え方」の決まりと社内の決まり)にない「どちらの決まりもない」点が、最後の項目で初めて出る
