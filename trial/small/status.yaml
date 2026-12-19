@@ -26,18 +26,19 @@ artifacts:
     - checks/check-plan-machine--all--2.yaml
   01-plan.yaml:
     state: draft
-    commit: 4221f80
-    rounds: 2
+    commit: 1e5ff41
+    rounds: 3
     checks:
     - checks/check-plan-machine--all--2.yaml
-    - checks/check-sources-machine--all--2.yaml
+    - checks/check-sources-machine--all--3.yaml
     - checks/inspect-plan--all--1.yaml
   01-sources.yaml:
-    state: checked
-    commit: 4221f80
-    rounds: 2
+    state: draft
+    commit: 1e5ff41
+    rounds: 3
     checks:
-    - checks/check-sources-machine--all--2.yaml
+    - checks/check-sources-machine--all--3.yaml
+    - checks/inspect-sources--all--1.yaml
 slides: {}
 fixed:
 - record: checks/inspect-brief--all--1.yaml
