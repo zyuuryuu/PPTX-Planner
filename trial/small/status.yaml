@@ -29,26 +29,26 @@ artifacts:
     - checks/inspect-plan--all--2.yaml
   01-sources.yaml:
     state: draft
-    commit: 80c3818
-    rounds: 4
+    commit: 14355bc
+    rounds: 3
     checks:
-    - checks/check-claims-machine--all--4.yaml
+    - checks/check-claims-machine--all--3.yaml
     - checks/check-sources-machine--all--1.yaml
     - checks/inspect-claims--all--3.yaml
     - checks/inspect-sources--all--2.yaml
   02-answers.yaml:
-    state: draft
-    commit: 80c3818
-    rounds: 4
+    state: checked
+    commit: 14355bc
+    rounds: 3
     checks:
-    - checks/check-claims-machine--all--4.yaml
+    - checks/check-claims-machine--all--3.yaml
     - checks/inspect-claims--all--3.yaml
   02-claims.yaml:
     state: draft
-    commit: 80c3818
-    rounds: 4
+    commit: 14355bc
+    rounds: 3
     checks:
-    - checks/check-claims-machine--all--4.yaml
+    - checks/check-claims-machine--all--3.yaml
     - checks/compare-derived-answer--all--2.yaml
     - checks/compare-summary-reading--all--2.yaml
     - checks/inspect-claims--all--3.yaml
