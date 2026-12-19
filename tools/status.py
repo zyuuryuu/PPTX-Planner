@@ -135,7 +135,7 @@ def find_item(doc, item):
 
     def walk(x):
         if isinstance(x, dict):
-            if str(x.get("id")) == item:
+            if str(x.get("id")) == item or str(x.get("question")) == item:   # 問いごとの答えは question で指す
                 hits.append(x)
             if item in x:
                 hits.append({item: x[item]})
@@ -180,6 +180,27 @@ def apply_wording(text, replace):
     return text
 
 
+def read_artifact(root, commit, target):
+    """成果物の版の中身。ブリーフ(Markdown)は見出しごとの項目にする。得られなければ None。"""
+    text = old_text(root, None, commit, target)
+    if target.endswith(".md"):
+        return brief_items_of(text) if text is not None else None
+    return parse(text)
+
+
+def item_parts(doc, item):
+    """item が指す部分の並び。「A と B」の組はそれぞれ。どれかが見つからなければ None。"""
+    if doc is None:
+        return None
+    parts = [p.strip() for p in C.re.split(r" と |、|,", item) if p.strip()]
+    found = [find_item(doc, p) for p in parts]
+    return None if not found or any(f is None for f in found) else found
+
+
+def item_in(root, target, commit, item):
+    return item_parts(read_artifact(root, commit, target), item) is not None
+
+
 def carried_rows(root, target, groups, newest, wording=(), fixed=()):
     """成果物について、今の版(newest)に当てはまる検査の行を集める。docs/rework.md の「前の回の合格の引き継ぎ」。
     各作業の最後の回の行に加えて、検査セッションの記録では、前の回にあって最後の回が見ていない行も集める。
@@ -204,6 +225,12 @@ def carried_rows(root, target, groups, newest, wording=(), fixed=()):
         parts = [p.strip() for p in C.re.split(r" と |、|,", item) if p.strip()]
         found = [find_item(doc, p) for p in parts]
         return None if not found or any(f is None for f in found) else found
+
+    def elsewhere(doc, item, commit):
+        """複数の成果物を対象にする記録で、item がこの成果物になく、ほかの対象の成果物にある。"""
+        others = [t for t in C.target_files(doc.get("target")) if t != target]
+        return bool(others) and tree(commit) is not None and located(commit, item) is None and \
+            any(item_in(root, t, commit, item) for t in others)
 
     def fix_for(name, key):
         """行についての直しの届け出のうち、指す部分が届け出の版から newest まで変わっていないもの。"""
@@ -249,6 +276,8 @@ def carried_rows(root, target, groups, newest, wording=(), fixed=()):
                     continue
                 before = located(c, key[1]) if item is not None else None
                 after = located(newest, key[1]) if before is not None else None
+                if before is None and item is not None and elsewhere(doc, key[1], newest):
+                    continue                    # 複数の成果物を対象にする記録で、ほかの成果物を指す行
                 if before is not None and after == before:
                     rows.append(row)
                     carried[name] = carried.get(name, 0) + 1
@@ -470,19 +499,20 @@ def record_fix(root, record, rows, note):
     if "model" not in doc:
         return [f"{record} は機械の検査の記録である。機械の検査は回し直す"], False
     targets = [t for t in C.target_files(doc.get("target")) if (root / t).is_file()]
-    if len(targets) != 1:
-        return [f"{record} の対象が1つの成果物でない({doc.get('target')})"], False
-    target, base = targets[0], doc.get("commit")
+    if not targets:
+        return [f"{record} の対象の成果物がない({doc.get('target')})"], False
+    base = doc.get("commit")
     head = git(root, "rev-parse", "--short", "HEAD")
     if head is None or head.returncode != 0:
         return ["Gitの版が得られない"], False
     head = head.stdout.strip()
-    if git(root, "status", "--porcelain", "--", target).stdout.strip():
-        return [f"{target}: コミットしていない変更がある。コミットしてから届け出る"], False
-    read = (lambda t: brief_items_of(t) if t is not None else None) if target.endswith(".md") else parse   # ブリーフは Markdown
-    before, after = read(old_text(root, None, base, target)), read(old_text(root, None, head, target))
-    if before is None or after is None:
-        return [f"{target}: 版 {base} か {head} の文面が得られない"], False
+    dirty = [t for t in targets if git(root, "status", "--porcelain", "--", t).stdout.strip()]
+    if dirty:
+        return [f"{'、'.join(dirty)}: コミットしていない変更がある。コミットしてから届け出る"], False
+    trees = {t: (read_artifact(root, base, t), read_artifact(root, head, t)) for t in targets}
+    unread = [t for t, (b, a) in trees.items() if b is None or a is None]
+    if unread:
+        return [f"{'、'.join(unread)}: 版 {base} か {head} の文面が得られない"], False
     have = {(r.get("check"), None if r.get("item") is None else str(r["item"])) for r in C.dicts(doc.get("results"))}
     problems, entries = [], []
     for spec in dict.fromkeys(rows):
@@ -492,26 +522,26 @@ def record_fix(root, record, rows, note):
             problems.append(f"{spec}: {record} にこの行がない")
             continue
         if key[1] is None:
-            changed = not unchanged_between(root, base, head, target)
+            changed = any(not unchanged_between(root, base, head, t) for t in targets)
+            hit = targets
         else:
-            parts = [p.strip() for p in C.re.split(r" と |、|,", key[1]) if p.strip()]
-            old = [find_item(before, p) for p in parts]
-            new = [find_item(after, p) for p in parts]
-            if any(n is None for n in new):
+            hit = [t for t in targets if item_parts(trees[t][1], key[1]) is not None]
+            if not hit:
                 problems.append(f"{spec}: 版 {head} に、行の指す部分がない。消した項目は届け出なくてよい")
                 continue
-            changed = old != new
+            changed = any(item_parts(trees[t][0], key[1]) != item_parts(trees[t][1], key[1]) for t in hit)
         if not changed:
             problems.append(f"{spec}: 版 {base} から、行の指す部分が変わっていない。直していない")
             continue
-        entries.append({"record": record, "target": target, "check": cid, "item": key[1], "base": base, "commit": head,
-                        "note": note.strip()})
+        entries += [{"record": record, "target": t, "check": cid, "item": key[1], "base": base, "commit": head,
+                     "note": note.strip()} for t in hit]
     if problems:
         return problems + ["どの行も記録していない"], False
     status = load_status(root)
     status["fixed"].extend(entries)
     save_status(root, status)
-    shown = "、".join(f"{e['check']}{'/' + e['item'] if e['item'] else ''}" for e in entries)
+    shown = "、".join(dict.fromkeys(f"{e['check']}{'/' + e['item'] if e['item'] else ''}" for e in entries))
+    target = "、".join(dict.fromkeys(e["target"] for e in entries))
     return [f"{target}: 直しを記録した(版 {base}→{head}、{shown})。検査セッションは起こし直さない。機械の検査は回し直す"], True
 
 
