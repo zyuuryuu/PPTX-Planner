@@ -1,7 +1,7 @@
 # 状態の記録。機械の命令(tools/status.py、tools/check.py --write)だけが書く。直接は直さない。
 artifacts:
   00-brief.md:
-    state: checked
+    state: approved
     commit: 08b70c1
     rounds: 2
     checks:
@@ -10,6 +10,8 @@ artifacts:
     carried_over:
     - record: checks/inspect-brief--all--1.yaml
       rows: 3
+    approved_by: user
+    approved_on: '2026-12-19'
   promises.yaml:
     state: draft
     commit: 0af4bed
