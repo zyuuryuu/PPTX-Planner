@@ -70,3 +70,42 @@ rules:
     check: inspection
     issue: null
     exceptions: []
+
+# 受け入れた不合格(docs/rework.md の「受け入れた不合格の記録」)。依頼者が requests/A2-4.md で違いを残すと決めたもの(D017)。
+accepted:
+  - check: K02-18
+    artifact: 02-claims.yaml
+    item: 書き方がそろうか
+    reason: 研修の後に社員の書き方がそろうかは確かめておらず、前提に置くことを依頼者に示し(Q2-4 の2の前提と限界)、依頼者はこの柱のままで進めると答えた
+    by: user
+    decision: D017
+  - check: K02-18
+    artifact: 02-claims.yaml
+    item: 読み違い
+    reason: 読み違えた例が見つかっていないことは主張に書き、スライドでは触れないこと(A1-4)を依頼者に示し(Q2-4 の2)、依頼者はこの柱のままで進めると答えた
+    by: user
+    decision: D017
+  - check: K02-18
+    artifact: 02-claims.yaml
+    item: 社内の決まりの範囲(コンマの省略)
+    reason: どちらの決まりもない点として依頼者に示し、依頼者は研修では扱わないと決めた(最後の一覧に「考え方」は文書の中でそろえればよいとしていると1行入れる。約束 PM-31)
+    by: user
+    decision: D017
+  - check: K02-18
+    artifact: 02-claims.yaml
+    item: 社内の決まりの範囲(単位の符号)
+    reason: どちらの決まりもない点として依頼者に示し、依頼者は研修では扱わないと決めた(約束 PM-31)
+    by: user
+    decision: D017
+  - check: K02-18
+    artifact: 02-claims.yaml
+    item: 【】とそのほかの括弧
+    reason: どちらの決まりもない点として依頼者に示し、依頼者は研修では扱わないと決めた(約束 PM-31)
+    by: user
+    decision: D017
+  - check: K02-23
+    artifact: 02-claims.yaml
+    item: 分からないこと
+    reason: どの点が社内の決まりかを要約の文に並べる代案を依頼者に示し、依頼者は柱のスライドで分かれば足りるとして要約の文をこのまま使うと決めた
+    by: user
+    decision: D017
