@@ -1,0 +1,15 @@
+task: inspect-chapters
+target:
+  - 03-chapters.yaml
+commit: 7afb444
+round: 2
+model: claude-opus-5-5
+# 再検査。前回(inspect-chapters--all--1.yaml)の不合格 K03-15(ch4)と、直した箇所に依存する条件に限る。
+# 直した箇所は、03-chapters.yaml の ch4 への注記3行と decisions.md の D016 の追加だけで、ch4 の point、question、title、sections は変わっていない。
+# そのため K03-07、K03-08、K03-09、K03-17、K03-18、K03-19、K03-20 の判定は前回から変わらず、検査し直していない。
+results:
+  # ---- K03-15 結びの章の要点が、誰が、何を、いつまでにするかの形で述べている。決まっていない項目は未定として記録する
+  - check: K03-15
+    item: ch4
+    verdict: pass
+    quote: "point: 社員は、この回の後に通知や報告を書くときから、迷ったら一覧の決まりで書き方を確かめる / 注記: いつまでには未定。依頼者は期限を示していない(request.md、ブリーフ、A0-1〜A3-1)。…章立ての承認の依頼(requests/Q3-2.md)で依頼者に示す(decisions.md の D016)。 / D016: ch4 の「いつまでに」を未定とし、ここと章構成の ch4 の注記に記録する。(誰が=「社員は」、何を=「迷ったら一覧の決まりで書き方を確かめる」は要点にあり、決まっていない「いつまでに」は未定として 03-chapters.yaml の ch4 の注記と decisions.md の D016 に記録されている。request.md、A*.md、00-brief.md に「期限」「いつまで」「までに」の語はなく、期限の指定がないという記録の前提は確かめた。要点の文は前回と同じで、新しい問題は生じていない)"
