@@ -878,6 +878,13 @@ def test_brief(t):
     shutil.rmtree(deck.parent)
 
 
+def test_ruling_packet(t):
+    """裁定の抜粋が、指摘と、指摘の指すスライド、その出典の事実を含む。"""
+    code, out, err = tool("ruling_packet.py", MINI, "runs")
+    t.expect(code == 0 and "指摘 1件" in out and "### ch1-s1" in out and "- F002:" in out and "応答率" in out,
+             "ruling_packet.py は、実行の記録の指摘と、指すスライドと出典の事実を抜き出す", (out + err)[-300:])
+
+
 def test_work_order(t):
     """work_order.py --input が、ファイル名の決まらない入力を写しの置き場に複製する(docs/organization.md の「限った入力の写し」)。"""
     base = Path(tempfile.mkdtemp(prefix="selftest-wo-"))
@@ -952,6 +959,7 @@ def main(argv=None):
     test_empty_terms(t)
     test_k05_16(t)
     test_brief(t)
+    test_ruling_packet(t)
     test_work_order(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])
