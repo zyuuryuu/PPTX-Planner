@@ -34,28 +34,28 @@ artifacts:
     - checks/inspect-plan--all--1.yaml
   01-sources.yaml:
     state: draft
-    commit: ac9a600
+    commit: e37fd3a
     rounds: 4
     checks:
-    - checks/check-claims-machine--all--3.yaml
+    - checks/check-claims-machine--all--4.yaml
     - checks/check-sources-machine--all--4.yaml
     - checks/inspect-sources--all--1.yaml
   02-answers.yaml:
     state: checked
-    commit: ac9a600
-    rounds: 3
+    commit: e37fd3a
+    rounds: 4
     checks:
-    - checks/check-claims-machine--all--3.yaml
+    - checks/check-claims-machine--all--4.yaml
     - checks/inspect-claims--all--1.yaml
     carried_over:
     - record: checks/inspect-claims--all--1.yaml
       rows: 22
   02-claims.yaml:
     state: draft
-    commit: ac9a600
-    rounds: 3
+    commit: e37fd3a
+    rounds: 4
     checks:
-    - checks/check-claims-machine--all--3.yaml
+    - checks/check-claims-machine--all--4.yaml
     - checks/compare-derived-answer--all--1.yaml
     - checks/compare-summary-reading--all--1.yaml
     - checks/inspect-claims--all--1.yaml
