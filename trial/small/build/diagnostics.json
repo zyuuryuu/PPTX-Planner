@@ -1,7 +1,7 @@
 {
  "tool": "tools/render.py",
  "level": "full",
- "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+ "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
  "count": 20,
  "measures": [
   "text-contrast",
@@ -25,8 +25,8 @@
  ],
  "pdf": "deck.pdf",
  "summary": {
-  "error": 42,
-  "warning": 6,
+  "error": 41,
+  "warning": 8,
   "info": 0
  },
  "slides": [
@@ -50,7 +50,7 @@
    },
    "emphasis": [],
    "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   },
@@ -74,7 +74,7 @@
    },
    "emphasis": [],
    "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   },
@@ -98,7 +98,7 @@
    },
    "emphasis": [],
    "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   },
@@ -125,8 +125,8 @@
    "emphasis": [
     "社内の決まりに沿う点"
    ],
-   "notes": "社内の決まりを置いた五つの点は、「考え方」が一つに決めていない点の一部である。そのほかの点は「考え方」の決まりに沿って書く",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "notes": "「考え方」は、文化審議会の「公用文作成の考え方」を指す。「「考え方」の決まり」は、「考え方」が一つに決めている書き方である。研修で示すほかの点は、「考え方」の決まりに沿って書く。「幅」は、時刻や日付の始めと終わりを「～」でつなぐ書き方を指す",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   },
@@ -153,40 +153,55 @@
    "emphasis": [
     "chain[0]"
    ],
-   "notes": "社員の書き方の様子は、研修の担当者が通知や報告を直してきた中での印象で、数えた結果ではない",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "notes": "「考え方」が一つに決めていない点は、次のとおりである。数字の全角と半角は、文書の中でそろえるとだけする。「三つ」のような数え方は、漢数字を基本とし、広報などで数を数える場合に限って算用数字でも書くとする。「～」でつなぐ幅と日付と時刻は、例に出ているだけで定める文がない。曜日の括弧と書名や文書名の括弧も、定める文がない。社員の書き方の様子は、研修の担当者が通知や報告を直してきた中での印象で、数えた結果ではない",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [
     {
      "slide": "ch1-s2",
      "kind": "footnote-lines",
      "severity": "warning",
      "target": "footnote",
-     "message": "脚注が 3 行になった(目安は2行まで)"
+     "message": "脚注が 4 行になった(目安は2行まで)"
+    },
+    {
+     "slide": "ch1-s2",
+     "kind": "word-break",
+     "severity": "warning",
+     "target": "footnote",
+     "message": "語の途中で折り返した: 「について」(える書き方に|ついて求めた)"
+    },
+    {
+     "slide": "ch1-s2",
+     "kind": "word-break",
+     "severity": "warning",
+     "target": "r1",
+     "message": "語の途中で折り返した: 「てい」(一つに決めて|いない点で、)"
     }
    ],
    "wraps": [
     {
      "target": "chain[0]",
      "lines": [
-      "「考え方」が一つに",
-      "決めていない点がある",
-      "（全角と半角、「三つ」、",
-      "日付や時刻や幅、曜日や",
-      "書名や文書名の括弧）"
+      "「考え方」が一つに決めて",
+      "いない点で、社員の",
+      "書き方が分かれている",
+      "（研修の担当者の印象）"
      ]
     },
     {
      "target": "chain[1]",
      "lines": [
-      "社員の書き方が分かれて",
-      "いる（研修の担当者の印象）"
+      "その点は、「考え方」の",
+      "決まりだけでは一つの",
+      "書き方にそろわない"
      ]
     },
     {
      "target": "chain[2]",
      "lines": [
-      "社内の決まりを置いて、",
-      "一つの書き方にそろえる"
+      "研修の担当者が社内の",
+      "決まりを置き、一つの",
+      "書き方にそろえる"
      ]
     }
    ]
@@ -213,7 +228,7 @@
    },
    "emphasis": [],
    "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [
     {
      "slide": "ch1-summary",
@@ -378,7 +393,7 @@
    },
    "emphasis": [],
    "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   },
@@ -405,24 +420,9 @@
    "emphasis": [
     "漢数字で書く数"
    ],
-   "notes": "太い枠の「漢数字で書く数」は、概数と語を構成する数の二つである。そのほかの数は、横書きなら算用数字で書く。例文は作った文である",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
-   "diagnostics": [
-    {
-     "slide": "ch2-s1",
-     "kind": "overflow",
-     "severity": "error",
-     "target": "図",
-     "message": "図の幅 1335px が、使える幅 1184px を越える"
-    },
-    {
-     "slide": "ch2-s1",
-     "kind": "overflow",
-     "severity": "error",
-     "target": "「考え方」の決まりが当てる数字漢数字で書く数の種",
-     "message": "横に余白を越える(左 -30px、右 1310px)"
-    }
-   ],
+   "notes": "太い枠の「漢数字で書く数」が、横書きでも漢数字で書く数である。「考え方」は、漢数字で書く数を、図の二つに限らず「など」と挙げている。例文は作った文である",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
+   "diagnostics": [],
    "wraps": []
   },
   {
@@ -448,8 +448,8 @@
    "emphasis": [
     "items[1]"
    ],
-   "notes": "金額にはコンマを付けても、人数や件数には付けない書き方を直す。何を表す数でも、大きな数には同じようにコンマを付ける。例文は作った文である",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "notes": "金額と同じように、人数や件数の大きな数にもコンマを付ける。太い枠は、金額と同じ書き方をする人数や件数を指す。例文は作った文である",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   },
@@ -476,8 +476,8 @@
    "emphasis": [
     "title"
    ],
-   "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "notes": "二つとも、「考え方」の決まりだけでは書き方が一つにそろわない点で、社内で一つの書き方を決めたものである。例文は作った文である",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   },
@@ -501,18 +501,16 @@
     "adjacent_contrast_min": null,
     "hues": 0
    },
-   "emphasis": [
-    "items[3]"
-   ],
-   "notes": "「考え方」は、日付や時刻の書き方を定める文を置いていない。「～」の使い方の例の中に、この形が出ている。社内では、直した後の形にそろえる。例文は作った文である",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "emphasis": [],
+   "notes": "直した後の形は、「考え方」が「～」の使い方の例に出している時刻と日付の形と同じである。社内では、この形にそろえる。例文は作った文である",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [
     {
      "slide": "ch2-s4",
-     "kind": "overflow",
+     "kind": "unrendered",
      "severity": "error",
-     "target": "body",
-     "message": "中身が、使える領域(高さ 495px)に収まらない(41px はみ出す)"
+     "target": "highlight",
+     "message": "highlight「items[*].sub[1]」は title か items[番号] で書く"
     }
    ],
    "wraps": []
@@ -539,7 +537,7 @@
    },
    "emphasis": [],
    "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [
     {
      "slide": "ch2-summary",
@@ -648,7 +646,7 @@
    },
    "emphasis": [],
    "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   },
@@ -676,7 +674,7 @@
     "title"
    ],
    "notes": "二つとも「考え方」の決まりで、社内で別に決めてはいない。括弧の中が文でなく語句なら、句点は打たない。例文は作った文である",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   },
@@ -687,7 +685,7 @@
    "chapter": "ch3",
    "mode": "spec",
    "spec": "07-slides/ch3.yaml",
-   "type": "statement",
+   "type": "plain-list",
    "file": "slides/15-ch3-s2",
    "title": [
     "曜日の括弧"
@@ -700,12 +698,18 @@
     "adjacent_contrast_min": null,
     "hues": 0
    },
-   "emphasis": [
-    "point"
+   "emphasis": [],
+   "notes": "曜日は、日付の後ろに（）に入れて添える。例文は作った文である",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
+   "diagnostics": [
+    {
+     "slide": "ch3-s2",
+     "kind": "unrendered",
+     "severity": "error",
+     "target": "highlight",
+     "message": "highlight「items[0].sub[2]」は title か items[番号] で書く"
+    }
    ],
-   "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
-   "diagnostics": [],
    "wraps": []
   },
   {
@@ -732,7 +736,7 @@
     "items[2]"
    ],
    "notes": "研修の担当者の見方では、社員が書くのは社内の文書の題名のほうが多い。そのため、社内の文書の題名も「」で書く。例文の題名は作ったものである",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   },
@@ -758,7 +762,7 @@
    },
    "emphasis": [],
    "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [
     {
      "slide": "ch3-summary",
@@ -853,7 +857,7 @@
    },
    "emphasis": [],
    "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   },
@@ -864,7 +868,7 @@
    "chapter": "ch4",
    "mode": "spec",
    "spec": "07-slides/ch4.yaml",
-   "type": "statement",
+   "type": "plain-list",
    "file": "slides/19-ch4-s1",
    "title": [
     "迷ったときに見る数字と括弧の一覧"
@@ -877,18 +881,16 @@
     "adjacent_contrast_min": null,
     "hues": 0
    },
-   "emphasis": [
-    "point"
-   ],
-   "notes": "通知や報告を書いた後に、この一覧の行を上から順に見て、自分の文と比べる。表の下の文は、単位を表す符号、項目の番号の順序、【】やそのほかの括弧の使い方を指す",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "emphasis": [],
+   "notes": "通知や報告を書いた後に、この一覧を上から順に見て、自分の文と比べる",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [
     {
      "slide": "ch4-s1",
-     "kind": "point-lines",
+     "kind": "unrendered",
      "severity": "error",
-     "target": "point",
-     "message": "要点が2行を超える(3 行になった)"
+     "target": "highlight",
+     "message": "highlight「point」は title か items[番号] で書く"
     },
     {
      "slide": "ch4-s1",
@@ -920,7 +922,7 @@
    },
    "emphasis": [],
    "notes": "",
-   "inputs_hash": "3a3c219e059ec1dda8b87792cc7a8fab354885d7",
+   "inputs_hash": "b35e07872d7e09735d88819293e57179dd5b34ec",
    "diagnostics": [],
    "wraps": []
   }

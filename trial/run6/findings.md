@@ -56,3 +56,5 @@
 - 工程7 check-chapter-machine(確認済み): 1回30秒。不合格は KX-24(due 7 の約束20件に果たす先がない)と KX-29(PM-38「依頼者」が ch2-2 の節と台帳の事実に残る。U4 を直さなかった結果)。執筆の overlay での確かめでは0件だった。
 - 工程7 裁定(確認済み): 指摘181件(抜粋 ruling_packet 88,736字)を設計1回で裁いた。上流の直し47、執筆へ82、却下52。50分、道具54回。第5回の rule-on-restatements+fixes(250k、56回)に近い。ch4-s1 と ch3-s2 は statement から list(plain-list)に替え、U1 は新しい型なしで解いた。
 - 工程7(道具の不具合、設計の報告、未確認): check.py の KX-24 は章を限ると slide_specs(chapter=None) が self.chapter に戻り、ほかの章のスライドを数えず誤って不合格にする。
+- 工程7 直しの届け出(確認済み): 執筆の直し(208k、42回、確かめ 2→2→0)の後、進行役が record-fix を出した。inspect-chapter の4件は通り12行を fixed にした。ただし裁定で却下した行も、スライドが変わっていれば fixed として通る(直したかどうかは見ない)。compare-read-back は大半が「行の指す部分がない」(表から箇条書きに替えて部分が消えた)で届け出不要になり、2行だけ通った。inspect-unsupported-sentences は対象がディレクトリ(07-slides/)のため届け出られない(既知の不具合)。消えた部分の指摘が本当に解けたかは誰も見ていない。
+- 工程7 描画(確認済み): ch4-s1 は plain-list で8項目が描けた。新たに highlight の書き方が描画で通らない3枚(ch2-s4 items[*].sub[1]、ch3-s2 items[0].sub[2]、ch4-s1 point)。執筆の機械の確かめは通っており、再検査がないので残る。
