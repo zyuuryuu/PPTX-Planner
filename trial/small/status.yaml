@@ -14,14 +14,20 @@ artifacts:
     approved_on: '2026-12-19'
   promises.yaml:
     state: draft
-    commit: 5038bbe
-    rounds: 6
+    commit: b13ee0e
+    rounds: 8
     checks:
-    - checks/check-brief-machine--all--2.yaml
-    - checks/check-chapters-machine--all--6.yaml
-    - checks/check-claims-machine--all--5.yaml
-    - checks/check-sources-machine--all--5.yaml
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-brief-machine--all--3.yaml
+    - checks/check-chapter-machine--ch1--1.yaml
+    - checks/check-chapter-machine--ch2--1.yaml
+    - checks/check-chapter-machine--ch3--1.yaml
+    - checks/check-chapter-machine--ch4--1.yaml
+    - checks/check-chapters-machine--all--8.yaml
+    - checks/check-claims-machine--all--6.yaml
+    - checks/check-patterns-machine--all--4.yaml
+    - checks/check-proof-machine--all--4.yaml
+    - checks/check-sources-machine--all--6.yaml
+    - checks/check-storyline-machine--all--7.yaml
   01-hypotheses.yaml:
     state: checked
     commit: 3e86036
@@ -88,10 +94,14 @@ artifacts:
     - checks/check-storyline-machine--all--7.yaml
     - checks/inspect-storyline--all--1.yaml
   style.yaml:
-    state: checked
-    commit: '0133406'
+    state: draft
+    commit: b13ee0e
     rounds: 8
     checks:
+    - checks/check-chapter-machine--ch1--1.yaml
+    - checks/check-chapter-machine--ch2--1.yaml
+    - checks/check-chapter-machine--ch3--1.yaml
+    - checks/check-chapter-machine--ch4--1.yaml
     - checks/check-chapters-machine--all--8.yaml
     - checks/check-claims-machine--all--6.yaml
     - checks/check-patterns-machine--all--4.yaml
@@ -125,6 +135,30 @@ artifacts:
     rounds: 1
     checks:
     - checks/compare-handover--all--1.yaml
+  07-slides/ch1.yaml:
+    state: draft
+    commit: b13ee0e
+    rounds: 1
+    checks:
+    - checks/check-chapter-machine--ch1--1.yaml
+  07-slides/ch2.yaml:
+    state: draft
+    commit: b13ee0e
+    rounds: 1
+    checks:
+    - checks/check-chapter-machine--ch2--1.yaml
+  07-slides/ch3.yaml:
+    state: draft
+    commit: b13ee0e
+    rounds: 1
+    checks:
+    - checks/check-chapter-machine--ch3--1.yaml
+  07-slides/ch4.yaml:
+    state: draft
+    commit: b13ee0e
+    rounds: 1
+    checks:
+    - checks/check-chapter-machine--ch4--1.yaml
 slides: {}
 wording:
 - target: 02-claims.yaml
