@@ -14,15 +14,15 @@ artifacts:
     approved_on: '2026-12-19'
   promises.yaml:
     state: draft
-    commit: f5a1e62
-    rounds: 9
+    commit: c34319f
+    rounds: 10
     checks:
     - checks/check-brief-machine--all--3.yaml
     - checks/check-chapter-machine--ch1--4.yaml
     - checks/check-chapter-machine--ch2--4.yaml
     - checks/check-chapter-machine--ch3--4.yaml
     - checks/check-chapter-machine--ch4--4.yaml
-    - checks/check-chapters-machine--all--9.yaml
+    - checks/check-chapters-machine--all--10.yaml
     - checks/check-claims-machine--all--6.yaml
     - checks/check-patterns-machine--all--4.yaml
     - checks/check-proof-machine--all--4.yaml
@@ -68,10 +68,10 @@ artifacts:
     - checks/inspect-claims--all--1.yaml
   03-chapters.yaml:
     state: draft
-    commit: f5a1e62
-    rounds: 9
+    commit: c34319f
+    rounds: 10
     checks:
-    - checks/check-chapters-machine--all--9.yaml
+    - checks/check-chapters-machine--all--10.yaml
     - checks/check-storyline-machine--all--7.yaml
     - checks/inspect-chapters--all--1.yaml
   04-chapter-states.yaml:
@@ -95,14 +95,14 @@ artifacts:
     - checks/inspect-storyline--all--1.yaml
   style.yaml:
     state: draft
-    commit: f5a1e62
-    rounds: 9
+    commit: c34319f
+    rounds: 10
     checks:
     - checks/check-chapter-machine--ch1--4.yaml
     - checks/check-chapter-machine--ch2--4.yaml
     - checks/check-chapter-machine--ch3--4.yaml
     - checks/check-chapter-machine--ch4--4.yaml
-    - checks/check-chapters-machine--all--9.yaml
+    - checks/check-chapters-machine--all--10.yaml
     - checks/check-claims-machine--all--6.yaml
     - checks/check-patterns-machine--all--4.yaml
     - checks/check-storyline-machine--all--7.yaml
@@ -334,6 +334,14 @@ wording:
   commit: 065330c
   replace:
   - *id005
+- target: 03-chapters.yaml
+  base: 56cd68b
+  commit: c34319f
+  replace:
+  - old: 'title: 二つの決まり'
+    new: 'title: 今日の到達目標'
+  - old: 'title: 社員の書き方が分かれている点'
+    new: 'title: 社内の決まりを置く理由'
 fixed:
 - record: checks/inspect-brief--all--1.yaml
   target: 00-brief.md
