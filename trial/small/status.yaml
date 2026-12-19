@@ -20,11 +20,12 @@ artifacts:
     - checks/check-plan-machine--all--2.yaml
   01-plan.yaml:
     state: draft
-    commit: 723d36a
-    rounds: 2
+    commit: 14355bc
+    rounds: 3
     checks:
     - checks/check-plan-machine--all--2.yaml
     - checks/check-sources-machine--all--1.yaml
+    - checks/inspect-claims--all--3.yaml
     - checks/inspect-plan--all--2.yaml
   01-sources.yaml:
     state: draft
@@ -67,9 +68,3 @@ wording:
   replace:
   - old: 前回の研修
     new: 先月の研修
-- target: 02-claims.yaml
-  base: e05aa07
-  commit: 80c3818
-  replace:
-  - old: 'summary: 全角と半角は'
-    new: 'summary: 数字の全角と半角は'
