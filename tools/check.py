@@ -25,6 +25,7 @@ import argparse
 import difflib
 import hashlib
 import html
+import itertools
 import json
 import re
 import subprocess
@@ -3545,6 +3546,120 @@ def kx_vocabulary(d, r, texts):
         r.of("KX-19", t.artifact).judge(not var, t.where, t.value, "語彙表の語と表記が違う語がある: " + "、".join(var))
 
 
+# 語彙表にない言い回しの揺れ(KX-28)。呼び名の句の主要部になる語
+NAMING_HEADS = ("呼び方", "言い方", "呼び名", "用語", "言葉", "名前", "名称", "語")
+DRIFT_ARTIFACT_STAGE = {CLAIMS: 2, CHAPTERS: 3, STORY: 4}
+
+
+def noun_chunks(toks):
+    """名詞句を取り出す。名詞の並び(単位)を「の」でつないだもの。単位の直前の、言い切りの形の動詞(「数える語」)も単位に含める。
+    名詞句ごとに、単位の表層の並びを返す。"""
+    out, chunk, unit = [], [], []
+
+    def close_unit():
+        if unit:
+            chunk.append("".join(unit))
+            unit.clear()
+
+    def close_chunk():
+        close_unit()
+        if chunk:
+            out.append(list(chunk))
+            chunk.clear()
+
+    for i, (surface, pos, sub, base) in enumerate(toks):
+        prev = toks[i - 1] if i else None
+        verb = prev is not None and prev[1] == "動詞" and prev[2] == "自立"
+        if pos == "名詞" and sub == "接尾" and surface == "方" and not unit and verb:
+            unit.extend([prev[0], surface])        # 「呼び方」は、動詞と接尾の「方」に分かれる
+        elif pos == "名詞" and (sub not in ("非自立", "数", "代名詞", "副詞可能", "接尾") or (sub == "接尾" and unit)):
+            if not unit and not chunk and verb and prev[0] == prev[3]:
+                unit.append(prev[0])
+            unit.append(surface)
+        elif pos == "助詞" and sub == "連体化" and unit:
+            close_unit()
+        elif not (pos == "動詞" and sub == "自立" and i + 1 < len(toks) and toks[i + 1][0] == "方" and toks[i + 1][2] == "接尾"):
+            close_chunk()
+    close_chunk()
+    return out
+
+
+def naming_phrases(toks, terms):
+    """語彙表にない呼び名の句(「数字の言葉」「数える語」)。主要部が NAMING_HEADS の語で、修飾する部分を持つもの。"""
+    found = []
+    for chunk in noun_chunks(toks):
+        for i, unit in enumerate(chunk):
+            head = next((h for h in NAMING_HEADS if unit.endswith(h)), None)
+            if head is None:
+                continue
+            phrase = (chunk[i - 1] + "の" + unit) if i else unit
+            if phrase != head and phrase not in terms:
+                found.append((phrase, head))
+    return found
+
+
+def goal_action(toks):
+    """文末が「〜できる」の文(到達目標の形)の、動作の語。サ変の名詞(「表記できる」)か、「〜ことができる」の動詞の基本形。"""
+    words = [t for t in toks if t[1] != "記号"]
+    if len(words) < 2 or words[-1][3] != "できる":
+        return None
+    if words[-2][2] == "サ変接続":
+        return words[-2][3]
+    if len(words) >= 4 and words[-2][0] == "が" and words[-3][0] == "こと":
+        return words[-4][3] if words[-4][3] != "*" else words[-4][0]
+    return None
+
+
+@check("KX-28", needs=[TERMS],
+       partial="kuromojin で名詞句を切り出し、次の3つの型だけを候補にする。"
+               "呼び名の句(主要部が語、言葉など)どうしで修飾の部分が漢字を共有するもの。最後の名詞だけが違う2つの題。"
+               "文末が「〜できる」の文の動作の語が、ほかの題、要点、主張にないもの。"
+               "工程の文に、それより前の工程の題、要点、主張を加えて比べる。類義語の辞書を使わない")
+def kx_term_drift(d, r, texts):
+    strict = [t for t in texts if t.kind in STRICT_KINDS]
+    if not strict:
+        return
+    stage = DRIFT_ARTIFACT_STAGE.get(strict[0].artifact, 7)
+    pool = [t for s in KX_STAGES if s < stage for t in stage_texts(d, s) if t.kind in STRICT_KINDS] + strict
+    tokens, error = tokenize_texts([strip_refs(t.value) for t in pool])
+    if error:
+        for t in strict:
+            r.of("KX-28", t.artifact).ng(t.where, t.value, error)
+        return
+    terms = set(Vocabulary(d).terms)
+    problems = {id(t): [] for t in pool}
+    # 呼び名の句どうし
+    names = {}
+    for t, toks in zip(pool, tokens):
+        for phrase, head in naming_phrases(toks, terms):
+            names.setdefault(phrase, (head, []))[1].append(t)
+    for p, q in itertools.combinations(sorted(names), 2):
+        if p in q or q in p:
+            continue
+        shared = set(re.findall(rf"[{KANJI}]", p[:-len(names[p][0])])) & set(re.findall(rf"[{KANJI}]", q[:-len(names[q][0])]))
+        if shared:
+            for a, b in ((p, q), (q, p)):
+                for t in names[a][1]:
+                    problems[id(t)].append(f"語彙表にない呼び名「{a}」と「{b}」が、同じものを指すか分からない(「{'」「'.join(sorted(shared))}」が共通)")
+    # 最後の名詞だけが違う題
+    titles = [(t, toks) for t, toks in zip(pool, tokens) if t.kind == "title"]
+    for (t, a), (u, b) in itertools.combinations(titles, 2):
+        if (t.value != u.value and len(a) == len(b) >= 3 and [x[0] for x in a[:-1]] == [x[0] for x in b[:-1]]
+                and a[-2][2] == "連体化" and a[-1][1] == b[-1][1] == "名詞"):
+            problems[id(t)].append(f"題が「{u.value}」({u.item})と、最後の語だけ違う")
+            problems[id(u)].append(f"題が「{t.value}」({t.item})と、最後の語だけ違う")
+    # 到達目標の形の文の、動作の語
+    for t, toks in zip(pool, tokens):
+        if t.kind == "title":
+            continue
+        word = goal_action(toks)
+        if word and not any(u.value != t.value and any(word in (x[0], x[3]) for x in other) for u, other in zip(pool, tokens)):
+            problems[id(t)].append(f"「〜できる」の動作の語「{word}」が、ほかの題、要点、主張にない。本文の語と言い換えていないか")
+    for t in strict:
+        found = list(dict.fromkeys(problems[id(t)]))
+        r.of("KX-28", t.artifact).judge(not found, t.where, t.value, "。".join(found))
+
+
 @check("KX-23", needs=[STYLE])
 def kx_23(d, r, texts):
     """資料の表現規約の規則のうち、forbid(使わない語句)を持つもの。書式は docs/style-rules.md の「規約の構成」。"""
@@ -3686,7 +3801,7 @@ def kx_textlint(d, r, texts):
             R.judge(not problems, t.where, t.value, "。".join(problems))
 
 
-KX_FUNCTIONS = (kx_measure, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_textlint, kx_23)
+KX_FUNCTIONS = (kx_measure, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_term_drift, kx_textlint, kx_23)
 KX_STAGES = (2, 3, 4, 7)
 KX_NEEDS = {2: [CLAIMS], 3: [CHAPTERS], 4: [STORY], 7: [STORY]}
 
