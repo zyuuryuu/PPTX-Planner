@@ -61,11 +61,12 @@ artifacts:
     - checks/check-claims-machine--all--4.yaml
     - checks/check-sources-machine--all--1.yaml
   03-chapters.yaml:
-    state: checked
-    commit: 49880e7
-    rounds: 1
+    state: draft
+    commit: 7afb444
+    rounds: 2
     checks:
-    - checks/check-chapters-machine--all--1.yaml
+    - checks/check-chapters-machine--all--2.yaml
+    - checks/inspect-chapters--all--1.yaml
 slides: {}
 wording:
 - target: 00-brief.md
