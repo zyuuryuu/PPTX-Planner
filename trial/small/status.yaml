@@ -137,28 +137,36 @@ artifacts:
     - checks/compare-handover--all--1.yaml
   07-slides/ch1.yaml:
     state: draft
-    commit: b13ee0e
+    commit: b0fcd03
     rounds: 1
     checks:
     - checks/check-chapter-machine--ch1--1.yaml
+    - checks/compare-read-back--ch1--1.yaml
+    - checks/inspect-chapter--ch1--1.yaml
   07-slides/ch2.yaml:
     state: draft
-    commit: b13ee0e
+    commit: b0fcd03
     rounds: 1
     checks:
     - checks/check-chapter-machine--ch2--1.yaml
+    - checks/compare-read-back--ch2--1.yaml
+    - checks/inspect-chapter--ch2--1.yaml
   07-slides/ch3.yaml:
     state: draft
-    commit: b13ee0e
+    commit: b0fcd03
     rounds: 1
     checks:
     - checks/check-chapter-machine--ch3--1.yaml
+    - checks/compare-read-back--ch3--1.yaml
+    - checks/inspect-chapter--ch3--1.yaml
   07-slides/ch4.yaml:
     state: draft
-    commit: b13ee0e
+    commit: b0fcd03
     rounds: 1
     checks:
     - checks/check-chapter-machine--ch4--1.yaml
+    - checks/compare-read-back--ch4--1.yaml
+    - checks/inspect-chapter--ch4--1.yaml
 slides: {}
 wording:
 - target: 02-claims.yaml
@@ -268,6 +276,64 @@ wording:
   replace:
   - old: 曜日や書名の括弧
     new: 曜日や書名や文書名の括弧
+- target: 01-sources.yaml
+  base: 0f528d1
+  commit: 065330c
+  replace:
+  - old: 依頼者によると
+    new: 研修の担当者によると
+  - &id005
+    old: 依頼者の考え
+    new: 研修の担当者の考え
+  - &id006
+    old: 依頼者は、
+    new: 研修の担当者は、
+  - old: 依頼者の見聞
+    new: 研修の担当者の見聞
+  - old: 依頼者の知識
+    new: 研修の担当者の知識
+  - &id007
+    old: 依頼者の決定
+    new: 研修の担当者の決定
+  - old: 依頼者自身の考えとは違うが
+    new: 研修の担当者自身の考えとは違うが
+- target: 02-answers.yaml
+  base: 0f528d1
+  commit: 065330c
+  replace:
+  - *id005
+  - *id006
+- target: 02-claims.yaml
+  base: 0f528d1
+  commit: 065330c
+  replace:
+  - *id005
+  - *id007
+- target: 03-chapters.yaml
+  base: 0f528d1
+  commit: 065330c
+  replace:
+  - *id005
+- target: 04-storyline.yaml
+  base: 0f528d1
+  commit: 065330c
+  replace:
+  - *id005
+- target: 06-samples/plain-list.yaml
+  base: 0f528d1
+  commit: 065330c
+  replace:
+  - *id005
+- target: 07-slides/ch2.yaml
+  base: 0f528d1
+  commit: 065330c
+  replace:
+  - *id005
+- target: 07-slides/ch4.yaml
+  base: 0f528d1
+  commit: 065330c
+  replace:
+  - *id005
 fixed:
 - record: checks/inspect-brief--all--1.yaml
   target: 00-brief.md
@@ -1683,3 +1749,199 @@ fixed:
   base: af18bb9
   commit: '0133406'
   note: 'D030: ch2-s1 の限定の切れ端3件を理由を書いて not_copied に移した(U2、約束 PM-44)。題と要点は変えていない。K04-24/ch2-s1 は D022 の直しのまま。ほかは直しで指す部分が変わった合格の行。K04-18 の組の行は ch2-s3 が変わっていないので挙げない'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-05
+  item: ch1-s1
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-05
+  item: ch1-s2
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-05
+  item: ch2-s3
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-05
+  item: ch3-s2
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-05
+  item: ch4-s1
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-12
+  item: ch1-s1
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-12
+  item: ch1-s2
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-12
+  item: ch2-s3
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-12
+  item: ch3-s2
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-12
+  item: ch4-s1
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-13
+  item: ch1-s1
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-13
+  item: ch1-s2
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-13
+  item: ch2-s3
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-13
+  item: ch3-s2
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-13
+  item: ch4-s1
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-14
+  item: ch1-s1
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-14
+  item: ch1-s2
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-14
+  item: ch2-s3
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-14
+  item: ch3-s2
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-14
+  item: ch4-s1
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-15
+  item: ch1-s1
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-15
+  item: ch1-s2
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-15
+  item: ch2-s3
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-15
+  item: ch4-s1
+  base: 5246d87
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/compare-restored-points--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-16
+  item: ch1-s1
+  base: 13280c1
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/compare-restored-points--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-16
+  item: ch2-s3
+  base: 13280c1
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/compare-restored-points--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-16
+  item: ch3-s2
+  base: 13280c1
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
+- record: checks/compare-restored-points--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-16
+  item: ch4-s1
+  base: 13280c1
+  commit: a25a36d
+  note: '工程7の検査と読み手の指摘(D031): ch3-s2 と ch4-s1 の種類を statement から list に替えた(statement の型が表を描かず一覧が出ないため)。ch1-s1 の facts を空から社内の決まりと決めていない点の事実に、ch1-s2 に F002、F024、F053〜F059 を、ch2-s3 に F009、F005 を足し、ch4-s1 から F018 を除いた。ch1-s1 の focus を「研修で示すほかの点は」に狭めた'
