@@ -54,3 +54,5 @@
 - 工程7 make-chapter-brief(確認済み): 章の作業票の道具はまだない。進行役が入力の9ファイルを work/chapter-brief/ に写して渡した(01-model.yaml はこの資料にない)。PM の割り振り(assign-chapters)は第5回と同じく省き、執筆1回で全章を書く。
 - 工程7 描画(確認済み): ch4-s1 の一覧の表(body.data.table)は statement の型では描かれず、要点と1行だけが出た。U1 を戻さなかった進行役の判断の結果で、執筆の機械の確かめは収容量の検査(K07-23、K07-37)が未実装のため止めなかった。描画の診断は、スライドでは ch2-s1 の図のはみ出し、ch2-s4 の本文のはみ出し(41px)、ch4-s1 の要点3行。章のまとめは内部のIDが35件出る(工程8 prepare-summary 前)。
 - 工程7 check-chapter-machine(確認済み): 1回30秒。不合格は KX-24(due 7 の約束20件に果たす先がない)と KX-29(PM-38「依頼者」が ch2-2 の節と台帳の事実に残る。U4 を直さなかった結果)。執筆の overlay での確かめでは0件だった。
+- 工程7 裁定(確認済み): 指摘181件(抜粋 ruling_packet 88,736字)を設計1回で裁いた。上流の直し47、執筆へ82、却下52。50分、道具54回。第5回の rule-on-restatements+fixes(250k、56回)に近い。ch4-s1 と ch3-s2 は statement から list(plain-list)に替え、U1 は新しい型なしで解いた。
+- 工程7(道具の不具合、設計の報告、未確認): check.py の KX-24 は章を限ると slide_specs(chapter=None) が self.chapter に戻り、ほかの章のスライドを数えず誤って不合格にする。
