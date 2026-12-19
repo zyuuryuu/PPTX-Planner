@@ -1,0 +1,142 @@
+# スライドの題と要点の一覧(工程4)。章構成 03-chapters.yaml(依頼者が承認。requests/A3-2.md)に沿って書いた。設計の判断は decisions.md の D017。
+# 本論の節は、決まりごとに例(role: example)と決まりのスライドの2枚。例のスライドは要点を持たないので、節の要点は節の最後のスライドが引く(docs/vocabulary.md の表)。
+# そのため、各節では例を先に、決まりのスライドを後に置く。決まりのスライドの範囲と例外(言い添え)は、節の要点の qualifiers として脚注に載る。
+# 例の文は架空の通知や報告の文で作る(ブリーフの制約)。例の文そのものは工程7のスライド仕様で書く。
+# 決まりの呼び名は、章構成の節の題(全角と半角、横書きの数字と数え方、括弧の中で終わる文、文末の注釈)にそろえる(PM-13、表現規約の R004)。
+
+# ---- 第1章 この回の目標
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  question: この回で何ができるようになるのか
+  title: 受講後にできる書き方
+  point_from: section
+  required: [goals]
+  provenance: proposal
+
+# ---- 第2章 数字の書き方
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  title: 全角と半角の例
+  point: null
+  role: example
+  provenance: cited
+  evidence: [F007, F010, F040]
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: 全角と半角は、どちらで書けばよいのか
+  title: 全角と半角の決まり
+  point_from: section
+  provenance: cited
+  from: [Q1.1.5.4]
+  evidence: [F007, F008, F010, F011]
+  objection: {claim: C1, index: 0}
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-2
+  title: 横書きの数字と数え方の例
+  point: null
+  role: example
+  provenance: cited
+  evidence: [F001, F015, F041]
+  objection: {claim: C2, index: 1}
+  qualifiers:
+    - 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-2
+  question: 横書きでは、数はいつも算用数字で書くのか
+  title: 横書きの数字と数え方の決まり
+  point_from: section
+  qualifiers:
+    - 常用漢字表の訓、付表の語を用いた数え方
+    - 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断
+  provenance: cited
+  from: [Q1.1.5.1, Q1.1.5.6]
+  evidence: [F001, F015, F016, F050]
+  objection: {claim: C2, index: 0}
+
+# ---- 第3章 括弧と句点の書き方
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  title: 括弧の中で終わる文の例
+  point: null
+  role: example
+  provenance: cited
+  evidence: [F028, F044]
+  objection: {claim: C3, index: 1}
+  qualifiers:
+    - 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: 括弧の中で文が終わるとき、句点はどこに打つのか
+  title: 括弧の中で終わる文の決まり
+  point_from: section
+  qualifiers:
+    - 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断
+  provenance: cited
+  from: [Q1.2.5.2]
+  evidence: [F028, F029, F032, F037]
+  objection: {claim: C3, index: 0}
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-2
+  title: 文末の注釈の例
+  point: null
+  role: example
+  provenance: cited
+  evidence: [F030, F031, F045]
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-2
+  question: 文末に括弧があるとき、句点は括弧の前と後のどちらに打つのか
+  title: 文末の注釈の決まり
+  point_from: section
+  provenance: cited
+  from: [Q1.2.5.3]
+  evidence: [F030, F031, F050]
+  objection: {claim: C4, index: 0}
+
+# ---- 第4章 迷ったときに見る一覧(PM-01、PM-02。本編の最後のスライド)
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: 書き方に迷ったときは、何を見ればよいのか
+  title: 迷ったときに見る一覧
+  point_from: section
+  provenance: proposal
+
+# ---- 付録(C1 の反論の2つ目に答える想定問答。依頼者が案Aを選んだ。requests/A3-1.md、PM-12)
+- id: ap-s1
+  chapter: appendix
+  appendix_of: ch1-s1
+  question: なぜこの4つの決まりを選んだのか
+  title: 決まりを選んだ理由
+  point: この回の決まりは、社員の通知や報告で書き方がそろっていないものから選び、言い添えのある決まりも含む
+  qualifiers:
+    - 社員の通知や報告では
+    - 同じ文書の中でも
+    - いちばんよく見る
+    - 括弧の中で文が終わるとき
+    - よく見る
+    - 算用数字
+    - 特に定めはない
+    - 文書内で
+    - ただし(例外)
+    - 一般の社会生活において
+    - 横書きでは
+    - 広報等で明確に数を数えているような場合などに限って
+    - することがある
+    - 一般の社会生活においては
+    - 解説・広報等では
+    - 文が終わっていることがはっきりしている場合に限って
+    - することがある(許容)
+  not_copied: []
+  provenance: proposal
+  from: [Q1]
+  evidence: [F040, F044, F007, F016, F032]
+  objection: {claim: C1, index: 1}
