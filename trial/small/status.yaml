@@ -28,11 +28,24 @@ artifacts:
     - checks/inspect-plan--all--2.yaml
   01-sources.yaml:
     state: draft
-    commit: 723d36a
+    commit: a1cda93
     rounds: 2
     checks:
+    - checks/check-claims-machine--all--1.yaml
     - checks/check-sources-machine--all--1.yaml
     - checks/inspect-sources--all--2.yaml
+  02-answers.yaml:
+    state: checked
+    commit: a1cda93
+    rounds: 1
+    checks:
+    - checks/check-claims-machine--all--1.yaml
+  02-claims.yaml:
+    state: checked
+    commit: a1cda93
+    rounds: 1
+    checks:
+    - checks/check-claims-machine--all--1.yaml
 slides: {}
 wording:
 - target: 00-brief.md
