@@ -719,6 +719,14 @@ def test_carry_over(t):
     record("check-chapter-machine--ch1--1.yaml", c7, 1, [row("ch1-s1", "pass", "K07-02")], model=False)
     code, out, entry = state()
     t.expect(code == 1 and entry.get("state") == "draft", "届け出の後にまた変えた部分は、届け出し直すまで draft にする", f"{entry} {out.strip()[-300:]}")
+    brief = {"task": "inspect-brief", "target": "00-brief.md", "commit": c7, "round": 1, "model": "claude-sonnet-5-5",
+             "results": [{"check": "K00-03", "verdict": "pass", "quote": "引用"}]}
+    (deck / "checks" / "inspect-brief--all--1.yaml").write_text(yaml.safe_dump(brief, allow_unicode=True), encoding="utf-8")
+    text = (deck / "00-brief.md").read_text(encoding="utf-8")
+    (deck / "00-brief.md").write_text(text + "\n## 受け入れの点\n\n受け入れの点を、次に挙げる。\n\n- 確定: 最後の一覧で見直せる\n", encoding="utf-8")
+    commit("8")
+    code, out, _ = tool("status.py", "record-fix", deck, "inspect-brief--all--1.yaml", "--row", "K00-03", "--note", "項目を足した")
+    t.expect(code == 0 and "直しを記録した" in out, "Markdown のブリーフの直しも届け出られる", out.strip()[-300:])
     shutil.rmtree(repo)
 
 
