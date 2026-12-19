@@ -1,0 +1,1859 @@
+# checks/check-chapter-machine--ch3--2.yaml
+task: check-chapter-machine
+target:
+- 07-slides/ch3.yaml
+- promises.yaml
+commit: 5b050d5
+round: 2
+results:
+- check: K07-02
+  item: ch3-s1
+  verdict: pass
+  quote: 'title: 括弧の中で終わる文の例'
+- check: K07-03
+  item: ch3-s1
+  verdict: pass
+  quote: 'body.type: before-after、対応表の型: before-after'
+- check: K07-04
+  item: ch3-s1
+  verdict: pass
+  quote: 'sources: [''F028'', ''F044'']'
+- check: K07-07
+  item: ch3-s1
+  verdict: pass
+  quote: 'body.type: before-after、highlight: after'
+- check: K07-08
+  item: ch3-s1
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-34
+  item: ch3-s1
+  verdict: pass
+  quote: 'body.type: before-after'
+- check: K07-02
+  item: ch3-s2
+  verdict: pass
+  quote: 'title: 括弧の中で終わる文の決まり'
+- check: K07-03
+  item: ch3-s2
+  verdict: pass
+  quote: 'body.type: statement、対応表の型: statement'
+- check: K07-04
+  item: ch3-s2
+  verdict: pass
+  quote: 'sources: [''F028'', ''F029'', ''F032'', ''F037'']'
+- check: K07-08
+  item: ch3-s2
+  verdict: pass
+  quote: highlight の指定 0か所
+- check: K07-34
+  item: ch3-s2
+  verdict: pass
+  quote: 'body.type: statement'
+- check: K07-02
+  item: ch3-s3
+  verdict: pass
+  quote: 'title: 文末の注釈の例'
+- check: K07-03
+  item: ch3-s3
+  verdict: pass
+  quote: 'body.type: before-after、対応表の型: before-after'
+- check: K07-04
+  item: ch3-s3
+  verdict: pass
+  quote: 'sources: [''F030'', ''F031'', ''F045'']'
+- check: K07-07
+  item: ch3-s3
+  verdict: pass
+  quote: 'body.type: before-after、highlight: after'
+- check: K07-08
+  item: ch3-s3
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-34
+  item: ch3-s3
+  verdict: pass
+  quote: 'body.type: before-after'
+- check: K07-02
+  item: ch3-s4
+  verdict: pass
+  quote: 'title: 文末の注釈の決まり'
+- check: K07-03
+  item: ch3-s4
+  verdict: pass
+  quote: 'body.type: tree、対応表の型: tree'
+- check: K07-04
+  item: ch3-s4
+  verdict: pass
+  quote: 'sources: [''F030'', ''F031'', ''F050'']'
+- check: K07-07
+  item: ch3-s4
+  verdict: pass
+  quote: 'body.type: tree、highlight: 文末の括弧'
+- check: K07-08
+  item: ch3-s4
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-34
+  item: ch3-s4
+  verdict: pass
+  quote: 'body.type: tree'
+- check: K07-05
+  verdict: pass
+  quote: 対象がない
+- check: K07-06
+  verdict: pass
+  quote: 対象がない
+- check: K07-12
+  verdict: pass
+  quote: 対象がない
+- check: K07-16
+  verdict: pass
+  quote: 対象がない
+- check: K07-38
+  verdict: pass
+  quote: 対象がない
+- check: K07-10
+  verdict: fail
+  quote: --base の指定がない
+  reason: 比べる元の版がない。--base に、章のブランチを分けた元のブランチを指定する
+- check: K07-43
+  item: ch3-s1 verbatim[0]
+  verdict: pass
+  quote: '例文: 会場は本館です。（駐車場はありません）'
+- check: K07-43
+  item: ch3-s1 verbatim[1]
+  verdict: pass
+  quote: '例文: 会場は本館です。（駐車場はありません。）'
+- check: K07-43
+  item: ch3-s3 verbatim[0]
+  verdict: pass
+  quote: '例文: 締切は金曜日です。（祝日の場合は木曜日）'
+- check: K07-43
+  item: ch3-s3 verbatim[1]
+  verdict: pass
+  quote: '例文: 締切は金曜日です（祝日の場合は木曜日）。'
+- check: K07-43
+  item: ch3-s4 verbatim[0]
+  verdict: pass
+  quote: '例文: 締切は金曜日です（必着）。'
+- check: K07-44
+  item: ch3-s1
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-44
+  item: ch3-s2
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-44
+  item: ch3-s3
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-44
+  item: ch3-s4
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-45
+  verdict: pass
+  quote: 対象がない
+- check: K07-46
+  verdict: pass
+  quote: 対象がない
+- check: KX-24
+  item: PM-01
+  verdict: pass
+  quote: '資料の最後に、迷ったときに見る一覧を1枚置く、due: 4、fulfilled_by: [''ch4-s1'']'
+- check: KX-24
+  item: PM-02
+  verdict: pass
+  quote: '最後の一覧に、資料で示す少数の決まりをそのまま載せる、due: 4、fulfilled_by: [''ch4-s1'']'
+- check: KX-24
+  item: PM-03
+  verdict: pass
+  quote: '決まりごとに、よくない書き方と直した書き方の例を1組ずつ示す、due: 4、fulfilled_by: [''ch2-s1'', ''ch2-s3'', ''ch3-s1'', ''ch3-s3'']'
+- check: KX-24
+  item: PM-04
+  verdict: pass
+  quote: '資料で示す決まりは全て「公用文作成の考え方」から取り、出典のない決まりや数字を…、due: 5、fulfilled_by: [''F001'', ''F007'', ''F010'', ''F015'', ''F028'', ''F029'', ''F030'', …'
+- check: KX-24
+  item: PM-05
+  verdict: pass
+  quote: '横書きの数字と数え方のうち算用数字を使う部分、三桁ごとのコンマ、「か所」「か月…、due: 5、fulfilled_by: [''ch2-s4'', ''ch3-s4'']'
+- check: KX-24
+  item: PM-06
+  verdict: pass
+  quote: '横書きの数字と数え方の決まりで、横書きでは算用数字を使うこととあわせて、「三つ…、due: 4、fulfilled_by: [''ch2-s4'']'
+- check: KX-24
+  item: PM-07
+  verdict: pass
+  quote: '全角と半角の決まりが、どちらを使うかは定めず文書内でそろえる決まりであることと…、due: 4、fulfilled_by: [''ch2-s2'', ''ch3-s2'', ''ch3-1'']'
+- check: KX-24
+  item: PM-08
+  verdict: pass
+  quote: '要約の文に入れなかった、全角と半角の決まりの「データや金額などの数値は半角にす…、due: 4、fulfilled_by: [''ch2-s2'', ''ch3-s2'', ''ch3-1'']'
+- check: KX-24
+  item: PM-09
+  verdict: pass
+  quote: '文末の注釈の決まりは、要約の文、決まりを示すスライド、最後の一覧で、同じ言い方…、due: 5、fulfilled_by: [''ch3-s4'', ''ch4-s1'']'
+- check: KX-24
+  item: PM-10
+  verdict: pass
+  quote: '括弧の中で終わる文の決まりは、決まりを示すスライドと最後の一覧で、同じ言い方(…、due: 5、fulfilled_by: [''ch3-s2'', ''ch4-s1'']'
+- check: KX-24
+  item: PM-11
+  verdict: pass
+  quote: '横書きの数字と数え方の決まりと括弧の中で終わる文の決まりを社員の通知や報告に当…、due: 5、fulfilled_by: [''ch2-s3'', ''ch2-s4'', ''ch3-s1'', ''ch3-s2'']'
+- check: KX-24
+  item: PM-12
+  verdict: pass
+  quote: '言い添えのある決まりを「必ず守る決まり」と呼ぶことへの反論(主張 C1 の反論…、due: 4、fulfilled_by: [''ap-s1'']'
+- check: KX-24
+  item: PM-13
+  verdict: pass
+  quote: '4つの決まりを、章立て、決まりのスライド、最後の一覧、付録の想定問答で、同じ呼…、due: 4、fulfilled_by: [''ch2-1'', ''ch2-2'', ''ch3-1'', ''ch3-2'', ''ch2-s2'', ''ch2-s4'', …'
+- check: KX-24
+  item: PM-14
+  verdict: pass
+  quote: '横書きの数字と数え方の2つの分け方は、スライドでは「漢数字で書く数え方」と「算…、due: 6、fulfilled_by: [''ch2-s4'']'
+- check: KX-24
+  item: PM-15
+  verdict: pass
+  quote: '「公用文作成の考え方」がほかの書き方を認める文は、本編でも付録でも「言い添え」…、due: 6、fulfilled_by: [''T-iisoe'', ''ch2-s2'', ''ap-s1'']'
+- check: KX-24
+  item: PM-16
+  verdict: pass
+  quote: '決まりのスライドの脚注に「公用文作成の考え方」の言葉を載せるときは、語句を読点…、due: 6、fulfilled_by: [''ch2-2'', ''ch3-1'']'
+- check: KX-24
+  item: PM-17
+  verdict: pass
+  quote: '受講者に見せる出典に、作業用のファイル名と聞き取りの回を載せない、due: 7、fulfilled_by: [''F040'', ''F041'', ''F042'', ''F043'', ''F044'', ''F045'', ''F046'', ''F047'']'
+- check: KX-24
+  item: PM-18
+  verdict: pass
+  quote: '受講者に見せる文に、資料を作る作業の言葉(脚注の「(探索の限界)」など)を載せ…、due: 6、fulfilled_by: [''ch2-2'', ''ch3-1'']'
+- check: KX-24
+  item: PM-19
+  verdict: pass
+  quote: '決まりのスライドの脚注で、ほかの書き方を認める文を「(許容)」と呼ばず、外すか…、due: 6、fulfilled_by: [''ch3-1'']'
+- check: KX-25
+  item: PM-01
+  verdict: pass
+  quote: 'said: 最後に迷ったときに見る一覧を1枚ください、from: [''requests/A0-1.md'']'
+- check: KX-25
+  item: PM-02
+  verdict: pass
+  quote: 'said: 少数の決まりにしてもらえるなら、最後の一覧にもそのまま使えるので助かります、from: [''requests/A0-2.md'']'
+- check: KX-25
+  item: PM-03
+  verdict: pass
+  quote: 'said: 決まりごとに、よくない書き方と直した書き方を1組ずつでお願いします、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-04
+  verdict: pass
+  quote: 'said: 決まりそのものは「公用文作成の考え方」から取ってください。出典のない決まりや数…、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-05
+  verdict: pass
+  quote: 'said: 止めた後は、この4つを「原典は理由を書いていない」と分かる形で扱う、from: [''requests/Q1-4.md'', ''requests/A1-4.md'']'
+- check: KX-25
+  item: PM-06
+  verdict: pass
+  quote: 'said: 「公用文作成の考え方」に書いてあるなら載せてください、from: [''requests/Q2-1.md'', ''requests/A2-1.md'']'
+- check: KX-25
+  item: PM-07
+  verdict: pass
+  quote: 'said: 資料ではこの範囲をそのまま示します、from: [''requests/Q2-1.md'', ''requests/A2-1.md'']'
+- check: KX-25
+  item: PM-08
+  verdict: pass
+  quote: 'said: 次の2点は要約の文に入れず、それぞれの決まりを示すスライドで示します、from: [''requests/Q2-3.md'']'
+- check: KX-25
+  item: PM-09
+  verdict: pass
+  quote: 'said: 80字に収まらないなら、要約は今の短い言い方のままで、決まりのスライドと一覧も…、from: [''requests/A2-3.md'']'
+- check: KX-25
+  item: PM-10
+  verdict: pass
+  quote: 'said: 要約は短いままでいいので、決まりのスライドと一覧はどちらか一つの言い方にそろえ…、from: [''requests/A2-4.md'']'
+- check: KX-25
+  item: PM-11
+  verdict: pass
+  quote: 'said: 資料でも、当てはめは「公用文作成の考え方」の言葉ではないと分かる形にします、from: [''requests/Q2-4.md'', ''requests/A2-4.md'']'
+- check: KX-25
+  item: PM-12
+  verdict: pass
+  quote: 'said: 言い添えと範囲は本編の決まりのスライドで見えるので、「なぜこの4つを選んだのか…、from: [''requests/Q2-4.md'', ''requests/Q3-1.md'', ''requests/A3-1.md'']'
+- check: KX-25
+  item: PM-13
+  verdict: pass
+  quote: 'said: 同じ決まりなら、章立て、スライド、一覧、付録で一つの言い方にそろえてください、from: [''requests/A3-1.md'']'
+- check: KX-25
+  item: PM-14
+  verdict: pass
+  quote: 'said: スライドに載せるときは、どちらか一つにそろえてください、from: [''requests/A5-1.md'']'
+- check: KX-25
+  item: PM-15
+  verdict: pass
+  quote: 'said: 同じ箇所なら、呼び方は一つにしてください、from: [''requests/A6-1.md'']'
+- check: KX-25
+  item: PM-16
+  verdict: pass
+  quote: 'said: 「公用文作成の考え方」の言葉を使うなら、読める文の形で載せてください、from: [''requests/A6-1.md'']'
+- check: KX-25
+  item: PM-17
+  verdict: pass
+  quote: 'said: 受講者に見せる資料なので、作業用のファイル名は外してください、from: [''requests/A6-1.md'']'
+- check: KX-25
+  item: PM-18
+  verdict: pass
+  quote: 'said: 受講者には意味が通じない、作業の言葉です。外してください。、from: [''requests/A6-2.md'']'
+- check: KX-25
+  item: PM-19
+  verdict: pass
+  quote: 'said: 外すか、「言い添え」にしてください。、from: [''requests/A6-2.md'']'
+- check: KX-26
+  item: PM-01
+  verdict: pass
+  quote: 'look_for: [''迷ったとき'', ''一覧'']、fulfilled_by: [''ch4-s1'']'
+- check: KX-26
+  item: PM-02
+  verdict: pass
+  quote: 'look_for: [''決まり'']、fulfilled_by: [''ch4-s1'']'
+- check: KX-26
+  item: PM-03
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 例の文は架空の文で、決まりごとに中身が違う。共通の語で確かめられない。決まりの…'
+- check: KX-26
+  item: PM-04
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 資料全体にかかる約束で、語で確かめられない。決まりと数字の1つ1つに出典の事実…'
+- check: KX-26
+  item: PM-05
+  verdict: pass
+  quote: 'look_for: [''理由'']、fulfilled_by: [''ch2-s4'', ''ch3-s4'']'
+- check: KX-26
+  item: PM-06
+  verdict: pass
+  quote: 'look_for: [''漢数字'']、fulfilled_by: [''ch2-s4'']'
+- check: KX-26
+  item: PM-07
+  verdict: pass
+  quote: 'look_for: [''文書内'', ''広報'']、fulfilled_by: [''ch2-s2'', ''ch3-s2'', ''ch3-1'']'
+- check: KX-26
+  item: PM-08
+  verdict: pass
+  quote: 'look_for: [''半角'', ''名詞'']、fulfilled_by: [''ch2-s2'', ''ch3-s2'', ''ch3-1'']'
+- check: KX-26
+  item: PM-09
+  verdict: pass
+  quote: 'look_for: [''部分的'', ''文章全体'']、fulfilled_by: [''ch3-s4'', ''ch4-s1'']'
+- check: KX-26
+  item: PM-10
+  verdict: pass
+  quote: 'look_for: [''括弧の中で'']、fulfilled_by: [''ch3-s2'', ''ch4-s1'']'
+- check: KX-26
+  item: PM-11
+  verdict: pass
+  quote: 'look_for: [''判断'']、fulfilled_by: [''ch2-s3'', ''ch2-s4'', ''ch3-s1'', ''ch3-s2'']'
+- check: KX-26
+  item: PM-12
+  verdict: pass
+  quote: 'look_for: [''言い添え'']、fulfilled_by: [''ap-s1'']'
+- check: KX-26
+  item: PM-13
+  verdict: pass
+  quote: 'look_for: [''全角と半角'', ''横書きの数字と数え方'', ''括弧の中で終わる文'', ''文末の注釈'']、fulfilled_by: [''ch2-1'', ''ch2-2'', ''ch3-1'', ''ch3-2'', ''ch2-s2'', ''c…'
+- check: KX-26
+  item: PM-14
+  verdict: pass
+  quote: 'look_for: [''漢数字で書く数え方'', ''算用数字で書くもの'']、fulfilled_by: [''ch2-s4'']'
+- check: KX-26
+  item: PM-15
+  verdict: pass
+  quote: 'look_for: [''言い添え'']、fulfilled_by: [''T-iisoe'', ''ch2-s2'', ''ap-s1'']'
+- check: KX-26
+  item: PM-16
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 文として読めるかは語で確かめられない。検査セッションが脚注を読んで見る'
+- check: KX-26
+  item: PM-17
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 載せない約束なので、語があることでは確かめられない。描いた出典に「reques…'
+- check: KX-26
+  item: PM-18
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 載せない約束なので、語があることでは確かめられない。描いた脚注に作業の言葉がな…'
+- check: KX-26
+  item: PM-19
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 載せない約束なので、語があることでは確かめられない。描いた脚注に「(許容)」が…'
+- check: KX-27
+  item: PM-01
+  verdict: pass
+  quote: 'position: last、fulfilled_by: [''ch4-s1'']'
+- check: K07-47
+  item: ch3-s1
+  verdict: pass
+  quote: 'title: 括弧の中で終わる文の例、中身で示す事実: なし'
+- check: K07-47
+  item: ch3-s2
+  verdict: pass
+  quote: 'title: 括弧の中で終わる文の決まり、中身で示す事実: なし'
+- check: K07-47
+  item: ch3-s3
+  verdict: pass
+  quote: 'title: 文末の注釈の例、中身で示す事実: なし'
+- check: K07-47
+  item: ch3-s4
+  verdict: pass
+  quote: 'title: 文末の注釈の決まり、中身で示す事実: なし'
+- check: K07-11
+  item: ch3-s1
+  verdict: pass
+  quote: 'text: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉では…'
+- check: K07-24
+  item: ch3-s1
+  verdict: pass
+  quote: '参照: なし'
+- check: K07-11
+  item: ch3-s2
+  verdict: pass
+  quote: 'text: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資…'
+- check: K07-24
+  item: ch3-s2
+  verdict: pass
+  quote: '参照: なし'
+- check: K07-11
+  item: ch3-s3
+  verdict: pass
+  quote: 'text: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。'
+- check: K07-24
+  item: ch3-s3
+  verdict: pass
+  quote: '参照: なし'
+- check: K07-11
+  item: ch3-s4
+  verdict: pass
+  quote: 'text: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決…'
+- check: K07-24
+  item: ch3-s4
+  verdict: pass
+  quote: '参照: なし'
+- check: K07-18
+  verdict: pass
+  quote: 対象がない
+- check: K07-29
+  item: T-chushaku
+  verdict: pass
+  quote: '注釈: defined_in: ch3-s4「文末の注釈の決まり」'
+- check: K07-29
+  item: T-r-kakko-naka
+  verdict: pass
+  quote: '括弧の中で終わる文: defined_in: ch3-s2「括弧の中で終わる文の決まり」'
+- check: K07-29
+  item: T-r-bunmatsu
+  verdict: pass
+  quote: '文末の注釈: defined_in: ch3-s4「文末の注釈の決まり」'
+- check: K07-14
+  item: ch3-s1
+  verdict: pass
+  quote: '根拠の限定 4件: 写した 0件、not_copied 4件(括弧の中で文が終わる場合、社員の通知や報告では、括弧の中で文が終わるとき、よく見る)'
+- check: K07-14
+  item: ch3-s2
+  verdict: pass
+  quote: '根拠の限定 9件: 写した 1件、not_copied 8件(ただし(例外)、引用部分や文以外に用いる場合、文が名詞で終わる場合、一般の社会生活においては、解説・広報等では、文が終わっていることがはっきりしている場合に限って、することがあ…'
+- check: K07-14
+  item: ch3-s3
+  verdict: pass
+  quote: '根拠の限定 5件: 写した 0件、not_copied 5件(文末に括弧がある場合、部分的な注釈であれば、二つ以上の文、又は、文章全体の注釈であれば、社員の通知や報告では、文の終わりで)'
+- check: K07-14
+  item: ch3-s4
+  verdict: pass
+  quote: '根拠の限定 6件: 写した 6件、not_copied 0件'
+- check: KX-02
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-04
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-02
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-04
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-02
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-04
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-02
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-04
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-02
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-04
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-02
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-04
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-02
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-04
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-02
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-04
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-02
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-04
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-02
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-04
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-02
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-04
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-02
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-04
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-02
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-04
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-02
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-04
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-02
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-04
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-02
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-04
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-02
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-04
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-02
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-04
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-02
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-04
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-01
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-01
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-01
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-01
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-01
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-01
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-01
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-01
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-01
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-01
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-01
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-01
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-01
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-01
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-01
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-11
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-11
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-11
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-11
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-11
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-11
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-11
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-11
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-11
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-11
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-11
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-11
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-11
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-11
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-11
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-11
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-11
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-11
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-11
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-13
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-13
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-13
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-13
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-14
+  verdict: pass
+  quote: 対象がない
+- check: KX-15
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-16
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-15
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-16
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-15
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-16
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-15
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-16
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-15
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-16
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-15
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-16
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-15
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-16
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-15
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-16
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-15
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-16
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-15
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-16
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-15
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-16
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-15
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-16
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-15
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-16
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-15
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-16
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-15
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-16
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-15
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-16
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-15
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-16
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-15
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-16
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-15
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-16
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-17
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-18
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-19
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-18
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-19
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-18
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-19
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-18
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-19
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-18
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-19
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-17
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-18
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-19
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-18
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-19
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-18
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-19
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-17
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-18
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-19
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-18
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-19
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-18
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-19
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-18
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-19
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-18
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-19
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-17
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-18
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-19
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-18
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-19
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-18
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-19
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-18
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-19
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-18
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-19
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-18
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-19
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-23
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-23
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-23
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-23
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-23
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-23
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-23
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-23
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-23
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-23
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-23
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-23
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-23
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-23
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-23
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-23
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-23
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-23
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-23
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-03
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-05
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-06
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-07
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-08
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-12
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-20
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-21
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-22
+  item: ch3-s1 title
+  verdict: pass
+  quote: 括弧の中で終わる文の例
+- check: KX-03
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-05
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-06
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-07
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-08
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-12
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-20
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-21
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-22
+  item: ch3-s1 text
+  verdict: pass
+  quote: 社員の通知や報告にこの決まりを当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-03
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-05
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-06
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-07
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-08
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-12
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-20
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-21
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-22
+  item: ch3-s1 notes
+  verdict: pass
+  quote: 括弧の中の「駐車場はありません」は、それだけで文として終わっている。左の文では句点がなく、右の文では閉じ括弧の前に句点を打った。社員の通知や報告では、ここに句点を付ける人と付けない人がいて、括弧の書き方の違いとしてよく見る。
+- check: KX-03
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-05
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-06
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-07
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-08
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-12
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-20
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-21
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-22
+  item: ch3-s1 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-03
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-05
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-06
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-07
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-08
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-12
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-20
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-21
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-22
+  item: ch3-s1 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-03
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-05
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-06
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-07
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-08
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-12
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-20
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-21
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-22
+  item: ch3-s2 title
+  verdict: pass
+  quote: 括弧の中で終わる文の決まり
+- check: KX-03
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-05
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-06
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-07
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-08
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-12
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-20
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-21
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-22
+  item: ch3-s2 text
+  verdict: pass
+  quote: 社員の通知や報告に当てはめるのは、「公用文作成の考え方」の言葉ではなく、この資料の判断である。
+- check: KX-03
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-05
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-06
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-07
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-08
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-12
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-20
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-21
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-22
+  item: ch3-s2 notes
+  verdict: pass
+  quote: 括弧の中が文として終わるときだけ、閉じ括弧の前に句点を打つ。引用部分や文以外に括弧を使うとき、文が名詞で終わるときは打たない。解説や広報では省くことがあるが、法令や国の文書では原則どおりに打つ。
+- check: KX-03
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-05
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-06
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-07
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-08
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-12
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-20
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-21
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-22
+  item: ch3-s3 title
+  verdict: pass
+  quote: 文末の注釈の例
+- check: KX-03
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-05
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-06
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-07
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-08
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-12
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-20
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-21
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-22
+  item: ch3-s3 text
+  verdict: pass
+  quote: 括弧は前の文だけを補う部分的な注釈なので、閉じ括弧の後に句点を打つ。
+- check: KX-03
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-05
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-06
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-07
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-08
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-12
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-20
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-21
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-22
+  item: ch3-s3 notes
+  verdict: pass
+  quote: 括弧の中の「祝日の場合は木曜日」は、締切の文だけを補っている。左の文では句点を括弧の前に置き、右の文では閉じ括弧の後に置いた。社員の通知や報告では、文の終わりで句点を括弧の前に置くか後ろに置くかが、人によって違う。
+- check: KX-03
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-05
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-06
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-07
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-08
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-12
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-20
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-21
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-22
+  item: ch3-s3 body.data.before.label
+  verdict: pass
+  quote: よくない書き方（架空の例）
+- check: KX-03
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-05
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-06
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-07
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-08
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-12
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-20
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-21
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-22
+  item: ch3-s3 body.data.after.label
+  verdict: pass
+  quote: 直した書き方（架空の例）
+- check: KX-03
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-05
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-06
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-07
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-08
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-12
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-20
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-21
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-22
+  item: ch3-s4 title
+  verdict: pass
+  quote: 文末の注釈の決まり
+- check: KX-03
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-05
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-06
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-07
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-08
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-12
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-20
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-21
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-22
+  item: ch3-s4 text
+  verdict: pass
+  quote: 注釈とは文の後ろに括弧を付けて添える補足を指し、「公用文作成の考え方」はこの決まりの理由を書いていない。
+- check: KX-03
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-05
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-06
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-07
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-08
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-12
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-20
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-21
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-22
+  item: ch3-s4 notes
+  verdict: pass
+  quote: 文末の括弧が前の文だけを補うなら、閉じ括弧の後に句点を打つ。括弧がその前の二つ以上の文や文章全体を補うなら、最後の文と括弧の間に句点を打つ。どちらの注釈かで、句点が括弧の後と前に入れ替わる。
+- check: KX-03
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-05
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-06
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-07
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-08
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-12
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-20
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-21
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-22
+  item: ch3-s4 body.data.root
+  verdict: pass
+  quote: 文末の括弧
+- check: KX-03
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-05
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-06
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-07
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-08
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-12
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-20
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-21
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-22
+  item: ch3-s4 body.data.children[0].name
+  verdict: pass
+  quote: 部分的な注釈
+- check: KX-03
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-05
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-06
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-07
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-08
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-12
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-20
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-21
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
+- check: KX-22
+  item: ch3-s4 body.data.children[1].name
+  verdict: pass
+  quote: 文章全体の注釈
