@@ -1897,7 +1897,7 @@ checks:
   stage: [2, 3, 4, 7]
   group: "語彙の検査"
   target: "読み手に見せる文"
-  check: "`banned` の語を含まない"
+  check: "`banned` の語を含まない。根拠の事実の限定を文字列のまま写した部分は見ない"
   judge: machine
   defined_in: terms.md#厳しさの段階
 
