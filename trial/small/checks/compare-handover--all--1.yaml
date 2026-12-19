@@ -1,0 +1,109 @@
+task: compare-handover
+target: work/answers/handover-check.yaml
+commit: b837968
+round: 1
+model: claude-opus-5-5
+# 比べたもの: work/answers/handover-check.yaml の explanation、change_requests、unclear と、
+#   02-claims.yaml(answer、summary、C1、C2)、03-chapters.yaml(order、章の題、要点、枚数、節)、decisions.md の却下した案。
+# 食い違いの扱い(どちらが正しいか)は決めない。食い違いと、PMが挙げた分からない点を、設計セッションに示す。
+results:
+  # --- 結論 ---
+  - check: K07-01
+    item: 結論
+    verdict: fail
+    quote: "03-chapters.yaml ch4 point: 社員は、次に書く通知や報告から、書いた後にこの一覧で数字と括弧の書き方を見直す"
+    reason: >-
+      説明の conclusion の最後の文は「書いた後に迷ったら、最後の一覧で見直す。」で、見直すのを迷ったときに限っている。
+      章構成の ch4 の要点は、迷ったかどうかに関わらず、書いた後に一覧で見直すとしている。
+      decisions.md D025 は、立証の設計の ch4-s1 の focus から「迷ったら」を除いたと記録している。
+      なお、二つの決まりの使い分け、社内の決まりを置く五つの点(C1 の全角と半角、「三つ」、日付や時刻や幅、C2 の曜日、書名や文書名)、
+      理由(why「「考え方」が一つに決めていない点で、社員の書き方が分かれている」)は、summary、C1、C2 と食い違わない。
+  # --- 章の構成 ---
+  - check: K07-01
+    item: 章の構成
+    verdict: pass
+    quote: "order: conclusion: first / basis: structure。ch1 今日の到達目標と二つの決まり(slides: 2)、ch2 数字の書き方(4)、ch3 括弧の使い方(3)、ch4 迷ったときに見る一覧(1)"
+    reason: >-
+      説明の structure(結論を先に置き、数字、括弧の順に構造で並べる。4章の題と枚数 2、4、3、1)は、章構成と同じ。
+      説明はスライドの単位で並べ、章構成の節(ch2-1「考え方」の決まりで書く数字、ch2-2 社内の決まりで書く数字など)には触れないが、
+      スライドの並び(「考え方」の決まりのスライドが先、社内の決まりのスライドが後)は節の順と合う。
+  # --- 章の要点 ---
+  - check: K07-01
+    item: ch1
+    verdict: fail
+    quote: "03-chapters.yaml ch1 point: 社員が、通知や報告の数字と括弧を、「考え方」の決まりと社内の決まりに沿って、そろえて書ける"
+    reason: >-
+      説明の ch1 の point は「研修の後、社員は通知や報告の数字と括弧を二つの決まりで書けるようになる。」で、
+      章の要点(answer と同じ文)の「そろえて」がない。説明は premises_and_limits で、そろうかは確かめていない前提としている。
+      ch1-1 の要点に当たる2文目(基本は「考え方」の決まりで、社内の決まりは一部の点だけ)は、節の要点と合う。
+  - check: K07-01
+    item: ch2
+    verdict: pass
+    quote: "03-chapters.yaml ch2 point: 数字は「考え方」の決まりのとおりに書き、全角と半角、「三つ」、日付や時刻や幅は社内の決まりに沿って書く"
+    reason: >-
+      説明「数字は「考え方」の決まりで書き、全角と半角、「三つ」、日付や時刻や幅だけは社内の決まりで書く。」と、範囲と出どころの分け方が同じ。
+      「沿って」を「で」と言い換えているが、説明は自分の言葉で書くもので、change_requests に字句を変える求めはない。
+  - check: K07-01
+    item: ch3
+    verdict: pass
+    quote: "03-chapters.yaml ch3 point: 括弧は「考え方」の決まりのとおりに使い、曜日と書名や文書名の括弧は社内の決まりに沿う"
+    reason: >-
+      説明「括弧は「考え方」の決まりで使い、曜日と書名や文書名の括弧だけは社内の決まりに沿う。」と同じ。
+  - check: K07-01
+    item: ch4
+    verdict: pass
+    quote: "03-chapters.yaml ch4 point: 社員は、次に書く通知や報告から、書いた後にこの一覧で数字と括弧の書き方を見直す"
+    reason: >-
+      説明の ch4 の point「次に書く通知や報告から、書いた後にこの一覧で数字と括弧を見直す。」と同じ。
+      一覧の並べ方(曜日の行を括弧の欄に置き日付や時刻や幅の行のすぐ隣、「文書の中でそろえればよい」の1行)は D025、D026、D017 と合う。
+      (結論の文の「迷ったら」との食い違いは、結論の行に書いた)
+  # --- 却下した案 ---
+  - check: K07-01
+    item: 変えたい点
+    verdict: pass
+    quote: "decisions.md の却下した案(D003 演習の進め方を置く案、D021 例のスライドを各節に1枚置く案、D023「沿って」を「で」にそろえる案、D026「一つ」を ch2-s1 に残す案、D029 限定を1文に書き直して残す案 など)"
+    reason: >-
+      説明の change_requests は空(「変えたい点はない」)で、却下した案に当たる変えたい点はない。
+      rejected_not_to_propose に挙げた9件は、decisions.md の記録(D003、D011、D014、D021〜D023、D026、D029)と合う。
+  # --- PMが挙げた分からない点(設計セッションに示す) ---
+  - check: K07-01
+    item: U1
+    verdict: fail
+    quote: "decisions.md D027: ch4-s1 は…工程7の前に、表を添える型を描画の側に頼むか、ch4-s1 の扱いを決める必要がある"
+    reason: >-
+      PMの分からない点 U1: ch4-s1 を statement のまま、どの型で執筆の子セッションに書かせるか。
+      D028、D029 に、ch4-s1 の扱いを決めた記録はない。
+  - check: K07-01
+    item: U2
+    verdict: fail
+    quote: "decisions.md D029: ch2-s1、ch2-s2、ch3-1、ch3-2 などの脚注には、素材台帳の限定の切れ端が残る(約束 PM-44 の果たす先として、工程7で扱う)"
+    reason: >-
+      PMの分からない点 U2: 執筆の前に、誰が(設計セッションか、収集セッションによる台帳の直しか)限定の切れ端を not_copied に移すのか。
+      D028 は「工程7の前に同じ扱いをするか、素材台帳の限定の書き方を収集セッションに直してもらう」とし、どちらかを決めた記録はない。
+  - check: K07-01
+    item: U3
+    verdict: fail
+    quote: "decisions.md D026: 印は「社内の決まり」に替わってから見せるよう求めた"
+    reason: >-
+      PMの分からない点 U3: 印の変更(PM-36、PM-37)を作り方の側に頼んだ後(D023)、済んだかが成果物から分からない。
+      済んでいなければ、工程7を「案」のまま進めてよいか。
+  - check: K07-01
+    item: U4
+    verdict: fail
+    quote: "decisions.md D029: 素材台帳の事実の文(statement)には「依頼者」が残る(約束 PM-38)"
+    reason: >-
+      PMの分からない点 U4: statement の「依頼者によると」を収集セッションがいつ置き換えるか。置き換えの後に banned に入れるときの、写した先の扱い。
+  - check: K07-01
+    item: U5
+    verdict: fail
+    quote: "decisions.md D026: 3つとも状態が draft で、道具が受け付けなかった(承認を記録できる成果物はなかった)"
+    reason: >-
+      PMの分からない点 U5: 章構成、ストーリーライン、立証の設計は依頼者が承認したが draft のまま(D023、D026)。
+      承認済みとして製造を始めてよいかの進行役の判断を、記録してほしい。
+  - check: K07-01
+    item: U6
+    verdict: fail
+    quote: "decisions.md D022: 「月」「日」「時」の具体の書き方は、スライド仕様の中身の例文で見せる"
+    reason: >-
+      PMの分からない点 U6: 「考え方」の例(F046)は数字と単位の間に空きがあるように写され、直した後の例文は空きがない。
+      空きは抜き出しで入ったもので、書き方は同じとみてよいか。decisions.md に扱いの記録はない(F046 の本文はこの作業の入力にない)。
