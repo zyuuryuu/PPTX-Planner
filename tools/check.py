@@ -2469,12 +2469,18 @@ def k06_12(d, r):
         R.judge(not why, f"{sid}:{ptype}", f"implies: {implies}、読み取り: {read}", why)
 
 
-NEGATION_RE = re.compile(r"ない|なく|ず[、。]|ません|しか")
+# 否定と限定の語。「だけでなく」「ではなく」「でない」の「な」と、後に「ない」の続かない「しか」(「見出しか」)は数えない
+NEGATION_RE = re.compile(r"(?<!で)(?<!だけで)ない|(?<!だけで)(?<!では)なく|ず[、。]|ません|しか(?=[^、。]{0,15}ない)")
+SUBJECT_RE = re.compile(r"^([^、。]{1,8}?)は")
+COUNT_UNITS = {"つ", "点"}
+RESTORE_EXTRA_TERMS = 1    # 復元が足してよい語彙表の語の数
 
 
 @check("K05-16", needs=[STORY, CHAPTERS, TERMS],
-       partial="要点の復元(restore-point-from-proof)は検査セッションが書く。機械は、復元した要点と元の要点で、語彙表の語の集合と、否定と限定の語(ない、ず、しか)が同じで、"
-               "復元の数値が元の数値に含まれるものを一致とし、残りを、検査セッションが比べる組として挙げる。答えがまだない間は、工程全体(--stage)の実行では判定しない")
+       partial="要点の復元(restore-point-from-proof)は検査セッションが書く。機械は、次の全てを満たす組を一致とし、残りを、検査セッションが比べる組として挙げる。"
+               "元の要点の語彙表の語(文頭8字以内の「〜は」の主語の語を除く)が全て復元にある。復元が足した語彙表の語は1語まで。"
+               "復元の数値が、元の要点、立証の設計、根拠の事実のどれかにある(9以下の「つ」「点」の数え上げは問わない)。否定と限定の語(ない、ず、しか)が同じ。"
+               "順序、範囲、主張の向きの食い違いは見ない。答えがまだない間は、工程全体(--stage)の実行では判定しない")
 def k05_16(d, r):
     R = r.of("K05-16", RESTORED_POINTS)
     answers = answers_of(d, RESTORED_POINTS)
@@ -2484,6 +2490,7 @@ def k05_16(d, r):
         return R.ng(None, RESTORED_POINTS, "復元した要点の答えがない。先に restore-point-from-proof を行う")
     words = sorted({t["term"] for t in d.terms if isinstance(t.get("term"), str)}, key=len, reverse=True)
     num = Numbers(d)
+    proof = d.proof if d.exists(PROOF) else {}
     left = 0
     for a in answers:
         sid = answer_target(a.get("target"))
@@ -2495,18 +2502,27 @@ def k05_16(d, r):
         ans = text_of(a.get("answer"))
         if point is None:
             continue
-
-        def key(x):
-            x = strip_refs(x)
-            return (terms_in(x, words), {(v, u) for v, u, _ in num.of_text(x)}, set(NEGATION_RE.findall(x)))
-        ka, kp = key(ans), key(point)
-        if ka[0] == kp[0] and ka[1] <= kp[1] and ka[2] == kp[2]:    # 数値を書かないことは、食い違いとしない
+        p_text, a_text = strip_refs(point), strip_refs(ans)
+        tp, ta = terms_in(p_text, words), terms_in(a_text, words)
+        m = SUBJECT_RE.match(p_text)
+        need = {t for t in tp if not (m and t in m.group(1))}
+        pr = proof.get(sid) or {}
+        allowed = {(v, u) for v, u, _ in num.of_text(p_text)}
+        allowed |= num.of_facts(set(as_list(story.get("evidence"))) | set(as_list(pr.get("facts"))))
+        allowed |= {(v, u) for _, x in spec_strings(pr) for v, u, _ in num.of_text(strip_refs(x))} if pr else set()
+        extra_nums = {(v, u) for v, u, _ in num.of_text(a_text)
+                      if (v, u) not in allowed and not (u in COUNT_UNITS and v <= 9)}
+        missing, added = sorted(need - ta), sorted(ta - tp)
+        neg_p, neg_a = set(NEGATION_RE.findall(p_text)), set(NEGATION_RE.findall(a_text))
+        diff = "、".join(filter(None, [
+            f"元の語がない: {missing}" if missing else "",
+            f"足した語が{len(added)}語: {added}" if len(added) > RESTORE_EXTRA_TERMS else "",
+            f"元にも設計にもない数値がある: {sorted(extra_nums)}" if extra_nums else "",
+            "否定や限定の語が違う" if neg_p != neg_a else ""]))
+        if not diff:
             R.ok(sid, f"機械が一致とした: 元「{short(point, 40)}」/ 復元「{short(ans, 40)}」")
         else:
             left += 1
-            diff = "、".join(filter(None, [
-                f"語 -{sorted(kp[0] - ka[0])} +{sorted(ka[0] - kp[0])}" if ka[0] != kp[0] else "",
-                "元にない数値がある" if not ka[1] <= kp[1] else "", "否定や限定の語が違う" if ka[2] != kp[2] else ""]))
             R.ok(f"{sid} 検査セッションが比べる", f"{diff}。元「{point}」/ 復元「{ans}」")
     R.ok(None, f"検査セッションが比べる組は{left}組")
 
