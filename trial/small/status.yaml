@@ -57,15 +57,15 @@ artifacts:
     - checks/inspect-claims--all--3.yaml
   promises.yaml:
     state: draft
-    commit: 5b050d5
+    commit: 09e3ed6
     rounds: 7
     checks:
     - checks/check-brief-machine--all--2.yaml
-    - checks/check-chapter-machine--appendix--1.yaml
-    - checks/check-chapter-machine--ch1--2.yaml
-    - checks/check-chapter-machine--ch2--2.yaml
-    - checks/check-chapter-machine--ch3--2.yaml
-    - checks/check-chapter-machine--ch4--2.yaml
+    - checks/check-chapter-machine--appendix--2.yaml
+    - checks/check-chapter-machine--ch1--3.yaml
+    - checks/check-chapter-machine--ch2--3.yaml
+    - checks/check-chapter-machine--ch3--3.yaml
+    - checks/check-chapter-machine--ch4--3.yaml
     - checks/check-chapters-machine--all--7.yaml
     - checks/check-claims-machine--all--4.yaml
     - checks/check-patterns-machine--all--3.yaml
@@ -140,35 +140,50 @@ artifacts:
     checks:
     - checks/inspect-samples--all--2.yaml
   07-slides/appendix.yaml:
-    state: checked
-    commit: 0325b7d
-    rounds: 1
+    state: draft
+    commit: 09e3ed6
+    rounds: 2
     checks:
-    - checks/check-chapter-machine--appendix--1.yaml
+    - checks/check-chapter-machine--appendix--2.yaml
+    - checks/compare-read-back--all--1.yaml
+    - checks/inspect-chapter--all--1.yaml
+    - checks/inspect-unsupported-sentences--all--1.yaml
   07-slides/ch1.yaml:
     state: draft
-    commit: 5b050d5
-    rounds: 2
+    commit: 09e3ed6
+    rounds: 3
     checks:
-    - checks/check-chapter-machine--ch1--2.yaml
+    - checks/check-chapter-machine--ch1--3.yaml
+    - checks/compare-read-back--all--1.yaml
+    - checks/inspect-chapter--all--1.yaml
+    - checks/inspect-unsupported-sentences--all--1.yaml
   07-slides/ch2.yaml:
     state: draft
-    commit: 5b050d5
-    rounds: 2
+    commit: 09e3ed6
+    rounds: 3
     checks:
-    - checks/check-chapter-machine--ch2--2.yaml
+    - checks/check-chapter-machine--ch2--3.yaml
+    - checks/compare-read-back--all--1.yaml
+    - checks/inspect-chapter--all--1.yaml
+    - checks/inspect-unsupported-sentences--all--1.yaml
   07-slides/ch3.yaml:
     state: draft
-    commit: 5b050d5
-    rounds: 2
+    commit: 09e3ed6
+    rounds: 3
     checks:
-    - checks/check-chapter-machine--ch3--2.yaml
+    - checks/check-chapter-machine--ch3--3.yaml
+    - checks/compare-read-back--all--1.yaml
+    - checks/inspect-chapter--all--1.yaml
+    - checks/inspect-unsupported-sentences--all--1.yaml
   07-slides/ch4.yaml:
     state: draft
-    commit: 5b050d5
-    rounds: 2
+    commit: 09e3ed6
+    rounds: 3
     checks:
-    - checks/check-chapter-machine--ch4--2.yaml
+    - checks/check-chapter-machine--ch4--3.yaml
+    - checks/compare-read-back--all--1.yaml
+    - checks/inspect-chapter--all--1.yaml
+    - checks/inspect-unsupported-sentences--all--1.yaml
 slides: {}
 wording:
 - target: 00-brief.md
