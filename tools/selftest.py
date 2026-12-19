@@ -808,7 +808,9 @@ def test_promises(t):
     t.expect(codes[4] == ["pass"] and codes[7] == ["fail"], "約束は、期限の工程より前には不合格にせず、期限の工程で果たす先を求める", str(codes))
     split = "fulfilled_by: [ch2-s3, ch1-s1]\n    look_for: {ch2-s3: [経費精算システム], ch1-s1: [応答率]}"
     for new, want, what in [(split, "pass", "果たす先ごとに語を分けると、それぞれの果たす先だけで語を探す"),
-                            (split.replace(", ch1-s1: [応答率]", ""), "fail", "語を分けたのに、語を書いていない果たす先があると止める")]:
+                            (split.replace(", ch1-s1: [応答率]", ""), "fail", "語を分けたのに、語を書いていない果たす先があると止める"),
+                            ("fulfilled_by: []\n    look_for: [経費精算システム, 応答率]", "pass",
+                             "果たす先がまだない約束(期限の前)の語の並びを、空とみなさない")]:
         deck = broken_copy([{"file": "promises.yaml", "old": "fulfilled_by: [ch2-s3]\n    look_for: [経費精算システム, 応答率]", "new": new}])
         _, out = check(deck, "--id", "KX-26", "--stage", 4)
         got = [r["verdict"] for r in out.get("results", []) if r.get("item") == "PM-01"] if isinstance(out, dict) else out
