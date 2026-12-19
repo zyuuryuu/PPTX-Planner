@@ -1,0 +1,25 @@
+# 仮説ごとに否定する事実の数(工程2の作業 tally-contradicting-facts)。
+# 工程表に道具(command)も置き場(outputs)もないため、設計セッションが使い捨ての手順で数え、ここに置いた(decisions.md の D008)。
+# 数え方: 重要度 high の問い(01-plan.yaml の priority: high)に答える事実(answers に high の問いを1つ以上含む)のうち、
+#   stance がその仮説に contradicts のもの。verified: true の事実だけを数え、verified: false は別に挙げる。
+# stance は収集セッションが付けた値をそのまま使った。数え直しはしていない。
+high_questions: [Q1.1.5.1, Q1.1.5.2, Q1.1.5.3, Q1.1.5.4, Q1.1.5.5, Q1.1.5.8, Q1.1.6, Q1.2.5.1, Q1.2.5.2, Q1.2.5.3, Q1.2.5.5, Q1.2.6]
+tally:
+  - hypothesis: H1
+    contradicts: 0
+    facts: []
+    supports: 19
+  - hypothesis: H2
+    contradicts: 0
+    facts: []
+    supports: 0
+    note: どの事実も H2 に neutral で、H2 を確かめた事実がない。否定が0なのは、試されていないためである
+  - hypothesis: H3
+    contradicts: 13
+    facts: [F001, F002, F003, F010, F012, F019, F020, F026, F028, F030, F031, F036, F037]
+    supports: 9
+  - hypothesis: H4
+    contradicts: 6
+    facts: [F005, F008, F009, F011, F037, F050]
+    unverified: [F039]
+    supports: 0
