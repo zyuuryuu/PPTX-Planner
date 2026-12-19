@@ -13,7 +13,7 @@ promises:
     said: 演習・練習問題は入れません。
     from: requests/A0-1.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch1-s1, ch1-s2, ch2-s1, ch2-s2, ch2-s3, ch2-s4, ch3-s1, ch3-s2, ch3-s3, ch4-s1]
     look_for: []
     must_not: [演習, 練習問題]
     must_not_in: deck
@@ -22,7 +22,7 @@ promises:
     said: 最後に、迷ったときに見る一覧を1枚入れてください。
     from: requests/A0-1.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch4-s1]
     look_for: [迷ったとき]
     position: last
   - id: PM-04
@@ -46,7 +46,7 @@ promises:
     said: おすすめのとおり、作った短い例文で、直す前と後を並べてください。
     from: requests/A0-3.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch2-s1, ch2-s2, ch2-s3, ch2-s4, ch3-s1, ch3-s2, ch3-s3]
     look_for: []
     look_for_none: 直す前と後が並んでいるか、例文が作った文かは、語の有無では確かめられない。ストーリーラインの例のスライドを検査セッションが見る
   - id: PM-07
@@ -79,7 +79,7 @@ promises:
     said: 質問用のスライドは足さないでください。10枚ほどのままで。
     from: requests/A0-4.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch4-s1]
     look_for: []
     look_for_none: スライドを足していないかは、語の有無では確かめられない。ストーリーラインの枚数と、質問用のスライドがないことを検査セッションが見る
   - id: PM-11
@@ -95,7 +95,7 @@ promises:
     said: 直す前と後の例文を中心にしてください。
     from: requests/A0-5.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch2-s1, ch2-s2, ch2-s3, ch2-s4, ch3-s1, ch3-s2, ch3-s3]
     look_for: []
     look_for_none: 例文が説明の中心になっているかは、語の有無では確かめられない。ストーリーラインで、例のスライドと決まりの説明の配分を検査セッションが見る
   - id: PM-13
@@ -128,7 +128,7 @@ promises:
     said: 見つからなかった場合でも、「考え方」が挙げている理由(混乱する、読み取りにくい)は載せてください。
     from: requests/A1-3.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch2-s3]
     look_for: []
     look_for_none: 理由の言い方は出典の文に合わせるため、果たす先が決まるまで語を決められない。ストーリーラインで、F010 と F021 を引く主張があるかを検査セッションが見る。語は果たす先が決まったときに見直す
     # 依頼者が A3-1 の2で、載せるのは研修で示す決まりの理由(読み取りにくさ)だけとし、コンマの位置のずれによる混乱は載せないと決めた(PM-35)
@@ -162,43 +162,43 @@ promises:
     said: 「考え方」では概数は漢数字なので、そこは「考え方」に合わせます。
     from: requests/A2-1.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch2-s1]
     look_for: [概数]
   - id: PM-21
     what: 社内の決まりとして、数字はすべて半角で書くことを示す
     said: "1. 数字の全角と半角: A(すべて半角)。"
     from: requests/A2-2.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch2-s3]
     look_for: [半角]
   - id: PM-22
     what: 社内の決まりとして、「三つ」のような数え方はいつも漢数字で書くことを示す(依頼者自身の考えとは違うが、「考え方」の基本に合わせる)
     said: "2. 「三つ」と「3つ」: A(いつも「三つ」)。"
     from: requests/A2-2.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch2-s3]
     look_for: [三つ]
   - id: PM-23
     what: 社内の決まりとして、日付、時刻、曜日、幅を「考え方」の例に合わせて書くこと(日付は「月」「日」、時刻は「時」「分」、曜日は（）に入れて日付に添える、幅は「～」)を示す。字数が限られるところの例外は置かない
     said: "3. 日付、時刻、曜日、幅: A(「考え方」の例に合わせる)。"
     from: requests/A2-2.md
     due: 4
-    fulfilled_by: []
-    look_for: [曜日, ～]
+    fulfilled_by: [ch2-s4, ch3-s2]
+    look_for: {ch2-s4: [～], ch3-s2: [曜日]}
   - id: PM-24
     what: 社内の決まりとして、書名や文書名は「」で書くことを示す
     said: "4. 書名や資料名の括弧: A(「」で書く)。"
     from: requests/A2-2.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch3-s3]
     look_for: [書名]
   - id: PM-25
     what: 4桁以上の数のコンマを人数や件数にも付けることと、括弧の中で文が終わるときに「。」を付けることを、「考え方」の決まりのとおりに示す
     said: 「お聞きしないこと」の二つも、それでいいです。
     from: requests/A2-2.md
     due: 4
-    fulfilled_by: []
-    look_for: [コンマ]
+    fulfilled_by: [ch2-s2, ch3-s1]
+    look_for: {ch2-s2: [コンマ], ch3-s1: [句点]}
   - id: PM-26
     what: （）に入れて添えるものを取り違えない。社内の決まりで（）に入れるのは曜日で、「考え方」の例が（）に入れて会の名前に添えているのは日付である。スライドでこの二つを混ぜて書かない
     said: スライドでは取り違えないようにしてください。
@@ -237,22 +237,26 @@ promises:
     said: 社員が書くのは社内の文書の題名のほうが多いので、社内の文書の題名も入れてください。
     from: requests/A2-3.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch3-s3]
     look_for: []
     look_for_none: 対象に社内の文書の題名が入っているかは、決まりの言い方や例文の選び方で示し方が変わり、決まった語では確かめられない。語彙表の「書名や文書名」の定義に入れた(D015)。ストーリーラインで、書名や文書名の決まりを示すスライドが社内の文書の題名を含めているかを検査セッションが見る
   - id: PM-31
     what: どちらの決まりもない点(「万」と組むときのコンマ、「％」と「パーセント」、【】などの括弧、項目の番号の順序)は研修で説明しないが、最後の「迷ったときに見る一覧」に、「考え方」は文書の中でそろえればよいとしていることを1行入れる
     said: ただ、最後の「迷ったときに見る一覧」には、「「考え方」は、文書の中でそろえればよいとしている」と1行だけ入れてください。
     from: requests/A2-4.md
-    due: 4
-    fulfilled_by: []
+    due: 7
+    due_moved:
+      - {to: 7, record: D021}
+    fulfilled_by: [ch4-s1]
     look_for: [文書の中でそろえればよい]
   - id: PM-32
     what: 曜日の決まりは括弧の側で示してよいが、最後の「迷ったときに見る一覧」では、社員が探しやすいよう日付の近くにも置く
     said: ただ、一覧では社員が探しやすいように、日付の近くにも置いてください。
     from: requests/A2-4.md
-    due: 4
-    fulfilled_by: []
+    due: 7
+    due_moved:
+      - {to: 7, record: D021}
+    fulfilled_by: [ch4-s1]
     look_for: [曜日, 日付]
     # 日付の「近く」に置いたかは語では確かめられない。最後の一覧のストーリーラインとスライド仕様で、検査セッションが並びを見る
   - id: PM-33
@@ -279,7 +283,7 @@ promises:
     said: 前に私が「理由は載せて」と言ったのは、研修で示す決まりの理由のことです。説明しないと決めた点の理由まで載せる必要はありません。
     from: requests/A3-1.md
     due: 4
-    fulfilled_by: []
+    fulfilled_by: [ch2-s3]
     look_for: []
     look_for_none: 混乱の語は素材台帳の事実の文(括弧についての委員の感想)にもあり、資料全体の載せない語では確かめられない。ストーリーラインとスライド仕様で、コンマの省略の理由を載せていないかを検査セッションが見る
 not_promised:

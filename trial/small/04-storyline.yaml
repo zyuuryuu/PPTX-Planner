@@ -1,0 +1,142 @@
+# ストーリーライン(工程4、設計セッション)。判断の理由は decisions.md の D021 にある。
+# 直す前と後の例文は、例のスライドを別に置かず、決まりを述べるスライドの中身(工程5、7)で並べる(D021)。
+# qualifiers は、evidence の事実の限定のうち、節の要点の qualifiers にないものを写した。
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  required: goals
+  question: この研修で何ができるようになり、何に沿って書けばよいか
+  title: 今日の到達目標
+  point_from: section
+  provenance: proposal
+  from: [Q1.1, Q1.2]
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-2
+  question: なぜ「考え方」のほかに社内の決まりが要るのか
+  title: 書き方が分かれている点
+  point_from: section
+  provenance: cited
+  from: [Q1.1, Q1.2]
+  evidence: [F030, F031, F032, F034, F035, F036, F037, F038, F039]
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 「考え方」は、算用数字と漢数字をどう使い分けるとしているか
+  title: 算用数字と漢数字の使い分け
+  point: 横書きでは算用数字を使い、概数には漢数字を使う
+  qualifiers:
+  - "横書きの場合"
+  - "留意する点として示す"
+  - "概数の場合"
+  not_copied: []
+  provenance: cited
+  from: [Q1.1.1.1]
+  evidence: [F001, F004]
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: 人数や件数のような大きな数にも、コンマを付けるのか
+  title: 大きな数のコンマ
+  point: 大きな数は、金額でも人数や件数でも、三桁ごとにコンマで区切る
+  qualifiers:
+  - "四桁以上の数"
+  not_copied: []
+  provenance: cited
+  from: [Q1.1.1.1]
+  evidence: [F002]
+  objection: {claim: C1, index: 0}
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-2
+  question: 全角と半角、「三つ」と「3つ」は、どちらで書くか
+  title: 半角の数字と「三つ」
+  point: 社内の決まりとして、数字はすべて半角で書き、「三つ」のような数え方は漢数字で書く
+  qualifiers:
+  - "算用数字"
+  - "文書内で"
+  - "データや金額等の数値は半角(F009)"
+  - "横書き"
+  - "広報等で明確に数を数えているような場合などに限って"
+  - "一般の社会生活での実態の記述を含む"
+  - "全角と半角が混在する場合"
+  - "印刷文字の選択によっては"
+  - "場合がある"
+  - "とりわけ年月日などの一まとまりの部分"
+  - "後半は人ではなく情報処理での認識"
+  - "社内でそろえる書き方(「公用文作成の考え方」の決まりではない)"
+  - "問いのおすすめの A を選んだもの"
+  - "私の考えとは違いますが"
+  - "「考え方」の基本がそうなら、それに合わせます"
+  - "受講者が迷わないほうが大事です"
+  - "依頼者の考えは F033"
+  not_copied: []
+  provenance: proposal
+  from: [Q1.1.1.2, Q1.1.3]
+  evidence: [F011, F013, F021, F053, F054]
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-2
+  question: 日付と時刻と幅は、どう書くか
+  title: 日付と時刻と幅の書き方
+  point: 社内の決まりとして、日付は「月」「日」、時刻は「時」で書き、幅は「～」でつなぐ
+  qualifiers:
+  - "例の中の書き方で、時刻や日付の書き方を定める文はない"
+  - "「～」の呼称・使用法の例として示す"
+  - "符号の用い方に特に定めはない(F020)"
+  - "社内でそろえる書き方(「公用文作成の考え方」の決まりではない)"
+  - "「考え方」の例に合わせる(「考え方」に定める文はなく例に出ているだけ。F046、F047)"
+  - "表で困る声が出たら、そのとき考えます"
+  - "同じ文の曜日は F056"
+  not_copied: []
+  provenance: proposal
+  from: [Q1.1.1.2]
+  evidence: [F046, F055]
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: 「考え方」は、括弧の種類と、括弧の中の句点をどう決めているか
+  title: 括弧の重ね方と括弧の中の句点
+  point_from: section
+  provenance: cited
+  from: [Q1.2.1.1]
+  evidence: [F023, F024]
+  objection: {claim: C2, index: 0}
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-2
+  question: 曜日を添えるときは、どの括弧を使うか
+  title: 曜日の括弧
+  point: 社内の決まりとして、曜日は（）に入れて日付に添える
+  qualifiers:
+  - "社内でそろえる書き方(「公用文作成の考え方」の決まりではない)"
+  - "答えの文は「「考え方」の例に合わせる」だが、「考え方」の例は日付を丸括弧で添えており、曜日は添えていない(F047)。曜日の括弧は選択肢 A の例による"
+  - "社内の決まりとして示すなら(A2-3.md)"
+  - "表で困る声が出たら、そのとき考えます"
+  - "同じ文の日付、時刻、幅は F055"
+  not_copied: []
+  provenance: proposal
+  from: [Q1.2.1.2]
+  evidence: [F056]
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-2
+  question: 書名や文書名は、「」と『』のどちらで書くか
+  title: 書名や文書名の括弧
+  point: 社内の決まりとして、書名や文書名は、社内の文書の題名も含めて「」で書く
+  qualifiers:
+  - "社内でそろえる書き方(「公用文作成の考え方」の決まりではない)"
+  - "書名や資料名の場合"
+  - "社員が書くのは社内の文書の題名のほうが「多い」(依頼者の見方)"
+  - "「」で書く決定は F057"
+  not_copied: []
+  provenance: proposal
+  from: [Q1.2.1.2]
+  evidence: [F057, F059]
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: 書いた後に迷ったら、何を見ればよいか
+  title: 迷ったときに見る数字と括弧の一覧
+  point_from: section
+  provenance: proposal
