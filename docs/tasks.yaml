@@ -41,6 +41,7 @@ roles:
   designer:
     rules:
       - 'organization.md#設計セッション'
+      - 'organization.md#呼び出しを小さく保つ'
       - 'organization.md#ユーザーとのやり取り'
       - 'principles.md#原則'
       - 'rework.md#原則'
@@ -48,6 +49,7 @@ roles:
   pm:
     rules:
       - 'organization.md#PM'
+      - 'organization.md#呼び出しを小さく保つ'
       - 'organization.md#子セッション'
       - 'organization.md#合格が無効になったスライド'
       - 'principles.md#原則'
@@ -56,6 +58,7 @@ roles:
   collector:
     rules:
       - 'organization.md#セッションの分離'
+      - 'organization.md#呼び出しを小さく保つ'
       - 'principles.md#原則'
       - 'rework.md#原則'
     report:
@@ -63,6 +66,7 @@ roles:
   writer:
     rules:
       - 'organization.md#セッションの分離'
+      - 'organization.md#呼び出しを小さく保つ'
       - 'organization.md#上流の問題の戻し方'
       - 'organization.md#完了の報告'
       - 'principles.md#原則'
@@ -73,6 +77,7 @@ roles:
   inspector:
     rules:
       - 'organization.md#セッションの分離'
+      - 'organization.md#呼び出しを小さく保つ'
       - 'rework.md#原則'
       - 'rework.md#検査と記録を守る'
     rules_after:
@@ -86,6 +91,7 @@ roles:
   reader:
     rules:
       - 'organization.md#セッションの分離'
+      - 'organization.md#呼び出しを小さく保つ'
     report:
       - 'stages/08-integration.md#実行の記録'
 
@@ -1690,11 +1696,9 @@ tasks:
 - id: make-chapter-brief
   stage: 7
   name: 章の作業票を作る
-  notes:
-    - 'outputs: 章の作業票のファイル名は未決定である'
   role: machine
   skill: null
-  command: null
+  command: 'python3 tools/chapter_brief.py <資料のディレクトリ> --chapter <章のID> --out <資料のディレクトリ>/work/chapter-brief/<章のID>.yaml'
   inputs: [00-brief.md, 01-sources.yaml, 01-model.yaml, 03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml, 05-proof.yaml, 06-patterns.yaml, 06-samples/, style.yaml, terms.yaml]
   outputs: ['「章の作業票」']
   sections:

@@ -915,6 +915,22 @@ def test_chapter_render_diag(t):
              "check-chapter-machine は、先に章を描き、描画上の診断の検査(K07-40、K07-41)を含む", task["command"])
 
 
+def test_chapter_brief(t):
+    """章の作業票が、その章のスライドと事実だけを持ち、章と節の not_copied を写さない。"""
+    code, out, err = tool("chapter_brief.py", MINI, "--chapter", "ch1")
+    doc = yaml.safe_load(out) if code == 0 else {}
+    sids = [s.get("id") for s in doc.get("slides") or []]
+    story = yaml.safe_load((MINI / "04-storyline.yaml").read_text(encoding="utf-8"))
+    want = [s["id"] for s in story if s.get("chapter") == "ch1"]
+    facts = {f.get("id") for f in doc.get("facts") or []}
+    t.expect(code == 0 and sids == want and "F002" in facts and all(s.get("proof") for s in doc["slides"])
+             and "not_copied" not in doc["chapter"] and all("not_copied" not in x for x in doc["chapter"]["sections"]),
+             "chapter_brief.py は、その章のスライドに立証の設計を添え、使う事実を抜き出し、章と節の not_copied を写さない",
+             (out + err)[-300:])
+    code, out, err = tool("chapter_brief.py", MINI, "--chapter", "ch9")
+    t.expect(code != 0 and "ch9" in (out + err), "chapter_brief.py は、章構成にない章を拒む", (out + err)[-200:])
+
+
 def test_work_order(t):
     """work_order.py --input が、ファイル名の決まらない入力を写しの置き場に複製する(docs/organization.md の「限った入力の写し」)。"""
     base = Path(tempfile.mkdtemp(prefix="selftest-wo-"))
@@ -990,6 +1006,7 @@ def main(argv=None):
     test_k05_16(t)
     test_brief(t)
     test_ruling_packet(t)
+    test_chapter_brief(t)
     test_chapter_render_diag(t)
     test_work_order(t)
     if "tmp" in _BUILD:
