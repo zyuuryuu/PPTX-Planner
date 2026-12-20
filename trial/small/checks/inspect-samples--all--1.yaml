@@ -1,0 +1,75 @@
+# checks/inspect-samples--all--1.yaml
+task: inspect-samples
+target: 06-samples/
+commit: '784d257'
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K06-13
+  item: ch5-s7
+  verdict: pass
+  quote: "after の枠だけが太い枠で、「社内の通知や報告では、全ての数字を半角にそろえる」"
+- check: K06-13
+  item: ch4-s2
+  verdict: pass
+  quote: "「表記には、文書の目的や読み手に応じた工夫の余地がある」→「ので」→「社内の選択: 社内の通知や報告では…」"
+- check: K06-13
+  item: ch6-s2
+  verdict: pass
+  quote: "「数字の種類」「位取りと桁の区切り」「全角と半角」…(項目の行が大きい字で並ぶ)"
+- check: K06-13
+  item: ch5-s5
+  verdict: fail
+  quote: "「全角と半角の使い分けは、文書ごとに考え方を決めて文書内で統一する」(太い枠)"
+  reason: "最初に目が行くのは枠の主文で、「統一する」側だけを示す。focus の「定めがないのはどちらを選ぶか」は、小さい限定の「特に定めはない」にしかなく、目が行かない"
+- check: K06-13
+  item: ch5-s10
+  verdict: pass
+  quote: "3.「句点を打つ位置」(太い枠、部分的な注釈なら閉じ括弧の後/全体なら最後の文と開き括弧の間)"
+- check: K06-13
+  item: ch3-s1
+  verdict: fail
+  quote: "「文書内で混ざる頻度」の列全体を太い枠で囲む(特に多い/ときどき/特に多い/ときどき)"
+  reason: "枠は4行を含む列全体で、focus の「特に多い」の2項目(数字の種類、全角と半角)に絞れていない。「ときどき」の行にも同じ強調がかかる"
+- check: K06-13
+  item: ch5-s8
+  verdict: pass
+  quote: "「基本」の箱だけが太い枠(丸括弧（）、かぎ括弧「」)"
+- check: K06-13
+  item: ch5-s4
+  verdict: fail
+  quote: "「この型は描けない」(破線の枠)"
+  reason: "型 versus の描画がなく、見本の画像が代替の表示である。注目の場所を判定できない(診断 unrendered、error)"
+- check: K06-14
+  item: ch5-s7
+  verdict: pass
+  quote: "「案」の札、矢印、「考え方」の決まり/社内の選択の2つの枠"
+- check: K06-14
+  item: ch4-s2
+  verdict: pass
+  quote: "「ので」の矢印、3つの箱、「考え方」も…の例の行"
+- check: K06-14
+  item: ch6-s2
+  verdict: pass
+  quote: "項目5つと、それぞれの説明1行"
+- check: K06-14
+  item: ch5-s5
+  verdict: pass
+  quote: "主文の枠、補足「混ざると、フォントによって不ぞろいや…」、「出典」の札"
+- check: K06-14
+  item: ch5-s10
+  verdict: pass
+  quote: "1.2.3. の番号付きの3つの箱と矢印"
+- check: K06-14
+  item: ch3-s1
+  verdict: pass
+  quote: "表の罫線と見出し行の薄い塗り、列の枠"
+- check: K06-14
+  item: ch5-s8
+  verdict: pass
+  quote: "根の「括弧」から枝分かれする線、破線の「入れ子にするときも…」の枠"
+- check: K06-14
+  item: ch5-s4
+  verdict: fail
+  quote: "「この型は描けない」(破線の枠)"
+  reason: "型の本来の図が描かれておらず、飾りの有無を判定できない。言い切れないので不合格とする"
