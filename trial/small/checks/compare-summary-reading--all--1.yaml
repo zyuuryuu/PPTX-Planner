@@ -1,0 +1,18 @@
+# checks/compare-summary-reading--all--1.yaml
+task: compare-summary-reading
+target:
+- 02-claims.yaml
+- work/answers/read-summary-alone.yaml
+commit: a02b834
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K02-23
+  item: summary#結論
+  verdict: pass
+  quote: '迷ったら、数字と括弧の5項目とも「公用文作成の考え方」の原則の書き方を選び、全角と半角は半角にそろえる。 / 結論: 書き方に迷ったときは、数字と括弧の5項目のすべてで「公用文作成の考え方」の原則の書き方を選ぶ。'
+- check: K02-23
+  item: summary#理由
+  verdict: fail
+  quote: 社内の通知や報告は、広く一般に向けた解説や広報ではなく、原則と異なる表記を用いる場面に当たらない
+  reason: 要約だけを読んだ答えの理由は「社内の通知や報告は、解説や広報には当たらない。」「原則とは別に認める書き方を使う場面でもない。」である。この理由に当たるのは、主張 C2 の `assumes`(前提)だけで、C1 から C4 のどの主張の文も、社内文書が解説・広報に当たらないことを述べていない。前提を主張に数えるかで判定が分かれる。判定は不合格とし、どちらが正しいかは決めない。
