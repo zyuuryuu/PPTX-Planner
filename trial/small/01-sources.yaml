@@ -2,6 +2,7 @@
 # 出典: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)。付の「解説」を含む写しの全文から抜き出した。
 # locator の「建議」は冒頭の建議本文(ページは下段の (1) 形式)、「解説」は付の解説(ページは - 15 - 形式)を指す。
 # stance は仮説を読まない収集セッションが書かない。設計セッションが record-stance で書いた。
+# class は、工程2で設計セッションが書いた(原則の書き方と、別に認める書き方の分類。decisions.md の D004)。
 # F034 以降は、依頼者の答え(requests/A1-2.md)を設計セッションが証言として登録した(作業票の指示による)。
 
 # ---- Q1.2 前提となる考え方 ----
@@ -19,6 +20,7 @@
   answers: [Q1.2]
   stance: {H1: neutral, H2: neutral, H3: neutral}
   verified: true
+  class: []
 
 - id: F002
   statement: 公用文の表記は原則として法令と一致させるが、文書の目的、種類、想定される読み手に応じた工夫の余地がある
@@ -34,6 +36,7 @@
   answers: [Q1.2]
   stance: {H1: contradicts, H2: supports, H3: neutral}
   verified: true
+  class: []
 
 - id: F003
   statement: 法令に準ずる告示や訓令等は、法令と表記を一致させるなど、法令に準じて扱う
@@ -49,6 +52,7 @@
   answers: [Q1.2]
   stance: {H1: neutral, H2: neutral, H3: neutral}
   verified: true
+  class: []
 
 - id: F004
   statement: 記録・公開資料等の例である議事録・会見録、統計資料、報道発表資料、白書は、情報の正確さを保つことが重要であり、公用文表記の原則に従うことを基本として作成すべきであろう。ただし、内容や目的によっては、専門的な知識を持たない読み手を意識し、分かりやすい書き方が求められる場合がある
@@ -64,6 +68,7 @@
   answers: [Q1.2]
   stance: {H1: neutral, H2: neutral, H3: neutral}
   verified: true
+  class: []
 
 - id: F005
   statement: 広く一般に向けた解説や広報では、文書の目的や読み手によって、公用文表記の原則と異なる表記を用いる方が効果的な場合がある
@@ -79,6 +84,7 @@
   answers: [Q1.2]
   stance: {H1: contradicts, H2: supports, H3: neutral}
   verified: true
+  class: []
 
 - id: F006
   statement: 解説・広報等で、公用文表記の原則とは異なる表記を用いる場合でも、一つの文書の中で、同じ用語に幾つもの表記が混在することのないようにする(引用部分を除く)。個人の判断に頼らず、各部署で表記に関する考え方を共有しておく
@@ -94,6 +100,7 @@
   answers: [Q1.2]
   stance: {H1: neutral, H2: neutral, H3: contradicts}
   verified: true
+  class: []
 
 - id: F007
   statement: 公用文は、現代仮名遣いによる漢字平仮名交じり文を基本とし、特別な場合を除いて左横書きする(表記の原則の前提)
@@ -109,6 +116,7 @@
   answers: [Q1.2]
   stance: {H1: neutral, H2: neutral, H3: neutral}
   verified: true
+  class: []
 
 - id: F008
   statement: 法令は広い意味では公用文の一部だが、建議は法令を直接の対象としていない
@@ -124,6 +132,7 @@
   answers: [Q1.2]
   stance: {H1: neutral, H2: neutral, H3: neutral}
   verified: true
+  class: []
 
 # ---- Q1.3.1.1 算用数字と漢数字 ----
 - id: F009
@@ -140,6 +149,7 @@
   answers: [Q1.3.1.1]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F010
   statement: 概数は漢数字を使う(例:二十余人、数十人、四、五十人)
@@ -155,6 +165,7 @@
   answers: [Q1.3.1.1]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F011
   statement: 概数は漢数字を使う(例:二十余人、数十人、四、五十人)。算用数字で統一したい場合は、「20人余り」「40～50人」などと書き方を工夫する
@@ -170,6 +181,7 @@
   answers: [Q1.3.1.1]
   stance: {H1: contradicts, H2: supports, H3: neutral}
   verified: true
+  class: [T-alternative]
 
 - id: F012
   statement: 語を構成する数や常用漢字表の訓による数え方などは漢数字を使う(例:二者択一、一つ、二つ、一人、二人、六法全書、七五三)
@@ -185,6 +197,7 @@
   answers: [Q1.3.1.1]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F013
   statement: 「一つ、二つ、三つ…」と書くのが原則である。ただし、一般の社会生活では、横書きで算用数字を使った「１つ、２つ、３つ…」という表記が広く使われており、広報等で明確に数を数えているような場合などに限って、算用数字を用いて表記することがある。「一人、二人、三人…」「一日、二日、三日…」などでも同様である
@@ -200,6 +213,7 @@
   answers: [Q1.3.1.1]
   stance: {H1: contradicts, H2: supports, H3: neutral}
   verified: true
+  class: [T-alternative]
 
 - id: F014
   statement: 縦書きする場合には、漢数字を使う。告示や質問主意書に対する答弁書等の縦書きでは、原則として漢数字を省略せず用いる
@@ -215,6 +229,7 @@
   answers: [Q1.3.1.1]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F015
   statement: 縦書きされた漢数字を横書きで引用する場合には、原則として算用数字にする
@@ -230,6 +245,7 @@
   answers: [Q1.3.1.1]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F016
   statement: 縦書きされた漢数字を横書きで引用する場合には、算用数字にする。ただし、元の表記を示すために、漢数字を用いる場合もある
@@ -245,6 +261,7 @@
   answers: [Q1.3.1.1]
   stance: {H1: contradicts, H2: supports, H3: neutral}
   verified: true
+  class: [T-alternative]
 
 - id: F017
   statement: 算用数字を使う横書きでは「○か所」「○か月」と書く。漢数字を用いる場合は「○箇所」「○箇月」と書く
@@ -260,6 +277,7 @@
   answers: [Q1.3.1.1]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F018
   statement: 常用漢字表には「箇」が採られているが、横書きで算用数字を用いる場合には「３か所」「７か月」と平仮名を用いて書き、一般の社会生活でよく使われる「３ヶ所」「７カ月」といった表記はしない
@@ -275,6 +293,7 @@
   answers: [Q1.3.1.1]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 # ---- Q1.3.1.2 位取りと桁の区切り ----
 - id: F019
@@ -294,6 +313,7 @@
   answers: [Q1.3.1.2]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F020
   statement: 兆・億・万の単位は漢字で書き、千・百は「５千」「３百」とせず「5,000」「300」と書く
@@ -309,6 +329,7 @@
   answers: [Q1.3.1.2]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F021
   statement: 単位の漢字と算用数字を合わせて使う場合は、コンマの位置がずれることによる混乱を避けるため、コンマを省いてもよい(例:１億 2,644 万 3,000 人 / １億 2644 万 3000 人)
@@ -324,6 +345,7 @@
   answers: [Q1.3.1.2]
   stance: {H1: contradicts, H2: supports, H3: neutral}
   verified: true
+  class: [T-alternative]
 
 # ---- Q1.3.1.3 全角と半角 ----
 - id: F022
@@ -340,6 +362,7 @@
   answers: [Q1.3.1.3]
   stance: {H1: contradicts, H2: supports, H3: contradicts}
   verified: true
+  class: []
 
 - id: F023
   statement: 全角と半角が混在すると、フォントによっては不ぞろいや不自然な空白が生じて読み取りにくくなる場合がある。年月日などの一まとまりの部分では注意が必要である
@@ -355,6 +378,7 @@
   answers: [Q1.3.1.3]
   stance: {H1: neutral, H2: neutral, H3: contradicts}
   verified: true
+  class: []
 
 - id: F024
   statement: データや金額等の数値を示す場合には半角数字を用いる。全角の数字は、情報処理において数値として認識されない場合がある
@@ -370,6 +394,7 @@
   answers: [Q1.3.1.3]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: []
 
 # ---- Q1.3.2.1 括弧の種類と用途 ----
 - id: F025
@@ -386,6 +411,7 @@
   answers: [Q1.3.2.1]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F026
   statement: 解説・広報等では、「」の中で『』(二重かぎ括弧)を使うこともある。閉じの丸括弧 ）(片括弧)のみで用いることもある
@@ -401,6 +427,7 @@
   answers: [Q1.3.2.1]
   stance: {H1: contradicts, H2: supports, H3: neutral}
   verified: true
+  class: [T-alternative]
 
 - id: F027
   statement: 隅付き括弧【】は、項目を示したり、注意点や強調すべき点を目立たせたりする目的で多く使用される。文書内での用法を統一し、効果的に用いる
@@ -416,6 +443,7 @@
   answers: [Q1.3.2.1]
   stance: {H1: contradicts, H2: supports, H3: contradicts}
   verified: true
+  class: []
 
 - id: F028
   statement: （）、「」、『』、【】のほかにも様々な括弧の類があるが、慣用が定着しているとは言い難い面があるため、むやみに使用せず、必要な場合には文書内で用法を統一して使う
@@ -431,6 +459,7 @@
   answers: [Q1.3.2.1]
   stance: {H1: neutral, H2: supports, H3: contradicts}
   verified: true
+  class: []
 
 # ---- Q1.3.2.2 括弧と句点の位置 ----
 - id: F029
@@ -447,6 +476,7 @@
   answers: [Q1.3.2.2]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F030
   statement: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ。ただし、引用部分や文以外(名詞、単語としての使用、強調表現、日付等)に用いる場合と、文が名詞で終わる場合には打たない
@@ -462,6 +492,7 @@
   answers: [Q1.3.2.2]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F031
   statement: 文末の括弧が部分的な注釈であれば、閉じた括弧の後に句点を打つ
@@ -477,6 +508,7 @@
   answers: [Q1.3.2.2]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F032
   statement: 文末に括弧がある場合、部分的な注釈であれば閉じた括弧の後に句点を打ち、二つ以上の文、又は文章全体の注釈であれば、最後の文と括弧の間に句点を打つ
@@ -492,6 +524,7 @@
   answers: [Q1.3.2.2]
   stance: {H1: supports, H2: neutral, H3: neutral}
   verified: true
+  class: [T-principle]
 
 - id: F033
   statement: 一般の社会生活では括弧内の句点を省略することが多い。解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って、括弧内の句点を省略することがある
@@ -507,6 +540,7 @@
   answers: [Q1.3.2.2]
   stance: {H1: contradicts, H2: supports, H3: neutral}
   verified: true
+  class: [T-alternative]
 
 # ---- Q1.1 到達目標(依頼者の証言) ----
 - id: F034
@@ -522,6 +556,7 @@
   answers: [Q1.1]
   stance: {H1: neutral, H2: neutral, H3: neutral}
   verified: true
+  class: []
 
 # ---- Q1.4 社内の通知や報告で見かける傾向(依頼者の証言) ----
 - id: F035
@@ -537,6 +572,7 @@
   answers: [Q1.4]
   stance: {H1: neutral, H2: neutral, H3: neutral}
   verified: true
+  class: []
 
 - id: F036
   statement: 社内の通知や報告では、同じ文書の中で数字の全角と半角が混ざっているものを、特に多く見かける
@@ -551,6 +587,7 @@
   answers: [Q1.4]
   stance: {H1: neutral, H2: neutral, H3: neutral}
   verified: true
+  class: []
 
 - id: F037
   statement: 社内の通知や報告では、大きな数の桁の区切りが付いたり付かなかったりするものや、同じ用途に違う種類の括弧を使ったものを、ときどき見かける
@@ -565,6 +602,7 @@
   answers: [Q1.4]
   stance: {H1: neutral, H2: neutral, H3: neutral}
   verified: true
+  class: []
 
 - id: F038
   statement: 社内の通知や報告では、括弧の前後の句点の位置が、書く人によってばらばらである
@@ -579,6 +617,7 @@
   answers: [Q1.4]
   stance: {H1: neutral, H2: neutral, H3: neutral}
   verified: true
+  class: []
 
 - id: F039
   statement: 社内の通知や報告で見かける数字と括弧の書き方の傾向は、お尋ねに挙げた5つのほかに特にない
@@ -593,3 +632,4 @@
   answers: [Q1.4]
   stance: {H1: neutral, H2: neutral, H3: neutral}
   verified: true
+  class: []

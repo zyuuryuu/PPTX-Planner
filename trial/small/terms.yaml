@@ -1,0 +1,196 @@
+# 語彙表。工程2で、答え、要約の文、主張から語を抜き出して登録した(作業 register-terms)。
+# 抜き出しは、機械の検査 KX-17 が挙げた登録のない語を使った(作業 extract-terms に道具がないため)。
+terms:
+  - id: T-guide
+    term: 公用文作成の考え方
+    kind: noun
+    definition: 文化審議会が令和4年に建議した、公用文の書き方の考え方と決まりをまとめた文書
+    defined_in: null
+    no_definition: ブリーフの「読み手が既に知っていること」にある(先月の研修で扱った)
+  - id: T-employee
+    term: 社員
+    kind: noun
+    definition: 先月の研修を受け、通知や報告を書く、入社2〜5年目の受講者
+    defined_in: null
+    no_definition: ブリーフの「主な読み手」で呼び方を決めた。読み手自身を指す
+  - id: T-presenter
+    term: 担当者
+    kind: noun
+    definition: 先月の研修を行い、今回の勉強会で説明する人
+    not: [T-employee]
+    defined_in: null
+    no_definition: 読み手が前回から知っている人である
+  - id: T-study-session
+    term: 勉強会
+    kind: noun
+    definition: 今回の、昼に30分で行う、数字と括弧の書き方を扱う回
+    not: [T-training]
+    defined_in: null
+    no_definition: 読み手が今参加している回である
+  - id: T-training
+    term: 研修
+    kind: noun
+    definition: 先月行った、「公用文作成の考え方」の全体像と考え方を扱った回
+    not: [T-study-session]
+    defined_in: null
+    no_definition: 読み手が受けた回である
+  - id: T-goal
+    term: 到達目標
+    kind: noun
+    definition: 勉強会の後に、社員が自分でできるようになること
+    defined_in: null
+    no_definition: null
+  - id: T-notice-report
+    term: 通知や報告
+    kind: noun
+    definition: 社員が社内向けに書く文書
+    not: [T-kaisetsu-kouhou]
+    defined_in: null
+    no_definition: 読み手が日常書いている文書である
+  - id: T-kaisetsu-kouhou
+    term: 解説・広報
+    kind: noun
+    definition: 広く一般の人に向けて、事柄を説明したり知らせたりする文書
+    not: [T-notice-report]
+    defined_in: null
+    no_definition: null
+  - id: T-number
+    term: 数字
+    kind: noun
+    definition: 数を表す文字。算用数字と漢数字がある
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-arabic
+    term: 算用数字
+    kind: noun
+    definition: 「1、2、3」のように書く数字
+    not: [T-kanji-numeral]
+    defined_in: null
+    no_definition: null
+  - id: T-kanji-numeral
+    term: 漢数字
+    kind: noun
+    definition: 「一、二、三」のように漢字で書く数字
+    not: [T-arabic]
+    defined_in: null
+    no_definition: null
+  - id: T-fullwidth
+    term: 全角
+    kind: noun
+    definition: 漢字や仮名と同じ幅で表示する文字の形
+    not: [T-halfwidth]
+    defined_in: null
+    no_definition: null
+  - id: T-halfwidth
+    term: 半角
+    kind: noun
+    definition: 全角の半分の幅で表示する文字の形
+    not: [T-fullwidth]
+    defined_in: null
+    no_definition: null
+  - id: T-bracket
+    term: 括弧
+    kind: noun
+    definition: 語句や文を囲んで、引用、注記、強調を示す記号。（）「」『』【】など
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-period
+    term: 句点
+    kind: noun
+    definition: 文の終わりに打つ「。」
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-five-items
+    term: 5項目
+    kind: noun
+    definition: 社員が勉強会の後に自分で選べるようにする、数字の種類、位取りと桁の区切り、全角と半角、括弧の種類、括弧と句点の位置の五つ
+    members: [T-item-numeral-kind, T-item-grouping, T-item-width, T-item-bracket-kind, T-item-period-position]
+    defined_in: null
+    no_definition: null
+  - id: T-item-numeral-kind
+    term: 数字の種類
+    kind: noun
+    definition: 算用数字と漢数字のどちらで書くかという選択
+    defined_in: null
+    no_definition: null
+  - id: T-item-grouping
+    term: 位取りと桁の区切り
+    kind: noun
+    definition: 大きな数を、兆・億・万の漢字とコンマを使ってどう書くかという選択
+    defined_in: null
+    no_definition: null
+  - id: T-item-width
+    term: 全角と半角
+    kind: noun
+    definition: 数字を全角と半角のどちらの幅の文字で書くかという選択
+    defined_in: null
+    no_definition: null
+  - id: T-item-bracket-kind
+    term: 括弧の種類
+    kind: noun
+    definition: どの用途に、どの括弧を使うかという選択
+    defined_in: null
+    no_definition: null
+  - id: T-item-period-position
+    term: 括弧と句点の位置
+    kind: noun
+    definition: 文の終わりに括弧があるとき、句点を閉じ括弧の前と後のどちらに打つかという選択
+    defined_in: null
+    no_definition: null
+  - id: T-principle
+    term: 原則の書き方
+    kind: noun
+    definition: 「公用文作成の考え方」が、項目ごとに、まず従うものとして示す書き方
+    excludes: [T-alternative]
+    defined_in: null
+    no_definition: null
+  - id: T-alternative
+    term: 別に認める書き方
+    kind: noun
+    definition: 「公用文作成の考え方」が、原則の書き方のほかに、解説・広報や引用などの場面を限って認める書き方
+    defined_in: null
+    no_definition: null
+banned:
+  - term: 基準
+    reason: 「公用文作成の考え方」と同じ文書を指す別の言い方。依頼者の指摘(A1-1)で、後者にそろえた(D002)
+    use: [T-guide]
+  - term: 広報向け
+    reason: 「解説・広報」と同じ場面を指す別の言い方。依頼者の指摘(A2-1)で、「解説・広報」にそろえた(D004)
+    use: [T-kaisetsu-kouhou]
+allowed:
+  - 迷う
+  - 書く
+  - 選ぶ
+  - 社内
+  - 当たる
+  - 認める
+  - 使う
+  - 場面
+  - 位置
+  - 表記
+  - 法令
+  - 一致
+  - 異なる
+  - 用いる
+  - 場合
+  - 一つ
+  - 文書
+  - 文書内
+  - 中
+  - 混在
+  - 定める
+  - 一部
+  - 限る
+  - 置く
+  - 見る
+  - 範囲
+  - 同じ
+  - 混ざる
+  - 例
+  - 特に
+  - 多い
+  - 人
+  - 違う
+  - 統一
+  - 項目
+  - 原則として

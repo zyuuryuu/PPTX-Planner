@@ -1,9 +1,22 @@
 # 資料の表現規約(数字と括弧の書き方の勉強会)
 # 資料の型の定義(docs/deck-types.md の training)の limits は null であるため、写す値がない。
-# 主張の数の上限などは、使う工程に入る前に決めて書き足す。決めるまでは書かない。
+# 上限の値は、工程2で設計セッションが決めた(decisions.md の D005)。仮の値で、件数を見て見直す。
 deck_type: training
 delivery: oral
-limits: {}
+limits:
+  max_claims: 5                    # 主張の数の上限
+  summary_max_chars: 60            # 要約の文の1文の字数の上限
+  title_max_chars: 20              # 題の字数の上限
+  point_max_chars: 60              # 要点の字数の上限(2行に収まる字数)
+  section_max_slides: 6            # 1節あたりの枚数の上限
+  section_summary_min_slides: 4    # 節のまとめを置く境目の枚数
+  max_commas: 3                    # 1文の読点の数の上限
+  max_kanji_run: 8                 # 漢字の連なりの字数の上限
+  max_no_chain: 2                  # 「名詞+の」が続く回数の上限
+  sentence_max_chars:              # 1文の字数の上限(文の種類ごと。default はその他の種類)
+    default: 60
+    notes: 100
+  max_same_word: 3                 # 1文の中で同じ語が現れる回数の上限
 # 個人の表現規約は、資料のディレクトリの外に置くとされるが、実体がない。
 # docs/style-rules.md が定める個人の表現規約の初期値を、ここに写す。
 # 辞書(docs/writing.md)で機械が検出するものは mechanical とし、その検査のIDを detected_by に書く。
