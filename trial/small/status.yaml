@@ -21,23 +21,25 @@ artifacts:
     approved_by: user
     approved_on: '2026-12-20'
   01-plan.yaml:
-    state: approved
-    commit: c1e8aa2
+    state: draft
+    commit: a91c1c5
     rounds: 4
     checks:
     - checks/check-plan-machine--all--4.yaml
+    - checks/check-sources-machine--all--2.yaml
     - checks/inspect-plan--all--1.yaml
-    carried_over:
-    - record: checks/inspect-plan--all--1.yaml
-      rows: 5
-    approved_by: user
-    approved_on: '2026-12-20'
   promises.yaml:
     state: draft
     commit: c0f0855
     rounds: 3
     checks:
     - checks/check-brief-machine--all--3.yaml
+  01-sources.yaml:
+    state: draft
+    commit: a91c1c5
+    rounds: 2
+    checks:
+    - checks/check-sources-machine--all--2.yaml
 slides: {}
 wording:
 - target: 01-plan.yaml
