@@ -1,0 +1,24 @@
+slides:
+- id: ch3-s1
+  relation: item-comparison
+  show: 4つの項目を、算用数字と漢数字、桁の区切り、全角と半角、括弧の種類の順に並べ、文書内で混ざる頻度(特に多い、ときどき)を項目ごとに添えた表
+  focus: 「特に多い」が付く算用数字と漢数字、全角と半角の2項目
+  facts: [F035, F036, F037]
+  axis: null
+  base: none
+  holds: [comparable, emphasized]
+- id: ch3-s2
+  relation: structure
+  show: 揺れを2つの群に分けた図。左に同じ文書の中で混ざる揺れ(算用数字と漢数字、数字の全角と半角)、右に書く人によって違う揺れ(括弧と句点の位置)を置く
+  focus: 括弧と句点の位置だけは、文書の中の混ざりではなく、書く人ごとの違いとして現れる点
+  facts: [F035, F036, F038]
+  axis: 揺れの現れ方(同じ文書の中で混ざるか、書く人によって違うか)
+  base: none
+  holds: [distinct-kinds, grouped]
+issues:
+- slide: ch3-s1
+  reason: 骨組みの規則は項目の順を5項目で定めるが、括弧と句点の位置は文書内の混ざりの事実(F035〜F037)にない。規則の順のまま、この項目を除いた4項目で並べた
+- slide: ch3-s2
+  reason: point_from が section で、section_point が null のため、要点がない。focus が要点と合うかを手順6で確かめられない。節の要点が決まったら、focus を照らし直す必要がある
+- slide: ch3-s2
+  reason: 左の群は evidence(F035、F036)にある2項目だけとした。桁の区切りと括弧の種類(F037)も文書内の混ざりだが、ch3-s1 と事実が重なるため載せていない。載せるなら F037 を足す
