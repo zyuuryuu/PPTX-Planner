@@ -28,3 +28,6 @@
 - 工程7(手順): 執筆の作業ファイルが68KB。見本に highlight と notes がなく K07-07 と食い違う。型のデータの形が作業ファイルにない。
 - 工程7(道具): check-chapter-machine --write が1章約15分。ch3〜ch6 は --write なしで並べて回し、結果を work/machine/ に置いた。K07-10 は試行が1つのブランチで行うための誤検出。KX-24 の PM-02〜04(fulfilled_by が空)は設計の残り。
 - 工程7(道具): 読み手の記録のファイル名に章が入らず、ch5 と ch6 が同じ名前で重なった。進行役が改名した。
+- 工程7(1巡目の結果): 上流の直しは設計1回でまとめた(record-fix は inspect-chapter の対象「ch1」を成果物と見ず使えない)。依頼者は「講師が見てきた範囲」を条件に承認。執筆の直し後、PM は ch2 だけ条件付きで受け入れ、ch1・ch3・ch4・ch5・ch6 を戻した(はみ出し ch1-s2 130px・ch6-s2 103px、ch3-s2 の強調を外す裁定と K07-07 の衝突、脚注の限定に依頼者の言い方が入らない、versus の描画なし)。
+- 工程7(道具): record-approval は checked の章にしか書けず、範囲外の K07-10(--base なし)で全章が checked にならない。status.py record_check が引用符のない commit で TypeError。render.py が章のまとめの脚注に not_copied の限定を並べる。K07-29 は point_from をたどらない。K07-45 は verbatim の例を略語の定義と数える。cause-chain の矢印の言葉が1つしか持てない。build/ を章ごとの並行ビルドで取り合う(.jobs.json、diagnostics.json)。
+- 工程7(進行役の判断): versus の描画の実装は試行の中で行わず、ch5 の versus 3枚は工程8の条件に持ち越す。
