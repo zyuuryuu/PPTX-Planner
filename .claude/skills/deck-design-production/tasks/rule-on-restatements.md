@@ -60,5 +60,5 @@
 
 分かれる場合と、順序が決まっていない場合がある。
 
-- `write-storyline` スライドの題と要点を書く(設計セッション、スキル `deck-design-4`)
+- `make-storyline-skeleton-brief` ストーリーラインの骨組みの作業票を作る(機械)
 - `accept-chapter` 章を受け入れる(PM、スキル `deck-pm-7`)

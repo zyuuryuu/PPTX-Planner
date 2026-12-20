@@ -4,6 +4,9 @@
 使い方:
   python3 tools/storyline_brief.py <資料のディレクトリ> --skeleton [--out <ファイル>]
   python3 tools/storyline_brief.py <資料のディレクトリ> --chapter ch2 --from-skeleton <骨組みのファイル> [--out <ファイル>]
+  python3 tools/storyline_brief.py <資料のディレクトリ> --join      章の成果物をつなぐ
+
+置き場は <資料のディレクトリ>/work/storyline/ である(骨組み skeleton.yaml、章の成果物 <章のID>.yaml)。
 
 上流の成果物から、その呼び出しに要る部分だけを機械的に抜き出す。要約はしない。成果物は書き換えない。
 
@@ -26,8 +29,16 @@
   facts        その答えとスライドが根拠にする事実(stance と answers を除く)
   terms        語彙表。その章の文に出る語は全ての項目、ほかの語は語と使わない語だけ
   promises     約束のうち、果たす先にその章の節かスライドがあるもの、または資料の全体に当てるもの
+  states       その章の前提と到達点(骨組みの呼び出しが 04-chapter-states.yaml に書いたもの)
   brief / deck_type / limits   --skeleton と同じ
+
+--join(章の成果物をつなぐ。決まりは docs/stages/04-storyline.md の「12. 章の成果物をつなぐ」)
+  章構成の章の順に(付録など章構成にない章は、骨組みの順で後ろに)、work/storyline/<章のID>.yaml の slides をつなぎ、04-storyline.yaml に書く。
+  章の成果物のスライドの id と順が、骨組みのその章のスライドと違えば、何も書かずに止める。
+  骨組みの promises の果たす先(fulfilled_by)を、promises.yaml の同じ約束の行に写す(行だけを書き換え、注釈を残す)。
+  章の成果物の new_terms と issues を一覧にして出す(直しの呼び出しが使う)。
 """
+import re
 import argparse
 import sys
 from pathlib import Path
@@ -153,8 +164,10 @@ def build_chapter(root, chapter, skeleton_path):
                 q["fulfilled_by"] = by
             promises.append(q)
 
+    states = next((x for x in C.dicts(load(root, C.STATES)) if x.get("chapter") == chapter), None)
     return {
         "chapter_id": chapter,
+        "states": states,
         "note": "tools/storyline_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない",
         **common(root),
         "skeleton": {"rules": sk.get("rules"), "slides": slides, "other_chapters": others},
@@ -167,17 +180,87 @@ def build_chapter(root, chapter, skeleton_path):
     }
 
 
+WORK = Path("work") / "storyline"
+
+
+def set_fulfilled(text, pid, value):
+    """promises.yaml の文字列で、約束 pid の fulfilled_by の行だけを書き換える。"""
+    lines, inside, done = text.split("\n"), False, False
+    for i, line in enumerate(lines):
+        m = re.match(r"^\s*- id:\s*(\S+)\s*$", line)
+        if m:
+            inside = m.group(1) == pid
+            continue
+        if inside and re.match(r"^\s+fulfilled_by:", line):
+            indent = line[:len(line) - len(line.lstrip())]
+            lines[i] = f"{indent}fulfilled_by: [{', '.join(value)}]"
+            done = True
+            break
+    return "\n".join(lines), done
+
+
+def join(root):
+    root = Path(root)
+    sk_path = root / WORK / "skeleton.yaml"
+    if not sk_path.is_file():
+        raise SystemExit(f"骨組みがない: {sk_path}")
+    sk = yaml.safe_load(sk_path.read_text(encoding="utf-8")) or {}
+    order = [c.get("id") for c in C.dicts((load(root, C.CHAPTERS) or {}).get("chapters"))]
+    order += [c for c in dict.fromkeys(s.get("chapter") for s in C.dicts(sk.get("slides"))) if c not in order]   # 付録など
+    slides, terms, issues, errors = [], [], [], []
+    for ch in order:
+        want = [s.get("id") for s in C.dicts(sk.get("slides")) if s.get("chapter") == ch]
+        if not want:
+            continue
+        p = root / WORK / f"{ch}.yaml"
+        if not p.is_file():
+            errors.append(f"{ch}: 章の成果物がない({p})")
+            continue
+        doc = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
+        got = C.dicts(doc.get("slides"))
+        if [s.get("id") for s in got] != want:
+            errors.append(f"{ch}: スライドの id と順が骨組みと違う(骨組み {want}、章 {[s.get('id') for s in got]})")
+        slides += got
+        terms += [dict(t, chapter=ch) for t in C.dicts(doc.get("new_terms"))]
+        issues += [{"chapter": ch, "issue": i} for i in C.as_list(doc.get("issues"))]
+    if errors:
+        raise SystemExit("つながなかった:\n" + "\n".join(errors))
+    (root / C.STORY).write_text("# ストーリーライン(tools/storyline_brief.py --join が章の成果物をつないだ。直すときは章の成果物か、つないだ後のこのファイル)\n"
+                                + yaml.safe_dump(slides, allow_unicode=True, sort_keys=False, width=1000), encoding="utf-8")
+    moved, missing = 0, []
+    pp = root / "promises.yaml"
+    if pp.is_file():
+        text = pp.read_text(encoding="utf-8")
+        for pr in C.dicts(sk.get("promises")):
+            value = [str(x) for x in C.as_list(pr.get("fulfilled_by"))]
+            if not value:
+                continue
+            text, ok = set_fulfilled(text, pr.get("id"), value)
+            moved += ok
+            if not ok:
+                missing.append(pr.get("id"))
+        pp.write_text(text, encoding="utf-8")
+    print(f"{C.STORY} に {len(slides)}枚を書いた。約束の果たす先を {moved}件写した")
+    if missing:
+        print("promises.yaml に見つからない約束: " + "、".join(map(str, missing)))
+    print(yaml.safe_dump({"new_terms": terms, "issues": issues}, allow_unicode=True, sort_keys=False, width=1000))
+
+
 def main():
     ap = argparse.ArgumentParser(description="工程4(ストーリーライン)の作業票を作る")
     ap.add_argument("deck")
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--skeleton", action="store_true", help="全体の骨組みを決める呼び出しの作業票")
     g.add_argument("--chapter", help="章ごとに中身を書く呼び出しの作業票")
+    g.add_argument("--join", action="store_true", help="章の成果物をつなぐ")
     ap.add_argument("--from-skeleton", help="--chapter で使う骨組みのファイル")
     ap.add_argument("--out")
     a = ap.parse_args()
     if a.chapter and not a.from_skeleton:
         ap.error("--chapter には --from-skeleton が要る")
+    if a.join:
+        join(a.deck)
+        return
     doc = build_skeleton(a.deck) if a.skeleton else build_chapter(a.deck, a.chapter, a.from_skeleton)
     text = "# 工程4の作業票(tools/storyline_brief.py が作った。直さない)\n" + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=1000)
     if a.out:

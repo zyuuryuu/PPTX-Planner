@@ -119,4 +119,4 @@
 分かれる場合と、順序が決まっていない場合がある。
 
 - `set-common-rules` 要点の位置と資料に共通の規則を決める(設計セッション、スキル `deck-design-6`)
-- `design-proof` スライドごとの立証の設計を書く(設計セッション、スキル `deck-design-5`)
+- `make-proof-skeleton-brief` 立証の設計の骨組みの作業票を作る(機械)

@@ -85,6 +85,6 @@ description: スライド資料の工程4(ストーリーライン)で、設計�
 |---|---|---|---|---|
 | 1 | `record-approval` | ユーザーの承認を状態の記録に書く | 0〜6 | [`deck-design-0`](../deck-design-0/tasks/record-approval.md) が持つ |
 | 2 | `register-terms` | 語を語彙表に登録する | 2〜4 | [`deck-design-2`](../deck-design-2/tasks/register-terms.md) が持つ |
-| 3 | `write-storyline` | スライドの題と要点を書く | 4 | [tasks/write-storyline.md](tasks/write-storyline.md) |
-| 4 | `write-chapter-states` | 章の前提と到達点を書く | 4 | [tasks/write-chapter-states.md](tasks/write-chapter-states.md) |
-| 5 | `write-scenarios` | テストの場面と期待する結果を書く | 4 | [tasks/write-scenarios.md](tasks/write-scenarios.md) |
+| 3 | `write-storyline-skeleton` | ストーリーラインの骨組みと、章の前提と到達点と、テストの場面を書く | 4 | [tasks/write-storyline-skeleton.md](tasks/write-storyline-skeleton.md) |
+| 4 | `write-storyline-chapter` | 章のスライドの題と要点を書く | 4 | [tasks/write-storyline-chapter.md](tasks/write-storyline-chapter.md) |
+| 5 | `integrate-storyline` | つないだストーリーラインを直す | 4 | [tasks/integrate-storyline.md](tasks/integrate-storyline.md) |

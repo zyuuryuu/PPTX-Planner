@@ -115,7 +115,7 @@ results:
 
 次の箇所は、文面を写していない。必要なときに読む。パスは、リポジトリの根からである。
 
-- `docs/stages/05-proof.md` の「1. 主張の種類を判定する」
+- `docs/stages/05-proof.md` の「2. 主張の種類を判定する」
 - `docs/checks.md` の「意味の検査」
 - `docs/vocabulary.md` の「主張の種類の語彙」
 - `docs/visual-grammar.md` の「含意の語彙」「A と B: 含意の照合」
