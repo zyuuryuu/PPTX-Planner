@@ -350,6 +350,18 @@ wording:
   commit: a389d9e
   replace:
   - *id002
+- target: 06-samples/table.yaml
+  base: b075aca
+  commit: 6a26ae3
+  replace:
+  - &id003
+    old: 依頼者が見てきた範囲
+    new: 講師が見てきた範囲
+- target: 06-samples/cause-chain.yaml
+  base: b075aca
+  commit: 6a26ae3
+  replace:
+  - *id003
 fixed:
 - record: checks/inspect-plan--all--1.yaml
   target: 01-plan.yaml
