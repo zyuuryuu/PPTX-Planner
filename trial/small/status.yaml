@@ -31,32 +31,38 @@ artifacts:
     - checks/inspect-plan--all--1.yaml
   promises.yaml:
     state: draft
-    commit: c0f0855
-    rounds: 3
+    commit: 22a12e5
+    rounds: 7
     checks:
-    - checks/check-brief-machine--all--3.yaml
+    - checks/check-brief-machine--all--5.yaml
+    - checks/check-chapters-machine--all--3.yaml
+    - checks/check-claims-machine--all--7.yaml
+    - checks/check-patterns-machine--all--4.yaml
+    - checks/check-proof-machine--all--5.yaml
+    - checks/check-sources-machine--all--2.yaml
+    - checks/check-storyline-machine--all--4.yaml
   01-sources.yaml:
     state: draft
-    commit: f8185ff
-    rounds: 6
+    commit: 22a12e5
+    rounds: 7
     checks:
-    - checks/check-claims-machine--all--6.yaml
+    - checks/check-claims-machine--all--7.yaml
     - checks/check-sources-machine--all--2.yaml
     - checks/inspect-claims--all--1.yaml
     - checks/inspect-sources--all--1.yaml
   02-answers.yaml:
     state: draft
-    commit: f8185ff
-    rounds: 6
+    commit: 22a12e5
+    rounds: 7
     checks:
-    - checks/check-claims-machine--all--6.yaml
+    - checks/check-claims-machine--all--7.yaml
     - checks/inspect-claims--all--1.yaml
   02-claims.yaml:
     state: draft
-    commit: f8185ff
-    rounds: 6
+    commit: 22a12e5
+    rounds: 7
     checks:
-    - checks/check-claims-machine--all--6.yaml
+    - checks/check-claims-machine--all--7.yaml
     - checks/compare-derived-answer--all--1.yaml
     - checks/compare-summary-reading--all--1.yaml
     - checks/inspect-claims--all--1.yaml
@@ -107,19 +113,19 @@ artifacts:
     - checks/check-patterns-machine--all--4.yaml
   style.yaml:
     state: draft
-    commit: 5ef7146
-    rounds: 6
+    commit: 22a12e5
+    rounds: 7
     checks:
     - checks/check-chapters-machine--all--3.yaml
-    - checks/check-claims-machine--all--6.yaml
+    - checks/check-claims-machine--all--7.yaml
     - checks/check-patterns-machine--all--4.yaml
     - checks/check-storyline-machine--all--4.yaml
   terms.yaml:
     state: draft
-    commit: 5ef7146
-    rounds: 6
+    commit: 22a12e5
+    rounds: 7
     checks:
-    - checks/check-claims-machine--all--6.yaml
+    - checks/check-claims-machine--all--7.yaml
     - checks/check-patterns-machine--all--4.yaml
 slides: {}
 wording:
