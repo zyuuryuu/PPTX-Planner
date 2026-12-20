@@ -1,0 +1,60 @@
+# 資料の表現規約(数字と括弧の書き方の勉強会)
+# 資料の型の定義(docs/deck-types.md の training)の limits は null であるため、写す値がない。
+# 主張の数の上限などは、使う工程に入る前に決めて書き足す。決めるまでは書かない。
+deck_type: training
+delivery: oral
+limits: {}
+# 個人の表現規約は、資料のディレクトリの外に置くとされるが、実体がない。
+# docs/style-rules.md が定める個人の表現規約の初期値を、ここに写す。
+# 辞書(docs/writing.md)で機械が検出するものは mechanical とし、その検査のIDを detected_by に書く。
+rules:
+  - id: P001
+    rule: 情報を足さない飾りの形容を書かない
+    reason: 読み手の注意を、情報のない語に使わせない
+    check: mechanical
+    detected_by: KX-06   # 辞書 tools/textlint/decoration.yml
+    issue: null
+    exceptions: []
+  - id: P002
+    rule: 読み手が知っている前提を説明しない
+    reason: ブリーフの「読み手が既に知っていること」(公用文作成の考え方の全体像)は、紹介の1枚を除いて説明しない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P003
+    rule: 本題の前に前置きを書かない
+    reason: 情報のない文で読み手の時間を使わない
+    check: mechanical
+    detected_by: KX-07   # 辞書 tools/textlint/openers.yml。辞書にない前置きは検査セッションが見る
+    issue: null
+    exceptions: []
+  - id: P004
+    rule: 資料自身の狙いや構成を語る文を書かない
+    reason: 構成は目次と章扉で示す。本文で繰り返さない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P005
+    rule: 依頼や検討の経緯を写した文を書かない
+    reason: 読み手に要るのは決まりと選び方で、資料を作る過程ではない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P006
+    rule: 専門用語と略語は、補足なしに使わない
+    reason: 受講者は、数字と括弧の細かい決まりをまだ教わっていない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P007
+    rule: 接続詞の代わりに矢印や記号を使わない
+    reason: 記号は、因果、順序、変換のどれを指すかが曖昧になる
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: P008
+    rule: 意味を持たないアイコン、見た目のために揃えた項目の数、意味のない囲みを使わない
+    reason: 形は読み手に意味を伝える(docs/visual-grammar.md)
+    check: inspection
+    issue: null
+    exceptions: []
