@@ -1,0 +1,208 @@
+# checks/inspect-chapters--all--1.yaml
+# 検査セッションによる判定。節 ch1-1、ch2-1、ch3-1、ch4-1、ch6-1 は point_from: chapter で、自分の要点を持たないため、K03-09 の対象にしない。
+# K03-08 と K03-09 は重大な検査である。この記録は1回目で、別のモデルによる2回目が要る。
+# ch1 と ch6 は割り当てた主張がない。K03-08 は、02-answers.yaml の Q1、02-claims.yaml の answer、summary、C3 の assumes と比べて判定した。
+task: inspect-chapters
+target: 03-chapters.yaml
+commit: 9bf5809
+round: 1
+model: claude-sonnet-5-5
+results:
+  # ---- K03-07 章の問いに、章の要点が答えている
+  - check: K03-07
+    item: ch1
+    verdict: pass
+    quote: "迷ったら、数字と括弧のどの項目でも「公用文作成の考え方」の原則の書き方を選び、全角と半角は半角にそろえる"
+  - check: K03-07
+    item: ch2
+    verdict: fail
+    quote: "勉強会の後に社員が自分で選べるようになるのは、5項目の書き方である"
+    reason: 問いは「何を選べるようになればよいか」である。要点は項目の数だけを述べ、どの5項目かを述べていない。何を、に答えていると言い切れない
+  - check: K03-07
+    item: ch3
+    verdict: pass
+    quote: "同じ文書の中で算用数字と漢数字、全角と半角の混ざる例が特に多く、括弧と句点の位置は人によって違う"
+  - check: K03-07
+    item: ch4
+    verdict: pass
+    quote: "一つの文書の中では混在させない"
+  - check: K03-07
+    item: ch5
+    verdict: fail
+    quote: "どの項目にも原則の書き方か文書内の統一が定まり、別に認める書き方は一部の場面に限られる"
+    reason: 問いは「5項目のそれぞれで、どの書き方を選べばよいか」である。要点は、決まりの形(原則か統一か、別に認める書き方が一部)を述べるだけで、項目ごとにどれを選ぶかを述べていない
+  - check: K03-07
+    item: ch6
+    verdict: pass
+    quote: "社員は、次に通知や報告を書くときから、迷ったら手元の一覧で書き方を選ぶ"
+
+  # ---- K03-08 章の要点が、割り当てた主張より強い・広いことを述べていない。限定を落としていない
+  - check: K03-08
+    item: ch1
+    verdict: fail
+    quote: "全角と半角は半角にそろえる"
+    reason: ch1 には qualifiers も not_copied もない。半角の根拠 F024 の限定「データや金額等の数値を示す場合」を、要約は summary_qualifiers に写しているが、この要点は写していない。「社内の通知や報告は解説・広報に当たらないとみなす」前提(Q1 の assumes)と、半角を全ての数字に広げた選択であることも、要点にない。要点だけを読むと、決まりとして半角を求めていると読め、答えより強い。依頼者が A2-2 で残すとした条件は「こちらで選んだことだと書いてある」ことである(PM-09)
+  - check: K03-08
+    item: ch2
+    verdict: pass
+    quote: "勉強会の後に社員が自分で選べるようになるのは、5項目の書き方である"
+  - check: K03-08
+    item: ch3
+    verdict: pass
+    quote: "同じ文書の中で算用数字と漢数字、全角と半角の混ざる例が特に多く"
+  - check: K03-08
+    item: ch4
+    verdict: pass
+    quote: "表記は原則として法令と一致させ、解説・広報では別に認める書き方もあるが、一つの文書の中では混在させない"
+  - check: K03-08
+    item: ch5
+    verdict: pass
+    quote: "どの項目にも原則の書き方か文書内の統一が定まり、別に認める書き方は一部の場面に限られる"
+  - check: K03-08
+    item: ch6
+    verdict: pass
+    quote: "迷ったら手元の一覧で書き方を選ぶ"
+
+  # ---- K03-09 節の要点が、from の答えより強い・広いことを述べていない。限定を落としていない
+  - check: K03-09
+    item: ch5-1
+    verdict: pass
+    quote: "横書きでは算用数字を使い、概数、語を構成する数、訓による数え方は漢数字で書く"
+  - check: K03-09
+    item: ch5-2
+    verdict: pass
+    quote: "四桁以上の数は三桁ごとにコンマで区切り、兆・億・万の単位は漢字で書く"
+  - check: K03-09
+    item: ch5-3
+    verdict: pass
+    quote: "全角と半角の使い分けは文書内で統一し、データや金額などの数値には半角を用いる"
+  - check: K03-09
+    item: ch5-4
+    verdict: pass
+    quote: "括弧は（）と「」を基本とし、【】とほかの括弧は文書内で用法を統一する"
+  - check: K03-09
+    item: ch5-5
+    verdict: pass
+    quote: "括弧の中で文が終わるときは閉じ括弧の前に、部分的な注釈のときは閉じ括弧の後に句点を打つ"
+
+  # ---- K03-15 結びの章の要点が、誰が、何を、いつまでにするかを述べている
+  - check: K03-15
+    item: ch6
+    verdict: pass
+    quote: "社員は、次に通知や報告を書くときから、迷ったら手元の一覧で書き方を選ぶ"
+
+  # ---- K03-17 題と要点の通読。1段目は章の要点、2段目は章ごとの節の要点
+  - check: K03-17
+    item: stage1
+    verdict: pass
+    quote: "迷ったら、数字と括弧のどの項目でも「公用文作成の考え方」の原則の書き方を選び、全角と半角は半角にそろえる"
+  - check: K03-17
+    item: stage2-ch5
+    verdict: pass
+    quote: "どの項目にも原則の書き方か文書内の統一が定まり、別に認める書き方は一部の場面に限られる"
+  - check: K03-17
+    item: titles
+    verdict: pass
+    quote: "迷ったときの選び方 / 到達目標 / 今の書き方の揺れ / 原則と統一の考え方 / 数字と括弧の決まり / 手元で見る一覧"
+
+  # ---- K03-18 否定の検査と具体性の検査
+  - check: K03-18
+    item: ch1
+    verdict: pass
+    quote: "「公用文作成の考え方」の原則の書き方を選び"
+  - check: K03-18
+    item: ch2
+    verdict: pass
+    quote: "5項目の書き方である"
+  - check: K03-18
+    item: ch3
+    verdict: pass
+    quote: "算用数字と漢数字、全角と半角の混ざる例が特に多く"
+  - check: K03-18
+    item: ch4
+    verdict: pass
+    quote: "一つの文書の中では混在させない"
+  - check: K03-18
+    item: ch5
+    verdict: pass
+    quote: "別に認める書き方は一部の場面に限られる"
+  - check: K03-18
+    item: ch6
+    verdict: pass
+    quote: "次に通知や報告を書くときから、迷ったら手元の一覧で書き方を選ぶ"
+  - check: K03-18
+    item: ch5-1
+    verdict: pass
+    quote: "横書きでは算用数字を使い"
+  - check: K03-18
+    item: ch5-2
+    verdict: pass
+    quote: "四桁以上の数は三桁ごとにコンマで区切り"
+  - check: K03-18
+    item: ch5-3
+    verdict: pass
+    quote: "データや金額などの数値には半角を用いる"
+  - check: K03-18
+    item: ch5-4
+    verdict: pass
+    quote: "括弧は（）と「」を基本とし"
+  - check: K03-18
+    item: ch5-5
+    verdict: pass
+    quote: "閉じ括弧の前に、部分的な注釈のときは閉じ括弧の後に句点を打つ"
+
+  # ---- K03-19 除去の検査
+  - check: K03-19
+    item: ch1
+    verdict: pass
+    quote: "結論と、社内で選んだ2点だけを先に示すため、2枚に絞る"
+  - check: K03-19
+    item: ch2
+    verdict: pass
+    quote: "5項目の名前を示せば足り、決まりの中身は後の章で扱うため、1枚とする"
+  - check: K03-19
+    item: ch3
+    verdict: pass
+    quote: "社員が自分の書き方と比べられるよう、架空の例を2枚で示す"
+  - check: K03-19
+    item: ch4
+    verdict: pass
+    quote: "社内文書を原則の側で書く選択に1枚を充てる"
+  - check: K03-19
+    item: ch5
+    verdict: pass
+    quote: "決まりの本体で、混ざる例の多い数字の種類と全角と半角、人ごとに違う句点の位置に多く充てる"
+  - check: K03-19
+    item: ch6
+    verdict: pass
+    quote: "5項目の選び方をまとめる1枚と、最後に手元で見る一覧の1枚を置くため"
+  - check: K03-19
+    item: ch5-1
+    verdict: pass
+    quote: "横書きでは算用数字を使い、概数、語を構成する数、訓による数え方は漢数字で書く"
+  - check: K03-19
+    item: ch5-2
+    verdict: pass
+    quote: "四桁以上の数は三桁ごとにコンマで区切り"
+  - check: K03-19
+    item: ch5-3
+    verdict: pass
+    quote: "全角と半角の使い分けは文書内で統一し"
+  - check: K03-19
+    item: ch5-4
+    verdict: pass
+    quote: "括弧は（）と「」を基本とし"
+  - check: K03-19
+    item: ch5-5
+    verdict: pass
+    quote: "括弧の中で文が終わるときは閉じ括弧の前に"
+
+  # ---- K03-20 分類の軸の検査
+  - check: K03-20
+    item: chapters
+    verdict: pass
+    quote: "axis: 習得に要るもの(到達目標、前提の知識、選び方の決まり、誤りやすい点)"
+  - check: K03-20
+    item: ch5
+    verdict: pass
+    quote: "数字の種類 / 位取りと桁の区切り / 全角と半角 / 括弧の種類 / 括弧と句点の位置"
