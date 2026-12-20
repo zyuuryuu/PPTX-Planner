@@ -178,7 +178,7 @@ skills:
     stages: [7, 8]
     description: スライド資料の読み手の役のセッションが、ビルドした実物を通読する手順。作業票の1行目がこの名前のときに使う。
 
-count: 124
+count: 132
 tasks:
 
 # ---- 工程0
@@ -303,7 +303,7 @@ tasks:
   references:
     - 'git.md#管理の方法'
   checks: []
-  next: [write-hypotheses, request-research, answer-questions, design-chapters, write-storyline, design-proof, map-patterns, freeze-terms]
+  next: [write-hypotheses, request-research, answer-questions, design-chapters, make-storyline-skeleton-brief, make-proof-skeleton-brief, map-patterns, freeze-terms]
 
 # ---- 工程1
 
@@ -1091,22 +1091,46 @@ tasks:
 
 # ---- 工程4
 
-- id: write-storyline
+- id: make-storyline-skeleton-brief
   stage: 4
-  name: スライドの題と要点を書く
+  name: ストーリーラインの骨組みの作業票を作る
+  role: machine
+  skill: null
+  command: 'python3 tools/storyline_brief.py <資料のディレクトリ> --skeleton --out <資料のディレクトリ>/work/storyline/skeleton-brief.yaml'
+  inputs: [00-brief.md, 01-sources.yaml, 02-answers.yaml, 02-claims.yaml, 03-chapters.yaml, promises.yaml, style.yaml, terms.yaml]
+  outputs: ['「骨組みの作業票」']
+  sections:
+    - 'stages/04-storyline.md#1. 骨組みの作業票を作る'
+  references: []
+  checks: []
+  next: [write-storyline-skeleton]
+
+- id: write-storyline-skeleton
+  stage: 4
+  name: ストーリーラインの骨組みと、章の前提と到達点と、テストの場面を書く
+  notes:
+    - '骨組みの作業票(<資料のディレクトリ>/work/storyline/skeleton-brief.yaml)だけを読む。題、要点、限定は書かない(章ごとの write-storyline-chapter が書く)。骨組みは work/storyline/skeleton.yaml に書く'
   role: designer
   skill: deck-design-4
-  inputs: [00-brief.md, 01-sources.yaml, 02-answers.yaml, 02-claims.yaml, 03-chapters.yaml, style.yaml]
-  outputs: [04-storyline.yaml]
+  inputs: ['「骨組みの作業票」']
+  outputs: ['「ストーリーラインの骨組み」', 04-chapter-states.yaml, 04-scenarios.yaml, decisions.md]
   sections:
     - 'stages/04-storyline.md#前文'
-    - 'stages/04-storyline.md#スライドの題と要点の一覧 `04-storyline.yaml`'
-    - 'stages/04-storyline.md#1. 読み手の問いを書き出す'
-    - 'stages/04-storyline.md#2. 問いに、題と要点で答える'
+    - 'stages/04-storyline.md#骨組み `work/storyline/skeleton.yaml`'
+    - 'stages/04-storyline.md#章の前提と到達点 `04-chapter-states.yaml`'
+    - 'stages/04-storyline.md#テストの場面 `04-scenarios.yaml`'
+    - 'stages/04-storyline.md#2. 読み手の問いを書き出す'
     - 'stages/04-storyline.md#3. 要点のないスライドを足す'
     - 'stages/04-storyline.md#4. 節の要点を載せるスライドを決める'
     - 'stages/04-storyline.md#5. 必ず置くスライドを入れる'
     - 'stages/04-storyline.md#6. 枚数を章構成の配分に合わせる'
+    - 'stages/04-storyline.md#7. 素材と、章をまたぐ決まりを決める'
+    - 'stages/04-storyline.md#8. 章の前提と到達点を書く'
+    - 'stages/04-storyline.md#9. テストの場面と、期待する結果を書く'
+    - 'stages/08-integration.md#章の前提と到達点'
+    - 'stages/08-integration.md#テストの場面'
+    - 'stages/08-integration.md#場面と読み方'
+    - 'stages/08-integration.md#期待する結果'
   references:
     - 'vocabulary.md#資料の構造'
     - 'vocabulary.md#要点のないスライド'
@@ -1121,41 +1145,75 @@ tasks:
     - 'rework.md#役割'
     - 'rework.md#不合格のときの手順'
     - 'writing.md#限定の引き継ぎ'
-  checks: [K04-01, K04-02, K04-03, K04-04, K04-05, K04-06, K04-07, K04-08, K04-09, K04-10, K04-11, K04-12, K04-13, K04-14, K04-15, K04-16, K04-17, K04-18, K04-19, K04-20, K04-21, K04-22, K04-23, K04-24, K04-25, K04-31, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22, KX-23, KX-28, KX-32]
-  next: [write-chapter-states, request-research, design-chapters]
+  checks: [K04-03, K04-04, K04-05, K04-06, K04-07, K04-09, K04-10, K04-11, K04-12, K04-13, K04-14, K04-25, K04-26, K04-27, K04-28, K04-29, K04-31]
+  next: [make-storyline-chapter-brief, request-research, design-chapters]
 
-- id: write-chapter-states
+- id: make-storyline-chapter-brief
   stage: 4
-  name: 章の前提と到達点を書く
-  role: designer
-  skill: deck-design-4
-  inputs: [00-brief.md, 02-claims.yaml, 04-storyline.yaml]
-  outputs: [04-chapter-states.yaml, decisions.md]
+  name: 章のストーリーラインの作業票を作る
+  role: machine
+  skill: null
+  command: 'python3 tools/storyline_brief.py <資料のディレクトリ> --chapter <章のID> --from-skeleton <資料のディレクトリ>/work/storyline/skeleton.yaml --out <資料のディレクトリ>/work/storyline/brief-<章のID>.yaml'
+  inputs: ['「ストーリーラインの骨組み」', 00-brief.md, 01-sources.yaml, 02-answers.yaml, 03-chapters.yaml, 04-chapter-states.yaml, promises.yaml, style.yaml, terms.yaml]
+  outputs: ['「章のストーリーラインの作業票」']
   sections:
-    - 'stages/04-storyline.md#章の前提と到達点 `04-chapter-states.yaml`'
-    - 'stages/04-storyline.md#7. 章の前提と到達点を書く'
-    - 'stages/08-integration.md#章の前提と到達点'
+    - 'stages/04-storyline.md#10. 章の作業票を作る'
   references: []
-  checks: [K04-26, K04-27, K04-28]
-  next: [write-scenarios]
+  checks: []
+  next: [write-storyline-chapter]
 
-- id: write-scenarios
+- id: write-storyline-chapter
   stage: 4
-  name: テストの場面と期待する結果を書く
+  name: 章のスライドの題と要点を書く
   notes:
-    - '`04-scenarios.yaml` の書式は未決定である'
+    - '章ごとに起こす。章の作業票(work/storyline/brief-<章のID>.yaml)だけを読み、work/storyline/<章のID>.yaml に書く。骨組みの並び、形、from、evidence は変えない'
   role: designer
   skill: deck-design-4
-  inputs: [00-brief.md, 02-claims.yaml, 04-storyline.yaml, 04-chapter-states.yaml]
-  outputs: [04-scenarios.yaml]
+  inputs: ['「章のストーリーラインの作業票」']
+  outputs: ['「章のストーリーライン」']
   sections:
-    - 'stages/04-storyline.md#テストの場面 `04-scenarios.yaml`'
-    - 'stages/04-storyline.md#8. テストの場面と、期待する結果を書く'
-    - 'stages/08-integration.md#テストの場面'
-    - 'stages/08-integration.md#場面と読み方'
-    - 'stages/08-integration.md#期待する結果'
+    - 'stages/04-storyline.md#スライドの題と要点の一覧 `04-storyline.yaml`'
+    - 'stages/04-storyline.md#章のストーリーライン `work/storyline/<章のID>.yaml`'
+    - 'stages/04-storyline.md#11. 問いに、題と要点で答える'
+  references:
+    - 'writing.md#項目ごとの書き方'
+    - 'writing.md#限定と出どころ'
+    - 'writing.md#限定の引き継ぎ'
+    - 'checks.md#意味の検査'
+    - 'organization.md#設計セッション'
+  checks: [K04-01, K04-02, K04-08, K04-15, K04-16, K04-17, K04-18, K04-19, K04-20, K04-21, K04-22, K04-23, K04-24, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22, KX-23, KX-28, KX-32]
+  next: [join-storyline]
+
+- id: join-storyline
+  stage: 4
+  name: 章のストーリーラインをつなぐ
+  role: machine
+  skill: null
+  command: 'python3 tools/storyline_brief.py <資料のディレクトリ> --join'
+  inputs: ['「ストーリーラインの骨組み」', '「章のストーリーライン」', 03-chapters.yaml, promises.yaml]
+  outputs: [04-storyline.yaml, promises.yaml]
+  sections:
+    - 'stages/04-storyline.md#12. 章の成果物をつなぐ'
   references: []
-  checks: [K04-29]
+  checks: []
+  next: [integrate-storyline]
+
+- id: integrate-storyline
+  stage: 4
+  name: つないだストーリーラインを直す
+  notes:
+    - '先に python3 tools/check.py <資料のディレクトリ> --task check-storyline-machine --brief を実行して結果を読む。機械の検査は3回まで'
+  role: designer
+  skill: deck-design-4
+  inputs: [04-storyline.yaml, 04-chapter-states.yaml, promises.yaml, terms.yaml, 03-chapters.yaml, '「ストーリーラインの骨組み」', '「章のストーリーラインの作業票」']
+  outputs: [04-storyline.yaml, 04-chapter-states.yaml, promises.yaml, terms.yaml, 03-chapters.yaml]
+  sections:
+    - 'stages/04-storyline.md#13. つないだ後に直す'
+  references:
+    - 'writing.md#限定の引き継ぎ'
+    - 'terms.md#厳しさの段階'
+    - 'rework.md#不合格のときの手順'
+  checks: [KX-24, KX-25, KX-26, KX-27, KX-29, KX-30, KX-31, K04-32, K04-33]
   next: [extract-terms]
 
 - id: check-storyline-machine
@@ -1213,7 +1271,7 @@ tasks:
   inputs: [01-sources.yaml, 03-chapters.yaml, 04-storyline.yaml]
   outputs: [build/]
   sections:
-    - 'stages/04-storyline.md#9. 骨組みの資料をビルドする'
+    - 'stages/04-storyline.md#14. 骨組みの資料をビルドする'
   references:
     - 'rendering.md#ビルド'
     - 'vocabulary.md#スライドの区分'
@@ -1228,29 +1286,78 @@ tasks:
   inputs: [build/]
   outputs: []
   sections:
-    - 'stages/04-storyline.md#10. 承認する'
+    - 'stages/04-storyline.md#15. 承認する'
   references: []
   checks: [K04-30]
   next: [record-approval]
 
 # ---- 工程5
 
-- id: design-proof
+- id: make-proof-skeleton-brief
   stage: 5
-  name: スライドごとの立証の設計を書く
+  name: 立証の設計の骨組みの作業票を作る
+  role: machine
+  skill: null
+  command: 'python3 tools/proof_brief.py <資料のディレクトリ> --skeleton --out <資料のディレクトリ>/work/proof/skeleton-brief.yaml'
+  inputs: [01-sources.yaml, 01-model.yaml, 03-chapters.yaml, 04-storyline.yaml, style.yaml]
+  outputs: ['「立証の骨組みの作業票」']
+  sections:
+    - 'stages/05-proof.md#1. 骨組みの作業票を作る'
+  references: []
+  checks: []
+  next: [write-proof-skeleton]
+
+- id: write-proof-skeleton
+  stage: 5
+  name: 主張の種類と表現の偏りを決める
+  notes:
+    - '骨組みの作業票(work/proof/skeleton-brief.yaml)だけを読み、骨組みを work/proof/skeleton.yaml に書く'
   role: designer
   skill: deck-design-5
-  inputs: [01-sources.yaml, 01-model.yaml, 04-storyline.yaml, style.yaml]
-  outputs: [05-proof.yaml]
+  inputs: ['「立証の骨組みの作業票」']
+  outputs: ['「立証の骨組み」']
   sections:
     - 'stages/05-proof.md#前文'
+    - 'stages/05-proof.md#骨組み `work/proof/skeleton.yaml`'
+    - 'stages/05-proof.md#2. 主張の種類を判定する'
+    - 'stages/05-proof.md#3. 表現の偏りを見る'
+  references:
+    - 'vocabulary.md#主張の種類の語彙'
+    - 'rework.md#警告'
+    - 'organization.md#設計セッション'
+  checks: [K05-01]
+  next: [make-proof-chapter-brief, make-storyline-skeleton-brief]
+
+- id: make-proof-chapter-brief
+  stage: 5
+  name: 章の立証の設計の作業票を作る
+  role: machine
+  skill: null
+  command: 'python3 tools/proof_brief.py <資料のディレクトリ> --chapter <章のID> --out <資料のディレクトリ>/work/proof/brief-<章のID>.yaml'
+  inputs: ['「立証の骨組み」', 01-sources.yaml, 01-model.yaml, 03-chapters.yaml, 04-storyline.yaml, style.yaml]
+  outputs: ['「章の立証の作業票」']
+  sections:
+    - 'stages/05-proof.md#4. 章の作業票を作る'
+  references: []
+  checks: []
+  next: [write-proof-chapter]
+
+- id: write-proof-chapter
+  stage: 5
+  name: 章のスライドの立証の設計を書く
+  notes:
+    - '章ごとに起こす。章の作業票(work/proof/brief-<章のID>.yaml)だけを読み、work/proof/<章のID>.yaml に書く。主張の種類は骨組みのまま'
+  role: designer
+  skill: deck-design-5
+  inputs: ['「章の立証の作業票」']
+  outputs: ['「章の立証の設計」']
+  sections:
     - 'stages/05-proof.md#成果物'
-    - 'stages/05-proof.md#1. 主張の種類を判定する'
-    - 'stages/05-proof.md#2. 見せるものを決める'
-    - 'stages/05-proof.md#3. 注目させる点を決める'
-    - 'stages/05-proof.md#4. 実在の仕組みを写す図では、仕組みの定義から選ぶ'
-    - 'stages/05-proof.md#5. 成り立つ関係を申告する'
-    - 'stages/05-proof.md#6. 表現の偏りを見る'
+    - 'stages/05-proof.md#章の立証の設計 `work/proof/<章のID>.yaml`'
+    - 'stages/05-proof.md#5. 見せるものを決める'
+    - 'stages/05-proof.md#6. 注目させる点を決める'
+    - 'stages/05-proof.md#7. 実在の仕組みを写す図では、仕組みの定義から選ぶ'
+    - 'stages/05-proof.md#8. 成り立つ関係を申告する'
   references:
     - 'vocabulary.md#主張の種類の語彙'
     - 'visual-grammar.md#含意の語彙'
@@ -1262,8 +1369,38 @@ tasks:
     - 'organization.md#ユーザーとのやり取り'
     - 'rework.md#役割'
     - 'rework.md#不合格のときの手順'
-  checks: [K05-01, K05-02, K05-03, K05-04, K05-05, K05-06, K05-07, K05-08, K05-09, K05-10, K05-11, K05-12, K05-13, K05-14, K05-15, K05-16]
-  next: [check-proof-machine, request-research, write-storyline]
+  checks: [K05-02, K05-03, K05-04, K05-05, K05-06, K05-07, K05-08, K05-09, K05-10, K05-11, K05-12, K05-13, K05-14, K05-15, K05-16]
+  next: [join-proof, request-research]
+
+- id: join-proof
+  stage: 5
+  name: 章の立証の設計をつなぐ
+  role: machine
+  skill: null
+  command: 'python3 tools/proof_brief.py <資料のディレクトリ> --join'
+  inputs: ['「立証の骨組み」', '「章の立証の設計」', 04-storyline.yaml]
+  outputs: [05-proof.yaml]
+  sections:
+    - 'stages/05-proof.md#9. 章の成果物をつなぐ'
+  references: []
+  checks: []
+  next: [integrate-proof]
+
+- id: integrate-proof
+  stage: 5
+  name: つないだ立証の設計を直す
+  notes:
+    - '先に python3 tools/check.py <資料のディレクトリ> --task check-proof-machine --brief を実行して結果を読む。機械の検査は3回まで'
+  role: designer
+  skill: deck-design-5
+  inputs: [05-proof.yaml, '「立証の骨組み」', '「章の立証の作業票」']
+  outputs: [05-proof.yaml]
+  sections:
+    - 'stages/05-proof.md#10. つないだ後に直す'
+  references:
+    - 'rework.md#不合格のときの手順'
+  checks: []
+  next: [check-proof-machine]
 
 - id: check-proof-machine
   stage: 5
@@ -1292,7 +1429,7 @@ tasks:
     - 'checks.md#検査セッションの手順'
     - 'checks.md#重大な検査'
   references:
-    - 'stages/05-proof.md#1. 主張の種類を判定する'
+    - 'stages/05-proof.md#2. 主張の種類を判定する'
     - 'organization.md#セッションの分離'
     - 'rework.md#原則'
     - 'rework.md#不合格のときの手順'
@@ -1378,7 +1515,7 @@ tasks:
   inputs: [04-storyline.yaml, 05-proof.yaml]
   outputs: [build/]
   sections:
-    - 'stages/05-proof.md#7. 仮置きの資料をビルドする'
+    - 'stages/05-proof.md#11. 仮置きの資料をビルドする'
   references:
     - 'rendering.md#ビルド'
   checks: [K05-17]
@@ -1394,7 +1531,7 @@ tasks:
   inputs: [build/]
   outputs: []
   sections:
-    - 'stages/05-proof.md#8. 承認する'
+    - 'stages/05-proof.md#12. 承認する'
   references: []
   checks: [K05-17]
   next: [record-approval]
@@ -1429,7 +1566,7 @@ tasks:
     - 'rework.md#役割'
     - 'rework.md#不合格のときの手順'
   checks: [K06-01, K06-02, K06-03, K06-04, K06-05, K06-06]
-  next: [set-common-rules, design-proof]
+  next: [set-common-rules, make-proof-skeleton-brief]
 
 - id: set-common-rules
   stage: 6
@@ -1910,7 +2047,7 @@ tasks:
     - 'rework.md#役割'
     - 'writing.md#限定の引き継ぎ'
   checks: [K07-26]
-  next: [write-storyline, accept-chapter]
+  next: [make-storyline-skeleton-brief, accept-chapter]
 
 - id: build-chapter
   stage: 7

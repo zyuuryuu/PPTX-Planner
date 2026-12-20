@@ -950,6 +950,52 @@ def test_storyline_brief(t):
              "storyline_brief.py --chapter は、その章の骨組みのスライドと全体の決まりを渡し、ほかの章は題と問いだけにする", (out + err)[-300:])
     code, out, err = tool("storyline_brief.py", MINI, "--chapter", "ch1")
     t.expect(code != 0, "storyline_brief.py --chapter は、骨組みのファイルがなければ拒む", (out + err)[-200:])
+    deck = Path(tempfile.mkdtemp(prefix="selftest-join-")) / "deck"
+    shutil.copytree(MINI, deck)
+    work = deck / "work" / "storyline"
+    work.mkdir(parents=True, exist_ok=True)
+    chs = list(dict.fromkeys(s["chapter"] for s in story))
+    (work / "skeleton.yaml").write_text(yaml.safe_dump({"slides": [{"id": s["id"], "chapter": s["chapter"]} for s in story]},
+                                                       allow_unicode=True), encoding="utf-8")
+    for c in chs:
+        (work / f"{c}.yaml").write_text(yaml.safe_dump({"slides": [s for s in story if s["chapter"] == c], "new_terms": [{"term": "語", "definition": "定義"}]},
+                                                       allow_unicode=True), encoding="utf-8")
+    (deck / "04-storyline.yaml").write_text("[]\n", encoding="utf-8")
+    code, out, err = tool("storyline_brief.py", deck, "--join")
+    joined = yaml.safe_load((deck / "04-storyline.yaml").read_text(encoding="utf-8"))
+    t.expect(code == 0 and joined == story and "new_terms" in out, "storyline_brief.py --join は、章の成果物を章の順につなぎ、new_terms を出す", (out + err)[-300:])
+    (work / f"{chs[0]}.yaml").write_text(yaml.safe_dump({"slides": [s for s in story if s["chapter"] == chs[0]][::-1] + [{"id": "x"}]},
+                                                       allow_unicode=True), encoding="utf-8")
+    code, out, err = tool("storyline_brief.py", deck, "--join")
+    t.expect(code != 0 and yaml.safe_load((deck / "04-storyline.yaml").read_text(encoding="utf-8")) == story,
+             "storyline_brief.py --join は、章のスライドが骨組みと違えば、何も書かずに止める", (out + err)[-300:])
+
+
+def test_proof_brief(t):
+    """工程5の作業票と、章の立証の設計をつなぐ道具。"""
+    code, out, err = tool("proof_brief.py", MINI, "--skeleton")
+    doc = yaml.safe_load(out) if code == 0 else {}
+    story = yaml.safe_load((MINI / "04-storyline.yaml").read_text(encoding="utf-8"))
+    t.expect(code == 0 and [s.get("id") for s in doc.get("slides") or []] == [s["id"] for s in story] and doc.get("relations"),
+             "proof_brief.py --skeleton は、全てのスライドと主張の種類の語彙を渡す", (out + err)[-300:])
+    proof = yaml.safe_load((MINI / "05-proof.yaml").read_text(encoding="utf-8"))
+    deck = Path(tempfile.mkdtemp(prefix="selftest-proof-")) / "deck"
+    shutil.copytree(MINI, deck)
+    work = deck / "work" / "proof"
+    work.mkdir(parents=True, exist_ok=True)
+    ch = {s["id"]: s["chapter"] for s in story}
+    (work / "skeleton.yaml").write_text(yaml.safe_dump({"rules": ["決まり"], "slides": [{"id": p["id"], "relation": p.get("relation")} for p in proof]},
+                                                       allow_unicode=True), encoding="utf-8")
+    for c in dict.fromkeys(ch.values()):
+        (work / f"{c}.yaml").write_text(yaml.safe_dump({"slides": [p for p in proof if ch.get(p["id"]) == c]}, allow_unicode=True), encoding="utf-8")
+    code, out, err = tool("proof_brief.py", deck, "--chapter", story[0]["chapter"])
+    doc = yaml.safe_load(out) if code == 0 else {}
+    t.expect(code == 0 and doc["skeleton"]["rules"] == ["決まり"] and all(s["chapter"] == story[0]["chapter"] for s in doc["slides"]),
+             "proof_brief.py --chapter は、骨組みの決まりと、その章のスライドだけを渡す", (out + err)[-300:])
+    (deck / "05-proof.yaml").write_text("[]\n", encoding="utf-8")
+    code, out, err = tool("proof_brief.py", deck, "--join")
+    t.expect(code == 0 and yaml.safe_load((deck / "05-proof.yaml").read_text(encoding="utf-8")) == proof,
+             "proof_brief.py --join は、章の成果物をストーリーラインの順につなぐ", (out + err)[-300:])
 
 
 def test_role_model(t):
@@ -1035,6 +1081,7 @@ def main(argv=None):
     test_ruling_packet(t)
     test_chapter_brief(t)
     test_storyline_brief(t)
+    test_proof_brief(t)
     test_role_model(t)
     test_chapter_render_diag(t)
     test_work_order(t)

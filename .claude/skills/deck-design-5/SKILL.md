@@ -84,4 +84,6 @@ description: スライド資料の工程5(立証設計)で、設計セッショ�
 | 順 | 作業 | 名前 | 工程 | 手順 |
 |---|---|---|---|---|
 | 1 | `record-approval` | ユーザーの承認を状態の記録に書く | 0〜6 | [`deck-design-0`](../deck-design-0/tasks/record-approval.md) が持つ |
-| 2 | `design-proof` | スライドごとの立証の設計を書く | 5 | [tasks/design-proof.md](tasks/design-proof.md) |
+| 2 | `write-proof-skeleton` | 主張の種類と表現の偏りを決める | 5 | [tasks/write-proof-skeleton.md](tasks/write-proof-skeleton.md) |
+| 3 | `write-proof-chapter` | 章のスライドの立証の設計を書く | 5 | [tasks/write-proof-chapter.md](tasks/write-proof-chapter.md) |
+| 4 | `integrate-proof` | つないだ立証の設計を直す | 5 | [tasks/integrate-proof.md](tasks/integrate-proof.md) |
