@@ -162,6 +162,12 @@ terms:
     definition: 「数十人」「数百万円」のように、おおよその数を示す数
     defined_in: null
     no_definition: null
+  - id: T-in-document
+    term: 文書内
+    kind: noun
+    definition: 一つの文書の範囲の中。「公用文作成の考え方」が、書き方の統一を求める範囲として使う言葉
+    defined_in: null
+    no_definition: null
 banned:
   - term: 基準
     reason: 「公用文作成の考え方」と同じ文書を指す別の言い方。依頼者の指摘(A1-1)で、後者にそろえた(D002)
@@ -175,6 +181,9 @@ banned:
   - term: 違う表記
     reason: 「別に認める書き方」と同じものを指す別の言い方。依頼者の指摘(A2-2)で、「別に認める書き方」にそろえた(D007)
     use: [T-alternative]
+  - term: 一つの文書の中
+    reason: 「文書内」と同じ範囲を指す別の言い方。依頼者の指摘(A3-1)で、「文書内」にそろえた(D010)。出典の限定を文字列のまま写した部分は除く
+    use: [T-in-document]
 allowed:
   - 迷う
   - 書く
@@ -193,7 +202,6 @@ allowed:
   - 場合
   - 一つ
   - 文書
-  - 文書内
   - 中
   - 混在
   - 定める
