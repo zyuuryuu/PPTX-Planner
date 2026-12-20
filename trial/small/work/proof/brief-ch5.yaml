@@ -1,0 +1,647 @@
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch5
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 「考え方」の決まりと社内の選択を同じ章に並べるときは、社内の選択であることを見出しか札で示し、「考え方」の決まりと見分けられるようにする
+  - 公用文の区分を見せる構造・階層の2枚(ch1-s1、ch4-s1)は、同じ図の形と配置にする。原則を左、解説・広報を右に置き、ch1-s1では社内の通知や報告を原則の側に加える
+  - 2案の対比のスライド(ch5-s4、ch5-s6、ch5-s9)は、左に選ばない書き方、右に選ぶ書き方を置き、どちらも作業票の事実にある例で示す
+  - 項目ごとの書き方を並べるスライド(ch1-s2、ch2-s1、ch3-s1、ch6-s2)は、項目を同じ順に並べる。順は、算用数字と漢数字、桁の区切り、全角と半角、括弧の種類、括弧と句点とする
+  slides:
+  - id: ch5-s1
+    relation: statement
+    real: false
+    reason: 要点は算用数字を使うという1つの決まりで、比べる相手や順序がない。縦書きの引用は同じ決まりの範囲を示す補足で、別の主張ではないため
+  - id: ch5-s2
+    relation: list
+    real: false
+    reason: 概数、語を構成する数、訓による数え方の3つは、互いに独立した場合で、順序や上下の関係がないため
+  - id: ch5-s3
+    relation: list
+    real: false
+    reason: 3つの別に認める書き方は、それぞれ別の場面に当てはまり、互いに順序や上下の関係がないため
+  - id: ch5-s4
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch5-s5
+    relation: statement
+    real: false
+    reason: 要点は文書ごとに考え方を決めて統一するという1つの決まりで、どちらの書き方を選ぶかは定めていないため、2案の対比に当たらない
+  - id: ch5-s6
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch5-s7
+    relation: contrast-before-after
+    real: false
+    reason: null
+  - id: ch5-s8
+    relation: structure
+    real: false
+    reason: null
+  - id: ch5-s9
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch5-s10
+    relation: branching-flow
+    real: false
+    reason: null
+  - id: ch5-s11
+    relation: statement
+    real: false
+    reason: 要点は句点を省ける場合を1つの条件に限る決まりで、分かれる先の書き方や比べる相手を見せる必要がないため
+slides:
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 横書きの通知や報告では、どの数字を使うのか
+  title: 横書きで使う数字
+  point: 横書きでは、縦書きの漢数字を引用する場合も含めて、算用数字を使う
+  qualifiers:
+  - 横書き
+  - 縦書き
+  - 原則として
+  - 縦書きされた漢数字を横書きで引用する場合
+  not_copied:
+  - qualifier: 告示や質問主意書に対する答弁書等
+    reason: 縦書きで漢数字を省略せず用いる文書の種類の限定で、横書きで使う数字を述べるこの文の範囲に関わらない
+  provenance: cited
+  from:
+  - Q1.3.1.1
+  evidence:
+  - F009
+  - F014
+  - F015
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 横書きでも漢数字で書くのは、どんなときか
+  title: 漢数字で書く数
+  point: 横書きでも、概数と語を構成する数、訓による数え方は漢数字で書く
+  qualifiers:
+  - 横書き
+  - 概数
+  - 語を構成する数
+  - 常用漢字表の訓による数え方など
+  - 算用数字を使う横書き
+  - 漢数字を用いる場合には「箇」
+  - 横書きで算用数字を用いる場合
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.1.1
+  evidence:
+  - F010
+  - F012
+  - F017
+  - F018
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-1
+  question: 数字の種類で、原則と違う書き方を使ってよいときはあるのか
+  title: 数字の種類で別に認める書き方
+  point: 数字の種類で別に認める書き方には、概数を算用数字で書く工夫、解説・広報での数え方、引用で元の表記を示す場合がある
+  qualifiers:
+  - 概数
+  - 算用数字で統一したい場合
+  - 原則は「一つ、二つ、三つ…」
+  - 一般の社会生活において
+  - 横書き
+  - 広報等で明確に数を数えているような場合などに限って
+  - 〜することがある
+  - 縦書きされた漢数字を横書きで引用する場合
+  - 元の表記を示すために
+  - 場合もある
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.1.1
+  evidence:
+  - F011
+  - F013
+  - F016
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 大きな数は、どう区切って書くのか
+  title: 大きな数の区切り方
+  point_from: section
+  provenance: cited
+  from:
+  - Q1.3.1.2
+  evidence:
+  - F019
+  - F020
+  - F021
+  section_point: 四桁以上の数は三桁ごとにコンマで区切り、兆・億・万の単位は漢字で書く
+- id: ch5-s5
+  chapter: ch5
+  section: ch5-3
+  question: 全角と半角の使い分けに、決まりはあるのか
+  title: 全角と半角の使い分け
+  point: 全角と半角の使い分けは、文書ごとに考え方を決めて文書内で統一する
+  qualifiers:
+  - 特に定めはない
+  - 文書内で統一
+  - 印刷文字(フォント)の選択によっては
+  - 場合がある
+  - 年月日などの一まとまりの部分
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.1.3
+  evidence:
+  - F022
+  - F023
+- id: ch5-s6
+  chapter: ch5
+  section: ch5-3
+  question: 数値を示すときは、全角と半角のどちらを使うのか
+  title: 数値の全角と半角
+  point: データや金額などの数値を示すときは、半角の数字を使う
+  qualifiers:
+  - データや金額等の数値を示す場合
+  - 情報処理において
+  - 場合がある
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.1.3
+  evidence:
+  - F024
+- id: ch5-s7
+  chapter: ch5
+  section: ch5-3
+  question: 全ての数字を半角にそろえてよいのか
+  title: 全ての数字の全角と半角
+  point: 社内の通知や報告では、文書内で統一するため、社内の選択として全ての数字を半角にそろえる
+  qualifiers:
+  - 特に定めはない
+  - 文書内で統一
+  not_copied:
+  - qualifier: データや金額等の数値を示す場合
+    reason: 半角を用いる決まりが及ぶ範囲の限定である。この文は、その決まりを根拠に社内の選択として全ての数字へ広げる案を述べており、限定はこの文の範囲を狭めない。決まりの範囲は、スライドの中で根拠として示す
+  - qualifier: 情報処理において
+    reason: 全角の数字が数値として認識されない場面の限定で、社内の選択を述べるこの文の範囲に関わらない
+  - qualifier: 場合がある
+    reason: 全角の数字が数値として認識されないことの頻度の限定で、社内の選択を述べるこの文の範囲に関わらない
+  provenance: proposal
+  from:
+  - Q1.3.1.3
+  - Q1
+  evidence:
+  - F022
+  - F024
+  objection:
+    claim: C3
+    index: 0
+- id: ch5-s8
+  chapter: ch5
+  section: ch5-4
+  question: どの括弧を、どう使い分けるのか
+  title: 括弧の種類と用法
+  point_from: section
+  provenance: cited
+  from:
+  - Q1.3.2.1
+  evidence:
+  - F025
+  - F026
+  - F027
+  - F028
+  section_point: 括弧は（）と「」を基本とし、【】とほかの括弧は文書内で用法を統一する
+- id: ch5-s9
+  chapter: ch5
+  section: ch5-5
+  question: 括弧の中で文が終わるとき、句点はどこに打つのか
+  title: 括弧内で終わる文の句点
+  point: 括弧の中で文が終わるときは、閉じ括弧の前に句点を打つ
+  qualifiers:
+  - 括弧の中で文が終わる場合
+  - 引用部分や文以外(名詞、単語としての使用、強調表現、日付等)に用いる場合は打たない
+  - 文が名詞で終わる場合は打たない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.2.2
+  evidence:
+  - F029
+  - F030
+- id: ch5-s10
+  chapter: ch5
+  section: ch5-5
+  question: 文末の括弧が注釈のときは、句点はどこに打つのか
+  title: 文末の注釈と句点
+  point: 文末の括弧が注釈のときは、部分的な注釈なら閉じ括弧の後に、文章全体の注釈なら開き括弧の前に句点を打つ
+  qualifiers:
+  - 文末に括弧がある場合
+  - 部分的な注釈
+  - 二つ以上の文、又は文章全体の注釈
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.2.2
+  evidence:
+  - F031
+  - F032
+- id: ch5-s11
+  chapter: ch5
+  section: ch5-5
+  question: 括弧の中の句点を省いてよいときはあるのか
+  title: 括弧内の句点の省略
+  point: 括弧の中の句点を省けるのは、解説・広報で文の終わりがはっきりしている場合に限られる
+  qualifiers:
+  - 解説・広報等では
+  - そこで文が終わっていることがはっきりしている場合に限って
+  - 省略することがある
+  not_copied:
+  - qualifier: 一般の社会生活においては
+    reason: 一般の社会生活では括弧内の句点を省略することが多いという慣行の限定で、「公用文作成の考え方」が省略を認める範囲を述べるこの文の範囲に関わらない
+  provenance: cited
+  from:
+  - Q1.3.2.2
+  evidence:
+  - F033
+facts:
+- id: F009
+  statement: 横書きでは算用数字を使う
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 横書き
+  origin: 文化審議会「公用文作成の考え方」(建議)
+  verified: true
+  class:
+  - T-principle
+- id: F010
+  statement: 概数は漢数字を使う(例:二十余人、数十人、四、五十人)
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 概数
+  origin: 文化審議会「公用文作成の考え方」(建議)
+  verified: true
+  class:
+  - T-principle
+- id: F011
+  statement: 概数は漢数字を使う(例:二十余人、数十人、四、五十人)。算用数字で統一したい場合は、「20人余り」「40～50人」などと書き方を工夫する
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 概数
+  - 算用数字で統一したい場合
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-alternative
+- id: F012
+  statement: 語を構成する数や常用漢字表の訓による数え方などは漢数字を使う(例:二者択一、一つ、二つ、一人、二人、六法全書、七五三)
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 語を構成する数
+  - 常用漢字表の訓による数え方など
+  origin: 文化審議会「公用文作成の考え方」(建議)
+  verified: true
+  class:
+  - T-principle
+- id: F013
+  statement: 「一つ、二つ、三つ…」と書くのが原則である。ただし、一般の社会生活では、横書きで算用数字を使った「１つ、２つ、３つ…」という表記が広く使われており、広報等で明確に数を数えているような場合などに限って、算用数字を用いて表記することがある。「一人、二人、三人…」「一日、二日、三日…」などでも同様である
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 原則は「一つ、二つ、三つ…」
+  - 一般の社会生活において
+  - 横書き
+  - 広報等で明確に数を数えているような場合などに限って
+  - 〜することがある
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-alternative
+- id: F014
+  statement: 縦書きする場合には、漢数字を使う。告示や質問主意書に対する答弁書等の縦書きでは、原則として漢数字を省略せず用いる
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 縦書き
+  - 告示や質問主意書に対する答弁書等
+  - 原則として
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+- id: F015
+  statement: 縦書きされた漢数字を横書きで引用する場合には、原則として算用数字にする
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 縦書きされた漢数字を横書きで引用する場合
+  - 原則として
+  origin: 文化審議会「公用文作成の考え方」(建議)
+  verified: true
+  class:
+  - T-principle
+- id: F016
+  statement: 縦書きされた漢数字を横書きで引用する場合には、算用数字にする。ただし、元の表記を示すために、漢数字を用いる場合もある
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 縦書きされた漢数字を横書きで引用する場合
+  - 元の表記を示すために
+  - 場合もある
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-alternative
+- id: F017
+  statement: 算用数字を使う横書きでは「○か所」「○か月」と書く。漢数字を用いる場合は「○箇所」「○箇月」と書く
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 算用数字を使う横書き
+  - 漢数字を用いる場合には「箇」
+  origin: 文化審議会「公用文作成の考え方」(建議)
+  verified: true
+  class:
+  - T-principle
+- id: F018
+  statement: 常用漢字表には「箇」が採られているが、横書きで算用数字を用いる場合には「３か所」「７か月」と平仮名を用いて書き、一般の社会生活でよく使われる「３ヶ所」「７カ月」といった表記はしない
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 横書きで算用数字を用いる場合
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+- id: F019
+  statement: 四桁以上の数は、三桁ごとにコンマで区切って書く(例:5,000、62,250円、1,254,372人)
+  value: 3
+  unit: 桁
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  metric: T-digit-group-size
+  superseded_by: null
+  qualifiers:
+  - 四桁以上の数
+  origin: 文化審議会「公用文作成の考え方」(建議)
+  verified: true
+  class:
+  - T-principle
+- id: F020
+  statement: 兆・億・万の単位は漢字で書き、千・百は「５千」「３百」とせず「5,000」「300」と書く
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 兆・億・万の単位を使う場合
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+- id: F021
+  statement: 単位の漢字と算用数字を合わせて使う場合は、コンマの位置がずれることによる混乱を避けるため、コンマを省いてもよい(例:１億 2,644 万 3,000 人 / １億 2644 万 3000 人)
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 単位の漢字と算用数字を合わせて使う場合
+  - 省いてもよい
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-alternative
+- id: F022
+  statement: 算用数字の全角と半角について特に定めはないが、使い分けの考え方を文書内で統一する
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 特に定めはない
+  - 文書内で統一
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class: []
+- id: F023
+  statement: 全角と半角が混在すると、フォントによっては不ぞろいや不自然な空白が生じて読み取りにくくなる場合がある。年月日などの一まとまりの部分では注意が必要である
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 印刷文字(フォント)の選択によっては
+  - 場合がある
+  - 年月日などの一まとまりの部分
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class: []
+- id: F024
+  statement: データや金額等の数値を示す場合には半角数字を用いる。全角の数字は、情報処理において数値として認識されない場合がある
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - データや金額等の数値を示す場合
+  - 情報処理において
+  - 場合がある
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class: []
+- id: F025
+  statement: 法令や公用文で用いる括弧は、丸括弧（）とかぎ括弧「」を基本とする。（）や「」の中に更に（）や「」を用いる場合も、そのまま重ねて用いる
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 基本とする
+  - 入れ子の場合もそのまま重ねる
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+- id: F026
+  statement: 解説・広報等では、「」の中で『』(二重かぎ括弧)を使うこともある。閉じの丸括弧 ）(片括弧)のみで用いることもある
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 解説・広報等では
+  - 使うこともある
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-alternative
+- id: F027
+  statement: 隅付き括弧【】は、項目を示したり、注意点や強調すべき点を目立たせたりする目的で多く使用される。文書内での用法を統一し、効果的に用いる
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 文書内での用法を統一
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class: []
+- id: F028
+  statement: （）、「」、『』、【】のほかにも様々な括弧の類があるが、慣用が定着しているとは言い難い面があるため、むやみに使用せず、必要な場合には文書内で用法を統一して使う
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - （）「」『』【】以外の括弧類
+  - 必要な場合には
+  - 文書内で統一
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class: []
+- id: F029
+  statement: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ(例:（以下「基本計画」という。）)
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 括弧の中で文が終わる場合
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+- id: F030
+  statement: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ。ただし、引用部分や文以外(名詞、単語としての使用、強調表現、日付等)に用いる場合と、文が名詞で終わる場合には打たない
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 括弧の中で文が終わる場合
+  - 引用部分や文以外(名詞、単語としての使用、強調表現、日付等)に用いる場合は打たない
+  - 文が名詞で終わる場合は打たない
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+- id: F031
+  statement: 文末の括弧が部分的な注釈であれば、閉じた括弧の後に句点を打つ
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 文末に括弧がある場合
+  - 部分的な注釈
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+- id: F032
+  statement: 文末に括弧がある場合、部分的な注釈であれば閉じた括弧の後に句点を打ち、二つ以上の文、又は文章全体の注釈であれば、最後の文と括弧の間に句点を打つ
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 文末に括弧がある場合
+  - 部分的な注釈
+  - 二つ以上の文、又は文章全体の注釈
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+- id: F033
+  statement: 一般の社会生活では括弧内の句点を省略することが多い。解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って、括弧内の句点を省略することがある
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 一般の社会生活においては
+  - 解説・広報等では
+  - そこで文が終わっていることがはっきりしている場合に限って
+  - 省略することがある
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-alternative
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 5
+  summary_max_chars: 60
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    notes: 100
+  max_same_word: 3

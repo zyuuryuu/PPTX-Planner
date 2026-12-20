@@ -1,0 +1,173 @@
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch3
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 「考え方」の決まりと社内の選択を同じ章に並べるときは、社内の選択であることを見出しか札で示し、「考え方」の決まりと見分けられるようにする
+  - 公用文の区分を見せる構造・階層の2枚(ch1-s1、ch4-s1)は、同じ図の形と配置にする。原則を左、解説・広報を右に置き、ch1-s1では社内の通知や報告を原則の側に加える
+  - 2案の対比のスライド(ch5-s4、ch5-s6、ch5-s9)は、左に選ばない書き方、右に選ぶ書き方を置き、どちらも作業票の事実にある例で示す
+  - 項目ごとの書き方を並べるスライド(ch1-s2、ch2-s1、ch3-s1、ch6-s2)は、項目を同じ順に並べる。順は、算用数字と漢数字、桁の区切り、全角と半角、括弧の種類、括弧と句点とする
+  slides:
+  - id: ch3-s1
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch3-s2
+    relation: structure
+    real: false
+    reason: null
+slides:
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: 今の通知や報告では、どこで書き方が混ざっているのか
+  title: 文書内で混ざる書き方
+  point: 文書内の混ざりは算用数字と漢数字、数字の全角と半角に特に多く、桁の区切りと括弧の種類ではときどき起きる
+  qualifiers:
+  - 依頼者が見てきた範囲
+  - 社内の通知や報告
+  - 同じ文書の中
+  - 特に多い
+  - 件数は数えていない
+  not_copied: []
+  provenance: practice
+  from:
+  - Q1.4
+  evidence:
+  - F035
+  - F036
+  - F037
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: 今の揺れには、項目によってどんな違いがあるのか
+  title: 混ざる揺れと人による揺れ
+  point_from: section
+  qualifiers:
+  - 依頼者が見てきた範囲
+  - 社内の通知や報告
+  - 同じ文書の中
+  - 人によって
+  - 件数は数えていない
+  not_copied:
+  - qualifier: 特に多い
+    reason: 混ざる程度は、前のスライドの要点で述べる。この要点は、揺れの違いだけを述べる
+  provenance: practice
+  from:
+  - Q1.4
+  evidence:
+  - F035
+  - F036
+  - F038
+  section_point: null
+facts:
+- id: F035
+  statement: 社内の通知や報告では、同じ文書の中で算用数字と漢数字が混ざっているものを、特に多く見かける
+  kind: testimony
+  source: 依頼者(勉強会の企画者)の証言。社内の通知や報告を見てきた依頼者自身の経験に基づく
+  as_of: 2026-12-20
+  superseded_by: null
+  qualifiers:
+  - 依頼者が見てきた範囲
+  - 社内の通知や報告
+  - 同じ文書の中
+  - 特に多い
+  - 件数は数えていない
+  origin: 依頼者(勉強会の企画者)
+  verified: true
+  class: []
+- id: F036
+  statement: 社内の通知や報告では、同じ文書の中で数字の全角と半角が混ざっているものを、特に多く見かける
+  kind: testimony
+  source: 依頼者(勉強会の企画者)の証言。社内の通知や報告を見てきた依頼者自身の経験に基づく
+  as_of: 2026-12-20
+  superseded_by: null
+  qualifiers:
+  - 依頼者が見てきた範囲
+  - 社内の通知や報告
+  - 同じ文書の中
+  - 特に多い
+  - 件数は数えていない
+  origin: 依頼者(勉強会の企画者)
+  verified: true
+  class: []
+- id: F037
+  statement: 社内の通知や報告では、大きな数の桁の区切りが付いたり付かなかったりするものや、同じ用途に違う種類の括弧を使ったものを、ときどき見かける
+  kind: testimony
+  source: 依頼者(勉強会の企画者)の証言。社内の通知や報告を見てきた依頼者自身の経験に基づく
+  as_of: 2026-12-20
+  superseded_by: null
+  qualifiers:
+  - 依頼者が見てきた範囲
+  - 社内の通知や報告
+  - ときどき
+  - 件数は数えていない
+  origin: 依頼者(勉強会の企画者)
+  verified: true
+  class: []
+- id: F038
+  statement: 社内の通知や報告では、括弧の前後の句点の位置が、書く人によってばらばらである
+  kind: testimony
+  source: 依頼者(勉強会の企画者)の証言。社内の通知や報告を見てきた依頼者自身の経験に基づく
+  as_of: 2026-12-20
+  superseded_by: null
+  qualifiers:
+  - 依頼者が見てきた範囲
+  - 社内の通知や報告
+  - 人によって
+  - 件数は数えていない
+  origin: 依頼者(勉強会の企画者)
+  verified: true
+  class: []
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 5
+  summary_max_chars: 60
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    notes: 100
+  max_same_word: 3

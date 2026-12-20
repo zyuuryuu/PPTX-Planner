@@ -1,0 +1,94 @@
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch2
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 「考え方」の決まりと社内の選択を同じ章に並べるときは、社内の選択であることを見出しか札で示し、「考え方」の決まりと見分けられるようにする
+  - 公用文の区分を見せる構造・階層の2枚(ch1-s1、ch4-s1)は、同じ図の形と配置にする。原則を左、解説・広報を右に置き、ch1-s1では社内の通知や報告を原則の側に加える
+  - 2案の対比のスライド(ch5-s4、ch5-s6、ch5-s9)は、左に選ばない書き方、右に選ぶ書き方を置き、どちらも作業票の事実にある例で示す
+  - 項目ごとの書き方を並べるスライド(ch1-s2、ch2-s1、ch3-s1、ch6-s2)は、項目を同じ順に並べる。順は、算用数字と漢数字、桁の区切り、全角と半角、括弧の種類、括弧と句点とする
+  slides:
+  - id: ch2-s1
+    relation: list
+    real: false
+    reason: 5つの到達目標は互いに独立し、順序や大小の関係がないため
+slides:
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 勉強会の後に、何を選べるようになるのか
+  title: 勉強会の到達目標
+  point_from: section
+  required: goals
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F034
+  section_point: null
+facts:
+- id: F034
+  statement: 勉強会の後に社員が自分で選べるようになってほしいことは、算用数字と漢数字の使い分け、大きな数の位取りと桁の区切り、数字の全角と半角、用途に合う括弧の種類、括弧と句点の位置の5つである
+  kind: testimony
+  source: 依頼者(勉強会の企画者)の証言。勉強会で目指すことについての依頼者自身の考えに基づく
+  as_of: 2026-12-20
+  superseded_by: null
+  qualifiers:
+  - 勉強会の後
+  - 社員が自分で選べる
+  - 5項目
+  origin: 依頼者(勉強会の企画者)
+  verified: true
+  class: []
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 5
+  summary_max_chars: 60
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    notes: 100
+  max_same_word: 3

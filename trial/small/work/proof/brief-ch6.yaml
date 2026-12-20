@@ -1,0 +1,300 @@
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch6
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 「考え方」の決まりと社内の選択を同じ章に並べるときは、社内の選択であることを見出しか札で示し、「考え方」の決まりと見分けられるようにする
+  - 公用文の区分を見せる構造・階層の2枚(ch1-s1、ch4-s1)は、同じ図の形と配置にする。原則を左、解説・広報を右に置き、ch1-s1では社内の通知や報告を原則の側に加える
+  - 2案の対比のスライド(ch5-s4、ch5-s6、ch5-s9)は、左に選ばない書き方、右に選ぶ書き方を置き、どちらも作業票の事実にある例で示す
+  - 項目ごとの書き方を並べるスライド(ch1-s2、ch2-s1、ch3-s1、ch6-s2)は、項目を同じ順に並べる。順は、算用数字と漢数字、桁の区切り、全角と半角、括弧の種類、括弧と句点とする
+  slides:
+  - id: ch6-s1
+    relation: causality
+    real: false
+    reason: null
+  - id: ch6-s2
+    relation: list
+    real: false
+    reason: 一覧の項目は互いに独立し、大小、順序、上下の関係がないため
+slides:
+- id: ch6-s1
+  chapter: ch6
+  section: ch6-1
+  question: 細かい決まりを、全て覚えておかなければならないのか
+  title: 覚えなくてよい細かい決まり
+  point: 項目ごとに選ぶ書き方は一覧にまとめてあるため、細かい決まりは覚えなくてよい
+  qualifiers: []
+  not_copied:
+  - qualifier: 横書き
+    reason: この要点は、一覧で引けることを述べ、決まりの中身を述べない。限定は、一覧の各行で決まりとあわせて示す
+  - qualifier: 四桁以上の数
+    reason: 同上
+  - qualifier: 特に定めはない
+    reason: 同上
+  - qualifier: 文書内で統一
+    reason: 同上
+  - qualifier: 基本とする
+    reason: 同上
+  - qualifier: 入れ子の場合もそのまま重ねる
+    reason: 同上
+  - qualifier: 括弧の中で文が終わる場合
+    reason: 同上
+  provenance: proposal
+  from:
+  - Q1
+  - Q1.3
+  evidence:
+  - F009
+  - F019
+  - F022
+  - F025
+  - F029
+- id: ch6-s2
+  chapter: ch6
+  section: ch6-1
+  question: 迷ったときは、何を見て決めればよいのか
+  title: 迷ったときに見る一覧
+  point_from: section
+  not_copied:
+  - qualifier: 横書き
+    reason: 章の要点は、一覧で書き方を選ぶことを述べ、決まりの中身を述べない。限定は、一覧の各行で決まりとあわせて示す
+  - qualifier: 概数
+    reason: 同上
+  - qualifier: 語を構成する数
+    reason: 同上
+  - qualifier: 常用漢字表の訓による数え方など
+    reason: 同上
+  - qualifier: 四桁以上の数
+    reason: 同上
+  - qualifier: 兆・億・万の単位を使う場合
+    reason: 同上
+  - qualifier: 特に定めはない
+    reason: 同上
+  - qualifier: 文書内で統一
+    reason: 同上
+  - qualifier: データや金額等の数値を示す場合
+    reason: 同上
+  - qualifier: 情報処理において
+    reason: 同上
+  - qualifier: 場合がある
+    reason: 同上
+  - qualifier: 基本とする
+    reason: 同上
+  - qualifier: 入れ子の場合もそのまま重ねる
+    reason: 同上
+  - qualifier: 文書内での用法を統一
+    reason: 同上
+  - qualifier: 括弧の中で文が終わる場合
+    reason: 同上
+  - qualifier: 文末に括弧がある場合
+    reason: 同上
+  - qualifier: 部分的な注釈
+    reason: 同上
+  provenance: proposal
+  from:
+  - Q1
+  - Q1.3
+  evidence:
+  - F009
+  - F010
+  - F012
+  - F019
+  - F020
+  - F022
+  - F024
+  - F025
+  - F027
+  - F029
+  - F031
+  section_point: null
+facts:
+- id: F009
+  statement: 横書きでは算用数字を使う
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 横書き
+  origin: 文化審議会「公用文作成の考え方」(建議)
+  verified: true
+  class:
+  - T-principle
+- id: F010
+  statement: 概数は漢数字を使う(例:二十余人、数十人、四、五十人)
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 概数
+  origin: 文化審議会「公用文作成の考え方」(建議)
+  verified: true
+  class:
+  - T-principle
+- id: F012
+  statement: 語を構成する数や常用漢字表の訓による数え方などは漢数字を使う(例:二者択一、一つ、二つ、一人、二人、六法全書、七五三)
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 語を構成する数
+  - 常用漢字表の訓による数え方など
+  origin: 文化審議会「公用文作成の考え方」(建議)
+  verified: true
+  class:
+  - T-principle
+- id: F019
+  statement: 四桁以上の数は、三桁ごとにコンマで区切って書く(例:5,000、62,250円、1,254,372人)
+  value: 3
+  unit: 桁
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  metric: T-digit-group-size
+  superseded_by: null
+  qualifiers:
+  - 四桁以上の数
+  origin: 文化審議会「公用文作成の考え方」(建議)
+  verified: true
+  class:
+  - T-principle
+- id: F020
+  statement: 兆・億・万の単位は漢字で書き、千・百は「５千」「３百」とせず「5,000」「300」と書く
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 兆・億・万の単位を使う場合
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+- id: F022
+  statement: 算用数字の全角と半角について特に定めはないが、使い分けの考え方を文書内で統一する
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 特に定めはない
+  - 文書内で統一
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class: []
+- id: F024
+  statement: データや金額等の数値を示す場合には半角数字を用いる。全角の数字は、情報処理において数値として認識されない場合がある
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - データや金額等の数値を示す場合
+  - 情報処理において
+  - 場合がある
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class: []
+- id: F025
+  statement: 法令や公用文で用いる括弧は、丸括弧（）とかぎ括弧「」を基本とする。（）や「」の中に更に（）や「」を用いる場合も、そのまま重ねて用いる
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 基本とする
+  - 入れ子の場合もそのまま重ねる
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+- id: F027
+  statement: 隅付き括弧【】は、項目を示したり、注意点や強調すべき点を目立たせたりする目的で多く使用される。文書内での用法を統一し、効果的に用いる
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 文書内での用法を統一
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class: []
+- id: F029
+  statement: 括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ(例:（以下「基本計画」という。）)
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 括弧の中で文が終わる場合
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+- id: F031
+  statement: 文末の括弧が部分的な注釈であれば、閉じた括弧の後に句点を打つ
+  kind: fact
+  source: 文化審議会「公用文作成の考え方」(建議、令和4年1月7日)解説
+  as_of: 2022-01-07
+  superseded_by: null
+  qualifiers:
+  - 文末に括弧がある場合
+  - 部分的な注釈
+  origin: 文化審議会「公用文作成の考え方」(建議)解説
+  verified: true
+  class:
+  - T-principle
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 5
+  summary_max_chars: 60
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    notes: 100
+  max_same_word: 3
