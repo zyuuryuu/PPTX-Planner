@@ -219,6 +219,52 @@ wording:
   replace:
   - old: 算用数字と漢数字、数字の全角と半角に特に多く、桁の区切りと
     new: 数字の種類、全角と半角に特に多く、位取りと桁の区切り、
+- target: 04-storyline.yaml
+  base: 5ece46e
+  commit: baccd16
+  replace:
+  - old: 文書ごとに考え方を決めて
+    new: 文書ごとに方針を決めて
+  - old: 'question: 表記は何に合わせる'
+    new: 'question: 公用文の表記は何に合わせる'
+  - old: 'title: 表記の原則と別に認める書き方'
+    new: 'title: 公用文の表記の原則と別に認める書き方'
+- target: 03-chapters.yaml
+  base: 5ece46e
+  commit: baccd16
+  replace:
+  - old: 文書内で表記が混ざらないよう
+    new: 文書内で書き方が混ざらないよう
+- target: 05-proof.yaml
+  base: 5ece46e
+  commit: baccd16
+  replace:
+  - old: 文書ごとに考え方を決めて
+    new: 文書ごとに方針を決めて
+  - old: 1段目は、表記に工夫の余地
+    new: 1段目は、書き方に工夫の余地
+  - old: 文書内で表記が混ざる
+    new: 文書内で書き方が混ざる
+  - old: 原則と異なる表記を用いる解説・広報等を含め、一つの文書の中で同じ用語の表記が混ざらない
+    new: 原則と異なる書き方を用いる解説・広報を含め、一つの文書の中で同じ用語の書き方が混ざらない
+  - old: 'focus: 表記に工夫の余地'
+    new: 'focus: 書き方に工夫の余地'
+- target: 06-samples/statement.yaml
+  base: 5ece46e
+  commit: baccd16
+  replace:
+  - old: 文書ごとに考え方を決めて
+    new: 文書ごとに方針を決めて
+- target: 06-samples/cause-chain.yaml
+  base: 5ece46e
+  commit: baccd16
+  replace:
+  - old: '- 表記には、'
+    new: '- 書き方には、'
+  - old: 文書内で表記が混ざる
+    new: 文書内で書き方が混ざる
+  - old: 解説・広報等を含め、一つの文書の中で同じ用語の表記が混ざらない
+    new: 解説・広報を含め、一つの文書の中で同じ用語の書き方が混ざらない
 fixed:
 - record: checks/inspect-plan--all--1.yaml
   target: 01-plan.yaml

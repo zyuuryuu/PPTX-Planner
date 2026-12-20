@@ -1,9 +1,12 @@
+# 凍結: 依頼者が A6-1 で語彙表と候補7件を承認し、工程6 freeze-terms で凍結した(D021)。
+# 凍結の後は、docs/terms.md の「語の登録の手順」を経ない限り、語を足すことも変えることもできない。
 # 語彙表。工程2で、答え、要約の文、主張から語を抜き出して登録した(作業 register-terms)。
 # 抜き出しは、機械の検査 KX-17 が挙げた登録のない語を使った(作業 extract-terms に道具がないため)。
 terms:
   - id: T-guide
     term: 公用文作成の考え方
     kind: noun
+    # 略した「考え方」は、同じ文書を指す2回目以降の言い方として使う(M2、A6-1)。この文書を指す以外の意味で「考え方」を使わない
     definition: 文化審議会が令和4年に建議した、公用文の書き方の考え方と決まりをまとめた文書
     defined_in: null
     no_definition: ブリーフの「読み手が既に知っていること」にある(先月の研修で扱った)
@@ -58,6 +61,7 @@ terms:
     term: 数字
     kind: noun
     definition: 数を表す文字。算用数字と漢数字がある
+    not: [T-numeric-value]
     defined_in: null
     no_definition: 読み手が日常で使う語である
   - id: T-arabic
@@ -140,6 +144,7 @@ terms:
   - id: T-principle
     term: 原則の書き方
     kind: noun
+    # 括弧の種類では、出典(F025)の「基本」を使う。「基本」は原則の書き方の一つで、別の語としては登録しない(M4、A6-1)
     definition: 「公用文作成の考え方」が、項目ごとに、まず従うものとして示す書き方
     excludes: [T-alternative]
     defined_in: null
@@ -153,7 +158,7 @@ terms:
   - id: T-list
     term: 一覧
     kind: noun
-    definition: 迷ったときに社員が手元で見る、5項目の選び方をまとめた資料の最後の1枚
+    definition: 5項目の選び方をまとめた資料の最後の1枚。迷ったときに社員が手元に置いて見る。配る紙は指さない
     defined_in: null
     no_definition: null
   - id: T-approx
@@ -180,6 +185,25 @@ terms:
     definition: 対になる括弧のうち、囲む範囲の始めに置く側。「（」「「」など
     defined_in: null
     no_definition: 読み手が日常で使う語である
+  - id: T-writing-style
+    term: 書き方
+    kind: noun
+    definition: 語、数、記号を文字としてどう書き表すかの形。「表記」の代わりに使う。「表記」は出典の文を写す部分と「公用文の表記」の言い方だけに残す(M1、A6-1)
+    defined_in: null
+    no_definition: 読み手が日常で使う語である
+  - id: T-company-choice
+    term: 社内の選択
+    kind: noun
+    definition: 「公用文作成の考え方」が一つに定めない点について、社内の通知や報告のために社内で決めた書き方(M5、A6-1)。スライドでは札の言葉として使う
+    defined_in: null
+    no_definition: null
+  - id: T-numeric-value
+    term: 数値
+    kind: noun
+    definition: データや金額などの値(M7、A6-1)
+    not: [T-number]
+    defined_in: null
+    no_definition: null
 banned:
   - term: 基準
     reason: 「公用文作成の考え方」と同じ文書を指す別の言い方。依頼者の指摘(A1-1)で、後者にそろえた(D002)
@@ -236,7 +260,6 @@ allowed:
   - 原則として
   - データ
   - 金額
-  - 数値
   - 示す
   - 全て
   - 広げる
@@ -296,7 +319,7 @@ allowed:
   - 扱
   - 覚
   - 細
-# 凍結の前の候補(工程6 propose-term-merges、D019)。decision は依頼者の判断で、まだない。
+# 凍結の前の候補(工程6 propose-term-merges、D019)。decision は依頼者の判断(A6-1 で7件とも提案のとおり承認)。
 # 書く場所は docs/terms.md に定めがないため、ここに置いた。
 merge_candidates:
   - id: M1
@@ -304,40 +327,40 @@ merge_candidates:
     terms: [表記, 書き方]
     where: 「表記」は ch4-s1、ch4-s2 の見せるものと要点。「書き方」は原則の書き方、別に認める書き方、ch6-s2 など
     proposal: 「書き方」にそろえ、「表記」は出典の文を写す部分と「公用文の表記」の言い方だけに残す
-    decision: null
+    decision: 提案のとおり(依頼者、A6-1、2026-12-20)
   - id: M2
     kind: same-concept
     terms: [公用文作成の考え方, 「考え方」]
     where: 「考え方」は ch1-s2、ch4-s2、ch5-s7 の見せるものと見本の文(「考え方」の決まり)
     proposal: 略した「考え方」を、2回目以降の言い方として登録する(別の語にしない)
-    decision: null
+    decision: 提案のとおり(依頼者、A6-1、2026-12-20)
   - id: M3
     kind: same-concept
     terms: [解説・広報, 解説・広報等]
     where: 「等」付きは ch4-s2、ch5-s8、ch5-s11 の見せるものと見本の文。出典(F006、F026、F033)の言い方
     proposal: 「解説・広報」にそろえ、出典の限定を写す部分だけ「等」を残す
-    decision: null
+    decision: 提案のとおり(依頼者、A6-1、2026-12-20)
   - id: M4
     kind: same-concept
     terms: [原則の書き方, 基本]
     where: 括弧の種類で、出典(F025)が「基本とする」と書く。ch5-s8 の木の「基本」
     proposal: 別の語として残す。括弧では出典の「基本」を使い、原則の書き方の一つと定義に添える
-    decision: null
+    decision: 提案のとおり(依頼者、A6-1、2026-12-20)
   - id: M5
     kind: same-concept
     terms: [社内の選択, 社内で一つに決めた]
     where: 「社内の選択」は札として ch1-s1、ch1-s2、ch4-s2、ch5-s7、ch6-s2 に出るが、語彙表にない
     proposal: 「社内の選択」を登録する。定義は「公用文作成の考え方」が一つに定めない点について、社内の通知や報告のために社内で決めた書き方
-    decision: null
+    decision: 提案のとおり(依頼者、A6-1、2026-12-20)
   - id: M6
     kind: two-meanings             # 2つの意味で使われていそうな語
     terms: [一覧]
     where: 定義は「資料の最後の1枚」。ch6-s2 の節の要点は「手元の一覧」で、配る紙とも読める
     proposal: 定義を「資料の最後の1枚。手元に置いて見る」に改め、配布物は指さない
-    decision: null
+    decision: 提案のとおり(依頼者、A6-1、2026-12-20)
   - id: M7
     kind: two-meanings
     terms: [数字, 数値]
     where: 「数字」は文字、「数値」はデータや金額の値(F024)。ch5-s6、ch5-s7 で並んで出る
     proposal: 別の語として「数値」を登録し、定義を「データや金額などの値」とする
-    decision: null
+    decision: 提案のとおり(依頼者、A6-1、2026-12-20)
