@@ -1,0 +1,2272 @@
+# checks/check-chapter-machine--ch1--1.yaml
+task: check-chapter-machine
+target:
+- 07-slides/ch1.yaml
+- promises.yaml
+- style.yaml
+commit: 8ddfbd6
+round: 1
+results:
+- check: K07-02
+  item: ch1-s1
+  verdict: pass
+  quote: 'title: 社内の通知や報告の扱い'
+- check: K07-03
+  item: ch1-s1
+  verdict: pass
+  quote: 'body.type: tree、対応表の型: tree'
+- check: K07-04
+  item: ch1-s1
+  verdict: pass
+  quote: 'sources: [''F002'', ''F005'']'
+- check: K07-07
+  item: ch1-s1
+  verdict: pass
+  quote: 'body.type: tree、highlight: 社内の選択: 通知や報告'
+- check: K07-08
+  item: ch1-s1
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-12
+  item: ch1-s1
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: K07-34
+  item: ch1-s1
+  verdict: pass
+  quote: 'body.type: tree'
+- check: K07-02
+  item: ch1-s2
+  verdict: pass
+  quote: 'title: 迷ったときに選ぶ書き方'
+- check: K07-03
+  item: ch1-s2
+  verdict: pass
+  quote: 'body.type: plain-list、対応表の型: plain-list'
+- check: K07-04
+  item: ch1-s2
+  verdict: pass
+  quote: 'sources: [''F022'', ''F024'']'
+- check: K07-08
+  item: ch1-s2
+  verdict: pass
+  quote: highlight の指定 1か所
+- check: K07-34
+  item: ch1-s2
+  verdict: pass
+  quote: 'body.type: plain-list'
+- check: K07-05
+  verdict: pass
+  quote: 対象がない
+- check: K07-06
+  verdict: pass
+  quote: 対象がない
+- check: K07-16
+  verdict: pass
+  quote: 対象がない
+- check: K07-38
+  verdict: pass
+  quote: 対象がない
+- check: K07-10
+  item: trial/run7/findings.md
+  verdict: fail
+  quote: '5411f8a から変更: trial/run7/findings.md'
+  reason: 章 ch1 のスライド仕様(trial/small/07-slides/ch1.yaml)以外のファイルを変えている
+- check: K07-10
+  item: trial/run7/metrics.yaml
+  verdict: fail
+  quote: '5411f8a から変更: trial/run7/metrics.yaml'
+  reason: 章 ch1 のスライド仕様(trial/small/07-slides/ch1.yaml)以外のファイルを変えている
+- check: K07-10
+  item: trial/small/07-slides/ch1.yaml
+  verdict: pass
+  quote: '5411f8a から変更: trial/small/07-slides/ch1.yaml(章のスライド仕様)'
+- check: K07-10
+  item: trial/small/07-slides/ch2.yaml
+  verdict: fail
+  quote: '5411f8a から変更: trial/small/07-slides/ch2.yaml'
+  reason: 章 ch1 のスライド仕様(trial/small/07-slides/ch1.yaml)以外のファイルを変えている
+- check: K07-10
+  item: trial/small/07-slides/ch3.yaml
+  verdict: fail
+  quote: '5411f8a から変更: trial/small/07-slides/ch3.yaml'
+  reason: 章 ch1 のスライド仕様(trial/small/07-slides/ch1.yaml)以外のファイルを変えている
+- check: K07-10
+  item: trial/small/07-slides/ch4.yaml
+  verdict: fail
+  quote: '5411f8a から変更: trial/small/07-slides/ch4.yaml'
+  reason: 章 ch1 のスライド仕様(trial/small/07-slides/ch1.yaml)以外のファイルを変えている
+- check: K07-10
+  item: trial/small/07-slides/ch5.yaml
+  verdict: fail
+  quote: '5411f8a から変更: trial/small/07-slides/ch5.yaml'
+  reason: 章 ch1 のスライド仕様(trial/small/07-slides/ch1.yaml)以外のファイルを変えている
+- check: K07-10
+  item: trial/small/07-slides/ch6.yaml
+  verdict: fail
+  quote: '5411f8a から変更: trial/small/07-slides/ch6.yaml'
+  reason: 章 ch1 のスライド仕様(trial/small/07-slides/ch1.yaml)以外のファイルを変えている
+- check: K07-43
+  verdict: pass
+  quote: 対象がない
+- check: K07-44
+  item: ch1-s1
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-44
+  item: ch1-s2
+  verdict: pass
+  quote: 位置で指す言及なし
+- check: K07-45
+  verdict: pass
+  quote: 対象がない
+- check: K07-46
+  verdict: pass
+  quote: 対象がない
+- check: KX-24
+  item: PM-01
+  verdict: pass
+  quote: '本編の最後に、迷ったときに見る一覧を1枚置く、due: 4、fulfilled_by: [''ch6-s2'']'
+- check: KX-24
+  item: PM-02
+  verdict: fail
+  quote: '例を全て架空にし、社名、部署名、実在の文書の文面を載せない、due: 7、fulfilled_by: []'
+  reason: 果たす先(fulfilled_by)がない
+- check: KX-24
+  item: PM-03
+  verdict: fail
+  quote: 'スライドに載せる決まりと数字の全てに、「公用文作成の考え方」の中の場所が分かる…、due: 7、fulfilled_by: []'
+  reason: 果たす先(fulfilled_by)がない
+- check: KX-24
+  item: PM-04
+  verdict: fail
+  quote: '出典のない数字を載せない、due: 7、fulfilled_by: []'
+  reason: 果たす先(fulfilled_by)がない
+- check: KX-24
+  item: PM-05
+  verdict: pass
+  quote: '今回の回を「勉強会」、先月の回を「研修」と呼び分ける、due: 4、fulfilled_by: [''ch2-s1'', ''ch4-s1'']'
+- check: KX-24
+  item: PM-06
+  verdict: pass
+  quote: '原則と異なる書き方を認める場面を「解説・広報」と呼び、「広報向け」と呼ばない、due: 2、fulfilled_by: [''T-kaisetsu-kouhou'']'
+- check: KX-24
+  item: PM-07
+  verdict: pass
+  quote: '原則の書き方のほかに場面を限って認める書き方を「別に認める書き方」と呼び、「別…、due: 2、fulfilled_by: [''T-alternative'']'
+- check: KX-24
+  item: PM-08
+  verdict: pass
+  quote: '要約の2文目の「データや金額などの数値」を、「等」ではなく「など」で書く。要約…、due: 4、fulfilled_by: [''ch5-s6'']'
+- check: KX-24
+  item: PM-09
+  verdict: pass
+  quote: '社内の通知や報告を原則の側で書くことと、全ての数字を半角にそろえることを、決ま…、due: 4、fulfilled_by: [''ch1-s1'', ''ch1-s2'', ''ch4-s2'', ''ch5-s7'']'
+- check: KX-24
+  item: PM-10
+  verdict: pass
+  quote: '一つの文書の範囲を「文書内」と呼び、「一つの文書の中」と呼ばない。出典の限定を…、due: 3、fulfilled_by: [''T-in-document'']'
+- check: KX-24
+  item: PM-11
+  verdict: pass
+  quote: '文書内で書き方がそろわないことを「混ざる」と呼び、「混在」と呼ばない。出典の文…、due: 4、fulfilled_by: [''ch3-s1'', ''ch3-s2'', ''ch4-s2'']'
+- check: KX-24
+  item: PM-12
+  verdict: pass
+  quote: '目次の最後の章の節の題を、19枚目の題「覚えなくてよい細かい決まり」に合わせる、due: 4、fulfilled_by: [''ch6-1'']'
+- check: KX-24
+  item: PM-13
+  verdict: pass
+  quote: '選ぶ書き方の側に載せる例の数字を、全て半角で書く。社内の選択(全て半角)と食い…、due: 5、fulfilled_by: [''ch5-s4'']'
+- check: KX-24
+  item: PM-14
+  verdict: pass
+  quote: '素材台帳の事実の番号(F022 など)を、スライドに出さない、due: 5、fulfilled_by: [''ch1-s2'']'
+- check: KX-24
+  item: PM-15
+  verdict: pass
+  quote: '5項目の呼び方を、数字の種類、位取りと桁の区切り、全角と半角、括弧の種類、括弧…、due: 5、fulfilled_by: [''ch1-s2'', ''ch2-s1'', ''ch3-s1'', ''ch6-s1'', ''ch6-s2'']'
+- check: KX-24
+  item: PM-16
+  verdict: fail
+  quote: '書き方を一つに決めた理由の2段目に、通知や報告で書き方が混ざった例を特に多く見…、due: 7、fulfilled_by: [''ch4-s2'']'
+  reason: '果たすスライドの仕様がない: ch4-s2'
+- check: KX-24
+  item: PM-17
+  verdict: fail
+  quote: '「公用文作成の考え方」に例がない側は言葉だけで示し、作った例を載せない、due: 7、fulfilled_by: [''ch5-s6'', ''ch5-s9'']'
+  reason: '果たすスライドの仕様がない: ch5-s6、ch5-s9'
+- check: KX-24
+  item: PM-18
+  verdict: pass
+  quote: '全角と半角の使い分けの要点で、「考え方」を「公用文作成の考え方」の略と紛れる意…、due: 6、fulfilled_by: [''ch5-s5'']'
+- check: KX-24
+  item: PM-19
+  verdict: pass
+  quote: '書き方を一つに決めた理由の1枚で、「表記」を「書き方」にそろえる(言葉のそろえ…、due: 6、fulfilled_by: [''ch4-s2'']'
+- check: KX-25
+  item: PM-01
+  verdict: pass
+  quote: 'said: 最後に、迷ったときに見る一覧を1枚ほしいです、from: [''requests/A0-1.md'']'
+- check: KX-25
+  item: PM-02
+  verdict: pass
+  quote: 'said: 例は全て架空にしてください、from: [''requests/A0-1.md'']'
+- check: KX-25
+  item: PM-03
+  verdict: pass
+  quote: 'said: 「公用文作成の考え方」のどこに書いてあるかが分かるようにしてください、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-04
+  verdict: pass
+  quote: 'said: 出典のない数字は載せないでください、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-05
+  verdict: pass
+  quote: 'said: 今回の回は「勉強会」、先月の回は「研修」で呼び分けてください、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-06
+  verdict: pass
+  quote: 'said: 同じものなら、どちらかにそろえてください、from: [''requests/A2-1.md'']'
+- check: KX-25
+  item: PM-07
+  verdict: pass
+  quote: 'said: 同じものなら「別に認める書き方」にそろえてください、from: [''requests/A2-2.md'']'
+- check: KX-25
+  item: PM-08
+  verdict: pass
+  quote: 'said: 「など」にそろえてください、from: [''requests/A2-2.md'']'
+- check: KX-25
+  item: PM-09
+  verdict: pass
+  quote: 'said: こちらで選んだことだと書いてあれば、それでよいです、from: [''requests/A2-2.md'']'
+- check: KX-25
+  item: PM-10
+  verdict: pass
+  quote: 'said: 同じことなら、どちらかにそろえてください、from: [''requests/A3-1.md'']'
+- check: KX-25
+  item: PM-11
+  verdict: pass
+  quote: 'said: 同じことなら、どちらかにそろえてください、from: [''requests/A4-1.md'']'
+- check: KX-25
+  item: PM-12
+  verdict: pass
+  quote: 'said: 19枚目の題に合わせて直してください、from: [''requests/A4-1.md'']'
+- check: KX-25
+  item: PM-13
+  verdict: pass
+  quote: 'said: 21ページで全て半角にそろえると言っているので、選ぶ側に全角があると受講者が迷…、from: [''requests/A5-1.md'']'
+- check: KX-25
+  item: PM-14
+  verdict: pass
+  quote: 'said: 受講者には意味が分かりません。スライドには出さないでください、from: [''requests/A5-1.md'']'
+- check: KX-25
+  item: PM-15
+  verdict: pass
+  quote: 'said: 同じものなら、どちらかにそろえてください、from: [''requests/A5-1.md'']'
+- check: KX-25
+  item: PM-16
+  verdict: pass
+  quote: 'said: このまま見せてよいです。件数を数えていないと書くなら、それで結構です、from: [''requests/A5-1.md'']'
+- check: KX-25
+  item: PM-17
+  verdict: pass
+  quote: 'said: 言葉だけでよいです。作った例は載せないでください、from: [''requests/A5-1.md'']'
+- check: KX-25
+  item: PM-18
+  verdict: pass
+  quote: 'said: 「考え方」は「公用文作成の考え方」の略と同じ言葉です。受講者が取り違えます。別…、from: [''requests/A6-1.md'']'
+- check: KX-25
+  item: PM-19
+  verdict: pass
+  quote: 'said: 2ページは、題が「書き方」なのに、中は「表記」が4回出てきます。問3の1番のと…、from: [''requests/A6-1.md'']'
+- check: KX-26
+  item: PM-01
+  verdict: pass
+  quote: 'look_for: [''一覧'']、fulfilled_by: [''ch6-s2'']'
+- check: KX-26
+  item: PM-02
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 架空かどうかと、実在の名前や文面がないことは、語で確かめられない。検査セッショ…'
+- check: KX-26
+  item: PM-03
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 決まりと数字の全てに出典があるかは、1つの語で確かめられない。出典は素材台帳の…'
+- check: KX-26
+  item: PM-04
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 出典のない数字がないことは、語で確かめられない。検査セッションが見る'
+- check: KX-26
+  item: PM-05
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 呼び分けが正しいかは、文脈で決まる。2つの語を語彙表に載せ、検査セッションが見る'
+- check: KX-26
+  item: PM-06
+  verdict: pass
+  quote: 'look_for: [''解説・広報'']、fulfilled_by: [''T-kaisetsu-kouhou'']'
+- check: KX-26
+  item: PM-07
+  verdict: pass
+  quote: 'look_for: [''別に認める書き方'']、fulfilled_by: [''T-alternative'']'
+- check: KX-26
+  item: PM-08
+  verdict: pass
+  quote: 'look_for: [''金額などの数値'']、fulfilled_by: [''ch5-s6'']'
+- check: KX-26
+  item: PM-09
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 選んだことと読み取れるかは、文の書き方で決まり、1つの語で確かめられない。検査…'
+- check: KX-26
+  item: PM-10
+  verdict: pass
+  quote: 'look_for: [''文書内'']、fulfilled_by: [''T-in-document'']'
+- check: KX-26
+  item: PM-11
+  verdict: pass
+  quote: 'look_for: [''混ざ'']、fulfilled_by: [''ch3-s1'', ''ch3-s2'', ''ch4-s2'']'
+- check: KX-26
+  item: PM-12
+  verdict: pass
+  quote: 'look_for: [''覚えなくてよい細かい決まり'']、fulfilled_by: [''ch6-1'']'
+- check: KX-26
+  item: PM-13
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 機械の照合は全角と半角を同じ字とみなすため、語で確かめられない。検査セッション…'
+- check: KX-26
+  item: PM-14
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 機械の照合は立証の設計の事実の番号の欄も読むため、語で確かめられない。検査セッ…'
+- check: KX-26
+  item: PM-15
+  verdict: pass
+  quote: 'look_for: {''ch1-s2'': [''括弧と句点の位置''], ''ch2-s1'': [''括弧と句点の位置''], ''ch3-s1'': [''数字の種類''], ''ch6-s1'': [''括弧と句点の位置''], ''ch6-s2'': [''括弧と…'
+- check: KX-26
+  item: PM-16
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 出どころと件数を数えていないことは、出典の欄と事実の限定で示す。スライドの文に…'
+- check: KX-26
+  item: PM-17
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 作った例がないことは、語で確かめられない。例が事実にあるかは、検査セッションが…'
+- check: KX-26
+  item: PM-18
+  verdict: pass
+  quote: 'look_for: {''ch5-s5'': [''方針を決めて'']}、fulfilled_by: [''ch5-s5'']'
+- check: KX-26
+  item: PM-19
+  verdict: pass
+  quote: 'look_for: {''ch4-s2'': [''書き方に工夫の余地'']}、fulfilled_by: [''ch4-s2'']'
+- check: KX-29
+  item: PM-11
+  verdict: pass
+  quote: 'must_not: [''混在'']、must_not_in: targets'
+- check: KX-31
+  item: requests/A0-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A0-2.md
+  verdict: pass
+  quote: 'not_promised: 答えるべき問いの選択と、ブリーフの読み取りの確認だけで、資料に入れるものはない'
+- check: KX-31
+  item: requests/A0-3.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A1-1.md
+  verdict: pass
+  quote: 'not_promised: 探索の計画の承認と、計画の言い方をそろえる指摘だけで、資料に入れるものはない。…'
+- check: KX-31
+  item: requests/A1-2.md
+  verdict: pass
+  quote: 'not_promised: 到達目標の確認と、社内で見かける書き方の傾向の証言で、素材台帳の証言 F034…'
+- check: KX-31
+  item: requests/A2-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A2-2.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A3-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A4-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A5-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A6-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-30
+  item: PM-01
+  verdict: pass
+  quote: 'due: 4(最初の版 5f2ff5c では 4)'
+- check: KX-30
+  item: PM-02
+  verdict: pass
+  quote: 'due: 7(最初の版 5f2ff5c では 7)'
+- check: KX-30
+  item: PM-03
+  verdict: pass
+  quote: 'due: 7(最初の版 a2241b1 では 7)'
+- check: KX-30
+  item: PM-04
+  verdict: pass
+  quote: 'due: 7(最初の版 a2241b1 では 7)'
+- check: KX-30
+  item: PM-05
+  verdict: pass
+  quote: 'due: 4(最初の版 a2241b1 では 4)'
+- check: KX-30
+  item: PM-06
+  verdict: pass
+  quote: 'due: 2(最初の版 a02b834 では 2)'
+- check: KX-30
+  item: PM-07
+  verdict: pass
+  quote: 'due: 2(最初の版 9297994 では 2)'
+- check: KX-30
+  item: PM-08
+  verdict: pass
+  quote: 'due: 4(最初の版 9297994 では 4)'
+- check: KX-30
+  item: PM-09
+  verdict: pass
+  quote: 'due: 4(最初の版 9297994 では 4)'
+- check: KX-30
+  item: PM-10
+  verdict: pass
+  quote: 'due: 3(最初の版 07b0198 では 3)'
+- check: KX-30
+  item: PM-11
+  verdict: pass
+  quote: 'due: 4(最初の版 c672185 では 4)'
+- check: KX-30
+  item: PM-12
+  verdict: pass
+  quote: 'due: 4(最初の版 c672185 では 4)'
+- check: KX-30
+  item: PM-13
+  verdict: pass
+  quote: 'due: 5(最初の版 d465c9f では 5)'
+- check: KX-30
+  item: PM-14
+  verdict: pass
+  quote: 'due: 5(最初の版 d465c9f では 5)'
+- check: KX-30
+  item: PM-15
+  verdict: pass
+  quote: 'due: 5(最初の版 d465c9f では 5)'
+- check: KX-30
+  item: PM-16
+  verdict: pass
+  quote: 'due: 7(最初の版 d465c9f では 7)'
+- check: KX-30
+  item: PM-17
+  verdict: pass
+  quote: 'due: 7(最初の版 d465c9f では 7)'
+- check: KX-30
+  item: PM-18
+  verdict: pass
+  quote: 'due: 6(最初の版 5ef7146 では 6)'
+- check: KX-30
+  item: PM-19
+  verdict: pass
+  quote: 'due: 6(最初の版 5ef7146 では 6)'
+- check: KX-27
+  item: PM-01
+  verdict: pass
+  quote: 'position: last、fulfilled_by: [''ch6-s2'']'
+- check: KX-32
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-32
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-32
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-32
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-32
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-32
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-32
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-32
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-32
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-32
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-32
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-32
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-32
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-32
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-32
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-32
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-32
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-32
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-32
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-32
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-32
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-32
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-32
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: K07-47
+  item: ch1-s1
+  verdict: pass
+  quote: 'title: 社内の通知や報告の扱い、中身で示す事実: なし'
+- check: K07-47
+  item: ch1-s2
+  verdict: pass
+  quote: 'title: 迷ったときに選ぶ書き方、中身で示す事実: なし'
+- check: K07-11
+  item: ch1-s1
+  verdict: pass
+  quote: 'text: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとさ…'
+- check: K07-24
+  item: ch1-s1
+  verdict: pass
+  quote: '参照: なし'
+- check: K07-11
+  item: ch1-s2
+  verdict: pass
+  quote: 'text: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に…'
+- check: K07-24
+  item: ch1-s2
+  verdict: pass
+  quote: '参照: なし'
+- check: K07-40
+  item: ch1-s1
+  verdict: pass
+  quote: '診断の項目: text-contrast=7.56、adjacent-contrast=None、hue-count=0'
+- check: K07-41
+  item: ch1-s1
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K07-40
+  item: ch1-s2
+  verdict: pass
+  quote: '診断の項目: text-contrast=7.56、adjacent-contrast=None、hue-count=0'
+- check: K07-41
+  item: ch1-s2
+  verdict: fail
+  quote: '描画上の診断 1件: overflow: 中身が、使える領域(高さ 457px)に収まらない(60px はみ出す)'
+  reason: 描画上の診断がある
+- check: K07-40
+  item: ch1-cover
+  verdict: pass
+  quote: '診断の項目: text-contrast=7.56、adjacent-contrast=None、hue-count=0'
+- check: K07-41
+  item: ch1-cover
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K07-18
+  verdict: pass
+  quote: 対象がない
+- check: K07-29
+  item: T-kaisetsu-kouhou
+  verdict: pass
+  quote: '解説・広報: defined_in: ch1-s1「社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決…」'
+- check: K07-29
+  item: T-item-numeral-kind
+  verdict: pass
+  quote: '数字の種類: defined_in: ch1-s2「数字の種類」'
+- check: K07-29
+  item: T-item-grouping
+  verdict: pass
+  quote: '位取りと桁の区切り: defined_in: ch1-s2「位取りと桁の区切り」'
+- check: K07-29
+  item: T-item-width
+  verdict: pass
+  quote: '全角と半角: defined_in: ch1-s2「全角と半角」'
+- check: K07-29
+  item: T-item-bracket-kind
+  verdict: pass
+  quote: '括弧の種類: defined_in: ch1-s2「括弧の種類」'
+- check: K07-29
+  item: T-item-period-position
+  verdict: pass
+  quote: '括弧と句点の位置: defined_in: ch1-s2「括弧と句点の位置」'
+- check: K07-29
+  item: T-principle
+  verdict: pass
+  quote: '原則の書き方: defined_in: ch1-s2「原則の書き方を選ぶ」'
+- check: K07-29
+  item: T-alternative
+  verdict: pass
+  quote: '別に認める書き方: defined_in: ch1-s1「社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決…」'
+- check: K07-29
+  item: T-company-choice
+  verdict: pass
+  quote: '社内の選択: defined_in: ch1-s1「社内の選択: 通知や報告」'
+- check: K07-14
+  item: ch1-s1
+  verdict: pass
+  quote: '根拠の限定 6件: 写した 4件、not_copied 2件(原則として、表「公用文の分類例」がおおよそ示すとおり)'
+- check: K07-14
+  item: ch1-s2
+  verdict: pass
+  quote: '根拠の限定 5件: 写した 3件、not_copied 2件(情報処理において、場合がある)'
+- check: KX-02
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-04
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-02
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-04
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-02
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-04
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-02
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-04
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-02
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-04
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-02
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-04
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-02
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-04
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-02
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-04
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-02
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-04
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-02
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-04
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-02
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-04
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-02
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-04
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-02
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-04
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-02
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-04
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-02
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-04
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-02
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-04
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-02
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-04
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-02
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-04
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-02
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-04
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-02
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-04
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-02
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-04
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-02
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-04
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-02
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-04
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-01
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-01
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-01
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-01
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-01
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-01
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-01
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-01
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-01
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-01
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-01
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-01
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-01
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-01
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-01
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-01
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-01
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-01
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-01
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-01
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-01
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-11
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-11
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-11
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-11
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-11
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-11
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-11
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-11
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-11
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-11
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-11
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-11
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-11
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-11
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-11
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-11
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-11
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-11
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-11
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-11
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-11
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-11
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-11
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-13
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-14
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-13
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-15
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-16
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-15
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-16
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-15
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-16
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-15
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-16
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-15
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-16
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-15
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-16
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-15
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-16
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-15
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-16
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-15
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-16
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-15
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-16
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-15
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-16
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-15
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-16
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-15
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-16
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-15
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-16
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-15
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-16
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-15
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-16
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-15
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-16
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-15
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-16
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-15
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-16
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-15
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-16
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-15
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-16
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-15
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-16
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-15
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-16
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-17
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-18
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-19
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-17
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-18
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-19
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-18
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-19
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-18
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-19
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-18
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-19
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-18
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-19
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-18
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-19
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-18
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-19
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-18
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-19
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-17
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-18
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-19
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-18
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-19
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-18
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-19
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-18
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-19
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-18
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-19
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-18
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-19
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-18
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-19
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-18
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-19
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-18
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-19
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-18
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-19
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-18
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-19
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-18
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-19
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-18
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-19
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-18
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-19
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-28
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-28
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-28
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-23
+  verdict: pass
+  quote: forbid を持つ規則がない
+- check: KX-03
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-05
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-06
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-07
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-08
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-12
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-20
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-21
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-22
+  item: ch1-s1 title
+  verdict: pass
+  quote: 社内の通知や報告の扱い
+- check: KX-03
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-05
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-06
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-07
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-08
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-12
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-20
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-21
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-22
+  item: ch1-s1 point
+  verdict: pass
+  quote: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた
+- check: KX-03
+  item: ch1-s1 text
+  verdict: fail
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+  reason: 一文に二回以上利用されている助詞 "が" がみつかりました。 次の助詞が連続しているため、文を読みにくくしています。 - "が" - "が" 同じ助詞を連続して利用しない、文の中で順番を入れ替える、文を分割するなどを検討してください。
+- check: KX-05
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-06
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-07
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-08
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-12
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-20
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-21
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-22
+  item: ch1-s1 text
+  verdict: pass
+  quote: 広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる
+- check: KX-03
+  item: ch1-s1 notes
+  verdict: fail
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+  reason: 一文に二回以上利用されている助詞 "が" がみつかりました。 次の助詞が連続しているため、文を読みにくくしています。 - "が" - "が" 同じ助詞を連続して利用しない、文の中で順番を入れ替える、文を分割するなどを検討してください。
+- check: KX-05
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-06
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-07
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-08
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-12
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-20
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-21
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-22
+  item: ch1-s1 notes
+  verdict: pass
+  quote: 図の左が原則の書き方、右が別に認める書き方である。「公用文作成の考え方」は、公用文の書き方を原則として法令と一致させるとしたうえで、文書の目的や種類、想定される読み手に応じた工夫の余地を認めている。原則と異なる書き方の方が効果的な場合があ…
+- check: KX-03
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-05
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-06
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-07
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-08
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-12
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-20
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-21
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-22
+  item: ch1-s1 body.data.root
+  verdict: pass
+  quote: 書き方
+- check: KX-03
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-05
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-06
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-07
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-08
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-12
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-20
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-21
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-22
+  item: ch1-s1 body.data.children[0].name
+  verdict: pass
+  quote: 原則の書き方
+- check: KX-03
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-05
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-06
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-07
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-08
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-12
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-20
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-21
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-22
+  item: ch1-s1 body.data.children[0].children[0]
+  verdict: pass
+  quote: '社内の選択: 通知や報告'
+- check: KX-03
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-05
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-06
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-07
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-08
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-12
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-20
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-21
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-22
+  item: ch1-s1 body.data.children[1].name
+  verdict: pass
+  quote: 別に認める書き方
+- check: KX-03
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-05
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-06
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-07
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-08
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-12
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-20
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-21
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-22
+  item: ch1-s1 body.data.children[1].children[0]
+  verdict: pass
+  quote: 解説・広報
+- check: KX-03
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-05
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-06
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-07
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-08
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-12
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-20
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-21
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-22
+  item: ch1-s2 title
+  verdict: pass
+  quote: 迷ったときに選ぶ書き方
+- check: KX-03
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-05
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-06
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-07
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-08
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-12
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-20
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-21
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-22
+  item: ch1-s2 text
+  verdict: pass
+  quote: データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた
+- check: KX-03
+  item: ch1-s2 notes
+  verdict: fail
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+  reason: 一文に二回以上利用されている助詞 "に" がみつかりました。 次の助詞が連続しているため、文を読みにくくしています。 - "に" - "に" 同じ助詞を連続して利用しない、文の中で順番を入れ替える、文を分割するなどを検討してください。。一文に二回以上利用されている助詞 "は" がみつかりました。 次の助詞が連続しているため、文を読みにくくしています。 - "は" - "は" 同じ助詞を連続して利用しない、文の中で順番を入れ替える、文を分割するなどを検討してください。
+- check: KX-05
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-06
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-07
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-08
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-12
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-20
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-21
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-22
+  item: ch1-s2 notes
+  verdict: pass
+  quote: 表は、数字と括弧の書き方で迷いやすい項目を並べたものである。社内で選ぶ書き方を変えたのは全角と半角の行だけで、ほかの行は「公用文作成の考え方」の原則の書き方を選ぶ。全角と半角について、「公用文作成の考え方」には特に定めはなく、使い分けの考…
+- check: KX-03
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-05
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-06
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-07
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-08
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-12
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-20
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-21
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-22
+  item: ch1-s2 body.data.items[0].text
+  verdict: pass
+  quote: 数字の種類
+- check: KX-03
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-05
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-06
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-07
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-08
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-12
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-20
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-21
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-22
+  item: ch1-s2 body.data.items[0].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-03
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-05
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-06
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-07
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-08
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-12
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-20
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-21
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-22
+  item: ch1-s2 body.data.items[1].text
+  verdict: pass
+  quote: 位取りと桁の区切り
+- check: KX-03
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-05
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-06
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-07
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-08
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-12
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-20
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-21
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-22
+  item: ch1-s2 body.data.items[1].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-03
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-05
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-06
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-07
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-08
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-12
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-20
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-21
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-22
+  item: ch1-s2 body.data.items[2].text
+  verdict: pass
+  quote: 全角と半角
+- check: KX-03
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-05
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-06
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-07
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-08
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-12
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-20
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-21
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-22
+  item: ch1-s2 body.data.items[2].sub[0]
+  verdict: pass
+  quote: 特に定めはないが、文書内で統一する
+- check: KX-03
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-05
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-06
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-07
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-08
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-12
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-20
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-21
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-22
+  item: ch1-s2 body.data.items[2].sub[1]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: KX-03
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-05
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-06
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-07
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-08
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-12
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-20
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-21
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-22
+  item: ch1-s2 body.data.items[3].text
+  verdict: pass
+  quote: 括弧の種類
+- check: KX-03
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-05
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-06
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-07
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-08
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-12
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-20
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-21
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-22
+  item: ch1-s2 body.data.items[3].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-03
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-05
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-06
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-07
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-08
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-12
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-20
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-21
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-22
+  item: ch1-s2 body.data.items[4].text
+  verdict: pass
+  quote: 括弧と句点の位置
+- check: KX-03
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-05
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-06
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-07
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-08
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-12
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-20
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-21
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
+- check: KX-22
+  item: ch1-s2 body.data.items[4].sub[0]
+  verdict: pass
+  quote: 原則の書き方を選ぶ
