@@ -77,6 +77,24 @@ wording:
   commit: 86d6633
   replace:
   - *id001
+- target: 02-claims.yaml
+  base: 0a94c0b
+  commit: f3ae909
+  replace:
+  - old: データや金額等の数値を示す場合の半角を全ての数字に広げた
+    new: データや金額などの数値を示す場合の半角を全ての数字に広げた
+  - old: 解説・広報では異なる表記を用いる場合もあるが
+    new: 解説・広報では別に認める書き方を用いる場合もあるが
+  - old: 一般の社会生活では別の書き方が広く使われている
+    new: 一般の社会生活では別に認める書き方が広く使われている
+- target: 02-answers.yaml
+  base: 0a94c0b
+  commit: f3ae909
+  replace:
+  - old: 別の書き方として認めている
+    new: 別に認める書き方としている
+  - old: 別の書き方も認めている
+    new: 別に認める書き方も置いている
 fixed:
 - record: checks/inspect-plan--all--1.yaml
   target: 01-plan.yaml
