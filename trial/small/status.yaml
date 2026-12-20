@@ -88,11 +88,12 @@ artifacts:
     - checks/check-storyline-machine--all--3.yaml
     - checks/inspect-storyline--all--1.yaml
   05-proof.yaml:
-    state: checked
-    commit: a117791
-    rounds: 1
+    state: draft
+    commit: 01117a8
+    rounds: 2
     checks:
-    - checks/check-proof-machine--all--1.yaml
+    - checks/check-proof-machine--all--2.yaml
+    - checks/inspect-proof--all--1.yaml
 slides: {}
 wording:
 - target: 01-plan.yaml
@@ -938,3 +939,31 @@ fixed:
   base: 9d8a255
   commit: 7a9ddf8
   note: 枚数と節は変えず、節が1つの章の最初のスライドに章の要点を支える別のことを持たせ、ch1〜ch4 の章の要点を書き分けた。ch1 の章の要点は1つの主張にし、全角と半角を原則から外した。ch3-s2 の根拠に F035、F036 を足し、ch5-s3 の「に限られる」を「がある」に弱めた。ch4 の章の要点は、文書内で混在させないために一つに決めた、と理由で答える。ch6-s1 は一覧があるため覚えなくてよい、とした。D013
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-12
+  item: ch4-s2
+  base: 5b36528
+  commit: 01117a8
+  note: ch4-s2 は3段を工夫の余地、文書内で混ざること、社内で一つに決めたことにし、「考え方」の求め(F006)を段から外して根拠として添えた。ch5-s2 と ch5-s4 は focus に関係しない添え書きを除いた。ch6-s1 に分類の軸を書いた。D016
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-14
+  item: ch5-s2
+  base: 5b36528
+  commit: 01117a8
+  note: ch4-s2 は3段を工夫の余地、文書内で混ざること、社内で一つに決めたことにし、「考え方」の求め(F006)を段から外して根拠として添えた。ch5-s2 と ch5-s4 は focus に関係しない添え書きを除いた。ch6-s1 に分類の軸を書いた。D016
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-14
+  item: ch5-s4
+  base: 5b36528
+  commit: 01117a8
+  note: ch4-s2 は3段を工夫の余地、文書内で混ざること、社内で一つに決めたことにし、「考え方」の求め(F006)を段から外して根拠として添えた。ch5-s2 と ch5-s4 は focus に関係しない添え書きを除いた。ch6-s1 に分類の軸を書いた。D016
+- record: checks/inspect-proof--all--1.yaml
+  target: 05-proof.yaml
+  check: K05-15
+  item: ch6-s1
+  base: 5b36528
+  commit: 01117a8
+  note: ch4-s2 は3段を工夫の余地、文書内で混ざること、社内で一つに決めたことにし、「考え方」の求め(F006)を段から外して根拠として添えた。ch5-s2 と ch5-s4 は focus に関係しない添え書きを除いた。ch6-s1 に分類の軸を書いた。D016
