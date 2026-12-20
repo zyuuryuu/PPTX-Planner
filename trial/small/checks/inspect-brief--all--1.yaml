@@ -1,0 +1,16 @@
+# K00-06 の判定者はユーザー。要約は work/answers/inspect-brief.yaml に書いた。この記録に判定の行は置かない。
+task: inspect-brief
+target: 00-brief.md
+commit: none   # 作業票により Git を使わない。写し views/00-brief.md の版
+round: 1
+model: claude-sonnet-5-5
+results:
+  - check: K00-03
+    verdict: pass
+    quote: "通知や報告を書くとき、数字と括弧の書き方で迷ったら、どの書き方を選べばよいか。"
+  - check: K00-04
+    verdict: pass
+    quote: "答えの形: どれを選ぶか。迷う場面ごとに「こちらを選ぶ」と答え、最後の一覧につなげる。"
+  - check: K00-05
+    verdict: pass
+    quote: "迷ったときは、最後に配る一覧を手元で見て決められるようにする。"
