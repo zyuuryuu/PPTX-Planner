@@ -99,6 +99,28 @@ artifacts:
       rows: 88
     approved_by: user
     approved_on: '2026-12-20'
+  06-patterns.yaml:
+    state: draft
+    commit: acbd1c3
+    rounds: 1
+    checks:
+    - checks/check-patterns-machine--all--1.yaml
+  style.yaml:
+    state: draft
+    commit: acbd1c3
+    rounds: 6
+    checks:
+    - checks/check-chapters-machine--all--3.yaml
+    - checks/check-claims-machine--all--6.yaml
+    - checks/check-patterns-machine--all--1.yaml
+    - checks/check-storyline-machine--all--4.yaml
+  terms.yaml:
+    state: draft
+    commit: acbd1c3
+    rounds: 6
+    checks:
+    - checks/check-claims-machine--all--6.yaml
+    - checks/check-patterns-machine--all--1.yaml
 slides: {}
 wording:
 - target: 01-plan.yaml
