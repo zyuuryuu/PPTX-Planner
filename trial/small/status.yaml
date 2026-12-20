@@ -36,26 +36,29 @@ artifacts:
     - checks/check-brief-machine--all--3.yaml
   01-sources.yaml:
     state: draft
-    commit: 49ff314
-    rounds: 2
+    commit: e7dd5e8
+    rounds: 3
     checks:
-    - checks/check-claims-machine--all--2.yaml
+    - checks/check-claims-machine--all--3.yaml
     - checks/check-sources-machine--all--2.yaml
     - checks/inspect-claims--all--1.yaml
     - checks/inspect-sources--all--1.yaml
   02-answers.yaml:
-    state: draft
-    commit: 49ff314
-    rounds: 2
+    state: checked
+    commit: e7dd5e8
+    rounds: 3
     checks:
-    - checks/check-claims-machine--all--2.yaml
+    - checks/check-claims-machine--all--3.yaml
     - checks/inspect-claims--all--1.yaml
+    carried_over:
+    - record: checks/inspect-claims--all--1.yaml
+      rows: 18
   02-claims.yaml:
     state: draft
-    commit: 49ff314
-    rounds: 2
+    commit: e7dd5e8
+    rounds: 3
     checks:
-    - checks/check-claims-machine--all--2.yaml
+    - checks/check-claims-machine--all--3.yaml
     - checks/compare-derived-answer--all--1.yaml
     - checks/compare-summary-reading--all--1.yaml
     - checks/inspect-claims--all--1.yaml
@@ -214,3 +217,115 @@ fixed:
   base: a91c1c5
   commit: 8e06757
   note: quote を出典の前後の条件・範囲・主体を含めて取り直し、statement と qualifiers を quote の範囲に合わせた
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-plan.yaml
+  check: K02-03
+  item: Q1.3.1
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-answers.yaml
+  check: K02-03
+  item: Q1.3.1
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-plan.yaml
+  check: K02-03
+  item: Q1.3.2
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-answers.yaml
+  check: K02-03
+  item: Q1.3.2
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-plan.yaml
+  check: K02-04
+  item: Q1.3.1
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-answers.yaml
+  check: K02-04
+  item: Q1.3.1
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-plan.yaml
+  check: K02-04
+  item: Q1.3.2
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-answers.yaml
+  check: K02-04
+  item: Q1.3.2
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-plan.yaml
+  check: K02-19
+  item: null
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-sources.yaml
+  check: K02-19
+  item: null
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-answers.yaml
+  check: K02-19
+  item: null
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-claims.yaml
+  check: K02-19
+  item: null
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-plan.yaml
+  check: K02-22
+  item: null
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-sources.yaml
+  check: K02-22
+  item: null
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-answers.yaml
+  check: K02-22
+  item: null
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-claims.yaml
+  check: K02-22
+  item: null
+  base: a02b834
+  commit: e7dd5e8
+  note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
