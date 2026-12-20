@@ -8,7 +8,7 @@
 
 ## 条件と覚え書き
 
-- 骨組みの作業票だけを読む
+- 骨組みの作業票(work/proof/skeleton-brief.yaml)だけを読み、骨組みを work/proof/skeleton.yaml に書く
 
 ## 入力
 

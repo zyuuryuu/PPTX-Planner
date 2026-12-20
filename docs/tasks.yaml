@@ -1109,7 +1109,7 @@ tasks:
   stage: 4
   name: ストーリーラインの骨組みと、章の前提と到達点と、テストの場面を書く
   notes:
-    - '骨組みの作業票だけを読む。題、要点、限定は書かない(章ごとの write-storyline-chapter が書く)'
+    - '骨組みの作業票(<資料のディレクトリ>/work/storyline/skeleton-brief.yaml)だけを読む。題、要点、限定は書かない(章ごとの write-storyline-chapter が書く)。骨組みは work/storyline/skeleton.yaml に書く'
   role: designer
   skill: deck-design-4
   inputs: ['「骨組みの作業票」']
@@ -1166,7 +1166,7 @@ tasks:
   stage: 4
   name: 章のスライドの題と要点を書く
   notes:
-    - '章ごとに起こす。章の作業票だけを読む。骨組みの並び、形、from、evidence は変えない'
+    - '章ごとに起こす。章の作業票(work/storyline/brief-<章のID>.yaml)だけを読み、work/storyline/<章のID>.yaml に書く。骨組みの並び、形、from、evidence は変えない'
   role: designer
   skill: deck-design-4
   inputs: ['「章のストーリーラインの作業票」']
@@ -1311,7 +1311,7 @@ tasks:
   stage: 5
   name: 主張の種類と表現の偏りを決める
   notes:
-    - '骨組みの作業票だけを読む'
+    - '骨組みの作業票(work/proof/skeleton-brief.yaml)だけを読み、骨組みを work/proof/skeleton.yaml に書く'
   role: designer
   skill: deck-design-5
   inputs: ['「立証の骨組みの作業票」']
@@ -1346,7 +1346,7 @@ tasks:
   stage: 5
   name: 章のスライドの立証の設計を書く
   notes:
-    - '章ごとに起こす。章の作業票だけを読む。主張の種類は骨組みのまま'
+    - '章ごとに起こす。章の作業票(work/proof/brief-<章のID>.yaml)だけを読み、work/proof/<章のID>.yaml に書く。主張の種類は骨組みのまま'
   role: designer
   skill: deck-design-5
   inputs: ['「章の立証の作業票」']

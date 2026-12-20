@@ -8,7 +8,7 @@
 
 ## 条件と覚え書き
 
-- 骨組みの作業票だけを読む。題、要点、限定は書かない(章ごとの write-storyline-chapter が書く)
+- 骨組みの作業票(<資料のディレクトリ>/work/storyline/skeleton-brief.yaml)だけを読む。題、要点、限定は書かない(章ごとの write-storyline-chapter が書く)。骨組みは work/storyline/skeleton.yaml に書く
 
 ## 入力
 

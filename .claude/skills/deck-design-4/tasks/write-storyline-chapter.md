@@ -8,7 +8,7 @@
 
 ## 条件と覚え書き
 
-- 章ごとに起こす。章の作業票だけを読む。骨組みの並び、形、from、evidence は変えない
+- 章ごとに起こす。章の作業票(work/storyline/brief-<章のID>.yaml)だけを読み、work/storyline/<章のID>.yaml に書く。骨組みの並び、形、from、evidence は変えない
 
 ## 入力
 
