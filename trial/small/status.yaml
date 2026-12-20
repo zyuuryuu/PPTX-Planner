@@ -313,6 +313,16 @@ wording:
     new: 文書内で表記が混ざらないようにする
   - old: 文書内で混在させない求め
     new: 文書内で書き方が混ざらないようにする求め
+- target: 01-sources.yaml
+  base: b530ddc
+  commit: e754db2
+  replace:
+  - old: 依頼者(勉強会の企画者)
+    new: 講師(勉強会の企画者)
+  - old: 依頼者自身
+    new: 講師自身
+  - old: 依頼者が見てきた範囲
+    new: 講師が見てきた範囲
 fixed:
 - record: checks/inspect-plan--all--1.yaml
   target: 01-plan.yaml
