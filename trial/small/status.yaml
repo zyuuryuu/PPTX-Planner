@@ -143,6 +143,24 @@ wording:
     new: "文書内で表記を混在させない\n  qualifiers:\n  - 一つの文書の中で\n"
   - old: 一つの文書の中で混在させない求め
     new: 文書内で混在させない求め
+- target: 03-chapters.yaml
+  base: 2f2d606
+  commit: c672185
+  replace:
+  - old: 文書内で表記を混在させないため、
+    new: 文書内で表記が混ざらないよう、
+  - old: 選び方のまとめと一覧
+    new: 覚えなくてよい細かい決まりと一覧
+  - old: 5項目の選び方をまとめる1枚と、
+    new: 細かい決まりは覚えなくてよいと示す1枚と、
+- target: 04-scenarios.yaml
+  base: 2f2d606
+  commit: c672185
+  replace:
+  - old: 文書内の混在を避けること
+    new: 文書内で書き方が混ざるのを避けること
+  - old: 文書内で書き方を混在させないために
+    new: 文書内で書き方が混ざらないように
 fixed:
 - record: checks/inspect-plan--all--1.yaml
   target: 01-plan.yaml
