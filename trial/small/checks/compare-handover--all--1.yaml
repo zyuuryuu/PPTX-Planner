@@ -1,0 +1,97 @@
+# checks/compare-handover--all--1.yaml
+# K07-01 の判定者はPM。この記録は食い違いと分からない点を挙げるだけで、合否の判定ではない。
+# verdict: fail は「食い違いか、入力から言い切れない点がある」の意味。どちらが正しいかは決めない。
+task: compare-handover
+target: work/answers/handover-check.yaml
+commit: 55902f3
+round: 1
+model: claude-sonnet-5-5
+results:
+  - check: K07-01
+    item: conclusion
+    verdict: fail
+    quote: "元(02-claims.yaml answer): 「5項目とも「公用文作成の考え方」の原則の書き方を選び、全角と半角は半角にそろえて書ける」"
+    reason: >-
+      PM の結論は「全角と半角では全ての数字を半角。ほかの4項目では原則の書き方」で、「5項目とも原則」と書く answer と字面が違う。
+      一方、03-chapters.yaml ch1 の point「全角と半角では全て半角、ほかの項目では原則の書き方である」とは合う(D013)。
+      成果物どうしで言い方が違い、PM の説明は ch1 の側に合う。PM の「選ぶ」と answer の「書ける」(到達目標の言い方)も違う。
+  - check: K07-01
+    item: structure.order-and-total
+    verdict: pass
+    quote: "order: conclusion: first / basis: structure。章は ch1 2枚、ch2 1枚、ch3 2枚、ch4 2枚、ch5 11枚、ch6 2枚"
+    reason: PM の6章の順と合計20枚は成果物と合う(D008、D011)。
+  - check: K07-01
+    item: ch1
+    verdict: pass
+    quote: "point: 迷ったときに社内で選ぶ書き方は、全角と半角では全て半角、ほかの項目では「公用文作成の考え方」の原則の書き方である"
+    reason: PM の ch1 の要点は一致する。
+  - check: K07-01
+    item: ch2
+    verdict: pass
+    quote: "point: 社員は、数字の種類・位取りと桁の区切り・全角と半角・括弧の種類・括弧と句点の位置の5項目で、書き方を選ぶことができる"
+    reason: 5項目の名前と順が一致する。
+  - check: K07-01
+    item: ch3
+    verdict: pass
+    quote: "point: 今の揺れには、文書内で書き方が混ざるものと、括弧と句点の位置のように書く人によって違うものがある"
+    reason: >-
+      要点は一致する。PM の「1枚目は頻度ごとの2行の表」は D020 による。03-chapters の slides_reason(架空の例を2枚)とは書き方が違うが、章の要点の食い違いではない。
+  - check: K07-01
+    item: ch4
+    verdict: pass
+    quote: "point: 文書内で書き方が混ざらないよう、社内の通知や報告では、迷ったときの書き方を社内で一つに決めた"
+    reason: 要点と、反論 C2 への答えを ch4 で置く点が一致する(D011)。
+  - check: K07-01
+    item: ch5 と ch5-1 から ch5-4
+    verdict: pass
+    quote: "ch5 point: どの項目にも原則の書き方か文書内の統一が定まり、別に認める書き方は一部の場面に限られる。節の枚数 3・1・3・1・3(D011)"
+    reason: 章と4節の要点、節ごとの枚数は一致する。ch5-3 の「全ての数字を半角」は社内の選択として別に書いてあり、C3 の答えと合う。
+  - check: K07-01
+    item: ch5-5
+    verdict: fail
+    quote: "03-chapters ch5-5 point: 括弧の中で文が終わるときは閉じ括弧の前に、部分的な注釈のときは閉じ括弧の後に句点を打つ"
+    reason: >-
+      PM は「文章全体の注釈なら開き括弧の前に打つ」と書く。章構成の節の要点にこの位置の記述はない(限定に「二つ以上の文、又は文章全体の注釈」があるだけ)。
+      入力(02-claims、03-chapters、decisions.md)から、この位置が成果物の内容かは言い切れない。
+  - check: K07-01
+    item: ch6
+    verdict: pass
+    quote: "point: 社員は、次に通知や報告を書くときから、迷ったら手元の一覧で書き方を選ぶ"
+    reason: 要点、2枚の役割(ch6-s1 は覚えなくてよい、ch6-s2 は一覧)、懸念2件の答えの置き場が一致する(D011、D013)。
+  - check: K07-01
+    item: company_choices
+    verdict: pass
+    quote: "C2 assumes: 社内の通知や報告は、広く一般に向けた解説や広報ではなく、原則と異なる表記を用いる場面に当たらない / C3 response: 社内の選択として示す"
+    reason: 前提と社内の選択の2つ、「記述がなく依頼者が決めた前提」という扱いは一致する(D004、D006)。
+  - check: K07-01
+    item: rejected_not_to_propose
+    verdict: pass
+    quote: "changes_wanted: []"
+    reason: >-
+      変えたい点はない。挙げた却下案は D004、D006、D008、D011、D013、D018、D020、D021 の記録と合い、再提案はない。
+      PM が開いていない D001 から D003、D005、D007、D009、D010、D012、D014 から D017、D019 の却下案は、この比べでは見ていない(PM が開いた判断の範囲で比べた)。
+  - check: K07-01
+    item: unclear.U1
+    verdict: fail
+    quote: "D018: ch5-s4 の見本は仕様だけで、画像がない / D021: ch5-s4 は未承認で、描画の実装が versus を描けるようになってから改めて見せる"
+    reason: 画像なしで versus の3枚を仕様のまま書き、受け入れてよいかを定める記述が、入力にない。分からない点として、設計セッションに示す。
+  - check: K07-01
+    item: unclear.U2
+    verdict: fail
+    quote: "D021: 承認の記録は書けなかった。語彙表と型の対応は、前からの不合格(K06-18、K06-03、K06-06)で draft のまま / D011: K04-07 は残す"
+    reason: PM の挙げた不合格が残ることは記録と合う。残したまま章の執筆を始めてよいかを定める記述が、入力にない。分からない点として、設計セッションに示す。
+  - check: K07-01
+    item: unclear.U3
+    verdict: fail
+    quote: "D021: 「社内の選択」の定義の置き場(K06-18)は決まっていない。工程7の前に、ch1-s1 で札の意味を示すかを決める必要がある"
+    reason: PM の読みは記録と合うが、決定は入力にない。札が社内文書を原則の側に置く選択に付くことが語彙表の定義に当てはまるかは、語彙表が入力にないため見ていない。設計セッションに示す。
+  - check: K07-01
+    item: unclear.U4
+    verdict: fail
+    quote: "D011: テストの場面のうち、途中から(配布しない資料のため)と過去の指摘は該当しないとした"
+    reason: 配る紙を別に作るか、最後の1枚を印刷するかを定める記述が、入力にない(「配る」を含む判断は D011 だけ)。分からない点として、設計セッションに示す。
+  - check: K07-01
+    item: unclear.U5
+    verdict: pass
+    quote: "D021: 依頼者は、8枚目を除いて見本を承認し、ch3-s1 の2行の表、ch1-s2 と ch6-s2 の箇条書き ... を承認した / D018(5): 承認済みの見せるものに「表」とあるが、箇条書きで描く"
+    reason: PM の理解(見本の形に従い、立証の設計の「表」は見本で読み替える)は、記録と合う。
