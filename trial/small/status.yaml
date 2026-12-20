@@ -37,40 +37,35 @@ artifacts:
     - checks/check-brief-machine--all--3.yaml
   01-sources.yaml:
     state: draft
-    commit: 7ead715
-    rounds: 5
+    commit: f8185ff
+    rounds: 6
     checks:
-    - checks/check-claims-machine--all--5.yaml
+    - checks/check-claims-machine--all--6.yaml
     - checks/check-sources-machine--all--2.yaml
     - checks/inspect-claims--all--1.yaml
     - checks/inspect-sources--all--1.yaml
   02-answers.yaml:
-    state: approved
-    commit: 7ead715
-    rounds: 5
+    state: draft
+    commit: f8185ff
+    rounds: 6
     checks:
-    - checks/check-claims-machine--all--5.yaml
+    - checks/check-claims-machine--all--6.yaml
     - checks/inspect-claims--all--1.yaml
-    carried_over:
-    - record: checks/inspect-claims--all--1.yaml
-      rows: 21
-    approved_by: user
-    approved_on: '2026-12-20'
   02-claims.yaml:
     state: draft
-    commit: 7ead715
-    rounds: 5
+    commit: f8185ff
+    rounds: 6
     checks:
-    - checks/check-claims-machine--all--5.yaml
+    - checks/check-claims-machine--all--6.yaml
     - checks/compare-derived-answer--all--1.yaml
     - checks/compare-summary-reading--all--1.yaml
     - checks/inspect-claims--all--1.yaml
   03-chapters.yaml:
     state: draft
-    commit: f790e30
-    rounds: 2
+    commit: f8185ff
+    rounds: 3
     checks:
-    - checks/check-chapters-machine--all--2.yaml
+    - checks/check-chapters-machine--all--3.yaml
     - checks/inspect-chapters--all--1.yaml
 slides: {}
 wording:
