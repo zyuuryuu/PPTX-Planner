@@ -19,3 +19,4 @@
 - 工程5(道具): proof_brief.py は、節が point_from: chapter のとき、point_from: section のスライドの section_point を null にする(章の要点に辿らない)。ch1-s2、ch3-s2、ch4-s2、ch6-s2 で章の呼び出しが要点なしで focus を書いた。
 - 工程5(道具・文書): 理由の項目名が骨組み reason / 05-proof relation_reason で食い違い、join がそのまま写す(integrate が移した)。KX-29 は fulfilled_by のスライドだけを見る。
 - 工程5 品質: 立証の検査 不合格4件(20枚、第6回は10枚で12件)、復元の比較 13組中9組一致(第6回 9組中1組)。
+- 工程5(道具・進行役): compare-restored-points の記録の commit に、取り込み前の版を渡した(進行役の誤り)ため record-fix が止まった。ビルドの「要点の文が2回」の診断が K05-16 の合わせ方とぶつかる。
