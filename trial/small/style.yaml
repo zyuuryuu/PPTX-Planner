@@ -91,3 +91,42 @@ accepted:
     reason: 要約だけを読んだ者が取った理由は C2 の前提にだけある。依頼者が、社内文書の扱いの違いを、こちらで選んだことと書いたうえで残すと決めた(A2-2 問2)
     by: user
     decision: D007
+# ---- 工程6 set-common-rules(D018)。テンプレートの実体がないため、描画の道具(tools/render.py)の枠を土台にした。
+# 要点の位置。型の定義の既定のまま。
+point_position:
+  default: below-title
+  statement: body
+  cause-chain: below-body
+  step-flow: below-body
+  plain-list: below-title
+  table: below-title
+  versus: below-title
+  before-after: below-title
+  tree: below-title
+# 資料に共通の規則(docs/stages/06-patterns.md の「資料に共通の規則」の表)
+common:
+  font_min:                        # 文字の大きさの下限(pt)。描画の道具の既定のまま
+    title: 24
+    point: 18
+    body: 18
+    figure_text: 16
+    note: 14
+    footnote: 14
+  colors:                          # 色の割り当て。複数の図に出る対象を先に割り当てた。ほかの対象は灰色で描く
+    社内の選択: '#B45309'           # ch1-s1、ch1-s2、ch4-s2、ch5-s7、ch6-s2 の「社内の選択」の札
+    原則の書き方: '#1D4ED8'         # ch1-s1、ch4-s1、ch5-s8 の原則の側(基本の括弧を含む)
+    解説・広報: '#047857'           # ch1-s1、ch4-s1、ch5-s8 の解説・広報の側
+  color_rule: 割り当てた色は、その対象だけに使う。選ばない書き方と選ぶ書き方は、色でなく左右の位置と見出しで分ける
+  emphasis: 注目させる点を、太い黒の線(5px)で囲み、文字を太字にする(描画の道具の強調)。1枚に1か所までとし、色を強調に使わない
+  arrows: 矢印は、因果(cause-chain)と順序(step-flow、before-after)にだけ使う。木の線は、上位と下位のつながりだけを示す。札(角の丸い小さな枠)は「社内の選択」にだけ使う
+  flow_direction: left-to-right    # 時間と因果は左から右に流す
+  fixed_positions:
+    title: 最上部に1行
+    legend: 色の割り当てを使う図の右上。札の色は札の文字で示し、凡例を置かない
+    unit: 値の直後
+    source: 脚注の行(最下部、線の下)
+    qualifiers_and_provenance: 脚注の行に、限定、出どころ、出典の順
+    notes: スライドに描かず、ノートに書く
+  max_hues_per_slide: 3            # 1枚で使う色相の上限。割り当ての3色まで
+  summary_form: 要約の文だけとする。読み手に求めること(迷ったら一覧で項目の行を引くこと)は、要約に載せない(第6章が述べる)
+  metadata: 付帯情報には資料の題だけを入れ、作成者、会社、件名、分類は空にする

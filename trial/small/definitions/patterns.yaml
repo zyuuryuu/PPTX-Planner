@@ -1,0 +1,83 @@
+# 資料の型の定義(docs/patterns.md の項目)。この資料で使う型だけを置く。
+# implies は docs/patterns.md の「付属する型の候補」の表のまま。expresses は表にないため、implies と同じにした(D018)。
+# 表せる関係を広げて照合を通すことはしない。収容量は tools/patterns-data.md の値を写す。
+- id: statement
+  relations: [statement]
+  base: none
+  expresses: [emphasized]
+  implies: [emphasized]
+  data: {text: 言い切る文, caveat: 但し書き}
+  point_position: body
+  capacity: {point_chars: 68, text_chars: 50, caveat_chars: 48}
+  overflow_to: null
+  renderers: {render.py: statement}
+- id: plain-list
+  relations: [list]
+  base: none
+  expresses: []
+  implies: []
+  data: {items: [項目]}
+  point_position: below-title
+  capacity: {items: 9, item_chars: 42}
+  overflow_to: table
+  renderers: {render.py: plain-list}
+- id: table
+  relations: [item-comparison]
+  base: none
+  expresses: [comparable]
+  implies: [comparable]
+  data: {columns: [列の名前], rows: [[セル]]}
+  point_position: below-title
+  capacity: {rows: 8, columns: 6}
+  overflow_to: null
+  renderers: {render.py: table}
+- id: cause-chain
+  relations: [causality]
+  base: none
+  expresses: [causal, ordered]
+  implies: [causal, ordered]
+  data: {chain: [原因から結果への順の項目]}
+  point_position: below-body
+  capacity: {chain: 4, item_chars: 60}
+  overflow_to: null
+  renderers: {render.py: cause-chain}
+- id: versus
+  relations: [contrast-options]
+  base: none
+  expresses: [opposed, comparable]
+  implies: [opposed, comparable]
+  data: {left: {label: 選ばない書き方, items: [項目]}, right: {label: 選ぶ書き方, items: [項目]}}
+  point_position: below-title
+  capacity: {items: null, item_chars: null}
+  overflow_to: null
+  renderers: {}          # 描画の実装に型がない(D018)
+- id: before-after
+  relations: [contrast-before-after]
+  base: none
+  expresses: [opposed, ordered]
+  implies: [opposed, ordered]
+  data: {before: {label: 前の名前, text: 文}, after: {label: 後の名前, text: 文}}
+  point_position: below-title
+  capacity: {label_chars: 40, text_chars: 98}
+  overflow_to: null
+  renderers: {render.py: before-after}
+- id: tree
+  relations: [structure]
+  base: none
+  expresses: [hierarchical]
+  implies: [hierarchical]
+  data: {root: 根の名前, children: [子]}
+  point_position: below-title
+  capacity: {leaves: 6, name_chars: 20, levels: 3}
+  overflow_to: null
+  renderers: {render.py: tree}
+- id: step-flow
+  relations: [process]
+  base: none
+  expresses: [ordered]
+  implies: [ordered]
+  data: {steps: [{name: 段の名前, description: 説明}]}
+  point_position: below-body
+  capacity: {steps: 5, name_chars: 16, description_chars: 80}
+  overflow_to: null
+  renderers: {render.py: step-flow}

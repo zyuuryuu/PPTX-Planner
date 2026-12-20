@@ -1,0 +1,34 @@
+# 表現の対応表(工程6 map-patterns)。判断の理由は decisions.md の D018。
+# 量の区分は、全ての組で size: any とした。立証の設計で、項目の数が各型の収容量を超えるスライドがないため。
+- relation: statement          # 言い切り(ch5-s1、ch5-s5、ch5-s11)
+  size: any
+  base: none
+  pattern: statement
+- relation: list               # 並列の列挙(ch1-s2、ch2-s1、ch5-s2、ch5-s3、ch6-s2)
+  size: any
+  base: none
+  pattern: plain-list
+- relation: item-comparison    # 項目の比較(ch3-s1)。頻度が段階の語で、数値がないため棒グラフにしない
+  size: any
+  base: none
+  pattern: table
+- relation: causality          # 因果(ch4-s2、ch6-s1)
+  size: any
+  base: none
+  pattern: cause-chain
+- relation: contrast-options   # 2案の対比(ch5-s4、ch5-s6、ch5-s9)。描画の実装に型がない。要望として D018 に記録
+  size: any
+  base: none
+  pattern: versus
+- relation: contrast-before-after   # 前後の対比(ch5-s7)
+  size: any
+  base: none
+  pattern: before-after
+- relation: structure          # 構造(ch1-s1、ch3-s2、ch4-s1、ch5-s8)
+  size: any
+  base: none
+  pattern: tree
+- relation: branching-flow     # 分岐のある流れ(ch5-s10)。仕組みの定義がなくフローチャートを描けないため、段階の流れで描く
+  size: any
+  base: none
+  pattern: step-flow
