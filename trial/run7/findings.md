@@ -16,3 +16,4 @@
 - 工程4(手順): 骨組みのスキルに、節の要点を載せるスライドの表と provenance の値が写されておらず、骨組みが docs/ を読んだ。骨組みの書式に point_from の引く先の項目がない。
 - 工程4: 骨組み1回+章6回+直し1回。直しの後の残りは K04-07(演習なし)と K04-16(語彙表の語の中の数字「5項目」の誤検出、道具)。
 - 工程4(道具): point_from のスライドの K04-08 は要点の本体が 03-chapters にあり record-fix が直しを見つけられない。
+- 工程5(道具): proof_brief.py は、節が point_from: chapter のとき、point_from: section のスライドの section_point を null にする(章の要点に辿らない)。ch1-s2、ch3-s2、ch4-s2、ch6-s2 で章の呼び出しが要点なしで focus を書いた。
