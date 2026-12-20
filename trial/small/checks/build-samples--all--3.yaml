@@ -1,0 +1,71 @@
+# checks/build-samples--all--3.yaml
+task: build-samples
+target: 06-samples/
+commit: 5ef7146
+round: 3
+results:
+- check: K06-11
+  item: ch5-s7
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch4-s2
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch6-s2
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch5-s5
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch5-s10
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch3-s1
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch5-s8
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch5-s4
+  verdict: fail
+  quote: '描画上の診断 1件: unrendered: 型 versus の描画がない(描ける型: annotated-image-s…'
+  reason: 見本の描画上の診断がある
+- check: K06-15
+  item: ch5-s7
+  verdict: pass
+  quote: '型: before-after、決めた位置: below-title、描いた位置: below-title'
+- check: K06-15
+  item: ch4-s2
+  verdict: pass
+  quote: '型: cause-chain、決めた位置: below-body、描いた位置: below-body'
+- check: K06-15
+  item: ch6-s2
+  verdict: pass
+  quote: '型: plain-list、決めた位置: below-title、描いた位置: below-title'
+- check: K06-15
+  item: ch5-s5
+  verdict: pass
+  quote: '型: statement、決めた位置: body、描いた位置: body'
+- check: K06-15
+  item: ch5-s10
+  verdict: pass
+  quote: '型: step-flow、決めた位置: below-body、描いた位置: below-body'
+- check: K06-15
+  item: ch3-s1
+  verdict: pass
+  quote: '型: table、決めた位置: below-title、描いた位置: below-title'
+- check: K06-15
+  item: ch5-s8
+  verdict: pass
+  quote: '型: tree、決めた位置: below-title、描いた位置: below-title'
+- check: K06-15
+  item: ch5-s4
+  verdict: pass
+  quote: '型: versus、決めた位置: below-title、描いた位置: below-title'
