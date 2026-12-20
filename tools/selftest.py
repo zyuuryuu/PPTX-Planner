@@ -931,6 +931,27 @@ def test_chapter_brief(t):
     t.expect(code != 0 and "ch9" in (out + err), "chapter_brief.py は、章構成にない章を拒む", (out + err)[-200:])
 
 
+def test_storyline_brief(t):
+    """工程4の作業票: 骨組み用は限定の中身を持たず、章用はその章の骨組みと答えと事実だけを持つ。"""
+    code, out, err = tool("storyline_brief.py", MINI, "--skeleton")
+    doc = yaml.safe_load(out) if code == 0 else {}
+    chs = doc.get("chapters") or []
+    t.expect(code == 0 and chs and all("qualifiers" not in c and "qualifiers_count" in c for c in chs)
+             and all("qualifiers" not in a for a in doc.get("answers") or []),
+             "storyline_brief.py --skeleton は、章と答えの限定を件数だけにする", (out + err)[-300:])
+    story = yaml.safe_load((MINI / "04-storyline.yaml").read_text(encoding="utf-8"))
+    sk = Path(tempfile.mkdtemp(prefix="selftest-sb-")) / "skeleton.yaml"
+    sk.write_text(yaml.safe_dump({"rules": ["決まり"], "slides": story}, allow_unicode=True), encoding="utf-8")
+    code, out, err = tool("storyline_brief.py", MINI, "--chapter", "ch1", "--from-skeleton", sk)
+    doc = yaml.safe_load(out) if code == 0 else {}
+    mine = [s.get("id") for s in (doc.get("skeleton") or {}).get("slides") or []]
+    t.expect(code == 0 and mine == [s["id"] for s in story if s.get("chapter") == "ch1"]
+             and doc["skeleton"]["rules"] == ["決まり"] and all(o.get("chapter") != "ch1" for o in doc["skeleton"]["other_chapters"]),
+             "storyline_brief.py --chapter は、その章の骨組みのスライドと全体の決まりを渡し、ほかの章は題と問いだけにする", (out + err)[-300:])
+    code, out, err = tool("storyline_brief.py", MINI, "--chapter", "ch1")
+    t.expect(code != 0, "storyline_brief.py --chapter は、骨組みのファイルがなければ拒む", (out + err)[-200:])
+
+
 def test_role_model(t):
     """役ごとのモデルが、検査の作業票に出る。"""
     code, out, err = tool("work_order.py", "inspect-chapter", "--chapter", "ch1")
@@ -1013,6 +1034,7 @@ def main(argv=None):
     test_brief(t)
     test_ruling_packet(t)
     test_chapter_brief(t)
+    test_storyline_brief(t)
     test_role_model(t)
     test_chapter_render_diag(t)
     test_work_order(t)
