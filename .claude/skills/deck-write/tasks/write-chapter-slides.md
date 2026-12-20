@@ -8,7 +8,7 @@
 
 ## 条件と覚え書き
 
-- 章の作業票のファイル名は未決定である
+- 章の作業票は work/chapter-brief/<章のID>.yaml(tools/chapter_brief.py が作る)。上流の成果物は開かない
 
 ## 入力
 
