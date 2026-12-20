@@ -31,3 +31,6 @@
 - 工程7(1巡目の結果): 上流の直しは設計1回でまとめた(record-fix は inspect-chapter の対象「ch1」を成果物と見ず使えない)。依頼者は「講師が見てきた範囲」を条件に承認。執筆の直し後、PM は ch2 だけ条件付きで受け入れ、ch1・ch3・ch4・ch5・ch6 を戻した(はみ出し ch1-s2 130px・ch6-s2 103px、ch3-s2 の強調を外す裁定と K07-07 の衝突、脚注の限定に依頼者の言い方が入らない、versus の描画なし)。
 - 工程7(道具): record-approval は checked の章にしか書けず、範囲外の K07-10(--base なし)で全章が checked にならない。status.py record_check が引用符のない commit で TypeError。render.py が章のまとめの脚注に not_copied の限定を並べる。K07-29 は point_from をたどらない。K07-45 は verbatim の例を略語の定義と数える。cause-chain の矢印の言葉が1つしか持てない。build/ を章ごとの並行ビルドで取り合う(.jobs.json、diagnostics.json)。
 - 工程7(進行役の判断): versus の描画の実装は試行の中で行わず、ch5 の versus 3枚は工程8の条件に持ち越す。
+- 工程8: 要約のスライドがなく(prepare-summary を進行役が起こさなかった。第6回と同じ流れ)、summary-only の場面は章のまとめで代わりに読んだ。札「案」の説明が「案」のまま(render.py の PROVENANCE)。run-scenarios の記録2件が YAML として読めず、進行役が引用符を足した。
+- 工程8(進行役の見落とし): 依頼者が A7-upstream-2 で求めた「金額等」と「金額など」の統一を、ch1・ch6 の執筆にしか伝えず、ch5 に残った。依頼者役が最終の条件に挙げた。
+- 工程9: 依頼者役の条件付き承認、条件6件(summary.md 5章)。
