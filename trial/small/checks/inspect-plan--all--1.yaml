@@ -1,0 +1,27 @@
+# checks/inspect-plan--all--1.yaml
+task: inspect-plan
+target: 01-plan.yaml
+commit: 3cf0113
+round: 1
+model: claude-sonnet-5-5
+results:
+  - check: K01-03
+    item: Q1
+    verdict: fail
+    quote: "axis: 習得に要るもの(できるようになること、前提の知識、選び方の決まり、誤りやすい点)"
+    reason: "子は Q1.1(迷う場面の一覧)、Q1.2(前提の考え方)、Q1.3(決まり)、Q1.4(基準と違う書き方になりやすい点)の4つで、軸の4項目に当たる。ただし Q1.1「どの場面で迷うか」は、軸の「できるようになること」(到達する力)と種類が合わない。また Q1.1 と Q1.4 は、どちらも依頼者への聞き取りで、迷う場面と誤りやすい点を同じ事柄の両面として拾うおそれがあり、1つの項目が2つのグループに入らないと言い切れない"
+  - check: K01-03
+    item: Q1.3
+    verdict: pass
+    quote: "axis: 決まりの対象(数字、括弧)"
+  - check: K01-03
+    item: Q1.3.1
+    verdict: pass
+    quote: "axis: 数字を書くときに選ぶもの(数字の種類、大きな数の表し方、文字の幅)"
+  - check: K01-03
+    item: Q1.3.2
+    verdict: pass
+    quote: "axis: 括弧を書くときに選ぶもの(括弧の種類、括弧と句点の位置)"
+  - check: K01-04
+    verdict: pass
+    quote: "Q1.3.1.1 算用数字と漢数字は、それぞれどの場合に使うと定めているか。複数の書き方を認めている場合はどれか(ほか、Q1.3.1.2、Q1.3.1.3、Q1.3.2.1、Q1.3.2.2 が同じ形で選び方を問い、Q1.1 が迷う場面、Q1.4 が誤りやすい点を問う)"
