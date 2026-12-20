@@ -22,11 +22,12 @@ artifacts:
     approved_on: '2026-12-20'
   01-plan.yaml:
     state: draft
-    commit: a91c1c5
+    commit: a02b834
     rounds: 4
     checks:
     - checks/check-plan-machine--all--4.yaml
     - checks/check-sources-machine--all--2.yaml
+    - checks/inspect-claims--all--1.yaml
     - checks/inspect-plan--all--1.yaml
   promises.yaml:
     state: draft
@@ -52,7 +53,7 @@ artifacts:
     - checks/inspect-claims--all--1.yaml
     carried_over:
     - record: checks/inspect-claims--all--1.yaml
-      rows: 18
+      rows: 21
   02-claims.yaml:
     state: draft
     commit: e7dd5e8
@@ -329,3 +330,115 @@ fixed:
   base: a02b834
   commit: e7dd5e8
   note: Q1.3.1 は全角と半角の文にデータや金額等の数値の半角を足し、Q1.3.2 は「限って」を除いて『』と片括弧を「使うことも認め」に改めた。反論を C2 と C3 の objections に書いた。要約の理由の文を前提とわかる「とみなし」に改め、半角を全ての数字に広げた選択であることを書き、限定を summary_qualifiers に写した
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-claims.yaml
+  check: K02-08
+  item: C2
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-claims.yaml
+  check: K02-08
+  item: C3
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-plan.yaml
+  check: K02-09
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-sources.yaml
+  check: K02-09
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-answers.yaml
+  check: K02-09
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-claims.yaml
+  check: K02-09
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-claims.yaml
+  check: K02-11
+  item: C2
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-claims.yaml
+  check: K02-11
+  item: C3
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-plan.yaml
+  check: K02-15
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-sources.yaml
+  check: K02-15
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-answers.yaml
+  check: K02-15
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-claims.yaml
+  check: K02-15
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-plan.yaml
+  check: K02-16
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 01-sources.yaml
+  check: K02-16
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-answers.yaml
+  check: K02-16
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
+- record: checks/inspect-claims--all--1.yaml
+  target: 02-claims.yaml
+  check: K02-16
+  item: null
+  base: a02b834
+  commit: 83f2362
+  note: 合格の行。C2 と C3 に反論と答え(objections)を足したため、行の指す部分が変わった。主張の文、問い、根拠、限定は変えていない
