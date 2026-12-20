@@ -1,0 +1,938 @@
+# checks/check-patterns-machine--all--2.yaml
+task: check-patterns-machine
+target:
+- 06-patterns.yaml
+- promises.yaml
+- style.yaml
+- terms.yaml
+commit: 1ed7272
+round: 2
+results:
+- check: K06-01
+  item: ch1-s1
+  verdict: pass
+  quote: 'relation: structure、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch1-s1
+  verdict: fail
+  quote: 'pattern: tree、implies: [''hierarchical'']、holds: [''contained'', ''distinct-kinds'']'
+  reason: '型の implies が holds に含まれない: hierarchical'
+- check: K06-01
+  item: ch1-s2
+  verdict: pass
+  quote: 'relation: list、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch1-s2
+  verdict: pass
+  quote: 'pattern: plain-list、implies: []、holds: []'
+- check: K06-01
+  item: ch2-s1
+  verdict: pass
+  quote: 'relation: list、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch2-s1
+  verdict: pass
+  quote: 'pattern: plain-list、implies: []、holds: []'
+- check: K06-01
+  item: ch3-s1
+  verdict: pass
+  quote: 'relation: item-comparison、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch3-s1
+  verdict: pass
+  quote: 'pattern: table、implies: [''comparable'']、holds: [''comparable'', ''emphasized'']'
+- check: K06-01
+  item: ch3-s2
+  verdict: pass
+  quote: 'relation: structure、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch3-s2
+  verdict: fail
+  quote: 'pattern: tree、implies: [''hierarchical'']、holds: [''distinct-kinds'', ''grouped'']'
+  reason: '型の implies が holds に含まれない: hierarchical'
+- check: K06-01
+  item: ch4-s1
+  verdict: pass
+  quote: 'relation: structure、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch4-s1
+  verdict: fail
+  quote: 'pattern: tree、implies: [''hierarchical'']、holds: [''main-and-sub'', ''distinct-kinds'']'
+  reason: '型の implies が holds に含まれない: hierarchical'
+- check: K06-01
+  item: ch4-s2
+  verdict: pass
+  quote: 'relation: causality、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch4-s2
+  verdict: pass
+  quote: 'pattern: cause-chain、implies: [''causal'', ''ordered'']、holds: [''causal'', ''ordered'']'
+- check: K06-01
+  item: ch5-s1
+  verdict: pass
+  quote: 'relation: statement、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s1
+  verdict: pass
+  quote: 'pattern: statement、implies: []、holds: []'
+- check: K06-01
+  item: ch5-s2
+  verdict: pass
+  quote: 'relation: list、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s2
+  verdict: pass
+  quote: 'pattern: plain-list、implies: []、holds: []'
+- check: K06-01
+  item: ch5-s3
+  verdict: pass
+  quote: 'relation: list、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s3
+  verdict: pass
+  quote: 'pattern: plain-list、implies: []、holds: []'
+- check: K06-01
+  item: ch5-s4
+  verdict: pass
+  quote: 'relation: contrast-options、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s4
+  verdict: pass
+  quote: 'pattern: versus、implies: [''opposed'', ''comparable'']、holds: [''opposed'', ''comparable'']'
+- check: K06-01
+  item: ch5-s5
+  verdict: pass
+  quote: 'relation: statement、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s5
+  verdict: pass
+  quote: 'pattern: statement、implies: []、holds: []'
+- check: K06-01
+  item: ch5-s6
+  verdict: pass
+  quote: 'relation: contrast-options、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s6
+  verdict: pass
+  quote: 'pattern: versus、implies: [''opposed'', ''comparable'']、holds: [''opposed'', ''comparable'']'
+- check: K06-01
+  item: ch5-s7
+  verdict: pass
+  quote: 'relation: contrast-before-after、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s7
+  verdict: fail
+  quote: 'pattern: before-after、implies: [''opposed'', ''ordered'']、holds: [''contained'', ''opposed'']'
+  reason: '型の implies が holds に含まれない: ordered'
+- check: K06-01
+  item: ch5-s8
+  verdict: pass
+  quote: 'relation: structure、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s8
+  verdict: fail
+  quote: 'pattern: tree、implies: [''hierarchical'']、holds: [''main-and-sub'', ''grouped'', ''distinct-kinds'']'
+  reason: '型の implies が holds に含まれない: hierarchical'
+- check: K06-01
+  item: ch5-s9
+  verdict: pass
+  quote: 'relation: contrast-options、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s9
+  verdict: pass
+  quote: 'pattern: versus、implies: [''opposed'', ''comparable'']、holds: [''opposed'', ''comparable'']'
+- check: K06-01
+  item: ch5-s10
+  verdict: pass
+  quote: 'relation: branching-flow、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s10
+  verdict: pass
+  quote: 'pattern: step-flow、implies: [''ordered'']、holds: [''ordered'', ''distinct-kinds'']'
+- check: K06-01
+  item: ch5-s11
+  verdict: pass
+  quote: 'relation: statement、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch5-s11
+  verdict: pass
+  quote: 'pattern: statement、implies: []、holds: []'
+- check: K06-01
+  item: ch6-s1
+  verdict: pass
+  quote: 'relation: causality、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch6-s1
+  verdict: fail
+  quote: 'pattern: cause-chain、implies: [''causal'', ''ordered'']、holds: [''causal'', ''grouped'']'
+  reason: '型の implies が holds に含まれない: ordered'
+- check: K06-01
+  item: ch6-s2
+  verdict: pass
+  quote: 'relation: list、base: none、対応表の size: [''any'']'
+- check: K06-03
+  item: ch6-s2
+  verdict: pass
+  quote: 'pattern: plain-list、implies: []、holds: []'
+- check: K06-04
+  verdict: pass
+  quote: 対象がない
+- check: K06-02
+  item: statement
+  verdict: pass
+  quote: 'base: none、relation: [''statement'']'
+- check: K06-02
+  item: plain-list
+  verdict: pass
+  quote: 'base: none、relation: [''list'']'
+- check: K06-02
+  item: table
+  verdict: pass
+  quote: 'base: none、relation: [''item-comparison'']'
+- check: K06-02
+  item: cause-chain
+  verdict: pass
+  quote: 'base: none、relation: [''causality'']'
+- check: K06-02
+  item: versus
+  verdict: pass
+  quote: 'base: none、relation: [''contrast-options'']'
+- check: K06-02
+  item: before-after
+  verdict: pass
+  quote: 'base: none、relation: [''contrast-before-after'']'
+- check: K06-02
+  item: tree
+  verdict: pass
+  quote: 'base: none、relation: [''structure'']'
+- check: K06-02
+  item: step-flow
+  verdict: pass
+  quote: 'base: none、relation: [''branching-flow'']'
+- check: K06-07
+  item: before-after
+  verdict: pass
+  quote: 'point_position: below-title'
+- check: K06-10
+  item: before-after
+  verdict: pass
+  quote: '見本のある型: [''before-after'', ''cause-chain'', ''plain-list'', ''statement'', ''step-flow'', ''table'', ''tree'', ''versus'']'
+- check: K06-07
+  item: cause-chain
+  verdict: pass
+  quote: 'point_position: below-body'
+- check: K06-10
+  item: cause-chain
+  verdict: pass
+  quote: '見本のある型: [''before-after'', ''cause-chain'', ''plain-list'', ''statement'', ''step-flow'', ''table'', ''tree'', ''versus'']'
+- check: K06-07
+  item: plain-list
+  verdict: pass
+  quote: 'point_position: below-title'
+- check: K06-10
+  item: plain-list
+  verdict: pass
+  quote: '見本のある型: [''before-after'', ''cause-chain'', ''plain-list'', ''statement'', ''step-flow'', ''table'', ''tree'', ''versus'']'
+- check: K06-07
+  item: statement
+  verdict: pass
+  quote: 'point_position: body'
+- check: K06-10
+  item: statement
+  verdict: pass
+  quote: '見本のある型: [''before-after'', ''cause-chain'', ''plain-list'', ''statement'', ''step-flow'', ''table'', ''tree'', ''versus'']'
+- check: K06-07
+  item: step-flow
+  verdict: pass
+  quote: 'point_position: below-body'
+- check: K06-10
+  item: step-flow
+  verdict: pass
+  quote: '見本のある型: [''before-after'', ''cause-chain'', ''plain-list'', ''statement'', ''step-flow'', ''table'', ''tree'', ''versus'']'
+- check: K06-07
+  item: table
+  verdict: pass
+  quote: 'point_position: below-title'
+- check: K06-10
+  item: table
+  verdict: pass
+  quote: '見本のある型: [''before-after'', ''cause-chain'', ''plain-list'', ''statement'', ''step-flow'', ''table'', ''tree'', ''versus'']'
+- check: K06-07
+  item: tree
+  verdict: pass
+  quote: 'point_position: below-title'
+- check: K06-10
+  item: tree
+  verdict: pass
+  quote: '見本のある型: [''before-after'', ''cause-chain'', ''plain-list'', ''statement'', ''step-flow'', ''table'', ''tree'', ''versus'']'
+- check: K06-07
+  item: versus
+  verdict: pass
+  quote: 'point_position: below-title'
+- check: K06-10
+  item: versus
+  verdict: pass
+  quote: '見本のある型: [''before-after'', ''cause-chain'', ''plain-list'', ''statement'', ''step-flow'', ''table'', ''tree'', ''versus'']'
+- check: K06-18
+  item: T-guide
+  verdict: pass
+  quote: '公用文作成の考え方: defined_in: None、no_definition: ブリーフの「読み手が既に知っていること」にある(先月の研修で扱った)'
+- check: K06-18
+  item: T-employee
+  verdict: pass
+  quote: '社員: defined_in: None、no_definition: ブリーフの「主な読み手」で呼び方を決めた。読み手自身を指す'
+- check: K06-18
+  item: T-presenter
+  verdict: pass
+  quote: '担当者: defined_in: None、no_definition: 読み手が前回から知っている人である'
+- check: K06-18
+  item: T-study-session
+  verdict: pass
+  quote: '勉強会: defined_in: None、no_definition: 読み手が今参加している回である'
+- check: K06-18
+  item: T-training
+  verdict: pass
+  quote: '研修: defined_in: None、no_definition: 読み手が受けた回である'
+- check: K06-18
+  item: T-goal
+  verdict: fail
+  quote: '到達目標: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-notice-report
+  verdict: pass
+  quote: '通知や報告: defined_in: None、no_definition: 読み手が日常書いている文書である'
+- check: K06-18
+  item: T-kaisetsu-kouhou
+  verdict: fail
+  quote: '解説・広報: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-number
+  verdict: pass
+  quote: '数字: defined_in: None、no_definition: 読み手が日常で使う語である'
+- check: K06-18
+  item: T-arabic
+  verdict: fail
+  quote: '算用数字: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-kanji-numeral
+  verdict: fail
+  quote: '漢数字: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-fullwidth
+  verdict: fail
+  quote: '全角: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-halfwidth
+  verdict: fail
+  quote: '半角: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-bracket
+  verdict: pass
+  quote: '括弧: defined_in: None、no_definition: 読み手が日常で使う語である'
+- check: K06-18
+  item: T-period
+  verdict: pass
+  quote: '句点: defined_in: None、no_definition: 読み手が日常で使う語である'
+- check: K06-18
+  item: T-five-items
+  verdict: fail
+  quote: '5項目: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-item-numeral-kind
+  verdict: fail
+  quote: '数字の種類: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-item-grouping
+  verdict: fail
+  quote: '位取りと桁の区切り: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-item-width
+  verdict: fail
+  quote: '全角と半角: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-item-bracket-kind
+  verdict: fail
+  quote: '括弧の種類: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-item-period-position
+  verdict: fail
+  quote: '括弧と句点の位置: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-principle
+  verdict: fail
+  quote: '原則の書き方: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-alternative
+  verdict: fail
+  quote: '別に認める書き方: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-list
+  verdict: fail
+  quote: '一覧: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-approx
+  verdict: fail
+  quote: '概数: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-in-document
+  verdict: fail
+  quote: '文書内: defined_in: None、no_definition: None'
+  reason: defined_in も、定義が要らない理由(no_definition)もない
+- check: K06-18
+  item: T-close-bracket
+  verdict: pass
+  quote: '閉じ括弧: defined_in: None、no_definition: 読み手が日常で使う語である'
+- check: K06-18
+  item: T-open-bracket
+  verdict: pass
+  quote: '開き括弧: defined_in: None、no_definition: 読み手が日常で使う語である'
+- check: K06-21
+  item: T-guide
+  verdict: pass
+  quote: '公用文作成の考え方: 文化審議会が令和4年に建議した、公用文の書き方の考え方と決まりをまとめた文書'
+- check: K06-21
+  item: T-employee
+  verdict: fail
+  quote: '社員: 先月の研修を受け、通知や報告を書く、入社2〜5年目の受講者'
+  reason: '定義が循環している: T-employee → T-notice-report → T-employee'
+- check: K06-21
+  item: T-presenter
+  verdict: pass
+  quote: '担当者: 先月の研修を行い、今回の勉強会で説明する人'
+- check: K06-21
+  item: T-study-session
+  verdict: pass
+  quote: '勉強会: 今回の、昼に30分で行う、数字と括弧の書き方を扱う回'
+- check: K06-21
+  item: T-training
+  verdict: pass
+  quote: '研修: 先月行った、「公用文作成の考え方」の全体像と考え方を扱った回'
+- check: K06-21
+  item: T-goal
+  verdict: pass
+  quote: '到達目標: 勉強会の後に、社員が自分でできるようになること'
+- check: K06-21
+  item: T-notice-report
+  verdict: pass
+  quote: '通知や報告: 社員が社内向けに書く文書'
+- check: K06-21
+  item: T-kaisetsu-kouhou
+  verdict: pass
+  quote: '解説・広報: 広く一般の人に向けて、事柄を説明したり知らせたりする文書'
+- check: K06-21
+  item: T-number
+  verdict: pass
+  quote: '数字: 数を表す文字。算用数字と漢数字がある'
+- check: K06-21
+  item: T-arabic
+  verdict: fail
+  quote: '算用数字: 「1、2、3」のように書く数字'
+  reason: '定義が循環している: T-arabic → T-number → T-arabic'
+- check: K06-21
+  item: T-kanji-numeral
+  verdict: fail
+  quote: '漢数字: 「一、二、三」のように漢字で書く数字'
+  reason: '定義が循環している: T-kanji-numeral → T-number → T-kanji-numeral'
+- check: K06-21
+  item: T-fullwidth
+  verdict: pass
+  quote: '全角: 漢字や仮名と同じ幅で表示する文字の形'
+- check: K06-21
+  item: T-halfwidth
+  verdict: pass
+  quote: '半角: 全角の半分の幅で表示する文字の形'
+- check: K06-21
+  item: T-bracket
+  verdict: pass
+  quote: '括弧: 語句や文を囲んで、引用、注記、強調を示す記号。（）「」『』【】など'
+- check: K06-21
+  item: T-period
+  verdict: pass
+  quote: '句点: 文の終わりに打つ「。」'
+- check: K06-21
+  item: T-five-items
+  verdict: pass
+  quote: '5項目: 社員が勉強会の後に自分で選べるようにする、数字の種類、位取りと桁の区切り、全角と半角、括弧の種類、括弧と句点の位置の五つ'
+- check: K06-21
+  item: T-item-numeral-kind
+  verdict: pass
+  quote: '数字の種類: 算用数字と漢数字のどちらで書くかという選択'
+- check: K06-21
+  item: T-item-grouping
+  verdict: pass
+  quote: '位取りと桁の区切り: 大きな数を、兆・億・万の漢字とコンマを使ってどう書くかという選択'
+- check: K06-21
+  item: T-item-width
+  verdict: fail
+  quote: '全角と半角: 数字を全角と半角のどちらの幅の文字で書くかという選択'
+  reason: 定義が、自分の語を使っている
+- check: K06-21
+  item: T-item-bracket-kind
+  verdict: pass
+  quote: '括弧の種類: どの用途に、どの括弧を使うかという選択'
+- check: K06-21
+  item: T-item-period-position
+  verdict: pass
+  quote: '括弧と句点の位置: 文の終わりに括弧があるとき、句点を閉じ括弧の前と後のどちらに打つかという選択'
+- check: K06-21
+  item: T-principle
+  verdict: pass
+  quote: '原則の書き方: 「公用文作成の考え方」が、項目ごとに、まず従うものとして示す書き方'
+- check: K06-21
+  item: T-alternative
+  verdict: pass
+  quote: '別に認める書き方: 「公用文作成の考え方」が、原則の書き方のほかに、解説・広報や引用などの場面を限って認める書き方'
+- check: K06-21
+  item: T-list
+  verdict: pass
+  quote: '一覧: 迷ったときに社員が手元で見る、5項目の選び方をまとめた資料の最後の1枚'
+- check: K06-21
+  item: T-approx
+  verdict: pass
+  quote: '概数: 「数十人」「数百万円」のように、おおよその数を示す数'
+- check: K06-21
+  item: T-in-document
+  verdict: pass
+  quote: '文書内: 一つの文書の範囲の中。「公用文作成の考え方」が、書き方の統一を求める範囲として使う言葉'
+- check: K06-21
+  item: T-close-bracket
+  verdict: pass
+  quote: '閉じ括弧: 対になる括弧のうち、囲む範囲の終わりに置く側。「）」「」」など'
+- check: K06-21
+  item: T-open-bracket
+  verdict: pass
+  quote: '開き括弧: 対になる括弧のうち、囲む範囲の始めに置く側。「（」「「」など'
+- check: KX-24
+  item: PM-01
+  verdict: pass
+  quote: '本編の最後に、迷ったときに見る一覧を1枚置く、due: 4、fulfilled_by: [''ch6-s2'']'
+- check: KX-24
+  item: PM-02
+  verdict: pass
+  quote: 期限は工程7。この工程(6)では見ない
+- check: KX-24
+  item: PM-03
+  verdict: pass
+  quote: 期限は工程7。この工程(6)では見ない
+- check: KX-24
+  item: PM-04
+  verdict: pass
+  quote: 期限は工程7。この工程(6)では見ない
+- check: KX-24
+  item: PM-05
+  verdict: pass
+  quote: '今回の回を「勉強会」、先月の回を「研修」と呼び分ける、due: 4、fulfilled_by: [''ch2-s1'', ''ch4-s1'']'
+- check: KX-24
+  item: PM-06
+  verdict: pass
+  quote: '原則と異なる書き方を認める場面を「解説・広報」と呼び、「広報向け」と呼ばない、due: 2、fulfilled_by: [''T-kaisetsu-kouhou'']'
+- check: KX-24
+  item: PM-07
+  verdict: pass
+  quote: '原則の書き方のほかに場面を限って認める書き方を「別に認める書き方」と呼び、「別…、due: 2、fulfilled_by: [''T-alternative'']'
+- check: KX-24
+  item: PM-08
+  verdict: pass
+  quote: '要約の2文目の「データや金額などの数値」を、「等」ではなく「など」で書く。要約…、due: 4、fulfilled_by: [''ch5-s6'']'
+- check: KX-24
+  item: PM-09
+  verdict: pass
+  quote: '社内の通知や報告を原則の側で書くことと、全ての数字を半角にそろえることを、決ま…、due: 4、fulfilled_by: [''ch1-s1'', ''ch1-s2'', ''ch4-s2'', ''ch5-s7'']'
+- check: KX-24
+  item: PM-10
+  verdict: pass
+  quote: '一つの文書の範囲を「文書内」と呼び、「一つの文書の中」と呼ばない。出典の限定を…、due: 3、fulfilled_by: [''T-in-document'']'
+- check: KX-24
+  item: PM-11
+  verdict: pass
+  quote: '文書内で書き方がそろわないことを「混ざる」と呼び、「混在」と呼ばない。出典の文…、due: 4、fulfilled_by: [''ch3-s1'', ''ch3-s2'', ''ch4-s2'']'
+- check: KX-24
+  item: PM-12
+  verdict: pass
+  quote: '目次の最後の章の節の題を、19枚目の題「覚えなくてよい細かい決まり」に合わせる、due: 4、fulfilled_by: [''ch6-1'']'
+- check: KX-24
+  item: PM-13
+  verdict: pass
+  quote: '選ぶ書き方の側に載せる例の数字を、全て半角で書く。社内の選択(全て半角)と食い…、due: 5、fulfilled_by: [''ch5-s4'']'
+- check: KX-24
+  item: PM-14
+  verdict: pass
+  quote: '素材台帳の事実の番号(F022 など)を、スライドに出さない、due: 5、fulfilled_by: [''ch1-s2'']'
+- check: KX-24
+  item: PM-15
+  verdict: pass
+  quote: '5項目の呼び方を、数字の種類、位取りと桁の区切り、全角と半角、括弧の種類、括弧…、due: 5、fulfilled_by: [''ch1-s2'', ''ch2-s1'', ''ch3-s1'', ''ch6-s1'', ''ch6-s2'']'
+- check: KX-24
+  item: PM-16
+  verdict: pass
+  quote: 期限は工程7。この工程(6)では見ない
+- check: KX-24
+  item: PM-17
+  verdict: pass
+  quote: 期限は工程7。この工程(6)では見ない
+- check: KX-25
+  item: PM-01
+  verdict: pass
+  quote: 'said: 最後に、迷ったときに見る一覧を1枚ほしいです、from: [''requests/A0-1.md'']'
+- check: KX-25
+  item: PM-02
+  verdict: pass
+  quote: 'said: 例は全て架空にしてください、from: [''requests/A0-1.md'']'
+- check: KX-25
+  item: PM-03
+  verdict: pass
+  quote: 'said: 「公用文作成の考え方」のどこに書いてあるかが分かるようにしてください、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-04
+  verdict: pass
+  quote: 'said: 出典のない数字は載せないでください、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-05
+  verdict: pass
+  quote: 'said: 今回の回は「勉強会」、先月の回は「研修」で呼び分けてください、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-06
+  verdict: pass
+  quote: 'said: 同じものなら、どちらかにそろえてください、from: [''requests/A2-1.md'']'
+- check: KX-25
+  item: PM-07
+  verdict: pass
+  quote: 'said: 同じものなら「別に認める書き方」にそろえてください、from: [''requests/A2-2.md'']'
+- check: KX-25
+  item: PM-08
+  verdict: pass
+  quote: 'said: 「など」にそろえてください、from: [''requests/A2-2.md'']'
+- check: KX-25
+  item: PM-09
+  verdict: pass
+  quote: 'said: こちらで選んだことだと書いてあれば、それでよいです、from: [''requests/A2-2.md'']'
+- check: KX-25
+  item: PM-10
+  verdict: pass
+  quote: 'said: 同じことなら、どちらかにそろえてください、from: [''requests/A3-1.md'']'
+- check: KX-25
+  item: PM-11
+  verdict: pass
+  quote: 'said: 同じことなら、どちらかにそろえてください、from: [''requests/A4-1.md'']'
+- check: KX-25
+  item: PM-12
+  verdict: pass
+  quote: 'said: 19枚目の題に合わせて直してください、from: [''requests/A4-1.md'']'
+- check: KX-25
+  item: PM-13
+  verdict: pass
+  quote: 'said: 21ページで全て半角にそろえると言っているので、選ぶ側に全角があると受講者が迷…、from: [''requests/A5-1.md'']'
+- check: KX-25
+  item: PM-14
+  verdict: pass
+  quote: 'said: 受講者には意味が分かりません。スライドには出さないでください、from: [''requests/A5-1.md'']'
+- check: KX-25
+  item: PM-15
+  verdict: pass
+  quote: 'said: 同じものなら、どちらかにそろえてください、from: [''requests/A5-1.md'']'
+- check: KX-25
+  item: PM-16
+  verdict: pass
+  quote: 'said: このまま見せてよいです。件数を数えていないと書くなら、それで結構です、from: [''requests/A5-1.md'']'
+- check: KX-25
+  item: PM-17
+  verdict: pass
+  quote: 'said: 言葉だけでよいです。作った例は載せないでください、from: [''requests/A5-1.md'']'
+- check: KX-26
+  item: PM-01
+  verdict: pass
+  quote: 'look_for: [''一覧'']、fulfilled_by: [''ch6-s2'']'
+- check: KX-26
+  item: PM-02
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 架空かどうかと、実在の名前や文面がないことは、語で確かめられない。検査セッショ…'
+- check: KX-26
+  item: PM-03
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 決まりと数字の全てに出典があるかは、1つの語で確かめられない。出典は素材台帳の…'
+- check: KX-26
+  item: PM-04
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 出典のない数字がないことは、語で確かめられない。検査セッションが見る'
+- check: KX-26
+  item: PM-05
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 呼び分けが正しいかは、文脈で決まる。2つの語を語彙表に載せ、検査セッションが見る'
+- check: KX-26
+  item: PM-06
+  verdict: pass
+  quote: 'look_for: [''解説・広報'']、fulfilled_by: [''T-kaisetsu-kouhou'']'
+- check: KX-26
+  item: PM-07
+  verdict: pass
+  quote: 'look_for: [''別に認める書き方'']、fulfilled_by: [''T-alternative'']'
+- check: KX-26
+  item: PM-08
+  verdict: pass
+  quote: 'look_for: [''金額などの数値'']、fulfilled_by: [''ch5-s6'']'
+- check: KX-26
+  item: PM-09
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 選んだことと読み取れるかは、文の書き方で決まり、1つの語で確かめられない。検査…'
+- check: KX-26
+  item: PM-10
+  verdict: pass
+  quote: 'look_for: [''文書内'']、fulfilled_by: [''T-in-document'']'
+- check: KX-26
+  item: PM-11
+  verdict: pass
+  quote: 'look_for: [''混ざ'']、fulfilled_by: [''ch3-s1'', ''ch3-s2'', ''ch4-s2'']'
+- check: KX-26
+  item: PM-12
+  verdict: pass
+  quote: 'look_for: [''覚えなくてよい細かい決まり'']、fulfilled_by: [''ch6-1'']'
+- check: KX-26
+  item: PM-13
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 機械の照合は全角と半角を同じ字とみなすため、語で確かめられない。検査セッション…'
+- check: KX-26
+  item: PM-14
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 機械の照合は立証の設計の事実の番号の欄も読むため、語で確かめられない。検査セッ…'
+- check: KX-26
+  item: PM-15
+  verdict: pass
+  quote: 'look_for: {''ch1-s2'': [''括弧と句点の位置''], ''ch2-s1'': [''括弧と句点の位置''], ''ch3-s1'': [''数字の種類''], ''ch6-s1'': [''括弧と句点の位置''], ''ch6-s2'': [''括弧と…'
+- check: KX-26
+  item: PM-16
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 出どころと件数を数えていないことは、出典の欄と事実の限定で示す。スライドの文に…'
+- check: KX-26
+  item: PM-17
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 作った例がないことは、語で確かめられない。例が事実にあるかは、検査セッションが…'
+- check: KX-29
+  item: PM-11
+  verdict: pass
+  quote: 'must_not: [''混在'']、must_not_in: targets'
+- check: KX-31
+  item: requests/A0-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A0-2.md
+  verdict: pass
+  quote: 'not_promised: 答えるべき問いの選択と、ブリーフの読み取りの確認だけで、資料に入れるものはない'
+- check: KX-31
+  item: requests/A0-3.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A1-1.md
+  verdict: pass
+  quote: 'not_promised: 探索の計画の承認と、計画の言い方をそろえる指摘だけで、資料に入れるものはない。…'
+- check: KX-31
+  item: requests/A1-2.md
+  verdict: pass
+  quote: 'not_promised: 到達目標の確認と、社内で見かける書き方の傾向の証言で、素材台帳の証言 F034…'
+- check: KX-31
+  item: requests/A2-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A2-2.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A3-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A4-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A5-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-30
+  item: PM-01
+  verdict: pass
+  quote: 'due: 4(最初の版 5f2ff5c では 4)'
+- check: KX-30
+  item: PM-02
+  verdict: pass
+  quote: 'due: 7(最初の版 5f2ff5c では 7)'
+- check: KX-30
+  item: PM-03
+  verdict: pass
+  quote: 'due: 7(最初の版 a2241b1 では 7)'
+- check: KX-30
+  item: PM-04
+  verdict: pass
+  quote: 'due: 7(最初の版 a2241b1 では 7)'
+- check: KX-30
+  item: PM-05
+  verdict: pass
+  quote: 'due: 4(最初の版 a2241b1 では 4)'
+- check: KX-30
+  item: PM-06
+  verdict: pass
+  quote: 'due: 2(最初の版 a02b834 では 2)'
+- check: KX-30
+  item: PM-07
+  verdict: pass
+  quote: 'due: 2(最初の版 9297994 では 2)'
+- check: KX-30
+  item: PM-08
+  verdict: pass
+  quote: 'due: 4(最初の版 9297994 では 4)'
+- check: KX-30
+  item: PM-09
+  verdict: pass
+  quote: 'due: 4(最初の版 9297994 では 4)'
+- check: KX-30
+  item: PM-10
+  verdict: pass
+  quote: 'due: 3(最初の版 07b0198 では 3)'
+- check: KX-30
+  item: PM-11
+  verdict: pass
+  quote: 'due: 4(最初の版 c672185 では 4)'
+- check: KX-30
+  item: PM-12
+  verdict: pass
+  quote: 'due: 4(最初の版 c672185 では 4)'
+- check: KX-30
+  item: PM-13
+  verdict: pass
+  quote: 'due: 5(最初の版 d465c9f では 5)'
+- check: KX-30
+  item: PM-14
+  verdict: pass
+  quote: 'due: 5(最初の版 d465c9f では 5)'
+- check: KX-30
+  item: PM-15
+  verdict: pass
+  quote: 'due: 5(最初の版 d465c9f では 5)'
+- check: KX-30
+  item: PM-16
+  verdict: pass
+  quote: 'due: 7(最初の版 d465c9f では 7)'
+- check: KX-30
+  item: PM-17
+  verdict: pass
+  quote: 'due: 7(最初の版 d465c9f では 7)'
+- check: KX-27
+  item: PM-01
+  verdict: pass
+  quote: 'position: last、fulfilled_by: [''ch6-s2'']'
+- check: K06-06
+  item: before-after
+  verdict: pass
+  quote: '描ける型: [''annotated-image-steps'', ''architecture-diagram'', ''bar-chart'', ''before-after'', ''cause-chain'', ''er-diagram'', ''flow…'
+- check: K06-06
+  item: cause-chain
+  verdict: pass
+  quote: '描ける型: [''annotated-image-steps'', ''architecture-diagram'', ''bar-chart'', ''before-after'', ''cause-chain'', ''er-diagram'', ''flow…'
+- check: K06-06
+  item: plain-list
+  verdict: pass
+  quote: '描ける型: [''annotated-image-steps'', ''architecture-diagram'', ''bar-chart'', ''before-after'', ''cause-chain'', ''er-diagram'', ''flow…'
+- check: K06-06
+  item: statement
+  verdict: pass
+  quote: '描ける型: [''annotated-image-steps'', ''architecture-diagram'', ''bar-chart'', ''before-after'', ''cause-chain'', ''er-diagram'', ''flow…'
+- check: K06-06
+  item: step-flow
+  verdict: pass
+  quote: '描ける型: [''annotated-image-steps'', ''architecture-diagram'', ''bar-chart'', ''before-after'', ''cause-chain'', ''er-diagram'', ''flow…'
+- check: K06-06
+  item: table
+  verdict: pass
+  quote: '描ける型: [''annotated-image-steps'', ''architecture-diagram'', ''bar-chart'', ''before-after'', ''cause-chain'', ''er-diagram'', ''flow…'
+- check: K06-06
+  item: tree
+  verdict: pass
+  quote: '描ける型: [''annotated-image-steps'', ''architecture-diagram'', ''bar-chart'', ''before-after'', ''cause-chain'', ''er-diagram'', ''flow…'
+- check: K06-06
+  item: versus
+  verdict: fail
+  quote: '描ける型: [''annotated-image-steps'', ''architecture-diagram'', ''bar-chart'', ''before-after'', ''cause-chain'', ''er-diagram'', ''flow…'
+  reason: 描画の実装が描けない型である。代わりの型を選ぶか、描画の実装への要望として記録する
+- check: K06-11
+  item: ch5-s7
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch4-s2
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch6-s2
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch5-s5
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch5-s10
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch3-s1
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch5-s8
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K06-11
+  item: ch5-s4
+  verdict: fail
+  quote: '描画上の診断 1件: unrendered: 型 versus の描画がない(描ける型: annotated-image-s…'
+  reason: 見本の描画上の診断がある
+- check: K06-15
+  item: ch5-s7
+  verdict: pass
+  quote: '型: before-after、決めた位置: below-title、描いた位置: below-title'
+- check: K06-15
+  item: ch4-s2
+  verdict: pass
+  quote: '型: cause-chain、決めた位置: below-body、描いた位置: below-body'
+- check: K06-15
+  item: ch6-s2
+  verdict: pass
+  quote: '型: plain-list、決めた位置: below-title、描いた位置: below-title'
+- check: K06-15
+  item: ch5-s5
+  verdict: pass
+  quote: '型: statement、決めた位置: body、描いた位置: body'
+- check: K06-15
+  item: ch5-s10
+  verdict: pass
+  quote: '型: step-flow、決めた位置: below-body、描いた位置: below-body'
+- check: K06-15
+  item: ch3-s1
+  verdict: pass
+  quote: '型: table、決めた位置: below-title、描いた位置: below-title'
+- check: K06-15
+  item: ch5-s8
+  verdict: pass
+  quote: '型: tree、決めた位置: below-title、描いた位置: below-title'
+- check: K06-15
+  item: ch5-s4
+  verdict: pass
+  quote: '型: versus、決めた位置: below-title、描いた位置: below-title'
