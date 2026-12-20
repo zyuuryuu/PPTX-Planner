@@ -323,6 +323,33 @@ wording:
     new: 講師自身
   - old: 依頼者が見てきた範囲
     new: 講師が見てきた範囲
+- target: 02-answers.yaml
+  base: 98d6a1b
+  commit: a389d9e
+  replace:
+  - &id002
+    old: 依頼者が見てきた範囲
+    new: 講師が見てきた範囲
+- target: 02-claims.yaml
+  base: 98d6a1b
+  commit: a389d9e
+  replace:
+  - *id002
+- target: 03-chapters.yaml
+  base: 98d6a1b
+  commit: a389d9e
+  replace:
+  - *id002
+- target: 04-storyline.yaml
+  base: 98d6a1b
+  commit: a389d9e
+  replace:
+  - *id002
+- target: 05-proof.yaml
+  base: 98d6a1b
+  commit: a389d9e
+  replace:
+  - *id002
 fixed:
 - record: checks/inspect-plan--all--1.yaml
   target: 01-plan.yaml
