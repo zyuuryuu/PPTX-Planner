@@ -1,0 +1,187 @@
+# checks/check-brief-machine--all--2.yaml
+task: check-brief-machine
+target:
+- 00-brief.md
+- promises.yaml
+commit: a2241b1
+round: 2
+results:
+- check: K00-01
+  item: 資料の型
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 伝え方
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 主な読み手
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 副次的な読み手
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 読み手が既に知っていること
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 読み手の立場と懸念
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 目的
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 答えるべき問い
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 扱わない範囲
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 使われる場面
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 書き手の立場
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 制約
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 外に出せない情報
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 手元の資料
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 型ごとの追加の項目
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-01
+  item: 受け入れの問い
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-02
+  item: 主な読み手
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-02
+  item: 目的
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-02
+  item: 答えるべき問い
+  verdict: pass
+  quote: '状態: 確定'
+- check: K00-08
+  item: 外に出せない情報
+  verdict: pass
+  quote: '状態: 確定'
+- check: KX-24
+  item: PM-01
+  verdict: pass
+  quote: 期限は工程4。この工程(0)では見ない
+- check: KX-24
+  item: PM-02
+  verdict: pass
+  quote: 期限は工程7。この工程(0)では見ない
+- check: KX-24
+  item: PM-03
+  verdict: pass
+  quote: 期限は工程7。この工程(0)では見ない
+- check: KX-24
+  item: PM-04
+  verdict: pass
+  quote: 期限は工程7。この工程(0)では見ない
+- check: KX-24
+  item: PM-05
+  verdict: pass
+  quote: 期限は工程4。この工程(0)では見ない
+- check: KX-25
+  item: PM-01
+  verdict: pass
+  quote: 'said: 最後に、迷ったときに見る一覧を1枚ほしいです、from: [''requests/A0-1.md'']'
+- check: KX-25
+  item: PM-02
+  verdict: pass
+  quote: 'said: 例は全て架空にしてください、from: [''requests/A0-1.md'']'
+- check: KX-25
+  item: PM-03
+  verdict: pass
+  quote: 'said: 「公用文作成の考え方」のどこに書いてあるかが分かるようにしてください、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-04
+  verdict: pass
+  quote: 'said: 出典のない数字は載せないでください、from: [''requests/A0-3.md'']'
+- check: KX-25
+  item: PM-05
+  verdict: pass
+  quote: 'said: 今回の回は「勉強会」、先月の回は「研修」で呼び分けてください、from: [''requests/A0-3.md'']'
+- check: KX-26
+  item: PM-01
+  verdict: pass
+  quote: 期限は工程4。この工程では見ない
+- check: KX-26
+  item: PM-02
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 架空かどうかと、実在の名前や文面がないことは、語で確かめられない。検査セッショ…'
+- check: KX-26
+  item: PM-03
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 決まりと数字の全てに出典があるかは、1つの語で確かめられない。出典は素材台帳の…'
+- check: KX-26
+  item: PM-04
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 出典のない数字がないことは、語で確かめられない。検査セッションが見る'
+- check: KX-26
+  item: PM-05
+  verdict: pass
+  quote: 'look_for: []、look_for_none: 呼び分けが正しいかは、文脈で決まる。2つの語を語彙表に載せ、検査セッションが見る'
+- check: KX-29
+  verdict: pass
+  quote: 載せない約束がない
+- check: KX-31
+  item: requests/A0-1.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-31
+  item: requests/A0-2.md
+  verdict: pass
+  quote: 'not_promised: 答えるべき問いの選択と、ブリーフの読み取りの確認だけで、資料に入れるものはない'
+- check: KX-31
+  item: requests/A0-3.md
+  verdict: pass
+  quote: 約束の from にある
+- check: KX-30
+  item: PM-01
+  verdict: pass
+  quote: 'due: 4(最初の版 5f2ff5c では 4)'
+- check: KX-30
+  item: PM-02
+  verdict: pass
+  quote: 'due: 7(最初の版 5f2ff5c では 7)'
+- check: KX-30
+  item: PM-03
+  verdict: pass
+  quote: 'due: 7(最初の版 a2241b1 では 7)'
+- check: KX-30
+  item: PM-04
+  verdict: pass
+  quote: 'due: 7(最初の版 a2241b1 では 7)'
+- check: KX-30
+  item: PM-05
+  verdict: pass
+  quote: 'due: 4(最初の版 a2241b1 では 4)'
+- check: KX-27
+  item: PM-01
+  verdict: pass
+  quote: 'position: last、fulfilled_by: []'
