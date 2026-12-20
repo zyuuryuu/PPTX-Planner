@@ -1,0 +1,414 @@
+task: inspect-proof
+target: 05-proof.yaml
+commit: 5b36528
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K05-05
+  item: ch1-s1
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch1-s1
+  verdict: pass
+  quote: 'holds: contained'
+- check: K05-12
+  item: ch1-s1
+  verdict: pass
+  quote: 'holds: distinct-kinds'
+- check: K05-13
+  item: ch1-s1
+  verdict: pass
+  quote: 'relation: structure、要点: 社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた'
+- check: K05-14
+  item: ch1-s1
+  verdict: pass
+  quote: 'focus: 社内の通知や報告が、解説・広報の側ではなく原則の側に入っていること'
+- check: K05-15
+  item: ch1-s1
+  verdict: pass
+  quote: 'axis: 原則と異なる書き方を使う余地を認めるかどうか'
+- check: K05-05
+  item: ch1-s2
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch1-s2
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-13
+  item: ch1-s2
+  verdict: pass
+  quote: 'relation: list、要点: 迷ったときに社内で選ぶ書き方は、全角と半角では全て半角、ほかの項目では「公用文作成の考え方」の原則の書き方である'
+- check: K05-14
+  item: ch1-s2
+  verdict: pass
+  quote: 'focus: 社内で選ぶ書き方を変えたのは全角と半角だけで、全て半角にそろえ、ほかの項目は「考え方」の原則に従うこと'
+- check: K05-15
+  item: ch1-s2
+  verdict: pass
+  quote: 'axis: 数字と括弧の書き方で迷いやすい項目'
+- check: K05-05
+  item: ch2-s1
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch2-s1
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-13
+  item: ch2-s1
+  verdict: pass
+  quote: 'relation: list、要点: 社員は、数字の種類・位取りと桁の区切り・全角と半角・括弧の種類・括弧と句点の位置の5項目で、書き方を選ぶことができる'
+- check: K05-14
+  item: ch2-s1
+  verdict: pass
+  quote: 'focus: 5項目のどれも、社員が自分で選べるようになることを目指す点'
+- check: K05-05
+  item: ch3-s1
+  verdict: pass
+  quote: 4つの項目を、算用数字と漢数字、桁の区切り、全角と半角、括弧の種類の順に並べ、文
+- check: K05-12
+  item: ch3-s1
+  verdict: pass
+  quote: 'holds: comparable'
+- check: K05-12
+  item: ch3-s1
+  verdict: pass
+  quote: 'holds: emphasized'
+- check: K05-13
+  item: ch3-s1
+  verdict: pass
+  quote: 'relation: item-comparison、要点: 文書内の混ざりは算用数字と漢数字、数字の全角と半角に特に多く、桁の区切りと括弧の種類ではときどき起きる'
+- check: K05-14
+  item: ch3-s1
+  verdict: pass
+  quote: 'focus: 「特に多い」が付く算用数字と漢数字、全角と半角の2項目'
+- check: K05-05
+  item: ch3-s2
+  verdict: pass
+  quote: 揺れを2つの群に分けた図。左に同じ文書の中で混ざる揺れを、特に多く見かける2項目
+- check: K05-12
+  item: ch3-s2
+  verdict: pass
+  quote: 'holds: distinct-kinds'
+- check: K05-12
+  item: ch3-s2
+  verdict: pass
+  quote: 'holds: grouped'
+- check: K05-13
+  item: ch3-s2
+  verdict: pass
+  quote: 'relation: structure、要点: 今の揺れには、文書内で書き方が混ざるものと、括弧と句点の位置のように書く人によって違うものがある'
+- check: K05-14
+  item: ch3-s2
+  verdict: pass
+  quote: 'focus: 揺れには、同じ文書の中で混ざるものと、括弧と句点の位置のように書く人によって違うものの2種類がある点'
+- check: K05-15
+  item: ch3-s2
+  verdict: pass
+  quote: 'axis: 揺れの現れ方(同じ文書の中で混ざるか、書く人によって違うか)'
+- check: K05-05
+  item: ch4-s1
+  verdict: pass
+  quote: 公用文の表記の区分を左右2つの枠で示す。左の枠に、法令と一致させる原則の表記を置
+- check: K05-12
+  item: ch4-s1
+  verdict: pass
+  quote: 'holds: main-and-sub'
+- check: K05-12
+  item: ch4-s1
+  verdict: pass
+  quote: 'holds: distinct-kinds'
+- check: K05-13
+  item: ch4-s1
+  verdict: pass
+  quote: 'relation: structure、要点: 公用文の表記は原則として法令と一致させ、解説・広報では別に認める書き方を用いる場合がある'
+- check: K05-14
+  item: ch4-s1
+  verdict: pass
+  quote: 'focus: 原則と異なる表記の余地は、右の解説や広報の側にだけあり、それも読み手によって効果的な場合に限ること'
+- check: K05-05
+  item: ch4-s2
+  verdict: pass
+  quote: 左から右への3段のつながりで示す。1段目は、表記に工夫の余地があること。2段目は
+- check: K05-12
+  item: ch4-s2
+  verdict: fail
+  quote: 3段目は、「考え方」が、原則と異なる表記を用いる解説・広報等でも、一つの文書の中で同じ用語の表記が混ざらないようにし
+  reason: 「考え方」が共有を求める3段目は、出典(F006)が定める常設の求めであり、2段目の混ざりが起きなくても存在する。「前の項目がなければ、後の項目は起きないか」に、はいと言い切れない
+- check: K05-12
+  item: ch4-s2
+  verdict: pass
+  quote: 'holds: ordered'
+- check: K05-13
+  item: ch4-s2
+  verdict: pass
+  quote: 'relation: causality、要点: 文書内で表記が混ざらないよう、社内の通知や報告では、迷ったときの書き方を社内で一つに決めた'
+- check: K05-14
+  item: ch4-s2
+  verdict: pass
+  quote: 'focus: 個人の判断に任せると表記が混ざるので、考え方を共有して書き方を一つに決める、というつながり'
+- check: K05-05
+  item: ch5-s1
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch5-s1
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-13
+  item: ch5-s1
+  verdict: pass
+  quote: 'relation: statement、要点: 横書きでは、縦書きの漢数字を引用する場合も含めて、算用数字を使う'
+- check: K05-14
+  item: ch5-s1
+  verdict: pass
+  quote: 'focus: 縦書きの漢数字を横書きで引用するときも、算用数字にする点'
+- check: K05-05
+  item: ch5-s2
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch5-s2
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-13
+  item: ch5-s2
+  verdict: pass
+  quote: 'relation: list、要点: 横書きでも、概数と語を構成する数、訓による数え方は漢数字で書く'
+- check: K05-14
+  item: ch5-s2
+  verdict: fail
+  quote: 訓による数え方には、漢数字なら「○箇所」、算用数字なら「３か所」と書くことを添える
+  reason: focus は漢数字のまま書く例である。「箇所」と「か所」の書き分けは算用数字を使う場合の表記で、focus に関係しない。抜いても focus は成り立つ
+- check: K05-15
+  item: ch5-s2
+  verdict: pass
+  quote: 'axis: 横書きでも漢数字で書く数の種類'
+- check: K05-05
+  item: ch5-s3
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch5-s3
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-13
+  item: ch5-s3
+  verdict: pass
+  quote: 'relation: list、要点: 数字の種類で別に認める書き方には、概数を算用数字で書く工夫、解説・広報での数え方、引用で元の表記を示す場合がある'
+- check: K05-14
+  item: ch5-s3
+  verdict: pass
+  quote: 'focus: 3つとも「場合に限って」「場合もある」の条件付きで認められる書き方である点'
+- check: K05-15
+  item: ch5-s3
+  verdict: pass
+  quote: 'axis: 原則と違う書き方を認める場面'
+- check: K05-05
+  item: ch5-s4
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch5-s4
+  verdict: pass
+  quote: 'holds: opposed'
+- check: K05-12
+  item: ch5-s4
+  verdict: pass
+  quote: 'holds: comparable'
+- check: K05-13
+  item: ch5-s4
+  verdict: pass
+  quote: 'relation: contrast-options、要点: 四桁以上の数は三桁ごとにコンマで区切り、兆・億・万の単位は漢字で書く'
+- check: K05-14
+  item: ch5-s4
+  verdict: fail
+  quote: この場合はコンマを省いてもよい(「１億 2644 万 3000 人」)と添える
+  reason: focus は、単位の漢字が兆・億・万だけで、千・百は三桁ごとのコンマで書く点である。コンマを省いてよい場合(F021)は focus に関係しない。抜いても focus は成り立つ
+- check: K05-05
+  item: ch5-s5
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch5-s5
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-13
+  item: ch5-s5
+  verdict: pass
+  quote: 'relation: statement、要点: 全角と半角の使い分けは、文書ごとに考え方を決めて文書内で統一する'
+- check: K05-14
+  item: ch5-s5
+  verdict: pass
+  quote: 'focus: 定めがないのはどちらを選ぶかであり、文書内の統一は求められている点'
+- check: K05-05
+  item: ch5-s6
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch5-s6
+  verdict: pass
+  quote: 'holds: opposed'
+- check: K05-12
+  item: ch5-s6
+  verdict: pass
+  quote: 'holds: comparable'
+- check: K05-13
+  item: ch5-s6
+  verdict: pass
+  quote: 'relation: contrast-options、要点: データや金額などの数値を示すときは、半角の数字を使う'
+- check: K05-14
+  item: ch5-s6
+  verdict: pass
+  quote: 'focus: データや金額などの数値では、半角の数字を選ぶ点'
+- check: K05-05
+  item: ch5-s7
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch5-s7
+  verdict: pass
+  quote: 'holds: contained'
+- check: K05-12
+  item: ch5-s7
+  verdict: pass
+  quote: 'holds: opposed'
+- check: K05-13
+  item: ch5-s7
+  verdict: pass
+  quote: 'relation: contrast-before-after、要点: 社内の通知や報告では、文書内で統一するため、社内の選択として全ての数字を半角にそろえる'
+- check: K05-14
+  item: ch5-s7
+  verdict: pass
+  quote: 'focus: 半角を用いる範囲を、データや金額などの数値から全ての数字に広げた点'
+- check: K05-05
+  item: ch5-s8
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch5-s8
+  verdict: pass
+  quote: 'holds: main-and-sub'
+- check: K05-12
+  item: ch5-s8
+  verdict: pass
+  quote: 'holds: grouped'
+- check: K05-12
+  item: ch5-s8
+  verdict: pass
+  quote: 'holds: distinct-kinds'
+- check: K05-13
+  item: ch5-s8
+  verdict: pass
+  quote: 'relation: structure、要点: 括弧は（）と「」を基本とし、【】とほかの括弧は文書内で用法を統一する'
+- check: K05-14
+  item: ch5-s8
+  verdict: pass
+  quote: 'focus: 基本は（）と「」の2つで、ほかの括弧は場面か文書内の統一という条件付きで使う点'
+- check: K05-15
+  item: ch5-s8
+  verdict: pass
+  quote: 'axis: 括弧を使う条件'
+- check: K05-05
+  item: ch5-s9
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch5-s9
+  verdict: pass
+  quote: 'holds: opposed'
+- check: K05-12
+  item: ch5-s9
+  verdict: pass
+  quote: 'holds: comparable'
+- check: K05-13
+  item: ch5-s9
+  verdict: pass
+  quote: 'relation: contrast-options、要点: 括弧の中で文が終わるときは、閉じ括弧の前に句点を打つ'
+- check: K05-14
+  item: ch5-s9
+  verdict: pass
+  quote: 'focus: 括弧の中で文が終わるときは、句点が閉じ括弧の内側に入る点'
+- check: K05-05
+  item: ch5-s10
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch5-s10
+  verdict: pass
+  quote: 'holds: ordered'
+- check: K05-12
+  item: ch5-s10
+  verdict: pass
+  quote: 'holds: distinct-kinds'
+- check: K05-13
+  item: ch5-s10
+  verdict: pass
+  quote: 'relation: branching-flow、要点: 文末の括弧が注釈のときは、部分的な注釈なら閉じ括弧の後に、文章全体の注釈なら開き括弧の前に句点を打つ'
+- check: K05-14
+  item: ch5-s10
+  verdict: pass
+  quote: 'focus: 注釈がかかる範囲によって、句点が括弧の前と後に分かれる点'
+- check: K05-05
+  item: ch5-s11
+  verdict: pass
+  quote: 'real: false'
+- check: K05-12
+  item: ch5-s11
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-13
+  item: ch5-s11
+  verdict: pass
+  quote: 'relation: statement、要点: 括弧の中の句点を省けるのは、解説・広報で文の終わりがはっきりしている場合に限られる'
+- check: K05-14
+  item: ch5-s11
+  verdict: pass
+  quote: 'focus: 省けるのは解説・広報等に限られ、さらに文の終わりがはっきりしている条件が付く点'
+- check: K05-05
+  item: ch6-s1
+  verdict: pass
+  quote: 項目ごとに選ぶ書き方をまとめた一覧(算用数字と漢数字、桁の区切り、全角と半角、括
+- check: K05-12
+  item: ch6-s1
+  verdict: pass
+  quote: 'holds: causal'
+- check: K05-12
+  item: ch6-s1
+  verdict: pass
+  quote: 'holds: grouped'
+- check: K05-13
+  item: ch6-s1
+  verdict: pass
+  quote: 'relation: causality、要点: 項目ごとに選ぶ書き方は一覧にまとめてあるため、細かい決まりは覚えなくてよい'
+- check: K05-14
+  item: ch6-s1
+  verdict: pass
+  quote: 'focus: 一覧に書き方がまとまっているから、細かい決まりを覚えずに済むというつながり'
+- check: K05-15
+  item: ch6-s1
+  verdict: fail
+  quote: 'axis: null'
+  reason: grouped を申告し、5行の一覧を1つのまとまりとして示すが、`axis` が null で、何の基準でまとめたかを一言で言えない
+- check: K05-05
+  item: ch6-s2
+  verdict: pass
+  quote: 項目ごとに選ぶ書き方の一覧表。行は算用数字と漢数字、桁の区切り、全角と半角、括弧
+- check: K05-12
+  item: ch6-s2
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-13
+  item: ch6-s2
+  verdict: pass
+  quote: 'relation: list、要点: 社員は、次に通知や報告を書くときから、迷ったら手元の一覧で書き方を選ぶ'
+- check: K05-14
+  item: ch6-s2
+  verdict: pass
+  quote: 'focus: 迷った項目の行を引けば、選ぶ書き方とその例がすぐ分かること'
+- check: K05-15
+  item: ch6-s2
+  verdict: pass
+  quote: 'axis: 書き方を選ぶ項目(数字の種類、桁の区切り、数字の全角と半角、括弧の種類、括弧と句点の位置)'
