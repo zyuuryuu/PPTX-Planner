@@ -12,7 +12,7 @@
 --skeleton(主張の種類と、章をまたぐ決まりを決める呼び出し)
   slides       全てのスライドの id、章、節、問い、題、要点(節の要点を引くスライドは節の要点)、役割、根拠の事実の id
   relations    主張の種類の語彙(docs/vocabulary.md の表)
-  facts        事実の id と statement
+  facts        スライドの根拠に挙がる事実の id と statement
   model        仕組みの定義の要素、つながり、場面の id と名前
   limits / rules   資料の表現規約の limits と規則
 
@@ -72,12 +72,14 @@ def build_skeleton(root):
         if s.get("point_from") == "section":
             x["section_point"] = sec.get(s.get("section"))
         slides.append(x)
+    used = {i for s in slides for i in C.as_list(s.get("evidence"))}
     style = load(root, C.STYLE) or {}
     return {
         "note": "tools/proof_brief.py --skeleton が上流の成果物から抜き出した。直さない",
         "slides": slides,
         "relations": C.md_table("vocabulary.md", "主張の種類の語彙"),
-        "facts": [{"id": f.get("id"), "statement": f.get("statement")} for f in C.dicts(load(root, C.SOURCES))],
+        "facts": [{"id": f.get("id"), "statement": f.get("statement")} for f in C.dicts(load(root, C.SOURCES))
+                  if f.get("id") in used],
         "model": model_index(load(root, C.MODEL)),
         "limits": style.get("limits"),
         "rules": [{k: r.get(k) for k in ("id", "rule")} for r in C.dicts(style.get("rules"))],

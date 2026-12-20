@@ -978,6 +978,9 @@ def test_proof_brief(t):
     story = yaml.safe_load((MINI / "04-storyline.yaml").read_text(encoding="utf-8"))
     t.expect(code == 0 and [s.get("id") for s in doc.get("slides") or []] == [s["id"] for s in story] and doc.get("relations"),
              "proof_brief.py --skeleton は、全てのスライドと主張の種類の語彙を渡す", (out + err)[-300:])
+    cited = {i for s in story for i in (s.get("evidence") or [])}
+    t.expect(code == 0 and {f["id"] for f in doc.get("facts") or []} == cited,
+             "proof_brief.py --skeleton は、スライドの根拠に挙がる事実だけを渡す", str(doc.get("facts"))[:300])
     proof = yaml.safe_load((MINI / "05-proof.yaml").read_text(encoding="utf-8"))
     deck = Path(tempfile.mkdtemp(prefix="selftest-proof-")) / "deck"
     shutil.copytree(MINI, deck)
