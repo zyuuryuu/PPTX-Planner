@@ -45,7 +45,7 @@ artifacts:
     - checks/inspect-claims--all--1.yaml
     - checks/inspect-sources--all--1.yaml
   02-answers.yaml:
-    state: checked
+    state: approved
     commit: 7ead715
     rounds: 5
     checks:
@@ -54,6 +54,8 @@ artifacts:
     carried_over:
     - record: checks/inspect-claims--all--1.yaml
       rows: 21
+    approved_by: user
+    approved_on: '2026-12-20'
   02-claims.yaml:
     state: draft
     commit: 7ead715
