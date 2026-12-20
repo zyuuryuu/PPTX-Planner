@@ -88,7 +88,7 @@ artifacts:
     - checks/check-storyline-machine--all--4.yaml
     - checks/inspect-storyline--all--1.yaml
   05-proof.yaml:
-    state: checked
+    state: approved
     commit: a8635f1
     rounds: 5
     checks:
@@ -97,6 +97,8 @@ artifacts:
     carried_over:
     - record: checks/inspect-proof--all--1.yaml
       rows: 88
+    approved_by: user
+    approved_on: '2026-12-20'
 slides: {}
 wording:
 - target: 01-plan.yaml
