@@ -1,0 +1,109 @@
+scenario: main-reader
+commit: 2eff5cf
+round: 1
+# 読み方: vcheck run --html で抜き出した文字を順に読んだ。見た目を画像で見たのは 17 と 26 のみ。
+steps:
+  - slide: toc
+    understood: 6章と出典の一覧からなる。迷ったときの選び方が最初に来て、数字と括弧の決まりは5章、手元の一覧は最後
+    carried: [章立て]
+  - slide: marks
+    understood: 「出典」「案」「運用」の3種の札がある。ただし説明が「出典のある事実」「案」「今の運用」で、案の意味は分からない
+    stuck: 「案」の札が付いたスライドは、決まったことか提案か分からない
+  - slide: ch1-cover
+    understood: 第1章の問いは「数字と括弧で迷ったら、どの書き方を選べばよいか」
+  - slide: ch1-s1
+    understood: 社内の通知や報告は、解説・広報には当たらないので、原則の書き方で書くと社内で決めた。原則の書き方は「考え方」が項目ごとに示す書き方
+    carried: [原則の書き方, 別に認める書き方, 解説・広報, 社内の選択]
+    stuck: 「案」の札が付いているのに「決めた」と書いてある
+  - slide: ch1-s2
+    understood: 5項目のうち、全角と半角だけ社内の選択(全て半角)。ほかは原則の書き方。原則の中身は後の章で示される(ノートのみ。スライド上に約束はない)
+    carried: [5項目]
+  - slide: ch2-cover
+    understood: 第2章の問いは「勉強会の後、何を選べるようになればよいか」
+  - slide: ch2-s1
+    understood: 到達目標は、5項目で書き方を選べること。5項目は ch1-s2 の表と同じ
+  - slide: ch3-cover
+    understood: 第3章の問いは「今の通知や報告で、どこで書き方が揺れているか」
+  - slide: ch3-s1
+    understood: 文書内の混ざりは数字の種類、全角と半角が特に多く、位取りと括弧の種類はときどき。講師の経験で、件数は数えていない
+  - slide: ch3-s2
+    understood: 揺れは「文書内で混ざる」4項目と「人によって違う」括弧と句点の位置の2種。5項目が出そろった
+  - slide: ch4-cover
+    understood: 第4章の問いは「なぜ、迷ったときの書き方を一つに決めるのか」
+  - slide: ch4-s1
+    understood: 「考え方」は、別に認める書き方を使う場合も、文書内で書き方が混ざらないようにするとしている
+  - slide: ch4-s2
+    understood: 工夫の余地がある → 数字の種類の混ざりが多い → 社内で一つに決めた、という流れ
+    stuck: 「ので」でつながれるが、混ざりが多いことが「一つに決める」理由になる筋が、画面だけでは弱い
+  - slide: ch5-cover
+    understood: 第5章の問いは「考え方は5項目の書き方をどう定めているか」
+  - slide: ch5-s1
+    understood: 横書きは算用数字。縦書きから引用する場合も算用数字に直す
+  - slide: ch5-s2
+    understood: 横書きでも、概数、語を構成する数、訓による数え方は漢数字
+  - slide: ch5-s3
+    understood: 数字の種類の別に認める書き方は3つ(概数を算用数字、広報等の数え方、引用で元の表記)
+    stuck: 通知や報告を書く自分に、この3つが当てはまるのかが書いていない
+  - slide: ch5-s4
+    understood: 点だけ分かる(四桁以上は三桁ごとにコンマ、兆・億・万は漢字)。本体の描画が「この型は描けない」で、例が見えない
+  - slide: ch5-s5
+    understood: 全角と半角は、文書ごとに方針を決めて統一。選び方に定めはない
+  - slide: ch5-s6
+    understood: 点だけ分かる(数値は半角)。描画が「この型は描けない」
+  - slide: ch5-s7
+    understood: 社内では全ての数字を半角にそろえる。考え方の決まりは数値だけ
+  - slide: ch5-s8
+    understood: 括弧は（）と「」が基本。【】とほかは文書内で統一
+  - slide: ch5-s9
+    understood: 点だけ分かる(括弧内で終わる文は閉じ括弧の前に句点)。描画が「この型は描けない」
+  - slide: ch5-s10
+    understood: 文末の注釈は、部分なら閉じ括弧の後、全体なら開き括弧の前に句点
+  - slide: ch5-s11
+    understood: 括弧内の句点の省略は、解説・広報で文の終わりが明確な場合に限る
+  - slide: ch5-summary
+    understood: 5項目の決まりの要約。社内の選択(全て半角)と一覧の案内は出てこない
+  - slide: ch6-cover
+    understood: 第6章の問いは「勉強会の後、迷ったときは何を見るか」
+  - slide: ch6-s1
+    understood: 細かい決まりは覚えなくてよい。項目の行を引けば決まる一覧を配る。懸念(覚えきれない)に答えている
+  - slide: ch6-s2
+    understood: 5項目の一覧表。依頼は「次から、迷ったら手元の一覧で選ぶ」。明確
+  - slide: sources-1
+    understood: 出典の一覧。4つの出典と該当ページ
+findings:
+  - slide: ch5-s4, ch5-s6, ch5-s9
+    kind: point-figure-mismatch
+    note: 3枚とも本体が「この型は描けない」で、描画がない(工程8の条件として持ち越し済み。1件にまとめる)
+  - slide: marks
+    kind: undefined-term
+    note: 札「案」の説明が「案」で、意味が分からない。以降、ch1-s1、ch1-s2、ch4-s2、ch5-s7、ch6-s1、ch6-s2 に付く
+  - slide: ch1-s1
+    kind: contradiction
+    note: 「案」の札と、「社内で決めた」「選択」という言い方が食い違う。ch1-s2、ch4-s2、ch5-s7、ch6-s2 も同じ
+  - slide: ch4-s2
+    kind: leap
+    note: 「工夫の余地がある → 混ざる例が多い → 一つに決めた」のつなぎが「ので」だけで、混ざると何が困るかが画面にない(ノートにある ch4-s1 の「求めに反する」が画面にない)
+  - slide: ch5-s5
+    kind: contradiction
+    note: ch5-s5 は「どちらを選ぶかは定めがない」、次の ch5-s6 は「数値は半角を使う」。画面だけでは食い違って読める(ch1-s2 の説明を思い出せば解ける)
+  - slide: ch5-s3
+    kind: abstraction-jump
+    note: 社内の通知や報告にこの3つが当てはまるか書いていない。ch5-s3 と ch5-s11 は、社内では使わない場面の決まりで、懸念「覚えきれない」を増やす
+  - slide: ch5-s3
+    kind: unreadable-sentence
+    note: 脚注の「限定」の2行目と「出典」が同じ行に重なって見える(画像で確認)
+  - slide: ch5-summary
+    kind: unreadable-sentence
+    note: 脚注の「限定」が9行で、断片の連なり(「原則として、元の表記を示すために、場合もある、」など)で意味が取れない。本文の位置とも重なりかける
+  - slide: ch5-summary
+    kind: conclusion-drift
+    note: 冒頭の結論(社内は全て半角、ほかは原則)と、迷ったときの一覧への案内が、まとめにない。ch5 の範囲だけの要約と分かる題がない(題が章の題と同じ)
+  - slide: ch5-s7
+    kind: repetition
+    note: ch1-s2 の「全て半角」を、ほぼ同じ言い方で述べ直している(目的は根拠の説明だが、初出のように読める)
+  - slide: ch5-s5, ch5-s6, ch5-s7
+    kind: synonym
+    note: 題が「全角と半角の使い分け」「数値の全角と半角」「全ての数字の全角と半角」で、並べると見分けにくい
+  - slide: ch6-s2
+    kind: form-content-mismatch
+    note: 「例」の列の全角と半角の行に、例でなく「社内の選択: …」が入っている。括弧の2行は「―」

@@ -1,0 +1,78 @@
+scenario: skeptic
+commit: 2eff5cf
+round: 1
+# 立場: 社内文書は一般の社会生活の文書で、別に認める書き方でよいと考える。
+steps:
+  - slide: toc
+    understood: 結論が第1章に先に出る構成。ここで懐疑の的が定まる
+  - slide: marks
+    understood: 札に「案」がある。社内の決定が確定していないという意味なら、反論の余地になる。説明は同語反復
+  - slide: ch1-s1
+    understood: 「社内の通知や報告は解説・広報に当たらない」と社内で決めたという。理由が1行もない
+    stuck: 社内文書が「一般の社会生活」の文書でなく公用文に準じる根拠が出てこない
+  - slide: ch1-s2
+    understood: 全て半角は考え方より強い社内の選択だと、自分で認めている。正直だが、他は原則に従う理由が分からない
+  - slide: ch2-s1
+    understood: 目標は選べること。自分の立場には影響しない
+  - slide: ch3-s1
+    understood: 混ざりは多いが、講師の経験で数えていない。懐疑的な読み手には弱い根拠
+  - slide: ch3-s2
+    understood: 揺れの分類。ここも講師の経験
+  - slide: ch4-s1
+    understood: 別に認める書き方を使う場合でも文書内で統一せよという。懐疑派の主張(別に認める書き方でよい)に対し、統一だけは外せないという反論として効く。最も説得力のある1枚
+  - slide: ch4-s2
+    understood: 混ざる例の多さから一つに決めた。だが、「一つに決める」なら別に認める書き方に統一してもよい。なぜ原則側かは述べない
+    stuck: 原則側を選ぶ理由が分からない
+  - slide: ch5-s1
+    understood: 横書きは算用数字
+  - slide: ch5-s2
+    understood: 概数などは漢数字
+  - slide: ch5-s3
+    understood: 概数を算用数字で書く工夫などの別に認める書き方がある。これは自分の立場の根拠になる。社内で使ってよいか書いていない
+  - slide: ch5-s4
+    understood: 描画なし
+  - slide: ch5-s5
+    understood: 全角と半角は定めなし
+  - slide: ch5-s6
+    understood: 描画なし
+  - slide: ch5-s7
+    understood: 全て半角は社内の選択。考え方にない上乗せだと分かる
+  - slide: ch5-s8
+    understood: 括弧の基本
+  - slide: ch5-s9
+    understood: 描画なし
+  - slide: ch5-s10
+    understood: 注釈の句点
+  - slide: ch5-s11
+    understood: 「一般の社会生活では括弧内の句点を省くことが多い。公用文では二つの条件のときに限る」とある。まさに自分の立場の話だが、社内文書がどちらかを論じない
+  - slide: ch5-summary
+    understood: 別に認める書き方は一部の場面に限られるとまとめるが、社内でその場面に当たるかは触れない
+  - slide: ch6-s1
+    understood: 覚えなくてよい
+  - slide: ch6-s2
+    understood: 一覧。社内の選択の札が付くのは全角と半角の行だけ。ほかの行が考え方の決まりなのか社内の決めなのか、札だけでは分からない
+findings:
+  - slide: ch5-s4, ch5-s6, ch5-s9
+    kind: point-figure-mismatch
+    note: 描画がない(持ち越し済み。1件)
+  - slide: ch1-s1
+    kind: unanswered-question
+    note: 「社内の通知や報告は解説・広報に当たらない」とする理由がない。懐疑派の核心(社内文書は一般の社会生活の文書ではないか)に答えていない。最後まで答えがない
+  - slide: ch4-s2
+    kind: leap
+    note: 「統一」は説明されるが、統一する書き方を別に認める書き方でなく原則側にする理由が、第4章にも第1章にもない
+  - slide: ch5-s11
+    kind: undefined-term
+    note: 「一般の社会生活」「公用文」が、社内の通知や報告のどちらに当たるか定義がない。ch1-s1 の「解説・広報」との関係も不明
+  - slide: ch5-s3
+    kind: abstraction-jump
+    note: 別に認める書き方が社内で使えるかを書かない。ch1 の結論と、ch5 の細部がつながらない
+  - slide: ch3-s1
+    kind: unclear-ask
+    note: 根拠が講師の経験のみ。「件数は数えていない」と繰り返し断るので、懐疑的には論拠にならない(指摘というより弱点)
+  - slide: ch6-s2
+    kind: form-content-mismatch
+    note: 社内の選択の札が全角と半角の行にしかなく、ほかの行の「原則の書き方」を社内で採る決めは表に出ない
+  - slide: marks
+    kind: undefined-term
+    note: 「案」の説明が同語反復。決定が確定か提案か分からず、懐疑的な読み手には異議の余地になる

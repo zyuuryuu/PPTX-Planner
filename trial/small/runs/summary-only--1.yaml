@@ -1,0 +1,25 @@
+scenario: summary-only
+commit: 2eff5cf
+round: 1
+# 要約のスライドは ch5-summary(章のまとめ)の1枚だけ。ほかにまとめの型はない。
+steps:
+  - slide: ch5-summary
+    understood: 題は「数字と括弧の決まり」で、第5章のまとめ。どの項目にも原則の書き方か文書内の統一が定まり、別に認める書き方は一部の場面に限られる。算用数字と漢数字、コンマと兆・億・万、全角と半角(数値は半角)、括弧（）「」、句点の位置が並ぶ
+    carried: [原則の書き方, 別に認める書き方]
+    stuck: 「原則の書き方」「別に認める書き方」が何か、このスライドだけでは分からない。迷ったとき何を見ればよいか、社内で何を選ぶかも出てこない。脚注の「限定」が読めない
+findings:
+  - slide: ch5-summary
+    kind: conclusion-drift
+    note: デッキ全体の結論(社内は全て半角、ほかは原則。迷ったら手元の一覧)が要約にない。要約が「データや金額などの数値には半角」で、本編(全て半角)より弱い
+  - slide: ch5-summary
+    kind: undefined-term
+    note: 「原則の書き方」「別に認める書き方」が、要約だけを読む読み手には未定義
+  - slide: ch5-summary
+    kind: unreadable-sentence
+    note: 脚注の「限定」が断片の連なりで、9行になる。意味が取れない
+  - slide: ch5-summary
+    kind: unclear-ask
+    note: 読み手に何を求めるかが出ない。懸念「どれが正しいか迷ったとき、見る先がほしい」に答えがない(一覧は ch6-s2 のみ)
+  - slide: ch5-summary
+    kind: lost-position
+    note: 題が第5章の題(「数字と括弧の決まり」)と同じで、まとめとしての題に見えない。右上の「第5章のまとめ」でようやく分かる

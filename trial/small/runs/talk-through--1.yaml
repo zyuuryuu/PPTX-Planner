@@ -1,0 +1,70 @@
+scenario: talk-through
+commit: 2eff5cf
+round: 1
+# ノートを話として順に読んだ。ノートがあるのは 20 枚。ないのは toc、marks、各章扉(6枚)、ch5-summary、sources-1(計10枚)。
+steps:
+  - slide: ch1-s1
+    understood: 原則を左、別に認める書き方を右に置く図の説明。社内は解説・広報に当たらないとみなし、原則側で書くと決めた。社内の選択だと断る。ノートに「原則として法令と一致させる」という新しい内容が出る
+  - slide: ch1-s2
+    understood: 表の説明。変えたのは全角と半角だけ。理由は情報処理で全角が数値と認識されない場合があるため。後の章で示すと約束
+  - slide: ch2-s1
+    understood: 5項目を読み上げる。決まりは示さない。次は揺れ
+  - slide: ch3-s1
+    understood: 頻度の説明。講師の範囲で、件数は数えていない
+  - slide: ch3-s2
+    understood: 図の説明。左に混ざる4つ、右に人による1つ
+  - slide: ch4-s1
+    understood: 別に認める書き方でも文書内で統一。「先月の研修では全体像を扱い」と、読み手に合わせた言い方がある
+  - slide: ch4-s2
+    understood: 左から右へ読む。混ざった文書は ch4-s1 の求めに反する、と画面にない理由を補う。個人の判断に頼らない、で社内で決めたと結ぶ
+  - slide: ch5-s1
+    understood: 横書きは算用数字。引用時も直す
+  - slide: ch5-s2
+    understood: 漢数字で書く数。「か所」「箇所」の話が突然出る
+  - slide: ch5-s3
+    understood: 別に認める書き方は場合を限る
+  - slide: ch5-s4
+    understood: 千・百は漢字にしない。コンマ。単位の漢字と併用ならコンマを省ける。画面は描画がなく、ノートだけが内容を持つ
+  - slide: ch5-s5
+    understood: 決まっているのは統一であって、全角か半角かではない
+  - slide: ch5-s6
+    understood: 前のスライドと違い、数値には半角の決まりがある。つなぎは明示されている
+  - slide: ch5-s7
+    understood: ここからは社内の選択。全ての数字を半角
+  - slide: ch5-s8
+    understood: 括弧の基本と、そのほか
+  - slide: ch5-s9
+    understood: 句点は括弧の内側。例外あり
+  - slide: ch5-s10
+    understood: 注釈の範囲で位置が変わる
+  - slide: ch5-s11
+    understood: 一般では省く。公用文では2条件
+  - slide: ch6-s1
+    understood: 覚えなくてよいと伝える。一覧の行を引く例を読み上げる
+  - slide: ch6-s2
+    understood: 一覧は手元に置く。全角と半角の行に「社内の選択」の札を付けた
+findings:
+  - slide: marks, toc, ch5-summary
+    kind: stall
+    note: ノートがない10枚のうち、札の説明(marks)、目次、章のまとめ(ch5-summary)は、話す内容が要る。話し手が何を言うかが決まっていない。札「案」の意味を口頭でも説明できない
+  - slide: ch1-s1
+    kind: premature-premise
+    note: ノートの「原則として法令と一致させる」は、画面にない新しい前提で、この時点で聞き手に根拠がない
+  - slide: ch4-s2
+    kind: leap
+    note: 画面にない理由(求めに反する)をノートだけが述べる。画面を見ている聞き手に、筋の飛びが残る
+  - slide: ch4-s1
+    kind: unreadable-sentence
+    note: 「通知や報告で書き方を一つに決める理由で述べる」は、スライドの題を名詞のまま文に入れていて、話すと意味が取りにくい
+  - slide: ch5-s2
+    kind: abstraction-jump
+    note: 「か所」「箇所」の説明は、スライドの内容と懸念に関係せず、話の流れから外れる
+  - slide: ch6-s1
+    kind: point-figure-mismatch
+    note: ノートは「左の五つの項目」と言うが、図は「項目は五つあり…」を述べる連鎖の箱で、五項目が並んでいない
+  - slide: ch2-s1, ch6-s1, ch6-s2
+    kind: convention-change
+    note: ノートの文体が、話し言葉(「〜である」の語り)と、話し手への指示(「読み上げる」「伝える」「見せる」)に揺れる
+  - slide: ch5-s4, ch5-s6, ch5-s9
+    kind: point-figure-mismatch
+    note: 画面に描画がなく、ノートだけが内容を話す(持ち越し済み。1件)

@@ -1,0 +1,50 @@
+scenario: titles-and-points
+commit: 2eff5cf
+round: 1
+# 入力: views/titles-and-points.md(30行)。3段で読んだ。付録(出典の一覧)は除く。
+# 段1・段2: 一覧に章と節の要点がなく、章扉は題だけ。章扉の「この章で答える問い」も一覧にない。
+# そのため段1・2は、題と、章内のスライドの要点から組み立てて読んだ(推測を含む)。
+steps:
+  - slide: stage1-chapters
+    understood: 章の題だけ読むと、迷ったときの選び方 → 到達目標 → 今の揺れ → 原則と統一 → 数字と括弧の決まり → 手元の一覧、という順。主張の answer(迷ったら、社内は全て半角、ほかは原則。細かい決まりは覚えず一覧を見る)は、題だけでは導けない
+    stuck: 章の要点が一覧にない
+  - slide: stage2-sections
+    understood: 節の要点が一覧にない。章内のスライドの要点で補うと、各章の要点は読み取れる
+    stuck: 節の要点が一覧にない
+  - slide: stage3-ch1
+    understood: [04] 社内は解説・広報に当たらないと決めた。[05] 迷ったら、全角と半角は全て半角、ほかは原則。結論が最初に立つ
+  - slide: stage3-ch2
+    understood: [07] 5項目で書き方を選べることが目標
+  - slide: stage3-ch3
+    understood: [09] 混ざりは数字の種類、全角と半角に多い。[10] 揺れは混ざるものと人によるものの2種
+  - slide: stage3-ch4
+    understood: [12] 別に認める書き方でも文書内は統一。[13] だから社内で一つに決めた。原則側にする理由は題と要点からは分からない
+  - slide: stage3-ch5
+    understood: [15]〜[25] は5節(数字の種類、位取り、全角と半角、括弧の種類、句点の位置)の順に並ぶ。[19] は「定めなし、統一」、[20] は「数値は半角」、[21] は「全て半角(社内)」と続く。[26] がまとめ
+  - slide: stage3-ch6
+    understood: [28] 覚えなくてよい。[29] 迷ったら一覧で選ぶ。ここで依頼が明確になる
+findings:
+  - slide: titles-and-points
+    kind: stall
+    note: 一覧が章扉と節の要点を持たないので、段1・段2を機械の抜き出しだけでは通せない(道具か手順の欠陥の候補)
+  - slide: ch5-s5, ch5-s6, ch5-s7
+    kind: synonym
+    note: 題が「全角と半角の使い分け」「数値の全角と半角」「全ての数字の全角と半角」で、見分けにくい
+  - slide: ch5-s5, ch5-s6
+    kind: contradiction
+    note: 要点だけ読むと、[19]「選び方に定めはない(統一)」と[20]「半角を使う」が食い違って見える
+  - slide: ch1-s2, ch5-s7
+    kind: repetition
+    note: [05] と [21] の要点が同じ内容(全て半角)。[04] [05] [13] [21] で「社内で決めた」が4度出る
+  - slide: ch5-cover, ch5-summary
+    kind: synonym
+    note: 章扉[14]と章のまとめ[26]の題が同じ「数字と括弧の決まり」
+  - slide: ch1-s2
+    kind: wordy-sentence
+    note: [05] の要点が約60字で、読み返さないと取れない
+  - slide: ch4-s2
+    kind: leap
+    note: [13] の題「書き方を一つに決める理由」に対し、要点が決めたことだけで、理由が要点にない
+  - slide: ch5-s4, ch5-s6, ch5-s9
+    kind: point-figure-mismatch
+    note: 一覧では見えない(描画がない。持ち越し済み。1件)
