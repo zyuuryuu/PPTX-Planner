@@ -246,20 +246,36 @@ def results_dir(task, chapter=None):
 
 
 def grouped_inputs(task):
-    """inputs を、ファイルごとに (ファイル名, 項目の一覧) にまとめる。項目のない入力は、項目の一覧が空になる。"""
-    grouped = {}
+    """inputs を、ファイルごとに (ファイル名, 項目の一覧) にまとめる。項目のない入力は、項目の一覧が空になる。
+    同じファイルを、項目まで絞った入力と、まるごとの入力の両方に挙げたときは、別の2件にする。"""
+    grouped, whole = {}, []
     for entry in task["inputs"]:
         name, sep, item = entry.partition("#")
         grouped.setdefault(name, [])
         if sep:
             grouped[name].append(item)
-    return list(grouped.items())
+        else:
+            whole.append(name)
+    out = []
+    for name, items in grouped.items():
+        out.append((name, items))
+        if items and name in whole:
+            out.append((name, []))
+    return out
+
+
+NAMED_VIEW_ITEMS = ("スライドの文", "そのスライドが使う事実")
 
 
 def has_view(task, name, items):
     """この入力を、写しで渡すか。入力を限る作業の、ファイル名が決まっている入力が当たる。
-    設計セッションとPMが自分で行う作業では、項目まで絞った入力だけが当たる。"""
-    return bool(task.get("restricted") and not name.startswith("「") and (items or by_child(task)))
+    設計セッションとPMが自分で行う作業では、項目まで絞った入力だけが当たる。
+    名前の決まった写し(「スライドの文」など)は、入力を限らない作業でも写しで渡す。"""
+    if name.startswith("「"):
+        return False
+    if len(items) == 1 and items[0] in NAMED_VIEW_ITEMS:
+        return True
+    return bool(task.get("restricted") and (items or by_child(task)))
 
 
 def view_path(task, name, chapter=None):

@@ -178,7 +178,7 @@ skills:
     stages: [7, 8]
     description: スライド資料の読み手の役のセッションが、ビルドした実物を通読する手順。作業票の1行目がこの名前のときに使う。
 
-count: 132
+count: 130
 tasks:
 
 # ---- 工程0
@@ -1934,18 +1934,25 @@ tasks:
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
   checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-10, K07-11, K07-12, K07-14, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-29, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, K07-40, K07-41, K07-43, K07-44, K07-45, K07-46, K07-47, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22, KX-23, KX-24, KX-25, KX-26, KX-27, KX-28, KX-29, KX-30, KX-31, KX-32]
-  next: [inspect-chapter, read-back-slides, build-chapter, inspect-unsupported-sentences]
+  next: [inspect-chapter, build-chapter]
 
 - id: inspect-chapter
   stage: 7
-  name: 章のスライド仕様を検査する
+  name: 章のスライド仕様を1回で検査する(読み戻しを含む)
+  notes:
+    - '章ごとに起こす。読み戻しを先に書き、それまでスライドの文の写しのほかは開かない'
   role: inspector
   skill: deck-inspect
-  inputs: [00-brief.md, 01-sources.yaml, 04-storyline.yaml, 05-proof.yaml, 07-slides/, terms.yaml]
+  inputs: ['07-slides/#スライドの文', '「章の作業票」', 07-slides/]
   outputs: [checks/]
   sections:
     - 'checks.md#検査セッションの手順'
     - 'checks.md#重大な検査'
+    - 'checks.md#独立に書く'
+    - 'checks.md#比べる'
+    - 'stages/07-slide-spec.md#スライドの文'
+    - 'stages/07-slide-spec.md#読み戻しとの比較'
+    - 'stages/07-slide-spec.md#章の検査を1回で行う'
   references:
     - 'organization.md#セッションの分離'
     - 'rework.md#原則'
@@ -1957,79 +1964,26 @@ tasks:
     - 'visual-grammar.md#E: 注目'
     - 'terms.md#成果物'
     - 'writing.md#限定の引き継ぎ'
-  checks: [K07-05, K07-09, K07-14, K07-25, K07-26, K07-27, K07-28, K07-29]
-  next: [rule-on-restatements, accept-chapter]
+  checks: [K07-05, K07-09, K07-13, K07-14, K07-15, K07-25, K07-26, K07-27, K07-28, K07-29]
+  next: [rule-on-chapter-defects, rule-on-restatements, accept-chapter]
 
-- id: inspect-unsupported-sentences
+- id: rule-on-chapter-defects
   stage: 7
-  name: 裏付けのない文がないかを検査する
-  role: inspector
-  skill: deck-inspect
-  inputs: [07-slides/, '01-sources.yaml#そのスライドが使う事実']
-  restricted: true
-  restricted_by: ['writing.md#検査セッションが判断するもの']
-  outputs: [checks/]
-  sections:
-    - 'checks.md#検査セッションの手順'
-    - 'checks.md#重大な検査'
-  references:
-    - 'organization.md#セッションの分離'
-    - 'rework.md#原則'
-    - 'rework.md#不合格のときの手順'
-    - 'rework.md#記録'
-    - 'writing.md#検査セッションが判断するもの'
-    - 'writing.md#限定の引き継ぎ'
-  checks: [K07-13]
-  next: [accept-chapter]
-
-- id: read-back-slides
-  stage: 7
-  name: スライドの文だけを読んで意味を書き直す
+  name: 章の指摘を1回で裁定する
   notes:
-    - '経緯を知らない検査セッションが行う。素材台帳を読まない'
-  role: inspector
-  skill: deck-inspect
-  inputs: ['07-slides/#スライドの文']
-  restricted: true
-  outputs: [work/answers/read-back-slides-<章のID>.yaml]
+    - '章ごとに起こす。先に tools/ruling_packet.py の抜粋を読む'
+  role: designer
+  skill: deck-design-production
+  inputs: [checks/, runs/, 07-slides/]
+  outputs: []
   sections:
-    - 'checks.md#独立に書く'
+    - 'stages/07-slide-spec.md#指摘を章ごとに裁定する'
   references:
-    - 'organization.md#セッションの分離'
-    - 'rework.md#原則'
+    - 'rework.md#役割'
     - 'rework.md#不合格のときの手順'
-    - 'rework.md#記録'
-    - 'rework.md#検査と記録を守る'
-    - 'writing.md#検査セッションが判断するもの'
-    - 'writing.md#限定の引き継ぎ'
-  checks: [K07-15]
-  next: [compare-read-back]
-
-- id: compare-read-back
-  stage: 7
-  name: 書き直した意味をスライドが使う事実と比べる
-  notes:
-    - '独立に書いたセッション(read-back-slides)とは別の検査セッションが行う'
-  role: inspector
-  skill: deck-inspect
-  inputs: [07-slides/, 01-sources.yaml, work/answers/read-back-slides-<章のID>.yaml]
-  outputs: [checks/]
-  sections:
-    - 'checks.md#検査セッションの手順'
-    - 'checks.md#比べる'
-    - 'stages/07-slide-spec.md#読み戻しとの比較'
-    - 'stages/07-slide-spec.md#スライドの文'
-  references:
-    - 'organization.md#セッションの分離'
-    - 'rework.md#原則'
-    - 'rework.md#不合格のときの手順'
-    - 'rework.md#記録'
-    - 'rework.md#検査と記録を守る'
-    - 'writing.md#検査セッションが判断するもの'
-    - 'writing.md#限定と出どころ'
-    - 'writing.md#限定の引き継ぎ'
-  checks: [K07-15]
-  next: [accept-chapter]
+    - 'rework.md#直す成果物と、無効になる範囲'
+  checks: []
+  next: [write-chapter-slides, make-storyline-skeleton-brief, make-proof-skeleton-brief, accept-chapter]
 
 - id: rule-on-restatements
   stage: 7
@@ -2137,7 +2091,7 @@ tasks:
   references:
     - 'organization.md#セッションの分離'
   checks: [K07-42]
-  next: [accept-chapter]
+  next: [rule-on-chapter-defects, accept-chapter]
 
 - id: accept-chapter
   stage: 7

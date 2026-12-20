@@ -84,12 +84,13 @@ description: スライド資料の工程7から9で、設計セッションが�
 | 順 | 作業 | 名前 | 工程 | 手順 |
 |---|---|---|---|---|
 | 1 | `decide-handover-fixes` | 引き継ぎの検査の食い違いについて、成果物を直すかを決める | 7 | [tasks/decide-handover-fixes.md](tasks/decide-handover-fixes.md) |
-| 2 | `rule-on-restatements` | 言い直しのスライドを統合するか残すかを決める | 7 | [tasks/rule-on-restatements.md](tasks/rule-on-restatements.md) |
-| 3 | `decide-phrase-fix` | 言い回しの反復の直し方を決める | 7 | [tasks/decide-phrase-fix.md](tasks/decide-phrase-fix.md) |
-| 4 | `review-term-application` | 語の登録の申請を審査する | 7 | [tasks/review-term-application.md](tasks/review-term-application.md) |
-| 5 | `prepare-summary` | 要約のスライドを用意する | 8 | [tasks/prepare-summary.md](tasks/prepare-summary.md) |
-| 6 | `rule-on-defects` | エラーの候補を裁定する | 8 | [tasks/rule-on-defects.md](tasks/rule-on-defects.md) |
-| 7 | `add-past-feedback-scenario` | ユーザーの指摘を「過去の指摘」の場面に加える | 8 | [tasks/add-past-feedback-scenario.md](tasks/add-past-feedback-scenario.md) |
-| 8 | `record-reactions` | 発表の後の反応を記録する | 9 | [tasks/record-reactions.md](tasks/record-reactions.md) |
-| 9 | `sort-feedback` | 指摘を整理し、反映先の範囲を提案する | 9 | [tasks/sort-feedback.md](tasks/sort-feedback.md) |
-| 10 | `revise-rules` | 規則を足し、既存の規則と整理する | 9 | [tasks/revise-rules.md](tasks/revise-rules.md) |
+| 2 | `rule-on-chapter-defects` | 章の指摘を1回で裁定する | 7 | [tasks/rule-on-chapter-defects.md](tasks/rule-on-chapter-defects.md) |
+| 3 | `rule-on-restatements` | 言い直しのスライドを統合するか残すかを決める | 7 | [tasks/rule-on-restatements.md](tasks/rule-on-restatements.md) |
+| 4 | `decide-phrase-fix` | 言い回しの反復の直し方を決める | 7 | [tasks/decide-phrase-fix.md](tasks/decide-phrase-fix.md) |
+| 5 | `review-term-application` | 語の登録の申請を審査する | 7 | [tasks/review-term-application.md](tasks/review-term-application.md) |
+| 6 | `prepare-summary` | 要約のスライドを用意する | 8 | [tasks/prepare-summary.md](tasks/prepare-summary.md) |
+| 7 | `rule-on-defects` | エラーの候補を裁定する | 8 | [tasks/rule-on-defects.md](tasks/rule-on-defects.md) |
+| 8 | `add-past-feedback-scenario` | ユーザーの指摘を「過去の指摘」の場面に加える | 8 | [tasks/add-past-feedback-scenario.md](tasks/add-past-feedback-scenario.md) |
+| 9 | `record-reactions` | 発表の後の反応を記録する | 9 | [tasks/record-reactions.md](tasks/record-reactions.md) |
+| 10 | `sort-feedback` | 指摘を整理し、反映先の範囲を提案する | 9 | [tasks/sort-feedback.md](tasks/sort-feedback.md) |
+| 11 | `revise-rules` | 規則を足し、既存の規則と整理する | 9 | [tasks/revise-rules.md](tasks/revise-rules.md) |

@@ -161,4 +161,7 @@ findings:
 
 ## 次の作業
 
+分かれる場合と、順序が決まっていない場合がある。
+
+- `rule-on-chapter-defects` 章の指摘を1回で裁定する(設計セッション、スキル `deck-design-production`)
 - `accept-chapter` 章を受け入れる(PM、スキル `deck-pm-7`)

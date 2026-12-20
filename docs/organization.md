@@ -433,10 +433,8 @@ not_promised:
 | 7 | `assign-chapters` | 章を執筆のセッションに割り振る | PM |
 | 7 | `write-chapter-slides` | 章のスライド仕様を書く | 執筆のセッション |
 | 7 | `check-chapter-machine` | 章のスライド仕様を機械で検査する | 機械 |
-| 7 | `inspect-chapter` | 章のスライド仕様を検査する | 検査セッション |
-| 7 | `inspect-unsupported-sentences` | 裏付けのない文がないかを検査する | 検査セッション |
-| 7 | `read-back-slides` | スライドの文だけを読んで意味を書き直す | 検査セッション |
-| 7 | `compare-read-back` | 書き直した意味をスライドが使う事実と比べる | 検査セッション |
+| 7 | `inspect-chapter` | 章のスライド仕様を1回で検査する(読み戻しを含む) | 検査セッション |
+| 7 | `rule-on-chapter-defects` | 章の指摘を1回で裁定する | 設計セッション |
 | 7 | `rule-on-restatements` | 言い直しのスライドを統合するか残すかを決める | 設計セッション |
 | 7 | `build-chapter` | 章を実物に差し替えてビルドする | 機械 |
 | 7 | `inspect-chapter-images` | 描いた結果の画像を検査する | 検査セッション |
@@ -496,13 +494,13 @@ not_promised:
 | `deck-design-4` | 設計セッション | 4 | 3 |
 | `deck-design-5` | 設計セッション | 5 | 3 |
 | `deck-design-6` | 設計セッション | 6 | 5 |
-| `deck-design-production` | 設計セッション | 7〜9 | 10 |
+| `deck-design-production` | 設計セッション | 7〜9 | 11 |
 | `deck-pm-7` | PM | 7 | 3 |
 | `deck-pm-8` | PM | 8 | 3 |
 | `deck-pm-9` | PM | 9 | 2 |
 | `deck-collect` | 収集セッション | 1 | 3 |
 | `deck-write` | 執筆のセッション | 7 | 1 |
-| `deck-inspect` | 検査セッション | 0〜9 | 27 |
+| `deck-inspect` | 検査セッション | 0〜9 | 24 |
 | `deck-read` | 読み手の役のセッション | 7〜8 | 3 |
 
 <!-- tasks:end -->

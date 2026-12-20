@@ -1033,6 +1033,17 @@ def test_work_order(t):
         t.expect(code == 2, f"--input の誤りを拒む: {why}")
     code, _, _ = tool("work_order.py", "collect-facts", "--input", f"調査依頼={base / 'src' / 'request.md'}")
     t.expect(code == 2, "--input は --make-views なしでは拒む")
+    deck = base / "repo" / "deck"
+    (deck / "07-slides").mkdir()
+    (deck / "01-sources.yaml").write_text("- id: F-1\n  statement: 事実\n", encoding="utf-8")
+    (deck / "07-slides" / "ch2.yaml").write_text(
+        "- id: ch2-s1\n  title: 題\n  point: 要点\n  notes: 話す言葉\n  sources: [F-1]\n", encoding="utf-8")
+    code, out, err = tool("work_order.py", "inspect-chapter", "--chapter", "ch2", "--make-views", deck)
+    view = base / "repo" / "restricted" / "inspect-chapter-ch2" / "views" / "07-slides" / "ch2.yaml"
+    text = view.read_text(encoding="utf-8") if view.is_file() else ""
+    t.expect(code == 0 and "要点" in text and "話す言葉" not in text and "F-1" not in text
+             and "「スライドの文」だけ" in out and "\n- `07-slides/`\n" in out,
+             "入力を限らない作業でも、スライドの文の写しを作り、まるごとの入力は別の行に残す", (out + err)[-400:])
     shutil.rmtree(base)
 
 

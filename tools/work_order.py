@@ -18,7 +18,7 @@
 
 --target は、対象を何回でも渡せる。機械の作業では、コマンドの「<資料のディレクトリ>」を、最初の対象に置き換える。
 
---make-views は、入力を限る作業(restricted)の写しを作る。決まりは docs/organization.md の「限った入力の写し」にある。
+--make-views は、入力を限る作業(restricted)の写しを作る。名前の決まった写し(「スライドの文」など)を入力に持つ作業でも作る。決まりは docs/organization.md の「限った入力の写し」にある。
   項目まで絞った入力(「ファイル#項目」「ファイル#-項目」)ごとに、渡してよい部分だけの写しを作る。項目のない入力は、まるごと複製する。
   作業票の入力に、写しのパスを書く。写しを作れない入力は、作業票に「写しを作れない」と理由を出す。
   置き場は <リポジトリの根>/restricted/<作業のid>/。--chapter があれば restricted/<作業のid>-<章のID>/。
@@ -329,6 +329,11 @@ def make_views(task, deck, folder, chapter, given=None):
     return results
 
 
+def uses_views(task):
+    """作業票の入力に写しが出るか。入力を限る作業と、名前の決まった写しを入力に持つ作業が当たる。"""
+    return bool(task.get("restricted") or any(has_view(task, n, i) for n, i in grouped_inputs(task)))
+
+
 def view_lines(task, args):
     """入力を限る作業の「入力」。写しを作る指定があれば作り、写しのパスを書く。"""
     if not args.make_views:
@@ -450,7 +455,7 @@ def for_session(src, task, args):
         out += [f"モデル: `{model}`(起こす側が、このモデルで起こす。organization.md「役ごとのモデル」)"]
     out += [""]
     out += target_lines(args) + note_lines(task)
-    out += ["", "入力:"] + (view_lines(task, args) if task.get("restricted") else input_lines(task))
+    out += ["", "入力:"] + (view_lines(task, args) if uses_views(task) else input_lines(task))
     out += ["", "読まないもの:"] + unread_lines(src, task, args)
     out += ["", "成果物:"] + output_lines(src.plan, task, lambda ref: f"作業のファイルに写した「{ref.partition('#')[2]}」")
     out += results_notice(task, args.chapter)
@@ -527,9 +532,9 @@ def main():
     if task is None:
         print(f"作業 {args.task} が工程表にない。--list で一覧を出せる", file=sys.stderr)
         return 1
-    if args.make_views and not task.get("restricted"):
+    if args.make_views and not uses_views(task):
         print(f"作業 {args.task} は、入力を限る作業でない。写しは作らない", file=sys.stderr)
-    if args.input and not (args.make_views and task.get("restricted")):
+    if args.input and not (args.make_views and uses_views(task)):
         print("--input は、入力を限る作業で --make-views と一緒に使う", file=sys.stderr)
         return 2
     try:
