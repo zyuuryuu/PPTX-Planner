@@ -1,10 +1,6 @@
 K07-10 不合格 章のブランチが、その章のスライド仕様以外のファイルを変えていない(1件のうち 1件)
   × 07-slides/ch4.yaml「--base の指定がない」 理由: 比べる元の版がない。--base に、章のブランチを分けた元のブランチを指定する
-K07-40 不合格 描画上の診断に、文字と背景の色の差、隣り合う色の差、1枚で使う色相の数を含める(3件のうち 3件)
-  × 07-slides/ch4.yaml ch4-s1「build/diagnostics.json」、07-slides/ch4.yaml ch4-s2「build/diagnostics.json」、07-slides/ch4.yaml ch4-cover「build/diagnostics.json」 理由: このスライドの描画上の診断がない、または古い
-K07-41 不合格 その章をビルドし、描画上の診断(文字のあふれ、要素の重なり、描かれなかった内容、文字の大きさの下限)が0件である(3件のうち 3件)
-  × 07-slides/ch4.yaml ch4-s1「build/diagnostics.json」、07-slides/ch4.yaml ch4-s2「build/diagnostics.json」、07-slides/ch4.yaml ch4-cover「build/diagnostics.json」 理由: 描画の結果が、今の成果物より古い。描き直す
 KX-24 不合格 期限(`due`)がその工程までの約束は、果たす先(`fulfilled_by`)を持ち、果たす先が資料にある。期限が工程7以降でスライドを果たす先にした約束は、そのスライドの仕様がある(19件のうち 4件)
   × promises.yaml PM-02「例を全て架空にし、社名、部署名、実在の文書の文面を載せない、due: 7、ful…」、promises.yaml PM-03「スライドに載せる決まりと数字の全てに、「公用文作成の考え方」の中の場所が分かる……」、promises.yaml PM-04「出典のない数字を載せない、due: 7、fulfilled_by: []」 理由: 果たす先(fulfilled_by)がない
   × promises.yaml PM-17「「公用文作成の考え方」に例がない側は言葉だけで示し、作った例を載せない、due:…」 理由: 果たすスライドの仕様がない: ch5-s6、ch5-s9
-合格 50件、不合格 4件、警告 0件、書式の誤り 0件、未実装 10件。1件の全ての行は --id <検査のID> で出す
+合格 52件、不合格 2件、警告 0件、書式の誤り 0件、未実装 10件。1件の全ての行は --id <検査のID> で出す
