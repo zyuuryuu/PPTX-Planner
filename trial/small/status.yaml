@@ -104,6 +104,30 @@ wording:
     new: 別に認める書き方としている
   - old: 別の書き方も認めている
     new: 別に認める書き方も置いている
+- target: 03-chapters.yaml
+  base: 27cbf3e
+  commit: 07b0198
+  replace:
+  - old: "一つの文書の中では混在させない\n  qualifiers:\n"
+    new: "文書内では混在させない\n  qualifiers:\n  - 一つの文書の中で\n"
+  - old: 一つの文書の中の統一
+    new: 文書内の統一
+- target: 02-answers.yaml
+  base: 27cbf3e
+  commit: 07b0198
+  replace:
+  - old: "一つの文書の中で同じ用語の表記を混在させない、という考え方を押さえておく\n  qualifiers: [公用文,"
+    new: "文書内で同じ用語の表記を混在させない、という考え方を押さえておく\n  qualifiers: [一つの文書の中で, 公用文,"
+  - old: 文書の中で一つにそろえる
+    new: 文書内で一つにそろえる
+- target: 02-claims.yaml
+  base: 27cbf3e
+  commit: 07b0198
+  replace:
+  - old: "一つの文書の中で表記を混在させない\n  qualifiers:\n"
+    new: "文書内で表記を混在させない\n  qualifiers:\n  - 一つの文書の中で\n"
+  - old: 一つの文書の中で混在させない求め
+    new: 文書内で混在させない求め
 fixed:
 - record: checks/inspect-plan--all--1.yaml
   target: 01-plan.yaml
