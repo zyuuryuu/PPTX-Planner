@@ -1,0 +1,31 @@
+# checks/build-chapter--ch1--1.yaml
+task: build-chapter
+target: 07-slides/ch1.yaml
+commit: 3652e1e
+round: 1
+results:
+- check: K07-40
+  item: ch1-s1
+  verdict: pass
+  quote: '診断の項目: text-contrast=7.56、adjacent-contrast=None、hue-count=0'
+- check: K07-41
+  item: ch1-s1
+  verdict: pass
+  quote: 描画上の診断 0件
+- check: K07-40
+  item: ch1-s2
+  verdict: pass
+  quote: '診断の項目: text-contrast=7.56、adjacent-contrast=None、hue-count=0'
+- check: K07-41
+  item: ch1-s2
+  verdict: fail
+  quote: '描画上の診断 1件: overflow: 中身が、使える領域(高さ 457px)に収まらない(130px はみ出す)'
+  reason: 描画上の診断がある
+- check: K07-40
+  item: ch1-cover
+  verdict: pass
+  quote: '診断の項目: text-contrast=7.56、adjacent-contrast=None、hue-count=0'
+- check: K07-41
+  item: ch1-cover
+  verdict: pass
+  quote: 描画上の診断 0件
