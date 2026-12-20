@@ -22,3 +22,4 @@
 - 工程5(道具・進行役): compare-restored-points の記録の commit に、取り込み前の版を渡した(進行役の誤り)ため record-fix が止まった。ビルドの「要点の文が2回」の診断が K05-16 の合わせ方とぶつかる。
 - 工程6: 型の見本8つ。K06-03(構造の tree が hierarchical を伝える等6件)、K06-06/11(versus が描画にない)を残した(進行役判断: 試行を進める。第6回も描画の制約が残った)。check-patterns-machine 1回約10分。
 - 工程6(道具): read-relations-from-sample の入力「build/#見本の画像」の写しを work_order.py が作れない(第6回も aborted)。進行役が build/samples/slides を複製した。
+- 工程6(手順): read-relations-from-sample の答えの書式が作業のファイルに写っておらず、検査が target に画像名、relations を answer の下に書いた。進行役が書式に写し替えた。

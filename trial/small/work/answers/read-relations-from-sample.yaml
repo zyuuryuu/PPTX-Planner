@@ -1,33 +1,47 @@
-# 画像だけから読み取った関係。合否は判定しない。
-- target: 01-ch5-s7
-  answer:
-    relations: [causal, connected, emphasized]
-    note: 左右2つの箱を矢印でつなぐ。右の箱が太枠で強調されている。矢印の向きから、左から右への関係と読める
-- target: 02-ch4-s2
-  answer:
-    relations: [ordered, causal, connected]
-    note: 3つの箱を「ので」と書いた矢印でつなぐ。理由から結論へ進む連鎖と読める
-- target: 03-ch6-s2
-  answer:
-    relations: [grouped, equal-weight, main-and-sub]
-    note: 同じ体裁の5項目を縦に並べる。各項目は、見出しと、字下げした補足の組である
-- target: 04-ch5-s5
-  answer:
-    relations: [emphasized, main-and-sub]
-    note: 太枠の1文が主で、その下の小さな文が補足と読める
-- target: 05-ch5-s10
-  answer:
-    relations: [ordered, connected, emphasized]
-    note: 番号を付けた3つの箱を矢印でつなぐ。手順の順序と読める。3番目の箱が太枠で強調されている
-- target: 06-ch3-s1
-  answer:
-    relations: [comparable, grouped, equal-weight, emphasized]
-    note: 4行の項目を同じ観点(頻度)で比べる表。頻度の列が太枠で強調されている
-- target: 07-ch5-s8
-  answer:
-    relations: [hierarchical, grouped, main-and-sub, emphasized]
-    note: 左の「括弧」から3つの分類、さらにその先の具体例へ枝分かれする木。「基本」が太枠で強調されている。右の破線の箱は補足と読める。3分類が漏れなく重なりなく分かれているかは、画像から分からない
-- target: 08-ch5-s4
-  answer:
-    relations: []
-    note: 「この型は描けない」という破線の枠だけがある。項目の間の関係は読み取れない
+# 画像だけから読み取った関係。合否は判定しない。進行役が書式(06-patterns.md)に合わせて写し替えた
+- target: ch5-s7
+  relations:
+  - causal
+  - connected
+  - emphasized
+  answer: 左右2つの箱を矢印でつなぐ。右の箱が太枠で強調されている。矢印の向きから、左から右への関係と読める
+- target: ch4-s2
+  relations:
+  - ordered
+  - causal
+  - connected
+  answer: 3つの箱を「ので」と書いた矢印でつなぐ。理由から結論へ進む連鎖と読める
+- target: ch6-s2
+  relations:
+  - grouped
+  - equal-weight
+  - main-and-sub
+  answer: 同じ体裁の5項目を縦に並べる。各項目は、見出しと、字下げした補足の組である
+- target: ch5-s5
+  relations:
+  - emphasized
+  - main-and-sub
+  answer: 太枠の1文が主で、その下の小さな文が補足と読める
+- target: ch5-s10
+  relations:
+  - ordered
+  - connected
+  - emphasized
+  answer: 番号を付けた3つの箱を矢印でつなぐ。手順の順序と読める。3番目の箱が太枠で強調されている
+- target: ch3-s1
+  relations:
+  - comparable
+  - grouped
+  - equal-weight
+  - emphasized
+  answer: 4行の項目を同じ観点(頻度)で比べる表。頻度の列が太枠で強調されている
+- target: ch5-s8
+  relations:
+  - hierarchical
+  - grouped
+  - main-and-sub
+  - emphasized
+  answer: 左の「括弧」から3つの分類、さらにその先の具体例へ枝分かれする木。「基本」が太枠で強調されている。右の破線の箱は補足と読める。3分類が漏れなく重なりなく分かれているかは、画像から分からない
+- target: ch5-s4
+  relations: []
+  answer: 「この型は描けない」という破線の枠だけがある。項目の間の関係は読み取れない
