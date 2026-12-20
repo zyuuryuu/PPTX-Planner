@@ -33,6 +33,19 @@ artifacts:
     checks:
     - checks/check-brief-machine--all--3.yaml
 slides: {}
+wording:
+- target: 01-plan.yaml
+  base: 3a53be2
+  commit: 86d6633
+  replace:
+  - &id001
+    old: 基準
+    new: 「公用文作成の考え方」
+- target: 01-hypotheses.yaml
+  base: 3a53be2
+  commit: 86d6633
+  replace:
+  - *id001
 fixed:
 - record: checks/inspect-plan--all--1.yaml
   target: 01-plan.yaml
