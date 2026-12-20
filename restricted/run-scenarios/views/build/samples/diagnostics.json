@@ -1,0 +1,335 @@
+{
+ "tool": "tools/render.py",
+ "level": "samples",
+ "inputs_hash": "702574c108c72f1d44b85a6b3249b5016623314b",
+ "count": 8,
+ "measures": [
+  "text-contrast",
+  "adjacent-contrast",
+  "hue-count"
+ ],
+ "patterns": [
+  "annotated-image-steps",
+  "architecture-diagram",
+  "bar-chart",
+  "before-after",
+  "cause-chain",
+  "er-diagram",
+  "flowchart",
+  "pie-chart",
+  "plain-list",
+  "statement",
+  "step-flow",
+  "table",
+  "tree"
+ ],
+ "pdf": null,
+ "summary": {
+  "error": 1,
+  "warning": 1,
+  "info": 0
+ },
+ "slides": [
+  {
+   "id": "ch5-s7",
+   "no": 1,
+   "kind": "見本",
+   "chapter": "ch5",
+   "mode": "spec",
+   "spec": "06-samples/before-after.yaml",
+   "type": "before-after",
+   "file": "slides/01-ch5-s7",
+   "title": [
+    "全ての数字の全角と半角"
+   ],
+   "point": [
+    "社内の通知や報告では、文書内で統一するため、社内の選択として全ての数字を半角にそろえる"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [
+    "after"
+   ],
+   "notes": "",
+   "inputs_hash": "702574c108c72f1d44b85a6b3249b5016623314b",
+   "diagnostics": [],
+   "wraps": [
+    {
+     "target": "before.text",
+     "lines": [
+      "半角は、データや金額などの",
+      "数値に用いる。そのほかは特に",
+      "定めがなく、文書内で統一する"
+     ]
+    },
+    {
+     "target": "after.text",
+     "lines": [
+      "社内の通知や報告では、",
+      "全ての数字を半角にそろえる"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch4-s2",
+   "no": 2,
+   "kind": "見本",
+   "chapter": "ch4",
+   "mode": "spec",
+   "spec": "06-samples/cause-chain.yaml",
+   "type": "cause-chain",
+   "file": "slides/02-ch4-s2",
+   "title": [
+    "通知や報告で書き方を一つに決める理由"
+   ],
+   "point": [
+    "文書内で書き方が混ざらないよう、社内の通知や報告では、迷ったときの書き方を社内で一つに決めた"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [],
+   "notes": "",
+   "inputs_hash": "702574c108c72f1d44b85a6b3249b5016623314b",
+   "diagnostics": [
+    {
+     "slide": "ch4-s2",
+     "kind": "footnote-lines",
+     "severity": "warning",
+     "target": "footnote",
+     "message": "脚注が 5 行になった(目安は2行まで)"
+    }
+   ],
+   "wraps": [
+    {
+     "target": "chain[0]",
+     "lines": [
+      "書き方には、文書の",
+      "目的や読み手に",
+      "応じた工夫の余地がある"
+     ]
+    },
+    {
+     "target": "chain[1]",
+     "lines": [
+      "個人の判断に任せると、",
+      "文書内で書き方が混ざる",
+      "(通知や報告で算用数字と",
+      "漢数字が混ざる例を特に",
+      "多く見かける)"
+     ]
+    },
+    {
+     "target": "chain[2]",
+     "lines": [
+      "社内の選択: 社内の",
+      "通知や報告では、",
+      "迷ったときの書き方を",
+      "社内で一つに決めた"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch6-s2",
+   "no": 3,
+   "kind": "見本",
+   "chapter": "ch6",
+   "mode": "spec",
+   "spec": "06-samples/plain-list.yaml",
+   "type": "plain-list",
+   "file": "slides/03-ch6-s2",
+   "title": [
+    "迷ったときに見る一覧"
+   ],
+   "point": [
+    "社員は、次に通知や報告を書くときから、迷ったら手元の一覧で書き方を選ぶ"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [],
+   "notes": "",
+   "inputs_hash": "702574c108c72f1d44b85a6b3249b5016623314b",
+   "diagnostics": [],
+   "wraps": []
+  },
+  {
+   "id": "ch5-s5",
+   "no": 4,
+   "kind": "見本",
+   "chapter": "ch5",
+   "mode": "spec",
+   "spec": "06-samples/statement.yaml",
+   "type": "statement",
+   "file": "slides/04-ch5-s5",
+   "title": [
+    "全角と半角の使い分け"
+   ],
+   "point": [
+    "全角と半角の使い分けは、文書ごとに方針を決めて文書内で統一する"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [
+    "point"
+   ],
+   "notes": "",
+   "inputs_hash": "702574c108c72f1d44b85a6b3249b5016623314b",
+   "diagnostics": [],
+   "wraps": []
+  },
+  {
+   "id": "ch5-s10",
+   "no": 5,
+   "kind": "見本",
+   "chapter": "ch5",
+   "mode": "spec",
+   "spec": "06-samples/step-flow.yaml",
+   "type": "step-flow",
+   "file": "slides/05-ch5-s10",
+   "title": [
+    "文末の注釈と句点"
+   ],
+   "point": [
+    "文末の括弧が注釈のときは、部分的な注釈なら閉じ括弧の後に、文章全体の注釈なら開き括弧の前に句点を打つ"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [
+    "steps[2]"
+   ],
+   "notes": "",
+   "inputs_hash": "702574c108c72f1d44b85a6b3249b5016623314b",
+   "diagnostics": [],
+   "wraps": [
+    {
+     "target": "steps[1].name",
+     "lines": [
+      "2. 注釈が",
+      "かかる範囲を見る"
+     ]
+    },
+    {
+     "target": "steps[2].description",
+     "lines": [
+      "部分的な注釈なら、",
+      "閉じ括弧の後"
+     ]
+    },
+    {
+     "target": "steps[2].description",
+     "lines": [
+      "二つ以上の文や",
+      "文章全体の注釈なら、",
+      "最後の文と開き括弧の間"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch3-s1",
+   "no": 6,
+   "kind": "見本",
+   "chapter": "ch3",
+   "mode": "spec",
+   "spec": "06-samples/table.yaml",
+   "type": "table",
+   "file": "slides/06-ch3-s1",
+   "title": [
+    "文書内で混ざる書き方"
+   ],
+   "point": [
+    "文書内の混ざりは数字の種類、全角と半角に特に多く、位取りと桁の区切り、括弧の種類ではときどき起きる"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [
+    "rows[0]"
+   ],
+   "notes": "",
+   "inputs_hash": "702574c108c72f1d44b85a6b3249b5016623314b",
+   "diagnostics": [],
+   "wraps": []
+  },
+  {
+   "id": "ch5-s8",
+   "no": 7,
+   "kind": "見本",
+   "chapter": "ch5",
+   "mode": "spec",
+   "spec": "06-samples/tree.yaml",
+   "type": "tree",
+   "file": "slides/07-ch5-s8",
+   "title": [
+    "括弧の種類と用法"
+   ],
+   "point": [
+    "括弧は（）と「」を基本とし、【】とほかの括弧は文書内で用法を統一する"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [
+    "基本(入れ子もそのまま重ねる)"
+   ],
+   "notes": "",
+   "inputs_hash": "702574c108c72f1d44b85a6b3249b5016623314b",
+   "diagnostics": [],
+   "wraps": []
+  },
+  {
+   "id": "ch5-s4",
+   "no": 8,
+   "kind": "見本",
+   "chapter": "ch5",
+   "mode": "spec",
+   "spec": "06-samples/versus.yaml",
+   "type": "versus",
+   "file": "slides/08-ch5-s4",
+   "title": [
+    "大きな数の区切り方"
+   ],
+   "point": [
+    "四桁以上の数は三桁ごとにコンマで区切り、兆・億・万の単位は漢字で書く"
+   ],
+   "colors": {
+    "text_contrast_min": 7.56,
+    "adjacent_contrast_min": null,
+    "hues": 0
+   },
+   "emphasis": [],
+   "notes": "",
+   "inputs_hash": "702574c108c72f1d44b85a6b3249b5016623314b",
+   "diagnostics": [
+    {
+     "slide": "ch5-s4",
+     "kind": "unrendered",
+     "severity": "error",
+     "target": "body.type",
+     "message": "型 versus の描画がない(描ける型: annotated-image-steps, architecture-diagram, bar-chart, before-after, cause-chain, er-diagram, flowchart, pie-chart, plain-list, statement, step-flow, table, tree)"
+    }
+   ],
+   "wraps": []
+  }
+ ]
+}
