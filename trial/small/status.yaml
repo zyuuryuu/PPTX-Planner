@@ -62,11 +62,30 @@ artifacts:
     - checks/inspect-claims--all--1.yaml
   03-chapters.yaml:
     state: draft
-    commit: f8185ff
+    commit: 06fb526
     rounds: 3
     checks:
     - checks/check-chapters-machine--all--3.yaml
+    - checks/check-storyline-machine--all--1.yaml
     - checks/inspect-chapters--all--1.yaml
+  04-chapter-states.yaml:
+    state: checked
+    commit: 06fb526
+    rounds: 1
+    checks:
+    - checks/check-storyline-machine--all--1.yaml
+  04-scenarios.yaml:
+    state: checked
+    commit: 06fb526
+    rounds: 1
+    checks:
+    - checks/check-storyline-machine--all--1.yaml
+  04-storyline.yaml:
+    state: draft
+    commit: 06fb526
+    rounds: 1
+    checks:
+    - checks/check-storyline-machine--all--1.yaml
 slides: {}
 wording:
 - target: 01-plan.yaml
