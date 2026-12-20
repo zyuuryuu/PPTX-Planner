@@ -444,7 +444,11 @@ def unread_lines(src, task, args):
 
 def for_session(src, task, args):
     """LLMの担当の作業票。"""
-    out = [f"/{task['skill']}", "", header(task), f"手順は、スキル `{task['skill']}` の `tasks/{task['id']}.md` にある。", ""]
+    out = [f"/{task['skill']}", "", header(task), f"手順は、スキル `{task['skill']}` の `tasks/{task['id']}.md` にある。"]
+    model = src.plan.roles[task["role"]].get("model")
+    if model:
+        out += [f"モデル: `{model}`(起こす側が、このモデルで起こす。organization.md「役ごとのモデル」)"]
+    out += [""]
     out += target_lines(args) + note_lines(task)
     out += ["", "入力:"] + (view_lines(task, args) if task.get("restricted") else input_lines(task))
     out += ["", "読まないもの:"] + unread_lines(src, task, args)

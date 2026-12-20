@@ -37,6 +37,7 @@
 #   rules   スキルの「守ること」に写す見出し。「文書#見出し」の形で書く
 #   rules_after  「守ること」のうち、作業の一覧の後に置く見出し。禁止と入力の制限に関わらない決まりを書く
 #   report  報告の書式を定めた見出し。作業票が指す
+#   model   子セッションを起こすモデル。作業票に出す。書かない担当は、起こす側の既定のモデル
 roles:
   designer:
     rules:
@@ -56,6 +57,7 @@ roles:
       - 'rework.md#原則'
       - 'rework.md#検査と記録を守る'
   collector:
+    model: claude-sonnet-5-5
     rules:
       - 'organization.md#セッションの分離'
       - 'organization.md#呼び出しを小さく保つ'
@@ -75,6 +77,7 @@ roles:
     report:
       - 'organization.md#完了の報告'
   inspector:
+    model: claude-sonnet-5-5
     rules:
       - 'organization.md#セッションの分離'
       - 'organization.md#呼び出しを小さく保つ'
@@ -89,6 +92,7 @@ roles:
       - 'rework.md#記録'
       - 'rework.md#不合格のときの手順'
   reader:
+    model: claude-sonnet-5-5
     rules:
       - 'organization.md#セッションの分離'
       - 'organization.md#呼び出しを小さく保つ'
@@ -1730,7 +1734,7 @@ tasks:
   stage: 7
   name: 章のスライド仕様を書く
   notes:
-    - '章の作業票のファイル名は未決定である'
+    - '章の作業票は work/chapter-brief/<章のID>.yaml(tools/chapter_brief.py が作る)。上流の成果物は開かない'
   role: writer
   skill: deck-write
   inputs: ['「章の作業票」', 06-samples/]

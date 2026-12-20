@@ -72,6 +72,8 @@ ROLE_LINE = re.compile(r"^担当: (.+?)。$")
 BRIEF = "00-brief.md"
 
 
+MODELS = ("claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5")   # 役ごとのモデル(organization.md「役ごとのモデル」)
+
 def as_list(value):
     return value if isinstance(value, list) else [value]
 
@@ -259,9 +261,11 @@ def check_skills(plan, docs):
     for role, entry in plan.roles.items():
         if role not in ROLES or role in NO_SKILL:
             errors.append(f"roles の {role}: スキルを持てない担当である")
-        if not isinstance(entry, dict) or not set(entry) <= {"rules", "rules_after", "report"} or not entry.get("rules"):
-            errors.append(f"roles の {role}: 項目は rules、rules_after、report で、rules は必ず書く")
+        if not isinstance(entry, dict) or not set(entry) <= {"rules", "rules_after", "report", "model"} or not entry.get("rules"):
+            errors.append(f"roles の {role}: 項目は rules、rules_after、report、model で、rules は必ず書く")
             continue
+        if "model" in entry and entry["model"] not in MODELS:
+            errors.append(f"roles の {role}: model は {'、'.join(MODELS)} のどれか")
         for key in ("rules", "rules_after", "report"):
             refs = entry.get(key, [])
             if not isinstance(refs, list) or any(not isinstance(x, str) for x in refs):

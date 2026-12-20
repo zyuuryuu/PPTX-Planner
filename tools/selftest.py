@@ -931,6 +931,12 @@ def test_chapter_brief(t):
     t.expect(code != 0 and "ch9" in (out + err), "chapter_brief.py は、章構成にない章を拒む", (out + err)[-200:])
 
 
+def test_role_model(t):
+    """役ごとのモデルが、検査の作業票に出る。"""
+    code, out, err = tool("work_order.py", "inspect-chapter", "--chapter", "ch1")
+    t.expect(code == 0 and "モデル: `claude-sonnet-5-5`" in out, "work_order.py は、工程表の roles の model を作業票に出す", (out + err)[:300])
+
+
 def test_work_order(t):
     """work_order.py --input が、ファイル名の決まらない入力を写しの置き場に複製する(docs/organization.md の「限った入力の写し」)。"""
     base = Path(tempfile.mkdtemp(prefix="selftest-wo-"))
@@ -1007,6 +1013,7 @@ def main(argv=None):
     test_brief(t)
     test_ruling_packet(t)
     test_chapter_brief(t)
+    test_role_model(t)
     test_chapter_render_diag(t)
     test_work_order(t)
     if "tmp" in _BUILD:
