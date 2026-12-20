@@ -1,0 +1,290 @@
+# ストーリーラインの骨組み(工程4、write-storyline-skeleton。設計セッションが書いた)
+# 題、要点、限定は書かない。章ごとの write-storyline-chapter が書く。
+# form: point_from のスライドは、節が1つだけの章(ch1, ch2, ch3, ch4, ch6)では章の要点を引き(point_from: chapter)、
+# 1枚だけの節(ch5-2, ch5-4)では節の要点を引く(point_from: section)。
+rules:
+  - 用語は語彙表の語のまま使う。とくに「公用文作成の考え方」「解説・広報」「別に認める書き方」「文書内」「原則の書き方」は言い換えない。禁止語(基準、広報向け、別の書き方、違う表記、一つの文書の中)を使わない
+  - 今回の回は「勉強会」、先月の回は「研修」と呼び分ける。受講者は「社員」と呼ぶ
+  - 社内の通知や報告を原則の側で書くことと、全ての数字を半角にそろえることは、決まりではなく社内で選んだこととして書く。これらのスライドの provenance は proposal とする
+  - 「公用文作成の考え方」の決まりを述べるスライドは provenance を cited とし、今の通知や報告の揺れを述べるスライドは practice とする
+  - 「データや金額などの数値」は「等」ではなく「など」で書く。出典の限定を文字列のまま写す部分は除く
+  - 5項目の名前と順は、数字の種類、位取りと桁の区切り、全角と半角、括弧の種類、括弧と句点の位置で固定する。章をまたいでこの順に並べる
+  - 例は全て架空にする。社名、部署名、個人名、実在の文書の文面を載せない。例は役割のスライドにせず、要点を持つスライドの中で示す
+  - 到達目標のスライド(ch2-s1)は、章の要点を引いたうえで、5項目を「〜を選べる」の「できる」形で本文に並べる
+  - 縦書きの決まりは、横書きの通知や報告と比べるための限定としてだけ触れる。数字と括弧以外の表記と文体は扱わない
+slides:
+  # ---- ch1 迷ったときの選び方(導入、1節、2枚)
+  - id: ch1-s1
+    chapter: ch1
+    section: ch1-1
+    question: 迷ったとき、どちらの側の書き方を選べばよいのか
+    form: point
+    role: null
+    required: null
+    from: [Q1, Q1.2]
+    evidence: [F002, F006, F035]
+    provenance: proposal
+    objection: null
+    contradiction: null
+    gist: 5項目とも「公用文作成の考え方」の原則の書き方を選ぶ。これは社内で選んだことである
+  - id: ch1-s2
+    chapter: ch1
+    section: ch1-1
+    question: 決まりが一つに定めない点は、どうそろえるのか
+    form: point_from
+    role: null
+    required: null
+    from: [Q1, Q1.3.1.3]
+    evidence: [F022, F024]
+    provenance: proposal
+    objection: null
+    contradiction: null
+    gist: 全角と半角は、社内の選択として全て半角にそろえる(章の要点を引く)
+  # ---- ch2 到達目標(1節、1枚)
+  - id: ch2-s1
+    chapter: ch2
+    section: ch2-1
+    question: 勉強会の後に、何を選べるようになるのか
+    form: point_from
+    role: null
+    required: goals
+    from: [Q1.1]
+    evidence: [F034]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 5項目の書き方を自分で選べるようになる(章の要点を引く)
+  # ---- ch3 今の書き方の揺れ(1節、2枚)
+  - id: ch3-s1
+    chapter: ch3
+    section: ch3-1
+    question: 今の通知や報告では、どこで書き方が混ざっているのか
+    form: point
+    role: null
+    required: null
+    from: [Q1.4]
+    evidence: [F035, F036, F037]
+    provenance: practice
+    objection: null
+    contradiction: null
+    gist: 同じ文書の中で算用数字と漢数字、全角と半角が混ざる例が特に多く、桁の区切りと括弧の種類はときどき揺れる
+  - id: ch3-s2
+    chapter: ch3
+    section: ch3-1
+    question: 括弧と句点の位置は、どう揺れているのか
+    form: point_from
+    role: null
+    required: null
+    from: [Q1.4]
+    evidence: [F038, F039]
+    provenance: practice
+    objection: null
+    contradiction: null
+    gist: 句点の位置は書く人によって違い、揺れはこの5項目に収まる(章の要点を引く)
+  # ---- ch4 原則と統一の考え方(1節、2枚)
+  - id: ch4-s1
+    chapter: ch4
+    section: ch4-1
+    question: 表記は何に合わせるのが原則で、どこに別に認める書き方があるのか
+    form: point
+    role: null
+    required: null
+    from: [Q1.2]
+    evidence: [F002, F005]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 原則は法令と一致させ、解説・広報では別に認める書き方を用いる場合がある
+  - id: ch4-s2
+    chapter: ch4
+    section: ch4-1
+    question: なぜ、社内の通知や報告では書き方を一つに決めるのか
+    form: point_from
+    role: null
+    required: null
+    from: [Q1.2, Q1.4]
+    evidence: [F002, F006, F035]
+    provenance: cited
+    objection: {claim: C2, index: 0}
+    contradiction: null
+    gist: 文書内で混在させない求めがあり、今は混ざる例が多いため、選ぶ側を一つにする(章の要点を引く。原則の側を選ぶのは社内の選択と添える)
+  # ---- ch5 数字と括弧の決まり(5節、11枚)
+  - id: ch5-s1
+    chapter: ch5
+    section: ch5-1
+    question: 横書きの通知や報告では、どの数字を使うのか
+    form: point
+    role: null
+    required: null
+    from: [Q1.3.1.1]
+    evidence: [F009, F014, F015]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 横書きでは算用数字を使い、縦書きの漢数字を引くときも算用数字にする
+  - id: ch5-s2
+    chapter: ch5
+    section: ch5-1
+    question: 横書きでも漢数字で書くのは、どんなときか
+    form: point
+    role: null
+    required: null
+    from: [Q1.3.1.1]
+    evidence: [F010, F012, F017, F018]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 概数、語を構成する数、訓による数え方は漢数字で書く
+  - id: ch5-s3
+    chapter: ch5
+    section: ch5-1
+    question: 漢数字の場面で、算用数字を使ってよいときはあるのか
+    form: point
+    role: null
+    required: null
+    from: [Q1.3.1.1]
+    evidence: [F011, F013, F016]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 別に認める書き方は、概数の書き方の工夫、広報等で数を数える場合、引用で元の表記を示す場合に限られる
+  - id: ch5-s4
+    chapter: ch5
+    section: ch5-2
+    question: 大きな数は、どう区切って書くのか
+    form: point_from
+    role: null
+    required: null
+    from: [Q1.3.1.2]
+    evidence: [F019, F020, F021]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 三桁ごとのコンマと、兆・億・万の漢字(節の要点を引く。コンマを省く書き方は限定に回す)
+  - id: ch5-s5
+    chapter: ch5
+    section: ch5-3
+    question: 全角と半角の使い分けに、決まりはあるのか
+    form: point
+    role: null
+    required: null
+    from: [Q1.3.1.3]
+    evidence: [F022, F023]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 特に定めはなく、使い分けの考え方を文書内で統一する
+  - id: ch5-s6
+    chapter: ch5
+    section: ch5-3
+    question: 数値を示すときは、全角と半角のどちらを使うのか
+    form: point
+    role: null
+    required: null
+    from: [Q1.3.1.3]
+    evidence: [F024]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: データや金額などの数値には半角を用いる
+  - id: ch5-s7
+    chapter: ch5
+    section: ch5-3
+    question: 全ての数字を半角にそろえてよいのか
+    form: point
+    role: null
+    required: null
+    from: [Q1.3.1.3, Q1]
+    evidence: [F022, F024]
+    provenance: proposal
+    objection: {claim: C3, index: 0}
+    contradiction: null
+    gist: 決まりではないが、文書内で統一するための社内の選択として全て半角にそろえる
+  - id: ch5-s8
+    chapter: ch5
+    section: ch5-4
+    question: どの括弧を、どう使い分けるのか
+    form: point_from
+    role: null
+    required: null
+    from: [Q1.3.2.1]
+    evidence: [F025, F026, F027, F028]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: （）と「」が基本で、【】とほかの括弧は文書内で用法を統一する(節の要点を引く)
+  - id: ch5-s9
+    chapter: ch5
+    section: ch5-5
+    question: 括弧の中で文が終わるとき、句点はどこに打つのか
+    form: point
+    role: null
+    required: null
+    from: [Q1.3.2.2]
+    evidence: [F029, F030]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 閉じ括弧の前に打つ。引用や文以外、名詞で終わる場合は打たない
+  - id: ch5-s10
+    chapter: ch5
+    section: ch5-5
+    question: 文末の括弧が注釈のときは、句点はどこに打つのか
+    form: point
+    role: null
+    required: null
+    from: [Q1.3.2.2]
+    evidence: [F031, F032]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 部分的な注釈なら閉じ括弧の後、文や文章全体の注釈なら最後の文と括弧の間に打つ
+  - id: ch5-s11
+    chapter: ch5
+    section: ch5-5
+    question: 括弧の中の句点を省いてよいときはあるのか
+    form: point
+    role: null
+    required: null
+    from: [Q1.3.2.2]
+    evidence: [F033]
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 省けるのは、解説・広報で文の終わりがはっきりしている場合に限られる
+  # ---- ch6 手元で見る一覧(結び、1節、2枚)
+  - id: ch6-s1
+    chapter: ch6
+    section: ch6-1
+    question: 5項目のそれぞれで、結局どちらを選ぶのか
+    form: point
+    role: null
+    required: null
+    from: [Q1, Q1.3]
+    evidence: [F009, F019, F022, F024, F025, F029, F031]
+    provenance: proposal
+    objection: null
+    contradiction: null
+    gist: 5項目とも原則の書き方を選び、全角と半角は半角にそろえる、の一つの方針で足りる
+  - id: ch6-s2
+    chapter: ch6
+    section: ch6-1
+    question: 迷ったときは、何を見て決めればよいのか
+    form: point_from
+    role: null
+    required: null
+    from: [Q1, Q1.3]
+    evidence: [F009, F010, F012, F019, F020, F022, F024, F025, F027, F029, F031]
+    provenance: proposal
+    objection: null
+    contradiction: null
+    gist: 手元の一覧で5項目の書き方を選ぶ。本文は5項目の選び方の一覧にする(章の要点を引く)
+promises:
+  - id: PM-01
+    fulfilled_by: [ch6-s2]
+  - id: PM-05
+    fulfilled_by: [ch2-s1, ch4-s1]
+  - id: PM-08
+    fulfilled_by: [ch5-s6]
+  - id: PM-09
+    fulfilled_by: [ch1-s1, ch1-s2, ch4-s2, ch5-s7]
