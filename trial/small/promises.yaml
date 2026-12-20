@@ -90,6 +90,45 @@ promises:
     due: 4
     fulfilled_by: [ch6-1]
     look_for: [覚えなくてよい細かい決まり]
+  - id: PM-13
+    what: 選ぶ書き方の側に載せる例の数字を、全て半角で書く。社内の選択(全て半角)と食い違わないようにする
+    said: 21ページで全て半角にそろえると言っているので、選ぶ側に全角があると受講者が迷います。そろえてください
+    from: requests/A5-1.md
+    due: 5
+    fulfilled_by: [ch5-s4]
+    look_for: [1億]
+    must_not: [１億]
+  - id: PM-14
+    what: 素材台帳の事実の番号(F022 など)を、スライドに出さない
+    said: 受講者には意味が分かりません。スライドには出さないでください
+    from: requests/A5-1.md
+    due: 5
+    fulfilled_by: [ch1-s2]
+    look_for: []
+    must_not: [F0]
+  - id: PM-15
+    what: 5項目の呼び方を、数字の種類、位取りと桁の区切り、全角と半角、括弧の種類、括弧と句点の位置にそろえる
+    said: 同じものなら、どちらかにそろえてください
+    from: requests/A5-1.md
+    due: 5
+    fulfilled_by: [ch1-s2, ch2-s1, ch3-s1, ch6-s1, ch6-s2]
+    look_for: {ch1-s2: [括弧と句点の位置], ch2-s1: [括弧と句点の位置], ch3-s1: [数字の種類], ch6-s1: [括弧と句点の位置], ch6-s2: [括弧と句点の位置]}
+  - id: PM-16
+    what: 書き方を一つに決めた理由の2段目に、通知や報告で書き方が混ざった例を特に多く見かけるという依頼者の話を、出どころと、件数を数えていないことを示して添える
+    said: このまま見せてよいです。件数を数えていないと書くなら、それで結構です
+    from: requests/A5-1.md
+    due: 7
+    fulfilled_by: [ch4-s2]
+    look_for: []
+    look_for_none: 出どころと件数を数えていないことは、出典の欄と事実の限定で示す。スライドの文に正しく載るかは、語で確かめられない。検査セッションが見る
+  - id: PM-17
+    what: 「公用文作成の考え方」に例がない側は言葉だけで示し、作った例を載せない
+    said: 言葉だけでよいです。作った例は載せないでください
+    from: requests/A5-1.md
+    due: 7
+    fulfilled_by: [ch5-s6, ch5-s9]
+    look_for: []
+    look_for_none: 作った例がないことは、語で確かめられない。例が事実にあるかは、検査セッションが見る
 not_promised:
   - {answer: requests/A0-2.md, reason: 答えるべき問いの選択と、ブリーフの読み取りの確認だけで、資料に入れるものはない}
   - {answer: requests/A1-1.md, reason: 探索の計画の承認と、計画の言い方をそろえる指摘だけで、資料に入れるものはない。出典の控えは PM-03 のとおりでよいという確認である}
