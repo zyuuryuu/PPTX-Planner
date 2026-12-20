@@ -88,12 +88,15 @@ artifacts:
     - checks/check-storyline-machine--all--4.yaml
     - checks/inspect-storyline--all--1.yaml
   05-proof.yaml:
-    state: draft
-    commit: '4580737'
-    rounds: 4
+    state: checked
+    commit: a8635f1
+    rounds: 5
     checks:
-    - checks/check-proof-machine--all--4.yaml
+    - checks/check-proof-machine--all--5.yaml
     - checks/inspect-proof--all--1.yaml
+    carried_over:
+    - record: checks/inspect-proof--all--1.yaml
+      rows: 88
 slides: {}
 wording:
 - target: 01-plan.yaml
