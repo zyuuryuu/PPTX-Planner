@@ -271,6 +271,14 @@ wording:
     new: 文書内で書き方が混ざる
   - old: 解説・広報等を含め、一つの文書の中で同じ用語の表記が混ざらない
     new: 解説・広報を含め、一つの文書の中で同じ用語の書き方が混ざらない
+- target: 02-claims.yaml
+  base: 325747e
+  commit: 082b27f
+  replace:
+  - old: 文書内で表記を混在させない
+    new: 文書内で表記が混ざらないようにする
+  - old: 文書内で混在させない求め
+    new: 文書内で書き方が混ざらないようにする求め
 fixed:
 - record: checks/inspect-plan--all--1.yaml
   target: 01-plan.yaml
