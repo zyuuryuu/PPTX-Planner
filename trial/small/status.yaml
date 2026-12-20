@@ -65,6 +65,12 @@ artifacts:
     - checks/compare-derived-answer--all--1.yaml
     - checks/compare-summary-reading--all--1.yaml
     - checks/inspect-claims--all--1.yaml
+  03-chapters.yaml:
+    state: checked
+    commit: 9bf5809
+    rounds: 1
+    checks:
+    - checks/check-chapters-machine--all--1.yaml
 slides: {}
 wording:
 - target: 01-plan.yaml
