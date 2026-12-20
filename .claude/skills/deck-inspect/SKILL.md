@@ -87,13 +87,10 @@ description: スライド資料の検査セッションが、成果物を検査�
 | 18 | `read-relations-from-sample` | 見本の画像だけから関係を読み取る | 6 | [tasks/read-relations-from-sample.md](tasks/read-relations-from-sample.md) |
 | 19 | `inspect-samples` | 型の見本を検査する | 6 | [tasks/inspect-samples.md](tasks/inspect-samples.md) |
 | 20 | `compare-handover` | PMの説明を設計の成果物と比べる | 7 | [tasks/compare-handover.md](tasks/compare-handover.md) |
-| 21 | `inspect-chapter` | 章のスライド仕様を検査する | 7 | [tasks/inspect-chapter.md](tasks/inspect-chapter.md) |
-| 22 | `inspect-unsupported-sentences` | 裏付けのない文がないかを検査する | 7 | [tasks/inspect-unsupported-sentences.md](tasks/inspect-unsupported-sentences.md) |
-| 23 | `read-back-slides` | スライドの文だけを読んで意味を書き直す | 7 | [tasks/read-back-slides.md](tasks/read-back-slides.md) |
-| 24 | `compare-read-back` | 書き直した意味をスライドが使う事実と比べる | 7 | [tasks/compare-read-back.md](tasks/compare-read-back.md) |
-| 25 | `inspect-chapter-images` | 描いた結果の画像を検査する | 7 | [tasks/inspect-chapter-images.md](tasks/inspect-chapter-images.md) |
-| 26 | `inspect-summary-evidence` | 要約に添えた根拠を検査する | 8 | [tasks/inspect-summary-evidence.md](tasks/inspect-summary-evidence.md) |
-| 27 | `inspect-final-images` | 最終の出力の画像の写り込みを検査する | 9 | [tasks/inspect-final-images.md](tasks/inspect-final-images.md) |
+| 21 | `inspect-chapter` | 章のスライド仕様を1回で検査する(読み戻しを含む) | 7 | [tasks/inspect-chapter.md](tasks/inspect-chapter.md) |
+| 22 | `inspect-chapter-images` | 描いた結果の画像を検査する | 7 | [tasks/inspect-chapter-images.md](tasks/inspect-chapter-images.md) |
+| 23 | `inspect-summary-evidence` | 要約に添えた根拠を検査する | 8 | [tasks/inspect-summary-evidence.md](tasks/inspect-summary-evidence.md) |
+| 24 | `inspect-final-images` | 最終の出力の画像の写り込みを検査する | 9 | [tasks/inspect-final-images.md](tasks/inspect-final-images.md) |
 
 ## 守ること(続き)
 
