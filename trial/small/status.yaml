@@ -2,11 +2,14 @@
 artifacts:
   00-brief.md:
     state: draft
-    commit: a2241b1
-    rounds: 2
+    commit: c0f0855
+    rounds: 3
     checks:
-    - checks/check-brief-machine--all--2.yaml
+    - checks/check-brief-machine--all--3.yaml
     - checks/inspect-brief--all--1.yaml
+    carried_over:
+    - record: checks/inspect-brief--all--1.yaml
+      rows: 3
   01-hypotheses.yaml:
     state: checked
     commit: 3a53be2
@@ -23,6 +26,12 @@ artifacts:
     carried_over:
     - record: checks/inspect-plan--all--1.yaml
       rows: 5
+  promises.yaml:
+    state: draft
+    commit: c0f0855
+    rounds: 3
+    checks:
+    - checks/check-brief-machine--all--3.yaml
 slides: {}
 fixed:
 - record: checks/inspect-plan--all--1.yaml
