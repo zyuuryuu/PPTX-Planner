@@ -62,41 +62,38 @@ artifacts:
     - checks/inspect-claims--all--1.yaml
   03-chapters.yaml:
     state: draft
-    commit: a913f46
-    rounds: 3
+    commit: '4580737'
+    rounds: 4
     checks:
     - checks/check-chapters-machine--all--3.yaml
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-storyline-machine--all--4.yaml
     - checks/inspect-chapters--all--1.yaml
   04-chapter-states.yaml:
     state: checked
-    commit: a913f46
-    rounds: 3
+    commit: '4580737'
+    rounds: 4
     checks:
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-storyline-machine--all--4.yaml
   04-scenarios.yaml:
     state: checked
-    commit: a913f46
-    rounds: 3
+    commit: '4580737'
+    rounds: 4
     checks:
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-storyline-machine--all--4.yaml
   04-storyline.yaml:
     state: draft
-    commit: a913f46
-    rounds: 3
+    commit: '4580737'
+    rounds: 4
     checks:
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-storyline-machine--all--4.yaml
     - checks/inspect-storyline--all--1.yaml
   05-proof.yaml:
-    state: checked
-    commit: 663d695
-    rounds: 3
+    state: draft
+    commit: '4580737'
+    rounds: 4
     checks:
-    - checks/check-proof-machine--all--3.yaml
+    - checks/check-proof-machine--all--4.yaml
     - checks/inspect-proof--all--1.yaml
-    carried_over:
-    - record: checks/inspect-proof--all--1.yaml
-      rows: 88
 slides: {}
 wording:
 - target: 01-plan.yaml
