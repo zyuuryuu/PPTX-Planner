@@ -1,0 +1,46 @@
+# checks/compare-sample-relations--all--2.yaml
+task: compare-sample-relations
+target: work/answers/read-relations-from-sample.yaml
+commit: db42968
+round: 2
+results:
+- check: K06-12
+  item: ch5-s7:before-after
+  verdict: fail
+  quote: 'implies: [''opposed'', ''ordered'']、読み取り: [''causal'', ''connected'', ''emphasized'']'
+  reason: '読み取りにだけある関係: causal、connected。implies にだけある関係: opposed、ordered'
+- check: K06-12
+  item: ch4-s2:cause-chain
+  verdict: fail
+  quote: 'implies: [''causal'', ''ordered'']、読み取り: [''ordered'', ''causal'', ''connected'']'
+  reason: '読み取りにだけある関係: connected'
+- check: K06-12
+  item: ch6-s2:plain-list
+  verdict: fail
+  quote: 'implies: []、読み取り: [''grouped'', ''equal-weight'', ''main-and-sub'']'
+  reason: '読み取りにだけある関係: equal-weight、grouped、main-and-sub'
+- check: K06-12
+  item: ch5-s5:statement
+  verdict: fail
+  quote: 'implies: [''emphasized'']、読み取り: [''emphasized'', ''main-and-sub'']'
+  reason: '読み取りにだけある関係: main-and-sub'
+- check: K06-12
+  item: ch5-s10:step-flow
+  verdict: fail
+  quote: 'implies: [''ordered'']、読み取り: [''ordered'', ''connected'', ''emphasized'']'
+  reason: '読み取りにだけある関係: connected'
+- check: K06-12
+  item: ch3-s1:table
+  verdict: fail
+  quote: 'implies: [''comparable'']、読み取り: [''comparable'', ''grouped'', ''equal-weight'', ''emphasized'']'
+  reason: '読み取りにだけある関係: equal-weight、grouped'
+- check: K06-12
+  item: ch5-s8:tree
+  verdict: fail
+  quote: 'implies: [''hierarchical'']、読み取り: [''hierarchical'', ''grouped'', ''main-and-sub'', ''emphasized'']'
+  reason: '読み取りにだけある関係: grouped、main-and-sub'
+- check: K06-12
+  item: ch5-s4:versus
+  verdict: fail
+  quote: 'implies: [''opposed'', ''comparable'']、読み取り: []'
+  reason: 'implies にだけある関係: comparable、opposed'
