@@ -1,0 +1,413 @@
+# ストーリーライン(tools/storyline_brief.py --join が章の成果物をつないだ。直すときは章の成果物か、つないだ後のこのファイル)
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  question: 迷ったとき、どちらの側の書き方を選べばよいのか
+  title: 迷ったときに選ぶ側
+  point: 社内では、迷ったら5項目とも「公用文作成の考え方」の原則の書き方を選ぶことにした
+  qualifiers:
+  - 社内の通知や報告は解説・広報に当たらないとみなす
+  - 文書の目的や種類、想定される読み手に応じた工夫の余地
+  - 引用部分を除く
+  not_copied:
+  - qualifier: 原則として
+    reason: 要点の「原則の書き方」で述べている
+  - qualifier: 表「公用文の分類例」がおおよそ示すとおり
+    reason: 分類の表は扱わない。社内の通知や報告をどう扱うかは、限定の「解説・広報に当たらないとみなす」で示す
+  - qualifier: 解説・広報等で原則と異なる表記を用いる場合
+    reason: 社内の通知や報告は解説・広報に当たらないとみなすため、原則と異なる表記を用いる場合を選ばない。限定の1つ目で述べている
+  - qualifier: 一つの文書の中で
+    reason: 文書内で書き方をそろえる点は、次のスライドの要点(章の要点)で述べる。この要点は選ぶ側だけを述べる
+  - qualifier: 同じ用語
+    reason: 同上。この要点は、同じ用語の表記の混在を述べていない
+  - qualifier: 依頼者が見てきた範囲
+    reason: 依頼者の証言は選ぶ理由の背景として使う。要点は今の揺れの程度を述べていない
+  - qualifier: 社内の通知や報告
+    reason: 要点の「社内では」と、限定の1つ目で述べている
+  - qualifier: 同じ文書の中
+    reason: 要点は今の揺れを述べていない
+  - qualifier: 特に多い
+    reason: 要点は今の揺れの程度を述べていない
+  - qualifier: 件数は数えていない
+    reason: 要点は件数を述べていない
+  provenance: proposal
+  from:
+  - Q1
+  - Q1.2
+  evidence:
+  - F002
+  - F006
+  - F035
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-1
+  question: 決まりが一つに定めない点は、どうそろえるのか
+  title: 全角と半角のそろえ方
+  point_from: section
+  qualifiers:
+  - 特に定めはない
+  - 文書内で統一
+  - 社内の通知や報告は解説・広報に当たらないとみなす
+  not_copied:
+  - qualifier: データや金額等の数値を示す場合
+    reason: 章の要点の「社内の選択で全て半角にそろえる」で述べている。この場合に半角を用いる記述を、全ての数字に広げたのが社内の選択である
+  - qualifier: 情報処理において
+    reason: 章の要点は、全角の数字が数値として認識されない理由を述べていない
+  - qualifier: 場合がある
+    reason: 同上。全角の数字が認識されない場合についての限定であり、章の要点は述べていない
+  provenance: proposal
+  from:
+  - Q1
+  - Q1.3.1.3
+  evidence:
+  - F022
+  - F024
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 勉強会の後に、何を選べるようになるのか
+  title: 勉強会の到達目標
+  point_from: section
+  required: goals
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F034
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: 今の通知や報告では、どこで書き方が混ざっているのか
+  title: 文書内で混ざる書き方
+  point: 文書内の混ざりは算用数字と漢数字、数字の全角と半角に特に多く、桁の区切りと括弧の種類ではときどき起きる
+  qualifiers:
+  - 依頼者が見てきた範囲
+  - 社内の通知や報告
+  - 同じ文書の中
+  - 件数は数えていない
+  not_copied: []
+  provenance: practice
+  from:
+  - Q1.4
+  evidence:
+  - F035
+  - F036
+  - F037
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: 括弧と句点の位置は、どう揺れているのか
+  title: 括弧と句点の位置の揺れ
+  point_from: section
+  qualifiers:
+  - 依頼者が見てきた範囲
+  - 社内の通知や報告
+  - 人によって
+  - 件数は数えていない
+  not_copied: []
+  provenance: practice
+  from:
+  - Q1.4
+  evidence:
+  - F038
+  - F039
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: 表記は何に合わせるのが原則で、どこに別に認める書き方があるのか
+  title: 表記の原則と別に認める書き方
+  point: 公用文の表記は原則として法令と一致させ、解説・広報では別に認める書き方を用いる場合がある
+  qualifiers:
+  - 表「公用文の分類例」がおおよそ示すとおり
+  - 文書の目的や種類、想定される読み手に応じた工夫の余地
+  - 広く一般に向けた解説や広報
+  - 文書の目的や対象となる読み手によっては
+  - 効果的な場合がある
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F002
+  - F005
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: なぜ、社内の通知や報告では書き方を一つに決めるのか
+  title: 通知や報告で書き方を一つに決める理由
+  point_from: section
+  provenance: cited
+  from:
+  - Q1.2
+  - Q1.4
+  evidence:
+  - F002
+  - F006
+  - F035
+  objection:
+    claim: C2
+    index: 0
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 横書きの通知や報告では、どの数字を使うのか
+  title: 横書きで使う数字
+  point: 横書きでは、縦書きの漢数字を引用する場合も含めて、算用数字を使う
+  qualifiers:
+  - 横書き
+  - 縦書き
+  - 原則として
+  - 縦書きされた漢数字を横書きで引用する場合
+  not_copied:
+  - qualifier: 告示や質問主意書に対する答弁書等
+    reason: 縦書きで漢数字を省略せず用いる文書の種類の限定で、横書きで使う数字を述べるこの文の範囲に関わらない
+  provenance: cited
+  from:
+  - Q1.3.1.1
+  evidence:
+  - F009
+  - F014
+  - F015
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 横書きでも漢数字で書くのは、どんなときか
+  title: 漢数字で書く数
+  point: 横書きでも、概数と語を構成する数、訓による数え方は漢数字で書く
+  qualifiers:
+  - 横書き
+  - 概数
+  - 語を構成する数
+  - 常用漢字表の訓による数え方など
+  - 算用数字を使う横書き
+  - 漢数字を用いる場合には「箇」
+  - 横書きで算用数字を用いる場合
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.1.1
+  evidence:
+  - F010
+  - F012
+  - F017
+  - F018
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-1
+  question: 漢数字の場面で、算用数字を使ってよいときはあるのか
+  title: 数字の種類で別に認める書き方
+  point: 数字の種類で別に認める書き方は、概数を算用数字で書く工夫、解説・広報での数え方、引用で元の表記を示す場合に限られる
+  qualifiers:
+  - 概数
+  - 算用数字で統一したい場合
+  - 原則は「一つ、二つ、三つ…」
+  - 一般の社会生活において
+  - 横書き
+  - 広報等で明確に数を数えているような場合などに限って
+  - 〜することがある
+  - 縦書きされた漢数字を横書きで引用する場合
+  - 元の表記を示すために
+  - 場合もある
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.1.1
+  evidence:
+  - F011
+  - F013
+  - F016
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 大きな数は、どう区切って書くのか
+  title: 大きな数の区切り方
+  point_from: section
+  provenance: cited
+  from:
+  - Q1.3.1.2
+  evidence:
+  - F019
+  - F020
+  - F021
+- id: ch5-s5
+  chapter: ch5
+  section: ch5-3
+  question: 全角と半角の使い分けに、決まりはあるのか
+  title: 全角と半角の使い分け
+  point: 全角と半角の使い分けは、文書ごとに考え方を決めて文書内で統一する
+  qualifiers:
+  - 特に定めはない
+  - 文書内で統一
+  - 印刷文字(フォント)の選択によっては
+  - 場合がある
+  - 年月日などの一まとまりの部分
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.1.3
+  evidence:
+  - F022
+  - F023
+- id: ch5-s6
+  chapter: ch5
+  section: ch5-3
+  question: 数値を示すときは、全角と半角のどちらを使うのか
+  title: 数値の全角と半角
+  point: データや金額などの数値を示すときは、半角の数字を使う
+  qualifiers:
+  - データや金額等の数値を示す場合
+  - 情報処理において
+  - 場合がある
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.1.3
+  evidence:
+  - F024
+- id: ch5-s7
+  chapter: ch5
+  section: ch5-3
+  question: 全ての数字を半角にそろえてよいのか
+  title: 全ての数字の全角と半角
+  point: 社内の通知や報告では、文書内で統一するため、社内の選択として全ての数字を半角にそろえる
+  qualifiers:
+  - 特に定めはない
+  - 文書内で統一
+  not_copied:
+  - qualifier: データや金額等の数値を示す場合
+    reason: 半角を用いる決まりが及ぶ範囲の限定である。この文は、その決まりを根拠に社内の選択として全ての数字へ広げる案を述べており、限定はこの文の範囲を狭めない。決まりの範囲は、スライドの中で根拠として示す
+  - qualifier: 情報処理において
+    reason: 全角の数字が数値として認識されない場面の限定で、社内の選択を述べるこの文の範囲に関わらない
+  - qualifier: 場合がある
+    reason: 全角の数字が数値として認識されないことの頻度の限定で、社内の選択を述べるこの文の範囲に関わらない
+  provenance: proposal
+  from:
+  - Q1.3.1.3
+  - Q1
+  evidence:
+  - F022
+  - F024
+  objection:
+    claim: C3
+    index: 0
+- id: ch5-s8
+  chapter: ch5
+  section: ch5-4
+  question: どの括弧を、どう使い分けるのか
+  title: 括弧の種類と用法
+  point_from: section
+  provenance: cited
+  from:
+  - Q1.3.2.1
+  evidence:
+  - F025
+  - F026
+  - F027
+  - F028
+- id: ch5-s9
+  chapter: ch5
+  section: ch5-5
+  question: 括弧の中で文が終わるとき、句点はどこに打つのか
+  title: 括弧内で終わる文の句点
+  point: 括弧の中で文が終わるときは、閉じ括弧の前に句点を打つ
+  qualifiers:
+  - 括弧の中で文が終わる場合
+  - 引用部分や文以外(名詞、単語としての使用、強調表現、日付等)に用いる場合は打たない
+  - 文が名詞で終わる場合は打たない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.2.2
+  evidence:
+  - F029
+  - F030
+- id: ch5-s10
+  chapter: ch5
+  section: ch5-5
+  question: 文末の括弧が注釈のときは、句点はどこに打つのか
+  title: 文末の注釈と句点
+  point: 文末の括弧が注釈のときは、部分的な注釈なら閉じ括弧の後に、文章全体の注釈なら開き括弧の前に句点を打つ
+  qualifiers:
+  - 文末に括弧がある場合
+  - 部分的な注釈
+  - 二つ以上の文、又は文章全体の注釈
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3.2.2
+  evidence:
+  - F031
+  - F032
+- id: ch5-s11
+  chapter: ch5
+  section: ch5-5
+  question: 括弧の中の句点を省いてよいときはあるのか
+  title: 括弧内の句点の省略
+  point: 括弧の中の句点を省けるのは、解説・広報で文の終わりがはっきりしている場合に限られる
+  qualifiers:
+  - 解説・広報等では
+  - そこで文が終わっていることがはっきりしている場合に限って
+  - 省略することがある
+  not_copied:
+  - qualifier: 一般の社会生活においては
+    reason: 一般の社会生活では括弧内の句点を省略することが多いという慣行の限定で、「公用文作成の考え方」が省略を認める範囲を述べるこの文の範囲に関わらない
+  provenance: cited
+  from:
+  - Q1.3.2.2
+  evidence:
+  - F033
+- id: ch6-s1
+  chapter: ch6
+  section: ch6-1
+  question: 5項目のそれぞれで、結局どちらを選ぶのか
+  title: 5項目の選び方の方針
+  point: 5項目の選び方は、原則の書き方を選び、数字は半角にそろえる、という一つの方針にまとまる
+  qualifiers:
+  - 社内の通知や報告
+  - 横書き
+  - 四桁以上の数
+  - 特に定めはない
+  - 文書内で統一
+  - データや金額等の数値を示す場合
+  - 情報処理において
+  - 場合がある
+  - 基本とする
+  - 入れ子の場合もそのまま重ねる
+  - 括弧の中で文が終わる場合
+  - 文末に括弧がある場合
+  - 部分的な注釈
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1
+  - Q1.3
+  evidence:
+  - F009
+  - F019
+  - F022
+  - F024
+  - F025
+  - F029
+  - F031
+- id: ch6-s2
+  chapter: ch6
+  section: ch6-1
+  question: 迷ったときは、何を見て決めればよいのか
+  title: 迷ったときに見る一覧
+  point_from: section
+  provenance: proposal
+  from:
+  - Q1
+  - Q1.3
+  evidence:
+  - F009
+  - F010
+  - F012
+  - F019
+  - F020
+  - F022
+  - F024
+  - F025
+  - F027
+  - F029
+  - F031
