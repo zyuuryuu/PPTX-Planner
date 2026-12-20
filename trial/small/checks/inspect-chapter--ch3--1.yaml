@@ -1,0 +1,45 @@
+task: inspect-chapter
+target: ch3
+commit: 3778935
+round: 1
+model: claude-sonnet-5-5
+results:
+  # K07-13 裏付けのない文がない(文の項目ごと)
+  - {check: K07-13, item: ch3-s1#title, verdict: pass, quote: "文書内で混ざる書き方", reason: null}
+  - {check: K07-13, item: ch3-s1#point, verdict: pass, quote: "文書内の混ざりは数字の種類、全角と半角に特に多く、位取りと桁の区切り、括弧の種類ではときどき起きる"}
+  - {check: K07-13, item: ch3-s1#body, verdict: pass, quote: "数字の種類、全角と半角 | 特に多い / 位取りと桁の区切り、括弧の種類 | ときどき"}
+  - {check: K07-13, item: ch3-s1#notes, verdict: pass, quote: "大きな数に桁の区切りを付けるかどうかや、同じ用途に違う種類の括弧を使うことは、ときどき見かける。"}
+  - {check: K07-13, item: ch3-s2#title, verdict: pass, quote: "混ざる揺れと人による揺れ"}
+  - {check: K07-13, item: ch3-s2#body, verdict: pass, quote: "書く人によって違う揺れ: 括弧と句点の位置(F038「5は人によってばらばら」)"}
+  - {check: K07-13, item: ch3-s2#notes, verdict: pass, quote: "右は、括弧と句点の位置のように、書く人によってばらばらになる揺れである。"}
+  # K07-14 限定の残存
+  - {check: K07-14, item: ch3-s1, verdict: pass, quote: "qualifiers に 依頼者が見てきた範囲、社内の通知や報告、同じ文書の中、特に多い、件数は数えていない。ノート「担当者が見てきた範囲での話で、件数は数えていない」。F037 の「ときどき」は表の「ときどき」に残る"}
+  - check: K07-14
+    item: ch3-s2
+    verdict: fail
+    quote: "not_copied: 特に多い(理由: 混ざる程度は、前のスライドの要点で述べる)。図の「文書内で混ざる揺れ」の下には 数字の種類、全角と半角 だけがある"
+    reason: 「特に多い」を写さない理由は、混ざる程度を前のスライドで述べることである。しかし図は、混ざる揺れの下に F035・F036 の2項目だけを並べ、F037 の位取りと桁の区切り、括弧の種類(ときどき混ざる)を載せない。「例」とする断りは、ノートにしかない。図の文だけでは、混ざる揺れがこの2項目に限ると読め、理由が限定の欠落を補うと言い切れない
+  # K07-15 読み戻し(work/answers/read-back-ch3.yaml と事実の比較)
+  - {check: K07-15, item: ch3-s1, verdict: pass, quote: "読み戻し「数字の種類と、全角と半角の混在は特に多い。位取りと桁の区切り、括弧の種類の混在はときどき起きる」。F035・F036「特に多く見かける」、F037「ときどき」と合う。範囲、件数の限定はスライドの qualifiers にあり落としたものとしない"}
+  - {check: K07-15, item: ch3-s2, verdict: pass, quote: "読み戻し「同じ文書の中で混ざる揺れ…書く人によって違う揺れで、括弧と句点の位置」。F038「5は人によってばらばら」と主体も合い、事実にないことを述べていない"}
+  # K07-25 削る・重複・主体
+  - {check: K07-25, item: ch3-s1, verdict: pass, quote: "表の2行は F035〜F037 の全項目を頻度で分けており、削れる文も重複もない。主体は「担当者が見てきた範囲」と、見た人が書かれている"}
+  - {check: K07-25, item: ch3-s2, verdict: pass, quote: "「数字の種類」「全角と半角」は s1 と重なるが、混ざる群と人による群に分ける新しい関係を示す。ノートの主体は「担当者が見てきた範囲」"}
+  # K07-26 言い直し
+  - {check: K07-26, item: ch3-s2, verdict: pass, quote: "s2 の要点は「揺れの違い」だけを述べ(not_copied の理由)、s1 の頻度の言い直しではない。言い直しとして挙げるものはない"}
+  # K07-27 既知の内容の説明
+  - {check: K07-27, item: ch3-s1, verdict: pass, quote: "ブリーフの既知は「公用文作成の考え方」の全体像と考え方。s1 の本文は今の揺れの頻度だけで、全体像を説明しない"}
+  - {check: K07-27, item: ch3-s2, verdict: pass, quote: "本文は揺れの分類だけで、公用文作成の考え方の全体像の説明を含まない"}
+  # K07-28 型の implies と holds
+  - {check: K07-28, item: ch3-s1, verdict: pass, quote: "holds: comparable, emphasized。表は同じ列で2行を比べ、highlight: rows[0] が「特に多い」の行"}
+  - {check: K07-28, item: ch3-s2, verdict: pass, quote: "holds: distinct-kinds, grouped。木は「文書内で混ざる揺れ」と「書く人によって違う揺れ」の2群に分ける"}
+  # K07-09 強調と注目させる点
+  - {check: K07-09, item: ch3-s1, verdict: pass, quote: "focus「特に多い」が付く数字の種類、全角と半角の2項目 / highlight: rows[0](数字の種類、全角と半角 | 特に多い)"}
+  - check: K07-09
+    item: ch3-s2
+    verdict: fail
+    quote: "focus: 揺れには、同じ文書の中で混ざるものと、…書く人によって違うものの2種類がある点 / highlight: 書く人によって違う揺れ"
+    reason: 注目させる点は、2種類があるという違いである。強調は片方の群だけにあり、2群の違いに注目させる要素と言い切れない
+  # K07-29 語の定義
+  - {check: K07-29, item: ch3-s1, verdict: pass, quote: "数字の種類、位取りと桁の区切り、全角と半角、括弧の種類は defined_in: ch1-s2。文書内は no_definition「字のとおり一つの文書の中を指し、説明なしで読める語」で、受講者の水準に合う(ch1-s2 の中身は、この検査の入力の外で未確認)"}
+  - {check: K07-29, item: ch3-s2, verdict: pass, quote: "括弧と句点の位置は defined_in: ch1-s2。句点、括弧は no_definition「読み手が日常で使う語」(ch1-s2 の中身は未確認)"}

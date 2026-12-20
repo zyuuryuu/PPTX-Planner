@@ -1,0 +1,67 @@
+# checks/inspect-chapter--ch2--1.yaml
+task: inspect-chapter
+target: 07-slides/ch2.yaml
+commit: 3778935
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-05
+  item: ch2-s1
+  verdict: pass
+  quote: 'contradiction の指定なし(対象のスライドに該当しない)'
+- check: K07-09
+  item: ch2-s1
+  verdict: pass
+  quote: 'highlight の指定なし。立証設計の focus「5項目のどれも、社員が自分で選べるようになることを目指す点」は text「どの項目も、勉強会の後に社員が自分で選べるようにすることを到達目標とする」で示している'
+- check: K07-13
+  item: ch2-s1#text
+  verdict: pass
+  quote: 'F034「勉強会の後に社員が自分で選べるようになってほしいことは、…5つである」。text「どの項目も、勉強会の後に社員が自分で選べるようにすることを到達目標とする」は、これに裏付けられる'
+- check: K07-13
+  item: ch2-s1#body.items
+  verdict: pass
+  quote: 'F034 の5項目(算用数字と漢数字の使い分け、大きな数の位取りと桁の区切り、数字の全角と半角、用途に合う括弧の種類、括弧と句点の位置)と、items の5件が対応する'
+- check: K07-13
+  item: ch2-s1#notes
+  verdict: pass
+  quote: 'notes「決まりの中身は、ここでは示さない」「強調する点は、どの項目も、社員が自分で選べるようになることを目指す点である」は、F034 と立証設計の focus に裏付けられる。「次は、今の通知や報告で書き方が揺れている箇所を示す」は章の終わりの open_questions に対応する'
+- check: K07-14
+  item: ch2-s1#勉強会の後
+  verdict: pass
+  quote: 'text「勉強会の後に社員が自分で選べる」'
+- check: K07-14
+  item: ch2-s1#社員が自分で選べる
+  verdict: pass
+  quote: 'text「社員が自分で選べるようにすること」'
+- check: K07-14
+  item: ch2-s1#5項目
+  verdict: pass
+  quote: 'not_copied「要点の『5項目』で述べている。中身の項目も5つを並べる」。章の point に「5項目」があり、items も5件で、理由は正しく、限定は弱まっていない'
+- check: K07-15
+  item: ch2-s1
+  verdict: pass
+  quote: '読み戻し「5つの項目…のそれぞれについて、勉強会の後に社員が自分で選べるようになることを到達目標とする」。F034 の条件(勉強会の後、社員が自分で選べる、5項目)と主体(社員)が残っている。F034 が述べない内容は足していない'
+- check: K07-25
+  item: ch2-s1
+  verdict: pass
+  quote: '削る検査: text の「どの項目も」を消すと、5項目の全てが目標であるという範囲が曖昧になるので消せない。重複の検査: title「勉強会の到達目標」、text、body の項目は、同じことを繰り返していない。主体の検査: text の主体は「社員」と書かれている'
+- check: K07-26
+  item: ch2-s1
+  verdict: pass
+  quote: 'body の5項目は、title「勉強会の到達目標」と text にない情報(具体的な項目名)を足している。言い直しには当たらない'
+- check: K07-27
+  item: ch2-s1
+  verdict: pass
+  quote: 'ブリーフ「数字と括弧の細かい決まりには、まだ触れていない」。5項目の名前の提示は、既知の内容の説明に当たらない'
+- check: K07-28
+  item: ch2-s1
+  verdict: pass
+  quote: 'body.type: plain-list、proof.relation: list、holds: []。独立した項目を並べる中身で、holds と食い違わない'
+- check: K07-29
+  item: ch2-s1#T-goal
+  verdict: pass
+  quote: 'T-goal の definition「勉強会の後に、社員が自分でできるようになること」。text「社員が自分で選べるようにすることを到達目標とする」が、この語を説明している'
+- check: K07-29
+  item: ch2-s1#T-five-items
+  verdict: pass
+  quote: 'T-five-items の definition「…五つ」。body の items 5件が、同じ5つを並べている'

@@ -1,0 +1,158 @@
+task: inspect-chapter
+target: 07-slides/ch4.yaml
+commit: 3778935
+round: 1
+model: claude-sonnet-5-5
+results:
+  # K07-13 裏付けのない文がない(重大)
+  - check: K07-13
+    item: ch4-s1 point
+    verdict: pass
+    quote: "公用文の表記は原則として法令と一致させ、解説・広報では別に認める書き方を用いる場合がある"
+  - check: K07-13
+    item: ch4-s1 body
+    verdict: pass
+    quote: "F002「原則として、公用文の表記は法令と一致させる。」/ F005「広く一般に向けた解説や広報など…異なる表記を用いる方が効果的な場合がある。」"
+  - check: K07-13
+    item: ch4-s1 notes
+    verdict: fail
+    quote: "社内の通知や報告をどちらの側で書くかは、{ch4-s2}で述べる。"
+    reason: ch4-s2 は「迷ったときの書き方を社内で一つに決めた」と述べるだけで、原則の側と別に認める側のどちらで書くかを述べていない。参照先が述べないことを述べると書いており、裏付けがない。章の作業票の slides_reason(社内文書を原則の側で書く選択)と、約束 PM-09 の履行も、s2 の文面では確かめられない
+  - check: K07-13
+    item: ch4-s2 chain[0]
+    verdict: pass
+    quote: "F002「文書の目的や種類、想定される読み手に応じた工夫の余地がある。」"
+  - check: K07-13
+    item: ch4-s2 chain[1] 「個人の判断に任せると、文書内で書き方が混ざる」
+    verdict: fail
+    quote: "個人の判断に任せると、文書内で書き方が混ざる(通知や報告で算用数字と漢数字が混ざる例を特に多く見かける)"
+    reason: F006 は「個人の判断に頼らず、各部署で表記に関する考え方を共有しておく」と述べるだけで、個人の判断に任せると混ざる、という原因と結果を述べていない。F035 は混ざった例を見かけるという証言で、混ざる原因は述べていない。つながりは事実の外にある
+  - check: K07-13
+    item: ch4-s2 chain[2]
+    verdict: pass
+    quote: "社内の選択: 社内の通知や報告では、迷ったときの書き方を社内で一つに決めた(章の要点 C2 と、承認済みの K02-18 の記録 D007 による。F002、F006、F035 のどれも、社内の決定は述べない)"
+  - check: K07-13
+    item: ch4-s2 example
+    verdict: pass
+    quote: "F006「一つの文書の中で、同じ用語に幾つもの表記が混在することのないようにする（引用部分を除く。）」"
+  - check: K07-13
+    item: ch4-s2 text
+    verdict: pass
+    quote: "F035 限定「依頼者が見てきた範囲」「特に多い」「件数は数えていない」"
+  - check: K07-13
+    item: ch4-s2 notes
+    verdict: pass
+    quote: "引用の部分は、この求めから除かれる。…これは「公用文作成の考え方」の決まりではなく、社内で選んだことである。"
+  # K07-14 限定の残存(重大)
+  - check: K07-14
+    item: ch4-s1 F002
+    verdict: pass
+    quote: "原則として法令と一致させ(point)。「表『公用文の分類例』がおおよそ示すとおり」「工夫の余地」は qualifiers にあり、not_copied は空"
+  - check: K07-14
+    item: ch4-s1 F005
+    verdict: pass
+    quote: "解説・広報では別に認める書き方を用いる場合がある。「広く一般に向けた」「効果的な場合がある」は qualifiers にある"
+  - check: K07-14
+    item: ch4-s2 F002
+    verdict: pass
+    quote: "書き方には、文書の目的や読み手に応じた工夫の余地がある(「原則として」と「表…がおおよそ示すとおり」は ch4-s1 に置く。弱める言い換えはない)"
+  - check: K07-14
+    item: ch4-s2 F006「引用部分を除く」
+    verdict: fail
+    quote: "「考え方」も、解説・広報を含め、一つの文書の中で同じ用語の書き方が混ざらないよう求めている"
+    reason: F006 の限定「引用部分を除く」が、スライドの文にも qualifiers にもなく、not_copied にも理由がない。書かれているのはノートだけで、口頭で映して説明する読み手には届かない。求めに例外がないように読める
+  - check: K07-14
+    item: ch4-s2 F006 その他
+    verdict: pass
+    quote: "「一つの文書の中で」「同じ用語」は example にある。「解説・広報等で原則と異なる表記を用いる場合」は「解説・広報を含め」で残る"
+  - check: K07-14
+    item: ch4-s2 F035
+    verdict: pass
+    quote: "混ざる例が特に多いのは担当者が見てきた範囲でのことで、件数は数えていない"
+  # K07-15 読み戻し(work/answers/read-back-ch4.yaml と事実を比べた)
+  - check: K07-15
+    item: ch4-s1
+    verdict: pass
+    quote: "読み戻し:「公用文の表記は、原則として法令の書き方と一致させる。解説や広報では、原則とは別に認められた書き方を使うことがある。」"
+  - check: K07-15
+    item: ch4-s2
+    verdict: fail
+    quote: "読み戻し:「個人の判断に任せると、一つの文書の中で書き方が混ざる。」「「考え方」も…求めている。」"
+    reason: 書き直した意味は、個人の判断に任せると混ざる、という因果を述べるが、F006 と F035 は述べない(事実が述べないことを述べている)。また、F006 の「引用部分を除く」が書き直した意味にない。ほかに、「考え方」が何を指すか、「見かける」の主体は、題と中身だけでは分からない(主体は text が補う)
+  # K07-25 削る検査、重複の検査、主体の検査
+  - check: K07-25
+    item: ch4-s1 削る
+    verdict: pass
+    quote: "題・要点・中身の語に、消しても意味が変わらない語は見つからない"
+  - check: K07-25
+    item: ch4-s1 重複
+    verdict: fail
+    quote: "point「公用文の表記は原則として法令と一致させ、解説・広報では別に認める書き方を用いる場合がある」/ body「原則の書き方→法令と一致させる」「解説・広報→別に認める書き方を用いる場合がある」"
+    reason: 中身の木は、要点の2つの節を語順どおりに繰り返しており、新しい情報がない
+  - check: K07-25
+    item: ch4-s2 削る
+    verdict: pass
+    quote: "chain[1]、example、text の語に、消しても意味が変わらない語は見つからない"
+  - check: K07-25
+    item: ch4-s2 重複
+    verdict: pass
+    quote: "chain[1]「例を特に多く見かける」と text「混ざる例が特に多いのは…」は重なるが、text が「見てきた範囲」「件数は数えていない」を足している"
+  - check: K07-25
+    item: ch4-s2 主体
+    verdict: fail
+    quote: "個人の判断に任せると、文書内で書き方が混ざる"
+    reason: 「任せる」の主体(誰が、誰の判断に任せるのか)が書かれていない。chain[1] の「見かける」の主体は text の「担当者」で補われるが、「任せる」は補われない
+  # K07-26 言い直し(設計セッションの判断に渡す)
+  - check: K07-26
+    item: ch4-s1
+    verdict: fail
+    quote: "題「公用文の表記の原則と別に認める書き方」/ body の木"
+    reason: 中身の木と、説明(notes)が、題と要点の言い直しだけで、新しい情報がない。前後のスライドに統合するか、残すかの判断の記録は、この入力にない。ch1-s1 と ch1-s2 が同じ語を定義するため(T-alternative、T-principle の defined_in)、重なりもありうるが、ch1 は入力にないため判定できない
+  - check: K07-26
+    item: ch4-s2
+    verdict: pass
+    quote: "chain[1]、chain[2]、example、text が、題と要点にない情報(混ざる例、「考え方」の求め、見てきた範囲)を足している"
+  # K07-27 読み手が既に知っていることの説明
+  - check: K07-27
+    item: ch4-s1
+    verdict: fail
+    quote: "ブリーフ「「公用文作成の考え方」の全体像と考え方(先月の研修で扱った)」/ notes「先月の研修で扱った全体像のうち、原則の書き方と別に認める書き方の区分を確かめる。」"
+    reason: 原則の書き方と別に認める書き方の区分は、先月の研修で扱った全体像であり、読み手が既に知っている内容の説明に当たる。基準の紹介の1枚は ch1 の側にある(ブリーフ「1枚で足りる」)。復習として置く理由は、スライド仕様にない
+  - check: K07-27
+    item: ch4-s2
+    verdict: pass
+    quote: "例の「考え方」の求めは、数字と括弧の統一を求める点の紹介で、全体像の説明ではない"
+  # K07-28 型の implies
+  - check: K07-28
+    item: ch4-s1
+    verdict: fail
+    quote: "type: tree(implies: hierarchical)/ proof.holds: main-and-sub, distinct-kinds"
+    reason: tree の implies である hierarchical が、holds にない。木は「公用文の表記」の下に「原則の書き方」(書き方)と「解説・広報」(文書の種類)を同じ段に並べており、上位と下位の関係としては成り立たない(偽の含意)
+  - check: K07-28
+    item: ch4-s2
+    verdict: pass
+    quote: "type: cause-chain(implies: causal, ordered)/ holds: causal, ordered。ただし causal の中身は K07-13 の指摘どおり、事実の外にある"
+  # K07-09 強調と注目させる点
+  - check: K07-09
+    item: ch4-s1
+    verdict: pass
+    quote: "highlight: 解説・広報 / focus「…解説・広報では別に認める書き方を用いる場合があること」(原則の側の半分は強調しない)"
+  - check: K07-09
+    item: ch4-s2
+    verdict: pass
+    quote: "highlight「社内の選択: 社内の通知や報告では、迷ったときの書き方を社内で一つに決めた」/ focus の結論の段"
+  # K07-29 語の定義
+  - check: K07-29
+    item: ch4-s1 解説・広報、別に認める書き方、原則の書き方
+    verdict: fail
+    quote: "T-kaisetsu-kouhou defined_in: ch1-s1 / T-alternative defined_in: ch1-s1 / T-principle defined_in: ch1-s2"
+    reason: 判定できない。示された ch1-s1 と ch1-s2 は、この検査の入力にないため、語を実際に説明しているか確かめられない
+  - check: K07-29
+    item: ch4-s2 社内の選択
+    verdict: fail
+    quote: "T-company-choice defined_in: ch1-s1"
+    reason: 判定できない。ch1-s1 は入力にない。ch1-s1 が社内の選択を説明するかも、ここでは見えない
+  - check: K07-29
+    item: ch4-s2 文書内、考え方
+    verdict: pass
+    quote: "T-in-document no_definition「字のとおり一つの文書の中を指し、説明なしで読める語である」/ T-guide no_definition「ブリーフの「読み手が既に知っていること」にある」(example の「考え方」は語彙表にない略称。読み手が知る語の略で、警告とする)"

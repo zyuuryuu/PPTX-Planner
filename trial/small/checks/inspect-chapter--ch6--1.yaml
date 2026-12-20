@@ -1,0 +1,73 @@
+task: inspect-chapter
+target: ch6
+commit: 3778935
+round: 1
+model: claude-sonnet-5-5
+results:
+  # 対象なし: K07-05(ch6 のスライドに contradiction を持つものがない)、K07-09(highlight を持つスライドがない)。判定の行を置かない
+  # K07-13 裏付けのない文がない(文の項目ごと)
+  - {check: K07-13, item: ch6-s1#title, verdict: pass, quote: "覚えなくてよい細かい決まり"}
+  - {check: K07-13, item: ch6-s1#point, verdict: pass, quote: "項目ごとに選ぶ書き方は一覧にまとめてあるため、細かい決まりは覚えなくてよい(provenance: proposal。章の問い Q1.3 への答え。受け入れ済みの C1〜C3)"}
+  - {check: K07-13, item: ch6-s1#body.chain, verdict: pass, quote: "書き方を選ぶ項目は、…五つ(語彙表 T-five-items の定義と一致)/「迷ったときに見る一覧」に、項目ごとの行で選ぶ書き方をまとめた(s2 の実物と一致)"}
+  - {check: K07-13, item: ch6-s1#body.example, verdict: pass, quote: "括弧の中で文が終わる場合も、…閉じ括弧の前に句点を打つ(F029「括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ。」)"}
+  - {check: K07-13, item: ch6-s1#notes, verdict: pass, quote: "左の五つの項目は、最後のスライドの一覧の行と同じ並びである(s2 の行の順と一致)"}
+  - {check: K07-13, item: ch6-s2#title, verdict: pass, quote: "迷ったときに見る一覧(PM-01、ブリーフ「必ず置く1枚」)"}
+  - {check: K07-13, item: ch6-s2#body.数字の種類, verdict: pass, quote: "F009「横書きでは、算用数字を使う」、F010「概数は、漢数字を使う」、F012「語を構成する数や常用漢字表の訓による数え方などは、漢数字を使う」(例 二者択一、一つ、数十人は事実の例にある)"}
+  - {check: K07-13, item: ch6-s2#body.位取りと桁の区切り, verdict: pass, quote: "F019「四桁以上の数は三桁ごとにコンマで区切って書く。」例 62,250円 / F020「兆・億・万を漢字で書くが、千・百は…」"}
+  - {check: K07-13, item: ch6-s2#body.全角と半角, verdict: pass, quote: "F022「特に定めはないが、使い分けの考え方を文書内で統一する。」/ 社内の選択は style.accepted D007「全ての数字を半角にすることは、社内の選択として…依頼者が決めた」"}
+  - {check: K07-13, item: ch6-s2#body.括弧の種類, verdict: pass, quote: "F025「（）と「」を基本とする。…そのまま重ねて用いる」、F027「文書内での用法を統一し、効果的に用いる」"}
+  - {check: K07-13, item: ch6-s2#body.括弧と句点の位置, verdict: pass, quote: "F029「閉じ括弧の前に句点を打つ」、F031「部分的な注釈であれば閉じた括弧の後に句点を打つ」"}
+  - {check: K07-13, item: ch6-s2#notes, verdict: pass, quote: "データや金額などの数値に半角数字を用いることは、解説にも書かれている(F024「データや金額等の数値を示す場合には、半角数字を用いる。」)。ほかの文は、行の順、札の付け方、一覧の使い方を述べる"}
+  # K07-14 限定の残存
+  - {check: K07-14, item: ch6-s1, verdict: pass, quote: "sources F009 横書き、F019 四桁以上の数、F022 特に定めはない・文書内で統一、F025 基本とする・入れ子の場合もそのまま重ねる は not_copied に理由あり(要点と中身は決まりの中身を述べない)。F029 括弧の中で文が終わる場合 は、例の文に「括弧の中で文が終わる場合も」と残る(not_copied の同項目は不要な重複)"}
+  - {check: K07-14, item: ch6-s2#F009, verdict: pass, quote: "横書きでは算用数字を使う"}
+  - {check: K07-14, item: ch6-s2#F010, verdict: pass, quote: "概数（数十人）…は漢数字を使う"}
+  - {check: K07-14, item: ch6-s2#F012, verdict: pass, quote: "語を構成する数（二者択一）、常用漢字表の訓による数え方など（一つ）は漢数字を使う"}
+  - {check: K07-14, item: ch6-s2#F019, verdict: pass, quote: "四桁以上の数は三桁ごとにコンマで区切る（62,250円）"}
+  - check: K07-14
+    item: ch6-s2#F020
+    verdict: fail
+    quote: "兆・億・万の単位を使う場合は、その単位を漢字で書く。千・百は漢字で書かない / F020「『５兆、100 億、30 万円』のような場合には、兆・億・万を漢字で書くが、千・百は、例えば『５千』『３百』としないで、『5,000』『300』と書く。」"
+    reason: 限定「兆・億・万の単位を使う場合」は前の文に残る。しかし後の文「千・百は漢字で書かない」は、事実にある「５千」「３百」としない(5,000、300と書く)という形の限定を落とし、千・百の字をどこでも使わないと読める。限定を言い換えで弱めている
+  - {check: K07-14, item: ch6-s2#F022, verdict: pass, quote: "「公用文作成の考え方」に特に定めはなく、文書内で統一する"}
+  - {check: K07-14, item: ch6-s2#F024, verdict: pass, quote: "ノート「データや金額などの数値に半角数字を用いることは、解説にも書かれている」。「情報処理において」「場合がある」は、全角の数字の説明の限定で、スライドはその文を述べないため関わらない"}
+  - {check: K07-14, item: ch6-s2#F025, verdict: pass, quote: "（）と「」を基本とし、中に重ねるときもそのまま用いる"}
+  - {check: K07-14, item: ch6-s2#F027, verdict: pass, quote: "【】は文書内で用法を統一して使う"}
+  - {check: K07-14, item: ch6-s2#F029, verdict: pass, quote: "括弧の中で文が終わる場合は、閉じ括弧の前に句点を打つ"}
+  - {check: K07-14, item: ch6-s2#F031, verdict: pass, quote: "文末に括弧がある場合、部分的な注釈なら閉じ括弧の後に句点を打つ"}
+  # K07-15 読み戻し(work/answers/read-back-ch6.yaml と事実の比較)
+  - {check: K07-15, item: ch6-s1, verdict: pass, quote: "読み戻し「括弧の中で文が終わる場合も、『括弧と句点の位置』の行を引けば、閉じ括弧の前に句点を打つと分かる」。F029 と合う。ほかの事実の限定は写さない理由が妥当で、決まりの中身を述べない"}
+  - check: K07-15
+    item: ch6-s2#F020
+    verdict: fail
+    quote: "読み戻し「兆・億・万の単位を使うときはその単位を漢字で書き、千・百は漢字で書かない」 / F020「千・百は、例えば『５千』『３百』としないで、『5,000』『300』と書く」"
+    reason: 読み戻しは、千・百を漢字で書く場合を一律に退ける。事実が退けるのは「５千」「３百」のように数字と千・百を組み合わせる形で、範囲が広がっている
+  - check: K07-15
+    item: ch6-s2#F024
+    verdict: fail
+    quote: "読み戻し「全角と半角については、『公用文作成の考え方』に特に定めはなく、文書内で統一する」 / F024「データや金額等の数値を示す場合には、半角数字を用いる。」"
+    reason: 読み戻しは、全角と半角に定めがないと読める。事実には、データや金額等の数値を示す場合に半角数字を用いるという条件つきの定めがあり、その条件は、スライドの文にない(ノートにだけある)。事実は sources に挙がっている
+  - {check: K07-15, item: ch6-s2#残りの事実, verdict: pass, quote: "F009 F010 F012 F019 F022 F025 F027 F029 F031 は、読み戻し「横書きなら算用数字」「概数、語を構成する数、…には漢数字」「四桁以上の数を三桁ごとにコンマで区切り」「括弧の中で文が終わる場合は閉じ括弧の前に句点」と合い、条件と主体が残る"}
+  # K07-25 削る・重複・主体
+  - check: K07-25
+    item: ch6-s1
+    verdict: fail
+    quote: "題「覚えなくてよい細かい決まり」/ 要点「項目ごとに選ぶ書き方は一覧にまとめてあるため、細かい決まりは覚えなくてよい」/ chain「一覧に…まとめた」「一覧で項目の行を引けば書き方を選べる」「細かい決まりは覚えなくてよい」"
+    reason: 重複の検査。chain の2〜4番目が、要点の2つの節をそのまま繰り返し、4番目は題と要点の結論と同じ文である。新しい情報は、五つの項目の名前と例だけである
+  - {check: K07-25, item: ch6-s2, verdict: pass, quote: "一覧の各行に決まりを置き、題、要点(節の要点)と重ならない。「社内の選択: 全ての数字を半角にそろえる」は、社内の選択として主体が分かる。削れる語は、消すと限定が落ちるため残す"}
+  # K07-26 言い直し
+  - {check: K07-26, item: ch6-s1, verdict: pass, quote: "中身は五つの項目の名前と、括弧と句点の位置の例を足している。題と要点の言い直しだけではなく、言い直しとして挙げるものはない"}
+  - {check: K07-26, item: ch6-s2, verdict: pass, quote: "中身は各項目の決まりの一覧で、題の言い直しではない。挙げるものはない"}
+  # K07-27 既知の内容の説明
+  - {check: K07-27, item: ch6-s1, verdict: pass, quote: "ブリーフの既知は「公用文作成の考え方」の全体像と考え方。s1 は五つの項目と一覧の使い方で、全体像の説明を含まない"}
+  - {check: K07-27, item: ch6-s2, verdict: pass, quote: "数字と括弧の細かい決まり(まだ教わっていない内容)を並べ、全体像の説明を含まない"}
+  # K07-28 型の implies と holds
+  - check: K07-28
+    item: ch6-s1
+    verdict: fail
+    quote: "型 cause-chain の implies: [causal, ordered] / 立証設計 holds: [causal, grouped]"
+    reason: 型が伝える含意 ordered が、立証設計の holds にない。holds の grouped は cause-chain の implies にない。型の形が伝える含意と、申告した関係が合わない
+  - {check: K07-28, item: ch6-s2, verdict: pass, quote: "型 plain-list の implies: []、立証設計 holds: []。項目は互いに独立で、順序や比べる形にしていない(relation_reason と合う)"}
+  # K07-29 語彙表
+  - {check: K07-29, item: 一覧(defined_in ch6-s1), verdict: pass, quote: "s1 の chain「『迷ったときに見る一覧』に、項目ごとの行で選ぶ書き方をまとめた」が、一覧が何かを説明している"}
+  - {check: K07-29, item: ch6 の文が使う no_definition の語(括弧、句点、閉じ括弧、全角、半角、算用数字、漢数字、書き方、文書内), verdict: pass, quote: "no_definition「読み手が日常で使う語である」「読み手が文書を作るときに日常で使う語である」。ブリーフの読み手(入社2〜5年目の社員)の水準に合う"}

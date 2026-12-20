@@ -1,0 +1,139 @@
+# checks/inspect-chapter--ch1--1.yaml
+task: inspect-chapter
+target: ch1
+commit: 3778935
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K07-09
+  item: ch1-s1
+  verdict: pass
+  quote: 'highlight: ''社内の選択: 通知や報告''(立証設計の focus: 社内の通知や報告が、解説・広報の側ではなく原則の側に入っていること)'
+- check: K07-09
+  item: ch1-s2
+  verdict: pass
+  quote: 'highlight: items[2](全角と半角の行)(立証設計の focus: 社内で選ぶ書き方を変えたのは全角と半角だけ)'
+- check: K07-13
+  item: ch1-s1#title
+  verdict: pass
+  quote: '社内の通知や報告の扱い'
+- check: K07-13
+  item: ch1-s1#point
+  verdict: pass
+  quote: '社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた(社内の決定。F005 は解説・広報を別に認める書き方の場面とし、章の作業票の qualifiers「社内の通知や報告は解説・広報に当たらないとみなす」が決定を記す)'
+- check: K07-13
+  item: ch1-s1#text
+  verdict: pass
+  quote: '広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる(F005 の quote「広く一般に向けた解説や広報など…公用文表記の原則とは異なる表記を用いる方が効果的な場合がある」)'
+- check: K07-13
+  item: ch1-s1#body
+  verdict: pass
+  quote: '原則の書き方 > 社内の選択: 通知や報告 / 別に認める書き方 > 解説・広報(F005 と、章の作業票の社内の決定による)'
+- check: K07-13
+  item: ch1-s2#title
+  verdict: pass
+  quote: '迷ったときに選ぶ書き方'
+- check: K07-13
+  item: ch1-s2#text
+  verdict: pass
+  quote: 'データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた(F024 の quote「データや金額等の数値を示す場合には、半角数字を用いる」。全ての数字を半角にする点は章の要点の社内の決定)'
+- check: K07-13
+  item: ch1-s2#body 全角と半角の行
+  verdict: pass
+  quote: '特に定めはないが、文書内で統一する / 社内の選択: 全ての数字を半角にそろえる(F022 の quote「特に定めはないが、使い分けの考え方を文書内で統一する」、章の要点)'
+- check: K07-13
+  item: ch1-s2#body 全角と半角以外の4行
+  verdict: pass
+  quote: '原則の書き方を選ぶ(事実ではなく、章の要点「ほかの項目では「公用文作成の考え方」の原則の書き方である」にある社内の選択。素材台帳の事実には裏付けがないが、選択として書いてある)'
+- check: K07-14
+  item: ch1-s1
+  verdict: pass
+  quote: 'qualifiers 4件(広く一般に向けた解説や広報、工夫の余地、対象となる読み手によっては、効果的な場合がある)は本文か qualifiers にある。not_copied「原則として」「表「公用文の分類例」がおおよそ示すとおり」の理由は、この要点が原則の書き方も分類の表も述べないことによる'
+- check: K07-14
+  item: ch1-s2#not_copied データや金額等の数値を示す場合
+  verdict: fail
+  quote: 'reason: 章の要点の「社内の選択で全て半角にそろえる」で述べている。この場合に半角を用いる記述を、全ての数字に広げたのが社内の選択である'
+  reason: '理由が事実と合わない。章の要点にこの限定の語句はなく、スライドの text に「データや金額等の数値を示す場合に」がそのまま写っている。写している限定を not_copied に挙げており、書いてある理由は正しくない(限定の欠落ではない)'
+- check: K07-14
+  item: ch1-s2
+  verdict: pass
+  quote: '「情報処理において」「場合がある」は、全角の数字が認識されない理由についての限定で、この文は述べていない。特に定めはない、文書内で統一は body にある'
+- check: K07-15
+  item: ch1-s1
+  verdict: pass
+  quote: 'work/answers/read-back-ch1.yaml: 「広く一般に向けた解説や広報では、原則と異なる書き方の方が効果的な場合があるとされる」。F005 の条件(広く一般に向けた)、不確かさ(場合がある)が残る。出典の述べたことは「とされる」で出典の述べたこととして読める'
+- check: K07-15
+  item: ch1-s2
+  verdict: fail
+  quote: 'データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた'
+  reason: '読み戻しで「どの決まりか」が分からず、「決まり」を社内の決まりとも読める。F024 では「公用文作成の考え方」の記述であり、主体(出典)がスライドの文にない。body の「特に定めはないが」も、誰の定めかが文にない(F022 の主体は「公用文作成の考え方」)。出典が述べたことを、書き手の主張として読める場合にあたる'
+- check: K07-25
+  item: ch1-s1
+  verdict: pass
+  quote: '削る検査: 消せる語は「広く一般に向けた」などの限定のみで、消すと主張が広がるため残す。重複: text は F005 の内容で、題・要点・body と重ならない。主体: 「社内で決めた」で主体が書かれている'
+- check: K07-25
+  item: ch1-s2#削る検査と重複
+  verdict: pass
+  quote: '題・text・body は、それぞれ別の情報(項目の一覧、全角と半角の社内の選択、F024 との関係)を述べている'
+- check: K07-25
+  item: ch1-s2#主体
+  verdict: fail
+  quote: 'データや金額等の数値を示す場合に半角を用いる決まりを、社内の選択で全ての数字に広げた / 特に定めはないが、文書内で統一する'
+  reason: '「半角を用いる決まり」と「特に定めはない」の主体が書かれていない。社内の決まりか「公用文作成の考え方」の記述かが、文から読み取れない'
+- check: K07-26
+  item: ch1
+  verdict: pass
+  quote: 'ch1-s1 は text が F005 の新しい情報を足し、ch1-s2 は5項目の一覧と全角と半角の選択を足す。題と要点の言い直しだけのスライドはない'
+- check: K07-27
+  item: ch1
+  verdict: pass
+  quote: 'text は F005、F024 の内容で、「公用文作成の考え方」の全体像や考え方の説明を含まない'
+- check: K07-28
+  item: ch1-s1
+  verdict: pass
+  quote: 'tree の implies: [hierarchical]。root 書き方 の下に 原則の書き方 と 別に認める書き方、その下に 社内の選択: 通知や報告 と 解説・広報 があり、下位は上位の種類で、holds [contained, distinct-kinds] と食い違わない'
+- check: K07-28
+  item: ch1-s2
+  verdict: pass
+  quote: 'plain-list の implies: []。holds: [] で、含意を持つ中身を書いていない'
+- check: K07-29
+  item: T-kaisetsu-kouhou
+  verdict: pass
+  quote: 'ch1-s1 の text「広く一般に向けた解説や広報」が、定義「広く一般の人に向けて…説明したり知らせたりする文書」の範囲を述べている'
+- check: K07-29
+  item: T-alternative
+  verdict: pass
+  quote: 'ch1-s1 の text「原則と異なる書き方の方が効果的な場合がある」と tree の「別に認める書き方 > 解説・広報」'
+- check: K07-29
+  item: T-company-choice
+  verdict: pass
+  quote: 'ch1-s1 の point「別に認める書き方を使う解説・広報には当たらないと、社内で決めた」と札「社内の選択: 通知や報告」'
+- check: K07-29
+  item: T-item-width
+  verdict: pass
+  quote: 'ch1-s2 の「全角と半角」の行に「特に定めはないが、文書内で統一する」「全ての数字を半角にそろえる」とある'
+- check: K07-29
+  item: T-principle
+  verdict: fail
+  quote: 'definition: 「公用文作成の考え方」が、項目ごとに、まず従うものとして示す書き方 / defined_in: ch1-s2'
+  reason: 'ch1-s2 は「原則の書き方を選ぶ」と使うだけで、意味を説明していない。ch1-s1 が先に「原則の書き方」を使い、定義の置き場が使用より後になっている'
+- check: K07-29
+  item: T-item-numeral-kind
+  verdict: fail
+  quote: 'defined_in: ch1-s2。ch1-s2 の行: 数字の種類 / 原則の書き方を選ぶ'
+  reason: '項目名を並べるだけで、「算用数字と漢数字のどちらで書くか」の選択であることを説明していない'
+- check: K07-29
+  item: T-item-grouping
+  verdict: fail
+  quote: 'defined_in: ch1-s2。ch1-s2 の行: 位取りと桁の区切り / 原則の書き方を選ぶ'
+  reason: '項目名を並べるだけで、「兆・億・万の漢字とコンマ」の選択であることを説明していない'
+- check: K07-29
+  item: T-item-bracket-kind
+  verdict: fail
+  quote: 'defined_in: ch1-s2。ch1-s2 の行: 括弧の種類 / 原則の書き方を選ぶ'
+  reason: '項目名を並べるだけで、用途ごとにどの括弧を使うかの選択であることを説明していない'
+- check: K07-29
+  item: T-item-period-position
+  verdict: fail
+  quote: 'defined_in: ch1-s2。ch1-s2 の行: 括弧と句点の位置 / 原則の書き方を選ぶ'
+  reason: '項目名を並べるだけで、句点を閉じ括弧の前と後のどちらに打つかの選択であることを説明していない'

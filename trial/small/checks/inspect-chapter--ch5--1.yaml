@@ -1,0 +1,262 @@
+# checks/inspect-chapter--ch5--1.yaml
+# 検査セッションによる判定(章 ch5、スライド ch5-s1〜s11)。読み戻しは work/answers/read-back-ch5.yaml を先に書き、その後で事実と比べた。
+# K07-13、K07-14 は重大な検査である。この記録は1回目で、別のモデルによる2回目が要る。
+# K07-05: ch5 のスライドに contradiction を持つものはなく、対象がない。
+# K07-09: ch5-s2、ch5-s3 は型 plain-list で highlight の指定がなく、判定の対象がない(型が強調を持てるかは未確認)。
+# K07-15 の対象は qualifiers を持つ事実を使う全スライド。スライドの qualifiers にある限定は、落としたものとしなかった。
+# point_from: section のスライド(s4、s8)は、節の要点が写しに入らないため、スライドの文だけで読み戻した。節の要点が読み手に見えるかは設計の側で確かめる。
+task: inspect-chapter
+target: 07-slides/ch5.yaml
+commit: 3778935
+round: 1
+model: claude-sonnet-5-5
+results:
+  # ---- K07-13 裏付けのない文がない(重大)
+  - check: K07-13
+    item: ch5-s1
+    verdict: pass
+    quote: "縦書きでは漢数字を使う。縦書きの文書から横書きに引用するときは、算用数字に直す。"
+  - check: K07-13
+    item: ch5-s2.text
+    verdict: fail
+    quote: "概数は、数十人のようにおおよその数を示す数である"
+    reason: sources の F010、F012、F017、F018 のどれにも、概数をおおよその数を示す数と定める記述がない。F010 は「概数は、漢数字を使う」と例だけを挙げる。定義は事実の裏付けがない
+  - check: K07-13
+    item: ch5-s2
+    verdict: pass
+    quote: '"語を構成する数や常用漢字表の訓による数え方などは、漢数字を使う"(F012)に対し、body は「二者択一」「六法全書」「七五三」「一つ、二つ」「一人、二人」'
+  - check: K07-13
+    item: ch5-s3.point
+    verdict: fail
+    quote: "数字の種類で別に認める書き方には、概数を算用数字で書く工夫、解説・広報での数え方、引用で元の表記を示す場合がある"
+    reason: 「解説・広報での数え方」の根拠 F013 は「広報等で明確に数を数えているような場合などに限って」とあり、「解説」を述べていない。項目の見出し「解説・広報での数え方」も同じ。事実にない「解説」を足している
+  - check: K07-13
+    item: ch5-s3.body
+    verdict: pass
+    quote: "広報等で明確に数を数えているような場合などに限って、算用数字を用いて表記することがある"
+  - check: K07-13
+    item: ch5-s4
+    verdict: pass
+    quote: '"兆・億・万を漢字で書くが、千・百は、例えば「５千」「３百」としないで、「5,000」「300」と書く"(F020)'
+  - check: K07-13
+    item: ch5-s5
+    verdict: pass
+    quote: '"全角と半角が混在すると、印刷文字（フォント）の選択によっては、不ぞろいや不自然な空白などが生じ"(F023)'
+  - check: K07-13
+    item: ch5-s6
+    verdict: pass
+    quote: "全角の数字は、情報処理において数値として認識されない場合がある"
+  - check: K07-13
+    item: ch5-s7
+    verdict: pass
+    quote: "社内の通知や報告では、全ての数字を半角にそろえる"
+  - check: K07-13
+    item: ch5-s8
+    verdict: pass
+    quote: '"【】は項目を示したり、注意点や強調すべき点を目立たせたりする目的で多く使用される。文書内での用法を統一し、効果的に用いる。"(F027)'
+  - check: K07-13
+    item: ch5-s9
+    verdict: pass
+    quote: '"括弧の中で文が終わる場合には、閉じ括弧の前に句点を打つ。"(F029)'
+  - check: K07-13
+    item: ch5-s10
+    verdict: pass
+    quote: '"二つ以上の文、又は、文章全体の注釈であれば、最後の文と括弧の間に句点を打つ。"(F032)'
+  - check: K07-13
+    item: ch5-s11
+    verdict: pass
+    quote: '"解説・広報等では、そこで文が終わっていることがはっきりしている場合に限って、括弧内の句点を省略することがある。"(F033)'
+  # ---- K07-14 限定の残存(重大)
+  - check: K07-14
+    item: ch5-s1
+    verdict: fail
+    quote: "横書きでは、縦書きの漢数字を引用する場合も含めて、算用数字を使う"
+    reason: F015 は「原則として算用数字にする」で、F016 は元の表記を示すために漢数字を用いる場合もあるとする。要点と中身の文は「原則として」を落とし、例外なしに言い切っている。qualifiers の一覧にあるだけで、文に残っていない。次のスライド ch5-s2、s3 の漢数字と例外とも食い違う
+  - check: K07-14
+    item: ch5-s2
+    verdict: pass
+    quote: "横書きでも、概数と語を構成する数、訓による数え方は漢数字で書く"
+  - check: K07-14
+    item: ch5-s3
+    verdict: fail
+    quote: "引用で元の表記を示す場合"
+    reason: F016 の範囲は「縦書きされた漢数字を横書きで引用する場合」である。点、見出し、中身の文は「引用で」とだけ書き、縦書きの漢数字を横書きに引く場合という範囲が文に残っていない。引用一般に読める
+  - check: K07-14
+    item: ch5-s4
+    verdict: fail
+    quote: "5,000"
+    reason: F019 は「四桁以上の数は三桁ごとにコンマで区切って書く」である。スライドには qualifiers も not_copied もなく、文にも四桁以上、三桁ごとが書かれていない(例の「300」にコンマがないことから読み取るしかない)。F020 の「兆・億・万を使う場合」の範囲も、注記の「兆・億・万の単位は漢字で書く」が無条件に読める
+  - check: K07-14
+    item: ch5-s5
+    verdict: pass
+    quote: "どちらを選ぶかは定めがない。混ざるとフォントによって不ぞろいが生じる場合がある。年月日は特に注意"
+  - check: K07-14
+    item: ch5-s6
+    verdict: pass
+    quote: "全角の数字は、情報処理において数値として認識されない場合がある"
+  - check: K07-14
+    item: ch5-s7
+    verdict: pass
+    quote: "半角は、データや金額などの数値に用いる。そのほかは特に定めがなく、文書内で統一する"
+  - check: K07-14
+    item: ch5-s8
+    verdict: fail
+    quote: "文書内で用法を統一して使う"
+    reason: F028 は「むやみに使用しないようにし、必要な場合には文書内で用法を統一して使う」である。「そのほかの括弧類」の枝は、むやみに使わないことと「必要な場合には」を落とし、使うことを前提にした書き方になっている。スライドに qualifiers がなく、限定を写した箇所がない
+  - check: K07-14
+    item: ch5-s9
+    verdict: pass
+    quote: "引用部分や、名詞・日付など文以外に用いる場合と、文が名詞で終わる場合は打たない"
+  - check: K07-14
+    item: ch5-s10
+    verdict: pass
+    quote: "二つ以上の文や文章全体の注釈なら、最後の文と開き括弧の間"
+  - check: K07-14
+    item: ch5-s11
+    verdict: pass
+    quote: "解説・広報等であることと、文の終わりがはっきりしていることの両方が要る"
+  # ---- K07-15 読み戻し(read-back-ch5.yaml と事実を比べた)
+  - check: K07-15
+    item: ch5-s1
+    verdict: pass
+    quote: "横書きの文書では、数字は算用数字で書く。縦書きの文書では漢数字を使うが、その文書から横書きに引用するときは、算用数字に直す。"
+  - check: K07-15
+    item: ch5-s2
+    verdict: pass
+    quote: "横書きの文書でも、概数、語を構成する数、訓による数え方は漢数字で書く。"
+  - check: K07-15
+    item: ch5-s3
+    verdict: pass
+    quote: "広報などで明確に数を数えているような場合に限り、算用数字で書くことである。"
+  - check: K07-15
+    item: ch5-s4
+    verdict: fail
+    quote: "5,000、300、62,250円、1,254,372人のように、算用数字を区切って書く。"
+    reason: 読み戻しは、どの数をどう区切るかを述べられなかった。F019 の「四桁以上の数」「三桁ごとにコンマ」にあたる条件が、スライドの文にもスライドの qualifiers にもない。節の要点が写しに入らないため、読み手に見えるかは判定できない
+  - check: K07-15
+    item: ch5-s5
+    verdict: pass
+    quote: "全角と半角のどちらを使うかには定めがなく、文書ごとに方針を決めて、文書の中で統一する。"
+  - check: K07-15
+    item: ch5-s6
+    verdict: pass
+    quote: "全角の数字は、情報処理で数値として認識されない場合があるからである。"
+  - check: K07-15
+    item: ch5-s7
+    verdict: pass
+    quote: "社内の通知や報告では、これとは別に社内の選択として、全ての数字を半角にそろえる。"
+  - check: K07-15
+    item: ch5-s8
+    verdict: fail
+    quote: "隅付き括弧【】とそのほかの括弧類は、文書内で用法を統一して使う。"
+    reason: 読み戻しでは、そのほかの括弧類を使うのが当然に読める。F028 の「むやみに使用しない」「必要な場合には」が、スライドの文にもスライドの qualifiers にもなく、条件の脱落である
+  - check: K07-15
+    item: ch5-s9
+    verdict: pass
+    quote: "括弧の中で文が終わるときは、閉じ括弧の前に句点を打つ。"
+  - check: K07-15
+    item: ch5-s10
+    verdict: pass
+    quote: "二つ以上の文や文章全体にかかる注釈なら、最後の文と開き括弧の間に打つ。"
+  - check: K07-15
+    item: ch5-s11
+    verdict: pass
+    quote: "括弧の中の句点を省けるのは、解説・広報などであり、かつ文の終わりがはっきりしている場合だけである。"
+  # ---- K07-25 削る検査、重複の検査、主体の検査
+  - check: K07-25
+    item: ch5-s1
+    verdict: pass
+    quote: "縦書きでは漢数字を使う。縦書きの文書から横書きに引用するときは、算用数字に直す。"
+  - check: K07-25
+    item: ch5-s2
+    verdict: pass
+    quote: "二十余人"
+  - check: K07-25
+    item: ch5-s3
+    verdict: pass
+    quote: "概数を算用数字で書く工夫"
+  - check: K07-25
+    item: ch5-s4
+    verdict: pass
+    quote: "兆・億・万の単位は漢字で書く(1億 2,644 万 3,000 人)"
+  - check: K07-25
+    item: ch5-s5
+    verdict: pass
+    quote: "どちらを選ぶかは定めがない。"
+  - check: K07-25
+    item: ch5-s6
+    verdict: pass
+    quote: "全角の数字は、情報処理において数値として認識されない場合がある"
+  - check: K07-25
+    item: ch5-s7
+    verdict: pass
+    quote: "社内の通知や報告では、全ての数字を半角にそろえる"
+  - check: K07-25
+    item: ch5-s8
+    verdict: pass
+    quote: "解説・広報等で使うこともある"
+  - check: K07-25
+    item: ch5-s9
+    verdict: pass
+    quote: "（以下「基本計画」という。）"
+  - check: K07-25
+    item: ch5-s10
+    verdict: fail
+    quote: "部分的な注釈なら、閉じ括弧の後"
+    reason: 重複の検査。要点が「部分的な注釈なら閉じ括弧の後に、文章全体の注釈なら開き括弧の前に句点を打つ」と述べ、中身の steps の最後の項も同じ2つの場合を繰り返す。新しい内容は、手順の見出しだけである
+  - check: K07-25
+    item: ch5-s11
+    verdict: fail
+    quote: "解説・広報等であることと、文の終わりがはっきりしていることの両方が要る"
+    reason: 重複の検査。要点が「解説・広報で文の終わりがはっきりしている場合に限られる」と述べ、中身の caveat が同じ2つの条件を繰り返す。足したのは「両方が要る」だけである
+  # ---- K07-26 言い直しの検査で挙がったスライドに、統合か残すかの判断がある
+  - check: K07-26
+    item: ch5-s10
+    verdict: fail
+    quote: "二つ以上の文や文章全体の注釈なら、最後の文と開き括弧の間"
+    reason: 中身が要点の言い直しである(K07-25 を参照)。統合するか残すかの判断が、スライド仕様にも作業票にもない。統合の相手は ch5-s9 が考えられる。決めるのは設計セッション
+  - check: K07-26
+    item: ch5-s11
+    verdict: fail
+    quote: "解説・広報等であることと、文の終わりがはっきりしていることの両方が要る"
+    reason: 中身が要点の言い直しである(K07-25 を参照)。統合するか残すかの判断が、スライド仕様にも作業票にもない。統合の相手は ch5-s10 が考えられる。決めるのは設計セッション
+  # ---- K07-27 読み手が既に知っている内容の説明を含まない(対象は章全体)
+  - check: K07-27
+    verdict: pass
+    quote: '"「公用文作成の考え方」の全体像と考え方(先月の研修で扱った)"(ブリーフ)に対し、ch5 のどのスライドも、全体像や考え方そのものを説明していない'
+  # ---- K07-28 型の implies が成り立つ
+  - check: K07-28
+    item: ch5-s4
+    verdict: pass
+    quote: '"relation: contrast-options"、holds は opposed、comparable で、versus の implies と同じ'
+  - check: K07-28
+    item: ch5-s6
+    verdict: pass
+    quote: "holds: [opposed, comparable]"
+  - check: K07-28
+    item: ch5-s7
+    verdict: fail
+    quote: "holds: [contained, opposed]"
+    reason: 型 before-after の implies は opposed と ordered である。holds に ordered がなく、型が伝える含意のうち申告にないものがある。中身は「考え方」の決まりを前、社内の選択を後に置いており、入れ替えると意味が変わるため、成り立つ可能性があるが、申告と食い違う
+  - check: K07-28
+    item: ch5-s8
+    verdict: fail
+    quote: "holds: [main-and-sub, grouped, distinct-kinds]"
+    reason: 型 tree の implies は hierarchical である。holds に hierarchical がない。中身は、基本、解説・広報等で使う、文書内で統一して使う、の3つの区分の下に括弧を置く形で、holds の申告と型の含意が食い違う
+  - check: K07-28
+    item: ch5-s9
+    verdict: pass
+    quote: "holds: [opposed, comparable]"
+  - check: K07-28
+    item: ch5-s10
+    verdict: pass
+    quote: "holds: [ordered, distinct-kinds]"
+  # ---- K07-29 defined_in が示すスライドが、その語を説明している
+  - check: K07-29
+    item: T-approx
+    verdict: pass
+    quote: '"概数は、数十人のようにおおよその数を示す数である"(ch5-s2)。語の説明として足りる。ただし、この文の裏付けは K07-13 で不合格'
+  - check: K07-29
+    item: T-close-bracket、T-open-bracket
+    verdict: pass
+    quote: '"no_definition: 読み手が日常で使う語である"(閉じ括弧、開き括弧)。入社2〜5年目の社員という読み手の水準に合う'
