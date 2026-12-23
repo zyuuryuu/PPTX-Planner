@@ -32,7 +32,7 @@ SENT_RE = re.compile(r"(?<=[。！？!?])|\n")
 
 
 def norm(s):
-    s = re.sub(r"[①-⑳]", "", str(s or ""))                 # 項目の番号は、数値と読まない
+    s = re.sub(r"[①-⑳○◯×✕✓]", "", str(s or ""))           # 項目の番号と、丸やばつの印は読まない
     s = re.sub(r"\s+", "", unicodedata.normalize("NFKC", s))
     return s.replace("すべて", "全て").replace("ひとつ", "一つ")
 
@@ -245,7 +245,7 @@ def handoff(root, out, chapter=None):
     return base
 
 
-PROVENANCE = {"proposal": "案(こちらで決めたこと)", "practice": "今の運用"}
+PROVENANCE = {"proposal": "案", "practice": "今の運用"}
 RULES = """# 渡す原稿
 
 この原稿から、発表用のスライドを作ってください。見た目、図、配置は自由に決めて構いません。文は、次の決まりを守ってください。
@@ -386,7 +386,7 @@ class Checker:
         if gone:
             self.alert("出典の抜け", slide, None, e["id"], f"出典「{'」「'.join(gone)}」がない", False)
         if e["literal"]:
-            return None
+            return self.pieces(e, slide)
         lost = [p for p in re.split(r"[、。]", e["point"]) if len(feats(p)) >= 2 and self.cover(feats(p), got) < 0.35]
         if lost:
             self.alert("要点の一部の抜け", slide, None, e["id"], f"要点のうち「{'」「'.join(lost)}」に当たる文がない", False)
@@ -417,8 +417,39 @@ class Checker:
         rest = n
         for q in sorted(self.fixed | self.quals, key=len, reverse=True):
             rest = rest.replace(q, "")
-        rest = re.sub(r"\([\d、,]+ページ\)|出典[::]?|限定[::]?|出どころ[::]?|第\d+章(?:のまとめ)?|この章で答える問い|目次|^[\d.]+", "", rest)
+        rest = re.sub(r"\([\d、,]+ページ\)|出典[::]?|限定[::]?|出どころ[::]?(?:案(?:\(こちらで決めたこと\))?|今の運用)?|第\d+章(?:のまとめ)?|この章で答える問い|目次|^[\d.]+", "", rest)
         return not feats(rest) and not re.search(r"\d", rest)
+
+    def pieces(self, e, slide):
+        """要点を文字のまま載せたスライドで、原稿の中身の文を、図や表の短い文の断片で埋める。
+        1つの断片は1回だけ使う。埋まらない語句は、落ちたか、書き換えられている。"""
+        bare = lambda t: re.sub(r"[、。:「」()・…/]", "", norm(t))
+        pool = [bare(line) for r in self.R if r["no"] in e["home"] for line in [" ".join(x["text"] for x in r["rows"] if x["no"] == 0),
+                *[x["text"] for x in r["rows"] if x["no"]]]]
+        shown = "\n".join(pool)                                # 見出しの繰り返しは、画面に1回あればよい
+        point = bare(e["point"])
+        k = next((i for i, x in enumerate(pool) if point in x), None)
+        if k is not None:
+            pool[k] = pool[k].replace(point, "|", 1)
+        else:                                                  # 要点が2行に分かれている
+            pool = [re.sub(r"^$", "|", x) if x not in point else "|" for x in pool]
+        lost = []
+        for u, _ in sorted(((bare(t), f) for t, f in e["units"] if t != e["point"]), key=lambda x: -len(x[0])):
+            left = u
+            for n in range(len(u), 1, -1):
+                i = 0
+                while i + n <= len(left):
+                    piece = left[i:i + n]
+                    j = next((j for j, x in enumerate(pool) if piece in x), None) if "|" not in piece else None
+                    if j is None:
+                        i += 1
+                        continue
+                    pool[j] = pool[j].replace(piece, "|", 1)
+                    left = left[:i] + "|" + left[i + n:]
+            soft = lambda x: any(HEDGES[k].search(x) for k in ("場合がある", "限る", "多い")) or "ない" in x or re.search(r"\d", x)
+            lost += [x for x in left.split("|") if soft(x) or (x not in shown and (len(x) >= 4 or len(re.findall(rf"[{KANJI}]", x)) >= 2))]
+        if lost:
+            self.alert("中身の語句の抜け", slide, None, e["id"], f"原稿の中身のうち「{'」「'.join(lost)}」が、画面にない", False)
 
     # ---- 仕上がった側から見る: 数値、言い切り、逆の語、打ち消し、付け足し、因果
     def received(self, r, x):
