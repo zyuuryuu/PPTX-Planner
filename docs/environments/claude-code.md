@@ -19,7 +19,7 @@
 
 ### 小さなスキル
 
-立ち上げの読み込みを減らすため、工程表の作業に `direct` があれば、その作業1件だけの小さなスキルで行う(2026-12-23 オーナーの決定。今は工程4の `write-storyline-chapter` と、工程5の `write-proof-chapter`)。測った結果は、[費用削減の案](../records/cost-options.md)の9章にある。
+立ち上げの読み込みを減らすため、工程表の作業に `direct` があれば、その作業1件だけの小さなスキルで行う(2026-12-23 オーナーの決定。今は工程4の `write-storyline-chapter` と、工程5の `write-proof-chapter`、工程7の裁定 `rule-on-chapter-defects`)。測った結果は、[費用削減の案](../records/cost-options.md)の9章にある。
 
 - 起動の行は、`tools/work_order.py` が出す。スキルを起動すると、同じセッションの内部で、専用のエージェント(`.claude/agents/`)が作業を行う。子セッションは起こさない。
 - 専用のエージェントは、ファイルの読み書きの道具だけを持ち、`CLAUDE.md` を読み込まない(`omitClaudeMd`)。必要な決まりは、スキルの本文に全て書く。

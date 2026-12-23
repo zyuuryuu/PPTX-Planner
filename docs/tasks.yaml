@@ -196,7 +196,7 @@ skills:
     stages: [7, 8]
     description: スライド資料の読み手の役のセッションが、ビルドした実物を通読する手順。作業票の1行目がこの名前のときに使う。
 
-count: 130
+count: 131
 tasks:
 
 # ---- 工程0
@@ -1999,19 +1999,41 @@ tasks:
     - 'terms.md#成果物'
     - 'writing.md#限定の引き継ぎ'
   checks: [K07-05, K07-09, K07-13, K07-14, K07-15, K07-25, K07-26, K07-27, K07-28, K07-29]
-  next: [rule-on-chapter-defects, rule-on-restatements, accept-chapter]
+  next: [make-ruling-brief, rule-on-restatements, accept-chapter]
+
+- id: make-ruling-brief
+  stage: 7
+  name: 章を裁定する作業票を作る
+  role: machine
+  skill: null
+  command: 'python3 tools/ruling_packet.py <資料のディレクトリ> <その章の検査の記録> <通読の記録> --chapter <章のID> --out <資料のディレクトリ>/work/rulings/brief-<章のID>.md --split'
+  inputs: [checks/, runs/, 07-slides/, 01-sources.yaml, 03-chapters.yaml, 04-storyline.yaml, 05-proof.yaml, terms.yaml, decisions.md]
+  outputs: ['「章を裁定する作業票」']
+  sections:
+    - 'stages/07-slide-spec.md#裁定のスキルで行う'
+  references: []
+  checks: []
+  next: [rule-on-chapter-defects]
 
 - id: rule-on-chapter-defects
   stage: 7
   name: 章の指摘を1回で裁定する
   notes:
-    - '章ごとに起こす。先に tools/ruling_packet.py の抜粋を読む'
+    - '章ごとに起こす。先に作業票(work/rulings/brief-<章のID>-1.md から)を読む'
   role: designer
   skill: deck-design-production
-  inputs: [checks/, runs/, 07-slides/]
+  direct:
+    name: deck-ruling-chapter
+    agent: deck-author
+    model: opus
+    arguments: <資料のディレクトリ> <章のID> [執筆の報告のファイル]
+    body: stages/07-slide-spec.md#裁定のスキルの本文
+    basis: e7274d8b8857
+  inputs: ['「章を裁定する作業票」', checks/, runs/, 07-slides/]
   outputs: []
   sections:
     - 'stages/07-slide-spec.md#指摘を章ごとに裁定する'
+    - 'stages/07-slide-spec.md#裁定のスキルで行う'
   references:
     - 'rework.md#役割'
     - 'rework.md#不合格のときの手順'
@@ -2126,7 +2148,7 @@ tasks:
   references:
     - 'organization.md#セッションの分離'
   checks: [K07-42]
-  next: [rule-on-chapter-defects, accept-chapter]
+  next: [make-ruling-brief, accept-chapter]
 
 - id: accept-chapter
   stage: 7

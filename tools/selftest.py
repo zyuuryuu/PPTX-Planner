@@ -922,6 +922,19 @@ def test_ruling_packet(t):
              "ruling_packet.py は、執筆への直しにできない項目を示し、図でない型には、強調が要ると書かない", out[-300:])
     t.expect(code == 0 and "指摘 1件" in out and "### ch1-s1" in out and "- F002:" in out and "応答率" in out,
              "ruling_packet.py は、実行の記録の指摘と、指すスライドと出典の事実を抜き出す", (out + err)[-300:])
+    folder = Path(tempfile.mkdtemp())
+    code, out, err = tool("ruling_packet.py", MINI, "runs", "--chapter", "ch1", "--out", folder / "brief-ch1.md", "--split")
+    text = "".join(p.read_text(encoding="utf-8") for p in sorted(folder.glob("brief-ch1-*.md")))
+    heads = ("## 指摘 1件", "## 描画と機械の検査", "## 章と節の題、要点、限定", "## スライド仕様", "## スライドの問いと立証の設計", "## 事実", "## 関わる設計の判断")
+    t.expect(code == 0 and text.startswith("# 作業票 1/") and all(h in text for h in heads) and "- id: ch1-s1" in text
+             and "id: F002" in text and "stance" not in text,
+             "ruling_packet.py --chapter は、章を裁定する作業票に、指摘、機械の検査、仕様、事実、判断を入れる", (text + err)[-300:])
+    code, out, err = tool("ruling_packet.py", MINI, "runs", "--split")
+    t.expect(code == 2 and "--chapter" in err, "ruling_packet.py --split は、章と書く先がなければ止まる", err[-200:])
+    shutil.rmtree(folder)
+    code, out, err = tool("work_order.py", "rule-on-chapter-defects", "--chapter", "ch1", "--target", "deck")
+    t.expect(code == 0 and out.startswith("/deck-ruling-chapter deck ch1") and "(`make-ruling-brief`)" in out,
+             "裁定の作業票は、起動の行と、作業票を作る作業だけを出す", (out + err)[:300])
 
 
 def test_chapter_render_diag(t):

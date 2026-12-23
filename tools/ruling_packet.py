@@ -3,6 +3,7 @@
 
 使い方:
   python3 tools/ruling_packet.py <資料のディレクトリ> <記録>... [--out <ファイル>]
+  python3 tools/ruling_packet.py <資料のディレクトリ> <記録>... --chapter <章のID> --out <ファイル> --split
 
 - 記録は、実行の記録(runs/*.yaml)か検査の記録(checks/*.yaml)。ディレクトリを渡すと、中の最後の回の記録を全て読む。
 - 実行の記録からは findings を、検査の記録からは不合格(verdict: fail)の行を、指摘として集める。
@@ -12,6 +13,9 @@
     語        定義、使わない語
 - 執筆への直しにできない所(上流で決まる項目、外せない強調)を、スライドごとに示す。裁定と機械の検査がぶつかると、直した章が不合格になり、裁定からやり直しになる。
 - 抜粋は、長い文を切る。全文が要るときだけ、成果物を開く。
+- --chapter を付けると、章を裁定する作業票を作る。小さなスキル(docs/environments/claude-code.md)が、これだけを読んで裁定する。
+  文を切らず、章のスライド仕様、章と節の要点、立証の設計、事実の全てを入れる。その章の描画と機械の検査の結果と、
+  章のスライドに触れている設計の判断も入れる。--split は、1回で読める大きさに分けて番号を付ける。
 - 成果物は書き換えない。
 """
 import argparse
@@ -23,7 +27,10 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import chapter_brief  # noqa: E402
+import chapter_check  # noqa: E402
 import check as C  # noqa: E402
+import decisions_index  # noqa: E402
 
 CUT = 160          # 1つの文を何字で切るか
 CUT_BODY = 400     # 本文のデータを何字で切るか
@@ -69,15 +76,87 @@ def findings_of(path):
     return out
 
 
+def dump(x):
+    return yaml.safe_dump(x, allow_unicode=True, sort_keys=False, width=1000).rstrip("\n")
+
+
+FACT_KEYS = ("id", "statement", "quote", "value", "unit", "qualifiers")   # 裁定に要る事実の項目
+DECISION_KEYS = ("決めたこと", "受け入れた影響")   # 裁定に要る判断の項目。経緯と却下した案は除く
+
+
+def decisions_for(root, chapter):
+    """章のスライドか、章の番号に触れている設計の判断の、決めたことと受け入れた影響。"""
+    path = Path(root) / "decisions.md"
+    if not path.is_file():
+        return []
+    named = re.compile(rf"(?<![0-9A-Za-z]){re.escape(chapter)}(?![0-9A-Za-z])")
+    out = []
+    for did, title, lines in decisions_index.entries(path.read_text(encoding="utf-8")):
+        if not named.search("\n".join([title, *lines])):
+            continue
+        out.append(f"### {did} {title}")
+        keep = False
+        for line in lines:
+            head = re.match(r"- ([^:]+):", line)
+            if head:
+                keep = head.group(1) in DECISION_KEYS
+            if keep and line.strip():
+                out.append(line)
+    return out
+
+
+def chapter_packet(root, chapter, found):
+    """章を裁定する作業票の文。"""
+    brief = chapter_brief.build(root, chapter)
+    specs = [s for _, s in C.Deck(root, chapter).slide_specs()]
+    own, up, warn, _ = chapter_check.examine(root, chapter)
+    out = [f"# {chapter} の裁定の作業票", "", f"## 指摘 {len(found)}件", ""]
+    out += [f"{i}. [{f['from']}] {f['slide'] or '全体'} {f['kind'] or ''}: {' '.join(str(f['note']).split())}"
+            for i, f in enumerate(found, 1)]
+    out += ["", "## 描画と機械の検査", ""]
+    for title, lines in (("執筆が直す", own), ("上流に戻す", up), ("警告", warn)):
+        out += [f"- {title}: {x}" for x in lines]
+    out += ["", "## 章と節の題、要点、限定", "", dump(brief["chapter"]), "", "## スライド仕様", ""]
+    for s in specs:
+        out.append(dump([s]))
+    proofs = [{"id": s.get("id"), "question": s.get("question"), **(s.get("proof") or {})} for s in brief["slides"]]
+    out += ["", "## スライドの問いと立証の設計", "", dump(proofs), "", "## 前後の章のスライド", "", dump(brief["neighbors"]),
+            "", "## 事実", "", dump([{k: f[k] for k in FACT_KEYS if f.get(k) not in (None, [], "")} for f in brief["facts"]])]
+    used = " ".join([dump(specs), *(str(f["note"]) for f in found)])
+    terms = [t for t in brief["terms"] if "definition" in t
+             and any(w in used for w in [t["term"], *map(str, C.as_list(t.get("banned")))])]
+    out += ["", "## 語", ""]
+    for t in terms:
+        banned = f" 使わない語: {'、'.join(map(str, C.as_list(t.get('banned'))))}" if t.get("banned") else ""
+        out.append(f"- {t['term']}: {t.get('definition')}{banned}")
+    out += ["", "## 関わる設計の判断", "", *decisions_for(root, chapter), ""]
+    return "\n".join(out)
+
+
 def main():
     ap = argparse.ArgumentParser(description="裁定に使う抜粋を1つにまとめて出す")
     ap.add_argument("deck")
     ap.add_argument("records", nargs="+")
     ap.add_argument("--out")
+    ap.add_argument("--chapter", help="この章を裁定する作業票を作る")
+    ap.add_argument("--split", action="store_true", help="1回で読める大きさに分けて書く(--chapter と --out が要る)")
     a = ap.parse_args()
+    if a.split and not (a.chapter and a.out):
+        ap.error("--split には --chapter と --out が要る")
     deck = C.Deck(a.deck)
     paths = latest([p if Path(p).is_absolute() or Path(p).exists() else Path(a.deck) / p for p in a.records])
     found = [f for p in paths for f in findings_of(p)]
+    if a.chapter:
+        text = chapter_packet(a.deck, a.chapter, found)
+        if a.split:
+            made = chapter_brief.write_split(Path(a.out), text)
+            print("、".join(map(str, made)) + f" に書いた(指摘 {len(found)}件)")
+        elif a.out:
+            Path(a.out).write_text(text, encoding="utf-8")
+            print(f"{a.out} に書いた(指摘 {len(found)}件)")
+        else:
+            print(text)
+        return
 
     slides = {s.get("id"): (name, s) for name, s in deck.slide_specs(chapter=None)}
     facts = {f.get("id"): f for f in C.dicts(deck.load(C.SOURCES))}
