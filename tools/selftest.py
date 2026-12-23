@@ -352,6 +352,60 @@ def test_versus(t):
     shutil.rmtree(deck.parent)
 
 
+def test_pptx(t):
+    """PPTX の出力(render_pptx.py)。描ける型は文字の欠けなしで書き、描けない型、あふれ、文字の欠けを見逃さない。"""
+    try:
+        import render_pptx as X
+    except SystemExit as e:
+        t.expect(False, "python-pptx で PPTX を書ける", str(e))
+        return
+    from pptx import Presentation
+    import yaml
+    deck = broken_copy([])
+    chapter = deck / "07-slides" / "ch2.yaml"
+    specs = yaml.safe_load(chapter.read_text(encoding="utf-8"))
+    out = deck.parent / "out.pptx"
+
+    def draw(body):
+        first = dict(specs[0], body=body)
+        chapter.write_text(yaml.safe_dump([first] + specs[1:], allow_unicode=True), encoding="utf-8")
+        pages = X.build(deck, out, only=["ch2-s1"])
+        return pages, [d["kind"] for d in pages[0].ctx.diags if d["severity"] == "error"]
+
+    bodies = {
+        "statement": {"caveat": "補足の文", "highlight": "point"},
+        "plain-list": {"items": ["一つ目", {"text": "二つ目", "sub": ["中の項目"]}], "highlight": "items[1]"},
+        "table": {"columns": ["項目", "書き方"], "rows": [["一", "左の書き方"], ["二", "右の書き方"]], "highlight": "rows[1]"},
+        "step-flow": {"steps": [{"name": "始める"}, {"name": "終える", "description": ["説明の一", "説明の二"]}]},
+        "cause-chain": {"chain": ["原因の文", "結果の文"], "example": "例の文"},
+        "before-after": {"before": {"label": "前", "text": "前の文"}, "after": {"label": "後", "text": "後の文"}, "highlight": "after"},
+        "versus": {"left": {"label": "左", "items": ["左の一", "左の二"]}, "right": {"label": "右", "items": ["右の一"], "note": "右の補足"}},
+        "tree": {"root": "根", "children": [{"name": "枝", "children": ["葉の一", "葉の二"]}]},
+    }
+    t.expect(set(bodies) == set(X.PATTERNS), "PPTX で描ける型の全てを確かめる", f"{X.PATTERNS}")
+    for typ, body in bodies.items():
+        pages, errors = draw({"type": typ, **body})
+        t.expect(not errors, f"PPTX に {typ} を、文字の欠けもあふれもなしで書く", f"{pages[0].ctx.diags}")
+        kinds = {s.shape_type for s in Presentation(out).slides[0].shapes}
+        t.expect(not any("PICTURE" in str(k) for k in kinds), f"PPTX の {typ} に、画像を使わない", f"{kinds}")
+    _, errors = draw({"type": "plain-list", "items": [f"{n}番目の項目" for n in range(20)]})
+    t.expect("overflow" in errors, "PPTX で、収まらない箇条書きを診断に出す", f"{errors}")
+    _, errors = draw({"type": "pie-chart", "data": []})
+    t.expect("unrendered" in errors, "PPTX で、描けない型を診断に出す", f"{errors}")
+    # 書いた後に文字が欠けた版
+    pages, _ = draw({"type": "tree", **bodies["tree"]})
+    prs = Presentation(out)
+    shape = next(s for s in prs.slides[0].shapes if s.has_text_frame and s.text_frame.text == "葉の一")
+    shape._element.getparent().remove(shape._element)
+    prs.save(out)
+    pages[0].ctx.diags.clear()
+    old = X.R.use_ruler(X.ruler)
+    X.verify(out, pages, X.R.Deck(deck, "full"))
+    X.R.use_ruler(old)
+    t.expect("text-parity" in {d["kind"] for d in pages[0].ctx.diags}, "PPTX で、確認用の描画にある文字の欠けを診断に出す", f"{pages[0].ctx.diags}")
+    shutil.rmtree(deck.parent)
+
+
 def test_built_text(t):
     """ビルドした実物(deck.html)の文を読む検査(K08-05、K08-06)。壊した版を確かめた検査のIDを返す。"""
     import re
@@ -1490,6 +1544,7 @@ def main(argv=None):
     test_proof_brief(t)
     test_role_model(t)
     test_versus(t)
+    test_pptx(t)
     test_chapter_render_diag(t)
     test_direct_skill(t)
     test_work_order(t)

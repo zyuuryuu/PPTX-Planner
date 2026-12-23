@@ -82,10 +82,25 @@ def _font_path():
 
 
 _FONT = None
+_RULER = None
+
+
+def use_ruler(fn):
+    """幅の測り方を差し替え、前の測り方を返す。fn(文字列, 大きさ, 太字か) → 幅(px)。None なら確認用の描画の字体で測る。
+    PPTX の出力(render_pptx.py)が、同じ配置の計算を、開く側の字体の幅で行うために使う"""
+    global _RULER
+    old, _RULER = _RULER, fn
+    return old
 
 
 def tw(text, size, bold=False):
     """文字列の幅(px)。描画と同じフォントで測る。太字は合成されるため少し広く見積もる。"""
+    if _RULER is not None:
+        return _RULER(text, size, bold)
+    return font_width(text, size, bold)
+
+
+def font_width(text, size, bold=False):
     global _FONT
     if _FONT is None:
         from PIL import ImageFont
@@ -173,6 +188,18 @@ def _wrap(text, size, maxw, bold=False):
     return lines, broke
 
 
+class Para:
+    """折り返す前の1つの段落。text は文、width は折り返しの幅(px)"""
+
+    def __init__(self, text, width):
+        self.text, self.width = str(text), width
+
+
+class Line(str):
+    """折り返した1行。para から、折り返す前の段落をたどれる(PPTX の出力が、行でなく段落として書くのに使う)"""
+    para = None
+
+
 def maxw(lines, size, bold=False):
     return max([tw(l, size, bold) for l in lines] or [0])
 
@@ -180,10 +207,14 @@ def maxw(lines, size, bold=False):
 # ---------------------------------------------------------------- SVG の部品
 
 class Svg:
-    """図の部品を積む。全ての図形と文字に、診断用の印(data-ov、data-in、data-role)を付ける。"""
+    """図の部品を積む。全ての図形と文字に、診断用の印(data-ov、data-in、data-role)を付ける。
+    ops は、置いた部品の記録。PPTX の出力(render_pptx.py)が、同じ配置を PowerPoint の図形に置き換えるのに使う。"""
 
     def __init__(self, ctx):
         self.ctx = ctx
+        self.ops = []          # (種類, 値) の並び
+        self.size = (0, 0)     # svg() が決めた大きさ
+        ctx.figure = self
         self.parts = []
         self.n = 0
         self.w = 0
@@ -199,6 +230,7 @@ class Svg:
 
     def text(self, x, y, t, fs, anchor='start', color=INK, bold=False, role='figure', inside=None, ov=True, name=None):
         tid = self.nid('t')
+        self.ops.append(('text', dict(x=x, y=y, t=t, fs=fs, anchor=anchor, color=color, bold=bold, inside=inside)))
         a = [f'x="{x:.1f}"', f'y="{y:.1f}"', f'font-size="{fs}"', f'text-anchor="{anchor}"', f'fill="{color}"', f'data-role="{role}"']
         if bold:
             a.append('font-weight="bold"')
@@ -223,6 +255,7 @@ class Svg:
 
     def rect(self, x, y, w, h, fill=PART, stroke=GRAY_LINE, sw=2, rx=10, dash=None, name=None, anc=(), ov=True, rid=None):
         rid = rid or self.nid('r')
+        self.ops.append(('rect', dict(id=rid, x=x, y=y, w=w, h=h, fill=fill, stroke=stroke, sw=sw, rx=rx, dash=dash)))
         d = f' stroke-dasharray="{dash}"' if dash else ''
         a = f' data-ov="{rid}"' if ov else ''
         if anc:
@@ -235,6 +268,7 @@ class Svg:
 
     def diamond(self, cx, cy, w, h, name=None, stroke='#6B7280', sw=2, dash=None):
         rid = self.nid('d')
+        self.ops.append(('diamond', dict(id=rid, x=cx - w / 2, y=cy - h / 2, w=w, h=h, fill='#fff', stroke=stroke, sw=sw, dash=dash)))
         p = f'{cx:.1f},{cy - h / 2:.1f} {cx + w / 2:.1f},{cy:.1f} {cx:.1f},{cy + h / 2:.1f} {cx - w / 2:.1f},{cy:.1f}'
         d = f' stroke-dasharray="{dash}"' if dash else ''
         nm = f' data-name="{E(name)}"' if name else ''
@@ -243,6 +277,7 @@ class Svg:
         return rid
 
     def line(self, pts, arrow=True, w=3, color=TEXT2, dash=None):
+        self.ops.append(('line', dict(pts=list(pts), arrow=arrow, w=w, color=color, dash=dash)))
         d = f' stroke-dasharray="{dash}"' if dash else ''
         m = ' marker-end="url(#a)"' if arrow else ''
         p = ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts)
@@ -251,15 +286,18 @@ class Svg:
             self.ext(x, y)
 
     def path(self, d, arrow=True, w=3, color=TEXT2):
+        self.ops.append(('path', dict(d=d)))
         m = ' marker-end="url(#a)"' if arrow else ''
         self.parts.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}"{m}/>')
 
     def raw(self, s):
+        self.ops.append(('raw', dict(s=s)))
         self.parts.append(s)
 
     def svg(self, w=None, h=None):
         w = w if w else math.ceil(self.w) + 4
         h = h if h else math.ceil(self.h) + 4
+        self.size = (w, h)
         return (f'<svg width="{w}" height="{h}" xmlns="http://www.w3.org/2000/svg" style="overflow:visible;display:block">'
                 '<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="14" refY="8" orient="auto">'
                 '<path d="M0,0 L16,8 L0,16 z" fill="#374151"/></marker></defs>' + ''.join(self.parts) + '</svg>')
@@ -516,6 +554,8 @@ class Ctx:
         self.point_in_body = None # 要点を中身として描く位置のときの、要点の文
         self.grow = False         # 要点が中身の下のとき。図を、使える高さの範囲で広げてよい
         self.mode, self.type, self.notes, self.point = None, None, '', None
+        self.figure = None        # 図の部品(Svg)。図を描いた型だけが持つ
+        self.items = []           # まとめと出典の一覧に並べた文
 
     def diag(self, kind, message, severity='error', target=None):
         self.diags.append({'slide': self.sid, 'kind': kind, 'severity': severity, 'target': target, 'message': message})
@@ -529,6 +569,9 @@ class Ctx:
             self.wraps.append({'target': what or str(text)[:20], 'lines': lines})
         if broke:
             self.diag('word-break', f'語の途中で改行した: 「{text}」', 'warning', what)
+        para, lines = Para(text, width), [Line(l) for l in lines]
+        for l in lines:
+            l.para = para
         return lines
 
     def color(self, name):
@@ -2042,6 +2085,11 @@ def avail_height(title, point, pos, foot_items, kicker=None, after=None, mark=Fa
     return h
 
 
+class Frag(str):
+    """スライド1枚の HTML。parts に、枠に渡した値を持つ(PPTX の出力が、同じ値から枠を作る)"""
+    parts = None
+
+
 def frame(sid, title, main, *, kicker=None, point=None, pos='below-title', foot=(), page=None, mark=None, label=None,
           mid=False, after=None, cover=False):
     """スライド1枚の HTML。上から、題、要点(題の直下の場合)、中身、要点(中身の下の場合)、脚注。
@@ -2068,8 +2116,11 @@ def frame(sid, title, main, *, kicker=None, point=None, pos='below-title', foot=
         below = (f'<div class="point below" data-role="point">{lab}<span>{E(point)}</span></div>' if lab
                  else f'<div class="point below" data-role="point">{E(point)}</div>')
     aft = f'<div class="after" data-role="body">{E(after)}</div>' if after else ''
-    return (f'<div class="slide" data-sid="{html.escape(sid, quote=True)}">{head}'
-            f'<div class="main{" mid" if mid else ""}{" fit" if below else ""}">{main}{aft}</div>{below}{foot_html(list(foot), page)}</div>')
+    frag = Frag(f'<div class="slide" data-sid="{html.escape(sid, quote=True)}">{head}'
+                f'<div class="main{" mid" if mid else ""}{" fit" if below else ""}">{main}{aft}</div>{below}{foot_html(list(foot), page)}</div>')
+    frag.parts = dict(title=title, kicker=kicker, point=point, pos=pos, foot=list(foot), page=page, mark=mark, label=label,
+                      mid=mid, after=after, cover=cover)
+    return frag
 
 
 def standalone(fragment):
@@ -2288,7 +2339,7 @@ def render_list_slide(deck, sid, kicker, title, point, items, quals, page):
     if not point:
         ctx.diag('unrendered', 'まとめに載せる要点がない', 'error', 'point')
     foot = ctx.foot_items = qual_foot(deck, ctx, quals)
-    ctx.list_title, ctx.kicker = title, kicker
+    ctx.list_title, ctx.kicker, ctx.items = title, kicker, list(items)
     main = '<ul class="plain" data-role="body">' + ''.join(f'<li>・{E(x)}</li>' for x in items) + '</ul>' if items else ''
     ctx.point = point
     return frame(sid, title or '(題なし)', main, kicker=kicker, point=point, pos='below-title', foot=foot, page=page), ctx
@@ -2368,6 +2419,7 @@ def source_pages(deck, seq):
 def render_sources(deck, k, total, items, page):
     sid = f'sources-{k}'
     ctx = auto_ctx(deck, sid)
+    ctx.items = list(items)
     li = ''.join(f'<li style="margin-bottom:8px">{E(t)}</li>' for t in items)
     ttl = '出典の一覧' + (f'({k}/{total})' if total > 1 else '')
     main = f'<ul data-role="body" style="align-self:stretch;list-style:none;font-size:{BODY}px;line-height:1.45">{li}</ul>'
