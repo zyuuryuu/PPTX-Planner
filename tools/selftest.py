@@ -1093,6 +1093,42 @@ def test_role_model(t):
     t.expect(code == 0 and "モデル: `claude-sonnet-5-5`" in out, "work_order.py は、工程表の roles の model を作業票に出す", (out + err)[:300])
 
 
+def test_direct_skill(t):
+    """作業1件の小さなスキル(工程表の direct)。起動の行、分けた作業票、もとの文面の変化を止めること。"""
+    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--target", "deck", "--direct")
+    t.expect(code == 0 and out.startswith("/deck-storyline-chapter deck ch2\n"),
+             "work_order.py --direct は、小さなスキルの起動の行を出す", (out + err)[:300])
+    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2")
+    t.expect(code == 0 and out.startswith("/deck-design-4\n"), "--direct がなければ、これまでどおり子セッションへの作業票を出す", (out + err)[:300])
+
+    sys.path.insert(0, str(HERE))
+    import storyline_brief
+    text = "".join(f"- id: F{n}\n  statement: {'あ' * 90}\n" for n in range(400))
+    pieces = [storyline_brief.part(text, f"{n}/3") for n in (1, 2, 3)]
+    t.expect("".join(pieces) == text and all(len(p) <= storyline_brief.PART_CHARS and p[:1] != " " for p in pieces),
+             "storyline_brief.py --part は、欠けも重なりもなく、項目の切れ目で分ける", str([len(p) for p in pieces]))
+    try:
+        storyline_brief.part(text, "1/1")
+        stopped = False
+    except SystemExit:
+        stopped = True
+    t.expect(stopped, "分けた数に収まらない作業票は、黙って切らずに止める")
+
+    root = Path(tempfile.mkdtemp(prefix="selftest-direct-"))
+    shutil.copytree(HERE.parent / "docs", root / "docs")
+    shutil.copytree(HERE.parent / ".claude", root / ".claude")
+    code, out, err = tool("build_skills.py", "--check", "--root", root)
+    t.expect(code == 0, "build_skills.py --check は、小さなスキルと専用のエージェントも正本と比べる", (out + err)[:300])
+    agent = root / ".claude" / "agents" / "deck-author.md"
+    agent.write_text(agent.read_text(encoding="utf-8") + "手で足した行\n", encoding="utf-8")
+    code, out, err = tool("build_skills.py", "--check", "--root", root)
+    t.expect(code == 1 and ".claude/agents/deck-author.md" in out, "専用のエージェントを手で直すと、--check が止める", (out + err)[:300])
+    doc = root / "docs" / "stages" / "04-storyline.md"
+    doc.write_text(doc.read_text(encoding="utf-8").replace("2つの主張をつながない。題は、", "2つの主張をつながない。題は必ず、", 1), encoding="utf-8")
+    code, out, err = tool("build_skills.py", "--root", root)
+    t.expect(code == 1 and "basis を" in out, "要点のもとの手順が変わると、見直すまで小さなスキルを作らない", (out + err)[:300])
+
+
 def test_work_order(t):
     """work_order.py --input が、ファイル名の決まらない入力を写しの置き場に複製する(docs/organization.md の「限った入力の写し」)。"""
     base = Path(tempfile.mkdtemp(prefix="selftest-wo-"))
@@ -1187,6 +1223,7 @@ def main(argv=None):
     test_proof_brief(t)
     test_role_model(t)
     test_chapter_render_diag(t)
+    test_direct_skill(t)
     test_work_order(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])

@@ -58,7 +58,10 @@ ROLES = {
 NO_SKILL = ("user", "machine")
 SKILL_NAME = re.compile(r"[a-z][a-z0-9]*(-[a-z0-9]+)*")
 REQUIRED = ("id", "stage", "name", "role", "skill", "inputs", "outputs", "sections", "references", "checks", "next")
-OPTIONAL = ("notes", "command", "restricted", "restricted_by", "start", "end")
+DIRECT = ("name", "agent", "model", "arguments", "body", "brief", "basis")   # 小さなスキル(direct)の項目
+DIRECT_MODELS = ("opus", "sonnet", "haiku")
+AGENT = ("description", "tools", "prompt")   # 専用のエージェントの項目
+OPTIONAL = ("notes", "direct", "command", "restricted", "restricted_by", "start", "end")
 BOUNDARY = ("external_inputs", "final_outputs")
 LISTS = ("inputs", "outputs", "sections", "references", "checks", "next")
 PREAMBLE = "前文"
@@ -171,10 +174,11 @@ class Docs:
 class Plan:
     """工程表。作業(tasks)、スキル(skills)、担当ごとの項目(roles)、成果物の書式の置き場(formats)を持つ。"""
 
-    def __init__(self, tasks, skills, roles, formats=None, boundary=None):
+    def __init__(self, tasks, skills, roles, formats=None, boundary=None, agents=None):
         self.tasks, self.skills, self.roles = tasks, skills, roles
         self.formats = formats if isinstance(formats, dict) else {}
         self.boundary = boundary if isinstance(boundary, dict) else {}
+        self.agents = agents if isinstance(agents, dict) else {}
         self.by_id = {t.get("id"): t for t in tasks}
 
     def skill_for(self, role, stage):
@@ -221,7 +225,10 @@ def load_plan(path):
             for k in BOUNDARY):
         errors.append("boundary が、external_inputs と final_outputs の、文字列の一覧でない")
         boundary = {}
-    return Plan(tasks, skills, roles, formats, boundary), errors
+    agents = data.get("agents", {})
+    if not isinstance(agents, dict):
+        errors.append("agents が、エージェントの名前から項目への対応でない")
+    return Plan(tasks, skills, roles, formats, boundary, agents), errors
 
 
 def load(path):
@@ -286,6 +293,45 @@ def check_skills(plan, docs):
     return errors
 
 
+def check_direct(plan, docs):
+    """小さなスキル(direct)と、専用のエージェント(agents)の誤りを挙げる。"""
+    errors, names, used = [], {s["name"] for s in plan.skills}, set()
+    for name, entry in plan.agents.items():
+        if not isinstance(name, str) or not SKILL_NAME.fullmatch(name):
+            errors.append(f"agents の {name}: 名前が小文字とハイフンの形でない")
+        if not isinstance(entry, dict) or set(entry) != set(AGENT):
+            errors.append(f"agents の {name}: 項目は {'、'.join(AGENT)} である")
+        elif not isinstance(entry["tools"], list) or not entry["tools"] or any(
+                not isinstance(x, str) or not x for x in entry["tools"] + [entry["description"], entry["prompt"]]):
+            errors.append(f"agents の {name}: tools は空でない文字列の一覧、ほかは文で書く")
+    for t in plan.tasks:
+        if "direct" not in t:
+            continue
+        tid, d = t.get("id"), t["direct"]
+        if not isinstance(d, dict) or set(d) != set(DIRECT):
+            errors.append(f"{tid}: direct の項目は {'、'.join(DIRECT)} である")
+            continue
+        if t.get("role") in NO_SKILL or t.get("restricted"):
+            errors.append(f"{tid}: direct は、LLMの担当の、入力を限らない作業だけに書く")
+        if not isinstance(d["name"], str) or not SKILL_NAME.fullmatch(d["name"]) or d["name"] in names:
+            errors.append(f"{tid}: direct の name が小文字とハイフンの形でない。またはほかのスキルと重なっている")
+        else:
+            names.add(d["name"])
+        if d["agent"] not in plan.agents:
+            errors.append(f"{tid}: direct の agent {d['agent']} が agents にない")
+        used.add(d["agent"])
+        if d["model"] not in DIRECT_MODELS:
+            errors.append(f"{tid}: direct の model は {'、'.join(DIRECT_MODELS)} のどれか")
+        if not isinstance(d["brief"], list) or any(not isinstance(x, str) or "`" in x for x in d["brief"]):
+            errors.append(f"{tid}: direct の brief が、コマンドの一覧でない")
+        if not isinstance(d["arguments"], str) or not isinstance(d["basis"], str):
+            errors.append(f"{tid}: direct の arguments と basis は文字列で書く")
+        if not isinstance(d["body"], str) or "#" not in d["body"] or isinstance(docs.resolve(d["body"])[1], str):
+            errors.append(f"{tid}: direct の body {d['body']}: 実在する「文書#見出し」でない")
+    errors += [f"agents の {name}: どの作業の direct にもない" for name in plan.agents if name not in used]
+    return errors
+
+
 def is_stage_doc(path):
     return path.startswith("stages/")
 
@@ -336,6 +382,7 @@ def check(plan, docs, ledger):
         for key in ("restricted", "start", "end"):
             if t.get(key, True) is not True:
                 errors.append(f"{tid}: {key} は true だけを書ける")
+    errors += check_direct(plan, docs)
     if errors:
         return errors
     errors += check_inputs(tasks, docs, ledger)
@@ -497,7 +544,7 @@ def uncovered(tasks, docs):
     """工程の文書の見出しのうち、どの作業の sections にも割り当たっていないものを挙げる。"""
     listed = {}
     for t in tasks:
-        for ref in t["sections"]:
+        for ref in t["sections"] + ([t["direct"]["body"]] if "direct" in t else []):
             path, _, title = ref.partition("#")
             listed.setdefault(path, set()).add(title)
     errors = []
