@@ -1,0 +1,226 @@
+task: inspect-chapter
+target: 07-slides/ch4.yaml
+commit: b1527a1
+round: 1
+model: claude-sonnet-5-6
+results:
+- check: K07-09
+  item: ch4-s1
+  verdict: fail
+  quote: 'highlight: 原則の書き方'
+  reason: 立証設計の focus は「原則として法令と一致させ、解説・広報では別に認める書き方を用いる場合があること」で、2つの区分の両方を指す。強調は片方の「原則の書き方」だけで、focus に対応すると言い切れない。
+- check: K07-09
+  item: ch4-s2
+  verdict: pass
+  quote: highlight の指定なし。focus は「…社内で一つに決めた、というつながり」で、特定の1要素ではない
+- check: K07-13
+  item: ch4-s1 title
+  verdict: pass
+  quote: 公用文の表記の原則と別に認める書き方
+- check: K07-13
+  item: ch4-s1 point
+  verdict: pass
+  quote: 公用文の表記は原則として法令と一致させ、解説・広報では別に認める書き方を用いる場合がある
+- check: K07-13
+  item: ch4-s1 body.root
+  verdict: pass
+  quote: 公用文の表記
+- check: K07-13
+  item: ch4-s1 body 原則の書き方
+  verdict: pass
+  quote: 原則として法令と一致させる
+- check: K07-13
+  item: ch4-s1 body 別に認める書き方(1)
+  verdict: pass
+  quote: 広く一般に向けた解説・広報で用いる場合がある
+- check: K07-13
+  item: ch4-s1 body 別に認める書き方(2)
+  verdict: pass
+  quote: 文書の目的や読み手によっては、効果的な場合がある
+- check: K07-13
+  item: ch4-s1 notes 1文目
+  verdict: pass
+  quote: 先月の研修の考え方は、この勉強会で扱う数字と括弧の土台になる。
+- check: K07-13
+  item: ch4-s1 notes 2文目
+  verdict: pass
+  quote: 左の枠は、原則として法令と一致させる書き方である。
+- check: K07-13
+  item: ch4-s1 notes 3文目
+  verdict: pass
+  quote: ただし、文書の目的や種類、想定される読み手に応じた工夫の余地がある。
+- check: K07-13
+  item: ch4-s1 notes 4文目
+  verdict: pass
+  quote: 右の枠は、広く一般に向けた解説・広報の場合である。
+- check: K07-13
+  item: ch4-s1 notes 5文目
+  verdict: pass
+  quote: 文書の目的や読み手によっては、原則と異なる書き方を用いると、より効果的な場合がある。
+- check: K07-13
+  item: ch4-s1 notes 6文目
+  verdict: pass
+  quote: 通知や報告の書き方を一つに決めた理由は、{ch4-s2}で示す。
+- check: K07-13
+  item: ch4-s2 title
+  verdict: pass
+  quote: 通知や報告で書き方を一つに決める理由
+- check: K07-13
+  item: ch4-s2 point(節の要点)
+  verdict: pass
+  quote: 文書内で書き方が混ざらないよう、社内の通知や報告では、迷ったときの書き方を社内で一つに決めた
+- check: K07-13
+  item: ch4-s2 body.chain 1段目
+  verdict: pass
+  quote: 書き方には、文書の目的や読み手に応じた工夫の余地がある
+- check: K07-13
+  item: ch4-s2 body.chain 2段目
+  verdict: fail
+  quote: 個人の判断に任せると、文書内で書き方が混ざる
+  reason: F002、F006、F035 のいずれも、個人の判断に任せることが文書内の混ざりの原因だとは述べていない。F006 は「個人の判断に頼らず…共有しておく」という求め、F035 は混ざりを見かけるという証言だけである。provenance の proposal は社内の選択の根拠にはなるが、この因果の裏付けにはならない。
+- check: K07-13
+  item: ch4-s2 body.chain 2段目の括弧内
+  verdict: pass
+  quote: (通知や報告で算用数字と漢数字が混ざる例を特に多く見かける)
+- check: K07-13
+  item: ch4-s2 body.chain 3段目
+  verdict: pass
+  quote: '社内の選択: 社内の通知や報告では、迷ったときの書き方を社内で一つに決めた'
+- check: K07-13
+  item: ch4-s2 body.example
+  verdict: pass
+  quote: 「考え方」も、解説・広報を含め、一つの文書の中で同じ用語の書き方が混ざらないよう求めている
+- check: K07-13
+  item: ch4-s2 notes 1文目
+  verdict: pass
+  quote: 公用文は、書き方に工夫の余地がある。
+- check: K07-13
+  item: ch4-s2 notes 2文目
+  verdict: fail
+  quote: その選び方を個人の判断に任せると、文書内で書き方が混ざる。
+  reason: F002、F006、F035 のいずれも、個人の判断に任せることが文書内の混ざりの原因だとは述べていない。F006 は「個人の判断に頼らず…共有しておく」という求め、F035 は混ざりを見かけるという証言だけである。provenance の proposal は社内の選択の根拠にはなるが、この因果の裏付けにはならない。
+- check: K07-13
+  item: ch4-s2 notes 3文目
+  verdict: pass
+  quote: 通知や報告では、算用数字と漢数字の混ざった例を特に多く見かける。
+- check: K07-13
+  item: ch4-s2 notes 4文目
+  verdict: pass
+  quote: 私が見てきた範囲の話であり、件数は数えていない。
+- check: K07-13
+  item: ch4-s2 notes 5文目
+  verdict: pass
+  quote: 同じ用語の書き方が一つの文書に混ざらないよう、「公用文作成の考え方」は求めている。
+- check: K07-13
+  item: ch4-s2 notes 6文目
+  verdict: pass
+  quote: 引用部分は、この求めから除かれる。
+- check: K07-13
+  item: ch4-s2 notes 7文目
+  verdict: pass
+  quote: 個人の判断に頼らず、各部署で考え方を共有しておくことも求めている。
+- check: K07-13
+  item: ch4-s2 notes 8文目
+  verdict: pass
+  quote: そこで、社内の通知や報告では、迷ったときの書き方を一つに決めた。
+- check: K07-13
+  item: ch4-s2 notes 9文目
+  verdict: pass
+  quote: 「公用文作成の考え方」の決まりではなく、社内の選択である。
+- check: K07-14
+  item: ch4-s1
+  verdict: pass
+  quote: 'qualifiers: 表「公用文の分類例」がおおよそ示すとおり/文書の目的や種類、想定される読み手に応じた工夫の余地/広く一般に向けた解説や広報/文書の目的や対象となる読み手によっては/効果的な場合がある。本文に「原則として」'
+- check: K07-14
+  item: ch4-s2 F002の限定
+  verdict: fail
+  quote: 書き方には、文書の目的や読み手に応じた工夫の余地がある
+  reason: F002 の「原則として」「表「公用文の分類例」がおおよそ示すとおり」と「種類、想定される」が、文にも qualifiers にもない(このスライドに qualifiers はない)。not_copied の理由もない。「公用文」の範囲も落ち、書き方一般の話に広がっている。
+- check: K07-14
+  item: ch4-s2 F006の限定
+  verdict: fail
+  quote: 「考え方」も、解説・広報を含め、一つの文書の中で同じ用語の書き方が混ざらないよう求めている
+  reason: F006 の「引用部分を除く」が、文にも qualifiers にもなく、not_copied の理由もない(ノートにだけある)。「原則と異なる表記を用いる場合」も「解説・広報を含め」に弱まっている。
+- check: K07-14
+  item: ch4-s2 not_copied
+  verdict: fail
+  quote: 章の要点は、今の混ざり方を述べない。F035 は書き方を一つに決める理由の背景で、立証の材料として示す
+  reason: 理由が、別の言い方で述べている/この文の範囲に関わらない、のどちらにも当たらない。このスライドの2段目は混ざり方を述べており、5つの限定は文に関わる。「依頼者が見てきた範囲」「件数は数えていない」がないため、依頼者の証言が一般の事実として読める。「社内の」も2段目の括弧内にない。
+- check: K07-15
+  item: ch4-s1
+  verdict: pass
+  quote: 読み戻し「原則として法令の表記と一致させる…広く一般に向けた解説や広報では…文書の目的や読み手によっては効果的な場合がある」
+- check: K07-15
+  item: ch4-s2
+  verdict: fail
+  quote: 通知や報告で算用数字と漢数字が混ざる例を特に多く見かける
+  reason: 読み戻しは、見かけた者が分からず、依頼者の見てきた範囲であること、件数を数えていないこと、社内であることがない(F035)。工夫の余地は「公用文」「原則として」を欠く(F002)。考え方の求めは「引用部分を除く」を欠く(F006)。事実が述べていない「個人の判断に任せると混ざる」が意味に含まれる。
+- check: K07-25
+  item: ch4-s1
+  verdict: pass
+  quote: 原則として法令と一致させる/文書の目的や読み手によっては、効果的な場合がある(削ると限定が落ちる。要点と重なるが、中身は効果の条件を加える)
+- check: K07-25
+  item: ch4-s2
+  verdict: fail
+  quote: '社内の選択: 社内の通知や報告では、迷ったときの書き方を社内で一つに決めた'
+  reason: '削る検査: 「社内で」は、札の「社内の選択」と「社内の通知や報告」があるため、消しても主張が強くも広くも曖昧にもならない。重複の検査: この段は節の要点の「社内の通知や報告では、迷ったときの書き方を社内で一つに決めた」と同じ文の繰り返しである。'
+- check: K07-26
+  item: ch4-s1
+  verdict: pass
+  quote: 文書の目的や読み手によっては、効果的な場合がある(要点にない情報。言い直しだけのスライドに挙げない)
+- check: K07-26
+  item: ch4-s2
+  verdict: pass
+  quote: 個人の判断に任せると、文書内で書き方が混ざる(要点にない理由を示す。挙げない)
+- check: K07-27
+  item: ch4-s1
+  verdict: pass
+  quote: 説明の文(text)はない
+- check: K07-27
+  item: ch4-s2
+  verdict: pass
+  quote: 説明の文(text)はない
+- check: K07-28
+  item: ch4-s1
+  verdict: pass
+  quote: 'root: 公用文の表記 / children: 原則の書き方、別に認める書き方(上位と下位が成り立つ。主の原則と種類の違う別の書き方で、holds と食い違わない)'
+- check: K07-28
+  item: ch4-s2
+  verdict: pass
+  quote: 'chain: 工夫の余地 → 個人の判断に任せると混ざる → 社内で一つに決めた(順序と因果の形の中身。holds: causal, ordered。因果の裏付けは K07-13 で判定)'
+- check: K07-29
+  item: T-guide
+  verdict: pass
+  quote: ブリーフの「読み手が既に知っていること」にある(先月の研修で扱った)
+- check: K07-29
+  item: T-study-session
+  verdict: pass
+  quote: 読み手が今参加している回である
+- check: K07-29
+  item: T-training
+  verdict: pass
+  quote: 読み手が受けた回である
+- check: K07-29
+  item: T-notice-report
+  verdict: pass
+  quote: 読み手が日常書いている文書である
+- check: K07-29
+  item: T-number
+  verdict: pass
+  quote: 読み手が日常で使う語である
+- check: K07-29
+  item: T-arabic
+  verdict: pass
+  quote: 読み手が学校で習い、日常で使う語である
+- check: K07-29
+  item: T-kanji-numeral
+  verdict: pass
+  quote: 読み手が学校で習い、日常で使う語である
+- check: K07-29
+  item: T-in-document
+  verdict: pass
+  quote: 字のとおり一つの文書の中を指し、説明なしで読める語である
+- check: K07-29
+  item: T-writing-style
+  verdict: pass
+  quote: 読み手が日常で使う語である

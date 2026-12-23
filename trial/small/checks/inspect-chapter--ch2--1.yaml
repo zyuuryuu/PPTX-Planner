@@ -1,0 +1,145 @@
+# K07-28 は行を置いていない。型 plain-list の implies の定義が入力にないため、未判定。
+task: inspect-chapter
+target: ch2
+commit: b1527a1
+round: 1
+model: claude-sonnet-5-6
+results:
+  - check: K07-05
+    item: ch2-s1
+    verdict: pass
+    quote: "章の作業票の ch2-s1 に contradiction の指定はない(対象なし)"
+  - check: K07-09
+    item: ch2-s1
+    verdict: pass
+    quote: "focus: 5項目のどれも、社員が自分で選べるようになることを目指す点。スライド仕様に highlight はない"
+  - check: K07-13
+    item: ch2-s1/title
+    verdict: pass
+    quote: "勉強会の到達目標 / F034「勉強会の後に社員が自分で選べるようになってほしいこと」"
+  - check: K07-13
+    item: ch2-s1/body.items[0]
+    verdict: pass
+    quote: "数字の種類 / F034「算用数字と漢数字の使い分け」"
+  - check: K07-13
+    item: ch2-s1/body.items[1]
+    verdict: pass
+    quote: "位取りと桁の区切り / F034「大きな数の位取りと桁の区切り」"
+  - check: K07-13
+    item: ch2-s1/body.items[2]
+    verdict: pass
+    quote: "全角と半角 / F034「数字の全角と半角」"
+  - check: K07-13
+    item: ch2-s1/body.items[3]
+    verdict: pass
+    quote: "括弧の種類 / F034「用途に合う括弧の種類」"
+  - check: K07-13
+    item: ch2-s1/body.items[4]
+    verdict: pass
+    quote: "括弧と句点の位置 / F034「括弧と句点の位置」"
+  - check: K07-13
+    item: ch2-s1/notes[1]
+    verdict: pass
+    quote: "どの項目も、社員が自分で選べるようになることを目指す。"
+  - check: K07-13
+    item: ch2-s1/notes[2]
+    verdict: pass
+    quote: "数字の種類では、算用数字と漢数字を使い分ける。"
+  - check: K07-13
+    item: ch2-s1/notes[3]
+    verdict: pass
+    quote: "位取りと桁の区切りでは、大きな数の書き方を選ぶ。"
+  - check: K07-13
+    item: ch2-s1/notes[4]
+    verdict: pass
+    quote: "全角と半角は、数字について選ぶ。"
+  - check: K07-13
+    item: ch2-s1/notes[5]
+    verdict: pass
+    quote: "括弧の種類は、用途に合わせて選ぶ。"
+  - check: K07-13
+    item: ch2-s1/notes[6]
+    verdict: pass
+    quote: "最後は、括弧と句点の位置である。"
+  - check: K07-13
+    item: ch2-s1/notes[7]
+    verdict: pass
+    quote: "どの項目が文書内で混ざりやすいかは、{ch3-s1}に示す。 / ch3-s1 の要点「文書内の混ざりは数字の種類、全角と半角に特に多く、位取りと桁の区切り、括弧の種類ではときどき起きる」"
+  - check: K07-14
+    item: ch2-s1
+    verdict: pass
+    quote: "節の要点(=章の要点)「…の5項目で、書き方を選ぶことができる」と、qualifiers「勉強会の後」「社員が自分で選べる」。全角と半角は、語彙表の T-item-width が「数字を全角と半角の…」と定める"
+  - check: K07-15
+    item: ch2-s1
+    verdict: fail
+    quote: "勉強会の到達目標 / 数字の種類、位取りと桁の区切り、全角と半角、括弧の種類、括弧と句点の位置"
+    reason: >-
+      読み戻しに、F034 の主体と動作(社員が自分で選べる)がない。全角と半角が数字についてであることもない
+      (ほかに、大きな数、用途に合う、も落ちる)。スライドの文の写しは、節の要点を含まない。
+      主体と動作は節の要点に、数字の範囲は語彙表の定義にあるが、写しの文だけからは読み取れない。
+  - check: K07-25
+    item: ch2-s1
+    verdict: fail
+    quote: "要点「社員は、数字の種類・位取りと桁の区切り・全角と半角・括弧の種類・括弧と句点の位置の5項目で、書き方を選ぶことができる」と、body.data.items の5件"
+    reason: >-
+      重複の検査に反する。同じスライドで、節の要点と中身が同じ5項目の名前を繰り返している
+      (節の要点が題の下に表示される前提)。削る検査と主体の検査では、指摘はない。
+  - check: K07-26
+    item: ch2-s1
+    verdict: fail
+    quote: "body.data.items: 数字の種類、位取りと桁の区切り、全角と半角、括弧の種類、括弧と句点の位置"
+    reason: >-
+      言い直しの検査に該当する。中身は、要点の5項目を並べ直すだけで、新しい情報を足していない。
+      前後のスライドに統合するか、残すかの判断が、入力にない。作業票の slides_reason は枚数の理由で、この判断ではない。
+  - check: K07-27
+    item: ch2-s1
+    verdict: pass
+    quote: "説明の文はない。ノートにも「公用文作成の考え方」の全体像の説明はない"
+  - check: K07-29
+    item: T-goal
+    verdict: pass
+    quote: "題「勉強会の到達目標」、5項目の一覧、ノート「どの項目も、社員が自分で選べるようになることを目指す。」"
+  - check: K07-29
+    item: T-five-items
+    verdict: pass
+    quote: "body.data.items が5項目の名前を全て挙げる"
+  - check: K07-29
+    item: T-study-session
+    verdict: pass
+    quote: "読み手が今参加している回である"
+  - check: K07-29
+    item: T-employee
+    verdict: pass
+    quote: "読み手自身を指す"
+  - check: K07-29
+    item: T-number
+    verdict: pass
+    quote: "読み手が日常で使う語である"
+  - check: K07-29
+    item: T-arabic
+    verdict: pass
+    quote: "読み手が学校で習い、日常で使う語である"
+  - check: K07-29
+    item: T-kanji-numeral
+    verdict: pass
+    quote: "読み手が学校で習い、日常で使う語である"
+  - check: K07-29
+    item: T-fullwidth
+    verdict: pass
+    quote: "読み手が文書を作るときに日常で使う語である"
+  - check: K07-29
+    item: T-halfwidth
+    verdict: pass
+    quote: "読み手が文書を作るときに日常で使う語である"
+  - check: K07-29
+    item: T-bracket
+    verdict: pass
+    quote: "読み手が日常で使う語である"
+  - check: K07-29
+    item: T-period
+    verdict: pass
+    quote: "読み手が日常で使う語である"
+  - check: K07-29
+    item: T-writing-style
+    verdict: pass
+    quote: "読み手が日常で使う語である"

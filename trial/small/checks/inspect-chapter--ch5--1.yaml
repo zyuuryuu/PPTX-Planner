@@ -1,0 +1,463 @@
+task: inspect-chapter
+target: ch5
+commit: b1527a1
+round: 1
+model: claude-sonnet-5-6
+# docs/writing.md などの定義は開いていない。K07-13、14、25、26 はスキルの条件文による判定。
+# K07-28 は holds との食い違いだけを見た。型の implies は入力にないため未確認。
+results:
+  - check: K07-05
+    verdict: pass
+    quote: "章の作業票の slides 11件に contradiction の項目はない(対象なし)"
+  - check: K07-09
+    item: "ch5-s1"
+    verdict: pass
+    quote: "highlight: point / focus「縦書きの漢数字を横書きで引用するときも、算用数字にする点」"
+  - check: K07-09
+    item: "ch5-s2"
+    verdict: pass
+    quote: "highlight の指定なし(強調する要素がなく、食い違いもない)"
+  - check: K07-09
+    item: "ch5-s3"
+    verdict: pass
+    quote: "highlight の指定なし(強調する要素がなく、食い違いもない)"
+  - check: K07-09
+    item: "ch5-s4"
+    verdict: pass
+    quote: "highlight: right / focus「三桁ごとにコンマで区切り、兆・億・万の単位は漢字で書く」"
+  - check: K07-09
+    item: "ch5-s5"
+    verdict: pass
+    quote: "highlight: point「文書内で統一する」 / focus「文書内の統一は求められている点」"
+  - check: K07-09
+    item: "ch5-s6"
+    verdict: pass
+    quote: "highlight: right「半角の数字」 / focus「半角の数字を選ぶ点」"
+  - check: K07-09
+    item: "ch5-s7"
+    verdict: pass
+    quote: "highlight: after / focus「全ての数字に広げた点」"
+  - check: K07-09
+    item: "ch5-s8"
+    verdict: pass
+    quote: "highlight: 基本(入れ子もそのまま重ねる) / focus「基本は（）と「」の2つ」"
+  - check: K07-09
+    item: "ch5-s9"
+    verdict: pass
+    quote: "highlight: right / focus「句点が閉じ括弧の内側に入る点」"
+  - check: K07-09
+    item: "ch5-s10"
+    verdict: pass
+    quote: "highlight: steps[2]「句点を打つ位置」 / focus「句点が括弧の前と後に分かれる点」"
+  - check: K07-09
+    item: "ch5-s11"
+    verdict: pass
+    quote: "highlight: point / focus「省けるのは解説・広報等に限られ…」"
+  - check: K07-13
+    item: "ch5-s1 point"
+    verdict: pass
+    quote: "横書きでは、縦書きの漢数字を引用する場合も含めて、算用数字を使う"
+  - check: K07-13
+    item: "ch5-s1 body.caveat"
+    verdict: pass
+    quote: "縦書きでは漢数字を使う。その漢数字も、横書きで引用するときは、原則として算用数字にする。"
+  - check: K07-13
+    item: "ch5-s1 notes"
+    verdict: fail
+    quote: "迷いやすいのは、縦書きの文書から数字を引用するときである。"
+    reason: "F009、F014、F015 のいずれも、どの場面で迷いやすいかを述べていない"
+  - check: K07-13
+    item: "ch5-s2 point"
+    verdict: pass
+    quote: "横書きでも、概数と語を構成する数、訓による数え方は漢数字で書く"
+  - check: K07-13
+    item: "ch5-s2 text"
+    verdict: pass
+    quote: "横書きの算用数字には「○か所」「○か月」、漢数字なら「○箇所」「○箇月」と書く"
+  - check: K07-13
+    item: "ch5-s2 body.items"
+    verdict: pass
+    quote: "概数（おおよその数を示す数） / 語を構成する数 / 常用漢字表の訓による数え方など"
+  - check: K07-13
+    item: "ch5-s2 notes"
+    verdict: pass
+    quote: "一般の社会生活でよく見る「ヶ」や「カ」は使わない。"
+  - check: K07-13
+    item: "ch5-s3 point"
+    verdict: pass
+    quote: "概数を算用数字で書く工夫、解説・広報での数え方、引用で元の表記を示す場合がある"
+  - check: K07-13
+    item: "ch5-s3 body.items"
+    verdict: pass
+    quote: "別に認める書き方: この場合などに限って「１つ、２つ、３つ…」と書くことがある"
+  - check: K07-13
+    item: "ch5-s3 notes"
+    verdict: pass
+    quote: "算用数字の数え方は一般の社会生活で広く使われているが、公用文では広報等で…限られる。"
+  - check: K07-13
+    item: "ch5-s4 body"
+    verdict: pass
+    quote: "兆・億・万の単位は漢字で書く(1億 2,644 万 3,000 人)"
+  - check: K07-13
+    item: "ch5-s4 notes"
+    verdict: pass
+    quote: "単位の漢字と算用数字を合わせて使う場合は、コンマを省いてもよい。"
+  - check: K07-13
+    item: "ch5-s5 point"
+    verdict: pass
+    quote: "全角と半角の使い分けは、文書ごとに方針を決めて文書内で統一する"
+  - check: K07-13
+    item: "ch5-s5 body.caveat"
+    verdict: pass
+    quote: "混ざるとフォントによって不ぞろいが生じる場合がある。年月日は特に注意"
+  - check: K07-13
+    item: "ch5-s5 notes"
+    verdict: pass
+    quote: "使い分けの方針を決めて、文書内で統一することは求められている。"
+  - check: K07-13
+    item: "ch5-s6 point"
+    verdict: pass
+    quote: "データや金額などの数値を示すときは、半角の数字を使う"
+  - check: K07-13
+    item: "ch5-s6 text"
+    verdict: pass
+    quote: "全角の数字は、情報処理において数値として認識されない場合がある"
+  - check: K07-13
+    item: "ch5-s6 body"
+    verdict: pass
+    quote: "全角の数字 / 半角の数字 / データや金額などの数値を示す場合"
+  - check: K07-13
+    item: "ch5-s6 notes"
+    verdict: fail
+    quote: "全角と半角の使い分けには特に定めがないが、"
+    reason: "このスライドの sources は F024 だけで、定めがないことを述べる事実(F022)を含まない"
+  - check: K07-13
+    item: "ch5-s7 point"
+    verdict: pass
+    quote: "社内の選択として全ての数字を半角にそろえる"
+  - check: K07-13
+    item: "ch5-s7 body"
+    verdict: pass
+    quote: "半角は、データや金額などの数値に用いる。そのほかは特に定めがなく、文書内で統一する"
+  - check: K07-13
+    item: "ch5-s7 notes"
+    verdict: pass
+    quote: "数値の決まりに合わせて範囲を広げれば、文書内の書き方も統一できる。"
+  - check: K07-13
+    item: "ch5-s8 body"
+    verdict: pass
+    quote: "解説・広報等で使うこともある / 文書内で用法を統一して使う"
+  - check: K07-13
+    item: "ch5-s8 notes"
+    verdict: pass
+    quote: "そのほかの括弧類はむやみに使用せず、必要な場合に文書内で用法を統一する。"
+  - check: K07-13
+    item: "ch5-s9 point"
+    verdict: pass
+    quote: "括弧の中で文が終わるときは、閉じ括弧の前に句点を打つ"
+  - check: K07-13
+    item: "ch5-s9 body"
+    verdict: pass
+    quote: "引用部分や文以外（名詞、単語としての使用、強調表現、日付等）には打たない。"
+  - check: K07-13
+    item: "ch5-s9 notes"
+    verdict: pass
+    quote: "右の例では、括弧の中の文が「いう」で終わるため、句点は閉じ括弧の内側に入る。"
+  - check: K07-13
+    item: "ch5-s10 point"
+    verdict: pass
+    quote: "部分的な注釈なら閉じ括弧の後に、文章全体の注釈なら開き括弧の前に句点を打つ"
+  - check: K07-13
+    item: "ch5-s10 body"
+    verdict: pass
+    quote: "二つ以上の文や文章全体の注釈なら、最後の文と開き括弧の間"
+  - check: K07-13
+    item: "ch5-s10 notes"
+    verdict: pass
+    quote: "最後の文に句点を打ってから括弧を開く。"
+  - check: K07-13
+    item: "ch5-s11 point"
+    verdict: pass
+    quote: "括弧の中の句点を省けるのは、解説・広報で文の終わりがはっきりしている場合に限られる"
+  - check: K07-13
+    item: "ch5-s11 body.caveat"
+    verdict: pass
+    quote: "文の終わりがはっきりしている場合に限って、省略することがある"
+  - check: K07-13
+    item: "ch5-s11 notes"
+    verdict: pass
+    quote: "省略することがあるのは解説・広報等である。"
+  - check: K07-14
+    item: "ch5-s1"
+    verdict: pass
+    quote: "not_copied「告示や質問主意書に対する答弁書等」: 横書きで使う数字を述べるこの文の範囲に関わらない"
+  - check: K07-14
+    item: "ch5-s2"
+    verdict: pass
+    quote: "qualifiers: 概数、語を構成する数、常用漢字表の訓による数え方など"
+  - check: K07-14
+    item: "ch5-s3"
+    verdict: fail
+    quote: "解説・広報での数え方"
+    reason: "F013 の限定は「広報等で明確に数を数えているような場合などに限って」で、解説は挙げていない。要点は範囲を解説に広げて読める(body の項目は「広報等」)"
+  - check: K07-14
+    item: "ch5-s4"
+    verdict: fail
+    quote: "兆・億・万の単位は漢字で書く(1億 2,644 万 3,000 人)"
+    reason: "F021 の「コンマを省いてもよい」が画面の文になく、スライドに qualifiers も not_copied もない。節の qualifiers には「省いてもよい」があるが、何を省けるかは画面の文から分からない(節の限定が脚注に出るかは未確認)"
+  - check: K07-14
+    item: "ch5-s5"
+    verdict: fail
+    quote: "全角と半角の使い分けは、文書ごとに方針を決めて文書内で統一する"
+    reason: "F022 の範囲「算用数字の全角と半角」が題、要点、説明のいずれにもなく、事実より広い。F022 の qualifiers にもこの範囲がない"
+  - check: K07-14
+    item: "ch5-s6"
+    verdict: pass
+    quote: "qualifiers: データや金額等の数値を示す場合、情報処理において、場合がある"
+  - check: K07-14
+    item: "ch5-s7"
+    verdict: pass
+    quote: "not_copied「データや金額等の数値を示す場合」: 決まりの範囲は、スライドの中で根拠として示す(before に記載あり)"
+  - check: K07-14
+    item: "ch5-s8"
+    verdict: fail
+    quote: "文書内で用法を統一して使う / そのほかの括弧類"
+    reason: "F028 の「むやみに使用せず、必要な場合には」が画面の文にない。スライドに qualifiers も not_copied もない"
+  - check: K07-14
+    item: "ch5-s9"
+    verdict: pass
+    quote: "引用部分や文以外…には打たない。文が名詞で終わる場合も打たない。"
+  - check: K07-14
+    item: "ch5-s10"
+    verdict: pass
+    quote: "二つ以上の文や文章全体の注釈なら、最後の文と開き括弧の間"
+  - check: K07-14
+    item: "ch5-s11"
+    verdict: fail
+    quote: "省けるのは、解説・広報で文の終わりがはっきりしている場合に限られる"
+    reason: "F033 は「解説・広報等では…場合に限って…省略することがある」と述べる。要点は「等」を落とし、ほかの文書では省けないという排他の言い方と「省ける」に強めて読める"
+  - check: K07-15
+    item: "ch5-s1"
+    verdict: pass
+    quote: "横書きでは、縦書きの漢数字を引用する場合も含めて、算用数字を使う"
+  - check: K07-15
+    item: "ch5-s2"
+    verdict: pass
+    quote: "横書きでも、概数と語を構成する数、訓による数え方は漢数字で書く"
+  - check: K07-15
+    item: "ch5-s3"
+    verdict: pass
+    quote: "概数を算用数字で統一したい場合 / 広報等で明確に数を数えているような場合など / 漢数字を用いる場合もある"
+  - check: K07-15
+    item: "ch5-s4"
+    verdict: fail
+    quote: "選ぶ書き方: 5,000、300、62,250円、1,254,372人"
+    reason: "読み戻しに F021 の「単位の漢字と算用数字を合わせて使う場合はコンマを省いてもよい」がなく、スライドの qualifiers もない。「四桁以上」「三桁ごと」(F019)も読み戻しにないが、節の要点を写しから除く決まりによる"
+  - check: K07-15
+    item: "ch5-s5"
+    verdict: fail
+    quote: "全角と半角の使い分けは、文書ごとに方針を決めて文書内で統一する"
+    reason: "F022 は「算用数字の全角と半角」について述べる。読み戻しは何の全角と半角かを特定できない"
+  - check: K07-15
+    item: "ch5-s6"
+    verdict: pass
+    quote: "データや金額などの数値を示すときは、半角の数字を使う"
+  - check: K07-15
+    item: "ch5-s7"
+    verdict: pass
+    quote: "半角は、データや金額などの数値に用いる。そのほかは特に定めがなく、文書内で統一する"
+  - check: K07-15
+    item: "ch5-s8"
+    verdict: fail
+    quote: "文書内で用法を統一して使う: 隅付き括弧【】、そのほかの括弧類"
+    reason: "読み戻しに F028 の「むやみに使用せず、必要な場合には」がない"
+  - check: K07-15
+    item: "ch5-s9"
+    verdict: pass
+    quote: "引用部分や文以外…には打たない。文が名詞で終わる場合も打たない。"
+  - check: K07-15
+    item: "ch5-s10"
+    verdict: pass
+    quote: "部分的な注釈なら、閉じ括弧の後 / 二つ以上の文や文章全体の注釈なら、最後の文と開き括弧の間"
+  - check: K07-15
+    item: "ch5-s11"
+    verdict: pass
+    quote: "解説・広報等であることに加え、文の終わりがはっきりしている場合に限って、省略することがある"
+  - check: K07-25
+    item: "ch5-s1"
+    verdict: fail
+    quote: "その漢数字も、横書きで引用するときは、原則として算用数字にする。"
+    reason: "重複: 要点「縦書きの漢数字を引用する場合も含めて、算用数字を使う」と同じことを述べる"
+  - check: K07-25
+    item: "ch5-s2"
+    verdict: pass
+    quote: "概数 / 語を構成する数 / 訓による数え方と、「○か所」の書き方"
+  - check: K07-25
+    item: "ch5-s3"
+    verdict: pass
+    quote: "原則と別に認める書き方の組を3件"
+  - check: K07-25
+    item: "ch5-s4"
+    verdict: pass
+    quote: "選ばない書き方と選ぶ書き方"
+  - check: K07-25
+    item: "ch5-s5"
+    verdict: pass
+    quote: "どちらを選ぶかは定めがない。混ざるとフォントによって不ぞろいが生じる場合がある。"
+  - check: K07-25
+    item: "ch5-s6"
+    verdict: fail
+    quote: "note: データや金額などの数値を示す場合"
+    reason: "重複: 要点「データや金額などの数値を示すときは」と同じ条件を繰り返す"
+  - check: K07-25
+    item: "ch5-s7"
+    verdict: pass
+    quote: "「考え方」の決まり / 社内の選択(主体を分けて示す)"
+  - check: K07-25
+    item: "ch5-s8"
+    verdict: pass
+    quote: "基本 / 解説・広報等 / 文書内で用法を統一"
+  - check: K07-25
+    item: "ch5-s9"
+    verdict: pass
+    quote: "右の note は、打たない場合を加える"
+  - check: K07-25
+    item: "ch5-s10"
+    verdict: pass
+    quote: "範囲ごとの句点の位置"
+  - check: K07-25
+    item: "ch5-s11"
+    verdict: fail
+    quote: "解説・広報等であることに加え、文の終わりがはっきりしている場合に限って、省略することがある"
+    reason: "重複: 説明が要点とほぼ同じ内容を述べる"
+  - check: K07-26
+    verdict: pass
+    quote: "言い直しとして挙げるスライドはない。s7 の前半は s5、s6 の内容を引くが、社内の選択を新たに述べる"
+  - check: K07-27
+    item: "ch5-s1"
+    verdict: pass
+    quote: "算用数字を使う(全体像の説明を含まない)"
+  - check: K07-27
+    item: "ch5-s2"
+    verdict: pass
+    quote: "漢数字で書く3つの場合(全体像の説明を含まない)"
+  - check: K07-27
+    item: "ch5-s3"
+    verdict: pass
+    quote: "別に認める書き方(全体像の説明を含まない)"
+  - check: K07-27
+    item: "ch5-s4"
+    verdict: pass
+    quote: "大きな数の区切り方(全体像の説明を含まない)"
+  - check: K07-27
+    item: "ch5-s5"
+    verdict: pass
+    quote: "全角と半角の使い分け(全体像の説明を含まない)"
+  - check: K07-27
+    item: "ch5-s6"
+    verdict: pass
+    quote: "数値の全角と半角(全体像の説明を含まない)"
+  - check: K07-27
+    item: "ch5-s7"
+    verdict: pass
+    quote: "社内の選択(全体像の説明を含まない)"
+  - check: K07-27
+    item: "ch5-s8"
+    verdict: pass
+    quote: "括弧の種類と用法(全体像の説明を含まない)"
+  - check: K07-27
+    item: "ch5-s9"
+    verdict: pass
+    quote: "括弧内で終わる文の句点(全体像の説明を含まない)"
+  - check: K07-27
+    item: "ch5-s10"
+    verdict: pass
+    quote: "文末の注釈と句点(全体像の説明を含まない)"
+  - check: K07-27
+    item: "ch5-s11"
+    verdict: pass
+    quote: "括弧内の句点の省略(全体像の説明を含まない)"
+  - check: K07-28
+    item: "ch5-s4"
+    verdict: pass
+    quote: "opposed、comparable: ５千と5,000、３百と300が左右で対になる"
+  - check: K07-28
+    item: "ch5-s6"
+    verdict: pass
+    quote: "opposed、comparable: 全角の数字 / 半角の数字"
+  - check: K07-28
+    item: "ch5-s7"
+    verdict: pass
+    quote: "contained、opposed: 「データや金額などの数値」から「全ての数字」へ広げる"
+  - check: K07-28
+    item: "ch5-s8"
+    verdict: pass
+    quote: "main-and-sub、grouped、distinct-kinds: 基本とほかの2群"
+  - check: K07-28
+    item: "ch5-s9"
+    verdict: pass
+    quote: "opposed、comparable: 打たない / （以下「基本計画」という。）"
+  - check: K07-28
+    item: "ch5-s10"
+    verdict: pass
+    quote: "ordered、distinct-kinds: 3段の順序と、注釈の範囲による2通り"
+  - check: K07-29
+    item: "T-approx"
+    verdict: pass
+    quote: "ch5-s2「概数（おおよその数を示す数）」"
+  - check: K07-29
+    item: "T-guide"
+    verdict: pass
+    quote: "ブリーフの「読み手が既に知っていること」にある"
+  - check: K07-29
+    item: "T-notice-report"
+    verdict: pass
+    quote: "読み手が日常書いている文書である"
+  - check: K07-29
+    item: "T-number"
+    verdict: pass
+    quote: "読み手が日常で使う語である"
+  - check: K07-29
+    item: "T-numeric-value"
+    verdict: pass
+    quote: "読み手が日常で使う語である"
+  - check: K07-29
+    item: "T-arabic"
+    verdict: pass
+    quote: "読み手が学校で習い、日常で使う語である"
+  - check: K07-29
+    item: "T-kanji-numeral"
+    verdict: pass
+    quote: "読み手が学校で習い、日常で使う語である"
+  - check: K07-29
+    item: "T-fullwidth"
+    verdict: pass
+    quote: "読み手が文書を作るときに日常で使う語である"
+  - check: K07-29
+    item: "T-halfwidth"
+    verdict: pass
+    quote: "読み手が文書を作るときに日常で使う語である"
+  - check: K07-29
+    item: "T-bracket"
+    verdict: pass
+    quote: "読み手が日常で使う語である"
+  - check: K07-29
+    item: "T-period"
+    verdict: pass
+    quote: "読み手が日常で使う語である"
+  - check: K07-29
+    item: "T-close-bracket"
+    verdict: pass
+    quote: "読み手が日常で使う語である"
+  - check: K07-29
+    item: "T-open-bracket"
+    verdict: pass
+    quote: "読み手が日常で使う語である"
+  - check: K07-29
+    item: "T-writing-style"
+    verdict: pass
+    quote: "読み手が日常で使う語である"
+  - check: K07-29
+    item: "T-in-document"
+    verdict: pass
+    quote: "字のとおり一つの文書の中を指し、説明なしで読める語である"

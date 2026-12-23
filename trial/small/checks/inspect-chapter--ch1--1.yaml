@@ -1,0 +1,302 @@
+task: inspect-chapter
+target: 07-slides/ch1.yaml
+commit: b1527a1
+round: 1
+model: claude-sonnet-5-6
+results:
+  - check: K07-09
+    item: "ch1-s1"
+    verdict: pass
+    quote: "highlight: \"社内の選択: 社内の通知や報告\" / focus: 社内の通知や報告が、解説・広報の側ではなく原則の側に入っていること"
+  - check: K07-09
+    item: "ch1-s2"
+    verdict: pass
+    quote: "highlight: \"items[2]\"(全角と半角) / focus: 社内で選ぶ書き方を変えたのは全角と半角だけで"
+  - check: K07-13
+    item: "ch1-s1/title"
+    verdict: pass
+    quote: "社内の通知や報告の扱い"
+  - check: K07-13
+    item: "ch1-s1/point"
+    verdict: pass
+    quote: "社内の通知や報告は、別に認める書き方を使う解説・広報には当たらないと、社内で決めた"
+  - check: K07-13
+    item: "ch1-s1/qualifiers"
+    verdict: pass
+    quote: "広く一般に向けた解説や広報 … 効果的な場合がある(F002、F005)"
+  - check: K07-13
+    item: "ch1-s1/text"
+    verdict: pass
+    quote: "「別に認める書き方」は、公用文の原則とは異なる書き方を指す(F005)"
+  - check: K07-13
+    item: "ch1-s1/body.root"
+    verdict: pass
+    quote: "公用文の書き方"
+  - check: K07-13
+    item: "ch1-s1/body.children[0]"
+    verdict: pass
+    quote: "原則の書き方を使う文書(F002、語 T-principle)"
+  - check: K07-13
+    item: "ch1-s1/body.children[0].children[0]"
+    verdict: pass
+    quote: "社内の選択: 社内の通知や報告(作業票の qualifiers と PM-09)"
+  - check: K07-13
+    item: "ch1-s1/body.children[1]"
+    verdict: pass
+    quote: "別に認める書き方を使う場合がある文書(F005)"
+  - check: K07-13
+    item: "ch1-s1/body.children[1].children[0]"
+    verdict: pass
+    quote: "広く一般に向けた解説・広報(F005)"
+  - check: K07-13
+    item: "ch1-s1/notes[1]"
+    verdict: pass
+    quote: "「公用文作成の考え方」は、原則として、公用文の表記を法令と一致させる(F002)"
+  - check: K07-13
+    item: "ch1-s1/notes[2]"
+    verdict: pass
+    quote: "ただし、文書の目的や種類、想定される読み手に応じた工夫の余地もある(F002)"
+  - check: K07-13
+    item: "ch1-s1/notes[3]"
+    verdict: pass
+    quote: "右の枝の解説・広報は、広く一般の人に向けた文書である(F005、語 T-kaisetsu-kouhou)"
+  - check: K07-13
+    item: "ch1-s1/notes[4]"
+    verdict: pass
+    quote: "目的や読み手によっては、原則と異なる書き方の方が効果的な場合もある(F005)"
+  - check: K07-13
+    item: "ch1-s1/notes[5]"
+    verdict: pass
+    quote: "左の枝には、社内の通知や報告を置いた"
+  - check: K07-13
+    item: "ch1-s1/notes[6]"
+    verdict: pass
+    quote: "どちらの枝に置くかは、社内で決めたことである(PM-09)"
+  - check: K07-13
+    item: "ch1-s1/notes[7]"
+    verdict: pass
+    quote: "「社内の選択」の札は、このように社内で決めた点を示す(語 T-company-choice)"
+  - check: K07-13
+    item: "ch1-s1/notes[8]"
+    verdict: fail
+    quote: "そのため、社内の通知や報告では、左の枝にある原則の書き方を選ぶ"
+    reason: "例外なく原則の書き方を選ぶと述べている。章の要点は「全角と半角では全て半角、ほかの項目では原則の書き方」で、次のスライドも「全角と半角のほかは」と限る。全角と半角の例外が落ち、上流の裏付けより広い"
+  - check: K07-13
+    item: "ch1-s1/notes[9]"
+    verdict: pass
+    quote: "迷いやすい項目ごとの選び方は、{ch1-s2}で確かめる(案内の文)"
+  - check: K07-13
+    item: "ch1-s2/title"
+    verdict: pass
+    quote: "迷ったときに選ぶ書き方"
+  - check: K07-13
+    item: "ch1-s2/point"
+    verdict: pass
+    quote: "章の要点: 全角と半角では全て半角、ほかの項目では「公用文作成の考え方」の原則の書き方である"
+  - check: K07-13
+    item: "ch1-s2/qualifiers"
+    verdict: pass
+    quote: "特に定めはない / 文書内で統一 / 社内の通知や報告は解説・広報に当たらないとみなす"
+  - check: K07-13
+    item: "ch1-s2/text"
+    verdict: pass
+    quote: "全角と半角のほかは、「公用文作成の考え方」の原則の書き方を選ぶ(章の要点。社内の提案)"
+  - check: K07-13
+    item: "ch1-s2/body.items[0].text"
+    verdict: pass
+    quote: "数字の種類(PM-15)"
+  - check: K07-13
+    item: "ch1-s2/body.items[1].text"
+    verdict: pass
+    quote: "位取りと桁の区切り(PM-15)"
+  - check: K07-13
+    item: "ch1-s2/body.items[2].text"
+    verdict: pass
+    quote: "全角と半角(PM-15)"
+  - check: K07-13
+    item: "ch1-s2/body.items[3].text"
+    verdict: pass
+    quote: "括弧の種類(PM-15)"
+  - check: K07-13
+    item: "ch1-s2/body.items[4].text"
+    verdict: pass
+    quote: "括弧と句点の位置(PM-15)"
+  - check: K07-13
+    item: "ch1-s2/body.items[2].sub[0]"
+    verdict: pass
+    quote: "「公用文作成の考え方」に特に定めはないが、使い分けの考え方を文書内で統一する(F022)"
+  - check: K07-13
+    item: "ch1-s2/body.items[2].sub[1]"
+    verdict: pass
+    quote: "社内の選択: 全ての数字を半角にそろえる(章の要点、style.accepted の D007)"
+  - check: K07-13
+    item: "ch1-s2/notes[1]"
+    verdict: pass
+    quote: "原則の書き方とは、「公用文作成の考え方」が項目ごとに、まず従うものとして示す書き方を指す(語 T-principle)"
+  - check: K07-13
+    item: "ch1-s2/notes[2]"
+    verdict: pass
+    quote: "数字の種類は、算用数字を使うかどうかの選択である(語 T-item-numeral-kind)"
+  - check: K07-13
+    item: "ch1-s2/notes[3]"
+    verdict: pass
+    quote: "位取りと桁の区切りは、大きな数での漢字とコンマの使い方を指す(語 T-item-grouping)"
+  - check: K07-13
+    item: "ch1-s2/notes[4]"
+    verdict: pass
+    quote: "括弧の種類は、用途ごとの括弧の選び方を指す(語 T-item-bracket-kind)"
+  - check: K07-13
+    item: "ch1-s2/notes[5]"
+    verdict: pass
+    quote: "括弧と句点の位置は、括弧で終わる文のどこに句点を打つかの選択である(語 T-item-period-position)"
+  - check: K07-13
+    item: "ch1-s2/notes[6]"
+    verdict: pass
+    quote: "社内で書き方を決めたのは、太い線で囲んだ全角と半角だけである(立証の focus)"
+  - check: K07-13
+    item: "ch1-s2/notes[7]"
+    verdict: pass
+    quote: "データや金額等の数値を示す場合は、半角数字を用いる(F024)"
+  - check: K07-13
+    item: "ch1-s2/notes[8]"
+    verdict: pass
+    quote: "全角の数字は、情報処理において数値として認識されない場合がある(F024)"
+  - check: K07-13
+    item: "ch1-s2/notes[9]"
+    verdict: pass
+    quote: "半角を使う範囲を全ての数字に広げたのが、社内の選択である(F024、D007)"
+  - check: K07-13
+    item: "ch1-s2/notes[10]"
+    verdict: pass
+    quote: "細かい決まりで迷ったときは、手元の{ch6-s2}を見て決める(ブリーフ: 必ず置く1枚の一覧)"
+  - check: K07-14
+    item: "ch1-s1"
+    verdict: pass
+    quote: "qualifiers 4件を脚注に写し、「原則として」「表「公用文の分類例」…」は not_copied に理由がある。要点は法令との一致も分類の表も述べていない"
+  - check: K07-14
+    item: "ch1-s2"
+    verdict: pass
+    quote: "qualifiers: 特に定めはない、文書内で統一。not_copied の3件は「章の要点は…述べていない」などの理由があり、ノートに「データや金額等の数値を示す場合」「情報処理において」「場合がある」が残る"
+  - check: K07-15
+    item: "ch1-s1"
+    verdict: pass
+    quote: "読み戻し: 別に認める書き方を「使う場合がある」文書。社内の通知や報告は原則の側とすると社内で決めた(F002、F005 の限定で述べているものは qualifiers にある)"
+  - check: K07-15
+    item: "ch1-s2"
+    verdict: fail
+    quote: "「公用文作成の考え方」に特に定めはないが、使い分けの考え方を文書内で統一する"
+    reason: "読み戻し「全角と半角は「公用文作成の考え方」に特に定めがなく」に、F022 の範囲「算用数字の全角と半角について」がない。スライドの qualifiers にもこの範囲はなく、項目名は「全角と半角」だけである"
+  - check: K07-25
+    item: "ch1-s1"
+    verdict: pass
+    quote: "text は、要点と図に出る語「別に認める書き方」の説明で、要点の言い換えではない"
+  - check: K07-25
+    item: "ch1-s2"
+    verdict: fail
+    quote: "要点「…ほかの項目では「公用文作成の考え方」の原則の書き方である」/ text「全角と半角のほかは、「公用文作成の考え方」の原則の書き方を選ぶ」"
+    reason: "重複の検査。text は、題の下に出る要点の後半と同じ内容を繰り返し、削っても失う情報がない"
+  - check: K07-25
+    item: "ch1-s2/body.items[2].sub[0]"
+    verdict: fail
+    quote: "「公用文作成の考え方」に特に定めはないが、使い分けの考え方を文書内で統一する"
+    reason: "主体の検査。「統一する」のが「考え方」の求めることか、社内や書き手の方針かが、文から決まらない。直後に「社内の選択」の行が続き、読み戻しでも分からなかった"
+  - check: K07-26
+    verdict: pass
+    quote: "ch1-s1は「社内の通知や報告の扱い」(文書の区分)、ch1-s2は「迷ったときに選ぶ書き方」(項目ごとの選択)。言い直しとして挙げるスライドはない"
+  - check: K07-27
+    item: "ch1-s1"
+    verdict: fail
+    quote: "notes: 原則として、公用文の表記を法令と一致させる。ただし、…工夫の余地もある / 原則と異なる書き方の方が効果的な場合もある"
+    reason: "ブリーフは「「公用文作成の考え方」の全体像と考え方(先月の研修で扱った)」を読み手が既に知っているとする。これらは、その基本的な考え方の説明である"
+  - check: K07-27
+    item: "ch1-s2"
+    verdict: pass
+    quote: "項目の呼び方と社内の選択の説明。ブリーフ「数字と括弧の細かい決まりには、まだ触れていない」"
+  - check: K07-28
+    item: "ch1-s1"
+    verdict: pass
+    quote: "tree: 「公用文の書き方」の下に2区分、各区分の下に文書。holds: contained, distinct-kinds と合う"
+  - check: K07-28
+    item: "ch1-s2"
+    verdict: pass
+    quote: "plain-list: 5項目が並列で、順序や上下を示さない。holds: []"
+  - check: K07-29
+    item: "T-kaisetsu-kouhou"
+    verdict: pass
+    quote: "解説・広報は、広く一般の人に向けた文書である(ch1-s1 notes)"
+  - check: K07-29
+    item: "T-alternative"
+    verdict: pass
+    quote: "「別に認める書き方」は、公用文の原則とは異なる書き方を指す(ch1-s1 text)"
+  - check: K07-29
+    item: "T-company-choice"
+    verdict: pass
+    quote: "「社内の選択」の札は、このように社内で決めた点を示す(ch1-s1 notes)"
+  - check: K07-29
+    item: "T-principle"
+    verdict: pass
+    quote: "原則の書き方とは、…まず従うものとして示す書き方を指す(ch1-s2 notes)"
+  - check: K07-29
+    item: "T-item-numeral-kind"
+    verdict: pass
+    quote: "数字の種類は、算用数字を使うかどうかの選択である"
+  - check: K07-29
+    item: "T-item-grouping"
+    verdict: pass
+    quote: "位取りと桁の区切りは、大きな数での漢字とコンマの使い方を指す"
+  - check: K07-29
+    item: "T-item-width"
+    verdict: pass
+    quote: "全角と半角 … 社内の選択: 全ての数字を半角にそろえる / 半角を使う範囲を全ての数字に広げた"
+  - check: K07-29
+    item: "T-item-bracket-kind"
+    verdict: pass
+    quote: "括弧の種類は、用途ごとの括弧の選び方を指す"
+  - check: K07-29
+    item: "T-item-period-position"
+    verdict: pass
+    quote: "括弧と句点の位置は、括弧で終わる文のどこに句点を打つかの選択である"
+  - check: K07-29
+    item: "T-guide"
+    verdict: pass
+    quote: "no_definition: 先月の研修で扱った(ブリーフ「読み手が既に知っていること」)"
+  - check: K07-29
+    item: "T-notice-report"
+    verdict: pass
+    quote: "no_definition: 読み手が日常書いている文書(ブリーフ「通知や報告を書く…社員」)"
+  - check: K07-29
+    item: "T-number"
+    verdict: pass
+    quote: "no_definition: 読み手が日常で使う語"
+  - check: K07-29
+    item: "T-arabic"
+    verdict: pass
+    quote: "no_definition: 読み手が学校で習い、日常で使う語"
+  - check: K07-29
+    item: "T-fullwidth"
+    verdict: pass
+    quote: "no_definition: 文書を作るときに日常で使う語"
+  - check: K07-29
+    item: "T-halfwidth"
+    verdict: pass
+    quote: "no_definition: 文書を作るときに日常で使う語"
+  - check: K07-29
+    item: "T-bracket"
+    verdict: pass
+    quote: "no_definition: 読み手が日常で使う語"
+  - check: K07-29
+    item: "T-period"
+    verdict: pass
+    quote: "no_definition: 読み手が日常で使う語"
+  - check: K07-29
+    item: "T-writing-style"
+    verdict: pass
+    quote: "no_definition: 読み手が日常で使う語"
+  - check: K07-29
+    item: "T-numeric-value"
+    verdict: pass
+    quote: "no_definition: 読み手が日常で使う語"
+  - check: K07-29
+    item: "T-in-document"
+    verdict: pass
+    quote: "no_definition: 字のとおり一つの文書の中を指し、説明なしで読める"

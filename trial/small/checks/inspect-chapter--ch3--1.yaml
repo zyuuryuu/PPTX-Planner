@@ -1,0 +1,147 @@
+# 章 ch3 の検査(inspect-chapter)
+# K07-05: 入力に contradiction を持つスライドがないため、対象なし。
+# K07-29: 数字の種類、位取りと桁の区切り、全角と半角、括弧の種類、括弧と句点の位置(defined_in: ch1-s2)と
+#         5項目(ch2-s1)は、定義するスライドが入力にないため、判定していない。
+task: inspect-chapter
+target: ch3
+commit: b1527a1
+round: 1
+model: claude-sonnet-5-6
+results:
+- check: K07-09
+  item: ch3-s1
+  verdict: pass
+  quote: 'highlight: rows[0](数字の種類、全角と半角 / 特に多い)。focus:「特に多い」が付く数字の種類、全角と半角の2項目'
+- check: K07-09
+  item: ch3-s2
+  verdict: fail
+  quote: 'highlight: 書く人によって違う（例)'
+  reason: 立証設計の focus は「同じ文書の中で混ざるものと、…書く人によって違うものの2種類がある点」である。強調は2群の片方だけに付き、2種類があることに対応しない。
+- check: K07-13
+  item: ch3-s1#title
+  verdict: pass
+  quote: 文書内で混ざる書き方(F035、F036「同じ文書の中で…混ざっている」)
+- check: K07-13
+  item: ch3-s1#point
+  verdict: fail
+  quote: 文書内の混ざりは…位取りと桁の区切り、括弧の種類ではときどき起きる
+  reason: F037 は「同じ文書の中」で混ざるとは述べていない(statement と qualifiers のどちらにもない)。また F037 が述べるのは桁の区切りの有無で、位取りの混ざりは述べていない。
+- check: K07-13
+  item: ch3-s1#body
+  verdict: fail
+  quote: 'columns: 文書内で混ざる頻度 / rows: 位取りと桁の区切り、括弧の種類 → ときどき'
+  reason: 下の行を「文書内で混ざる頻度」としているが、F037 に「同じ文書の中」はない。位取りの混ざりも F037 にない。
+- check: K07-13
+  item: ch3-s1#notes
+  verdict: pass
+  quote: 下の行の項目は、ときどき見かける。大きな数では、桁の区切りが付いたり付かなかったりする。括弧では、同じ用途に違う種類を使ったものがある。(F035〜F037)
+- check: K07-13
+  item: ch3-s2#title
+  verdict: pass
+  quote: 混ざる揺れと人による揺れ(F035、F036、F038)
+- check: K07-13
+  item: ch3-s2#point
+  verdict: pass
+  quote: 今の揺れには、文書内で書き方が混ざるものと、括弧と句点の位置のように書く人によって違うものがある(章の要点。F035、F036、F038)
+- check: K07-13
+  item: ch3-s2#body
+  verdict: fail
+  quote: 'name: 書く人によって違う（例） / children: 括弧と句点の位置'
+  reason: 「（例）」は、書く人によって違う揺れがほかにもあると読める。sources で人による違いを述べる事実は F038 の1件だけで、ほかの項目を裏付ける事実がない。章の要点の「のように」も同じ含みを持つ。
+- check: K07-13
+  item: ch3-s2#notes
+  verdict: fail
+  quote: 揺れの現れ方は、文書内の混ざりと書く人ごとの違いに分かれる。
+  reason: 揺れが2つに分かれる(ほかにない)と述べる事実が、F035、F036、F038 にない。事実が述べるのは、それぞれの揺れがあることまでである。
+- check: K07-14
+  item: ch3-s1
+  verdict: pass
+  quote: 'qualifiers: 依頼者が見てきた範囲、社内の通知や報告、同じ文書の中、特に多い、件数は数えていない。point: ときどき起きる'
+- check: K07-14
+  item: ch3-s2
+  verdict: pass
+  quote: 'qualifiers: …人によって、件数は数えていない。not_copied: 特に多い「混ざる程度は、前のスライドの要点で述べる。この要点は、揺れの違いだけを述べる」'
+- check: K07-15
+  item: ch3-s1
+  verdict: fail
+  quote: 位取りと桁の区切り、括弧の種類ではときどき起きる
+  reason: 読み戻しは「位取りと桁の区切り、括弧の種類の混ざり(1つの文書の中)はときどき起きる」となった。F037 は「同じ文書の中」とも、位取りの混ざりとも述べていない。
+- check: K07-15
+  item: ch3-s2
+  verdict: fail
+  quote: 書く人によって違う（例） / 括弧と句点の位置
+  reason: 読み戻しは「書く人によって違う例は括弧と句点の位置で、ほかにもある」という含みになった。F038 は句点の位置がばらばらであることだけを述べる。(「特に多い」の脱落は not_copied があるため、不合格の理由に含めない。)
+- check: K07-25
+  item: ch3-s1
+  verdict: fail
+  quote: 'point: …数字の種類、全角と半角に特に多く、…ときどき起きる / rows: 数字の種類、全角と半角 → 特に多い、位取りと桁の区切り、括弧の種類 → ときどき'
+  reason: '重複の検査: 要点と表が、同じ項目と同じ頻度を繰り返している。'
+- check: K07-25
+  item: ch3-s2
+  verdict: pass
+  quote: 'children: 数字の種類、全角と半角(題と要点にない例を示す)'
+- check: K07-26
+  item: ch3-s1
+  verdict: fail
+  quote: 'rows: 数字の種類、全角と半角 → 特に多い / 位取りと桁の区切り、括弧の種類 → ときどき'
+  reason: 言い直しの検査で挙げる。表は要点の言い直しだけで、新しい情報がない。統合するか残すかの判断は、入力にまだない。
+- check: K07-26
+  item: ch3-s2
+  verdict: pass
+  quote: '文書内で混ざる（例）: 数字の種類、全角と半角(要点にない情報を足している)'
+- check: K07-27
+  item: ch3-s1
+  verdict: pass
+  quote: 説明の文(text)はない。body と notes に「公用文作成の考え方」の全体像の説明はない
+- check: K07-27
+  item: ch3-s2
+  verdict: pass
+  quote: 説明の文(text)はない。body と notes に「公用文作成の考え方」の全体像の説明はない
+- check: K07-28
+  item: ch3-s1
+  verdict: pass
+  quote: 'type: table。columns: 項目、文書内で混ざる頻度(全行を頻度という同じ観点で述べる。comparable)'
+- check: K07-28
+  item: ch3-s2
+  verdict: pass
+  quote: 'type: tree。root: 書き方の揺れ → 2群 → 項目(下位が上位の一部。hierarchical)。2群は grouped、distinct-kinds'
+- check: K07-29
+  item: 通知や報告
+  verdict: pass
+  quote: 読み手が日常書いている文書である
+- check: K07-29
+  item: 数字
+  verdict: pass
+  quote: 読み手が日常で使う語である
+- check: K07-29
+  item: 算用数字
+  verdict: pass
+  quote: 読み手が学校で習い、日常で使う語である
+- check: K07-29
+  item: 漢数字
+  verdict: pass
+  quote: 読み手が学校で習い、日常で使う語である
+- check: K07-29
+  item: 全角
+  verdict: pass
+  quote: 読み手が文書を作るときに日常で使う語である
+- check: K07-29
+  item: 半角
+  verdict: pass
+  quote: 読み手が文書を作るときに日常で使う語である
+- check: K07-29
+  item: 括弧
+  verdict: pass
+  quote: 読み手が日常で使う語である
+- check: K07-29
+  item: 句点
+  verdict: pass
+  quote: 読み手が日常で使う語である
+- check: K07-29
+  item: 文書内
+  verdict: pass
+  quote: 字のとおり一つの文書の中を指し、説明なしで読める語である
+- check: K07-29
+  item: 書き方
+  verdict: pass
+  quote: 読み手が日常で使う語である

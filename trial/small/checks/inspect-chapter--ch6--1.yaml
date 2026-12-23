@@ -1,0 +1,127 @@
+task: inspect-chapter
+target: 07-slides/ch6.yaml
+commit: b1527a1
+round: 1
+model: claude-sonnet-5-6
+results:
+- check: K07-09
+  item: ch6-s1
+  verdict: pass
+  quote: 'highlight: chain[1](「細かい決まりは覚えなくてよい」)。focus「一覧に書き方がまとまっているから、細かい決まりを覚えずに済むというつながり」'
+- check: K07-09
+  item: ch6-s2
+  verdict: pass
+  quote: highlightの指定なし。focus「迷ったら手元の一覧で項目の行を引き、書き方を選ぶこと」
+- check: K07-13
+  item: ch6-s1.title
+  verdict: pass
+  quote: 覚えなくてよい細かい決まり
+- check: K07-13
+  item: ch6-s1.point
+  verdict: pass
+  quote: 項目ごとに選ぶ書き方は一覧にまとめてあるため、細かい決まりは覚えなくてよい
+- check: K07-13
+  item: ch6-s1.text
+  verdict: pass
+  quote: 一覧は、数字と括弧の選び方をまとめた{ch6-s2}である
+- check: K07-13
+  item: ch6-s1.body.chain[0]
+  verdict: pass
+  quote: 一覧の数字の行は、数字の種類、位取りと桁の区切り、全角と半角である。括弧の行は、括弧の種類と、括弧と句点の位置である。
+- check: K07-13
+  item: ch6-s1.body.chain[1]
+  verdict: pass
+  quote: 細かい決まりは覚えなくてよい
+- check: K07-13
+  item: ch6-s1.body.example
+  verdict: pass
+  quote: 数字の種類の行を見れば、横書きは算用数字と分かる
+- check: K07-13
+  item: ch6-s1.notes
+  verdict: pass
+  quote: その行から、横書きは算用数字と確かめられる。
+- check: K07-13
+  item: ch6-s2.title
+  verdict: pass
+  quote: 迷ったときに見る一覧
+- check: K07-13
+  item: ch6-s2.body.items[0]
+  verdict: pass
+  quote: 横書きは算用数字。概数(数十人)、語を構成する数(二者択一)、訓の数え方(一つ)は漢数字
+- check: K07-13
+  item: ch6-s2.body.items[1]
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る(62,250円)。兆・億・万は漢字で書く
+- check: K07-13
+  item: ch6-s2.body.items[2]
+  verdict: pass
+  quote: '社内の選択: 全ての数字を半角にそろえる'
+- check: K07-13
+  item: ch6-s2.body.items[3]
+  verdict: pass
+  quote: （）と「」を基本とする。【】は文書内で用法を統一して使う
+- check: K07-13
+  item: ch6-s2.body.items[4]
+  verdict: pass
+  quote: 括弧の中で文が終わるときは閉じ括弧の前に、文末の部分的な注釈は閉じ括弧の後に句点を打つ
+- check: K07-13
+  item: ch6-s2.notes
+  verdict: fail
+  quote: （）や「」の中にさらに括弧が入る場合も、そのまま重ねて用いる。
+  reason: F025は「（）や「」の中に更に（）や「」を用いる場合」に限って述べる。ノートの「さらに括弧が入る場合」は、【】などを含む全ての括弧に広がり、事実の裏付けがない。ノートのほかの文には、裏付けのない記述を認めない。
+- check: K07-14
+  item: ch6-s1
+  verdict: pass
+  quote: 'reason: この要点は、一覧で引けることを述べ、決まりの中身を述べない'
+- check: K07-14
+  item: ch6-s2
+  verdict: fail
+  quote: '訓の数え方(一つ)は漢数字 / 社内の選択: 全ての数字を半角にそろえる / （）と「」を基本とする'
+  reason: 'not_copiedの理由「限定は、一覧の各行で決まりとあわせて示す」が、次の限定で事実と合わない。(1)「常用漢字表の訓による数え方など」: 行は「訓の数え方」で、「常用漢字表の」と「など」がなく、言い換えで範囲が変わる。(2)「特に定めはない」「文書内で統一」: 全角と半角の行にない。(3)「データや金額等の数値を示す場合」「情報処理において」「場合がある」: F024の内容自体がどの行にもない。(4)「入れ子の場合もそのまま重ねる」: 括弧の種類の行にない。(2)と(4)はノートにだけあり、行には示していない。'
+- check: K07-15
+  item: ch6-s1
+  verdict: pass
+  quote: 読み戻し「例えば、数字の種類の行を見れば、横書きでは算用数字を使うと分かる」。F009「横書きでは算用数字を使う」と一致する
+- check: K07-15
+  item: ch6-s2
+  verdict: fail
+  quote: '訓の数え方(一つ)は漢数字 / 社内の選択: 全ての数字を半角にそろえる / （）と「」を基本とする'
+  reason: 読み戻しの「一つのような訓の数え方は漢数字」には、F012の「常用漢字表の」と「など」がない。「社内の選択として、全ての数字を半角にそろえる」には、F022の「特に定めはない」「文書内で統一する」がない。括弧の読み戻しには、F025の「そのまま重ねて用いる」がない。スライドにqualifiersはなく、これらを補えない。
+- check: K07-25
+  item: ch6-s1
+  verdict: fail
+  quote: point「…細かい決まりは覚えなくてよい」/ chain[1]「細かい決まりは覚えなくてよい」/ text「一覧は、数字と括弧の選び方をまとめた{ch6-s2}である」
+  reason: '重複の検査: chain[1]が要点の後半と同じ文で、題「覚えなくてよい細かい決まり」も同じ内容を繰り返す。さらにtextは、置き換えると「一覧は、…まとめた迷ったときに見る一覧である」となり、「一覧は一覧である」という繰り返しになる。'
+- check: K07-25
+  item: ch6-s2
+  verdict: pass
+  quote: 四桁以上は三桁ごとにコンマで区切る(62,250円)。兆・億・万は漢字で書く
+- check: K07-26
+  item: ch6-s1
+  verdict: pass
+  quote: 'example: 数字の種類の行を見れば、横書きは算用数字と分かる(行の内訳と例が、題と要点にない情報を足している)'
+- check: K07-26
+  item: ch6-s2
+  verdict: pass
+  quote: 'items: 5項目の決まり(自分の要点を持たず、中身が新しい情報を示す)'
+- check: K07-27
+  item: ch6-s1
+  verdict: pass
+  quote: 一覧は、数字と括弧の選び方をまとめた{ch6-s2}である
+- check: K07-27
+  item: ch6-s2
+  verdict: pass
+  quote: 横書きは算用数字。(「公用文作成の考え方」の全体像の説明はない)
+- check: K07-28
+  item: ch6-s1
+  verdict: fail
+  quote: chain[0]「一覧の数字の行は、数字の種類、位取りと桁の区切り、全角と半角である。括弧の行は、括弧の種類と、括弧と句点の位置である。」→ chain[1]「細かい決まりは覚えなくてよい」
+  reason: 型cause-chainと立証設計のholds(causal)は、chain[0]がchain[1]の原因であることを示す。しかしchain[0]は行の名前の内訳を述べるだけで、書き方が一覧にまとめてあるという原因を述べていない。内訳と結論の因果が成り立たない。
+- check: K07-28
+  item: ch6-s2
+  verdict: pass
+  quote: 'type: plain-list。items 5件(順序や上下の関係を述べていない)'
+- check: K07-29
+  item: ch6-s1
+  verdict: pass
+  quote: '一覧は、数字と括弧の選び方をまとめた{ch6-s2}である(語「一覧」のdefined_in: ch6-s1)'
