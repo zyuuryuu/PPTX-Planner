@@ -14,7 +14,7 @@
 - 執筆への直しにできない所(上流で決まる項目、外せない強調)を、スライドごとに示す。裁定と機械の検査がぶつかると、直した章が不合格になり、裁定からやり直しになる。
 - 抜粋は、長い文を切る。全文が要るときだけ、成果物を開く。
 - --chapter を付けると、章を裁定する作業票を作る。小さなスキル(docs/environments/claude-code.md)が、これだけを読んで裁定する。
-  文を切らず、章のスライド仕様、章と節の要点、立証の設計、事実の全てを入れる。その章の描画と機械の検査の結果と、
+  文を切らず、章のスライド仕様、型の収容量、章と節の要点、立証の設計、事実の全てを入れる。その章の描画と機械の検査の結果と、
   章のスライドに触れている設計の判断も入れる。--split は、1回で読める大きさに分けて番号を付ける。
 - 成果物は書き換えない。
 """
@@ -105,6 +105,18 @@ def decisions_for(root, chapter):
     return out
 
 
+def capacities(types):
+    """型ごとの収容量(tools/patterns-data.md)。裁定が、図に入らない長さの文を求めないように渡す。"""
+    text = (HERE / "patterns-data.md").read_text(encoding="utf-8")
+    out = []
+    for section in re.split(r"(?m)^(?=## )", text):
+        name = re.match(r"## ([\w-]+)", section)
+        hit = re.search(r"(?ms)^収容量.*?(?=^```|^型の|\Z)", section)
+        if name and hit and name.group(1) in types:
+            out += [f"### {name.group(1)}", "", hit.group(0).strip(), ""]
+    return out
+
+
 def chapter_packet(root, chapter, found):
     """章を裁定する作業票の文。"""
     brief = chapter_brief.build(root, chapter)
@@ -119,6 +131,7 @@ def chapter_packet(root, chapter, found):
     out += ["", "## 章と節の題、要点、限定", "", dump(brief["chapter"]), "", "## スライド仕様", ""]
     for s in specs:
         out.append(dump([s]))
+    out += ["", "## 型の収容量", "", *capacities({(s.get("body") or {}).get("type") for s in specs})]
     proofs = [{"id": s.get("id"), "question": s.get("question"), **(s.get("proof") or {})} for s in brief["slides"]]
     out += ["", "## スライドの問いと立証の設計", "", dump(proofs), "", "## 前後の章のスライド", "", dump(brief["neighbors"]),
             "", "## 事実", "", dump([{k: f[k] for k in FACT_KEYS if f.get(k) not in (None, [], "")} for f in brief["facts"]])]

@@ -965,7 +965,7 @@ def test_ruling_packet(t):
     folder = Path(tempfile.mkdtemp())
     code, out, err = tool("ruling_packet.py", MINI, "runs", "--chapter", "ch1", "--out", folder / "brief-ch1.md", "--split")
     text = "".join(p.read_text(encoding="utf-8") for p in sorted(folder.glob("brief-ch1-*.md")))
-    heads = ("## 指摘 1件", "## 描画と機械の検査", "## 章と節の題、要点、限定", "## スライド仕様", "## スライドの問いと立証の設計", "## 事実", "## 関わる設計の判断")
+    heads = ("## 指摘 1件", "## 描画と機械の検査", "## 章と節の題、要点、限定", "## スライド仕様", "## 型の収容量\n\n###", "## スライドの問いと立証の設計", "## 事実", "## 関わる設計の判断")
     t.expect(code == 0 and text.startswith("# 作業票 1/") and all(h in text for h in heads) and "- id: ch1-s1" in text
              and "id: F002" in text and "stance" not in text,
              "ruling_packet.py --chapter は、章を裁定する作業票に、指摘、機械の検査、仕様、事実、判断を入れる", (text + err)[-300:])
@@ -975,6 +975,12 @@ def test_ruling_packet(t):
     code, out, err = tool("work_order.py", "rule-on-chapter-defects", "--chapter", "ch1", "--target", "deck")
     t.expect(code == 0 and out.startswith("/deck-ruling-chapter deck ch1") and "(`make-ruling-brief`)" in out,
              "裁定の作業票は、起動の行と、作業票を作る作業だけを出す", (out + err)[:300])
+
+
+def test_relative_mentions(t):
+    """位置で指す言及(K07-44)の語が、「最後のスライド」には当たらない。"""
+    t.expect(C.RELATIVE_RE.search("後のスライドで示す") and C.RELATIVE_RE.search("次の章") and not C.RELATIVE_RE.search("この資料の最後のスライドである"),
+             "K07-44 は「後のスライド」を止め、「最後のスライド」を止めない", "")
 
 
 def test_accept_packet(t):
@@ -1307,6 +1313,7 @@ def main(argv=None):
     test_brief(t)
     test_seclude(t)
     test_ruling_packet(t)
+    test_relative_mentions(t)
     test_accept_packet(t)
     test_chapter_check(t)
     test_wording(t)
