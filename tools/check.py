@@ -2423,7 +2423,7 @@ def spec_strings(slide, with_verbatim=False):
     return out if with_verbatim else [(p, v) for p, v in out if not is_verbatim(slide, p)]
 
 
-RELATIVE_RE = re.compile(r"(?:次|前|後|先|上|下|以下|以上)の(?:章|節|スライド|ページ)|前章|次章|後述|前述|後掲|前掲")
+RELATIVE_RE = re.compile(r"(?<!最)(?:次|前|後|先|上|下|以下|以上)の(?:章|節|スライド|ページ)|前章|次章|後述|前述|後掲|前掲")
 ABBREV_RE = re.compile(r"以下[、,]?[「『]([^」』]{1,20})[」』](?:という|とする|と呼ぶ)")
 
 
