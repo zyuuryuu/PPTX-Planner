@@ -182,10 +182,20 @@ def apply_wording(text, replace):
 
 def read_artifact(root, commit, target):
     """成果物の版の中身。ブリーフ(Markdown)は見出しごとの項目にする。得られなければ None。"""
+    key = (str(root), str(commit), target)
+    if key in _ARTIFACTS:
+        return _ARTIFACTS[key]
     text = old_text(root, None, commit, target)
     if target.endswith(".md"):
-        return brief_items_of(text) if text is not None else None
-    return parse(text)
+        doc = brief_items_of(text) if text is not None else None
+    else:
+        doc = parse(text)
+    if C.re.fullmatch(r"[0-9a-f]{7,40}", str(commit)):     # コミットIDの中身は変わらない。ブランチの名前は覚えない
+        _ARTIFACTS[key] = doc
+    return doc
+
+
+_ARTIFACTS = {}     # read_artifact の結果。検査の行ごとに同じ版を読み直さないため。中身を書き換えない
 
 
 def item_parts(doc, item):
