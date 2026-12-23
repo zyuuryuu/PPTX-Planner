@@ -91,6 +91,12 @@ cases:
   - file: 01-sources.yaml
     old: 'source: 窓口の主任の証言。日々の応対の経験に基づく'
     new: 'source: null'
+- check: K01-31
+  how: 本人に確かめた記録のない証言を、verified を true のまま残す
+  edits:
+  - file: 01-sources.yaml
+    old: "  confirmation: 2026-05-20 窓口の主任に、設計とのやり取りで確かめた\n"
+    new: ""
 - check: K01-14
   how: 末端の問いの result を消す
   edits:

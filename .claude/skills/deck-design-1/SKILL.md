@@ -90,5 +90,6 @@ description: スライド資料の工程1(探索)で、設計セッションが�
 | 3 | `plan-exploration` | 探索の計画を立てる | 1 | [tasks/plan-exploration.md](tasks/plan-exploration.md) |
 | 4 | `request-research` | 調査依頼を出す | 1 | [tasks/request-research.md](tasks/request-research.md) |
 | 5 | `gather-user-knowledge` | ユーザーの知識を取り込む | 1 | [tasks/gather-user-knowledge.md](tasks/gather-user-knowledge.md) |
-| 6 | `record-stance` | 事実ごとに仮説への立場を書く | 1 | [tasks/record-stance.md](tasks/record-stance.md) |
-| 7 | `judge-exploration-end` | 探索の終了を判断する | 1 | [tasks/judge-exploration-end.md](tasks/judge-exploration-end.md) |
+| 6 | `confirm-testimony` | 証言を本人に確かめる | 1 | [tasks/confirm-testimony.md](tasks/confirm-testimony.md) |
+| 7 | `record-stance` | 事実ごとに仮説への立場を書く | 1 | [tasks/record-stance.md](tasks/record-stance.md) |
+| 8 | `judge-exploration-end` | 探索の終了を判断する | 1 | [tasks/judge-exploration-end.md](tasks/judge-exploration-end.md) |

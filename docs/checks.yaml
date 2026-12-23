@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 272
+count: 273
 checks:
 
 # ---- 工程0
@@ -159,6 +159,13 @@ checks:
   group: "素材台帳"
   target: "素材台帳: `testimony` の `source`"
   check: "全ての `testimony` に、誰の、何に基づく証言かの記録がある"
+  judge: machine
+
+- id: K01-31
+  stage: 1
+  group: "素材台帳"
+  target: "素材台帳: `testimony` の `verified`、`confirmation`"
+  check: "`verified: true` の `testimony` に、本人に確かめた記録(`confirmation`)がある。記録のないものは `verified: false` である"
   judge: machine
 
 - id: K01-14
