@@ -479,7 +479,9 @@ def for_direct(src, task, args):
                 "上の命令を実行し、出た行でスキルを起動する。終わったら、出た命令で元に戻す。子セッションは起こさない。",
                 "動いている間は、元のファイルが作業の場所から外れている。ほかの作業をしない。",
                 "起動できないときは、`--session` を付けて、子セッションへの作業票を出す。"] + next_lines(src, task)
-    line = f"/{direct['name']} {args.target[0] if args.target else PLACEHOLDER} {args.chapter or '<章のID>'}"
+    line = f"/{direct['name']} {args.target[0] if args.target else PLACEHOLDER}"
+    if "<章のID>" in direct["arguments"]:
+        line += f" {args.chapter or '<章のID>'}"
     return [line, "", header(task),
             f"{first}上の行でスキルを起動する。子セッションは起こさない。",
             "専用のエージェントが作業を1件行う。モデルは、スキルが指定する。",

@@ -216,4 +216,4 @@ results:
 
 - `make-ruling-brief` 章を裁定する作業票を作る(機械)
 - `rule-on-restatements` 言い直しのスライドを統合するか残すかを決める(設計セッション、スキル `deck-design-production`)
-- `accept-chapter` 章を受け入れる(PM、スキル `deck-pm-7`)
+- `make-accept-brief` 章の受け入れの作業票を作る(機械)

@@ -106,4 +106,4 @@ results:
 
 ## 次の作業
 
-- `accept-chapter` 章を受け入れる(PM、スキル `deck-pm-7`)
+- `make-accept-brief` 章の受け入れの作業票を作る(機械)

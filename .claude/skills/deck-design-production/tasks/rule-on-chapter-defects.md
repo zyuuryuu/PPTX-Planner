@@ -67,4 +67,4 @@
 - `write-chapter-slides` 章のスライド仕様を書く(執筆のセッション、スキル `deck-write`)
 - `make-storyline-skeleton-brief` ストーリーラインの骨組みの作業票を作る(機械)
 - `make-proof-skeleton-brief` 立証の設計の骨組みの作業票を作る(機械)
-- `accept-chapter` 章を受け入れる(PM、スキル `deck-pm-7`)
+- `make-accept-brief` 章の受け入れの作業票を作る(機械)
