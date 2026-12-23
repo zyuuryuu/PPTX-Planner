@@ -61,7 +61,7 @@ REQUIRED = ("id", "stage", "name", "role", "skill", "inputs", "outputs", "sectio
 DIRECT = ("name", "agent", "model", "arguments", "body", "basis")   # 小さなスキル(direct)の項目
 DIRECT_MODELS = ("opus", "sonnet", "haiku")
 AGENT = ("description", "tools", "prompt")   # 専用のエージェントの項目
-GUARDED_TOOLS = ("Read", "Write", "Edit")   # 番人(tools/path_guard.py)が判定できる道具
+SECLUDED_TOOLS = {"Read", "Write", "Edit"}   # 入力を限る作業の、専用のエージェントに持たせてよい道具(tools/seclude.py)
 OPTIONAL = ("notes", "direct", "command", "restricted", "restricted_by", "start", "end")
 BOUNDARY = ("external_inputs", "final_outputs")
 LISTS = ("inputs", "outputs", "sections", "references", "checks", "next")
@@ -300,10 +300,8 @@ def check_direct(plan, docs):
     for name, entry in plan.agents.items():
         if not isinstance(name, str) or not SKILL_NAME.fullmatch(name):
             errors.append(f"agents の {name}: 名前が小文字とハイフンの形でない")
-        if not isinstance(entry, dict) or set(entry) - {"guard"} != set(AGENT):
-            errors.append(f"agents の {name}: 項目は {'、'.join(AGENT)} である。guard は省ける")
-        elif entry.get("guard", True) is not True or (entry.get("guard") and set(entry["tools"]) - set(GUARDED_TOOLS)):
-            errors.append(f"agents の {name}: guard は true だけを書く。使える道具は {'、'.join(GUARDED_TOOLS)} だけである")
+        if not isinstance(entry, dict) or set(entry) != set(AGENT):
+            errors.append(f"agents の {name}: 項目は {'、'.join(AGENT)} である")
         elif not isinstance(entry["tools"], list) or not entry["tools"] or any(
                 not isinstance(x, str) or not x for x in entry["tools"] + [entry["description"], entry["prompt"]]):
             errors.append(f"agents の {name}: tools は空でない文字列の一覧、ほかは文で書く")
@@ -311,11 +309,17 @@ def check_direct(plan, docs):
         if "direct" not in t:
             continue
         tid, d = t.get("id"), t["direct"]
-        if not isinstance(d, dict) or set(d) != set(DIRECT):
+        if not isinstance(d, dict) or set(d) - {"secluded"} != set(DIRECT):
             errors.append(f"{tid}: direct の項目は {'、'.join(DIRECT)} である")
             continue
-        if t.get("role") in NO_SKILL or t.get("restricted"):
-            errors.append(f"{tid}: direct は、LLMの担当の、入力を限らない作業だけに書く")
+        if t.get("role") in NO_SKILL:
+            errors.append(f"{tid}: direct は、LLMの担当の作業だけに書く")
+        # 検査と読み手は、見せないものが見えると判断が変わる。例外を作らない
+        if bool(t.get("restricted")) != (d.get("secluded") is True):
+            errors.append(f"{tid}: 入力を限る作業の direct には、secluded: true を書く。ほかの作業には書かない")
+        agent_tools = (plan.agents.get(d["agent"]) or {}).get("tools") if isinstance(plan.agents.get(d["agent"]), dict) else None
+        if d.get("secluded") and (t.get("role") in ("inspector", "reader") or set(as_list(agent_tools)) - SECLUDED_TOOLS):
+            errors.append(f"{tid}: secluded は、執筆の作業と、読み書きの道具だけを持つエージェントに限る")
         if not isinstance(d["name"], str) or not SKILL_NAME.fullmatch(d["name"]) or d["name"] in names:
             errors.append(f"{tid}: direct の name が小文字とハイフンの形でない。またはほかのスキルと重なっている")
         else:
@@ -329,8 +333,7 @@ def check_direct(plan, docs):
             errors.append(f"{tid}: direct の arguments と basis は文字列で書く")
         if not isinstance(d["body"], str) or "#" not in d["body"] or isinstance(docs.resolve(d["body"])[1], str):
             errors.append(f"{tid}: direct の body {d['body']}: 実在する「文書#見出し」でない")
-    errors += [f"agents の {name}: どの作業の direct にもない" for name, entry in plan.agents.items()
-               if name not in used and not (isinstance(entry, dict) and entry.get("guard"))]   # 番人つきは、動作を確かめてから使う
+    errors += [f"agents の {name}: どの作業の direct にもない" for name in plan.agents if name not in used]
     return errors
 
 
