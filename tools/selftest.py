@@ -1079,6 +1079,63 @@ def test_rework_packet(t):
     t.expect(code == 0 and out.startswith("/deck-rework deck"), "直しの作業票は、起動の行を出す", (out + err)[:300])
 
 
+def test_ruling_edits(t):
+    """裁定が決めた文を、スライド仕様と見本に当てる(tools/ruling_edits.py)。"""
+    folder = Path(tempfile.mkdtemp())
+    deck = folder / "deck"
+    shutil.copytree(MINI, deck)
+
+    def git(*args):
+        subprocess.run(["git", "-C", str(folder), "-c", "user.name=t", "-c", "user.email=t@example.com", *args], capture_output=True, check=True)
+    git("init", "-q")
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    path = deck / "07-slides" / "ch1.yaml"
+    was = path.read_text(encoding="utf-8")
+    ruling = deck / "work" / "answers" / "rule-on-chapter-ch1.md"
+    ruling.parent.mkdir(parents=True, exist_ok=True)
+    head, tail = "# ch1 の指摘の裁定\n\n## 1. 機械で当てる\n\n```yaml\n", "```\n\n## 2. 執筆へ\n\nなし\n\n## 3. 上流の直し\n\nなし\n\n## 4. 却下\n\nなし\n"
+    good = ("- {slide: ch1-s3, for: [1], at: 'body.data.chain[1]', set: 社員がかけ直す}\n"
+            "- {slide: ch1-s2, for: [2], at: 'body.items[1]', old: かかった電話を数える, new: かかった電話を指す}\n")
+    ruling.write_text(head + good
+                      + "- {slide: ch1-s4, for: [3], at: text, old: 着信, new: 電話}\n"
+                      "- {slide: ch1-s4, for: [3], at: body.highlight, set: 応答した着信}\n"
+                      "- {slide: ch1-s1, for: [4], at: point, set: 新しい要点}\n"
+                      "- {slide: ch1-s5, for: [5], at: body.data.items, set: 1つの文}\n" + tail, encoding="utf-8")
+    code, out, err = tool("ruling_edits.py", deck, "--chapter", "ch1", "--apply")
+    now = {s["id"]: s for s in C.load_yaml(path.read_text(encoding="utf-8"))}
+    before = {s["id"]: s for s in C.load_yaml(was)}
+    changed = [k for k in now if now[k] != before[k]]
+    t.expect(code == 0 and "6件のうち 2件を当てた" in out and sorted(changed) == ["ch1-s2", "ch1-s3"]
+             and now["ch1-s3"]["body"]["data"]["chain"][1] == "社員がかけ直す" and now["ch1-s2"]["body"]["data"]["items"][1].endswith("電話を指す"),
+             "ruling_edits.py --apply は、一意に決まる指示だけを当て、同じ指摘の指示はまとめて見送る", (out + err)[-600:])
+    t.expect("point は、ここでは直せない" in out and "か所ある" in out and "同じ指摘のほかの指示" in out and "形(文、並び、項目の組)" in out,
+             "ruling_edits.py --apply は、当てなかった理由を示す", (out + err)[-600:])
+    same = [s for p in (deck / "06-samples").glob("*.yaml") for s in C.dicts(C.load_yaml(p.read_text(encoding="utf-8"))) if s.get("id") == "ch1-s3"]
+    t.expect(same and same[0]["body"] == now["ch1-s3"]["body"], "ruling_edits.py --apply は、同じスライドの見本も直す", (out + err)[-300:])
+    code, out, err = tool("ruling_edits.py", deck, "--chapter", "ch1", "--apply")
+    t.expect(code != 0 and "もう当ててある" in out + err, "ruling_edits.py --apply は、同じ裁定を2度当てない", (out + err)[-300:])
+    code, out, err = tool("ruling_edits.py", deck, "--chapter", "ch1", "--finish")
+    check = deck / "work" / "chapter-draft" / "ch1" / "check.txt"
+    t.expect(code == 1 and check.is_file() and all(x in check.read_text(encoding="utf-8") for x in ("## 執筆が直す", "ch1-s4 の text", "新しい要点")),
+             "ruling_edits.py --finish は、当てなかった指示を執筆に回す", (out + err)[-400:])
+
+    for x in ("07-slides", "06-samples"):
+        shutil.rmtree(deck / x)
+        shutil.copytree(MINI / x, deck / x)
+    ruling.write_text(head + good.split("\n")[0].replace("社員がかけ直す", "社員がすぐに、かけ直す") + "\n" + tail, encoding="utf-8")
+    code, _, _ = tool("ruling_edits.py", deck, "--chapter", "ch1", "--apply")
+    story = deck / "04-storyline.yaml"
+    story.write_text(story.read_text(encoding="utf-8").replace("title: 着信の内訳", "title: 着信の内訳と応答"), encoding="utf-8")
+    code2, out, err = tool("ruling_edits.py", deck, "--chapter", "ch1", "--finish")
+    now = {s["id"]: s for s in C.load_yaml(path.read_text(encoding="utf-8"))}
+    t.expect(code == code2 == 0 and now["ch1-s4"]["title"] == "着信の内訳と応答" and not check.exists() and "執筆は起こさない" in out,
+             "ruling_edits.py --finish は、上流から写す項目をそろえ、残りがなければ執筆を求めない", (out + err)[-600:])
+    ruling.write_text(head + "- {slide: ch1-s3, at: [\n" + tail, encoding="utf-8")
+    code, out, err = tool("ruling_edits.py", deck, "--chapter", "ch1", "--apply")
+    t.expect(code == 2 and "YAML として読めない" in err, "ruling_edits.py は、読めない指示を誤りとして止める", (out + err)[-300:])
+
+
 def test_section_point_fix(t):
     """節の要点を引くスライドは、章構成の要点が変わったことも、直しとして見る。"""
     import status as S
@@ -1423,6 +1480,7 @@ def main(argv=None):
     test_relative_mentions(t)
     test_accept_packet(t)
     test_rework_packet(t)
+    test_ruling_edits(t)
     test_section_point_fix(t)
     test_chapter_check(t)
     test_wording(t)
