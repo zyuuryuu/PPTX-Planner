@@ -915,6 +915,50 @@ def test_brief(t):
     shutil.rmtree(deck.parent)
 
 
+def test_path_guard(t):
+    """入力を限る作業の番人(tools/path_guard.py): 写しの外を止め、跡のない結果を受け入れない。"""
+    import json as _j
+    root = Path(tempfile.mkdtemp())
+    (root / "tools").mkdir()
+    guard = shutil.copy(HERE / "path_guard.py", root / "tools")
+    one, two = root / "restricted" / "w-ch1", root / "restricted" / "w-ch2"
+    for place in (one, two):
+        (place / "views").mkdir(parents=True)
+        (place / "results").mkdir()
+        (place / "views" / "a.yaml").write_text("a: 1\n", encoding="utf-8")
+    (root / "secret.yaml").write_text("b: 2\n", encoding="utf-8")
+    (one / "views" / "link.yaml").symlink_to(root / "secret.yaml")
+
+    def call(tool_name, path, event="PreToolUse", agent="x1"):
+        body = {"agent_id": agent, "tool_name": tool_name, "tool_input": {"file_path": str(path)}, "cwd": str(root), "hook_event_name": event}
+        return subprocess.run([sys.executable, guard], input=_j.dumps(body), capture_output=True, text=True).returncode
+
+    def accepted():
+        return subprocess.run([sys.executable, guard, "--accept", str(one)], capture_output=True, text=True).returncode == 0
+
+    result = one / "results" / "ch1.yaml"
+    result.write_text("c: 3\n", encoding="utf-8")
+    t.expect(not accepted(), "番人の跡がない結果は、受け入れない")
+    t.expect(call("Read", one / "views" / "a.yaml") == 0 and call("Write", result) == 0, "番人は、写しの読みと結果の書きを通す")
+    stopped = {"写しの外": ("Read", root / "secret.yaml"), "上にたどる書き方": ("Read", f"{one}/views/../../../secret.yaml"),
+               "リンクの先": ("Read", one / "views" / "link.yaml"), "ほかの章の写し": ("Read", two / "views" / "a.yaml"),
+               "写しへの書き込み": ("Write", one / "views" / "a.yaml"), "番人の跡": ("Write", one / "guard" / "log.jsonl"),
+               "ほかの道具": ("Bash", one / "views" / "a.yaml")}
+    passed = [name for name, (tool_name, path) in stopped.items() if call(tool_name, path) != 2]
+    t.expect(not passed, "番人は、写しの外、リンクの先、ほかの章、写しへの書き込み、ほかの道具を止める", str(passed))
+    bad = subprocess.run([sys.executable, guard], input="読めない", capture_output=True, text=True).returncode
+    t.expect(bad == 2, "番人は、読めない呼び出しを止める", str(bad))
+    t.expect(not accepted(), "書いた後の跡がない結果は、受け入れない")
+    call("Write", result, "PostToolUse")
+    t.expect(accepted(), "跡と中身が一致する結果は、受け入れる")
+    result.write_text("c: 4\n", encoding="utf-8")
+    t.expect(not accepted(), "跡の後に変わった結果は、受け入れない")
+    agent = (HERE.parent / ".claude" / "agents" / "deck-guarded.md").read_text(encoding="utf-8")
+    t.expect("PreToolUse:" in agent and "PostToolUse:" in agent and "tools: Read, Write, Edit\n" in agent and "path_guard.py" in agent,
+             "番人つきのエージェントに、道具の前後のフックがある", agent[:300])
+    shutil.rmtree(root)
+
+
 def test_ruling_packet(t):
     """裁定の抜粋が、指摘と、指摘の指すスライド、その出典の事実を含む。"""
     code, out, err = tool("ruling_packet.py", MINI, "runs")
@@ -1242,6 +1286,7 @@ def main(argv=None):
     test_empty_terms(t)
     test_k05_16(t)
     test_brief(t)
+    test_path_guard(t)
     test_ruling_packet(t)
     test_chapter_check(t)
     test_wording(t)
