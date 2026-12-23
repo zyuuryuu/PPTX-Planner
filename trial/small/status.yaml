@@ -43,26 +43,26 @@ artifacts:
     - checks/check-storyline-machine--all--4.yaml
   01-sources.yaml:
     state: draft
-    commit: 22a12e5
-    rounds: 7
+    commit: 697f0ba
+    rounds: 8
     checks:
-    - checks/check-claims-machine--all--7.yaml
+    - checks/check-claims-machine--all--8.yaml
     - checks/check-sources-machine--all--2.yaml
     - checks/inspect-claims--all--1.yaml
     - checks/inspect-sources--all--1.yaml
   02-answers.yaml:
     state: draft
-    commit: 22a12e5
-    rounds: 7
+    commit: 697f0ba
+    rounds: 8
     checks:
-    - checks/check-claims-machine--all--7.yaml
+    - checks/check-claims-machine--all--8.yaml
     - checks/inspect-claims--all--1.yaml
   02-claims.yaml:
     state: draft
-    commit: 22a12e5
-    rounds: 7
+    commit: 697f0ba
+    rounds: 8
     checks:
-    - checks/check-claims-machine--all--7.yaml
+    - checks/check-claims-machine--all--8.yaml
     - checks/compare-derived-answer--all--1.yaml
     - checks/compare-summary-reading--all--1.yaml
     - checks/inspect-claims--all--1.yaml
@@ -113,29 +113,70 @@ artifacts:
     - checks/check-patterns-machine--all--4.yaml
   style.yaml:
     state: draft
-    commit: c7ac41c
+    commit: 5680c44
     rounds: 8
     checks:
-    - checks/check-chapter-machine--ch5--1.yaml
+    - checks/check-chapter-machine--ch5--2.yaml
     - checks/check-chapters-machine--all--3.yaml
     - checks/check-claims-machine--all--8.yaml
     - checks/check-patterns-machine--all--4.yaml
     - checks/check-storyline-machine--all--4.yaml
   terms.yaml:
     state: draft
-    commit: 22a12e5
-    rounds: 7
+    commit: 697f0ba
+    rounds: 8
     checks:
-    - checks/check-claims-machine--all--7.yaml
+    - checks/check-claims-machine--all--8.yaml
     - checks/check-patterns-machine--all--4.yaml
   07-slides/ch5.yaml:
+    state: approved
+    commit: 5680c44
+    rounds: 2
+    checks:
+    - checks/build-chapter--ch5--2.yaml
+    - checks/check-chapter-machine--ch5--2.yaml
+    - checks/inspect-chapter--ch5--1.yaml
+    carried_over:
+    - record: checks/inspect-chapter--ch5--1.yaml
+      rows: 111
+    approved_by: pm
+    approved_on: '2026-12-23'
+  07-slides/ch1.yaml:
     state: draft
-    commit: c7ac41c
+    commit: b1527a1
     rounds: 1
     checks:
-    - checks/build-chapter--ch5--1.yaml
-    - checks/check-chapter-machine--ch5--1.yaml
-    - checks/inspect-chapter--ch5--1.yaml
+    - checks/inspect-chapter--ch1--1.yaml
+  07-slides/ch2.yaml:
+    state: draft
+    commit: b1527a1
+    rounds: 1
+    checks:
+    - checks/inspect-chapter--ch2--1.yaml
+  07-slides/ch3.yaml:
+    state: draft
+    commit: b1527a1
+    rounds: 1
+    checks:
+    - checks/inspect-chapter--ch3--1.yaml
+  07-slides/ch4.yaml:
+    state: draft
+    commit: b1527a1
+    rounds: 1
+    checks:
+    - checks/inspect-chapter--ch4--1.yaml
+  07-slides/ch6.yaml:
+    state: draft
+    commit: b1527a1
+    rounds: 1
+    checks:
+    - checks/inspect-chapter--ch6--1.yaml
+  work/answers/handover-check.yaml:
+    state: draft
+    commit: 55902f3
+    rounds: 1
+    checks:
+    - checks/compare-handover--all--1.yaml
 slides: {}
 wording:
 - target: 01-plan.yaml
@@ -1472,3 +1513,696 @@ fixed:
   base: 5b36528
   commit: abaffed
   note: 前の直しの届け出(01117a8)の内容のまま。その後の A5-1 の字句の直し(d465c9f、届け出済み。項目の呼び方と例の数字の幅)で、直しの届け出と字句の届け出をつないで引き継げないため届け出る。D016、D017
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-05
+  item: null
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-09
+  item: ch5-s1
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-09
+  item: ch5-s2
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-09
+  item: ch5-s3
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-09
+  item: ch5-s4
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-09
+  item: ch5-s5
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-09
+  item: ch5-s6
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-09
+  item: ch5-s7
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-09
+  item: ch5-s8
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-09
+  item: ch5-s9
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-09
+  item: ch5-s10
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-09
+  item: ch5-s11
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s1 point
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s1 body.caveat
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s1 notes
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s2 text
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s3 point
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s4 body
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s4 notes
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s5 point
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s5 body.caveat
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s5 notes
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s6 body
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s6 notes
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s7 point
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s7 body
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s7 notes
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s8 body
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s10 point
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s10 body
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s11 point
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s11 body.caveat
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-13
+  item: ch5-s11 notes
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-14
+  item: ch5-s1
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-14
+  item: ch5-s2
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-14
+  item: ch5-s3
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-14
+  item: ch5-s4
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-14
+  item: ch5-s5
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-14
+  item: ch5-s6
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-14
+  item: ch5-s7
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-14
+  item: ch5-s8
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-14
+  item: ch5-s9
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-14
+  item: ch5-s10
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-14
+  item: ch5-s11
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-15
+  item: ch5-s1
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-15
+  item: ch5-s2
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-15
+  item: ch5-s3
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-15
+  item: ch5-s4
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-15
+  item: ch5-s5
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-15
+  item: ch5-s6
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-15
+  item: ch5-s7
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-15
+  item: ch5-s8
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-15
+  item: ch5-s9
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-15
+  item: ch5-s10
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-15
+  item: ch5-s11
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-25
+  item: ch5-s1
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-25
+  item: ch5-s2
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-25
+  item: ch5-s3
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-25
+  item: ch5-s4
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-25
+  item: ch5-s5
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-25
+  item: ch5-s6
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-25
+  item: ch5-s7
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-25
+  item: ch5-s8
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-25
+  item: ch5-s9
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-25
+  item: ch5-s10
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-25
+  item: ch5-s11
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-26
+  item: null
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-27
+  item: ch5-s1
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-27
+  item: ch5-s2
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-27
+  item: ch5-s3
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-27
+  item: ch5-s4
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-27
+  item: ch5-s5
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-27
+  item: ch5-s6
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-27
+  item: ch5-s7
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-27
+  item: ch5-s8
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-27
+  item: ch5-s9
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-27
+  item: ch5-s10
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-27
+  item: ch5-s11
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-28
+  item: ch5-s4
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-28
+  item: ch5-s6
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-28
+  item: ch5-s7
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-28
+  item: ch5-s8
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-28
+  item: ch5-s9
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-28
+  item: ch5-s10
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-approx
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-guide
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-notice-report
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-number
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-numeric-value
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-arabic
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-kanji-numeral
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-fullwidth
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-halfwidth
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-bracket
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-period
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-close-bracket
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-open-bracket
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-writing-style
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
+- record: checks/inspect-chapter--ch5--1.yaml
+  target: 07-slides/ch5.yaml
+  check: K07-29
+  item: T-in-document
+  base: b1527a1
+  commit: 5680c44
+  note: 裁定(rule-on-chapter-ch5)と D024、D026、D027 の直し。不合格の行は裁定のとおり直した。合格の行は、同じ直しで文が変わったため挙げる
