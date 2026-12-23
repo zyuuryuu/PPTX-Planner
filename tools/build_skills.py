@@ -14,7 +14,7 @@
   tasks/<作業>.md     作業ごとの手順。複数の工程で行う作業は、最初の工程のスキルが持ち、後の工程のスキルは指すだけにする
 
 工程表の作業に direct があれば、その作業1件だけの小さなスキルも作る。上のスキルの手順は、変わらず残る。
-  <direct の name>/SKILL.md   body の見出しの文面と、起動のときに作業票を埋め込む行だけを持つ。専用のエージェントで動く
+  <direct の name>/SKILL.md   body の見出しの文面だけを持つ。専用のエージェントで動く
   .claude/agents/<名前>.md    専用のエージェント。工程表の agents から作る
 body は要点の写しなので、もとの文面が変わったことに気付けるよう、もとの指紋を basis に書かせ、違えば誤りにする。
 
@@ -63,7 +63,7 @@ ORIGIN = ("道具 `tools/build_skills.py` が作ったファイルである。�
           "直すときは、正本を直して、道具を実行する。")
 SKILL_FILE = "SKILL.md"
 AGENTS = "../agents"      # 専用のエージェントの置き場。スキルの置き場から
-DIRECT_KEYS = {"name", "description", "argument-hint", "context", "agent", "model", "allowed-tools"}   # 小さなスキルの先頭の項目
+DIRECT_KEYS = {"name", "description", "argument-hint", "context", "agent", "model"}   # 小さなスキルの先頭の項目
 MAX_LINES = 500          # SKILL.md は、この行数より短くする
 HEAD_BYTES = 12000       # 先頭の約5,000トークンに当たる量の目安
 PER_STAGE = ("designer", "pm")   # 工程ごとにスキルを持つ担当。入力の制限がなく、報告を返さない
@@ -383,9 +383,6 @@ def direct_front(task):
     front = {"name": d["name"],
              "description": f"スライド資料の作業「{task['name']}」を、1件だけ行う。作業票が起動の行を示したときに使う。",
              "argument-hint": d["arguments"], "context": "fork", "agent": d["agent"], "model": d["model"]}
-    if d["brief"]:
-        # 埋め込むコマンドは、許可がないと、スキルの起動ごと止まる
-        front["allowed-tools"] = list(dict.fromkeys(f"Bash({' '.join(c.split()[:2])} *)" for c in d["brief"]))
     return front
 
 
@@ -399,8 +396,6 @@ def direct_skill(src, task):
     # 最初の段落は、正本を直す人への説明なので、スキルに入れない
     body = plain(body[body.index("") + 1:] if "" in body else body)
     out = front_matter(direct_front(task)) + [f"# {task['name']}", ""] + body
-    if d["brief"]:
-        out += ["", "## 作業票", ""] + [f"!`{c}`" for c in d["brief"]]
     return out, errors
 
 
