@@ -113,11 +113,12 @@ artifacts:
     - checks/check-patterns-machine--all--4.yaml
   style.yaml:
     state: draft
-    commit: 22a12e5
-    rounds: 7
+    commit: c7ac41c
+    rounds: 8
     checks:
+    - checks/check-chapter-machine--ch5--1.yaml
     - checks/check-chapters-machine--all--3.yaml
-    - checks/check-claims-machine--all--7.yaml
+    - checks/check-claims-machine--all--8.yaml
     - checks/check-patterns-machine--all--4.yaml
     - checks/check-storyline-machine--all--4.yaml
   terms.yaml:
@@ -127,6 +128,14 @@ artifacts:
     checks:
     - checks/check-claims-machine--all--7.yaml
     - checks/check-patterns-machine--all--4.yaml
+  07-slides/ch5.yaml:
+    state: draft
+    commit: c7ac41c
+    rounds: 1
+    checks:
+    - checks/build-chapter--ch5--1.yaml
+    - checks/check-chapter-machine--ch5--1.yaml
+    - checks/inspect-chapter--ch5--1.yaml
 slides: {}
 wording:
 - target: 01-plan.yaml
