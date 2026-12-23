@@ -36,7 +36,7 @@
 | 値 | 置き場 | 使える項目 |
 |---|---|---|
 | `footnote` | 各スライドの脚注 | `qualifiers`、`provenance` |
-| `notes` | ノート。口頭で説明する資料に限る | `qualifiers`、`provenance` |
+| `notes` | ノート。口頭で説明する資料に限る。要る限定は、中身の文でも述べる([文章の書き方](writing.md)の「限定を画面に出す」)。配布して読ませる資料では、脚注に置く | `qualifiers`、`provenance` |
 | `mark` | 各スライドの小さな印。印の意味(出典のある事実、案、今の運用)は、冒頭の1枚でまとめて説明する。この1枚は、ビルドの際に機械的に作る | `provenance` |
 | `none` | 載せない。出どころを区別しない資料で使う。スライドに `provenance` を書かない | `provenance` |
 
@@ -123,7 +123,7 @@ required_slides:
     form: 受講後にできることを、「〜できる」の形で書く
   - id: exercise-guide
     content: 演習の進め方
-annotation: {qualifiers: footnote, provenance: mark}
+annotation: {qualifiers: notes, provenance: mark}   # 要る限定は、中身の文で述べる
 limits: null
 ```
 

@@ -1034,6 +1034,8 @@ def test_seclude(t):
     (repo / "restricted" / "old" / "a.txt").write_text("前の作業\n", encoding="utf-8")
     shutil.copytree(HERE, repo / "tools", ignore=shutil.ignore_patterns("__pycache__", "node_modules"))
     shutil.copytree(MINI, repo / "deck")
+    (repo / "docs").mkdir()
+    shutil.copy(HERE.parent / "docs" / "deck-types.md", repo / "docs")     # 作業票が、限定を描く場所を型の定義から決める
     before = {str(p.relative_to(repo)): p.read_bytes() for p in repo.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
 
     def run(*args):
@@ -1316,8 +1318,29 @@ def test_chapter_brief(t):
              and "not_copied" not in doc["chapter"] and all("not_copied" not in x for x in doc["chapter"]["sections"]),
              "chapter_brief.py は、その章のスライドに立証の設計を添え、使う事実を抜き出し、章と節の not_copied を写さない",
              (out + err)[-300:])
+    t.expect(doc.get("qualifiers_at") == "footnote", "chapter_brief.py は、限定を描く場所を書く", str(doc.get("qualifiers_at")))
     code, out, err = tool("chapter_brief.py", MINI, "--chapter", "ch9")
     t.expect(code != 0 and "ch9" in (out + err), "chapter_brief.py は、章構成にない章を拒む", (out + err)[-200:])
+
+
+def test_annotation_place(t):
+    """限定の置き場。ノートは口頭で説明する資料に限り、ほかの伝え方では脚注にする。"""
+    import check as C
+    import render
+    for how, want in (("口頭で説明する", "notes"), ("配布して読ませる", "footnote")):
+        deck = broken_copy([])
+        brief = deck / "00-brief.md"
+        text = brief.read_text(encoding="utf-8")
+        assert "調査報告(research-report)" in text and "配布して読ませる" in text
+        brief.write_text(text.replace("調査報告(research-report)", "研修資料(training)").replace("配布して読ませる", how), encoding="utf-8")
+        d = render.Deck(deck)
+        sid = next(s["id"] for s in d.storyline if s.get("qualifiers"))
+        foot, _, notes = render.annotations(d, None, {**d.view(sid), "provenance": None}, [])
+        code, out, err = tool("chapter_brief.py", deck, "--chapter", "ch1")
+        at = (yaml.safe_load(out) if code == 0 else {}).get("qualifiers_at")
+        t.expect(C.Deck(deck).annotation("qualifiers") == want and at == want
+                 and [k for k, _ in (notes if want == "notes" else foot)] == ["限定"] and not (foot if want == "notes" else notes),
+                 f"研修資料の限定は、伝え方が「{how}」なら {want} に置く", f"{at} {foot} {notes} {err[-200:]}")
 
 
 def test_storyline_brief(t):
@@ -1550,6 +1573,7 @@ def main(argv=None):
     test_wording(t)
     test_record_items(t)
     test_chapter_brief(t)
+    test_annotation_place(t)
     test_storyline_brief(t)
     test_proof_brief(t)
     test_role_model(t)

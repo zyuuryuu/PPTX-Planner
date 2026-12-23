@@ -405,9 +405,9 @@ class Deck:
         dt = self.c.deck_type or {}
         ann = dt.get('annotation') if isinstance(dt.get('annotation'), dict) else None
         self.annotation_known = ann is not None
-        ann = ann or {}
-        self.ann_q = ann.get('qualifiers') if ann.get('qualifiers') in ('footnote', 'notes') else 'footnote'
-        self.ann_p = ann.get('provenance') if ann.get('provenance') in ('footnote', 'notes', 'mark', 'none') else 'none'
+        q, p = self.c.annotation('qualifiers'), self.c.annotation('provenance')
+        self.ann_q = q if q in ('footnote', 'notes') else 'footnote'
+        self.ann_p = p if p in ('footnote', 'notes', 'mark', 'none') else 'none'
         self.pattern_defs = self.c.pattern_defs
         self.pattern_names = pattern_names()
         self.role_names = role_names()

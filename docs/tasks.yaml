@@ -1702,6 +1702,7 @@ tasks:
   references:
     - 'writing.md#項目ごとの書き方'
     - 'writing.md#限定と出どころ'
+    - 'writing.md#限定を画面に出す'
     - 'writing.md#内部のID'
     - 'writing.md#表記'
     - 'writing.md#ノート'
@@ -1977,7 +1978,7 @@ tasks:
     model: opus
     arguments: <作業の置き場> <章のID> [直しの指摘のファイル]
     body: 'stages/07-slide-spec.md#章ごとのスキルの本文'
-    basis: 025b2b5fb5bb
+    basis: c8b7826eee8e
     secluded: true
   inputs: ['「章の作業票」', 06-samples/]
   restricted: true
@@ -1992,6 +1993,7 @@ tasks:
     - 'organization.md#章の作業票'
     - 'writing.md#項目ごとの書き方'
     - 'writing.md#限定と出どころ'
+    - 'writing.md#限定を画面に出す'
     - 'writing.md#内部のID'
     - 'writing.md#表記'
     - 'writing.md#ノート'
@@ -2070,6 +2072,7 @@ tasks:
     - 'visual-grammar.md#E: 注目'
     - 'terms.md#成果物'
     - 'writing.md#限定の引き継ぎ'
+    - 'writing.md#限定を画面に出す'
   checks: [K07-05, K07-09, K07-13, K07-14, K07-15, K07-25, K07-26, K07-27, K07-28, K07-29]
   next: [make-ruling-brief, rule-on-restatements, make-accept-brief]
 
@@ -2079,7 +2082,7 @@ tasks:
   role: machine
   skill: null
   command: 'python3 tools/ruling_packet.py <資料のディレクトリ> <その章の検査の記録> <通読の記録> --chapter <章のID> --out <資料のディレクトリ>/work/rulings/brief-<章のID>.md --split'
-  inputs: [checks/, runs/, 07-slides/, 01-sources.yaml, 03-chapters.yaml, 04-storyline.yaml, 05-proof.yaml, terms.yaml, decisions.md]
+  inputs: [00-brief.md, checks/, runs/, 07-slides/, 01-sources.yaml, 03-chapters.yaml, 04-storyline.yaml, 05-proof.yaml, terms.yaml, decisions.md]
   outputs: ['「章を裁定する作業票」']
   sections:
     - 'stages/07-slide-spec.md#裁定のスキルで行う'
