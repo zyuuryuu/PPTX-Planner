@@ -16,7 +16,7 @@ model: opus
 
 写すもの:
 
-- `title`、`point`、`point_from`、`role`、`qualifiers`、`not_copied`、`provenance` は、作業票の `slides` の通りに写す。ない項目は書かない。限定と出どころを、`text` や `body` に書き写さない。要点も、中身に繰り返さない。
+- `title`、`point`、`point_from`、`role`、`qualifiers`、`not_copied`、`provenance` は、作業票の `slides` の通りに写す。ない項目は書かない。出どころを、`text` や `body` に書き写さない。要点も、中身に繰り返さない。限定は、`qualifiers_at` が `footnote` なら書き写さず、`notes` なら次の「書くもの」の通りにする。
 - `sample_specs` に同じIDのスライドがあれば、承認済みの見本である。`body`、`text`、`notes`、`sources` をそのまま写す。
 - 型は、`patterns.table` で、そのスライドの `proof.relation` に当たるものにする。データの項目の名前は、`sample_specs` の同じ型に合わせる。
 
@@ -25,6 +25,7 @@ model: opus
 - `body.data` は、`proof.show` を型の形にする。型の収容量に収まるよう、1項目は短い語句にし、同じ並びの中で形を揃える。`highlight` は1枚に1か所だけで、`proof.focus` に当たる要素を指す。
 - `sources` は、`proof.facts` のうち使ったものを書く。中身の全ての文に、`sources` の事実の裏付けがいる。事実にない例、理由、数値を補わない。`real: true` のスライドは、`view` の要素だけを使う。
 - 数値は、直接書かずに `{F015}` の形で書く。書き方の例として見せる数字や語句は、事実の文字の通りに書き、その位置を `verbatim` に `kind: example` で挙げる。`kind: quote` は、書いた文の全体が、事実の `quote` の欄に一字も違わずにあるときだけ使う。`notes` を `verbatim` に挙げない。`notes` では、例の数字を繰り返さず、「右の例」のように指す。
+- `qualifiers_at` が `notes` の資料では、`qualifiers` が画面に出ない。知らないと受講者が要点を成り立たない場面に当てはめるか、実際より確かなこととして受け取る限定は、`body` か `text` で述べる。語句を並べず、何にかかるかが分かる文にする。題か要点が別の言い方で述べていれば、繰り返さない。ほかの限定は書かない。
 - 条件のある決まりは、条件を付けたまま書く。「場合がある」「〜に限って」「原則として」を落とさない。
 - 別のスライドは `{ch3-s1}` の形で指す。「次の章」「前のスライド」「後述」で指さない。
 - `notes` は、`style.delivery` が口頭なら書く。図の読み方、強調する点、つなぎを、事実の範囲で書く。聞き手に話す言葉で書き、「この点を強調する」のような作り方の指示や、「図は左から読む」だけの文を書かない。配布なら書かない。

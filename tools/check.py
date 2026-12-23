@@ -453,6 +453,17 @@ class Deck:
         self._data["deck_type"] = found
         return found
 
+    def annotation(self, item):
+        """限定(qualifiers)か出どころ(provenance)の置き場。型の定義にない場合は None。
+        ノートは、口頭で説明する資料に限る。ほかの伝え方では、読み手がノートを見ないため、脚注にする(docs/deck-types.md)。"""
+        ann = (self.deck_type or {}).get("annotation")
+        place = ann.get(item) if isinstance(ann, dict) else None
+        if place == "notes":
+            how = (self.brief or {}).get("伝え方") or {"body": [], "attrs": []}
+            if "口頭" not in " ".join(how["body"] + [v for _, v in how["attrs"]]):
+                return "footnote"
+        return place
+
     @property
     def pattern_defs(self):
         """型の定義。docs/patterns.md の表に、資料の定義(definitions/patterns.yaml)を重ねる。"""

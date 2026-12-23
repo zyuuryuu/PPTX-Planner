@@ -7,6 +7,7 @@
 上流の成果物から、その章に要る部分だけを機械的に抜き出す。要約はしない。成果物は書き換えない。
   brief        ブリーフ(00-brief.md)の全文
   chapter      章と節の題、問い、要点、限定(章と節の not_copied は除く。スライドの執筆に使わないため)
+  qualifiers_at  限定を描く場所(footnote は脚注、notes はノート)。資料の型の定義の annotation とブリーフの伝え方で決まる
   slides       その章のスライドの、ストーリーラインの項目と立証の設計(proof)
   neighbors    前後の章の、スライドの題と要点
   facts        その章のスライドが使う事実(ストーリーラインの evidence と立証の設計の facts)
@@ -175,6 +176,7 @@ def build(root, chapter):
         "note": "tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す",
         "brief": brief,
         "chapter": ch,
+        "qualifiers_at": C.Deck(root).annotation("qualifiers") or "footnote",
         "slides": mine,
         "neighbors": neighbors,
         "facts": facts,
