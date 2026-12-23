@@ -11,7 +11,7 @@ python3 tools/build.py  <資料のディレクトリ> --level toc|skeleton|place
 python3 tools/render.py --patterns                          描ける型の一覧
 ```
 
-依存: Python 3、PyYAML、Pillow、Node.js と Playwright(Chromium)、フォント IPAPGothic。構成図とER図には graphviz(`dot`)も要る。
+依存: Python 3、PyYAML、Pillow、Node.js と Playwright(Chromium)、フォント IPAPGothic。構成図とER図には graphviz(`dot`)も、全スライドを描くときは python-pptx も要る。
 
 ## スライドの枠
 
@@ -316,7 +316,7 @@ body:
 
 | 種類 | 重大度 | 内容 |
 |---|---|---|
-| `overflow` | エラー | 中身が中身の領域に収まらない。枠に文字が収まらない。左右の余白を越える。図の幅や高さの超過 |
+| `overflow` | エラー | 中身が中身の領域に収まらない。枠に文字が収まらない。左右の余白を越える。図の幅や高さの超過。「PowerPoint の字体の幅では」で始まるものは、確認用の描画では収まるが、最終の PPTX では収まらない見込みのもの(全スライドを描くときだけ調べる) |
 | `title-lines` | エラー | 題が1行に収まらない |
 | `point-lines` | エラー | 要点が2行を超える |
 | `font-too-small` | エラー | 文字の大きさが下限より小さい |

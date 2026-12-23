@@ -34,6 +34,8 @@ import render as R   # noqa: E402
 try:
     from lxml import etree
     from pptx import Presentation
+    from pptx.chart.data import CategoryChartData
+    from pptx.enum.chart import XL_CHART_TYPE
     from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
     from pptx.oxml import parse_xml
     from pptx.oxml.ns import qn
@@ -48,8 +50,8 @@ MARK = '・'
 SEP = '　　'               # 脚注の項目の間
 FOOT_W = R.CW - 64         # 脚注の幅(右端のページ番号を除く)
 MAIN_H = 440               # レイアウトに置く、中身の枠の高さ
-STATEMENT_LH, LIST_LH, SUB_LH, PLAIN_LH = 1.45, 1.35, 1.35, 1.45
-LIST_FS, LIST_IND, LIST_GAP, SUB_GAP = 28, 1.1, 12, 2        # GAP: 項目の前の間
+STATEMENT_LH, LIST_LH, SUB_LH, PLAIN_LH = 1.45, 1.25, 1.25, 1.45
+LIST_FS, LIST_IND, LIST_GAP, SUB_GAP = 28, 1.1, 9, 2        # GAP: 項目の前の間
 CELL_PAD, CELL_LH = 12, 1.4
 
 E = lambda s: html.escape(str(s), quote=True)
@@ -306,7 +308,7 @@ class Page:
         s.name = name
         return s
 
-    def write(self, s, paras, insets=(0, 0, 0, 0), anchor='ctr', wrap=True, box=None):
+    def write(self, s, paras, insets=(0, 0, 0, 0), anchor='ctr', wrap=True, curve=0):
         """図形か文字の枠に、段落を書く。paras: {text, fs, lh(px), bold, color, algn, before, marl, bullet} の並び"""
         body = s._element.txBody
         bp = body.find(qn('a:bodyPr'))
@@ -317,7 +319,8 @@ class Page:
         bp.set('wrap', 'square' if wrap else 'none')
         for el in body.findall(qn('a:p')):
             body.remove(el)
-        x, y, w, h = box or [v / 9525 for v in (s.left, s.top, s.width, s.height)]
+        x, y, w, h = [v / 9525 for v in (s.left, s.top, s.width, s.height)]
+        x, y, w, h = x + curve, y + curve, w - 2 * curve, h - 2 * curve
         inner = w - insets[0] - insets[2]
         fits = []
         for q in paras:
@@ -360,9 +363,10 @@ def paragraphs(ops):
             continue
         if para is not None and out and out[-1]['para'] is para:
             out[-1]['ys'].append(o['y'])
+            out[-1]['rows'].append(str(t))
             continue
         cy = o['y'] - o['fs'] * 0.35
-        out.append(dict(para=para, text=para.text if para else str(t), width=para.width if para else None, ys=[o['y']], cy=cy,
+        out.append(dict(para=para, text=para.text if para else str(t), width=para.width if para else None, ys=[o['y']], rows=[str(t)], cy=cy,
                         fs=o['fs'], bold=o['bold'], color=o['color'], anchor=o['anchor'], x=o['x'],
                         marl=o['x'] - mark['x'] if mark else 0, bullet=bool(mark)))
         mark = None
@@ -386,25 +390,33 @@ def draw_figure(pg, ox, oy):
     for k, o in ops:      # 図形と、その中の文字
         if k not in ('rect', 'diamond'):
             continue
-        ps = paragraphs(inside.get(o['id'], []))
+        ps = paragraphs(inside.get(o['id'], []) if o['id'] else [])
         x, y, w, h = ox + o['x'], oy + o['y'], o['w'], o['h']
         kind = MSO_SHAPE.DIAMOND if k == 'diamond' else MSO_SHAPE.ROUNDED_RECTANGLE if o['rx'] else MSO_SHAPE.RECTANGLE
-        label = ps[0]['text'][:20] if ps else '枠'
+        label = ps[0]['text'].replace('\n', '')[:20] if ps else '枠'
         s = pg.shape(kind, x, y, w, h, f'枠: {label}' if ps else label, o['fill'], o['stroke'], o['sw'], o['dash'], rx=o.get('rx', 0))
-        boxes.append((s, x, y, w, h))
+        if o['id']:
+            boxes.append((s, x, y, w, h))
         if not ps:
             continue
         top, bottom = ps[0]['top'] - o['y'], ps[-1]['bottom'] - o['y']
         middle = len(ps) == 1 and abs((top + bottom) / 2 - h / 2) < 4      # 1つの文だけを中央に置く。複数なら、隣の枠と高さを揃えるため上から置く
         for i, q in enumerate(ps):
             q['before'] = max(0, q['top'] - ps[i - 1]['bottom']) if i else 0
+        if k == 'diamond':      # PowerPoint は、ひし形の文を中央の半分の幅で折り返す。その幅は使えないため、計算した行で改行する
+            for q in ps:
+                q['text'] = '\n'.join(q['rows'])
+            pg.write(s, ps, wrap=False)
+            continue
+        curve = 0.293 * o['rx']      # 角の丸い枠では、文の範囲が角の分だけ内側に寄る
         if ps[0]['anchor'] == 'middle':
             side = min([(w - q['width']) / 2 for q in ps if q['width']] or [4])
             ins = [side, side]
         else:
             left = min(q['x'] - q['marl'] for q in ps) - o['x']
             ins = [left, max(4, min([w - left - q['marl'] - q['width'] for q in ps if q['width']] or [left]))]
-        pg.write(s, ps, (ins[0], 0 if middle else max(0, top), ins[1], 0), 'ctr' if middle else 't')
+        ins = [max(0, v - curve) for v in ins]
+        pg.write(s, ps, (ins[0], 0 if middle else max(0, top - curve), ins[1], 0), 'ctr' if middle else 't', curve=curve)
     for q in paragraphs([o for k, o in ops if k == 'text' and not o['inside']]):     # 図形の外の文字
         tw = q['width'] or R.tw(q['text'], q['fs'], q['bold'])
         x = ox + q['x'] - {'l': 0, 'ctr': tw / 2, 'r': tw}[q['algn']]
@@ -435,6 +447,9 @@ def draw_line(pg, boxes, pts, o):
         (x0, y0), (x1, y1) = a[2:], b[2:]
     c = pg.sh.add_connector(MSO_CONNECTOR.STRAIGHT if straight else MSO_CONNECTOR.ELBOW, px(x0), px(y0), px(x1), px(y1))
     c.name = '矢印' if o['arrow'] else '線'
+    if not straight and x1 != x0:      # 折れる位置
+        c._element.spPr.find(qn('a:prstGeom')).find(qn('a:avLst')).append(
+            parse_xml(f'<a:gd {NS} name="adj1" fmla="val {round((pts[1][0] - x0) / (x1 - x0) * 100000)}"/>'))
     st = c._element.find(qn('p:style'))
     if st is not None:
         c._element.remove(st)
@@ -443,6 +458,50 @@ def draw_line(pg, boxes, pts, o):
         cx = c._element.find('.//' + qn('p:cNvCxnSpPr'))
         for tag, (s, i, *_) in (('stCxn', a), ('endCxn', b)):
             cx.append(parse_xml(f'<a:{tag} {NS} id="{s.shape_id}" idx="{i}"/>'))
+
+
+def draw_pie(pg, ox, oy):
+    """円グラフ。PowerPoint のグラフとして置き、データを編集できるようにする。項目の名前に値の表記を含め、凡例に示す"""
+    g = pg.ctx.pie
+    data = CategoryChartData()
+    data.categories = g['names']
+    data.add_series('値', g['values'])
+    w, h, n = R.W - R.MX - ox, pg.ctx.figure.size[1], len(g['names'])
+    gf = pg.sh.add_chart(XL_CHART_TYPE.PIE, px(ox), px(oy), px(w), px(h), data)
+    gf.name = '円グラフ'
+    ch = gf.chart
+    ch.has_title, ch.has_legend = False, True
+    ch.legend.include_in_layout = False
+    ch.font.size = Emu(px(g['fs']))
+    for i, c in enumerate(g['colors']):
+        em = i == g['highlight']
+        ch.plots[0].series[0].points[i].format.fill.solid()
+        el = ch.plots[0].series[0].points[i].format.fill._xPr
+        for old in list(el):
+            el.remove(old)
+        el.append(parse_xml(solid(c, pg.theme).replace('<a:solidFill', f'<a:solidFill {NS}', 1)))
+        # 強調があれば、ほかの面の境の線を引かない(後の面の白い線が、強調の枠に重なるため)
+        el.append(parse_xml(pg.ln(R.INK, 5) if em else pg.ln('#FFFFFF', 0 if g['highlight'] is not None else 2)))
+    cs = 'xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart"'
+
+    def layout(parent, after, x, y, cw, chh, inner=''):
+        for old in parent.findall(qn('c:layout')):
+            parent.remove(old)
+        el = parse_xml(f'<c:layout {cs}><c:manualLayout>{inner}<c:xMode val="edge"/><c:yMode val="edge"/><c:x val="{x / w:.4f}"/><c:y val="{y / h:.4f}"/>'
+                       f'<c:w val="{cw / w:.4f}"/><c:h val="{chh / h:.4f}"/></c:manualLayout></c:layout>')
+        parent.insert(0, el) if after is None else after.addnext(el)
+    layout(ch._chartSpace.chart.plotArea, None, g['cx'] - g['r'], g['cy'] - g['r'], 2 * g['r'], 2 * g['r'], '<c:layoutTarget val="inner"/>')
+    leg, lx, ly = ch.legend._element, g['legend_x'], g['cy'] - n * g['pitch'] / 2
+    at = leg.find(qn('c:legendPos'))
+    if at is None:
+        at = parse_xml(f'<c:legendPos {cs} val="r"/>')
+        leg.insert(0, at)
+    layout(leg, at, lx, max(0, ly), w - lx, min(h, n * g['pitch']))
+    if g['highlight'] is not None:
+        at.addnext(parse_xml(f'<c:legendEntry {cs} {NS}><c:idx val="{g["highlight"]}"/><c:txPr><a:bodyPr/><a:lstStyle/><a:p><a:pPr>'
+                             f'<a:defRPr sz="{sz(g["fs"])}" b="1"/></a:pPr><a:endParaRPr lang="ja-JP"/></a:p></c:txPr></c:legendEntry>'))
+    for i, t in enumerate(g['names']):
+        pg.fit(f'凡例の{i + 1}行', (ox + lx, oy + ly + i * g['pitch'], w - lx, g['pitch']), [(t, g['fs'], g['fs'] * 1.25, i == g['highlight'], w - lx - 48, 0)])
 
 
 # ---------------------------------------------------------------- 図でない型(文と表)
@@ -596,7 +655,7 @@ def body_table(pg, top, height):
 
 
 TEXT_TYPES = {'statement': ('言い切り', body_statement), 'plain-list': ('箇条書き', body_list), 'table': ('図(要点は題の下)', body_table)}
-FIGURE_TYPES = {'step-flow', 'cause-chain', 'before-after', 'versus', 'tree'}
+FIGURE_TYPES = {'step-flow', 'cause-chain', 'before-after', 'versus', 'tree', 'flowchart', 'pie-chart'}
 PATTERNS = sorted(FIGURE_TYPES | set(TEXT_TYPES))
 
 
@@ -668,10 +727,11 @@ def content(mk, item):
     elif typ:
         ex = ctx.text(ctx.body['example']) if typ == 'cause-chain' and ctx.body.get('example') else None
         exh = count_lines(ex, R.BODY, R.CW) * R.BODY * PLAIN_LH if ex else 0
-        fw, fh = ctx.figure.size
+        fw, fh = ctx.figure.size if ctx.figure else (0, 0)
         h = fh + (24 + exh if ex else 0)
         y = top if below else top + max(0, (room - h) / 2)
-        draw_figure(pg, R.MX + (R.CW - fw) / 2, y)
+        if fw:      # 図の中身がなければ、render.py が診断を出している
+            (draw_pie if typ == 'pie-chart' else draw_figure)(pg, R.MX + (R.CW - fw) / 2, y)
         if ex:
             exw = min(R.CW, R.tw(ex, R.BODY) + 4)
             pg.textbox(R.MX + (R.CW - exw) / 2, y + fh + 24, exw, exh, [dict(text=ex, fs=R.BODY, lh=R.BODY * PLAIN_LH, color=R.TEXT2)], '例')
@@ -758,8 +818,9 @@ def auto(mk, deck, item):
 # ---------------------------------------------------------------- 書いた後の確認
 
 def slide_texts(slide, number=True):
-    """スライドに書かれた文字を、段落ごとに取り出す。number: ページ番号の欄も含める"""
-    return [''.join(t.text or '' for t in p.iter(qn('a:t'))) for p in slide._element.iter(qn('a:p')) if number or p.find(qn('a:fld')) is None]
+    """スライドに書かれた文字を、段落ごとに取り出す(グラフは項目の名前)。number: ページ番号の欄も含める"""
+    names = [str(c) for s in slide.shapes if getattr(s, 'has_chart', False) and s.has_chart for c in s.chart.plots[0].categories]
+    return names + [''.join(t.text or '' for t in p.iter(qn('a:t'))) for p in slide._element.iter(qn('a:p')) if number or p.find(qn('a:fld')) is None]
 
 
 def verify(path, pages, deck):
@@ -855,7 +916,7 @@ def outside(pdf, pages):
     return total
 
 
-def build(root, out, chapter=None, only=None):
+def build(root, out, chapter=None, only=None, quiet=False):
     """.pptx を書き、確かめる。(書いた Page の並び) を返す"""
     old = R.use_ruler(ruler)
     try:
@@ -870,7 +931,7 @@ def build(root, out, chapter=None, only=None):
         prs, layouts, theme = base(deck)
         if [it['no'] for it in use] == list(range(use[0]['no'], use[0]['no'] + len(use))):
             prs.part._element.set('firstSlideNum', str(use[0]['no']))      # 章だけの出力でも、全体の資料と同じページ番号にする
-        elif only:
+        elif only and not quiet:
             print('注意: 続かないスライドだけを出すため、ページ番号は1から振り直される', file=sys.stderr)
         pages = []
         for it in use:
