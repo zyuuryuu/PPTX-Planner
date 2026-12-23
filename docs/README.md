@@ -58,6 +58,8 @@ LLMによるスライド作成は、枚数が増えると次の問題を起こ�
 | 工程表の機械の作業の検査を実行し、検査の記録と状態の記録を書く | `python3 tools/check.py <資料のディレクトリ> --task <作業のid> --write` |
 | 検査1件を実行する | `python3 tools/check.py <資料のディレクトリ> --id K04-03` |
 | 不合格と警告だけを理由ごとにまとめて短く出す。直す人に返す出力に使う | `python3 tools/check.py <資料のディレクトリ> --stage N --brief` |
+| 章を描いて検査し、執筆が直すものと上流に戻すものに分けて出す。記録は書かない | `python3 tools/chapter_check.py <資料のディレクトリ> --chapter <章のID>` |
+| 言い方をそろえる直しを、全ての成果物にまとめて当てる | `python3 tools/wording.py <資料のディレクトリ> --replace 前の語=後の語 --apply` |
 | 台帳の機械の検査のうち、実装済みと未実装を、工程ごとに出す | `python3 tools/check.py --coverage` |
 | 検査セッションと読み手の役のセッションが書いた記録の書式を確かめる | `python3 tools/check.py --records <資料のディレクトリ>` |
 | 検査の記録から、成果物の状態を `checked` にする。不合格があれば `draft` にする | `python3 tools/status.py record-check <資料のディレクトリ>` |

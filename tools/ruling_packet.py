@@ -10,6 +10,7 @@
     スライド  題、要点、限定、中身の文、本文のデータ、ノート、出典
     事実      述べていること、値、限定
     語        定義、使わない語
+- 執筆への直しにできない所(上流で決まる項目、外せない強調)を、スライドごとに示す。裁定と機械の検査がぶつかると、直した章が不合格になり、裁定からやり直しになる。
 - 抜粋は、長い文を切る。全文が要るときだけ、成果物を開く。
 - 成果物は書き換えない。
 """
@@ -109,6 +110,9 @@ def main():
            "抜粋で決められないときだけ、成果物を開く。長い文は切ってある。", "", "## 指摘", ""]
     for i, f in enumerate(found, 1):
         out.append(f"{i}. [{f['from']}] {f['slide'] or '全体'} {f['kind'] or ''}: {cut(f['note'], 300)}")
+    out += ["", "## 執筆への直しにできないもの", "",
+            "- 題、要点、限定、写さない限定、出どころ、型は、上流の成果物で決まる。章だけを直すと、K07-02 か K07-03 で不合格になる。変えるなら「上流の直し」にする。",
+            "- 「強調が要る」と付いたスライドの強調は、外せない(K07-07)。合わないときは、置き場を決める。"]
     out += ["", "## スライド", ""]
     for sid in want_slides:
         name, s = slides[sid]
@@ -121,6 +125,8 @@ def main():
         if isinstance(body, dict) and body.get("data") is not None:
             data = yaml.safe_dump(body.get("data"), allow_unicode=True, default_flow_style=True, width=10000).strip()
             out.append(f"- 本文({body.get('type')}): {cut(data, CUT_BODY)}")
+        if isinstance(body, dict) and body.get("type") and C.is_figure(deck, body["type"]):
+            out.append(f"- 強調が要る。今の置き場: {cut(body.get('highlight') or 'なし')}")
         if s.get("notes"):
             out.append(f"- ノート: {cut(s['notes'])}")
         if s.get("sources"):

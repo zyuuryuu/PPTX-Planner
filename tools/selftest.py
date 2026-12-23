@@ -15,22 +15,27 @@
   6. 描画の道具(tools/render.py、tools/build.py)が見本を診断なしで描き、描画の結果を読む検査が、壊した版で不合格になる。
   7. 章のブランチの検査(K07-10)が、一時のGitのリポジトリに作った章のブランチで、合格と不合格になる。
      約束の期限と取り下げの検査(KX-30)が、一時のGitのリポジトリに残した約束の一覧の版で、合格と不合格になる。
-  8. 語彙表のない資料で、工程1の検査が書式の誤りを出さない。作業票の道具の --input が、決まりの通りに写し、拒む。
+  8. 執筆の確かめ(chapter_check.py)、字句の置き換え(wording.py)、記録の書き方の揺れの読み方が、決まりの通りに動く。
+  9. 語彙表のない資料で、工程1の検査が書式の誤りを出さない。作業票の道具の --input が、決まりの通りに写し、拒む。
 終了コード: 確かめに落ちたものがあれば1。
 描画の確かめには、Node.js と Playwright の Chromium が要る(tools/patterns-data.md)。見本の検査は、一時の置き場に描いた結果で行う。
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
 
 import check as C
+import status as S
+import wording as W
 
 HERE = Path(__file__).resolve().parent
 MINI = HERE / "fixtures" / "mini"
@@ -129,18 +134,24 @@ def test_fixture(t):
 
 
 def test_cases(t, breaks):
-    for case in breaks["cases"]:
-        cid = case["check"]
+    def broken(case):
         deck = broken_copy(case["edits"])
-        args = ["--id", cid] + (["--stage", case["stage"]] if "stage" in case else [])
-        code, out = check(deck, *args)
+        try:
+            return check(deck, "--id", case["check"], *(["--stage", case["stage"]] if "stage" in case else []))
+        finally:
+            shutil.rmtree(deck.parent)
+
+    # 壊した版は互いに関わらないため、並べて検査する。結果は、壊し方の一覧の順に確かめる
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
+        results = list(pool.map(broken, breaks["cases"]))
+    for case, (code, out) in zip(breaks["cases"], results):
+        cid = case["check"]
         rows = [r for r in out["results"] if r["check"] == cid and r["verdict"] == "fail"
                 and ("item" not in case or r["item"] == case["item"])]
         want = "warning" if C.is_warning(cid) else "fail"
         ok = bool(rows) and all(r["level"] == want for r in rows) and (want == "warning" or code == 1)
         t.expect(ok, f"{cid} が壊した版で{'警告' if want == 'warning' else '不合格'}になる({case['how']})",
                  f"終了コード {code}、行 {[(r['item'], r['level']) for r in out['results'] if r['check'] == cid][:5]}")
-        shutil.rmtree(deck.parent)
 
 
 def test_format(t, breaks):
@@ -779,6 +790,11 @@ def test_false_alarms(t):
         ("KX-16", "記号そのもの(「,」「.」)を挙げて説明する",
          [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である",
            "new": "text: 前の年度の応答率は{F002}である。区切りに「,」や「.」は使わない"}]),
+        ("KX-33", "言い方の求めに、機械で探せない理由を書く",
+         [{"file": "promises.yaml", "old": "said: F013 は第2章で示す", "new": "said: 言い方をそろえる\n    must_not_none: 語が決まらない"}]),
+        ("K07-45", "引用の中の「以下「〇〇」という。」を、この資料の略語の定義とみなさない",
+         [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である\n",
+           "new": "text: 窓口の番号(以下「甲番号」という。)\n  verbatim:\n    - {path: text, kind: example}\n"}]),
         ("K07-11", "章の番号(「第3章」)を書く",
          [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である",
            "new": "text: 前の年度の応答率は{F002}である。理由は第3章で扱う"}]),
@@ -902,6 +918,8 @@ def test_brief(t):
 def test_ruling_packet(t):
     """裁定の抜粋が、指摘と、指摘の指すスライド、その出典の事実を含む。"""
     code, out, err = tool("ruling_packet.py", MINI, "runs")
+    t.expect("## 執筆への直しにできないもの" in out and "K07-02" in out and out.count("- 強調が要る") == 0,
+             "ruling_packet.py は、執筆への直しにできない項目を示し、図でない型には、強調が要ると書かない", out[-300:])
     t.expect(code == 0 and "指摘 1件" in out and "### ch1-s1" in out and "- F002:" in out and "応答率" in out,
              "ruling_packet.py は、実行の記録の指摘と、指すスライドと出典の事実を抜き出す", (out + err)[-300:])
 
@@ -913,6 +931,74 @@ def test_chapter_render_diag(t):
     task = next(x for x in tasks if x["id"] == "check-chapter-machine")
     t.expect({"K07-40", "K07-41"} <= set(task["checks"]) and task["command"].startswith("python3 tools/render.py"),
              "check-chapter-machine は、先に章を描き、描画上の診断の検査(K07-40、K07-41)を含む", task["command"])
+
+
+def test_chapter_check(t):
+    """執筆の確かめ(docs/organization.md): 章を描いて検査し、直す人ごとに分ける。資料には書かない。"""
+    code, out, err = tool("chapter_check.py", MINI, "--chapter", "ch1")
+    t.expect(code == 0 and "執筆が直す不合格はない" in out and "上流に戻す" not in out and not (MINI / "build").exists(),
+             "chapter_check.py は、合格の章に指摘を出さず、資料のディレクトリに書かない", (out + err)[-300:])
+    long_text = "前の年度の応答率は{F002}である。" + "社員がかけ直すため、着信はさらに増える。" * 40
+    deck = broken_copy([{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": f"text: {long_text}"}])
+    before = sorted(str(p) for p in deck.rglob("*"))
+    code, out, err = tool("chapter_check.py", deck, "--chapter", "ch1")
+    own = out.split("## 上流に戻す")[0]
+    t.expect(code == 1 and "## 執筆が直す" in own and re.search(r"ch1-s1 \[[^\]]*\] .*(収まらない|はみ出す|越える)", own)
+             and sorted(str(p) for p in deck.rglob("*")) == before,
+             "chapter_check.py は、はみ出しを執筆が直すものに出し、終了コードを1にする", (out + err)[-400:])
+    shutil.rmtree(deck.parent)
+    title = "年度ごとの応答率と着信の件数と、かけ直しの件数の移り変わりを並べて比べた結果の全体"
+    deck = broken_copy([{"file": f, "old": "title: 年度ごとの応答率\n", "new": f"title: {title}\n"} for f in ("04-storyline.yaml", "07-slides/ch1.yaml")])
+    code, out, err = tool("chapter_check.py", deck, "--chapter", "ch1")
+    up = out.partition("## 上流に戻す")[2]
+    t.expect("ch1-s1 [title]" in up and "ch1-s1 [title]" not in out.partition("## 上流に戻す")[0],
+             "chapter_check.py は、題のあふれを、上流に戻すものに分ける", (out + err)[-400:])
+    shutil.rmtree(deck.parent)
+
+
+def test_wording(t):
+    """言い方の求めを、出典の写しを残して、全ての成果物に当てる。残した直しも、字句の直しとして届け出られる。"""
+    pairs = [{"old": "着信", "new": "入電"}]
+    text = ("- id: F1\n  statement: 着信が増えた\n  quote: >-\n    着信が\n    増えた\n  qualifiers: [着信の数]\n"
+            "- id: F2\n  banned:\n  - 着信\n  statement: 着信\n")
+    new, done, left = W.apply("01-sources.yaml", text, pairs)
+    t.expect([n for n, _ in done] == [2, 6, 10] and [n for n, _ in left] == [4, 9] and "    着信が" in new,
+             "wording.py は、出典の写しと禁じる語を、続きの行まで残す", f"{done} {left}")
+    spec = "- id: ch1-s1\n  text: 着信が増えた\n  notes: 着信\n  verbatim:\n  - {path: text, kind: quote, fact: F1}\n"
+    new, done, left = W.apply("07-slides/ch1.yaml", spec, pairs)
+    t.expect([n for n, _ in done] == [3] and [n for n, _ in left] == [2], "wording.py は、スライドの引用と例文を残す", f"{done} {left}")
+    deck = broken_copy([])
+    first = {p: p.read_text(encoding="utf-8") for p in deck.rglob("*.yaml")}
+    code, out, _ = tool("wording.py", deck, "--replace", "着信=入電")
+    t.expect(code == 0 and "record-wording" in out and all(p.read_text(encoding="utf-8") == x for p, x in first.items()),
+             "wording.py は、--apply がなければ書かない", out[-200:])
+    code, _, _ = tool("wording.py", deck, "--replace", "着信=入電", "--apply")
+    slides = "".join(p.read_text(encoding="utf-8") for p in sorted((deck / "07-slides").glob("*.yaml")))
+    t.expect(code == 0 and "入電" in slides and "着信" not in slides, "wording.py は、全ての章に当てる", slides[:200])
+    shutil.rmtree(deck.parent)
+
+
+def test_record_items(t):
+    """検査の記録の書き方の揺れ: 章のIDの対象、スライドのIDに書き足した item、語のID、引用符のない版。"""
+    t.expect(C.target_files(["ch1", "appendix", "02-claims.yaml"]) == ["07-slides/ch1.yaml", "07-slides/appendix.yaml", "02-claims.yaml"],
+             "対象が章のIDなら、その章のスライド仕様とみなす")
+    doc = [{"id": "ch1-s1", "text": "甲", "notes": "乙"}, {"id": "ch1-s10", "text": "丙"}]
+    got = {i: S.item_parts(doc, i) for i in ("ch1-s1#主体", "ch1-s1.text", "ch1-s1 notes", "ch1-s1 語、別の語", "ch1-s2#主体")}
+    t.expect(got["ch1-s1#主体"] == [[doc[0]]] and got["ch1-s1.text"] == [[{"text": "甲"}]] and got["ch1-s1 notes"] == [[{"notes": "乙"}]]
+             and got["ch1-s1 語、別の語"] == [[doc[0]]] and got["ch1-s2#主体"] is None,
+             "スライドのIDに書き足した item は、その項目かスライドの全体を指す", str(got))
+    trees = {C.TERMS: {"terms": [{"id": "T-a", "defined_in": "ch1-s1"}]}, "07-slides/ch1.yaml": doc}
+    t.expect(S.located_in(None, "07-slides/ch1.yaml", "T-a", trees.get) == [[trees[C.TERMS]["terms"][0]], [doc[0]]],
+             "語のIDの item は、語の項目と、その語を説明するスライドを指す")
+    path = Path(tempfile.mkdtemp(prefix="selftest-")) / "r.yaml"
+    seen = []
+    for commit in ("3778935", "0123456", "12e4567", "'3778935'", "null"):
+        path.write_text(f"task: x\ncommit: {commit}\n", encoding="utf-8")
+        seen.append(S.read_record(path)["commit"])
+    shutil.rmtree(path.parent)
+    t.expect(seen == ["3778935", "0123456", "12e4567", "3778935", None], "引用符のない版を、文字列で読む", str(seen))
+    t.expect(not S.concerns("KX-24", "07-slides/ch1.yaml") and S.concerns("KX-24", C.PROMISES) and not S.concerns("K07-41", C.STYLE),
+             "約束の検査は約束の一覧に、描画の検査はスライド仕様に関わるものとする")
 
 
 def test_chapter_brief(t):
@@ -1093,6 +1179,9 @@ def main(argv=None):
     test_k05_16(t)
     test_brief(t)
     test_ruling_packet(t)
+    test_chapter_check(t)
+    test_wording(t)
+    test_record_items(t)
     test_chapter_brief(t)
     test_storyline_brief(t)
     test_proof_brief(t)

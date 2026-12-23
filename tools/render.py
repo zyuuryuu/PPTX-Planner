@@ -2222,7 +2222,8 @@ def render_list_slide(deck, sid, kicker, title, point, items, quals, page):
     ctx = auto_ctx(deck, sid)
     if not point:
         ctx.diag('unrendered', 'まとめに載せる要点がない', 'error', 'point')
-    foot = qual_foot(deck, ctx, quals)
+    foot = ctx.foot_items = qual_foot(deck, ctx, quals)
+    ctx.list_title, ctx.kicker = title, kicker
     main = '<ul class="plain" data-role="body">' + ''.join(f'<li>・{E(x)}</li>' for x in items) + '</ul>' if items else ''
     ctx.point = point
     return frame(sid, title or '(題なし)', main, kicker=kicker, point=point, pos='below-title', foot=foot, page=page), ctx
@@ -2245,6 +2246,9 @@ def render_chapter_summary(deck, i, ch, page):
         if p and p != ch.get('point'):
             pts.append(p)
             quals = union(quals, q)
+    # 章構成が理由とともに写さないと決めた限定は、下流に引き継がない(docs/writing.md の「限定の引き継ぎ」)
+    dropped = {n.get('qualifier') for n in ch.get('not_copied') or [] if isinstance(n, dict)}
+    quals = [q for q in quals if q not in dropped]
     return render_list_slide(deck, f'{ch["id"]}-summary', f'第{i}章のまとめ', ch.get('title'), ch.get('point'), pts, quals, page)
 
 
@@ -2392,6 +2396,41 @@ section{{width:{W}px;margin:0 auto;padding:14px 0 14px}}
  .frame{{border:none}}
 }}
 """
+
+
+# 描く前に決まる行の数の上限。題、要点、脚注は上流の成果物で決まり、執筆では直せない
+FIT_LIMITS = {'title': 1, 'point': 2, 'foot': 2}
+FIT_NAMES = {'title': '題', 'point': '要点', 'foot': '脚注'}
+
+
+def text_fit(root):
+    """描かずに、本編、付録、まとめのスライドの題、要点、脚注の行の数を見積もる。ブラウザを使わない。
+    [{id, title, point, foot}] を返す。出典は、スライド仕様、立証の設計、ストーリーラインの順に、あるもので決まる。"""
+    root = Path(root).resolve()
+    deck = Deck(root, 'full' if all((root / n).exists() for n in NEEDS['full']) else 'skeleton')
+    out = []
+
+    def foot_lines(foot):
+        # 行末に余る分を5%と見る(第7回の試行の40枚で、ブラウザの行の数と合う値)
+        width = tw(foot_text(foot), FOOT_FS) + 28 * max(0, len(foot) - 1)
+        return math.ceil(width * 1.05 / (CW - 64)) if foot else 0
+
+    def add(sid, title, side, point, foot):
+        out.append({'id': sid, 'title': est_lines(title, TITLE_FS, CW - side, True),
+                    'point': est_lines(point, POINT_FS, CW, True), 'foot': foot_lines(foot)})
+
+    for s in deck.storyline:
+        v = deck.view(s.get('id'))
+        sid = s.get('id')
+        facts = ((deck.specs.get(sid) or {}).get('sources') or (deck.proof.get(sid) or {}).get('facts')
+                 or s.get('evidence') or [])
+        foot, mark, _ = annotations(deck, Ctx(deck, s.get('id'), None), v, facts)
+        add(s.get('id'), v['title'], tw(PROVENANCE[mark][0], NOTE) + 44 if mark else 0, v['point'], foot)
+    for it in deck_order(deck):
+        if it['kind'] in ('節のまとめ', '章のまとめ'):
+            _, ctx = it['fn'](1)
+            add(it['id'], ctx.list_title, tw(ctx.kicker, KICKER_FS) + 16, ctx.point, ctx.foot_items)
+    return out
 
 
 def main(argv=None, level=None):
