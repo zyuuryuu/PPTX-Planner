@@ -1018,6 +1018,75 @@ cases:
   - file: 04-storyline.yaml
     old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
     new: 'point: 応答率が19ポイント下がったのは、担当者が休んだためである'
+- check: K04-19
+  how: 写さない理由が、要点にない語句を引く
+  edits:
+  - file: 04-storyline.yaml
+    old: 'reason: 要点の「2024年度の81%から」と、前の年度との差で述べている'
+    new: 'reason: 要点の「前の年度の81%から」で述べている'
+- check: K07-14
+  how: 写さない理由が引く要点の語句を、要点の書き換えで消す
+  edits:
+  - file: 04-storyline.yaml
+    old: 'reason: 要点の「2024年度の81%から」と、前の年度との差で述べている'
+    new: 'reason: 要点の「2024年度の81%から」で述べている'
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率は、19ポイント下がった'
+- check: KX-34
+  how: 事実の対象の語(着信)を落とし、対象を広げる
+  stage: 7
+  edits:
+  - file: 01-sources.yaml
+    old: 'statement: 時間帯は、着信の時刻が12時より前を午前、12時以降を午後として分ける'
+    new: 'statement: 着信の午前と午後は、12時で分ける'
+  - file: 07-slides/ch1.yaml
+    old: '着信の時刻が正午より前を、午前とする'
+    new: '午前と午後は、正午で分ける'
+  - file: 07-slides/ch1.yaml
+    old: '着信の時刻が正午以降を、午後とする'
+    new: '正午は、午後に入れる'
+- check: KX-34
+  how: 事実の対象の一部(午前と午後)を落とし、着信の全体について述べた文にする
+  stage: 7
+  edits:
+  - file: 01-sources.yaml
+    old: 'statement: 時間帯は、着信の時刻が12時より前を午前、12時以降を午後として分ける'
+    new: 'statement: 着信の午前と午後は、特に決まりがない'
+  - file: 01-sources.yaml
+    old: |2-
+        quote: "着信の時刻が12時より前を午前、12時以降を午後とする"
+        qualifiers: []
+    new: |2-
+        quote: "着信の時刻が12時より前を午前、12時以降を午後とする"
+        qualifiers: [特に決まりがない]
+  - file: 07-slides/ch1.yaml
+    old: '着信の時刻が正午より前を、午前とする'
+    new: '着信は、特に決まりがない'
+- check: KX-34
+  how: 根拠の事実にない「だけ」で限る
+  stage: 7
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: 'text: 応答できなかった着信の割合は、代表番号への着信のうち、担当者が応答しなかった着信の割合である'
+    new: 'text: 応答できなかったのは、代表番号への着信だけである'
+- check: KX-34
+  how: 根拠が「場合がある」とすることを、言い切る
+  stage: 7
+  edits:
+  - file: 01-sources.yaml
+    old: 'quote: "同じ番号から30分以内の再着信は月平均400件"'
+    new: 'quote: "同じ番号から30分以内の再着信は月平均400件。再着信が増える場合がある"'
+  - file: 07-slides/ch1.yaml
+    old: 'text: かけ直しは、月平均{F016}あった。数え方は「{ch1-s2}」に示す'
+    new: 'text: 再着信が増える。数え方は「{ch1-s2}」に示す'
+- check: KX-34
+  how: 要点だけを見て写さないとした限定(多くは)を、その事実を述べる中身でも落とす
+  stage: 7
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: '        - 社員の多くはすぐにかけ直す'
+    new: '        - 社員がすぐにかけ直す'
 - check: KX-33
   how: 言い方をそろえる求めの約束に、やめる言い方を書かない
   stage: 4
