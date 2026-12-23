@@ -471,9 +471,11 @@ def for_session(src, task, args):
 def for_direct(src, task, args):
     """小さなスキル(工程表の direct)で行う作業の、起動の行。"""
     direct = task["direct"]
+    makers = [t["id"] for t in src.plan.tasks if t["role"] == "machine" and set(t["outputs"]) & set(task["inputs"])]
+    first = f"作業票を作ってから({'、'.join(f'`{m}`' for m in makers)})、" if makers else ""
     line = f"/{direct['name']} {args.target[0] if args.target else PLACEHOLDER} {args.chapter or '<章のID>'}"
     return [line, "", header(task),
-            "作業票を作ってから(`make-storyline-chapter-brief`)、上の行でスキルを起動する。子セッションは起こさない。",
+            f"{first}上の行でスキルを起動する。子セッションは起こさない。",
             "専用のエージェントが作業を1件行う。モデルは、スキルが指定する。",
             "起動できないときは、`--session` を付けて、子セッションへの作業票を出す。"] + next_lines(src, task)
 

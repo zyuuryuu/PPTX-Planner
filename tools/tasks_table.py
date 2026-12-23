@@ -308,11 +308,16 @@ def check_direct(plan, docs):
         if "direct" not in t:
             continue
         tid, d = t.get("id"), t["direct"]
-        if not isinstance(d, dict) or set(d) != set(DIRECT):
+        if not isinstance(d, dict) or set(d) - {"shared"} != set(DIRECT):
             errors.append(f"{tid}: direct の項目は {'、'.join(DIRECT)} である")
             continue
-        if t.get("role") in NO_SKILL or t.get("restricted"):
-            errors.append(f"{tid}: direct は、LLMの担当の、入力を限らない作業だけに書く")
+        if t.get("role") in NO_SKILL:
+            errors.append(f"{tid}: direct は、LLMの担当の作業だけに書く")
+        # 検査と読み手は、見せないものが見えると判断が変わる。例外を作らない
+        if t.get("restricted") and (not d.get("shared") or t.get("role") in ("inspector", "reader")):
+            errors.append(f"{tid}: 入力を限る作業の direct には、shared に理由が要る。検査と読み手の作業には書けない")
+        if "shared" in d and not t.get("restricted"):
+            errors.append(f"{tid}: direct の shared は、入力を限る作業だけに書く")
         if not isinstance(d["name"], str) or not SKILL_NAME.fullmatch(d["name"]) or d["name"] in names:
             errors.append(f"{tid}: direct の name が小文字とハイフンの形でない。またはほかのスキルと重なっている")
         else:

@@ -1096,7 +1096,7 @@ def test_role_model(t):
 def test_direct_skill(t):
     """作業1件の小さなスキル(工程表の direct)。起動の行、分けた作業票、もとの文面の変化を止めること。"""
     code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--target", "deck")
-    t.expect(code == 0 and out.startswith("/deck-storyline-chapter deck ch2\n"),
+    t.expect(code == 0 and out.startswith("/deck-storyline-chapter deck ch2\n") and "`make-storyline-chapter-brief`" in out,
              "work_order.py は、direct のある作業で、小さなスキルの起動の行を出す", (out + err)[:300])
     code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--session")
     t.expect(code == 0 and out.startswith("/deck-design-4\n"), "--session では、子セッションへの作業票を出す", (out + err)[:300])
@@ -1138,6 +1138,13 @@ def test_direct_skill(t):
     agent.write_text(agent.read_text(encoding="utf-8") + "手で足した行\n", encoding="utf-8")
     code, out, err = tool("build_skills.py", "--check", "--root", root)
     t.expect(code == 1 and ".claude/agents/deck-author.md" in out, "専用のエージェントを手で直すと、--check が止める", (out + err)[:300])
+    plan = root / "docs" / "tasks.yaml"
+    kept = plan.read_text(encoding="utf-8")
+    lines = [x for x in kept.split("\n") if not x.startswith("    shared: ")]
+    plan.write_text("\n".join(lines), encoding="utf-8")
+    code, out, err = tool("build_skills.py", "--check", "--root", root)
+    t.expect(code != 0 and "shared に理由" in out + err, "入力を限る作業の小さなスキルは、理由がなければ止める", (out + err)[:300])
+    plan.write_text(kept, encoding="utf-8")
     doc = root / "docs" / "stages" / "04-storyline.md"
     doc.write_text(doc.read_text(encoding="utf-8").replace("2つの主張をつながない。題は、", "2つの主張をつながない。題は必ず、", 1), encoding="utf-8")
     code, out, err = tool("build_skills.py", "--root", root)

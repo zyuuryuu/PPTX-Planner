@@ -35,6 +35,16 @@
 
 章または節ごとに執筆のセッションを起こし、章の作業票を渡す。型の見本にしたスライドの仕様を、該当する章のファイルに入れる。進め方は、[体制とセッション](../../../../docs/organization.md)の「PM」と「章の作業票」に定める。資料を写しで渡したときは、結果を取り込む前に、[体制とセッション](../../../../docs/organization.md)の「執筆の確かめ」を行う。
 
+### 小さなスキルで書く(`docs/stages/07-slide-spec.md`)
+
+章ごとに、作業1件だけの小さなスキル `deck-slides-chapter` を起動して書く。担当は、起こす者(製造の時期はPM)である。起動できない環境では、子セッションを起こす。
+
+1. 章の作業票を作る(`make-chapter-brief`)。
+2. `tools/work_order.py write-chapter-slides` が出す行で、スキルを起動する。スキルは、下書きを `work/chapter-draft/<章のID>/07-slides/<章のID>.yaml` に書く。
+3. `python3 tools/chapter_check.py <資料のディレクトリ> --chapter <章のID> --overlay <資料のディレクトリ>/work/chapter-draft/<章のID>` を実行する。
+4. 「執筆が直す」があれば、出力を `work/chapter-draft/<章のID>/check.txt` に書き、起動の行の3つ目の引数にその場所を付けて、もう一度起動する。直すのは3回までとする。承認済みの見本から写した中身の不合格は、返さずに、上流に戻す。
+5. 下書きを `07-slides/` に写し、コミットする。残った不合格と「上流に戻す」は、章の指摘として裁定に渡す。
+
 ## 成果物
 
 - `07-slides/`
