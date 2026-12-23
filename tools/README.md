@@ -352,7 +352,7 @@ python3 tools/selftest.py --list                   壊し方の一覧を出す
 
 ## render.py と build.py
 
-`render.py` と `build.py` は、設計と検査のための仮の描画である。描画の実装の方式は、まだ決めていない([ビルドと描画の実装](../docs/rendering.md))。
+`render.py` と `build.py` は、設計と検査のための仮の描画である。最終の出力の PPTX は、[render_pptx.py](#render_pptxpy) が作る。
 
 ```
 python3 tools/render.py <資料のディレクトリ> [--pdf] [--chapter <章のID>] [--only <ID> ...] [--no-png] [--out <出力先>] [--show-ids]
@@ -387,7 +387,21 @@ python3 tools/render.py --patterns
 
 次は実装していない。
 
-- PPTX の出力(工程9の最終の出力)。描画の実装の方式を決めるときに作る。確認用の資料は PDF と HTML で出し、PPTX は出さない。
 - 表紙と要約のスライド。章と節の現在地の表示。docs に定めがない([未検証の前提と未決定の事項](../docs/open-items.md))。
 - 人の手直しを守る仕組み(出力の要約値の記録と照合。[不合格と修正の手順](../docs/rework.md))。
 - 成果物の検査。描く前に `check.py` を実行する。描画の道具は、描けなかった内容を診断に出すが、成果物の合否は見ない。
+
+## render_pptx.py
+
+スライド仕様から、PowerPoint で編集できる .pptx を作る。試作の段階で、描けない型が残る。設計は [PPTX の出力の設計](../docs/records/pptx-output.md)にある。
+
+```
+python3 tools/render_pptx.py <資料のディレクトリ> [--chapter <章のID> | --only <ID> ...] [--out <出力先.pptx>] [--preview <画像の置き場>]
+python3 tools/render_pptx.py --patterns
+```
+
+- 出力は、`build/deck.pptx`(`--chapter` では `build/deck-<章>.pptx`)と、同じ名前の `.check.json`(診断)である。
+- 書いた後に開き直し、確認用の HTML と同じ文字があるか、枠に収まるか、重ならないか、文字の大きさの下限を守るかを確かめる。
+- 描けない型のスライドには、題、要点、脚注だけを置き、エラーを出す。エラーがあれば、終了コードは1である。
+- `--preview` は、LibreOffice で PDF と PNG にし、描かれない文字と、枠の外に出た文字を報告する。PowerPoint の表示と同じにはならない。LibreOffice は、章だけの出力のページ番号を1から振る。
+- 依存: python-pptx。`--preview` には LibreOffice、`pdftoppm`、`pdftotext`(Poppler)も要る。
