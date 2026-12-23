@@ -61,7 +61,7 @@ def drawn_findings(build, specs):
             if kind not in C.DIAG_KINDS_BUILD | SHOWN_WARNINGS:
                 continue
             up = kind in UPSTREAM_KINDS or s["id"] not in specs or (kind == "unrendered" and d.get("target") == "body.type")
-            out.append(("up" if up else "own", f"{s['id']} [{d.get('target') or kind}] {d.get('message')}(K07-41)"))
+            out.append(("up" if up else "own", f"{s['id']} [{d.get('target') or kind}] {d.get('message')}(描画)"))
     return out
 
 
