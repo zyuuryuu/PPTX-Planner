@@ -160,6 +160,24 @@ promises:
     look_for: {ch4-s2: [書き方に工夫の余地]}
     must_not: [表記に工夫, 表記が混ざ, 表記を一つに, 表記を社内で]
     must_not_in: deck
+  - id: PM-20
+    what: 話の出どころの人を「担当者」と呼び、「依頼者」「勉強会の企画者」と呼ばない
+    said: 「担当者」にそろえてください。「依頼者」「勉強会の企画者」は残さないでください
+    from: requests/A7-upstream.md
+    due: 7
+    fulfilled_by: [ch3-s1, ch3-s2, ch4-s2]
+    look_for: [担当者]
+    must_not: [依頼者, 企画者]
+    must_not_in: deck
+  - id: PM-21
+    what: 社員が社内向けに書く文書を「通知や報告」と呼び、「社内の通知や報告」と呼ばない
+    said: 「社内の通知や報告」と「通知や報告」が混ざらないよう、資料の全体でどちらかにそろえてください
+    from: requests/A7-upstream.md
+    due: 7
+    fulfilled_by: [T-notice-report]
+    look_for: [通知や報告]
+    must_not: [社内の通知や報告]
+    must_not_in: deck
 not_promised:
   - {answer: requests/A0-2.md, reason: 答えるべき問いの選択と、ブリーフの読み取りの確認だけで、資料に入れるものはない}
   - {answer: requests/A1-1.md, reason: 探索の計画の承認と、計画の言い方をそろえる指摘だけで、資料に入れるものはない。出典の控えは PM-03 のとおりでよいという確認である}
