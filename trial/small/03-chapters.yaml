@@ -232,12 +232,16 @@ chapters:
   - id: ch5-2
     title: 位取りと桁の区切り
     point: 四桁以上の数は三桁ごとにコンマで区切り、兆・億・万の単位は漢字で書く
-    qualifiers:
-    - 四桁以上の数
-    - 兆・億・万の単位を使う場合
-    - 単位の漢字と算用数字を合わせて使う場合
-    - 省いてもよい
-    not_copied: []
+    qualifiers: []
+    not_copied:
+    - qualifier: 四桁以上の数
+      reason: 節の要点に同じ文字列がある
+    - qualifier: 兆・億・万の単位を使う場合
+      reason: 節の要点が同じ中身を述べる
+    - qualifier: 単位の漢字と算用数字を合わせて使う場合
+      reason: ch5-s4 の右の欄の補足で、何を省くかとともに示す(A7-versus)
+    - qualifier: 省いてもよい
+      reason: ch5-s4 の右の欄の補足で、何を省くかとともに示す(A7-versus)
     from:
     - Q1.3.1.2
   - id: ch5-3
