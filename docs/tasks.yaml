@@ -197,7 +197,7 @@ skills:
     stages: [7, 8]
     description: スライド資料の読み手の役のセッションが、ビルドした実物を通読する手順。作業票の1行目がこの名前のときに使う。
 
-count: 135
+count: 137
 tasks:
 
 # ---- 工程0
@@ -2100,7 +2100,7 @@ tasks:
     model: opus
     arguments: <資料のディレクトリ> <章のID> [執筆の報告のファイル]
     body: stages/07-slide-spec.md#裁定のスキルの本文
-    basis: e7274d8b8857
+    basis: 18e15be8a3b6
   inputs: ['「章を裁定する作業票」', checks/, runs/, 07-slides/]
   outputs: []
   sections:
@@ -2112,7 +2112,40 @@ tasks:
     - 'rework.md#直す成果物と、無効になる範囲'
     - 'rework.md#字句だけの直し'
   checks: []
-  next: [write-chapter-slides, make-storyline-skeleton-brief, make-proof-skeleton-brief, make-accept-brief]
+  next: [apply-ruling-edits, make-storyline-skeleton-brief, make-proof-skeleton-brief, make-accept-brief]
+
+- id: apply-ruling-edits
+  stage: 7
+  name: 裁定が文を決めた直しを、スライド仕様に当てる
+  notes:
+    - '裁定の直後、上流の直しの前に行う'
+  role: machine
+  skill: null
+  command: 'python3 tools/ruling_edits.py <資料のディレクトリ> --chapter <章のID> --apply'
+  inputs: [07-slides/, 06-samples/]
+  outputs: [07-slides/, 06-samples/]
+  sections:
+    - 'stages/07-slide-spec.md#裁定の直しを機械で当てる'
+  references: []
+  checks: []
+  next: [finish-ruling-edits]
+
+- id: finish-ruling-edits
+  stage: 7
+  name: 上流の直しを写し、執筆に残る直しを出す
+  notes:
+    - '上流の直しをコミットした後に行う'
+    - '執筆に残る直しがない章は、write-chapter-slides を起こさない'
+  role: machine
+  skill: null
+  command: 'python3 tools/ruling_edits.py <資料のディレクトリ> --chapter <章のID> --finish'
+  inputs: [07-slides/, 04-storyline.yaml, 05-proof.yaml, 06-samples/]
+  outputs: [07-slides/]
+  sections:
+    - 'stages/07-slide-spec.md#裁定の直しを機械で当てる'
+  references: []
+  checks: []
+  next: [write-chapter-slides, make-accept-brief]
 
 - id: rule-on-restatements
   stage: 7
