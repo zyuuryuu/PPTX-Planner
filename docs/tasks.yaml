@@ -197,7 +197,7 @@ skills:
     stages: [7, 8]
     description: スライド資料の読み手の役のセッションが、ビルドした実物を通読する手順。作業票の1行目がこの名前のときに使う。
 
-count: 131
+count: 132
 tasks:
 
 # ---- 工程0
@@ -2009,7 +2009,7 @@ tasks:
     - 'terms.md#成果物'
     - 'writing.md#限定の引き継ぎ'
   checks: [K07-05, K07-09, K07-13, K07-14, K07-15, K07-25, K07-26, K07-27, K07-28, K07-29]
-  next: [make-ruling-brief, rule-on-restatements, accept-chapter]
+  next: [make-ruling-brief, rule-on-restatements, make-accept-brief]
 
 - id: make-ruling-brief
   stage: 7
@@ -2050,7 +2050,7 @@ tasks:
     - 'rework.md#直す成果物と、無効になる範囲'
     - 'rework.md#字句だけの直し'
   checks: []
-  next: [write-chapter-slides, make-storyline-skeleton-brief, make-proof-skeleton-brief, accept-chapter]
+  next: [write-chapter-slides, make-storyline-skeleton-brief, make-proof-skeleton-brief, make-accept-brief]
 
 - id: rule-on-restatements
   stage: 7
@@ -2068,7 +2068,7 @@ tasks:
     - 'rework.md#役割'
     - 'writing.md#限定の引き継ぎ'
   checks: [K07-26]
-  next: [make-storyline-skeleton-brief, accept-chapter]
+  next: [make-storyline-skeleton-brief, make-accept-brief]
 
 - id: build-chapter
   stage: 7
@@ -2108,7 +2108,7 @@ tasks:
     - 'rework.md#検査と記録を守る'
     - 'visual-grammar.md#D: 知覚の限界'
   checks: [K07-17, K07-19, K07-20]
-  next: [accept-chapter]
+  next: [make-accept-brief]
 
 - id: tally-chapter-phrases
   stage: 7
@@ -2121,7 +2121,7 @@ tasks:
   sections: []
   references: []
   checks: [K07-39]
-  next: [decide-phrase-fix, accept-chapter]
+  next: [decide-phrase-fix, make-accept-brief]
 
 - id: decide-phrase-fix
   stage: 7
@@ -2158,7 +2158,23 @@ tasks:
   references:
     - 'organization.md#セッションの分離'
   checks: [K07-42]
-  next: [make-ruling-brief, accept-chapter]
+  next: [make-ruling-brief, make-accept-brief]
+
+- id: make-accept-brief
+  stage: 7
+  name: 章の受け入れの作業票を作る
+  notes:
+    - '工程7の間に依頼者の答えを受けていれば、--answers <ファイル> を足し、問いと答えの両方を渡す'
+  role: machine
+  skill: null
+  command: 'python3 tools/accept_packet.py <資料のディレクトリ> --chapter <章のID> --out <資料のディレクトリ>/work/accept/brief.md'
+  inputs: [07-slides/, runs/, 01-sources.yaml, 04-chapter-states.yaml]
+  outputs: ['「章の受け入れの作業票」']
+  sections:
+    - 'stages/07-slide-spec.md#受け入れのスキルで行う'
+  references: []
+  checks: []
+  next: [accept-chapter]
 
 - id: accept-chapter
   stage: 7
@@ -2167,10 +2183,18 @@ tasks:
   skill: deck-pm-7
   notes:
     - '章の受け入れは、承認を記録する命令で状態の記録に書く(rework.md#承認の記録)。命令は tools/status.py record-approval である'
-  inputs: [status.yaml, checks/, runs/, 04-chapter-states.yaml]
+  direct:
+    name: deck-accept-chapters
+    agent: deck-author
+    model: opus
+    arguments: <資料のディレクトリ>
+    body: stages/07-slide-spec.md#受け入れのスキルの本文
+    basis: a8242c3105a3
+  inputs: ['「章の受け入れの作業票」', status.yaml, checks/, runs/, 04-chapter-states.yaml]
   outputs: [status.yaml]
   sections:
     - 'stages/07-slide-spec.md#3. 章を受け入れる'
+    - 'stages/07-slide-spec.md#受け入れのスキルで行う'
     - 'stages/08-integration.md#渡すもの'
     - 'stages/08-integration.md#出口の状態の照合'
   references:

@@ -455,6 +455,7 @@ not_promised:
 | 7 | `tally-chapter-phrases` | 言い回しと文型の出現回数を集計する | 機械 |
 | 7 | `decide-phrase-fix` | 言い回しの反復の直し方を決める | 設計セッション |
 | 7 | `read-chapter-as-reader` | 章を主な読み手として通読する | 読み手の役のセッション |
+| 7 | `make-accept-brief` | 章の受け入れの作業票を作る | 機械 |
 | 7 | `accept-chapter` | 章を受け入れる | PM |
 | 7 | `check-term-application` | 語の登録の申請を機械で確かめる | 機械 |
 | 7 | `review-term-application` | 語の登録の申請を審査する | 設計セッション |

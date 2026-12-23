@@ -977,6 +977,22 @@ def test_ruling_packet(t):
              "裁定の作業票は、起動の行と、作業票を作る作業だけを出す", (out + err)[:300])
 
 
+def test_accept_packet(t):
+    """章の受け入れの作業票が、条件の照合、通読、裁定、スライド、依頼者の答えを含む。"""
+    folder = Path(tempfile.mkdtemp())
+    answer = folder / "A.md"
+    answer.write_text("呼び方をそろえてください。\n", encoding="utf-8")
+    code, out, err = tool("accept_packet.py", MINI, "--chapter", "ch1", "--answers", answer, "--out", folder / "brief.md")
+    text = "".join(p.read_text(encoding="utf-8") for p in sorted(folder.glob("brief-*.md")))
+    heads = ("# ch1", "- 保留のスライド: なし", "## 通読", "裁定の記録がない", "- id: ch1-s1", "出典欄", "呼び方をそろえて")
+    t.expect(code == 0 and text.startswith("# 作業票 1/") and all(h in text for h in heads),
+             "accept_packet.py は、受け入れの判断に要るものを1つの作業票に入れる", str([h for h in heads if h not in text]) + err[-300:])
+    code, out, err = tool("work_order.py", "accept-chapter", "--target", "deck")
+    t.expect(code == 0 and out.startswith("/deck-accept-chapters deck\n") and "(`make-accept-brief`)" in out,
+             "受け入れの起動の行は、章のIDを付けない", (out + err)[:300])
+    shutil.rmtree(folder)
+
+
 def test_chapter_render_diag(t):
     """直した後の機械の確かめ(check-chapter-machine)が、描画上の診断も止める(通しの試行 第6回)。"""
     import yaml as _y
@@ -1291,6 +1307,7 @@ def main(argv=None):
     test_brief(t)
     test_seclude(t)
     test_ruling_packet(t)
+    test_accept_packet(t)
     test_chapter_check(t)
     test_wording(t)
     test_record_items(t)

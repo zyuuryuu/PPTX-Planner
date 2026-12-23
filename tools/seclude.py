@@ -7,7 +7,7 @@
 
 open が行うこと:
 1. 章ごとに、作業の置き場 restricted/<作業のid>-<章>-<合い言葉>/ を作り、views/ に作業票だけを置く。
-   --fix では、前の下書き(work/chapter-draft/<章>/07-slides/)と、その検査の結果(同 check.txt)も置く。
+   --fix では、前の下書き(work/chapter-draft/<章>/07-slides/。資料に移した後なら 07-slides/)と、直しの指摘(work/chapter-draft/<章>/check.txt)も置く。
 2. リポジトリの根の中身を、.git と .claude と、今作った置き場を除いて、全て .git/secluded-<合い言葉>/ に移す。
    Git に入っていないもの(描画の結果など)も移る。消したり書き換えたりはしない。
 3. 起動の行と、元に戻す命令を示す。
@@ -54,7 +54,10 @@ def prepare(deck, chapter, place, fix):
     chapter_brief.write_split(place / "views" / "brief.yaml", chapter_brief.dump(doc))
     if fix:
         draft = Path(deck) / "work" / "chapter-draft" / chapter
-        for source, dest in ((draft / "07-slides" / f"{chapter}.yaml", place / "results" / "07-slides"), (draft / "check.txt", place / "views")):
+        spec = draft / "07-slides" / f"{chapter}.yaml"
+        if not spec.is_file():   # 下書きを資料に移した後の直し(裁定、受け入れの戻し)
+            spec = Path(deck) / "07-slides" / f"{chapter}.yaml"
+        for source, dest in ((spec, place / "results" / "07-slides"), (draft / "check.txt", place / "views")):
             if not source.is_file():
                 raise SystemExit(f"--fix に要る {source} がない")
             shutil.copy(source, dest)

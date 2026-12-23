@@ -61,4 +61,4 @@
 分かれる場合と、順序が決まっていない場合がある。
 
 - `make-storyline-skeleton-brief` ストーリーラインの骨組みの作業票を作る(機械)
-- `accept-chapter` 章を受け入れる(PM、スキル `deck-pm-7`)
+- `make-accept-brief` 章の受け入れの作業票を作る(機械)
