@@ -3,7 +3,7 @@
 
 使い方:
   python3 tools/storyline_brief.py <資料のディレクトリ> --skeleton [--out <ファイル>]
-  python3 tools/storyline_brief.py <資料のディレクトリ> --chapter ch2 --from-skeleton <骨組みのファイル> [--out <ファイル>]
+  python3 tools/storyline_brief.py <資料のディレクトリ> --chapter ch2 --from-skeleton <骨組みのファイル> [--out <ファイル> [--split]]
   python3 tools/storyline_brief.py <資料のディレクトリ> --join      章の成果物をつなぐ
 
 置き場は <資料のディレクトリ>/work/storyline/ である(骨組み skeleton.yaml、章の成果物 <章のID>.yaml)。
@@ -32,6 +32,10 @@
   states       その章の前提と到達点(骨組みの呼び出しが 04-chapter-states.yaml に書いたもの)
   brief / deck_type / limits   --skeleton と同じ
 
+--split      --out のファイルを、項目の切れ目で 2万字までに分け、brief-ch2-1.yaml、brief-ch2-2.yaml のように番号を付けて書く。
+             どのファイルも、1行目に「何番目/いくつ」を書く。前に作った、番号の付いた作業票は消す。
+             ファイルを読む道具が1回で読める量(約2.5万トークン)を超えないようにするためである。
+
 --join(章の成果物をつなぐ。決まりは docs/stages/04-storyline.md の「12. 章の成果物をつなぐ」)
   章構成の章の順に(付録など章構成にない章は、骨組みの順で後ろに)、work/storyline/<章のID>.yaml の slides をつなぎ、04-storyline.yaml に書く。
   章の成果物のスライドの id と順が、骨組みのその章のスライドと違えば、何も書かずに止める。
@@ -48,7 +52,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import check as C  # noqa: E402
-from chapter_brief import load, DROP_FACT, PROMISE_KEYS  # noqa: E402
+from chapter_brief import load, write_split, DROP_FACT, PROMISE_KEYS  # noqa: E402
 
 DECK_TYPE_KEYS = ("id", "name", "annotation", "required_slides", "goals", "slide_roles", "forms", "limits")
 
@@ -255,15 +259,21 @@ def main():
     g.add_argument("--join", action="store_true", help="章の成果物をつなぐ")
     ap.add_argument("--from-skeleton", help="--chapter で使う骨組みのファイル")
     ap.add_argument("--out")
+    ap.add_argument("--split", action="store_true", help="--out のファイルを、1回で読める大きさに分けて書く")
     a = ap.parse_args()
     if a.chapter and not a.from_skeleton:
         ap.error("--chapter には --from-skeleton が要る")
+    if a.split and not a.out:
+        ap.error("--split には --out が要る")
     if a.join:
         join(a.deck)
         return
     doc = build_skeleton(a.deck) if a.skeleton else build_chapter(a.deck, a.chapter, a.from_skeleton)
     text = "# 工程4の作業票(tools/storyline_brief.py が作った。直さない)\n" + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=1000)
-    if a.out:
+    if a.split:
+        for path in write_split(Path(a.out), text):
+            print(f"{path} に書いた")
+    elif a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(text, encoding="utf-8")
         print(f"{a.out} に書いた({len(text):,}字)")

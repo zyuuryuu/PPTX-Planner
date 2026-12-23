@@ -15,22 +15,27 @@
   6. 描画の道具(tools/render.py、tools/build.py)が見本を診断なしで描き、描画の結果を読む検査が、壊した版で不合格になる。
   7. 章のブランチの検査(K07-10)が、一時のGitのリポジトリに作った章のブランチで、合格と不合格になる。
      約束の期限と取り下げの検査(KX-30)が、一時のGitのリポジトリに残した約束の一覧の版で、合格と不合格になる。
-  8. 語彙表のない資料で、工程1の検査が書式の誤りを出さない。作業票の道具の --input が、決まりの通りに写し、拒む。
+  8. 執筆の確かめ(chapter_check.py)、字句の置き換え(wording.py)、記録の書き方の揺れの読み方が、決まりの通りに動く。
+  9. 語彙表のない資料で、工程1の検査が書式の誤りを出さない。作業票の道具の --input が、決まりの通りに写し、拒む。
 終了コード: 確かめに落ちたものがあれば1。
 描画の確かめには、Node.js と Playwright の Chromium が要る(tools/patterns-data.md)。見本の検査は、一時の置き場に描いた結果で行う。
 """
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
 
 import check as C
+import status as S
+import wording as W
 
 HERE = Path(__file__).resolve().parent
 MINI = HERE / "fixtures" / "mini"
@@ -129,18 +134,24 @@ def test_fixture(t):
 
 
 def test_cases(t, breaks):
-    for case in breaks["cases"]:
-        cid = case["check"]
+    def broken(case):
         deck = broken_copy(case["edits"])
-        args = ["--id", cid] + (["--stage", case["stage"]] if "stage" in case else [])
-        code, out = check(deck, *args)
+        try:
+            return check(deck, "--id", case["check"], *(["--stage", case["stage"]] if "stage" in case else []))
+        finally:
+            shutil.rmtree(deck.parent)
+
+    # 壊した版は互いに関わらないため、並べて検査する。結果は、壊し方の一覧の順に確かめる
+    with ThreadPoolExecutor(max_workers=os.cpu_count() or 1) as pool:
+        results = list(pool.map(broken, breaks["cases"]))
+    for case, (code, out) in zip(breaks["cases"], results):
+        cid = case["check"]
         rows = [r for r in out["results"] if r["check"] == cid and r["verdict"] == "fail"
                 and ("item" not in case or r["item"] == case["item"])]
         want = "warning" if C.is_warning(cid) else "fail"
         ok = bool(rows) and all(r["level"] == want for r in rows) and (want == "warning" or code == 1)
         t.expect(ok, f"{cid} が壊した版で{'警告' if want == 'warning' else '不合格'}になる({case['how']})",
                  f"終了コード {code}、行 {[(r['item'], r['level']) for r in out['results'] if r['check'] == cid][:5]}")
-        shutil.rmtree(deck.parent)
 
 
 def test_format(t, breaks):
@@ -779,6 +790,11 @@ def test_false_alarms(t):
         ("KX-16", "記号そのもの(「,」「.」)を挙げて説明する",
          [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である",
            "new": "text: 前の年度の応答率は{F002}である。区切りに「,」や「.」は使わない"}]),
+        ("KX-33", "言い方の求めに、機械で探せない理由を書く",
+         [{"file": "promises.yaml", "old": "said: F013 は第2章で示す", "new": "said: 言い方をそろえる\n    must_not_none: 語が決まらない"}]),
+        ("K07-45", "引用の中の「以下「〇〇」という。」を、この資料の略語の定義とみなさない",
+         [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である\n",
+           "new": "text: 窓口の番号(以下「甲番号」という。)\n  verbatim:\n    - {path: text, kind: example}\n"}]),
         ("K07-11", "章の番号(「第3章」)を書く",
          [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である",
            "new": "text: 前の年度の応答率は{F002}である。理由は第3章で扱う"}]),
@@ -899,11 +915,82 @@ def test_brief(t):
     shutil.rmtree(deck.parent)
 
 
+def test_seclude(t):
+    """入力を限る作業の間だけ元のファイルを外す道具(tools/seclude.py): 外し、戻し、結果だけを取り込む。"""
+    repo = Path(tempfile.mkdtemp())
+    for name in (".git", ".claude", "restricted/old"):
+        (repo / name).mkdir(parents=True)
+    (repo / "restricted" / "old" / "a.txt").write_text("前の作業\n", encoding="utf-8")
+    shutil.copytree(HERE, repo / "tools", ignore=shutil.ignore_patterns("__pycache__", "node_modules"))
+    shutil.copytree(MINI, repo / "deck")
+    before = {str(p.relative_to(repo)): p.read_bytes() for p in repo.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
+
+    def run(*args):
+        r = subprocess.run([sys.executable, *map(str, args)], capture_output=True, text=True, cwd=repo)
+        return r.returncode, r.stdout, r.stderr
+
+    code, out, err = run("tools/seclude.py", "open", "deck", "--chapter", "ch1")
+    outside = [p for p in repo.rglob("*") if p.is_file() and ".git" not in p.parts and not p.match("restricted/*/views/brief-*.yaml")]
+    line = next((x for x in out.split("\n") if x.startswith("/deck-slides-chapter ")), "")
+    close = next((x for x in out.split("\n") if x.startswith("python3 ")), "").split()[1:]
+    t.expect(code == 0 and not outside and line and close, "seclude.py open は、作業の場所に作業票だけを残し、起動の行と戻す命令を出す", f"{outside[:5]} {(out + err)[-300:]}")
+    if not (line and close):
+        return
+    place = repo / line.split()[1]
+    (place / "results" / "07-slides" / "ch1.yaml").write_text("- id: ch1-s1\n", encoding="utf-8")
+    (place / "results" / "07-slides" / "ch2.yaml").write_text("- id: ch2-s1\n", encoding="utf-8")
+    code, out, err = run(*close)
+    draft = "deck/work/chapter-draft/ch1/07-slides/ch1.yaml"
+    after = {str(p.relative_to(repo)): p.read_bytes() for p in repo.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
+    t.expect(code == 0 and after.pop(draft, b"") == b"- id: ch1-s1\n" and after == before and "取り込まなかった: results/07-slides/ch2.yaml" in out,
+             "seclude.py close は、元の中身を全て戻し、その章の結果だけを取り込む", (out + err)[-300:])
+    (repo / "deck/work/chapter-draft/ch1/check.txt").write_text("直す\n", encoding="utf-8")
+    code, out, err = run("tools/seclude.py", "open", "deck", "--chapter", "ch1", "--fix")
+    t.expect(code == 0 and "/views/check.txt" in out and len(list(repo.glob("restricted/*/results/07-slides/ch1.yaml"))) == 1,
+             "seclude.py open --fix は、前の下書きと検査の結果を渡す", (out + err)[-300:])
+    (repo / "deck").mkdir()
+    close = next((x for x in out.split("\n") if x.startswith("python3 ")), "").split()[1:]
+    code, out, err = run(*close)
+    t.expect(code != 0 and "同じ名前がある: deck" in err, "seclude.py close は、戻す先に同じ名前があれば、上書きせずに止める", (out + err)[-300:])
+    shutil.rmtree(repo)
+
+
 def test_ruling_packet(t):
     """裁定の抜粋が、指摘と、指摘の指すスライド、その出典の事実を含む。"""
     code, out, err = tool("ruling_packet.py", MINI, "runs")
+    t.expect("## 執筆への直しにできないもの" in out and "K07-02" in out and out.count("- 強調が要る") == 0,
+             "ruling_packet.py は、執筆への直しにできない項目を示し、図でない型には、強調が要ると書かない", out[-300:])
     t.expect(code == 0 and "指摘 1件" in out and "### ch1-s1" in out and "- F002:" in out and "応答率" in out,
              "ruling_packet.py は、実行の記録の指摘と、指すスライドと出典の事実を抜き出す", (out + err)[-300:])
+    folder = Path(tempfile.mkdtemp())
+    code, out, err = tool("ruling_packet.py", MINI, "runs", "--chapter", "ch1", "--out", folder / "brief-ch1.md", "--split")
+    text = "".join(p.read_text(encoding="utf-8") for p in sorted(folder.glob("brief-ch1-*.md")))
+    heads = ("## 指摘 1件", "## 描画と機械の検査", "## 章と節の題、要点、限定", "## スライド仕様", "## スライドの問いと立証の設計", "## 事実", "## 関わる設計の判断")
+    t.expect(code == 0 and text.startswith("# 作業票 1/") and all(h in text for h in heads) and "- id: ch1-s1" in text
+             and "id: F002" in text and "stance" not in text,
+             "ruling_packet.py --chapter は、章を裁定する作業票に、指摘、機械の検査、仕様、事実、判断を入れる", (text + err)[-300:])
+    code, out, err = tool("ruling_packet.py", MINI, "runs", "--split")
+    t.expect(code == 2 and "--chapter" in err, "ruling_packet.py --split は、章と書く先がなければ止まる", err[-200:])
+    shutil.rmtree(folder)
+    code, out, err = tool("work_order.py", "rule-on-chapter-defects", "--chapter", "ch1", "--target", "deck")
+    t.expect(code == 0 and out.startswith("/deck-ruling-chapter deck ch1") and "(`make-ruling-brief`)" in out,
+             "裁定の作業票は、起動の行と、作業票を作る作業だけを出す", (out + err)[:300])
+
+
+def test_accept_packet(t):
+    """章の受け入れの作業票が、条件の照合、通読、裁定、スライド、依頼者の答えを含む。"""
+    folder = Path(tempfile.mkdtemp())
+    answer = folder / "A.md"
+    answer.write_text("呼び方をそろえてください。\n", encoding="utf-8")
+    code, out, err = tool("accept_packet.py", MINI, "--chapter", "ch1", "--answers", answer, "--out", folder / "brief.md")
+    text = "".join(p.read_text(encoding="utf-8") for p in sorted(folder.glob("brief-*.md")))
+    heads = ("# ch1", "- 保留のスライド: なし", "## 通読", "裁定の記録がない", "- id: ch1-s1", "出典欄", "呼び方をそろえて")
+    t.expect(code == 0 and text.startswith("# 作業票 1/") and all(h in text for h in heads),
+             "accept_packet.py は、受け入れの判断に要るものを1つの作業票に入れる", str([h for h in heads if h not in text]) + err[-300:])
+    code, out, err = tool("work_order.py", "accept-chapter", "--target", "deck")
+    t.expect(code == 0 and out.startswith("/deck-accept-chapters deck\n") and "(`make-accept-brief`)" in out,
+             "受け入れの起動の行は、章のIDを付けない", (out + err)[:300])
+    shutil.rmtree(folder)
 
 
 def test_chapter_render_diag(t):
@@ -913,6 +1000,74 @@ def test_chapter_render_diag(t):
     task = next(x for x in tasks if x["id"] == "check-chapter-machine")
     t.expect({"K07-40", "K07-41"} <= set(task["checks"]) and task["command"].startswith("python3 tools/render.py"),
              "check-chapter-machine は、先に章を描き、描画上の診断の検査(K07-40、K07-41)を含む", task["command"])
+
+
+def test_chapter_check(t):
+    """執筆の確かめ(docs/organization.md): 章を描いて検査し、直す人ごとに分ける。資料には書かない。"""
+    code, out, err = tool("chapter_check.py", MINI, "--chapter", "ch1")
+    t.expect(code == 0 and "執筆が直す不合格はない" in out and "上流に戻す" not in out and not (MINI / "build").exists(),
+             "chapter_check.py は、合格の章に指摘を出さず、資料のディレクトリに書かない", (out + err)[-300:])
+    long_text = "前の年度の応答率は{F002}である。" + "社員がかけ直すため、着信はさらに増える。" * 40
+    deck = broken_copy([{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": f"text: {long_text}"}])
+    before = sorted(str(p) for p in deck.rglob("*"))
+    code, out, err = tool("chapter_check.py", deck, "--chapter", "ch1")
+    own = out.split("## 上流に戻す")[0]
+    t.expect(code == 1 and "## 執筆が直す" in own and re.search(r"ch1-s1 \[[^\]]*\] .*(収まらない|はみ出す|越える)", own)
+             and sorted(str(p) for p in deck.rglob("*")) == before,
+             "chapter_check.py は、はみ出しを執筆が直すものに出し、終了コードを1にする", (out + err)[-400:])
+    shutil.rmtree(deck.parent)
+    title = "年度ごとの応答率と着信の件数と、かけ直しの件数の移り変わりを並べて比べた結果の全体"
+    deck = broken_copy([{"file": f, "old": "title: 年度ごとの応答率\n", "new": f"title: {title}\n"} for f in ("04-storyline.yaml", "07-slides/ch1.yaml")])
+    code, out, err = tool("chapter_check.py", deck, "--chapter", "ch1")
+    up = out.partition("## 上流に戻す")[2]
+    t.expect("ch1-s1 [title]" in up and "ch1-s1 [title]" not in out.partition("## 上流に戻す")[0],
+             "chapter_check.py は、題のあふれを、上流に戻すものに分ける", (out + err)[-400:])
+    shutil.rmtree(deck.parent)
+
+
+def test_wording(t):
+    """言い方の求めを、出典の写しを残して、全ての成果物に当てる。残した直しも、字句の直しとして届け出られる。"""
+    pairs = [{"old": "着信", "new": "入電"}]
+    text = ("- id: F1\n  statement: 着信が増えた\n  quote: >-\n    着信が\n    増えた\n  qualifiers: [着信の数]\n"
+            "- id: F2\n  banned:\n  - 着信\n  statement: 着信\n")
+    new, done, left = W.apply("01-sources.yaml", text, pairs)
+    t.expect([n for n, _ in done] == [2, 6, 10] and [n for n, _ in left] == [4, 9] and "    着信が" in new,
+             "wording.py は、出典の写しと禁じる語を、続きの行まで残す", f"{done} {left}")
+    spec = "- id: ch1-s1\n  text: 着信が増えた\n  notes: 着信\n  verbatim:\n  - {path: text, kind: quote, fact: F1}\n"
+    new, done, left = W.apply("07-slides/ch1.yaml", spec, pairs)
+    t.expect([n for n, _ in done] == [3] and [n for n, _ in left] == [2], "wording.py は、スライドの引用と例文を残す", f"{done} {left}")
+    deck = broken_copy([])
+    first = {p: p.read_text(encoding="utf-8") for p in deck.rglob("*.yaml")}
+    code, out, _ = tool("wording.py", deck, "--replace", "着信=入電")
+    t.expect(code == 0 and "record-wording" in out and all(p.read_text(encoding="utf-8") == x for p, x in first.items()),
+             "wording.py は、--apply がなければ書かない", out[-200:])
+    code, _, _ = tool("wording.py", deck, "--replace", "着信=入電", "--apply")
+    slides = "".join(p.read_text(encoding="utf-8") for p in sorted((deck / "07-slides").glob("*.yaml")))
+    t.expect(code == 0 and "入電" in slides and "着信" not in slides, "wording.py は、全ての章に当てる", slides[:200])
+    shutil.rmtree(deck.parent)
+
+
+def test_record_items(t):
+    """検査の記録の書き方の揺れ: 章のIDの対象、スライドのIDに書き足した item、語のID、引用符のない版。"""
+    t.expect(C.target_files(["ch1", "appendix", "02-claims.yaml"]) == ["07-slides/ch1.yaml", "07-slides/appendix.yaml", "02-claims.yaml"],
+             "対象が章のIDなら、その章のスライド仕様とみなす")
+    doc = [{"id": "ch1-s1", "text": "甲", "notes": "乙"}, {"id": "ch1-s10", "text": "丙"}]
+    got = {i: S.item_parts(doc, i) for i in ("ch1-s1#主体", "ch1-s1.text", "ch1-s1 notes", "ch1-s1 語、別の語", "ch1-s2#主体")}
+    t.expect(got["ch1-s1#主体"] == [[doc[0]]] and got["ch1-s1.text"] == [[{"text": "甲"}]] and got["ch1-s1 notes"] == [[{"notes": "乙"}]]
+             and got["ch1-s1 語、別の語"] == [[doc[0]]] and got["ch1-s2#主体"] is None,
+             "スライドのIDに書き足した item は、その項目かスライドの全体を指す", str(got))
+    trees = {C.TERMS: {"terms": [{"id": "T-a", "defined_in": "ch1-s1"}]}, "07-slides/ch1.yaml": doc}
+    t.expect(S.located_in(None, "07-slides/ch1.yaml", "T-a", trees.get) == [[trees[C.TERMS]["terms"][0]], [doc[0]]],
+             "語のIDの item は、語の項目と、その語を説明するスライドを指す")
+    path = Path(tempfile.mkdtemp(prefix="selftest-")) / "r.yaml"
+    seen = []
+    for commit in ("3778935", "0123456", "12e4567", "'3778935'", "null"):
+        path.write_text(f"task: x\ncommit: {commit}\n", encoding="utf-8")
+        seen.append(S.read_record(path)["commit"])
+    shutil.rmtree(path.parent)
+    t.expect(seen == ["3778935", "0123456", "12e4567", "3778935", None], "引用符のない版を、文字列で読む", str(seen))
+    t.expect(not S.concerns("KX-24", "07-slides/ch1.yaml") and S.concerns("KX-24", C.PROMISES) and not S.concerns("K07-41", C.STYLE),
+             "約束の検査は約束の一覧に、描画の検査はスライド仕様に関わるものとする")
 
 
 def test_chapter_brief(t):
@@ -1007,6 +1162,64 @@ def test_role_model(t):
     t.expect(code == 0 and "モデル: `claude-sonnet-5-5`" in out, "work_order.py は、工程表の roles の model を作業票に出す", (out + err)[:300])
 
 
+def test_direct_skill(t):
+    """作業1件の小さなスキル(工程表の direct)。起動の行、分けた作業票、もとの文面の変化を止めること。"""
+    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--target", "deck")
+    t.expect(code == 0 and out.startswith("/deck-storyline-chapter deck ch2\n") and "`make-storyline-chapter-brief`" in out,
+             "work_order.py は、direct のある作業で、小さなスキルの起動の行を出す", (out + err)[:300])
+    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--session")
+    t.expect(code == 0 and out.startswith("/deck-design-4\n"), "--session では、子セッションへの作業票を出す", (out + err)[:300])
+
+    sys.path.insert(0, str(HERE))
+    import chapter_brief
+    text = "".join(f"- id: F{n}\n  statement: {'あ' * 90}\n" for n in range(400))
+    out_dir = Path(tempfile.mkdtemp(prefix="selftest-split-"))
+    (out_dir / "brief-ch1-9.yaml").write_text("古い作業票", encoding="utf-8")
+    made = chapter_brief.write_split(out_dir / "brief-ch1.yaml", text)
+    bodies = [p.read_text(encoding="utf-8").split("\n", 1) for p in made]
+    t.expect(len(made) > 1 and "".join(b for _, b in bodies) == text and all(len(b) <= chapter_brief.PART_CHARS for _, b in bodies)
+             and [h for h, _ in bodies] == [f"# 作業票 {n}/{len(made)}" for n in range(1, len(made) + 1)]
+             and len(list(out_dir.iterdir())) == len(made),
+             "storyline_brief.py --split は、欠けも重なりもなく項目の切れ目で分け、古い番号のファイルを残さない", str([len(b) for _, b in bodies]))
+    for name in ("proof_brief.py", "chapter_brief.py"):
+        code, out, err = tool(name, MINI, "--chapter", "ch1", "--split")
+        t.expect(code == 2 and "--out" in err, f"{name} --split は、--out がなければ止める", (out + err)[-200:])
+    out = out_dir / "chapter" / "ch1.yaml"
+    code, text_out, err = tool("chapter_brief.py", MINI, "--chapter", "ch1", "--out", out, "--split")
+    parts = sorted(out.parent.glob("ch1-*.yaml"))
+    joined = yaml.safe_load("".join(p.read_text(encoding="utf-8") for p in parts)) if parts else {}
+    whole = yaml.safe_load(out.read_text(encoding="utf-8")) if out.is_file() else None
+    t.expect(code == 0 and "sample_specs" in joined and {k: v for k, v in joined.items() if k != "sample_specs"} == whole,
+             "chapter_brief.py --split は、元の作業票と同じ中身に、見本の中身を足して分ける", (text_out + err)[-300:])
+    try:
+        chapter_brief.split("- id: F1\n  statement: " + "あ" * chapter_brief.PART_CHARS)
+        stopped = False
+    except SystemExit:
+        stopped = True
+    t.expect(stopped, "1回で読めない長さの項目は、黙って切らずに止める")
+
+    root = Path(tempfile.mkdtemp(prefix="selftest-direct-"))
+    shutil.copytree(HERE.parent / "docs", root / "docs")
+    shutil.copytree(HERE.parent / ".claude", root / ".claude")
+    code, out, err = tool("build_skills.py", "--check", "--root", root)
+    t.expect(code == 0, "build_skills.py --check は、小さなスキルと専用のエージェントも正本と比べる", (out + err)[:300])
+    agent = root / ".claude" / "agents" / "deck-author.md"
+    agent.write_text(agent.read_text(encoding="utf-8") + "手で足した行\n", encoding="utf-8")
+    code, out, err = tool("build_skills.py", "--check", "--root", root)
+    t.expect(code == 1 and ".claude/agents/deck-author.md" in out, "専用のエージェントを手で直すと、--check が止める", (out + err)[:300])
+    plan = root / "docs" / "tasks.yaml"
+    kept = plan.read_text(encoding="utf-8")
+    lines = [x for x in kept.split("\n") if not x.startswith("    secluded: ")]
+    plan.write_text("\n".join(lines), encoding="utf-8")
+    code, out, err = tool("build_skills.py", "--check", "--root", root)
+    t.expect(code != 0 and "secluded: true を書く" in out + err, "入力を限る作業の小さなスキルは、元のファイルを外す指定がなければ止める", (out + err)[:300])
+    plan.write_text(kept, encoding="utf-8")
+    doc = root / "docs" / "stages" / "04-storyline.md"
+    doc.write_text(doc.read_text(encoding="utf-8").replace("2つの主張をつながない。題は、", "2つの主張をつながない。題は必ず、", 1), encoding="utf-8")
+    code, out, err = tool("build_skills.py", "--root", root)
+    t.expect(code == 1 and "basis を" in out, "要点のもとの手順が変わると、見直すまで小さなスキルを作らない", (out + err)[:300])
+
+
 def test_work_order(t):
     """work_order.py --input が、ファイル名の決まらない入力を写しの置き場に複製する(docs/organization.md の「限った入力の写し」)。"""
     base = Path(tempfile.mkdtemp(prefix="selftest-wo-"))
@@ -1092,12 +1305,18 @@ def main(argv=None):
     test_empty_terms(t)
     test_k05_16(t)
     test_brief(t)
+    test_seclude(t)
     test_ruling_packet(t)
+    test_accept_packet(t)
+    test_chapter_check(t)
+    test_wording(t)
+    test_record_items(t)
     test_chapter_brief(t)
     test_storyline_brief(t)
     test_proof_brief(t)
     test_role_model(t)
     test_chapter_render_diag(t)
+    test_direct_skill(t)
     test_work_order(t)
     if "tmp" in _BUILD:
         shutil.rmtree(_BUILD["tmp"])

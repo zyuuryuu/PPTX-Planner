@@ -18,6 +18,7 @@
 """
 import argparse
 import datetime
+import functools
 import subprocess
 import sys
 from pathlib import Path
@@ -25,6 +26,7 @@ from pathlib import Path
 import yaml
 
 import check as C
+import wording as W
 
 HEADER = "# 状態の記録。機械の命令(tools/status.py、tools/check.py --write)だけが書く。直接は直さない。\n"
 
@@ -44,7 +46,7 @@ def load_status(root):
     path = Path(root) / C.STATUS
     doc = {}
     if path.is_file():
-        doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        doc = C.load_yaml(path.read_text(encoding="utf-8")) or {}
         if not isinstance(doc, dict):
             raise SystemExit(f"{path} が読めない。最上位が項目の集まりでない")
     doc.setdefault("artifacts", {})
@@ -80,7 +82,13 @@ def unchanged_between(root, a, b, name):
         return True
     if a is None or b is None:
         return False
-    out = git(root, "diff", "--quiet", str(a), str(b), "--", name)
+    return _same_in_git(str(Path(root).resolve()), str(a), str(b), name)
+
+
+@functools.lru_cache(maxsize=None)
+def _same_in_git(root, a, b, name):
+    """コミットした2つの版の比較。版の中身は変わらないため、1回の命令の中で同じ問い合わせを繰り返さない。"""
+    out = git(root, "diff", "--quiet", a, b, "--", name)
     return out is not None and out.returncode == 0
 
 
@@ -94,6 +102,19 @@ def unchanged_since(root, commit, name):
     return out.returncode == 0
 
 
+COMMIT_RE = C.re.compile(r"^commit:[ \t]*['\"]?([0-9a-fA-F]{7,40})['\"]?[ \t]*(?:#.*)?$", C.re.M)
+
+
+def read_record(path):
+    """検査の記録を読む。引用符のない版(commit)は、数字だけだと YAML が数として読むため、文面から文字列で取り直す。"""
+    text = Path(path).read_text(encoding="utf-8")
+    doc = C.load_yaml(text)
+    m = COMMIT_RE.search(text)
+    if isinstance(doc, dict) and m:
+        doc["commit"] = m.group(1)
+    return doc
+
+
 def all_rounds(root):
     """作業と対象ごとの、全ての回の検査の記録。{(作業, 対象): [(回, ファイル名, 中身), ...]}。回の昇順。"""
     groups = {}
@@ -102,7 +123,7 @@ def all_rounds(root):
         m = C.re.fullmatch(r"(.+?)--(.+?)--(\d+)\.yaml", path.name)
         if not m:
             continue
-        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        doc = read_record(path)
         if isinstance(doc, dict):
             groups.setdefault((m.group(1), m.group(2)), []).append((int(m.group(3)), f"checks/{path.name}", doc))
     return {k: sorted(v, key=lambda r: r[0]) for k, v in groups.items()}
@@ -182,19 +203,53 @@ def apply_wording(text, replace):
 
 def read_artifact(root, commit, target):
     """成果物の版の中身。ブリーフ(Markdown)は見出しごとの項目にする。得られなければ None。"""
+    key = (str(root), str(commit), target)
+    if key in _ARTIFACTS:
+        return _ARTIFACTS[key]
     text = old_text(root, None, commit, target)
     if target.endswith(".md"):
-        return brief_items_of(text) if text is not None else None
-    return parse(text)
+        doc = brief_items_of(text) if text is not None else None
+    else:
+        doc = parse(text)
+    if C.re.fullmatch(r"[0-9a-f]{7,40}", str(commit)):     # コミットIDの中身は変わらない。ブランチの名前は覚えない
+        _ARTIFACTS[key] = doc
+    return doc
+
+
+_ARTIFACTS = {}     # read_artifact の結果。検査の行ごとに同じ版を読み直さないため。中身を書き換えない
+
+
+SLIDE_ITEM_RE = C.re.compile(r"^((?:ch\d+|ap)-s\d+)(?![\w-])[#./ ]*(\w*)")
 
 
 def item_parts(doc, item):
-    """item が指す部分の並び。「A と B」の組はそれぞれ。どれかが見つからなければ None。"""
+    """item が指す部分の並び。「A と B」の組はそれぞれ。どれかが見つからなければ None。
+    「ch1-s2#主体」「ch5-s2.text」「ch4-s1 notes」のように、スライドのIDの後に書き足した item は、
+    書き足しがスライドの項目の名前ならその項目、ほかはスライドの全体を指すとみなす。"""
     if doc is None:
         return None
     parts = [p.strip() for p in C.re.split(r" と |、|,", item) if p.strip()]
     found = [find_item(doc, p) for p in parts]
-    return None if not found or any(f is None for f in found) else found
+    if found and all(f is not None for f in found):
+        return found
+    m = SLIDE_ITEM_RE.match(item)
+    hits = find_item(doc, m.group(1)) if m else None
+    if not hits:
+        return None
+    field = m.group(2)
+    return [[{field: h[field]} if isinstance(h, dict) and field in h else h for h in hits]]
+
+
+def located_in(root, target, item, tree):
+    """item が指す部分。成果物になく、語彙表の語のIDなら、語の項目と、この成果物でその語を説明するスライド(defined_in)。
+    章の検査(K07-29)の指摘は、語のIDで書く。tree は、成果物の名前から、その版の中身を返す関数。"""
+    found = item_parts(tree(target), item)
+    if found is not None or not item.startswith("T-") or target == C.TERMS:
+        return found
+    term = find_item(tree(C.TERMS), item)
+    if term is None or not isinstance(term[0], dict):
+        return None
+    return [term, find_item(tree(target), str(term[0].get("defined_in")))]
 
 
 def item_in(root, target, commit, item):
@@ -212,19 +267,14 @@ def carried_rows(root, target, groups, newest, wording=(), fixed=()):
     戻り値は (当てはまる行, {記録: 引き継いだ行の数}, [(記録, 引き継げない行)], {記録: 捨てた前の回の行の数}, 使った届け出)。"""
     rows, carried, stale, dropped, trees, used = [], {}, [], {}, {}, []
 
-    def tree(commit):
-        if commit not in trees:
-            trees[commit] = parse(old_text(root, None, commit, target))
-        return trees[commit]
+    def tree(commit, name=target):
+        if (commit, name) not in trees:
+            trees[commit, name] = parse(old_text(root, None, commit, name))
+        return trees[commit, name]
 
     def located(commit, item):
         """item が指す部分。「ch1-s1 と ch2-s1」のように組を指す item は、それぞれの部分の並び。"""
-        doc = tree(commit)
-        if doc is None:
-            return None
-        parts = [p.strip() for p in C.re.split(r" と |、|,", item) if p.strip()]
-        found = [find_item(doc, p) for p in parts]
-        return None if not found or any(f is None for f in found) else found
+        return located_in(root, target, item, lambda name: tree(commit, name))
 
     def elsewhere(doc, item, commit):
         """複数の成果物を対象にする記録で、item がこの成果物になく、ほかの対象の成果物にある。"""
@@ -310,7 +360,8 @@ def ledger_checks_for(name):
 
 
 OTHER = {"状態の記録": C.STATUS, "実行の記録": "runs/", "全ての成果物": "*", "Issue": "*", "スライド仕様": C.SLIDES,
-         "型の見本": C.SAMPLES, "ビルドした実物": "build/", "要約": "*", "要約、章のまとめ、節のまとめ": "*"}
+         "型の見本": C.SAMPLES, "ビルドした実物": "build/", "要約": "*", "約束の一覧": C.PROMISES,
+         "章のブランチ": C.SLIDES, "描いた結果の画像": C.SLIDES, "描画上の診断": C.SLIDES, "章をビルドした実物": C.SLIDES, "要約、章のまとめ、節のまとめ": "*"}
 
 
 def concerns(cid, name):
@@ -465,7 +516,8 @@ def record_wording(root, targets, base, replace):
         if not used:
             problems.append(f"{target}: 版 {base} に、置き換える前の語がどれもない")
             continue
-        if apply_wording(before, used) != after:
+        # 出典の写しなどを残す tools/wording.py の当て方と、全てに当てる当て方の、どちらかで説明できればよい
+        if after not in (apply_wording(before, used), W.apply(target, before, used)[0]):
             problems.append(f"{target}: 版 {base} の文面に置き換えを当てても、版 {head} の文面にならない。置き換え以外の変更がある")
             continue
         entries.append({"target": target, "base": base, "commit": head, "replace": used})
@@ -495,7 +547,7 @@ def record_fix(root, record, rows, note):
     path = root / record
     if not path.is_file():
         return [f"{record} がない"], False
-    doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    doc = read_record(path) or {}
     if "model" not in doc:
         return [f"{record} は機械の検査の記録である。機械の検査は回し直す"], False
     targets = [t for t in C.target_files(doc.get("target")) if (root / t).is_file()]
@@ -513,6 +565,9 @@ def record_fix(root, record, rows, note):
     unread = [t for t, (b, a) in trees.items() if b is None or a is None]
     if unread:
         return [f"{'、'.join(unread)}: 版 {base} か {head} の文面が得られない"], False
+    def located(commit, target, item):
+        return located_in(root, target, item, lambda name: read_artifact(root, commit, name))
+
     have = {(r.get("check"), None if r.get("item") is None else str(r["item"])) for r in C.dicts(doc.get("results"))}
     problems, entries = [], []
     for spec in dict.fromkeys(rows):
@@ -525,11 +580,11 @@ def record_fix(root, record, rows, note):
             changed = any(not unchanged_between(root, base, head, t) for t in targets)
             hit = targets
         else:
-            hit = [t for t in targets if item_parts(trees[t][1], key[1]) is not None]
+            hit = [t for t in targets if located(head, t, key[1]) is not None]
             if not hit:
                 problems.append(f"{spec}: 版 {head} に、行の指す部分がない。消した項目は届け出なくてよい")
                 continue
-            changed = any(item_parts(trees[t][0], key[1]) != item_parts(trees[t][1], key[1]) for t in hit)
+            changed = any(located(base, t, key[1]) != located(head, t, key[1]) for t in hit)
         if not changed:
             problems.append(f"{spec}: 版 {base} から、行の指す部分が変わっていない。直していない")
             continue
@@ -575,8 +630,12 @@ def old_text(root, old_dir, commit, name):
     if old_dir is not None:
         path = Path(old_dir) / name
         return path.read_text(encoding="utf-8") if path.is_file() else None
-    if commit is None:
-        return None
+    return _text_in_git(str(Path(root).resolve()), str(commit), name) if commit is not None else None
+
+
+@functools.lru_cache(maxsize=None)
+def _text_in_git(root, commit, name):
+    """コミットした版の文面。得られなければ None。"""
     top = git(root, "rev-parse", "--show-prefix")
     if top is None or top.returncode != 0:
         return None
@@ -586,7 +645,7 @@ def old_text(root, old_dir, commit, name):
 
 def parse(text):
     try:
-        return yaml.safe_load(text) if text is not None else None
+        return C.load_yaml(text) if text is not None else None
     except yaml.YAMLError:
         return None
 

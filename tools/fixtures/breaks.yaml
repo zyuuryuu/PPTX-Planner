@@ -541,6 +541,12 @@ cases:
               not_copied:
                 - {qualifier: 同じ番号から30分以内, reason: ch1-s3 のかけ直しの数え方の限定で、節の要点の応答率の変化に関わらない}
     new: ''
+- check: K04-34
+  how: 1枚のスライドの限定を増やし、脚注を3行以上にする
+  edits:
+  - file: 04-storyline.yaml
+    old: 'qualifiers: [2024年度から2025年度, 2025年度]'
+    new: 'qualifiers: [2024年度から2025年度, 2025年度, 代表番号への着信のうち、平日の午前9時から午後5時までに窓口の担当者が受けたもの, 経費精算システムの操作についての問い合わせのうち、同じ社員が同じ日に2回以上かけたものを1件と数えた件数, 午前と午後の境目を正午とし、正午をまたいだ通話を午前に含めた値]'
 - check: K05-01
   how: relation を語彙にない値にする
   edits:
@@ -697,6 +703,16 @@ cases:
   - file: terms.yaml
     old: '    definition: 当社に雇われて働く人'
     new: '    definition: 窓口に問い合わせる人'
+- check: K06-22
+  how: 着信を説明するスライドを、着信を先に使うスライドより後ろにする
+  edits:
+  - file: terms.yaml
+    old: |2
+          definition: 窓口の代表番号にかかった電話の1回
+          defined_in: ch1-s2
+    new: |2
+          definition: 窓口の代表番号にかかった電話の1回
+          defined_in: ch2-s1
 - check: K07-02
   how: スライド仕様の題を、ストーリーラインと変える
   edits:
@@ -1002,6 +1018,13 @@ cases:
   - file: 04-storyline.yaml
     old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
     new: 'point: 応答率が19ポイント下がったのは、担当者が休んだためである'
+- check: KX-33
+  how: 言い方をそろえる求めの約束に、やめる言い方を書かない
+  stage: 4
+  edits:
+  - file: promises.yaml
+    old: 'said: F013 は第2章で示す'
+    new: 'said: 「電話」という言い方は「着信」にそろえてください'
 - check: KX-28
   how: 節の題を、その節のスライドの題と最後の語だけ違えて書く
   stage: 4

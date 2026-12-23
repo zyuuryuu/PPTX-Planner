@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 268
+count: 271
 checks:
 
 # ---- 工程0
@@ -886,6 +886,15 @@ checks:
   judge: machine
   defined_in: writing.md#限定の引き継ぎ
 
+- id: K04-34
+  stage: 4
+  group: "題と要点"
+  target: "ストーリーライン、章構成: 題、要点、`qualifiers`、立証の設計: `facts`"
+  check: "描いたときの行の数が、題は1行、要点は2行、脚注(限定と出典)は2行までである。描く前に、字の幅で見積もる"
+  judge: machine
+  defined_in: writing.md#限定と出どころ
+  note: "通しの試行(第7回)で、脚注のあふれ6件が、工程7の検査まで見つからず、上流へ戻したため足した。題、要点、限定は、執筆では直せない。"
+
 # ---- 工程5
 
 - id: K05-01
@@ -1170,6 +1179,15 @@ checks:
   level: warning
   defined_in: terms.md
   note: "強さは、警告の件数を見てから決める(2026-12-18 オーナー)。定義の原則は ISO 704 による。"
+
+- id: K06-22
+  stage: 6
+  group: "語彙表"
+  target: "語彙表: `defined_in`、ストーリーライン: 題と要点、立証の設計: `show`"
+  check: "語を、その語の `defined_in` のスライドより前のスライドの、題、要点、見せるもの(`show`)で使っていない"
+  judge: machine
+  defined_in: terms.md
+  note: "通しの試行(第7回)で、定義より前のスライドが語を使い、工程7で語彙表を直したため足した。描いた後の初出は K08-06 で見る。"
 
 # ---- 工程7
 
@@ -2020,6 +2038,15 @@ checks:
   level: warning
   defined_in: stages/02-claims.md#理由
   note: "通しの試行(第5回)で、決まりを選んだ理由を「読み違いを防ぐ」と「書き方がそろっていない」の2通りに書き、工程7の読み手まで止まらなかったため足した。強さは、警告の件数を見てから決める。"
+
+- id: KX-33
+  stage: [0, 1, 2, 3, 4, 5, 6, 7]
+  group: "依頼者との約束"
+  target: "約束の一覧: `said`、`must_not`、`must_not_in`、`must_not_none`"
+  check: "依頼者の言葉(`said`)が言い方をそろえる求めである約束が、やめる言い方を `must_not` に、範囲を `must_not_in: deck` に書いている。機械で探せないものは、`must_not_none` に理由を書いている"
+  judge: machine
+  defined_in: organization.md#依頼者との約束
+  note: "通しの試行(第7回)で、「など」にそろえる求めが一部の章にだけ当たり、最後の承認の条件に残ったため足した。"
 
 - id: KX-28
   stage: [2, 3, 4, 7]

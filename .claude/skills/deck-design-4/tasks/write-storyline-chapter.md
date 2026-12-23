@@ -8,7 +8,7 @@
 
 ## 条件と覚え書き
 
-- 章ごとに起こす。章の作業票(work/storyline/brief-<章のID>.yaml)だけを読み、work/storyline/<章のID>.yaml に書く。骨組みの並び、形、from、evidence は変えない
+- 章ごとに起こす。章の作業票(work/storyline/brief-<章のID>-1.yaml から)だけを読み、work/storyline/<章のID>.yaml に書く。骨組みの並び、形、from、evidence は変えない
 
 ## 入力
 
@@ -110,6 +110,8 @@ issues: []                  # 骨組みのままでは書けない点と、そ�
 ### 11. 問いに、題と要点で答える(`docs/stages/04-storyline.md`)
 
 担当: 設計セッション。
+
+手順10の作業票を作り、章ごとに、作業1件だけの小さなスキル `deck-storyline-chapter` を起動して書く。起動できない環境では、子セッションを起こす。
 
 章の作業票だけを読み、骨組みの並び、形、`from`、`evidence` のまま書く。変えないと書けないときは、骨組みのまま書いて、`issues` に理由を書く。
 

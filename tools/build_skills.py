@@ -13,6 +13,11 @@
   SKILL.md            守ることと、作業の一覧
   tasks/<作業>.md     作業ごとの手順。複数の工程で行う作業は、最初の工程のスキルが持ち、後の工程のスキルは指すだけにする
 
+工程表の作業に direct があれば、その作業1件だけの小さなスキルも作る。上のスキルの手順は、変わらず残る。
+  <direct の name>/SKILL.md   body の見出しの文面だけを持つ。専用のエージェントで動く
+  .claude/agents/<名前>.md    専用のエージェント。工程表の agents から作る
+body は要点の写しなので、もとの文面が変わったことに気付けるよう、もとの指紋を basis に書かせ、違えば誤りにする。
+
 守ることは、工程表の roles の rules が指す見出しの文面である。
 作業の手順は、工程表の sections が指す見出しの文面である。どちらも、言い換えずに写す。
 references は、文面を写さず、場所だけを挙げる。リンクの先は、スキルの置き場から届く形に直す。
@@ -40,6 +45,7 @@ references は、文面を写さず、場所だけを挙げる。リンクの先
 目印のない余分なファイルは消さずに、誤りとして挙げる。
 """
 import argparse
+import hashlib
 import os
 import re
 import statistics
@@ -56,6 +62,8 @@ ORIGIN = ("道具 `tools/build_skills.py` が作ったファイルである。�
           "正本は、工程表 `docs/tasks.yaml`、検査の台帳 `docs/checks.yaml`、`docs/` の文書である。"
           "直すときは、正本を直して、道具を実行する。")
 SKILL_FILE = "SKILL.md"
+AGENTS = "../agents"      # 専用のエージェントの置き場。スキルの置き場から
+DIRECT_KEYS = {"name", "description", "argument-hint", "context", "agent", "model"}   # 小さなスキルの先頭の項目
 MAX_LINES = 500          # SKILL.md は、この行数より短くする
 HEAD_BYTES = 12000       # 先頭の約5,000トークンに当たる量の目安
 PER_STAGE = ("designer", "pm")   # 工程ごとにスキルを持つ担当。入力の制限がなく、報告を返さない
@@ -352,6 +360,50 @@ def output_lines(plan, task, where=None):
     return out
 
 
+def basis(src, task):
+    """小さなスキルの要点のもとにした文面(手順、参照、検査の条件)の指紋。"""
+    parts = []
+    for ref in task["sections"] + task["references"]:
+        path, numbers = src.docs.resolve(ref)
+        doc = src.docs.get(path)
+        parts += [ref] + [doc.lines[n] for n in sorted(numbers)]
+    for cid in task["checks"]:
+        entry = src.ledger[cid]
+        parts += [cid, entry["check"], str(entry.get("note", ""))]
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()[:12]
+
+
+def front_matter(data):
+    return ["---", yaml.safe_dump(data, allow_unicode=True, sort_keys=False, width=10000).rstrip("\n"), "---", MARK, ""]
+
+
+def direct_front(task):
+    """作業1件だけの小さなスキルの、先頭の項目を返す。"""
+    d = task["direct"]
+    front = {"name": d["name"],
+             "description": f"スライド資料の作業「{task['name']}」を、1件だけ行う。作業票が起動の行を示したときに使う。",
+             "argument-hint": d["arguments"], "context": "fork", "agent": d["agent"], "model": d["model"]}
+    return front
+
+
+def direct_skill(src, task):
+    """小さなスキルの行の一覧と、誤りの一覧を返す。"""
+    d = task["direct"]
+    now = basis(src, task)
+    errors = [] if d["basis"] == now else [
+        f"{task['id']}: direct のもとの文面が変わった。{place(d['body'])}を見直してから、工程表の basis を {now} に直す"]
+    _, body = raw(src, d["body"])
+    # 最初の段落は、正本を直す人への説明なので、スキルに入れない
+    body = plain(body[body.index("") + 1:] if "" in body else body)
+    out = front_matter(direct_front(task)) + [f"# {task['name']}", ""] + body
+    return out, errors
+
+
+def agent_lines(entry, name):
+    front = {"name": name, "description": entry["description"], "tools": ", ".join(entry["tools"]), "omitClaudeMd": True}
+    return front_matter(front) + [entry["prompt"]]
+
+
 class Page:
     """作業1件のファイル。写した見出しと、文面が指す先を覚えておき、後で確かめる。"""
 
@@ -595,6 +647,13 @@ def build(src):
                 body = page.lines()
                 errors += page.errors()
                 expected[f"{skill['name']}/tasks/{task['id']}.md"] = "\n".join(body) + "\n"
+    for task in src.plan.tasks:
+        if "direct" in task:
+            lines, found = direct_skill(src, task)
+            errors += found
+            expected[f"{task['direct']['name']}/{SKILL_FILE}"] = "\n".join(lines) + "\n"
+    for name, entry in src.plan.agents.items():
+        expected[f"{AGENTS}/{name}.md"] = "\n".join(agent_lines(entry, name)) + "\n"
     return expected, errors
 
 
@@ -604,6 +663,7 @@ def validate(expected):
     for path, text in expected.items():
         if os.path.basename(path) != SKILL_FILE:
             continue
+        keys = DIRECT_KEYS if "\ncontext: fork\n" in text.split("\n---\n")[0] else {"name", "description"}
         name, lines = path.split("/")[0], text.split("\n")
         if len(lines) - 1 >= MAX_LINES:
             errors.append(f"{path}: {len(lines) - 1}行ある。{MAX_LINES}行未満にする")
@@ -613,17 +673,18 @@ def validate(expected):
         except (ValueError, yaml.YAMLError) as error:
             errors.append(f"{path}: 先頭の name と description が YAML として読めない({error})")
             continue
-        if not isinstance(front, dict) or set(front) != {"name", "description"}:
-            errors.append(f"{path}: 先頭の項目が name と description でない")
+        if not isinstance(front, dict) or not {"name", "description"} <= set(front) <= keys:
+            errors.append(f"{path}: 先頭の項目が {'、'.join(sorted(keys))} でない")
         elif front["name"] != name or not isinstance(front["description"], str) or not front["description"]:
             errors.append(f"{path}: name がディレクトリの名前と違う。または description がない")
     return errors
 
 
 def on_disk(out_dir):
-    """スキルの置き場にあるファイルを、パスから中身への対応で返す。"""
+    """スキルと、専用のエージェントの置き場にあるファイルを、パスから中身への対応で返す。"""
     found = {}
-    for folder, _, files in os.walk(out_dir):
+    agents = os.path.normpath(os.path.join(out_dir, AGENTS))
+    for folder, _, files in [*os.walk(out_dir), *os.walk(agents)]:
         for name in files:
             full = os.path.join(folder, name)
             with open(full, "rb") as f:
@@ -642,7 +703,7 @@ def compare(src, expected):
     持ち場は、工程表にあるスキルのディレクトリと、目印のある SKILL.md を持つディレクトリである。
     ほかのディレクトリは、道具が作ったスキルではないので、見ない。"""
     found = on_disk(src.out_dir)
-    mine = {s["name"] for s in src.plan.skills}
+    mine = {s["name"] for s in src.plan.skills} | {t["direct"]["name"] for t in src.plan.tasks if "direct" in t}
     mine |= {p.split("/")[0] for p, data in found.items() if p.endswith("/" + SKILL_FILE) and marked(data)}
     stale = sorted(p for p, text in expected.items() if p in found and found[p] != text.encode("utf-8"))
     missing = sorted(p for p in expected if p not in found)
@@ -652,12 +713,12 @@ def compare(src, expected):
 
 def write(src, expected, stale, missing, extra):
     for path in stale + missing:
-        full = os.path.join(src.out_dir, path)
+        full = os.path.normpath(os.path.join(src.out_dir, path))
         os.makedirs(os.path.dirname(full), exist_ok=True)
         with open(full, "w", encoding="utf-8", newline="\n") as f:
             f.write(expected[path])
     for path in extra:
-        full = os.path.join(src.out_dir, path)
+        full = os.path.normpath(os.path.join(src.out_dir, path))
         os.remove(full)
         folder = os.path.dirname(full)
         while folder != src.out_dir and not os.listdir(folder):
@@ -684,6 +745,9 @@ def print_stats(src, expected):
               f"作業のファイル {len(files)}個 {sum(size(t) for t in files.values()):,}バイト")
         for path, text in files.items():
             loads[path.split("/")[-1][:-3]] = (size(head) + size(text), s["role"])
+    for t in src.plan.tasks:
+        if "direct" in t:
+            print(f"  {t['direct']['name']}: {size(expected[t['direct']['name'] + '/' + SKILL_FILE]):,}バイト(作業1件の小さなスキル。作業票を除く)")
     print("作業1件あたりの読む量(SKILL.md と、その作業のファイルの合計。バイト。作業の数、最大、中央):")
     for role, label in ROLES.items():
         found = sorted((n, tid) for tid, (n, r) in loads.items() if r == role)
@@ -728,7 +792,7 @@ def main():
         for title, paths in (("正本とずれているファイルがある:", stale), ("ないファイルがある:", missing),
                              ("余分なファイルがある:", extra + foreign)):
             if paths:
-                print(title, *[os.path.join(".claude/skills", p) for p in paths], sep="\n  ")
+                print(title, *[os.path.normpath(os.path.join(".claude/skills", p)) for p in paths], sep="\n  ")
         if stale or missing or extra or foreign:
             return 1
         print(summary)
@@ -736,10 +800,10 @@ def main():
     write(src, expected, stale, missing, extra)
     for title, paths in (("書いたファイル:", stale + missing), ("消したファイル:", extra)):
         if paths:
-            print(title, *[os.path.join(".claude/skills", p) for p in paths], sep="\n  ")
+            print(title, *[os.path.normpath(os.path.join(".claude/skills", p)) for p in paths], sep="\n  ")
     if foreign:
         print("道具が作っていない余分なファイルがある。消していない:",
-              *[os.path.join(".claude/skills", p) for p in foreign], sep="\n  ")
+              *[os.path.normpath(os.path.join(".claude/skills", p)) for p in foreign], sep="\n  ")
         return 1
     if not (stale or missing or extra):
         print(summary)
