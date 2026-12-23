@@ -13,6 +13,7 @@
 担当によって、出すものが違う。
   LLMの担当   1行目に「/スキルの名前」。続けて、作業、対象、入力、読まないもの、成果物、報告の書式。
               手順の文面は写さない。手順は、スキル(tools/build_skills.py が作る)が持つ。
+              工程表に direct がある作業では、小さなスキルを起動する行だけを出す。--session を付けると、上の形で出す。
   機械         実行するコマンド。工程表の command が null の作業は、道具がないと出す。
   ユーザー     ユーザーに示すものと、答えてもらうこと(判定者がユーザーの検査)。
 
@@ -467,6 +468,16 @@ def for_session(src, task, args):
     return out + next_lines(src, task)
 
 
+def for_direct(src, task, args):
+    """小さなスキル(工程表の direct)で行う作業の、起動の行。"""
+    direct = task["direct"]
+    line = f"/{direct['name']} {args.target[0] if args.target else PLACEHOLDER} {args.chapter or '<章のID>'}"
+    return [line, "", header(task),
+            "上の行で、スキルを起動する。子セッションは起こさない。リポジトリの根で起動する。",
+            "作業票はスキルが作り、専用のエージェントが作業を1件行う。モデルは、スキルが指定する。",
+            "スキルを使えない環境では、`--session` を付けて、子セッションへの作業票を出す。"] + next_lines(src, task)
+
+
 def for_machine(src, task, args):
     """機械の作業票。"""
     out = [header(task), ""]
@@ -511,6 +522,7 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     parser = argparse.ArgumentParser(description="工程表から、作業1件の作業票を出す")
     parser.add_argument("task", nargs="?", help="作業の id")
+    parser.add_argument("--session", action="store_true", help="小さなスキルがある作業でも、子セッションへの作業票を出す")
     parser.add_argument("--chapter", help="対象の章。ch2 など")
     parser.add_argument("--target", action="append", default=[], help="対象のファイル、コミットなど。何回でも書ける")
     parser.add_argument("--list", action="store_true", help="作業の一覧を出す")
@@ -543,6 +555,8 @@ def main():
         print(error, file=sys.stderr)
         return 2
     make = {"machine": for_machine, "user": for_user}.get(task["role"], for_session)
+    if "direct" in task and not args.session:
+        make = for_direct
     print("\n".join(make(src, task, args)))
     if args.make_views and by_child(task):
         print("\n".join([""] + launch_lines(task, args)), file=sys.stderr)

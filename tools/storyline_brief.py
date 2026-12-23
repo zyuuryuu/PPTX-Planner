@@ -3,7 +3,7 @@
 
 使い方:
   python3 tools/storyline_brief.py <資料のディレクトリ> --skeleton [--out <ファイル>]
-  python3 tools/storyline_brief.py <資料のディレクトリ> --chapter ch2 --from-skeleton <骨組みのファイル> [--out <ファイル>]
+  python3 tools/storyline_brief.py <資料のディレクトリ> --chapter ch2 --from-skeleton <骨組みのファイル> [--out <ファイル> | --part 1/3]
   python3 tools/storyline_brief.py <資料のディレクトリ> --join      章の成果物をつなぐ
 
 置き場は <資料のディレクトリ>/work/storyline/ である(骨組み skeleton.yaml、章の成果物 <章のID>.yaml)。
@@ -31,6 +31,10 @@
   promises     約束のうち、果たす先にその章の節かスライドがあるもの、または資料の全体に当てるもの
   states       その章の前提と到達点(骨組みの呼び出しが 04-chapter-states.yaml に書いたもの)
   brief / deck_type / limits   --skeleton と同じ
+
+--part 2/3   作業票を項目の切れ目で3つに分けた、2つ目だけを出す。1つを PART_CHARS 字までにする。後ろの分は空のことがある。
+             スキル deck-storyline-chapter が、起動のときに埋め込む(出力が3万字を超えると埋め込まれないため)。
+             決めた数に収まらなければ、何も出さずに止める。
 
 --join(章の成果物をつなぐ。決まりは docs/stages/04-storyline.md の「12. 章の成果物をつなぐ」)
   章構成の章の順に(付録など章構成にない章は、骨組みの順で後ろに)、work/storyline/<章のID>.yaml の slides をつなぎ、04-storyline.yaml に書く。
@@ -245,6 +249,30 @@ def join(root):
         print("promises.yaml に見つからない約束: " + "、".join(map(str, missing)))
     print(yaml.safe_dump({"new_terms": terms, "issues": issues}, allow_unicode=True, sort_keys=False, width=1000))
 
+PART_CHARS = 28000   # 起動のときに埋め込める出力(1つ3万字)より、少し短くする
+
+
+def part(text, spec):
+    """文を、字下げのない行の前で分け、「何番目/いくつ」の分だけを返す。分けた数に収まらなければ、止める。"""
+    m = re.fullmatch(r"([1-9])/([1-9])", spec)
+    if not m or int(m.group(1)) > int(m.group(2)):
+        sys.exit(f"--part は「1/3」の形で書く: {spec}")
+    number, count = int(m.group(1)), int(m.group(2))
+    pieces, size = [[]], 0
+    # 字下げのない行の前だけで切る。埋め込むときに前後の空白が落ちても、中身が変わらない
+    for line in re.split(r"\n(?=\S)", text.rstrip("\n")):
+        line += "\n"
+        if len(line) > PART_CHARS:
+            sys.exit(f"作業票に、{PART_CHARS:,}字を超える項目がある")
+        if size + len(line) > PART_CHARS:
+            pieces.append([])
+            size = 0
+        pieces[-1].append(line)
+        size += len(line)
+    if len(pieces) > count:
+        sys.exit(f"作業票が{len(text):,}字あり、{count}つに収まらない。章を分けるか、分ける数を増やす")
+    return "".join(pieces[number - 1]) if number <= len(pieces) else ""
+
 
 def main():
     ap = argparse.ArgumentParser(description="工程4(ストーリーライン)の作業票を作る")
@@ -255,6 +283,7 @@ def main():
     g.add_argument("--join", action="store_true", help="章の成果物をつなぐ")
     ap.add_argument("--from-skeleton", help="--chapter で使う骨組みのファイル")
     ap.add_argument("--out")
+    ap.add_argument("--part", help="作業票を分けて出す。「1/3」は3つに分けた1つ目")
     a = ap.parse_args()
     if a.chapter and not a.from_skeleton:
         ap.error("--chapter には --from-skeleton が要る")
@@ -263,7 +292,9 @@ def main():
         return
     doc = build_skeleton(a.deck) if a.skeleton else build_chapter(a.deck, a.chapter, a.from_skeleton)
     text = "# 工程4の作業票(tools/storyline_brief.py が作った。直さない)\n" + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=1000)
-    if a.out:
+    if a.part:
+        sys.stdout.write(part(text, a.part))
+    elif a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(text, encoding="utf-8")
         print(f"{a.out} に書いた({len(text):,}字)")
