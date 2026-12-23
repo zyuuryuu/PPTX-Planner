@@ -523,8 +523,8 @@ class Ctx:
     def em(self, key):
         self.ems.add(str(key))
 
-    def wrap(self, text, size, width, bold=False, what=None):
-        lines, broke = wrap(text, size, width, bold)
+    def wrap(self, text, size, width, bold=False, what=None, balance=True):
+        lines, broke = wrap(text, size, width, bold, balance)
         if len(lines) > 1:
             self.wraps.append({'target': what or str(text)[:20], 'lines': lines})
         if broke:
@@ -1090,6 +1090,71 @@ def r_before_after(ctx):
     h = hbox + 10
     check_height(ctx, h)
     return sv.svg(None, h)
+
+
+def r_versus(ctx):
+    """2案の対比。同じ大きさの枠を左右に対称に置き、同じ番号の項目を同じ高さに揃える。
+    順序の含意が出ないように、矢印と番号は付けない(docs/visual-grammar.md)。"""
+    b = ctx.body
+    hl = b.get('highlight')
+    if hl not in (None, 'left', 'right'):
+        ctx.diag('unrendered', f'highlight「{hl}」は left か right で書く', 'error', 'highlight')
+    elif hl:
+        ctx.em(hl)
+    GAP, PAD, LFS, IFS = 64, 28, 24, 28
+    BW = (CW - GAP) / 2
+    inner = BW - 2 * PAD
+    ILH, NLH, IGAP, NGAP = IFS * 1.35, FIG * 1.4, 10, 14    # 項目と補足の行の高さ、項目の間、補足の前の間
+    sides = []
+    for key in ('left', 'right'):
+        d = b.get(key)
+        if not isinstance(d, dict):
+            ctx.diag('unrendered', f'versus に {key} がない', 'error', key)
+            d = {}
+        elif not d.get('label'):
+            ctx.diag('unrendered', f'{key} に label がない', 'error', f'{key}.label')
+        items = d.get('items') or []
+        if not isinstance(items, list):
+            items = [items]
+        if d and not items:
+            ctx.diag('unrendered', f'{key} に items がない', 'error', f'{key}.items')
+        lab = ctx.wrap(ctx.text(d['label'], f'{key}.label'), LFS, inner, True, f'{key}.label') if d.get('label') else []
+        sides.append((key, d, lab, items))
+    mark = '・' if any(len(items) > 1 for *_, items in sides) else ''     # 項目が1つずつなら、印を付けない
+    ind = tw(mark, IFS, True) if mark else 0
+    cols = []
+    for key, d, lab, items in sides:
+        its = [ctx.wrap(ctx.text(t, f'{key}.items[{i}]'), IFS, inner - ind, hl == key, f'{key}.items[{i}]') for i, t in enumerate(items)]
+        note = ctx.wrap(ctx.text(d['note'], f'{key}.note'), FIG, inner, False, f'{key}.note', balance=False) if d.get('note') else []
+        if any(maxw(l, IFS, hl == key) > inner - ind + 1 for l in its) or maxw(lab, LFS, True) > inner + 1 or maxw(note, FIG) > inner + 1:
+            ctx.diag('overflow', f'{key} の文字が枠の幅に収まらない', 'error', key)
+        cols.append((key, lab, its, note))
+    hlab = max(len(lab) for _, lab, _, _ in cols) * LFS * 1.3
+    rows = [max(len(its[i]) if i < len(its) else 0 for _, _, its, _ in cols) * ILH for i in range(max(len(its) for _, _, its, _ in cols))]
+    top = 4 + 24 + hlab + 14      # 1つ目の項目の上端
+    # 補足は、その側の最後の項目のすぐ下に置く
+    ends = [top + sum(rows[:len(its)]) + IGAP * max(0, len(its) - 1) + (NGAP + len(note) * NLH if note else 0) for _, _, its, note in cols]
+    hbox = max(ends) + 24 - 4
+    sv = Svg(ctx)
+    for k, (key, lab, its, note) in enumerate(cols):
+        x = k * (BW + GAP)
+        em = hl == key
+        rid = sv.rect(x, 4, BW, hbox, fill='#fff', stroke=INK if em else GRAY_LINE, sw=5 if em else 2, name=key)
+        for i, l in enumerate(lab):
+            sv.text(x + PAD, 4 + 24 + i * LFS * 1.3 + LFS * 0.95, l, LFS, color=TEXT2, bold=True, inside=rid)
+        y = top
+        for i, lines in enumerate(its):
+            for j, l in enumerate(lines):
+                if mark and j == 0:
+                    sv.text(x + PAD, y + IFS, mark, IFS, bold=em, inside=rid)
+                sv.text(x + PAD + ind, y + j * ILH + IFS, l, IFS, bold=em, inside=rid)
+            y += rows[i] + IGAP
+        y += NGAP - IGAP
+        for i, l in enumerate(note):
+            sv.text(x + PAD, y + i * NLH + FIG, l, FIG, color=TEXT2, inside=rid)
+    h = hbox + 10
+    check_height(ctx, h)
+    return sv.svg(CW, h)
 
 
 def _image_data(ctx, f):
@@ -1904,7 +1969,7 @@ def r_arch(ctx):
 
 RENDERERS = {
     'statement': r_statement, 'plain-list': r_plain_list, 'step-flow': r_step_flow, 'cause-chain': r_cause_chain,
-    'pie-chart': r_pie_chart, 'bar-chart': r_bar_chart, 'before-after': r_before_after, 'table': r_table, 'tree': r_tree,
+    'pie-chart': r_pie_chart, 'bar-chart': r_bar_chart, 'before-after': r_before_after, 'versus': r_versus, 'table': r_table, 'tree': r_tree,
     'flowchart': r_flowchart, 'er-diagram': r_er, 'architecture-diagram': r_arch,
     'annotated-image-steps': r_annotated_image_steps,
 }
