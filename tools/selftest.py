@@ -983,6 +983,66 @@ def test_relative_mentions(t):
              "K07-44 は「後のスライド」を止め、「最後のスライド」を止めない", "")
 
 
+def test_rework_packet(t):
+    """工程4と5の直しの作業票、指示の反映、届け出(tools/rework_packet.py)。"""
+    folder = Path(tempfile.mkdtemp())
+    deck = folder / "deck"
+    shutil.copytree(MINI, deck)
+
+    def git(*args):
+        subprocess.run(["git", "-C", str(folder), "-c", "user.name=t", "-c", "user.email=t@example.com", *args], capture_output=True, check=True)
+    git("init", "-q")
+    (deck / "requests").mkdir()
+    (deck / "requests" / "Q5-1.md").write_text("問1 承認しますか。\n", encoding="utf-8")
+    (deck / "requests" / "A5-1.md").write_text("承認します。ch1-s1 の「応答率」の見せ方だけ直してください。\n", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "base")
+    code, out, err = tool("rework_packet.py", deck, "5-answer", "--make")
+    work = deck / "work" / "rework"
+    text = "".join(p.read_text(encoding="utf-8") for p in sorted(work.glob("brief-5-answer-*.md")))
+    heads = ("## 依頼者の答え(A5-1.md)", "「応答率」: ", "- id: ch1-s1", "## 事実", "id: F002", "## 上限", "## 依頼者との約束")
+    t.expect(code == 0 and text.startswith("# 作業票 1/") and all(h in text for h in heads),
+             "rework_packet.py --make は、答えと、答えが指すスライド、事実、約束を作業票に入れる", str([h for h in heads if h not in text]) + err[-300:])
+    proof = (deck / "05-proof.yaml").read_text(encoding="utf-8")
+    plan = work / "5-answer.yaml"
+    plan.write_text("edits:\n- {file: 05-proof.yaml, id: ch1-s1, set: {focus: 新しい点}}\n- {file: 05-proof.yaml, id: ch9-s9, set: {focus: 点}}\n"
+                    "- {file: 01-sources.yaml, id: F002, set: {value: 1}}\n", encoding="utf-8")
+    code, out, err = tool("rework_packet.py", deck, "5-answer", "--apply")
+    t.expect(code == 1 and "この ID の項目がない" in out and "01-sources.yaml は、この回では直せない" in out
+             and (deck / "05-proof.yaml").read_text(encoding="utf-8") == proof,
+             "rework_packet.py --apply は、当てられない指示があれば、何も書き換えない", (out + err)[-400:])
+    plan.write_text("edits:\n- file: 05-proof.yaml\n  id: ch1-s1\n  replace: [{old: 下がった幅を、1つの数値で示す, new: 下がった幅を示す}]\n  set: {axis: 年度}\n"
+                    "promises:\n- {what: 応答率の見せ方を直す, said: 直してください, due: 5, fulfilled_by: [ch1-s1], look_for: [応答率]}\n"
+                    "decision: {title: 見せ方を直す, 状況: 答え, 決めたこと: 直す, 却下した案: なし, 受け入れた影響: なし}\n", encoding="utf-8")
+    code, out, err = tool("rework_packet.py", deck, "5-answer", "--apply")
+    after = C.load_yaml((deck / "05-proof.yaml").read_text(encoding="utf-8"))
+    was = C.load_yaml(proof)
+    same = [a for a, b in zip(after, was) if a != b]
+    promises = (deck / "promises.yaml").read_text(encoding="utf-8")
+    t.expect(len(same) == 1 and same[0]["show"] == "応答率が前の年度から下がった幅を示す" and same[0]["axis"] == "年度"
+             and "from: requests/A5-1.md" in promises and promises.startswith("# 依頼者との約束") and "見せ方を直す" in (deck / "decisions.md").read_text(encoding="utf-8"),
+             "rework_packet.py --apply は、指した項目だけを直し、約束と判断を書き足す", (out + err)[-400:])
+    git("add", "-A")
+    git("commit", "-q", "-m", "fix")
+    code, out, err = tool("rework_packet.py", deck, "5-answer", "--record")
+    t.expect("check-proof-machine: 終了コード" in out and list((deck / "checks").glob("check-proof-machine--all--*.yaml")),
+             "rework_packet.py --record は、コミットの後に機械の検査を記録する", (out + err)[-400:])
+    shutil.rmtree(folder)
+    code, out, err = tool("work_order.py", "write-rework", "--target", "deck")
+    t.expect(code == 0 and out.startswith("/deck-rework deck"), "直しの作業票は、起動の行を出す", (out + err)[:300])
+
+
+def test_section_point_fix(t):
+    """節の要点を引くスライドは、章構成の要点が変わったことも、直しとして見る。"""
+    import status as S
+    story = [{"id": "ch1-s2", "section": "ch1-1", "point_from": "section"}]
+    def tree(point):
+        docs = {C.STORY: story, C.CHAPTERS: {"chapters": [{"id": "ch1", "point": point, "sections": [{"id": "ch1-1", "point_from": "chapter"}]}]}}
+        return lambda name: docs.get(name)
+    a, b = (S.located_in(None, C.STORY, "ch1-s2", tree(p)) for p in ("前", "後"))
+    t.expect(a and b and a != b and S.located_in(None, C.STORY, "ch1-1", tree("前")), "節の要点の直しと、節を指す行を、届け出の対象にする", f"{a} {b}")
+
+
 def test_accept_packet(t):
     """章の受け入れの作業票が、条件の照合、通読、裁定、スライド、依頼者の答えを含む。"""
     folder = Path(tempfile.mkdtemp())
@@ -1315,6 +1375,8 @@ def main(argv=None):
     test_ruling_packet(t)
     test_relative_mentions(t)
     test_accept_packet(t)
+    test_rework_packet(t)
+    test_section_point_fix(t)
     test_chapter_check(t)
     test_wording(t)
     test_record_items(t)

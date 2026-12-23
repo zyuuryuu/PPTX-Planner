@@ -242,14 +242,31 @@ def item_parts(doc, item):
 
 def located_in(root, target, item, tree):
     """item が指す部分。成果物になく、語彙表の語のIDなら、語の項目と、この成果物でその語を説明するスライド(defined_in)。
-    章の検査(K07-29)の指摘は、語のIDで書く。tree は、成果物の名前から、その版の中身を返す関数。"""
+    章の検査(K07-29)の指摘は、語のIDで書く。
+    ストーリーラインでは、節の要点を引くスライドの要点と、節を指す行の中身を、章構成から読む。tree は、成果物の名前から、その版の中身を返す関数。"""
     found = item_parts(tree(target), item)
+    if target == C.STORY:
+        if found is None:      # 節を指す行(K04-22 など)。節の題と要点は章構成にある
+            return item_parts(tree(C.CHAPTERS), item) if tree(target) is not None and tree(C.CHAPTERS) is not None else None
+        return with_section_point(found, tree)
     if found is not None or not item.startswith("T-") or target == C.TERMS:
         return found
     term = find_item(tree(C.TERMS), item)
     if term is None or not isinstance(term[0], dict):
         return None
     return [term, find_item(tree(target), str(term[0].get("defined_in")))]
+
+
+def with_section_point(found, tree):
+    """節の要点を引くスライドには、引いた要点を添える。要点の本体は章構成にあり、スライドの項目だけでは直したことが分からない。"""
+    if not any(isinstance(h, dict) and h.get("point_from") == "section" for hits in found for h in hits):
+        return found
+    points = {}
+    for ch in C.dicts((tree(C.CHAPTERS) or {}).get("chapters")):
+        for sec in C.dicts(ch.get("sections")):
+            points[sec.get("id")] = (ch if sec.get("point_from") == "chapter" else sec).get("point")
+    return [[{**h, "section_point": points.get(h.get("section"))} if isinstance(h, dict) and h.get("point_from") == "section" else h
+             for h in hits] for hits in found]
 
 
 def item_in(root, target, commit, item):

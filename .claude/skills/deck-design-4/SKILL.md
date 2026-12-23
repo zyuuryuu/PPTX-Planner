@@ -38,6 +38,7 @@ description: スライド資料の工程4(ストーリーライン)で、設計�
 - 設計の判断の記録は、全文を読まない。`tools/decisions_index.py` の索引を読み、要る判断だけを `--id` で開く。
 - 章を書く執筆は、章の作業票と型の見本だけを読む。上流の成果物は開かない。
 - 工程表に `direct` がある作業は、作業1件だけの小さなスキルで行う([Claude Code での実現](../../../docs/environments/claude-code.md)の「小さなスキル」)。
+- 工程4と5の承認の答えの反映と、工程5の検査の後の直しは、`tools/rework_packet.py` の作業票だけで行う([作業票で直す](../../../docs/rework.md#作業票で直す))。
 - 裁定は、`tools/ruling_packet.py` の抜粋を先に読む。工程7の章の裁定は、同じ道具が作る作業票だけで行う。機械の検査の出力は `--brief` で受け取る。
 - 道具を40回使っても終わらないときは、そこまでの成果をコミットし、残りを報告して終える。続きは新しい呼び出しで行う。
 
@@ -84,8 +85,9 @@ description: スライド資料の工程4(ストーリーライン)で、設計�
 
 | 順 | 作業 | 名前 | 工程 | 手順 |
 |---|---|---|---|---|
-| 1 | `record-approval` | ユーザーの承認を状態の記録に書く | 0〜6 | [`deck-design-0`](../deck-design-0/tasks/record-approval.md) が持つ |
-| 2 | `register-terms` | 語を語彙表に登録する | 2〜4 | [`deck-design-2`](../deck-design-2/tasks/register-terms.md) が持つ |
-| 3 | `write-storyline-skeleton` | ストーリーラインの骨組みと、章の前提と到達点と、テストの場面を書く | 4 | [tasks/write-storyline-skeleton.md](tasks/write-storyline-skeleton.md) |
-| 4 | `write-storyline-chapter` | 章のスライドの題と要点を書く | 4 | [tasks/write-storyline-chapter.md](tasks/write-storyline-chapter.md) |
-| 5 | `integrate-storyline` | つないだストーリーラインを直す | 4 | [tasks/integrate-storyline.md](tasks/integrate-storyline.md) |
+| 1 | `write-rework` | 検査の指摘か、承認の答えを受けて直す | 4〜5 | [tasks/write-rework.md](tasks/write-rework.md) |
+| 2 | `record-approval` | ユーザーの承認を状態の記録に書く | 0〜6 | [`deck-design-0`](../deck-design-0/tasks/record-approval.md) が持つ |
+| 3 | `register-terms` | 語を語彙表に登録する | 2〜4 | [`deck-design-2`](../deck-design-2/tasks/register-terms.md) が持つ |
+| 4 | `write-storyline-skeleton` | ストーリーラインの骨組みと、章の前提と到達点と、テストの場面を書く | 4 | [tasks/write-storyline-skeleton.md](tasks/write-storyline-skeleton.md) |
+| 5 | `write-storyline-chapter` | 章のスライドの題と要点を書く | 4 | [tasks/write-storyline-chapter.md](tasks/write-storyline-chapter.md) |
+| 6 | `integrate-storyline` | つないだストーリーラインを直す | 4 | [tasks/integrate-storyline.md](tasks/integrate-storyline.md) |

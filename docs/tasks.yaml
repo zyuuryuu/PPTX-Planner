@@ -197,7 +197,7 @@ skills:
     stages: [7, 8]
     description: スライド資料の読み手の役のセッションが、ビルドした実物を通読する手順。作業票の1行目がこの名前のときに使う。
 
-count: 132
+count: 135
 tasks:
 
 # ---- 工程0
@@ -305,6 +305,68 @@ tasks:
   references: []
   checks: [K00-06, K00-09]
   next: [record-approval]
+
+- id: make-rework-brief
+  stage: [4, 5]
+  name: 工程5の検査の後の直しか、承認の答えの反映の作業票を作る
+  notes:
+    - '回は、工程5の検査の後の直しなら 5-fix、承認の答えの反映なら 4-answer か 5-answer。答えは、先に requests/ に置く'
+    - '工程4の検査の後の直しには使わない。設計セッションが直す'
+  role: machine
+  skill: null
+  command: 'python3 tools/rework_packet.py <資料のディレクトリ> <回> --make'
+  inputs: [01-sources.yaml, 03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml, 04-scenarios.yaml, 05-proof.yaml, checks/, decisions.md, promises.yaml, style.yaml, terms.yaml]
+  outputs: ['「直しの作業票」']
+  sections:
+    - 'rework.md#作業票で直す'
+  references: []
+  checks: []
+  next: [write-rework]
+
+- id: write-rework
+  stage: [4, 5]
+  name: 検査の指摘か、承認の答えを受けて直す
+  notes:
+    - '直しの指示 work/rework/<回>.yaml だけを書く。成果物には、機械(apply-rework)が当てる'
+  role: designer
+  skill: deck-design-4
+  direct:
+    name: deck-rework
+    agent: deck-author
+    model: opus
+    arguments: <資料のディレクトリ> <回>
+    body: rework.md#作業票で直すスキルの本文
+    basis: c7f2034577c6
+  inputs: ['「直しの作業票」']
+  outputs: ['「直しの指示」']
+  sections:
+    - 'rework.md#作業票で直す'
+  references:
+    - 'rework.md#不合格のときの手順'
+    - 'rework.md#直しの届け出'
+    - 'writing.md#限定の引き継ぎ'
+    - 'organization.md#ユーザーとのやり取り'
+    - 'organization.md#依頼者との約束'
+  checks: []
+  next: [apply-rework]
+
+- id: apply-rework
+  stage: [4, 5]
+  name: 直しの指示を成果物に当て、検査と届け出を記録する
+  notes:
+    - '新しい不合格が出たら、回の名前に -2 を付けて、作業票から繰り返す'
+    - 'コミットした後に、--apply を --record に替えて実行する'
+  role: machine
+  skill: null
+  command: 'python3 tools/rework_packet.py <資料のディレクトリ> <回> --apply'
+  inputs: ['「直しの指示」', 03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml, 04-scenarios.yaml, 05-proof.yaml, decisions.md, promises.yaml, terms.yaml]
+  outputs: [03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml, 04-scenarios.yaml, 05-proof.yaml, decisions.md, promises.yaml, terms.yaml, checks/, status.yaml]
+  sections:
+    - 'rework.md#作業票で直す'
+  references:
+    - 'rework.md#直しの届け出'
+  checks: []
+  next: [make-rework-brief, approve-storyline, approve-proof, record-approval]
 
 - id: record-approval
   stage: [0, 1, 2, 3, 4, 5, 6]
@@ -1315,7 +1377,7 @@ tasks:
     - 'stages/04-storyline.md#15. 承認する'
   references: []
   checks: [K04-30]
-  next: [record-approval]
+  next: [make-rework-brief, record-approval]
 
 # ---- 工程5
 
@@ -1473,7 +1535,7 @@ tasks:
     - 'visual-grammar.md#含意の語彙'
     - 'visual-grammar.md#A と B: 含意の照合'
   checks: [K05-05, K05-12, K05-13, K05-14, K05-15]
-  next: [approve-proof]
+  next: [make-rework-brief, approve-proof]
 
 - id: restore-point-from-proof
   stage: 5
@@ -1535,7 +1597,7 @@ tasks:
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
   checks: [K05-16]
-  next: [approve-proof]
+  next: [make-rework-brief, approve-proof]
 
 - id: build-placeholder-deck
   stage: 5
@@ -1567,7 +1629,7 @@ tasks:
     - 'stages/05-proof.md#12. 承認する'
   references: []
   checks: [K05-17]
-  next: [record-approval]
+  next: [make-rework-brief, record-approval]
 
 # ---- 工程6
 
