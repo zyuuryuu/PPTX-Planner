@@ -38,6 +38,7 @@ description: スライド資料の工程5(立証設計)で、設計セッショ�
 - 設計の判断の記録は、全文を読まない。`tools/decisions_index.py` の索引を読み、要る判断だけを `--id` で開く。
 - 章を書く執筆は、章の作業票と型の見本だけを読む。上流の成果物は開かない。
 - 工程表に `direct` がある作業は、作業1件だけの小さなスキルで行う([Claude Code での実現](../../../docs/environments/claude-code.md)の「小さなスキル」)。
+- 工程4と5の承認の答えの反映と、工程5の検査の後の直しは、`tools/rework_packet.py` の作業票だけで行う([作業票で直す](../../../docs/rework.md#作業票で直す))。
 - 裁定は、`tools/ruling_packet.py` の抜粋を先に読む。工程7の章の裁定は、同じ道具が作る作業票だけで行う。機械の検査の出力は `--brief` で受け取る。
 - 道具を40回使っても終わらないときは、そこまでの成果をコミットし、残りを報告して終える。続きは新しい呼び出しで行う。
 
@@ -84,7 +85,8 @@ description: スライド資料の工程5(立証設計)で、設計セッショ�
 
 | 順 | 作業 | 名前 | 工程 | 手順 |
 |---|---|---|---|---|
-| 1 | `record-approval` | ユーザーの承認を状態の記録に書く | 0〜6 | [`deck-design-0`](../deck-design-0/tasks/record-approval.md) が持つ |
-| 2 | `write-proof-skeleton` | 主張の種類と表現の偏りを決める | 5 | [tasks/write-proof-skeleton.md](tasks/write-proof-skeleton.md) |
-| 3 | `write-proof-chapter` | 章のスライドの立証の設計を書く | 5 | [tasks/write-proof-chapter.md](tasks/write-proof-chapter.md) |
-| 4 | `integrate-proof` | つないだ立証の設計を直す | 5 | [tasks/integrate-proof.md](tasks/integrate-proof.md) |
+| 1 | `write-rework` | 検査の指摘か、承認の答えを受けて直す | 4〜5 | [`deck-design-4`](../deck-design-4/tasks/write-rework.md) が持つ |
+| 2 | `record-approval` | ユーザーの承認を状態の記録に書く | 0〜6 | [`deck-design-0`](../deck-design-0/tasks/record-approval.md) が持つ |
+| 3 | `write-proof-skeleton` | 主張の種類と表現の偏りを決める | 5 | [tasks/write-proof-skeleton.md](tasks/write-proof-skeleton.md) |
+| 4 | `write-proof-chapter` | 章のスライドの立証の設計を書く | 5 | [tasks/write-proof-chapter.md](tasks/write-proof-chapter.md) |
+| 5 | `integrate-proof` | つないだ立証の設計を直す | 5 | [tasks/integrate-proof.md](tasks/integrate-proof.md) |
