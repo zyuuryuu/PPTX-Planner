@@ -61,6 +61,7 @@ REQUIRED = ("id", "stage", "name", "role", "skill", "inputs", "outputs", "sectio
 DIRECT = ("name", "agent", "model", "arguments", "body", "basis")   # 小さなスキル(direct)の項目
 DIRECT_MODELS = ("opus", "sonnet", "haiku")
 AGENT = ("description", "tools", "prompt")   # 専用のエージェントの項目
+GUARDED_TOOLS = ("Read", "Write", "Edit")   # 番人(tools/path_guard.py)が判定できる道具
 OPTIONAL = ("notes", "direct", "command", "restricted", "restricted_by", "start", "end")
 BOUNDARY = ("external_inputs", "final_outputs")
 LISTS = ("inputs", "outputs", "sections", "references", "checks", "next")
@@ -299,8 +300,10 @@ def check_direct(plan, docs):
     for name, entry in plan.agents.items():
         if not isinstance(name, str) or not SKILL_NAME.fullmatch(name):
             errors.append(f"agents の {name}: 名前が小文字とハイフンの形でない")
-        if not isinstance(entry, dict) or set(entry) != set(AGENT):
-            errors.append(f"agents の {name}: 項目は {'、'.join(AGENT)} である")
+        if not isinstance(entry, dict) or set(entry) - {"guard"} != set(AGENT):
+            errors.append(f"agents の {name}: 項目は {'、'.join(AGENT)} である。guard は省ける")
+        elif entry.get("guard", True) is not True or (entry.get("guard") and set(entry["tools"]) - set(GUARDED_TOOLS)):
+            errors.append(f"agents の {name}: guard は true だけを書く。使える道具は {'、'.join(GUARDED_TOOLS)} だけである")
         elif not isinstance(entry["tools"], list) or not entry["tools"] or any(
                 not isinstance(x, str) or not x for x in entry["tools"] + [entry["description"], entry["prompt"]]):
             errors.append(f"agents の {name}: tools は空でない文字列の一覧、ほかは文で書く")
@@ -326,7 +329,8 @@ def check_direct(plan, docs):
             errors.append(f"{tid}: direct の arguments と basis は文字列で書く")
         if not isinstance(d["body"], str) or "#" not in d["body"] or isinstance(docs.resolve(d["body"])[1], str):
             errors.append(f"{tid}: direct の body {d['body']}: 実在する「文書#見出し」でない")
-    errors += [f"agents の {name}: どの作業の direct にもない" for name in plan.agents if name not in used]
+    errors += [f"agents の {name}: どの作業の direct にもない" for name, entry in plan.agents.items()
+               if name not in used and not (isinstance(entry, dict) and entry.get("guard"))]   # 番人つきは、動作を確かめてから使う
     return errors
 
 

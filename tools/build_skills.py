@@ -401,7 +401,21 @@ def direct_skill(src, task):
 
 def agent_lines(entry, name):
     front = {"name": name, "description": entry["description"], "tools": ", ".join(entry["tools"]), "omitClaudeMd": True}
-    return front_matter(front) + [entry["prompt"]]
+    lines = front_matter(front)
+    if entry.get("guard"):
+        end = lines.index("---", 1)
+        lines[end:end] = guard_hooks()
+    return lines + [entry["prompt"]]
+
+
+def guard_hooks():
+    """番人(tools/path_guard.py)を、このエージェントの道具の前後に呼ぶ指定。ほかの作業には効かない。
+    当てるのは、エージェントに持たせる道具(tools)だけである。全ての道具に当てると、完了の報告まで止まる。"""
+    out = ["hooks:"]
+    for event in ("PreToolUse", "PostToolUse"):
+        out += [f"  {event}:", '    - matcher: "Read|Write|Edit"', "      hooks:", "        - type: command",
+                """          command: 'python3 "$CLAUDE_PROJECT_DIR/tools/path_guard.py"'"""]
+    return out
 
 
 class Page:
