@@ -915,48 +915,44 @@ def test_brief(t):
     shutil.rmtree(deck.parent)
 
 
-def test_path_guard(t):
-    """入力を限る作業の番人(tools/path_guard.py): 写しの外を止め、跡のない結果を受け入れない。"""
-    import json as _j
-    root = Path(tempfile.mkdtemp())
-    (root / "tools").mkdir()
-    guard = shutil.copy(HERE / "path_guard.py", root / "tools")
-    one, two = root / "restricted" / "w-ch1", root / "restricted" / "w-ch2"
-    for place in (one, two):
-        (place / "views").mkdir(parents=True)
-        (place / "results").mkdir()
-        (place / "views" / "a.yaml").write_text("a: 1\n", encoding="utf-8")
-    (root / "secret.yaml").write_text("b: 2\n", encoding="utf-8")
-    (one / "views" / "link.yaml").symlink_to(root / "secret.yaml")
+def test_seclude(t):
+    """入力を限る作業の間だけ元のファイルを外す道具(tools/seclude.py): 外し、戻し、結果だけを取り込む。"""
+    repo = Path(tempfile.mkdtemp())
+    for name in (".git", ".claude", "restricted/old"):
+        (repo / name).mkdir(parents=True)
+    (repo / "restricted" / "old" / "a.txt").write_text("前の作業\n", encoding="utf-8")
+    shutil.copytree(HERE, repo / "tools", ignore=shutil.ignore_patterns("__pycache__", "node_modules"))
+    shutil.copytree(MINI, repo / "deck")
+    before = {str(p.relative_to(repo)): p.read_bytes() for p in repo.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
 
-    def call(tool_name, path, event="PreToolUse", agent="x1"):
-        body = {"agent_id": agent, "tool_name": tool_name, "tool_input": {"file_path": str(path)}, "cwd": str(root), "hook_event_name": event}
-        return subprocess.run([sys.executable, guard], input=_j.dumps(body), capture_output=True, text=True).returncode
+    def run(*args):
+        r = subprocess.run([sys.executable, *map(str, args)], capture_output=True, text=True, cwd=repo)
+        return r.returncode, r.stdout, r.stderr
 
-    def accepted():
-        return subprocess.run([sys.executable, guard, "--accept", str(one)], capture_output=True, text=True).returncode == 0
-
-    result = one / "results" / "ch1.yaml"
-    result.write_text("c: 3\n", encoding="utf-8")
-    t.expect(not accepted(), "番人の跡がない結果は、受け入れない")
-    t.expect(call("Read", one / "views" / "a.yaml") == 0 and call("Write", result) == 0, "番人は、写しの読みと結果の書きを通す")
-    stopped = {"写しの外": ("Read", root / "secret.yaml"), "上にたどる書き方": ("Read", f"{one}/views/../../../secret.yaml"),
-               "リンクの先": ("Read", one / "views" / "link.yaml"), "ほかの章の写し": ("Read", two / "views" / "a.yaml"),
-               "写しへの書き込み": ("Write", one / "views" / "a.yaml"), "番人の跡": ("Write", one / "guard" / "log.jsonl"),
-               "ほかの道具": ("Bash", one / "views" / "a.yaml")}
-    passed = [name for name, (tool_name, path) in stopped.items() if call(tool_name, path) != 2]
-    t.expect(not passed, "番人は、写しの外、リンクの先、ほかの章、写しへの書き込み、ほかの道具を止める", str(passed))
-    bad = subprocess.run([sys.executable, guard], input="読めない", capture_output=True, text=True).returncode
-    t.expect(bad == 2, "番人は、読めない呼び出しを止める", str(bad))
-    t.expect(not accepted(), "書いた後の跡がない結果は、受け入れない")
-    call("Write", result, "PostToolUse")
-    t.expect(accepted(), "跡と中身が一致する結果は、受け入れる")
-    result.write_text("c: 4\n", encoding="utf-8")
-    t.expect(not accepted(), "跡の後に変わった結果は、受け入れない")
-    agent = (HERE.parent / ".claude" / "agents" / "deck-guarded.md").read_text(encoding="utf-8")
-    t.expect("PreToolUse:" in agent and "PostToolUse:" in agent and "tools: Read, Write, Edit\n" in agent and "path_guard.py" in agent,
-             "番人つきのエージェントに、道具の前後のフックがある", agent[:300])
-    shutil.rmtree(root)
+    code, out, err = run("tools/seclude.py", "open", "deck", "--chapter", "ch1")
+    outside = [p for p in repo.rglob("*") if p.is_file() and ".git" not in p.parts and not p.match("restricted/*/views/brief-*.yaml")]
+    line = next((x for x in out.split("\n") if x.startswith("/deck-slides-chapter ")), "")
+    close = next((x for x in out.split("\n") if x.startswith("python3 ")), "").split()[1:]
+    t.expect(code == 0 and not outside and line and close, "seclude.py open は、作業の場所に作業票だけを残し、起動の行と戻す命令を出す", f"{outside[:5]} {(out + err)[-300:]}")
+    if not (line and close):
+        return
+    place = repo / line.split()[1]
+    (place / "results" / "07-slides" / "ch1.yaml").write_text("- id: ch1-s1\n", encoding="utf-8")
+    (place / "results" / "07-slides" / "ch2.yaml").write_text("- id: ch2-s1\n", encoding="utf-8")
+    code, out, err = run(*close)
+    draft = "deck/work/chapter-draft/ch1/07-slides/ch1.yaml"
+    after = {str(p.relative_to(repo)): p.read_bytes() for p in repo.rglob("*") if p.is_file() and "__pycache__" not in p.parts}
+    t.expect(code == 0 and after.pop(draft, b"") == b"- id: ch1-s1\n" and after == before and "取り込まなかった: results/07-slides/ch2.yaml" in out,
+             "seclude.py close は、元の中身を全て戻し、その章の結果だけを取り込む", (out + err)[-300:])
+    (repo / "deck/work/chapter-draft/ch1/check.txt").write_text("直す\n", encoding="utf-8")
+    code, out, err = run("tools/seclude.py", "open", "deck", "--chapter", "ch1", "--fix")
+    t.expect(code == 0 and "/views/check.txt" in out and len(list(repo.glob("restricted/*/results/07-slides/ch1.yaml"))) == 1,
+             "seclude.py open --fix は、前の下書きと検査の結果を渡す", (out + err)[-300:])
+    (repo / "deck").mkdir()
+    close = next((x for x in out.split("\n") if x.startswith("python3 ")), "").split()[1:]
+    code, out, err = run(*close)
+    t.expect(code != 0 and "同じ名前がある: deck" in err, "seclude.py close は、戻す先に同じ名前があれば、上書きせずに止める", (out + err)[-300:])
+    shutil.rmtree(repo)
 
 
 def test_ruling_packet(t):
@@ -1153,7 +1149,7 @@ def test_role_model(t):
 def test_direct_skill(t):
     """作業1件の小さなスキル(工程表の direct)。起動の行、分けた作業票、もとの文面の変化を止めること。"""
     code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--target", "deck")
-    t.expect(code == 0 and out.startswith("/deck-storyline-chapter deck ch2\n"),
+    t.expect(code == 0 and out.startswith("/deck-storyline-chapter deck ch2\n") and "`make-storyline-chapter-brief`" in out,
              "work_order.py は、direct のある作業で、小さなスキルの起動の行を出す", (out + err)[:300])
     code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--session")
     t.expect(code == 0 and out.startswith("/deck-design-4\n"), "--session では、子セッションへの作業票を出す", (out + err)[:300])
@@ -1195,6 +1191,13 @@ def test_direct_skill(t):
     agent.write_text(agent.read_text(encoding="utf-8") + "手で足した行\n", encoding="utf-8")
     code, out, err = tool("build_skills.py", "--check", "--root", root)
     t.expect(code == 1 and ".claude/agents/deck-author.md" in out, "専用のエージェントを手で直すと、--check が止める", (out + err)[:300])
+    plan = root / "docs" / "tasks.yaml"
+    kept = plan.read_text(encoding="utf-8")
+    lines = [x for x in kept.split("\n") if not x.startswith("    secluded: ")]
+    plan.write_text("\n".join(lines), encoding="utf-8")
+    code, out, err = tool("build_skills.py", "--check", "--root", root)
+    t.expect(code != 0 and "secluded: true を書く" in out + err, "入力を限る作業の小さなスキルは、元のファイルを外す指定がなければ止める", (out + err)[:300])
+    plan.write_text(kept, encoding="utf-8")
     doc = root / "docs" / "stages" / "04-storyline.md"
     doc.write_text(doc.read_text(encoding="utf-8").replace("2つの主張をつながない。題は、", "2つの主張をつながない。題は必ず、", 1), encoding="utf-8")
     code, out, err = tool("build_skills.py", "--root", root)
@@ -1286,7 +1289,7 @@ def main(argv=None):
     test_empty_terms(t)
     test_k05_16(t)
     test_brief(t)
-    test_path_guard(t)
+    test_seclude(t)
     test_ruling_packet(t)
     test_chapter_check(t)
     test_wording(t)

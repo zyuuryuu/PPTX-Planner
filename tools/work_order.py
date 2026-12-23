@@ -474,6 +474,11 @@ def for_direct(src, task, args):
     briefs = {i for i in task["inputs"] if i.startswith("「")}   # 作業票は、名前の決まらない入力で書く
     makers = [t["id"] for t in src.plan.tasks if t["role"] == "machine" and set(t["outputs"]) & briefs]
     first = f"作業票を作ってから({'、'.join(f'`{m}`' for m in makers)})、" if makers else ""
+    if direct.get("secluded"):
+        return [f"python3 tools/seclude.py open {args.target[0] if args.target else PLACEHOLDER} --chapter {args.chapter or '<章のID>'}", "", header(task),
+                "上の命令を実行し、出た行でスキルを起動する。終わったら、出た命令で元に戻す。子セッションは起こさない。",
+                "動いている間は、元のファイルが作業の場所から外れている。ほかの作業をしない。",
+                "起動できないときは、`--session` を付けて、子セッションへの作業票を出す。"] + next_lines(src, task)
     line = f"/{direct['name']} {args.target[0] if args.target else PLACEHOLDER} {args.chapter or '<章のID>'}"
     return [line, "", header(task),
             f"{first}上の行でスキルを起動する。子セッションは起こさない。",

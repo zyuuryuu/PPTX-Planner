@@ -20,6 +20,7 @@
 #                 body      スキルの本文にする見出し。「文書#見出し」の形で書く
 #                 basis     本文の要点のもとにした箇所(sections と references と checks)の指紋。もとが変わると、道具が誤りにする。
 #                           本文を見直してから、道具が示す値に直す
+#                 secluded  入力を限る作業だけに true と書く。元のファイルを作業の場所から外している間だけ動かす(tools/seclude.py)
 #   command     機械の作業だけに書く。今ある道具で実行できる場合は、そのコマンド。なければ null
 #   inputs      読む成果物のファイル名。項目まで絞る場合は「ファイル#項目」の形で書く。
 #               項目を除く場合は「ファイル#-項目」の形で書く。restricted の作業では、この書き方から機械が写しを作る
@@ -50,12 +51,6 @@ agents:
     description: スライド資料の作業1件を、渡された材料だけで書く。スキルが指定したときだけ使う。
     tools: [Read, Write, Edit]
     prompt: 渡された手順と材料だけで、作業を1件行う。材料の外のファイルを開かない。結果は、指定されたファイルに書く。材料で足りないときは、推測で補わず、足りない点を報告する。
-  # 入力を限る作業のための、番人つきのエージェント。渡した写しの外に触れると、道具の前で止まる。動作を確かめるまで、どの作業にも使わない
-  deck-guarded:
-    description: スライド資料の、入力を限る作業1件を、渡された写しだけで行う。スキルが指定したときだけ使う。
-    tools: [Read, Write, Edit]
-    guard: true
-    prompt: 渡された手順と写しだけで、作業を1件行う。写しの外のファイルを開かない。結果は、指定された results/ の下に書く。写しで足りないときは、推測で補わず、足りない点を報告する。
 
 # 担当ごとの項目。
 #   rules   スキルの「守ること」に写す見出し。「文書#見出し」の形で書く
@@ -1897,6 +1892,7 @@ tasks:
   sections:
     - 'stages/07-slide-spec.md#前文'
     - 'stages/07-slide-spec.md#1. 章を割り振る'
+    - 'stages/07-slide-spec.md#小さなスキルで書く'
   references:
     - 'organization.md#PM'
     - 'organization.md#章の作業票'
@@ -1913,6 +1909,14 @@ tasks:
     - '報告の前に python3 tools/chapter_check.py <資料のディレクトリ> --chapter <章のID> を実行し、「執筆が直す」を直す(3回まで)。残ったものと「上流に戻す」は報告に写す'
   role: writer
   skill: deck-write
+  direct:
+    name: deck-slides-chapter
+    agent: deck-author
+    model: opus
+    arguments: <作業の置き場> <章のID> [直しの指摘のファイル]
+    body: 'stages/07-slide-spec.md#章ごとのスキルの本文'
+    basis: 025b2b5fb5bb
+    secluded: true
   inputs: ['「章の作業票」', 06-samples/]
   restricted: true
   restricted_by: ['organization.md#章の作業票', 'organization.md#セッションの分離']
