@@ -1217,6 +1217,8 @@ def test_ruling_edits(t):
     check = deck / "work" / "chapter-draft" / "ch1" / "check.txt"
     t.expect(code == 1 and check.is_file() and all(x in check.read_text(encoding="utf-8") for x in ("## 執筆が直す", "ch1-s4 の text", "新しい要点")),
              "ruling_edits.py --finish は、当てなかった指示を執筆に回す", (out + err)[-400:])
+    t.expect("根拠より広い言い切りの疑い" in out and "「多くは」(F017)" in out,
+             "ruling_edits.py --finish は、文を縮めて限定(多くは)を落とした直しを知らせる", (out + err)[-600:])
 
     for x in ("07-slides", "06-samples"):
         shutil.rmtree(deck / x)

@@ -14,6 +14,7 @@
   1. 上流から写す項目(題、要点、限定など)を、今の 04-storyline.yaml に合わせる。
   2. 裁定の後に直された見本を、同じIDのスライドに写し直す。
   3. 章を描いて検査し、執筆に残る直しを work/chapter-draft/<章>/check.txt に書く。残らなければ、執筆は要らない。
+     根拠より広い言い切りの疑い(KX-34)は、執筆に回さずに出す。章の受け入れの作業票にも載る。
 
 終了コード: --finish で執筆に残る直しがあれば 1、引数か書式の誤りは 2。
 """
@@ -266,7 +267,8 @@ class Chapter:
         back = C.dicts(done.get("returned"))
         touched = {str(e.get("slide")) for e in edits_of(ruling)} | set(re.findall(r"\bch\d+-s\d+\b", "\n".join(rows)))
         proof = {k: v for k, v in self.changed_proof(done["base"]).items() if k in self.slides and k not in touched and k not in samples and v != ["question"]}
-        own, up, _, _ = chapter_check.examine(self.root, self.chapter)
+        own, up, warn, _ = chapter_check.examine(self.root, self.chapter)
+        self.widened(warn)
         dismissed = table_rows(section(ruling, "却下"))
         own = [x for x in own if not self.is_dismissed(x, dismissed)]
         lines = ["## 執筆が直す", ""]
@@ -291,6 +293,14 @@ class Chapter:
         print("\n".join(lines))
         print(f"{self.chapter}: 執筆に残る直しが {count}件ある。{self.check} に書いた。seclude.py open --fix で執筆に渡す")
         return 1
+
+    @staticmethod
+    def widened(warn):
+        """根拠より広い言い切りの警告を出す。裁定が決めた文は、執筆の目を通らずに載るためである。"""
+        lines = [x for x in warn if "(KX-34)" in x]
+        if lines:
+            print(f"## 根拠より広い言い切りの疑い {len(lines)}件(執筆は起こさない。章の受け入れで、根拠の事実と比べる)")
+            print("\n".join(f"- {x}" for x in lines))
 
     @staticmethod
     def is_dismissed(line, dismissed):

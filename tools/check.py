@@ -1250,7 +1250,7 @@ def k02_answers(d, r):
 # 上流の項目から引き継ぐ限定は、上流が写したもの(文に文字列のまま含むもの、qualifiers にあるもの)である。
 # 上流が not_copied に書いた限定は、そこで検査セッションが理由を見るため、下流には引き継がない。
 
-QUALIFIER_PARTIAL = "根拠の限定のそれぞれが、文か qualifiers に文字列のまま(全角と半角、空白の違いは除く)あるか、not_copied に理由とともにあることを見る。" \
+QUALIFIER_PARTIAL = "根拠の限定のそれぞれが、文か qualifiers に文字列のまま(全角と半角、空白の違いは除く)あるか、not_copied に理由とともにあることと、理由が引く自分の文の語句がその文にあることを見る。" \
                     "写さない理由が正しいか、より強いこと、広いことを述べていないかは、検査セッションが見る"
 
 
@@ -1263,8 +1263,49 @@ def not_copied_of(unit, key="not_copied"):
     return {text_of(e.get("qualifier")): text_of(e.get("reason")).strip() for e in dicts(unit.get(key))}
 
 
-def qualifier_check(R, item, required, texts, listed, not_copied):
-    """required(限定 -> どこから来たか)を、文(texts)、qualifiers(listed)、not_copied と照合する。写したものの集合を返す。"""
+OWN_TEXT_RE = re.compile(r"(?:^|[。、）)])\s*(章の|節の|この)?(?:要点|文|答え|主張|要約|題)の$")
+SAYS_RE = re.compile(r"(?:の語)?で、?(?:述べ|示し|書い|言っ)")
+
+
+def outer_quotes(s):
+    """一番外側の「」の (始まり, 終わりの次, 中身)。"""
+    out, depth, start = [], 0, 0
+    for i, ch in enumerate(s):
+        if ch == "「":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == "」" and depth:
+            depth -= 1
+            if depth == 0:
+                out.append((start, i + 1, s[start + 1:i]))
+    return out
+
+
+def quoted_own_words(reason):
+    """写さない理由が「要点の「X」で述べている」の形で引く、自分の文の語句。(章か節の文を指す語, X) の並び。ほかの項目を指す引用は拾わない。"""
+    found, i = outer_quotes(reason), 0
+    while i < len(found):
+        j = i
+        while j + 1 < len(found) and re.fullmatch(r"[と、や]?", reason[found[j][1]:found[j + 1][0]]):
+            j += 1
+        m = OWN_TEXT_RE.search(reason[:found[i][0]])
+        if m and SAYS_RE.match(reason[found[j][1]:]):
+            for k in range(i, j + 1):
+                yield m.group(1) if m.group(1) in ("章の", "節の") else None, found[k][2]
+        i = j + 1
+
+
+def unit_points(d):
+    """全ての章と節の要点を続けた文字列。"""
+    if "unit_points" not in d._data:
+        d._data["unit_points"] = "".join(text_of(u.get("point")) + "\n" for ch in d.chapters for u in [ch] + dicts(ch.get("sections")))
+    return d._data["unit_points"]
+
+
+def qualifier_check(R, item, required, texts, listed, not_copied, d=None):
+    """required(限定 -> どこから来たか)を、文(texts)、qualifiers(listed)、not_copied と照合する。写したものの集合を返す。
+    写さない理由が引く自分の文の語句が、その文にあるかも見る。文を縮めて語句が消えると、限定を述べる所がなくなるためである。"""
     body = "".join(qnorm(t) for t in texts)
     have = {qnorm(q) for q in listed}
     nc = {qnorm(k): v for k, v in not_copied.items()}
@@ -1279,9 +1320,14 @@ def qualifier_check(R, item, required, texts, listed, not_copied):
             bad.append(f"「{q}」({origin})の not_copied に理由がない")
         else:
             bad.append(f"「{q}」({origin})")
+    own = "\n".join(map(text_of, texts))
+    gone = [f"「{q}」の理由が引く「{x}」" for q, reason in not_copied.items() for upper, x in quoted_own_words(reason)
+            if not quote_found(x, own + ("\n" + unit_points(d) if upper and d else ""))]
     quote = f"根拠の限定 {len(required)}件: 写した {len(required) - len(noted) - len(bad)}件、not_copied {len(noted)}件" + \
             (f"({'、'.join(noted)})" if noted else "")
-    R.judge(not bad, item, quote, "文にも qualifiers にもなく、not_copied にもない限定がある: " + "、".join(bad))
+    problems = (["文にも qualifiers にもなく、not_copied にもない限定がある: " + "、".join(bad)] if bad else []) + \
+        (["写さない理由が引く語句が、その文にない: " + "、".join(gone) + "。限定を文か qualifiers に写すか、理由を今の文に合わせる"] if gone else [])
+    R.judge(not problems, item, quote, "。".join(problems))
     return kept
 
 
@@ -1334,7 +1380,7 @@ def k02_04(d, r):
     for qid, a in d.answers.items():
         if unknown_answer(a.get("answer")):
             continue
-        qualifier_check(R, qid, required.get(qid, {}), [a.get("answer")], as_list(a.get("qualifiers")), not_copied_of(a))
+        qualifier_check(R, qid, required.get(qid, {}), [a.get("answer")], as_list(a.get("qualifiers")), not_copied_of(a), d)
 
 
 def claim_kept(d):
@@ -1356,7 +1402,7 @@ def k02_claims_qualifiers(d, r):
     R11, R22 = r.of("K02-11", CLAIMS), r.of("K02-22", CLAIMS)
     for cid, c in d.claims.items():
         qualifier_check(R11, cid, facts_qualifiers(d, c.get("evidence")), [c.get("statement")],
-                        as_list(c.get("qualifiers")), not_copied_of(c))
+                        as_list(c.get("qualifiers")), not_copied_of(c), d)
     doc = d.claims_doc
     if isinstance(doc.get("summary"), str):
         req = {}
@@ -1364,7 +1410,7 @@ def k02_claims_qualifiers(d, r):
             for q in kept:
                 req.setdefault(q, cid)
         qualifier_check(R22, "summary", req, [doc["summary"]], as_list(doc.get("summary_qualifiers")),
-                        not_copied_of(doc, "summary_not_copied"))
+                        not_copied_of(doc, "summary_not_copied"), d)
 
 
 @check("K03-08", "K03-09", needs=[CHAPTERS, CLAIMS, ANSWERS, SOURCES],
@@ -1380,7 +1426,7 @@ def k03_qualifiers(d, r):
             for cid in as_list(ch.get("claims")):
                 for q in ckept.get(cid, ()):
                     req.setdefault(q, cid)
-            qualifier_check(R8, ch.get("id"), req, [ch.get("point")], as_list(ch.get("qualifiers")), not_copied_of(ch))
+            qualifier_check(R8, ch.get("id"), req, [ch.get("point")], as_list(ch.get("qualifiers")), not_copied_of(ch), d)
         for sec in dicts(ch.get("sections")):
             if not isinstance(sec.get("point"), str):
                 continue
@@ -1388,7 +1434,7 @@ def k03_qualifiers(d, r):
             for qid in as_list(sec.get("from")):
                 for q in akept.get(qid, ()):
                     req.setdefault(q, qid)
-            qualifier_check(R9, sec.get("id"), req, [sec.get("point")], as_list(sec.get("qualifiers")), not_copied_of(sec))
+            qualifier_check(R9, sec.get("id"), req, [sec.get("point")], as_list(sec.get("qualifiers")), not_copied_of(sec), d)
 
 
 @check("K02-06", needs=[CLAIMS, PLAN])
@@ -1856,7 +1902,7 @@ def k04_19(d, r):
         point, listed = story_point(d, s)
         if point is None:
             continue
-        qualifier_check(R, s.get("id"), facts_qualifiers(d, s.get("evidence")), [point], listed, not_copied_of(s))
+        qualifier_check(R, s.get("id"), facts_qualifiers(d, s.get("evidence")), [point], listed, not_copied_of(s), d)
 
 
 @check("K04-26", "K04-27", "K04-28", needs=[STATES, CHAPTERS, BRIEF],
@@ -3057,6 +3103,133 @@ def kx_32(d, r, texts):
         r.of("KX-32", t.artifact).judge(not problems, t.where, t.value, "。".join(dict.fromkeys(problems)))
 
 
+CONTENT_WORD_RE = re.compile(rf"[{KANJI}]{{2,}}|[ァ-ヴー]{{2,}}")
+# 限る語と、根拠の事実にあれば限ってよいとみなす語
+LIMIT_WORDS = (
+    (re.compile(r"(だけ)(?:である|だ(?!け)|が|は|$|、|で、)|(のみ)(?:である|だ|が|$|、|で、)"), re.compile(r"だけ|のみ|限|しか|以外|除")),
+    (re.compile(r"(必ず(?!しも)|常に|いつも|例外なく|一切|あらゆる)"),
+     re.compile(r"必ず(?!しも)|常に|いつも|必要がある|なければならない|例外なく|一切|あらゆる|全て|すべて")),
+)
+MAY_RE = re.compile(r"場合[がも]ある|こと[がも]ある|おそれがある")
+SOFT_RE = re.compile(r"場合|こと[がも]|おそれ|[もと]よい|[もと]良い|可能|だろう|多い|原則|基本|うる|限|ときに|なりやす|がち|よっては|できる|認め|省け|かもしれ")
+
+
+def fact_topic(statement):
+    """事実の文の、対象の句「AのBとC」の (A, [B, C])。B の側の語が2つ以上のときだけ返す。
+    語が1つでは、別の話の同じ語(「見出し」「名称」など)と見分けられないためである。"""
+    s = quote_norm(statement).split("。")[0]
+    m = re.match(r"^(?:(?:[^、の「」]{1,8}|「[^」]*」)は、)?([^、]{3,40}?)(?:について|に関して|に特に|には|では|は|が)", s)
+    m = m and re.search(r"([^の]*)の([^の]+)$", m.group(1))
+    if not m:
+        return None
+    a, b = CONTENT_WORD_RE.findall(m.group(1))[-1:], CONTENT_WORD_RE.findall(m.group(2))
+    return (a[0], b) if a and len(b) >= 2 else None
+
+
+def basis_of(d, t):
+    """文(Text)の根拠の事実のIDと、同じ項目の限定と理由の文字列、案として示すか。"""
+    facts, unit, extra = [], {}, []
+    if t.artifact == CLAIMS:
+        doc = d.claims_doc
+        if t.item is None:
+            unit = {"qualifiers": doc.get("summary_qualifiers"), "not_copied": doc.get("summary_not_copied")}
+            facts = [f for c in d.claims.values() for f in as_list(c.get("evidence"))]
+        else:
+            unit = d.claims.get(t.item) or {}
+            facts = as_list(unit.get("evidence"))
+    elif t.artifact == CHAPTERS:
+        chapter = next((ch for ch in d.chapters if ch.get("id") == t.item), None)
+        if chapter:
+            unit = chapter
+            facts = [f for c in as_list(chapter.get("claims")) for f in as_list((d.claims.get(c) or {}).get("evidence"))]
+        else:
+            unit = (d.sections.get(t.item) or (None, {}))[1] or {}
+            facts = [f for q in as_list(unit.get("from")) for f in d.answer_evidence(q)]
+    else:
+        story = d.story_by_id.get(t.item) or {}
+        unit = story
+        point, listed = story_point(d, story)
+        extra = [point] + listed
+        facts = as_list(story.get("evidence"))
+        if t.artifact != STORY:
+            unit = next((s for _, s in d.slide_specs() if s.get("id") == t.item), {})
+            facts = as_list(unit.get("sources"))
+    listed = as_list(unit.get("qualifiers")) + [v for e in dicts(unit.get("not_copied")) for v in e.values()] + extra
+    return [f for f in dict.fromkeys(facts) if f in d.facts], quote_norm("\n".join(map(text_of, listed))), unit.get("provenance") == "proposal"
+
+
+def point_only_reasons(d, slide, body):
+    """要点だけを見て「関わらない」とした限定のうち、その事実をスライドの中身が述べているもの。
+    中身が述べているかは、事実の文の語の半分以上が中身にあることで見る。"""
+    out, required = [], facts_qualifiers(d, slide.get("sources"))
+    notes = {**not_copied_of(d.story_by_id.get(slide.get("id"), {})), **not_copied_of(slide)}
+    for q, reason in notes.items():
+        if q not in required or quote_norm(q) in body or "要点" not in reason or not re.search(r"述べない|述べず|述べていない|関わらない", reason):
+            continue
+        words = set(CONTENT_WORD_RE.findall(quote_norm(d.facts[required[q]].get("statement"))))
+        if words and sum(w in body for w in words) * 2 >= len(words):
+            out.append(f"「{short(q, 30)}」({required[q]})")
+    return out
+
+
+@check("KX-34", needs=[SOURCES],
+       partial="根拠の事実を持つ項目の文だけを、語の形で見る。言い換えて広げた文、対象の句を「AのBとC」の形で書いていない事実、因果の付け足しは拾えない")
+def kx_34(d, r, texts):
+    """根拠より広い言い切り: 対象の語の抜け、根拠にない「だけ」「必ず」、「場合がある」の抜けを挙げる。"""
+    whole = {}
+    for t in texts:
+        if t.kind != "notes":      # ノートだけにある対象の語は、画面を見る読み手に届かない
+            whole.setdefault((t.artifact, t.item), []).append(quote_norm(t.value))
+    terms = sorted({quote_norm(x) for x in Vocabulary(d).terms if any(rx.search(quote_norm(x)) for rx, _ in LIMIT_WORDS)}, key=len, reverse=True)
+    basis = {}
+    for t in texts:
+        key = (t.artifact, t.item)
+        if key not in basis:
+            basis[key] = basis_of(d, t)
+        ids, listed, proposal = basis[key]
+        if not ids:
+            continue
+        value, problems = quote_norm(strip_refs(t.value)), []
+        said = quote_norm("".join(text_of(d.facts[f].get(k)) for f in ids for k in ("statement", "quote", "qualifiers")))
+        body = "\n".join(whole.get(key, [])) + listed
+        for f in ids:
+            fact, topic = d.facts[f], fact_topic(d.facts[f].get("statement"))
+            if topic and t.kind not in ("title", "notes"):    # 題は短い名詞なので、対象の語を省いてよい
+                a, others = topic
+                first = quote_norm(fact.get("statement")).split("。")[0]
+                copied = any(len(quote_norm(q)) >= 5 and quote_norm(q) in value and quote_norm(q) in first
+                             for q in map(text_of, as_list(fact.get("qualifiers"))))
+                if all(w in value for w in others) and a not in body:
+                    problems.append(f"{f} は「{a}」の「{'」「'.join(others)}」について述べるが、「{a}」がない。対象が広がっていないか")
+                elif copied and a in value and not any(w in value for w in others):
+                    problems.append(f"{f} の対象「{'」「'.join(others)}」がなく、「{a}」全体について述べた文に読める")
+            for source in quote_norm(text_of(fact.get("quote")) or text_of(fact.get("statement"))).split("。"):
+                for m in MAY_RE.finditer(source):
+                    before = re.split(r"[、「」()]", source[:m.start()])[-1]
+                    core = re.sub(rf"[{HIRA}]{{1,2}}$", "", before)[-6:]
+                    hit = len(core) >= 3 and re.search(rf"[{KANJI}ァ-ヴ]", core) and next(
+                        (s for s in sentences(value) if core in s and not SOFT_RE.search(s)), None)
+                    if hit:
+                        problems.append(f"{f} は「{before}{m.group()}」と述べるが、「{short(hit, 40)}」と言い切っている")
+        if not proposal:
+            masked = value
+            for x in terms:
+                masked = masked.replace(x, "〓")
+            for rx, basis_rx in LIMIT_WORDS:
+                m = next((m for s in sentences(masked) if (m := rx.search(s))), None)
+                if m and not basis_rx.search(said):
+                    problems.append(f"根拠の事実({'、'.join(ids[:4])}{'など' if len(ids) > 4 else ''})に、「{next(filter(None, m.groups()))}」と限る語がない")
+        r.of("KX-34", t.artifact).judge(not problems, t.where, t.value, "。".join(dict.fromkeys(problems)))
+    if any(t.artifact.startswith(SLIDES) for t in texts):
+        for name, s in d.slide_specs():
+            body = "\n".join(quote_norm(t.value) for t in texts
+                             if (t.artifact, t.item) == (name, s.get("id")) and t.kind in ("text", "body"))
+            lost = point_only_reasons(d, s, body)
+            if lost:
+                r.of("KX-34", name).ng(f"{s.get('id')} not_copied", "、".join(lost), "写さない理由が要点だけについて述べるが、中身がその事実を述べている。"
+                                       "中身の文に限定が要るかを見て、要らなければ、理由を中身について書き直す: " + "、".join(lost))
+
+
 @check("K04-32", needs=[STORY, SOURCES, TERMS])
 def k04_32(d, r):
     R = r.of("K04-32", STORY)
@@ -3425,7 +3598,7 @@ def k07_14(d, r):
         texts = [text_of(story.get("title")), text_of(point), text_of(s.get("text"))]
         texts += [v for _, v in body_strings(s.get("body"), known) if isinstance(v, str)]
         notes = {**not_copied_of(story), **not_copied_of(s)}
-        qualifier_check(R, s.get("id"), facts_qualifiers(d, s.get("sources")), texts, listed + as_list(s.get("qualifiers")), notes)
+        qualifier_check(R, s.get("id"), facts_qualifiers(d, s.get("sources")), texts, listed + as_list(s.get("qualifiers")), notes, d)
 
 
 @check("K08-04", needs=[STORY])
@@ -4138,7 +4311,7 @@ def kx_textlint(d, r, texts):
             R.judge(not problems, t.where, t.value, "。".join(problems))
 
 
-KX_FUNCTIONS = (kx_measure, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_term_drift, kx_textlint, kx_23, kx_32)
+KX_FUNCTIONS = (kx_measure, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_term_drift, kx_textlint, kx_23, kx_32, kx_34)
 KX_STAGES = (2, 3, 4, 7)
 KX_NEEDS = {2: [CLAIMS], 3: [CHAPTERS], 4: [STORY], 7: [STORY]}
 
