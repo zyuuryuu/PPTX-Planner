@@ -285,8 +285,11 @@ class Svg:
         for x, y in pts:
             self.ext(x, y)
 
-    def path(self, d, arrow=True, w=3, color=TEXT2):
-        self.ops.append(('path', dict(d=d)))
+    def curve(self, pts, arrow=True, w=3, color=TEXT2):
+        """なめらかな線。pts は、始点の後に、3点ずつ(制御点2つと、通る点)を並べる"""
+        self.ops.append(('curve', dict(pts=list(pts), arrow=arrow, w=w, color=color, dash=None)))
+        d = f'M{pts[0][0]:.1f},{pts[0][1]:.1f} ' + ' '.join(
+            'C' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts[k:k + 3]) for k in range(1, len(pts) - 2, 3))
         m = ' marker-end="url(#a)"' if arrow else ''
         self.parts.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}"{m}/>')
 
@@ -1698,6 +1701,7 @@ def r_flowchart(ctx):
 
 # ---------------------------------------------------------------- 構成図、要素の関係(graphviz で配置)
 
+NO_DOT = '描けない: graphviz(dot)がない。構成図(architecture-diagram)とER図(er-diagram)の配置に要る。入れ方の例: apt-get install graphviz'
 FLOW_KINDS = {'send', 'produce', 'notify', 'aggregate', 'route', 'retrieve'}
 
 
@@ -1705,13 +1709,20 @@ def dot_layout(nodes, edges, clusters, rankdir='LR', nodesep=40, ranksep=50, sam
     """nodes: {id: (w, h)}、edges: [(id, tail, head, label_lines, attrs)]、clusters: {cid: (label_h, [node ids], [child cids])}
     返すもの: node 中心、edge の制御点とラベル位置、cluster の枠(左上原点、px)。"""
     q = lambda s: '"' + str(s).replace('"', '\\"') + '"'
+
+    def label(lines):
+        """札の大きさ。幅の測り方を差し替えたとき(use_ruler)は、graphviz の字体でなく、その測り方で場所を取る"""
+        if _RULER is None or not lines:
+            return q('\\n'.join(lines))
+        size = f'WIDTH="{math.ceil(maxw(lines, FIG)) + 8}" HEIGHT="{math.ceil(len(lines) * FIG * 1.25)}"'
+        return f'<<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0"><TR><TD FIXEDSIZE="TRUE" {size}></TD></TR></TABLE>>'
     out = [f'digraph G {{ rankdir={rankdir}; compound=true; nodesep={nodesep / 72:.3f}; ranksep={ranksep / 72:.3f}; '
            'node [shape=box fixedsize=true label=""]; edge [arrowhead=none fontname="IPAPGothic" fontsize=22];']
     done = set()
 
     def emit_cluster(cid):
         lh, ns, subs = clusters[cid]
-        s = [f'subgraph {q("cluster_" + cid)} {{ label={q(chr(92).join(['']) + (chr(92) + 'n').join(lh))}; labelloc=t; fontname="IPAPGothic"; fontsize=22; margin=16;']
+        s = [f'subgraph {q("cluster_" + cid)} {{ label={label(lh)}; labelloc=t; fontname="IPAPGothic"; fontsize=22; margin=16;']
         for sub in subs:
             s.append(emit_cluster(sub))
         for n in ns:
@@ -1731,7 +1742,7 @@ def dot_layout(nodes, edges, clusters, rankdir='LR', nodesep=40, ranksep=50, sam
     for eid, t, hd, lab, attrs in edges:
         a = [f'id={q(eid)}']
         if lab:
-            a.append('label=' + q('\\n'.join(lab)))
+            a.append('label=' + label(lab))
         for k, v in attrs.items():
             a.append(f'{k}={q(v)}')
         out.append(f'{q(t)} -> {q(hd)} [{" ".join(a)}];')
@@ -1740,9 +1751,9 @@ def dot_layout(nodes, edges, clusters, rankdir='LR', nodesep=40, ranksep=50, sam
     try:
         res = subprocess.run(['dot', '-Tjson'], input=src, capture_output=True, text=True, timeout=60)
     except FileNotFoundError:
-        sys.exit('描けない: graphviz(dot)がない。apt-get install graphviz')
+        sys.exit(NO_DOT)
     if res.returncode != 0:
-        raise RuntimeError(res.stderr)
+        sys.exit(f'描けない: graphviz(dot)が、図の配置に失敗した\n{res.stderr[-1000:]}')
     g = json.loads(res.stdout)
     bb = [float(v) for v in g['bb'].split(',')]
     gh = bb[3]
@@ -1960,11 +1971,8 @@ def graph_figure(ctx, kind):
             pts, lp = epos[x['r']['id']]
             pts = [(ox + a, oy + c) for a, c in pts]
             if len(pts) >= 4:
-                d = f'M{pts[0][0]:.1f},{pts[0][1]:.1f} ' + ' '.join(
-                    f'C{pts[k][0]:.1f},{pts[k][1]:.1f} {pts[k + 1][0]:.1f},{pts[k + 1][1]:.1f} {pts[k + 2][0]:.1f},{pts[k + 2][1]:.1f}'
-                    for k in range(1, len(pts) - 2, 3))
                 em = x['r']['id'] == hl
-                sv.path(d, arrow=x['arrow'], w=(5 if em else 3) if x['arrow'] else 2)
+                sv.curve(pts, arrow=x['arrow'], w=(5 if em else 3) if x['arrow'] else 2)
             if lp and x['lab']:
                 lx, ly = ox + lp[0], oy + lp[1]
                 if dirn == 'TB':

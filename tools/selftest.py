@@ -383,13 +383,45 @@ def test_pptx(t):
         "flowchart": {"scenario": "S-expense-apply", "labels": {"R-attach": {"condition": "領収書は\nある?", "label": "添付する"}, "R-submit": {"label": "申請する"}}},
         "pie-chart": {"data": [{"label": "応答した着信", "value": "F001"}, {"label": "応答できなかった着信", "value": "F015"}], "highlight": "応答できなかった着信"},
         "tree": {"root": "根", "children": [{"name": "枝", "children": ["葉の一", "葉の二"]}]},
+        "er-diagram": {"elements": ["E-applicant", "E-ui-receipt", "E-ui-submit"], "relations": ["R-attach", "R-next", "R-back"], "highlight": "R-next",
+                       "annotations": {"E-applicant": "要素の注記"}},
+        "architecture-diagram": {"elements": ["E-applicant", "E-form", "E-ui-receipt", "E-ui-submit"], "highlight": "E-form",
+                                 "relations": ["R-attach", "R-in-1", "R-in-2", "R-next"], "details": {"E-applicant": ["一覧の一", "一覧の二"]}},
     }
+    model = deck / "01-model.yaml"      # 戻る線(曲線)と、中に部品を持つ要素を足す
+    doc = yaml.safe_load(model.read_text(encoding="utf-8"))
+    doc["elements"].append({"id": "E-form", "kind": "component", "name": "申請の画面", "evidence": ["F021"]})
+    doc["relations"] += [{"id": i, "kind": k, "from": a, "to": b, "label": label, "mode": "unknown", "evidence": ["F021"]} for i, k, a, b, label in (
+        ("R-next", "send", "E-ui-receipt", "E-ui-submit", "次へ進む"), ("R-back", "send", "E-ui-submit", "E-applicant", "結果を知らせる"),
+        ("R-in-1", "contain", "E-form", "E-ui-receipt", ""), ("R-in-2", "contain", "E-form", "E-ui-submit", ""))]
+    model.write_text(yaml.safe_dump(doc, allow_unicode=True), encoding="utf-8")
+    # graphviz がない環境では、何が足りないかを示して止まり、ファイルを書かない
+    graphs, path = ("er-diagram", "architecture-diagram"), os.environ["PATH"]
+    X.R.font_width("あ", 20)      # 字体は、PATH を空にする前に探しておく
+    for typ in graphs:
+        os.environ["PATH"] = str(deck.parent)
+        try:
+            draw({"type": typ, **bodies[typ]})
+            said = "止まらなかった"
+        except SystemExit as e:
+            said = str(e)
+        finally:
+            os.environ["PATH"] = path
+        t.expect("graphviz" in said and "がない" in said and not out.exists(), f"graphviz がないと、PPTX の {typ} は、足りないものを示して止まる", said)
     t.expect(set(bodies) == set(X.PATTERNS), "PPTX で描ける型の全てを確かめる", f"{X.PATTERNS}")
     for typ, body in bodies.items():
+        if typ in graphs and not shutil.which("dot"):
+            print(f"確かめていない: PPTX の {typ}(graphviz がない)")
+            continue
         pages, errors = draw({"type": typ, **body})
         t.expect(not errors, f"PPTX に {typ} を、文字の欠けもあふれもなしで書く", f"{pages[0].ctx.diags}")
         kinds = {s.shape_type for s in Presentation(out).slides[0].shapes}
         t.expect(not any("PICTURE" in str(k) for k in kinds), f"PPTX の {typ} に、画像を使わない", f"{kinds}")
+        if typ in graphs:
+            from lxml import etree
+            xml = etree.tostring(Presentation(out).slides[0]._element, encoding="unicode")
+            want, how = ("cubicBezTo", "曲がる線を、曲線の図形で描く") if typ == "er-diagram" else ("stCxn", "辺の中央に付くまっすぐな線を、図形につなぐ")
+            t.expect(want in xml, f"PPTX の {typ} は、{how}", xml[-300:])
     _, errors = draw({"type": "plain-list", "items": [f"{n}番目の項目" for n in range(20)]})
     t.expect("overflow" in errors, "PPTX で、収まらない箇条書きを診断に出す", f"{errors}")
     _, errors = draw({"type": "bar-chart", "data": []})

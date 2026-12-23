@@ -404,4 +404,5 @@ python3 tools/render_pptx.py --patterns
 - 書いた後に開き直し、確認用の HTML と同じ文字があるか、枠に収まるか、重ならないか、文字の大きさの下限を守るかを確かめる。
 - 描けない型のスライドには、題、要点、脚注だけを置き、エラーを出す。エラーがあれば、終了コードは1である。
 - `--preview` は、LibreOffice で PDF と PNG にし、描かれない文字と、枠の外に出た文字を報告する。PowerPoint の表示と同じにはならない。LibreOffice は、章だけの出力のページ番号を1から振る。
+- 構成図とER図には graphviz(`dot`)が要る。なければ、足りないものを示して止まり、ファイルを書かない。
 - 依存: python-pptx。`--preview` には LibreOffice、`pdftoppm`、`pdftotext`(Poppler)も要る。

@@ -409,7 +409,10 @@ def draw_figure(pg, ox, oy):
             pg.write(s, ps, wrap=False)
             continue
         curve = 0.293 * o['rx']      # 角の丸い枠では、文の範囲が角の分だけ内側に寄る
-        if ps[0]['anchor'] == 'middle':
+        starts = [q['x'] - q['marl'] for q in ps if q['anchor'] == 'start']
+        if ps[0]['anchor'] == 'middle' and starts:      # 中央の名前の下に、左から書く一覧がある
+            ins = [max(4, min(starts) - o['x'] - 4)] * 2
+        elif ps[0]['anchor'] == 'middle':
             side = min([(w - q['width']) / 2 for q in ps if q['width']] or [4])
             ins = [side, side]
         else:
@@ -418,13 +421,19 @@ def draw_figure(pg, ox, oy):
         ins = [max(0, v - curve) for v in ins]
         pg.write(s, ps, (ins[0], 0 if middle else max(0, top - curve), ins[1], 0), 'ctr' if middle else 't', curve=curve)
     for q in paragraphs([o for k, o in ops if k == 'text' and not o['inside']]):     # 図形の外の文字
-        tw = q['width'] or R.tw(q['text'], q['fs'], q['bold'])
+        tw, wrap = q['width'] or R.tw(q['text'], q['fs'], q['bold']), bool(q['width'])
+        if wrap and q['anchor'] == 'middle':      # 線の札など。折り返す幅のままでは隣の図形に掛かるため、行の長さまで狭める
+            rows = max(R.tw(t, q['fs'], q['bold']) for t in q['rows']) + 4
+            if count_lines(q['text'], q['fs'], rows, q['bold']) == len(q['rows']):
+                tw, wrap = rows, len(q['rows']) > 1
         x = ox + q['x'] - {'l': 0, 'ctr': tw / 2, 'r': tw}[q['algn']]
-        pg.textbox(x, oy + q['top'], tw, q['bottom'] - q['top'], [q], f'文字: {q["text"][:20]}', wrap=bool(q['width']))
+        pg.textbox(x, oy + q['top'], tw, q['bottom'] - q['top'], [q], f'文字: {q["text"][:20]}', wrap=wrap)
     for k, o in ops:
         if k == 'line':
             draw_line(pg, boxes, [(ox + a, oy + b) for a, b in o['pts']], o)
-        elif k in ('path', 'raw'):
+        elif k == 'curve':
+            draw_curve(pg, boxes, [(ox + a, oy + b) for a, b in o['pts']], o)
+        elif k == 'raw':
             pg.ctx.diag('unrendered', 'PowerPoint の図形に置き換えられない部品がある', 'error', 'body')
 
 
@@ -436,28 +445,63 @@ def draw_line(pg, boxes, pts, o):
         pg.ctx.diag('unrendered', '折れ線を、図形をつなぐ線に置き換えられない', 'error', 'body')
         return
 
-    def site(x, y):
-        for s, bx, by, bw, bh in boxes:
-            for i, (sx, sy) in enumerate(((bx + bw / 2, by), (bx, by + bh / 2), (bx + bw / 2, by + bh), (bx + bw, by + bh / 2))):
-                if math.hypot(x - sx, y - sy) <= 20:
-                    return s, i, sx, sy
-        return None
-    a, b = site(x0, y0), site(x1, y1)
+    a, b = site(boxes, x0, y0), site(boxes, x1, y1)
     if a and b:
         (x0, y0), (x1, y1) = a[2:], b[2:]
-    c = pg.sh.add_connector(MSO_CONNECTOR.STRAIGHT if straight else MSO_CONNECTOR.ELBOW, px(x0), px(y0), px(x1), px(y1))
-    c.name = '矢印' if o['arrow'] else '線'
+    else:
+        a = b = None
+    c = connect(pg, MSO_CONNECTOR.STRAIGHT if straight else MSO_CONNECTOR.ELBOW, (x0, y0), (x1, y1), a, b, o)
     if not straight and x1 != x0:      # 折れる位置
         c._element.spPr.find(qn('a:prstGeom')).find(qn('a:avLst')).append(
             parse_xml(f'<a:gd {NS} name="adj1" fmla="val {round((pts[1][0] - x0) / (x1 - x0) * 100000)}"/>'))
+
+
+def draw_curve(pg, boxes, pts, o):
+    """graphviz が引いた線。まっすぐに近ければ、図形をつなぐ直線にする。曲がる線は、同じ形の曲線として描く。
+    曲線を、図形をつなぐ線にはしない。PowerPoint が決める道筋になり、ほかの部品や札に重なることがあるため。"""
+    (x0, y0), (x1, y1) = pts[0], pts[-1]
+    size = math.hypot(x1 - x0, y1 - y0) or 1
+    if max(abs((x - x0) * (y1 - y0) - (y - y0) * (x1 - x0)) / size for x, y in pts) <= 4:
+        a, b = site(boxes, x0, y0, 6), site(boxes, x1, y1, 6)
+        connect(pg, MSO_CONNECTOR.STRAIGHT, a[2:] if a else (x0, y0), b[2:] if b else (x1, y1), a, b, o)
+        return
+    left, top = min(x for x, _ in pts), min(y for _, y in pts)
+    w, h = max(1, max(x for x, _ in pts) - left), max(1, max(y for _, y in pts) - top)
+    s = pg.shape(MSO_SHAPE.RECTANGLE, left, top, w, h, '矢印(曲線)' if o['arrow'] else '線(曲線)')
+    pt = lambda p: f'<a:pt x="{px(p[0] - left)}" y="{px(p[1] - top)}"/>'
+    path = f'<a:moveTo>{pt(pts[0])}</a:moveTo>' + ''.join(
+        f'<a:cubicBezTo>{"".join(map(pt, pts[k:k + 3]))}</a:cubicBezTo>' for k in range(1, len(pts) - 2, 3))
+    sp = s._element.spPr
+    old = sp.find(qn('a:prstGeom'))
+    old.addnext(parse_xml(f'<a:custGeom {NS}><a:avLst/><a:gdLst/><a:ahLst/><a:cxnLst/><a:rect l="0" t="0" r="r" b="b"/>'
+                          f'<a:pathLst><a:path w="{px(w)}" h="{px(h)}" fill="none">{path}</a:path></a:pathLst></a:custGeom>'))
+    sp.remove(old)
+    line = sp.find(qn('a:ln'))
+    line.addnext(parse_xml(pg.ln(o['color'], o['w'], o['dash'], tail=o['arrow'])))
+    sp.remove(line)
+
+
+def site(boxes, x, y, near=20):
+    """点に最も近い、図形の辺の中央。(図形, 辺の番号, x, y)。near(px)より遠ければ None"""
+    found = [(math.hypot(x - sx, y - sy), n, (s, i, sx, sy)) for n, (s, bx, by, bw, bh) in enumerate(boxes)
+             for i, (sx, sy) in enumerate(((bx + bw / 2, by), (bx, by + bh / 2), (bx + bw / 2, by + bh), (bx + bw, by + bh / 2)))]
+    best = min(found, key=lambda f: f[:2], default=None)
+    return best[2] if best and best[0] <= near else None
+
+
+def connect(pg, kind, p0, p1, a, b, o):
+    """線を置き、端に図形(a と b。site の結果)があれば、その図形につなぐ"""
+    c = pg.sh.add_connector(kind, px(p0[0]), px(p0[1]), px(p1[0]), px(p1[1]))
+    c.name = '矢印' if o['arrow'] else '線'
     st = c._element.find(qn('p:style'))
     if st is not None:
         c._element.remove(st)
     c._element.spPr.append(parse_xml(pg.ln(o['color'], o['w'], o['dash'], tail=o['arrow'])))
-    if a and b:
-        cx = c._element.find('.//' + qn('p:cNvCxnSpPr'))
-        for tag, (s, i, *_) in (('stCxn', a), ('endCxn', b)):
-            cx.append(parse_xml(f'<a:{tag} {NS} id="{s.shape_id}" idx="{i}"/>'))
+    cx = c._element.find('.//' + qn('p:cNvCxnSpPr'))
+    for tag, end in (('stCxn', a), ('endCxn', b)):
+        if end:
+            cx.append(parse_xml(f'<a:{tag} {NS} id="{end[0].shape_id}" idx="{end[1]}"/>'))
+    return c
 
 
 def draw_pie(pg, ox, oy):
@@ -655,7 +699,7 @@ def body_table(pg, top, height):
 
 
 TEXT_TYPES = {'statement': ('言い切り', body_statement), 'plain-list': ('箇条書き', body_list), 'table': ('図(要点は題の下)', body_table)}
-FIGURE_TYPES = {'step-flow', 'cause-chain', 'before-after', 'versus', 'tree', 'flowchart', 'pie-chart'}
+FIGURE_TYPES = {'step-flow', 'cause-chain', 'before-after', 'versus', 'tree', 'flowchart', 'pie-chart', 'er-diagram', 'architecture-diagram'}
 PATTERNS = sorted(FIGURE_TYPES | set(TEXT_TYPES))
 
 
