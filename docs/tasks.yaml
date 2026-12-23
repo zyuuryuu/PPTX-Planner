@@ -1358,7 +1358,7 @@ tasks:
   name: 章の立証の設計の作業票を作る
   role: machine
   skill: null
-  command: 'python3 tools/proof_brief.py <資料のディレクトリ> --chapter <章のID> --out <資料のディレクトリ>/work/proof/brief-<章のID>.yaml'
+  command: 'python3 tools/proof_brief.py <資料のディレクトリ> --chapter <章のID> --out <資料のディレクトリ>/work/proof/brief-<章のID>.yaml --split'
   inputs: ['「立証の骨組み」', 01-sources.yaml, 01-model.yaml, 03-chapters.yaml, 04-storyline.yaml, style.yaml]
   outputs: ['「章の立証の作業票」']
   sections:
@@ -1371,9 +1371,16 @@ tasks:
   stage: 5
   name: 章のスライドの立証の設計を書く
   notes:
-    - '章ごとに起こす。章の作業票(work/proof/brief-<章のID>.yaml)だけを読み、work/proof/<章のID>.yaml に書く。主張の種類は骨組みのまま'
+    - '章ごとに起こす。章の作業票(work/proof/brief-<章のID>-1.yaml から)だけを読み、work/proof/<章のID>.yaml に書く。主張の種類は骨組みのまま'
   role: designer
   skill: deck-design-5
+  direct:
+    name: deck-proof-chapter
+    agent: deck-author
+    model: opus
+    arguments: <資料のディレクトリ> <章のID>
+    body: 'stages/05-proof.md#章ごとのスキルの本文'
+    basis: 6d7d8369fee8
   inputs: ['「章の立証の作業票」']
   outputs: ['「章の立証の設計」']
   sections:
@@ -1864,7 +1871,7 @@ tasks:
   name: 章の作業票を作る
   role: machine
   skill: null
-  command: 'python3 tools/chapter_brief.py <資料のディレクトリ> --chapter <章のID> --out <資料のディレクトリ>/work/chapter-brief/<章のID>.yaml'
+  command: 'python3 tools/chapter_brief.py <資料のディレクトリ> --chapter <章のID> --out <資料のディレクトリ>/work/chapter-brief/<章のID>.yaml --split'
   inputs: [00-brief.md, 01-sources.yaml, 01-model.yaml, 03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml, 05-proof.yaml, 06-patterns.yaml, 06-samples/, style.yaml, terms.yaml]
   outputs: ['「章の作業票」']
   sections:

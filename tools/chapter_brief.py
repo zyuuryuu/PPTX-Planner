@@ -2,7 +2,7 @@
 """章の作業票を作る。執筆の子セッションに渡す、章ごとの1つのファイル。決まりは docs/organization.md の「章の作業票」。
 
 使い方:
-  python3 tools/chapter_brief.py <資料のディレクトリ> --chapter ch2 [--out <ファイル>]
+  python3 tools/chapter_brief.py <資料のディレクトリ> --chapter ch2 [--out <ファイル> [--split]]
 
 上流の成果物から、その章に要る部分だけを機械的に抜き出す。要約はしない。成果物は書き換えない。
   brief        ブリーフ(00-brief.md)の全文
@@ -17,8 +17,12 @@
   terms        語彙表。その章の文と事実に出る語と、前提と到達点の語は全ての項目、ほかの語は語と使わない語だけ
   promises     約束のうち、果たす先にその章のスライドがあるもの、または資料の全体に当てるもの(must_not_in: deck)。
                中身、探す語、書かない語、位置だけを写し、果たす先はその章のスライドに限る
+
+--split      --out のファイルに加えて、型の見本の中身(sample_specs)まで入れた作業票を、1回で読める大きさに分け、番号を付けて書く。
+             小さなスキル(docs/environments/claude-code.md)が読む。見本のファイルを開く往復を省くためである。
 """
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -37,6 +41,38 @@ def load(root, name):
     if not p.is_file():
         return None
     return yaml.safe_load(p.read_text(encoding="utf-8"))
+
+
+PART_CHARS = 20000   # ファイルを読む道具が1回で読める量(約2.5万トークン)より、少し短くする
+
+
+def split(text):
+    """文を、字下げのない行の前で分ける。1つの項目が長すぎるときは、切らずに止める。"""
+    pieces, size = [[]], 0
+    for item in re.split(r"\n(?=\S)", text.rstrip("\n")):
+        item += "\n"
+        if len(item) > PART_CHARS:
+            sys.exit(f"作業票に、{PART_CHARS:,}字を超える項目がある: {item[:40]}")
+        if size + len(item) > PART_CHARS:
+            pieces.append([])
+            size = 0
+        pieces[-1].append(item)
+        size += len(item)
+    return ["".join(p) for p in pieces]
+
+
+def write_split(out, text):
+    """分けた作業票を、番号を付けて書く。書いたファイルの一覧を返す。"""
+    pieces = split(text)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    for old in out.parent.glob(f"{out.stem}-[0-9]*{out.suffix}"):
+        old.unlink()
+    made = []
+    for number, piece in enumerate(pieces, 1):
+        path = out.with_name(f"{out.stem}-{number}{out.suffix}")
+        path.write_text(f"# 作業票 {number}/{len(pieces)}\n{piece}", encoding="utf-8")
+        made.append(path)
+    return made
 
 
 def ids_in(x, out):
@@ -151,19 +187,38 @@ def build(root, chapter):
     }
 
 
+def dump(doc):
+    return "# 章の作業票(tools/chapter_brief.py が作った。直さない)\n" + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=1000)
+
+
+def sample_specs(root, doc):
+    """その章が使う型の見本の中身。書式の手本に要る、型のデータだけを写す。"""
+    out = []
+    for name in doc["patterns"]["samples"]:
+        for s in C.dicts(load(root, name)):
+            out.append({k: s[k] for k in ("id", "body", "text", "sources", "notes", "verbatim") if k in s})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description="章の作業票を作る")
     ap.add_argument("deck")
     ap.add_argument("--chapter", required=True)
     ap.add_argument("--out")
+    ap.add_argument("--split", action="store_true", help="見本の中身まで入れた作業票を、1回で読める大きさに分けて、あわせて書く")
     a = ap.parse_args()
+    if a.split and not a.out:
+        ap.error("--split には --out が要る")
     doc = build(a.deck, a.chapter)
-    text = "# 章の作業票(tools/chapter_brief.py が作った。直さない)\n" + yaml.safe_dump(doc, allow_unicode=True, sort_keys=False, width=1000)
+    text = dump(doc)
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(text, encoding="utf-8")
         print(f"{a.out} に書いた({len(text):,}字。スライド {len(doc['slides'])}枚、事実 {len(doc['facts'])}件、"
               f"約束 {len(doc['promises'])}件、型の見本 {len(doc['patterns']['samples'])}件)")
+        if a.split:
+            for path in write_split(Path(a.out), dump({**doc, "sample_specs": sample_specs(a.deck, doc)})):
+                print(f"{path} に書いた")
     else:
         print(text)
 

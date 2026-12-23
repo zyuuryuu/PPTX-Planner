@@ -32,7 +32,7 @@
   states       その章の前提と到達点(骨組みの呼び出しが 04-chapter-states.yaml に書いたもの)
   brief / deck_type / limits   --skeleton と同じ
 
---split      --out のファイルを、項目の切れ目で PART_CHARS 字までに分け、brief-ch2-1.yaml、brief-ch2-2.yaml のように番号を付けて書く。
+--split      --out のファイルを、項目の切れ目で 2万字までに分け、brief-ch2-1.yaml、brief-ch2-2.yaml のように番号を付けて書く。
              どのファイルも、1行目に「何番目/いくつ」を書く。前に作った、番号の付いた作業票は消す。
              ファイルを読む道具が1回で読める量(約2.5万トークン)を超えないようにするためである。
 
@@ -52,7 +52,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import check as C  # noqa: E402
-from chapter_brief import load, DROP_FACT, PROMISE_KEYS  # noqa: E402
+from chapter_brief import load, write_split, DROP_FACT, PROMISE_KEYS  # noqa: E402
 
 DECK_TYPE_KEYS = ("id", "name", "annotation", "required_slides", "goals", "slide_roles", "forms", "limits")
 
@@ -248,37 +248,6 @@ def join(root):
     if missing:
         print("promises.yaml に見つからない約束: " + "、".join(map(str, missing)))
     print(yaml.safe_dump({"new_terms": terms, "issues": issues}, allow_unicode=True, sort_keys=False, width=1000))
-
-PART_CHARS = 20000   # ファイルを読む道具が1回で読める量(約2.5万トークン)より、少し短くする
-
-
-def split(text):
-    """文を、字下げのない行の前で分ける。1つの項目が長すぎるときは、切らずに止める。"""
-    pieces, size = [[]], 0
-    for item in re.split(r"\n(?=\S)", text.rstrip("\n")):
-        item += "\n"
-        if len(item) > PART_CHARS:
-            sys.exit(f"作業票に、{PART_CHARS:,}字を超える項目がある: {item[:40]}")
-        if size + len(item) > PART_CHARS:
-            pieces.append([])
-            size = 0
-        pieces[-1].append(item)
-        size += len(item)
-    return ["".join(p) for p in pieces]
-
-
-def write_split(out, text):
-    """分けた作業票を、番号を付けて書く。書いたファイルの一覧を返す。"""
-    pieces = split(text)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    for old in out.parent.glob(f"{out.stem}-[0-9]*{out.suffix}"):
-        old.unlink()
-    made = []
-    for number, piece in enumerate(pieces, 1):
-        path = out.with_name(f"{out.stem}-{number}{out.suffix}")
-        path.write_text(f"# 作業票 {number}/{len(pieces)}\n{piece}", encoding="utf-8")
-        made.append(path)
-    return made
 
 
 def main():

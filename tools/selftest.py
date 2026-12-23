@@ -1102,18 +1102,28 @@ def test_direct_skill(t):
     t.expect(code == 0 and out.startswith("/deck-design-4\n"), "--session では、子セッションへの作業票を出す", (out + err)[:300])
 
     sys.path.insert(0, str(HERE))
-    import storyline_brief
+    import chapter_brief
     text = "".join(f"- id: F{n}\n  statement: {'あ' * 90}\n" for n in range(400))
     out_dir = Path(tempfile.mkdtemp(prefix="selftest-split-"))
     (out_dir / "brief-ch1-9.yaml").write_text("古い作業票", encoding="utf-8")
-    made = storyline_brief.write_split(out_dir / "brief-ch1.yaml", text)
+    made = chapter_brief.write_split(out_dir / "brief-ch1.yaml", text)
     bodies = [p.read_text(encoding="utf-8").split("\n", 1) for p in made]
-    t.expect(len(made) > 1 and "".join(b for _, b in bodies) == text and all(len(b) <= storyline_brief.PART_CHARS for _, b in bodies)
+    t.expect(len(made) > 1 and "".join(b for _, b in bodies) == text and all(len(b) <= chapter_brief.PART_CHARS for _, b in bodies)
              and [h for h, _ in bodies] == [f"# 作業票 {n}/{len(made)}" for n in range(1, len(made) + 1)]
              and len(list(out_dir.iterdir())) == len(made),
              "storyline_brief.py --split は、欠けも重なりもなく項目の切れ目で分け、古い番号のファイルを残さない", str([len(b) for _, b in bodies]))
+    for name in ("proof_brief.py", "chapter_brief.py"):
+        code, out, err = tool(name, MINI, "--chapter", "ch1", "--split")
+        t.expect(code == 2 and "--out" in err, f"{name} --split は、--out がなければ止める", (out + err)[-200:])
+    out = out_dir / "chapter" / "ch1.yaml"
+    code, text_out, err = tool("chapter_brief.py", MINI, "--chapter", "ch1", "--out", out, "--split")
+    parts = sorted(out.parent.glob("ch1-*.yaml"))
+    joined = yaml.safe_load("".join(p.read_text(encoding="utf-8") for p in parts)) if parts else {}
+    whole = yaml.safe_load(out.read_text(encoding="utf-8")) if out.is_file() else None
+    t.expect(code == 0 and "sample_specs" in joined and {k: v for k, v in joined.items() if k != "sample_specs"} == whole,
+             "chapter_brief.py --split は、元の作業票と同じ中身に、見本の中身を足して分ける", (text_out + err)[-300:])
     try:
-        storyline_brief.split("- id: F1\n  statement: " + "あ" * storyline_brief.PART_CHARS)
+        chapter_brief.split("- id: F1\n  statement: " + "あ" * chapter_brief.PART_CHARS)
         stopped = False
     except SystemExit:
         stopped = True
