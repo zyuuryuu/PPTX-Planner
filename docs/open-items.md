@@ -161,7 +161,7 @@
 
 ### 実装していないもの
 
-- 最終の出力(工程9の `build-final`)の PPTX のうち、残る型(棒グラフ、注釈つきの画像)。`tools/render_pptx.py` は、ほかの12種を描く。構成図とER図には graphviz が要る。実際の PowerPoint での表示は確かめていない。
+- 最終の出力(工程9の `build-final`)の PPTX のうち、残る型(棒グラフ、注釈つきの画像)。`tools/render_pptx.py` は、ほかの12種を描く。構成図とER図には graphviz が要る。実際の PowerPoint での表示は確かめていない。作り込みは止めた(2026-12-23)。残る課題は [PPTX の出力の設計](records/pptx-output.md)にある。
 - 付属する型の候補のうち、描けない型。`stacked-bar-chart`、`line-chart`、`scatter-chart`、`histogram`、`two-axis`、`big-number`、`sequence-diagram`、`state-diagram`、`gantt-chart`、`annotated-image-callouts`、`image-before-after`、`exhibit-image` の12個である。描ける型は14個である。
 - 表紙と要約のスライド。章と節の現在地の表示(下の不足による)。
 - ノートを置き場にした限定と出どころは、`deck.html` と診断と PPTX のノートにだけ出る。PDF と PNG には出ない。
