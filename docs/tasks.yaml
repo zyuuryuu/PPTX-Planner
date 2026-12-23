@@ -197,7 +197,7 @@ skills:
     stages: [7, 8]
     description: スライド資料の読み手の役のセッションが、ビルドした実物を通読する手順。作業票の1行目がこの名前のときに使う。
 
-count: 137
+count: 138
 tasks:
 
 # ---- 工程0
@@ -525,6 +525,7 @@ tasks:
     - 'stages/01-exploration.md#素材台帳 `01-sources.yaml`'
     - 'stages/01-exploration.md#収集'
   references:
+    - 'stages/01-exploration.md#証言の確認'
     - 'organization.md#セッションの分離'
     - 'writing.md#削ってよいものと、削ってはいけないもの'
     - 'rework.md#役割'
@@ -533,8 +534,8 @@ tasks:
     - 'stages/01-exploration.md#画像の素材'
     - 'stages/01-exploration.md#調査依頼'
     - 'git.md#管理の方法'
-  checks: [K01-06, K01-07, K01-08, K01-09, K01-10, K01-11, K01-12, K01-13]
-  next: [record-stance]
+  checks: [K01-06, K01-07, K01-08, K01-09, K01-10, K01-11, K01-12, K01-13, K01-31]
+  next: [confirm-testimony]
 
 - id: collect-images
   stage: 1
@@ -581,6 +582,23 @@ tasks:
   checks: [K01-24, K01-25, K01-26, K01-27, K01-28, K01-29, K01-30]
   next: [check-sources-machine]
 
+- id: confirm-testimony
+  stage: 1
+  name: 証言を本人に確かめる
+  notes:
+    - '証言(`testimony`)がない資料では、行わない'
+  role: designer
+  skill: deck-design-1
+  inputs: [01-sources.yaml]
+  outputs: [01-sources.yaml]
+  sections:
+    - 'stages/01-exploration.md#証言の確認'
+  references:
+    - 'stages/01-exploration.md#素材台帳 `01-sources.yaml`'
+    - 'organization.md#ユーザーとのやり取り'
+  checks: [K01-31]
+  next: [record-stance]
+
 - id: record-stance
   stage: 1
   name: 事実ごとに仮説への立場を書く
@@ -592,6 +610,7 @@ tasks:
     - 'stages/01-exploration.md#素材台帳 `01-sources.yaml`'
     - 'stages/01-exploration.md#仮説への立場'
   references:
+    - 'stages/01-exploration.md#証言の確認'
     - 'stages/01-exploration.md#画像の素材'
   checks: [K01-16]
   next: [judge-exploration-end]
@@ -644,7 +663,7 @@ tasks:
     - 'checks.md#検査の実行'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K01-06, K01-07, K01-08, K01-09, K01-11, K01-12, K01-13, K01-14, K01-16, K01-18, K01-19, K01-23, K01-24, K01-28, KX-24, KX-25, KX-26, KX-27, KX-29, KX-30, KX-31, KX-32, KX-33]
+  checks: [K01-06, K01-07, K01-08, K01-09, K01-11, K01-12, K01-13, K01-31, K01-14, K01-16, K01-18, K01-19, K01-23, K01-24, K01-28, KX-24, KX-25, KX-26, KX-27, KX-29, KX-30, KX-31, KX-32, KX-33]
   next: [inspect-sources, inspect-images, inspect-model, extract-model-independently]
 
 - id: inspect-sources
@@ -662,6 +681,7 @@ tasks:
     - 'stages/01-exploration.md#検証済みの印'
     - 'checks.md#重大な検査'
   references:
+    - 'stages/01-exploration.md#証言の確認'
     - 'organization.md#セッションの分離'
     - 'rework.md#原則'
     - 'rework.md#不合格のときの手順'
@@ -685,6 +705,7 @@ tasks:
     - 'stages/01-exploration.md#検証済みの印'
     - 'checks.md#重大な検査'
   references:
+    - 'stages/01-exploration.md#証言の確認'
     - 'organization.md#セッションの分離'
     - 'rework.md#原則'
     - 'rework.md#不合格のときの手順'

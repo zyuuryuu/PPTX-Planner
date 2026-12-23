@@ -379,6 +379,7 @@ not_promised:
 | 1 | `collect-facts` | 事実を集める | 収集セッション |
 | 1 | `collect-images` | 画像の素材を登録する | 収集セッション |
 | 1 | `extract-model` | 仕組みの定義を抜き出す | 収集セッション |
+| 1 | `confirm-testimony` | 証言を本人に確かめる | 設計セッション |
 | 1 | `record-stance` | 事実ごとに仮説への立場を書く | 設計セッション |
 | 1 | `judge-exploration-end` | 探索の終了を判断する | 設計セッション |
 | 1 | `decide-exploration-limits` | 探索の限界の扱いを決める | ユーザー |
@@ -510,7 +511,7 @@ not_promised:
 | スキル | 担当 | 工程 | 作業の数 |
 |---|---|---|---|
 | `deck-design-0` | 設計セッション | 0 | 3 |
-| `deck-design-1` | 設計セッション | 1 | 6 |
+| `deck-design-1` | 設計セッション | 1 | 7 |
 | `deck-design-2` | 設計セッション | 2 | 4 |
 | `deck-design-3` | 設計セッション | 3 | 1 |
 | `deck-design-4` | 設計セッション | 4 | 4 |

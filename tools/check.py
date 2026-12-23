@@ -1150,6 +1150,22 @@ def k01_13(d, r):
             R.judge(bool(f.get("source")), f["id"], f.get("source") or f.get("statement"), "source がない")
 
 
+@check("K01-31", needs=[SOURCES])
+def k01_31(d, r):
+    """証言は、設計セッションが本人に確かめてから verified: true にする(docs/stages/01-exploration.md の「証言の確認」)。"""
+    R = r.of("K01-31", SOURCES)
+    for f in d.facts.values():
+        if f.get("kind") != "testimony":
+            continue
+        note = f.get("confirmation")
+        has = isinstance(note, str) and bool(note.strip())
+        if f.get("verified") is True:
+            R.judge(has, f["id"], f"verified: true、confirmation: {note}", "本人に確かめた記録(confirmation)がないのに、verified: true である")
+        else:
+            R.judge(not has, f["id"], f"verified: {f.get('verified')}、confirmation: {short(str(note), 40)}",
+                    "確かめた記録(confirmation)があるのに、verified: true でない")
+
+
 @check("K01-14", needs=[PLAN])
 def k01_14(d, r):
     R = r.of("K01-14", PLAN)
@@ -2712,7 +2728,7 @@ def kx_25(d, r):
                 "said が、from の記録に見つからない" if texts else f"from の記録がない: {'、'.join(files) or 'なし'}")
 
 
-HIDDEN_KEYS = {"not_copied", "summary_not_copied", "reason", "class", "verified", "stance", "answers", "kind"}
+HIDDEN_KEYS = {"not_copied", "summary_not_copied", "reason", "class", "verified", "confirmation", "stance", "answers", "kind"}
 
 
 def shown_strings(x):
