@@ -266,6 +266,16 @@
   - F019
   - F020
   - F021
+  qualifiers: []
+  not_copied:
+  - qualifier: 四桁以上の数
+    reason: 節の要点に同じ文字列がある
+  - qualifier: 兆・億・万の単位を使う場合
+    reason: 節の要点が同じ中身を述べる
+  - qualifier: 単位の漢字と算用数字を合わせて使う場合
+    reason: 右の欄の補足に「単位の漢字と合わせて書くときは」とある
+  - qualifier: 省いてもよい
+    reason: 右の欄の補足に、何を省くかとともに「コンマを省いてもよい」とある
 - id: ch5-s5
   chapter: ch5
   section: ch5-3
@@ -291,11 +301,14 @@
   question: 数値を示すときは、全角と半角のどちらを使うのか
   title: 数値の全角と半角
   point: データや金額などの数値を示すときは、半角の数字を使う
-  qualifiers:
-  - データや金額等の数値を示す場合
-  - 情報処理において
-  - 場合がある
-  not_copied: []
+  qualifiers: []
+  not_copied:
+  - qualifier: データや金額等の数値を示す場合
+    reason: 要点に「データや金額などの数値を示すときは」とある
+  - qualifier: 情報処理において
+    reason: 図の下の文に同じ文字列がある
+  - qualifier: 場合がある
+    reason: 図の下の文に「認識されない場合がある」とある
   provenance: cited
   from:
   - Q1.3.1.3
@@ -345,13 +358,16 @@
   chapter: ch5
   section: ch5-5
   question: 括弧の中で文が終わるとき、句点はどこに打つのか
-  title: 括弧内で終わる文の句点
+  title: 括弧の中で終わる文の句点
   point: 括弧の中で文が終わるときは、閉じ括弧の前に句点を打つ
-  qualifiers:
-  - 括弧の中で文が終わる場合
-  - 引用部分や文以外(名詞、単語としての使用、強調表現、日付等)に用いる場合は打たない
-  - 文が名詞で終わる場合は打たない
-  not_copied: []
+  qualifiers: []
+  not_copied:
+  - qualifier: 括弧の中で文が終わる場合
+    reason: 要点に「括弧の中で文が終わるときは」とある
+  - qualifier: 引用部分や文以外(名詞、単語としての使用、強調表現、日付等)に用いる場合は打たない
+    reason: 右の欄の補足に同じ中身がある
+  - qualifier: 文が名詞で終わる場合は打たない
+    reason: 右の欄の補足に同じ中身がある
   provenance: cited
   from:
   - Q1.3.2.2

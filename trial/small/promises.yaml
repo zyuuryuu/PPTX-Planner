@@ -12,7 +12,7 @@ promises:
     said: 例は全て架空にしてください
     from: requests/A0-1.md
     due: 7
-    fulfilled_by: []
+    fulfilled_by: [ch1, ch2, ch3, ch4, ch5, ch6]
     look_for: []
     look_for_none: 架空かどうかと、実在の名前や文面がないことは、語で確かめられない。検査セッションが見る
   - id: PM-03
@@ -20,7 +20,7 @@ promises:
     said: 「公用文作成の考え方」のどこに書いてあるかが分かるようにしてください
     from: requests/A0-3.md
     due: 7
-    fulfilled_by: []
+    fulfilled_by: [ch1, ch2, ch3, ch4, ch5, ch6]
     look_for: []
     look_for_none: 決まりと数字の全てに出典があるかは、1つの語で確かめられない。出典は素材台帳の事実で持ち、検査セッションが見る
   - id: PM-04
@@ -28,7 +28,7 @@ promises:
     said: 出典のない数字は載せないでください
     from: requests/A0-3.md
     due: 7
-    fulfilled_by: []
+    fulfilled_by: [ch1, ch2, ch3, ch4, ch5, ch6]
     look_for: []
     look_for_none: 出典のない数字がないことは、語で確かめられない。検査セッションが見る
   - id: PM-05
@@ -177,6 +177,23 @@ promises:
     fulfilled_by: [T-notice-report]
     look_for: [通知や報告]
     must_not: [社内の通知や報告]
+    must_not_in: deck
+  - id: PM-22
+    what: 左右に並べた3枚の下の欄に、読んでも意味が取れない「限定」の語の並びを出さない。条件は、要点か図の中の文で示す
+    said: 受講者が読んで分かる文にするか、本文で足りるなら外してください
+    from: requests/A7-versus.md
+    due: 7
+    fulfilled_by: [ch5-s4, ch5-s6, ch5-s9]
+    look_for: {ch5-s4: [コンマを省いてもよい], ch5-s6: [認識されない場合がある], ch5-s9: [文が名詞で終わる場合も打たない]}
+    must_not_none: 「限定」の欄は描画が作り、スライドの語としては探せない。描いた画像で確かめる
+  - id: PM-23
+    what: 括弧の中で文が終わる場合の1枚で、題と要点の言い方を「括弧の中で」にそろえる
+    said: どちらかにそろえてください
+    from: requests/A7-versus.md
+    due: 7
+    fulfilled_by: [ch5-s9]
+    look_for: [括弧の中で終わる文の句点]
+    must_not: [括弧内で終わる]
     must_not_in: deck
 not_promised:
   - {answer: requests/A0-2.md, reason: 答えるべき問いの選択と、ブリーフの読み取りの確認だけで、資料に入れるものはない}
