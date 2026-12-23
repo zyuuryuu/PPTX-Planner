@@ -11,7 +11,12 @@ const CHECK = ([min, cmin]) => {
   const r = (el) => el.getBoundingClientRect();
   const name = (el) => el.dataset.name || el.dataset.id || (el.textContent || '').trim().slice(0, 24);
   const slide = document.querySelector('.slide');
-  const lines = (el) => Math.round(r(el).height / parseFloat(getComputedStyle(el).lineHeight));
+  // 行の数は、文字の領域の高さで数える。強調の枠の余白と線を含めると、2行の要点を3行と数える(通しの試行 第7回)
+  const lines = (el) => {
+    const cs = getComputedStyle(el);
+    const edge = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'].reduce((a, k) => a + (parseFloat(cs[k]) || 0), 0);
+    return Math.round((r(el).height - edge) / parseFloat(cs.lineHeight));
+  };
   const own = (el) => { const c = el.cloneNode(true); c.querySelectorAll('.wk').forEach((x) => x.remove()); return c.textContent.trim(); };
 
   // 1. 文字の大きさの下限と、文字と背景の色の差

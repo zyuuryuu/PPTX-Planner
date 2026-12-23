@@ -58,6 +58,11 @@ def text_of(x):
     return x if isinstance(x, str) else "" if x is None else str(x)
 
 
+def load_yaml(text):
+    """YAML を読む。C の実装があれば使う。検査の記録は数十万バイトになり、Python の実装では状態の記録に分の単位の時間がかかる。"""
+    return yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+
+
 def short(x, n=60):
     s = text_of(x).replace("\n", " ")
     return s if len(s) <= n else s[: n - 1] + "…"
@@ -109,13 +114,13 @@ def cached(fn):
 
 @cached
 def ledger():
-    data = yaml.safe_load(read_doc("checks.yaml"))
+    data = load_yaml(read_doc("checks.yaml"))
     return {e["id"]: e for e in data["checks"]}
 
 
 @cached
 def tasks():
-    data = yaml.safe_load(read_doc("tasks.yaml"))
+    data = load_yaml(read_doc("tasks.yaml"))
     return {t["id"]: t for t in data["tasks"]}
 
 
@@ -173,7 +178,7 @@ def bundled_deck_types():
     part = text.split("## 付属する定義", 1)[-1]
     found = {}
     for m in re.finditer(r"^### (.+?)\n+```yaml\n(.*?)```", part, re.S | re.M):
-        d = yaml.safe_load(m.group(2))
+        d = load_yaml(m.group(2))
         if isinstance(d, dict) and d.get("id"):
             d["name"] = m.group(1).strip()
             found[d["id"]] = d
@@ -257,6 +262,9 @@ STANCES = {"supports", "contradicts", "neutral"}
 BRIEF_STATES = {"確定", "推定", "未定"}
 
 
+OWN_CHAPTER = object()      # slide_specs の既定。検査の範囲の章
+
+
 class Deck:
     """資料のディレクトリ。成果物を読み、読めなかったものを覚える。"""
 
@@ -278,7 +286,7 @@ class Deck:
         kind = ARTIFACTS.get(name, (None, None))[1]
         if path.is_file():
             try:
-                data = yaml.safe_load(path.read_text(encoding="utf-8"))
+                data = load_yaml(path.read_text(encoding="utf-8"))
             except yaml.YAMLError as e:
                 mark = getattr(e, "problem_mark", None)
                 where = f"{mark.line + 1}行{mark.column + 1}列" if mark else ""
@@ -300,7 +308,7 @@ class Deck:
             for path in sorted(base.glob("*.yaml")):
                 rel = name + path.name
                 try:
-                    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+                    data = load_yaml(path.read_text(encoding="utf-8"))
                 except yaml.YAMLError:
                     self.broken[rel] = "YAMLとして読めない"
                     continue
@@ -433,7 +441,7 @@ class Deck:
         local = self.root / DECK_TYPE_FILE
         if local.is_file():
             try:
-                d = yaml.safe_load(local.read_text(encoding="utf-8"))
+                d = load_yaml(local.read_text(encoding="utf-8"))
                 found = d if isinstance(d, dict) else None
             except yaml.YAMLError:
                 found = None
@@ -454,7 +462,7 @@ class Deck:
         local = self.root / PATTERN_DEFS_FILE
         if local.is_file():
             try:
-                for d in dicts(yaml.safe_load(local.read_text(encoding="utf-8"))):
+                for d in dicts(load_yaml(local.read_text(encoding="utf-8"))):
                     if d.get("id"):
                         merged = dict(defs.get(d["id"], {}))
                         merged.update(d)
@@ -569,9 +577,10 @@ class Deck:
     def table(self):
         return dicts(self.load(PATTERNS))
 
-    def slide_specs(self, chapter=None):
-        """(ファイル名, スライド仕様) の一覧。章を指定すると、その章のスライドに限る。"""
-        chapter = chapter if chapter is not None else self.chapter
+    def slide_specs(self, chapter=OWN_CHAPTER):
+        """(ファイル名, スライド仕様) の一覧。章を指定すると、その章のスライドに限る。
+        指定しなければ、検査の範囲の章(--chapter)に限る。None なら、範囲によらず全ての章を返す。"""
+        chapter = self.chapter if chapter is OWN_CHAPTER else chapter
         out = []
         for name, specs in self.load_dir(SLIDES).items():
             for s in specs:
@@ -2080,6 +2089,44 @@ def k06_style(d, r):
         R10.judge(p in sampled, p, f"見本のある型: {sorted(map(str, sampled))}", "この型の見本が 06-samples/ にない")
 
 
+@check("K04-34", needs=[STORY, CHAPTERS, SOURCES, BRIEF],
+       partial="行の数は、描画の道具が同じフォントの字の幅で見積もる(tools/render.py の text_fit)。ブラウザで描いた行の数とは、境目で違うことがある。"
+               "要点は、型が決まる前のため、題の直下の大きさで見る")
+def k04_34_fit(d, r):
+    """描く前に決まる行の数。題、要点、脚注(限定と出典)は、ストーリーラインと章構成で決まり、執筆では直せない。"""
+    import render
+    R = r.of("K04-34", STORY)
+    for e in render.text_fit(d.root):
+        bad = [f"{render.FIT_NAMES[k]}が{e[k]}行(上限{limit}行)" for k, limit in render.FIT_LIMITS.items() if e[k] > limit]
+        R.judge(not bad, e["id"], "、".join(f"{render.FIT_NAMES[k]} {e[k]}行" for k in render.FIT_LIMITS),
+                "、".join(bad) + "。限定を、要点の範囲に関わるものに絞るか、文を短くする")
+
+
+@check("K06-22", needs=[TERMS, STORY, PROOF],
+       partial="語の使用は、題、要点、立証の設計の show で見る。登録した長い語の一部は、その語の使用としない。描いた後の初出は K08-06 で見る")
+def k06_22(d, r):
+    """定義より前の使用。書く前に、設計の成果物だけで見つける。"""
+    R = r.of("K06-22", TERMS)
+    order = {s.get("id"): i for i, s in enumerate(d.story)}
+    words = [t["term"] for t in d.terms if isinstance(t.get("term"), str)]
+    for t in d.terms:
+        word, where = t.get("term"), t.get("defined_in")
+        if not isinstance(word, str) or where not in order:
+            continue
+        longer = sorted((w for w in words if len(w) > len(word) and word in w), key=len, reverse=True)
+        early = []
+        for s in d.story[:order[where]]:
+            texts = (("題", s.get("title")), ("要点", story_point(d, s)[0]), ("show", (d.proof.get(s.get("id")) or {}).get("show")))
+            for label, text in texts:
+                text = text_of(text)
+                for w in longer:
+                    text = text.replace(w, "\0")
+                if word in text:
+                    early.append(f"{s.get('id')} の{label}")
+        R.judge(not early, t.get("id"), f"{word}: defined_in: {where}",
+                "defined_in のスライドより前で使う: " + "、".join(early[:4]) + "。最初に使うスライドを defined_in にするか、その語を使わない")
+
+
 @check("K06-18", needs=[TERMS])
 def k06_18(d, r):
     R = r.of("K06-18", TERMS)
@@ -2392,8 +2439,11 @@ def k07_mentions(d, r):
         R.judge(not hits, s.get("id"), "、".join(hits) or "位置で指す言及なし",
                 "別の章やスライドを、位置(「次の章」「前のスライド」など)で指している。スライドのID({ch3-s1})で指す: " + "、".join(hits))
     # K07-45 定義した略語を、後で使っているか
-    flat = [(name, s.get("id"), p, v) for name, s, _ in order for p, v in spec_strings(s, with_verbatim=True)]
-    for i, (name, sid, p, v) in enumerate(flat):
+    flat = [(name, s, p, v) for name, s, _ in order for p, v in spec_strings(s, with_verbatim=True)]
+    for i, (name, s, p, v) in enumerate(flat):
+        if is_verbatim(s, p):
+            continue        # 引用と例文の中の「以下「〇〇」という。」は、この資料の略語の定義ではない
+        sid = s.get("id")
         for m in ABBREV_RE.finditer(v):
             ab = m.group(1)
             later = v[m.end():].count(ab) + sum(x[3].count(ab) for x in flat[i + 1:])
@@ -2426,7 +2476,7 @@ def answers_of(d, name):
     path = d.root / name
     if not path.is_file():
         return None
-    return dicts(yaml.safe_load(path.read_text(encoding="utf-8")))
+    return dicts(load_yaml(path.read_text(encoding="utf-8")))
 
 
 def owns_answers(d, task):
@@ -2722,6 +2772,24 @@ def kx_29(d, r):
         R.judge(not hits, pid, f"must_not: {words}、must_not_in: {scope}", "載せないと約束した語がある: " + "。".join(hits))
 
 
+WORDING_ASK_RE = re.compile(r"そろえ|揃え|統一し|言い方|言い換え|呼び分け|呼び方|別の言葉")
+
+
+@check("KX-33", partial="言い方の求めかは、依頼者の言葉(said)の印(そろえ、言い方、呼び分けなど)で見る。印のない言い方の求めは見つけない")
+def kx_33(d, r):
+    """言い方の求め: 直した所だけで終わらせず、資料の全体に当てる。やめる言い方を機械が全ての章で探せるようにする。"""
+    R = r.of("KX-33", PROMISES)
+    asks = [p for p in promise_live(promises(d)) if WORDING_ASK_RE.search(text_of(p.get("said")))]
+    if not asks:
+        return R.ok(None, "言い方の求めがない")
+    for p in asks:
+        words, why = as_list(p.get("must_not")), text_of(p.get("must_not_none")).strip()
+        R.judge(bool(why) or bool(words) and p.get("must_not_in") == "deck", p.get("id"),
+                f"must_not: {words}、must_not_in: {p.get('must_not_in', 'targets')}" + (f"、must_not_none: {short(why, 30)}" if why else ""),
+                "言い方の求めなのに、やめる言い方(must_not)を資料の全体(must_not_in: deck)で探す形になっていない。"
+                "機械で探せなければ、must_not_none に理由を書く")
+
+
 ANSWER_RE = re.compile(r"^A\d+-\d+\.md$")
 
 
@@ -2765,7 +2833,7 @@ def promise_history(root):
         if raw.returncode != 0:
             continue    # その版では消えていた
         try:
-            doc = yaml.safe_load(raw.stdout.decode("utf-8", "replace"))
+            doc = load_yaml(raw.stdout.decode("utf-8", "replace"))
         except yaml.YAMLError:
             continue
         items = dicts(doc.get("promises")) if isinstance(doc, dict) else []
@@ -3323,7 +3391,8 @@ def k07_29(d, r):
         name, s = specs[where]
         R = r.of("K07-29", name)
         story = d.story_by_id.get(where, {})
-        texts = [text_of(story.get("title")), text_of(story.get("point")), text_of(s.get("text"))]
+        # 節の要点を引くスライドは、描かれる要点(節か章の要点)を読む
+        texts = [text_of(story.get("title")), text_of(story_point(d, story)[0]), text_of(s.get("text"))]
         texts += [v for _, v in body_strings(s.get("body"), known) if isinstance(v, str)]
         m = re.match(rf"^(.*[^{HIRA}])[{HIRA}]+$", word)
         pat = re.compile(re.escape(word) + (f"|{re.escape(m.group(1))}(?=[{HIRA}])" if m else ""))
@@ -4519,7 +4588,7 @@ def accepted_failures(root):
     理由(reason)のない行は、受け入れとして扱わない。書式は docs/rework.md の「受け入れた不合格の記録」。"""
     path = Path(root) / STYLE
     try:
-        doc = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        doc = load_yaml(path.read_text(encoding="utf-8")) if path.is_file() else {}
     except yaml.YAMLError:
         return set()
     out = set()
@@ -4685,8 +4754,12 @@ def write_record(root, task, target, rows, commit):
 
 # ---------------------------------------------------------------- 記録の書式を確かめる
 
+CHAPTER_TARGET_RE = re.compile(r"^(?:ch\d+|appendix)$")
+
+
 def target_files(target):
-    return [t for t in as_list(target) if isinstance(t, str)]
+    """検査の記録の対象のファイル。章のIDだけを書いた対象(ch1)は、その章のスライド仕様とみなす。"""
+    return [f"{SLIDES}{t}.yaml" if CHAPTER_TARGET_RE.match(t) else t for t in as_list(target) if isinstance(t, str)]
 
 
 def check_records(root):
@@ -4705,7 +4778,7 @@ def check_records(root):
             continue
         task, target, rnd = m.group(1), m.group(2), int(m.group(3))
         try:
-            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            doc = load_yaml(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             err(path, "", "YAMLとして読めない")
             continue
@@ -4766,7 +4839,7 @@ def check_records(root):
             continue
         scenario, rnd = m.group(1), int(m.group(2))
         try:
-            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            doc = load_yaml(path.read_text(encoding="utf-8"))
         except yaml.YAMLError:
             err(path, "", "YAMLとして読めない")
             continue
