@@ -290,6 +290,11 @@ class Svg:
         m = ' marker-end="url(#a)"' if arrow else ''
         self.parts.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}"{m}/>')
 
+    def ring(self, x, y, w, h):
+        """ほかの部品を囲む、強調の枠。塗らない"""
+        self.ops.append(('rect', dict(id=None, x=x, y=y, w=w, h=h, fill='none', stroke=INK, sw=5, rx=14, dash=None)))
+        self.parts.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="14" fill="none" stroke="{INK}" stroke-width="5"/>')
+
     def raw(self, s):
         self.ops.append(('raw', dict(s=s)))
         self.parts.append(s)
@@ -988,6 +993,7 @@ def r_pie_chart(ctx):
     elif hl:
         ctx.em(hl)
     cols = ctx.fills(labels, hl)
+    ctx.pie = dict(values=vals, colors=cols, highlight=labels.index(hl) if hl in labels else None, names=[])
     n = len(rows)
     ctx.adjacent += [(cols[i], cols[(i + 1) % n]) for i in range(n if n > 2 else n - 1)]
     LFS, PITCH = 26, 62
@@ -1024,12 +1030,14 @@ def r_pie_chart(ctx):
         ang += sweep
     sv.ext(cx + r + 6, cy + r + 6)
     lx = 2 * r + 76
+    ctx.pie.update(r=r, cx=cx, cy=cy, legend_x=lx, pitch=PITCH, fs=LFS)
     ly0 = cy - leg_h / 2
     for i, (lab, v, vl, unit, bound) in enumerate(rows):
         em = lab == hl
         y = ly0 + i * PITCH + (PITCH - 34) / 2
         thin = v is not None and total > 0 and v / total * 360 < 1.5
         t = f'{lab} {vl}{fmt_unit(unit)}{bound}' + ('(細すぎて円に出ない)' if thin else '')
+        ctx.pie['names'].append(t)
         sv.raw(f'<rect x="{lx}" y="{y:.1f}" width="34" height="34" fill="{cols[i]}" stroke="{INK if em else GRAY_LINE}" stroke-width="{3 if em else 1}"/>')
         sv.text(lx + 48, y + 27, t, LFS, bold=em, name=f'data[{i}]')
         if lx + 48 + tw(t, LFS, em) > CW:
@@ -1679,7 +1687,7 @@ def r_flowchart(ctx):
         x0 = min(cx - c['w'] / 2 for cx, c in group) - 14
         x1 = max(cx + c['w'] / 2 for cx, c in group) + 14
         hh = max(c['h'] for _, c in group) + 26
-        sv.raw(f'<rect x="{x0:.1f}" y="{yc - hh / 2:.1f}" width="{x1 - x0:.1f}" height="{hh:.1f}" rx="14" fill="none" stroke="{INK}" stroke-width="5"/>')
+        sv.ring(x0, yc - hh / 2, x1 - x0, hh)
         if hl_label:
             sv.text((x0 + x1) / 2, yc - hh / 2 - 10, hl_label, FS, 'middle', INK, True)
         if len(group) != len(hl_ids):
@@ -1966,7 +1974,7 @@ def graph_figure(ctx, kind):
         # 群の強調の枠と、群の説明
         gx1 = ox + gw
         if gi is not None and hg == gi:
-            sv.raw(f'<rect x="{ox - 2:.1f}" y="{oy - 6:.1f}" width="{gw + 10:.1f}" height="{gh + 12:.1f}" rx="14" fill="none" stroke="{INK}" stroke-width="5"/>')
+            sv.ring(ox - 2, oy - 6, gw + 10, gh + 12)
             gx1 += 8
         if gi is not None and groups[gi].get('caption'):
             cl_ = ctx.wrap(ctx.text(groups[gi]['caption']), BODY, max(gw, 300), False, f'groups[{gi}].caption')
@@ -2550,6 +2558,18 @@ def text_fit(root):
     return out
 
 
+def pptx_fit(root, ids):
+    """PowerPoint で開く字体の幅(確認用の字体より広い)で配置し直し、確認用の描画では分からないあふれと重なりを返す({ID: 診断の並び})。
+    PPTX でまだ描けない型は、ここでは扱わない(render_pptx.py が報告する)"""
+    import tempfile
+    import render_pptx
+    with tempfile.TemporaryDirectory() as t:
+        pages = render_pptx.build(root, Path(t) / 'fit.pptx', only=ids, quiet=True)
+    kinds = {'overflow': 'overflow', 'overlap': 'overlap', 'font-min': 'font-too-small', 'text-parity': 'unrendered'}
+    return {p.item['id']: [dict(d, kind=kinds[d['kind']], message='PowerPoint の字体の幅では、' + d['message'])
+                           for d in p.ctx.diags if d['kind'] in kinds and d['severity'] == 'error'] for p in pages}
+
+
 def main(argv=None, level=None):
     ap = argparse.ArgumentParser(description='スライド仕様からスライドを描く')
     ap.add_argument('deck', nargs='?', help='資料のディレクトリ')
@@ -2637,6 +2657,7 @@ def main(argv=None, level=None):
     jf.unlink()
     rf.unlink()
     # 診断をまとめる
+    fit = pptx_fit(root, [it['id'] for it in rendered]) if lv == 'full' and rendered else {}
     per = {}
     for it in seq:
         sid, ctx = it['id'], it['ctx']
@@ -2646,6 +2667,8 @@ def main(argv=None, level=None):
             continue
         br = browser.get(sid) or {}
         ds = list(ctx.diags) + [{'slide': sid, **d} for d in br.get('diagnostics', [])]
+        seen = {d['kind'] for d in ds if d['severity'] == 'error'}      # 確認用の描画でも出ている種類は、重ねて出さない
+        ds += [d for d in fit.get(sid, []) if d['kind'] not in seen]
         hues = sorted({c for c in ctx.colors_used if not is_gray(c)})
         adj = [round(contrast(x, y), 2) for x, y in ctx.adjacent if x != y]
         per[sid] = {

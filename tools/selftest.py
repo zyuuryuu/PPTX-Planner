@@ -380,6 +380,8 @@ def test_pptx(t):
         "cause-chain": {"chain": ["原因の文", "結果の文"], "example": "例の文"},
         "before-after": {"before": {"label": "前", "text": "前の文"}, "after": {"label": "後", "text": "後の文"}, "highlight": "after"},
         "versus": {"left": {"label": "左", "items": ["左の一", "左の二"]}, "right": {"label": "右", "items": ["右の一"], "note": "右の補足"}},
+        "flowchart": {"scenario": "S-expense-apply", "labels": {"R-attach": {"condition": "領収書は\nある?", "label": "添付する"}, "R-submit": {"label": "申請する"}}},
+        "pie-chart": {"data": [{"label": "応答した着信", "value": "F001"}, {"label": "応答できなかった着信", "value": "F015"}], "highlight": "応答できなかった着信"},
         "tree": {"root": "根", "children": [{"name": "枝", "children": ["葉の一", "葉の二"]}]},
     }
     t.expect(set(bodies) == set(X.PATTERNS), "PPTX で描ける型の全てを確かめる", f"{X.PATTERNS}")
@@ -390,8 +392,16 @@ def test_pptx(t):
         t.expect(not any("PICTURE" in str(k) for k in kinds), f"PPTX の {typ} に、画像を使わない", f"{kinds}")
     _, errors = draw({"type": "plain-list", "items": [f"{n}番目の項目" for n in range(20)]})
     t.expect("overflow" in errors, "PPTX で、収まらない箇条書きを診断に出す", f"{errors}")
-    _, errors = draw({"type": "pie-chart", "data": []})
+    _, errors = draw({"type": "bar-chart", "data": []})
     t.expect("unrendered" in errors, "PPTX で、描けない型を診断に出す", f"{errors}")
+    # 確認用の描画では収まり、PowerPoint の字体の幅では収まらない版。描画上の診断に出て、K07-41 が不合格になる
+    items = [{"text": "あいうえおかきくけこさしすせそ", "sub": ["ひらがなのつづくながいぶんをならべて、はばのちがいをたしかめるための、いちぎょうのれいのぶんである。"]} for _ in range(5)]
+    chapter.write_text(yaml.safe_dump([dict(specs[0], body={"type": "plain-list", "items": items}, text=None)] + specs[1:], allow_unicode=True), encoding="utf-8")
+    render(deck)
+    msgs = [d["message"] for s in json.loads((deck / "build" / "diagnostics.json").read_text(encoding="utf-8"))["slides"] if s["id"] == "ch2-s1"
+            for d in s["diagnostics"] if d["severity"] == "error"]
+    t.expect(msgs and all(m.startswith("PowerPoint の字体の幅では") for m in msgs), "確認用の描画では収まるあふれを、PowerPoint の字体の幅で見つける", f"{msgs}")
+    t.expect("ch2-s1" in {r["item"] for r in failed(deck, "K07-41", "--chapter", "ch2")}, "PowerPoint の字体の幅でのあふれで、K07-41 が不合格になる")
     # 書いた後に文字が欠けた版
     pages, _ = draw({"type": "tree", **bodies["tree"]})
     prs = Presentation(out)
