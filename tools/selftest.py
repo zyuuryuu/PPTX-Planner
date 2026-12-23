@@ -1009,11 +1009,11 @@ def test_role_model(t):
 
 def test_direct_skill(t):
     """作業1件の小さなスキル(工程表の direct)。起動の行、分けた作業票、もとの文面の変化を止めること。"""
-    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--target", "deck")
+    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--target", "deck", "--direct")
     t.expect(code == 0 and out.startswith("/deck-storyline-chapter deck ch2\n"),
-             "work_order.py は、direct のある作業で、小さなスキルの起動の行を出す", (out + err)[:300])
-    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--session")
-    t.expect(code == 0 and out.startswith("/deck-design-4\n"), "--session では、子セッションへの作業票を出す", (out + err)[:300])
+             "work_order.py --direct は、小さなスキルの起動の行を出す", (out + err)[:300])
+    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2")
+    t.expect(code == 0 and out.startswith("/deck-design-4\n"), "--direct がなければ、これまでどおり子セッションへの作業票を出す", (out + err)[:300])
 
     sys.path.insert(0, str(HERE))
     import storyline_brief
