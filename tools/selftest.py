@@ -305,6 +305,53 @@ def test_render(t):
     return covered
 
 
+def test_versus(t):
+    """2案の対比(versus)の描き方。見本の前後の対比のスライドを、2案の対比に書き換えて描く。"""
+    old = """    type: before-after
+    data:
+      before: {label: 前の年度, value: F009}
+      after: {label: 今の年度, value: F008}
+    highlight: after
+"""
+    good = """    type: versus
+    data:
+      left: {label: 選ばない書き方, items: [左の一, 左の二]}
+      right: {label: 選ぶ書き方, items: [右の一, 右の二, 右の三], note: 右の補足}
+    highlight: right
+"""
+    deck = broken_copy([{"file": "07-slides/ch2.yaml", "old": old, "new": good}])
+    base = (deck / "07-slides" / "ch2.yaml").read_text(encoding="utf-8")
+
+    def draw(body):
+        (deck / "07-slides" / "ch2.yaml").write_text(base.replace(good, body), encoding="utf-8")
+        tool("render.py", deck, "--no-png", "--only", "ch2-s1")
+        _, slides = diag(deck / "build")
+        text = (deck / "build" / "deck.html").read_text(encoding="utf-8")
+        return slides["ch2-s1"]["diagnostics"], text[text.index('data-sid="ch2-s1"'):].split("</svg>", 1)[0]
+
+    diags, svg = draw(good)
+    t.expect(not diags, "versus を、描画上の診断なしで描く", f"{diags}")
+    boxes = {m[1]: m[0] for m in re.findall(r'<rect ([^>]*?data-name="(left|right)"[^>]*)/>', svg)}
+    val = lambda key, a: float(re.search(rf'(?:^| ){a}="([\d.]+)"', boxes[key]).group(1))
+    t.expect(set(boxes) == {"left", "right"} and all(val("left", a) == val("right", a) for a in ("y", "width", "height"))
+             and val("left", "x") + val("left", "width") < val("right", "x"), "versus の左右の枠を、同じ大きさで、同じ高さに並べる", f"{boxes}")
+    t.expect("<polyline" not in svg, "versus に、順序を伝える矢印を描かない")
+    ys = {w: re.search(rf'y="([\d.]+)"[^>]*>{w}<', svg) for w in ("左の一", "右の一", "左の二", "右の二", "右の三", "右の補足")}
+    t.expect(all(ys.values()) and ys["左の一"][1] == ys["右の一"][1] and ys["左の二"][1] == ys["右の二"][1]
+             and float(ys["右の補足"][1]) > float(ys["右の三"][1]), "versus の同じ番号の項目を同じ高さに揃え、補足を項目の下に描く", f"{ys}")
+    t.expect(val("right", "stroke-width") > val("left", "stroke-width"), "versus の強調を、指定した側にだけ付ける")
+    # 中身の欠けと、書き方の誤り、あふれは、描けたことにしない
+    for what, body, kind in (
+            ("右がない", good.replace("      right: {label: 選ぶ書き方, items: [右の一, 右の二, 右の三], note: 右の補足}\n", ""), "unrendered"),
+            ("items がない", good.replace("items: [左の一, 左の二]", "items: []"), "unrendered"),
+            ("label がない", good.replace("label: 選ばない書き方, ", ""), "unrendered"),
+            ("highlight が left と right のどちらでもない", good.replace("highlight: right", "highlight: after"), "unrendered"),
+            ("項目が多すぎる", good.replace("右の三]", "右の三" + ", 右の項目" * 9 + "]"), "overflow")):
+        diags, _ = draw(body)
+        t.expect(kind in {d["kind"] for d in diags if d["severity"] == "error"}, f"versus で{what}と、診断に出る", f"{diags}")
+    shutil.rmtree(deck.parent)
+
+
 def test_built_text(t):
     """ビルドした実物(deck.html)の文を読む検査(K08-05、K08-06)。壊した版を確かめた検査のIDを返す。"""
     import re
@@ -1384,6 +1431,7 @@ def main(argv=None):
     test_storyline_brief(t)
     test_proof_brief(t)
     test_role_model(t)
+    test_versus(t)
     test_chapter_render_diag(t)
     test_direct_skill(t)
     test_work_order(t)
