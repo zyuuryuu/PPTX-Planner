@@ -1095,24 +1095,29 @@ def test_role_model(t):
 
 def test_direct_skill(t):
     """作業1件の小さなスキル(工程表の direct)。起動の行、分けた作業票、もとの文面の変化を止めること。"""
-    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--target", "deck", "--direct")
+    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--target", "deck")
     t.expect(code == 0 and out.startswith("/deck-storyline-chapter deck ch2\n"),
-             "work_order.py --direct は、小さなスキルの起動の行を出す", (out + err)[:300])
-    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2")
-    t.expect(code == 0 and out.startswith("/deck-design-4\n"), "--direct がなければ、これまでどおり子セッションへの作業票を出す", (out + err)[:300])
+             "work_order.py は、direct のある作業で、小さなスキルの起動の行を出す", (out + err)[:300])
+    code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--session")
+    t.expect(code == 0 and out.startswith("/deck-design-4\n"), "--session では、子セッションへの作業票を出す", (out + err)[:300])
 
     sys.path.insert(0, str(HERE))
     import storyline_brief
     text = "".join(f"- id: F{n}\n  statement: {'あ' * 90}\n" for n in range(400))
-    pieces = [storyline_brief.part(text, f"{n}/3") for n in (1, 2, 3)]
-    t.expect("".join(pieces) == text and all(len(p) <= storyline_brief.PART_CHARS and p[:1] != " " for p in pieces),
-             "storyline_brief.py --part は、欠けも重なりもなく、項目の切れ目で分ける", str([len(p) for p in pieces]))
+    out_dir = Path(tempfile.mkdtemp(prefix="selftest-split-"))
+    (out_dir / "brief-ch1-9.yaml").write_text("古い作業票", encoding="utf-8")
+    made = storyline_brief.write_split(out_dir / "brief-ch1.yaml", text)
+    bodies = [p.read_text(encoding="utf-8").split("\n", 1) for p in made]
+    t.expect(len(made) > 1 and "".join(b for _, b in bodies) == text and all(len(b) <= storyline_brief.PART_CHARS for _, b in bodies)
+             and [h for h, _ in bodies] == [f"# 作業票 {n}/{len(made)}" for n in range(1, len(made) + 1)]
+             and len(list(out_dir.iterdir())) == len(made),
+             "storyline_brief.py --split は、欠けも重なりもなく項目の切れ目で分け、古い番号のファイルを残さない", str([len(b) for _, b in bodies]))
     try:
-        storyline_brief.part(text, "1/1")
+        storyline_brief.split("- id: F1\n  statement: " + "あ" * storyline_brief.PART_CHARS)
         stopped = False
     except SystemExit:
         stopped = True
-    t.expect(stopped, "分けた数に収まらない作業票は、黙って切らずに止める")
+    t.expect(stopped, "1回で読めない長さの項目は、黙って切らずに止める")
 
     root = Path(tempfile.mkdtemp(prefix="selftest-direct-"))
     shutil.copytree(HERE.parent / "docs", root / "docs")

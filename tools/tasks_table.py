@@ -58,7 +58,7 @@ ROLES = {
 NO_SKILL = ("user", "machine")
 SKILL_NAME = re.compile(r"[a-z][a-z0-9]*(-[a-z0-9]+)*")
 REQUIRED = ("id", "stage", "name", "role", "skill", "inputs", "outputs", "sections", "references", "checks", "next")
-DIRECT = ("name", "agent", "model", "arguments", "body", "brief", "basis")   # 小さなスキル(direct)の項目
+DIRECT = ("name", "agent", "model", "arguments", "body", "basis")   # 小さなスキル(direct)の項目
 DIRECT_MODELS = ("opus", "sonnet", "haiku")
 AGENT = ("description", "tools", "prompt")   # 専用のエージェントの項目
 OPTIONAL = ("notes", "direct", "command", "restricted", "restricted_by", "start", "end")
@@ -322,8 +322,6 @@ def check_direct(plan, docs):
         used.add(d["agent"])
         if d["model"] not in DIRECT_MODELS:
             errors.append(f"{tid}: direct の model は {'、'.join(DIRECT_MODELS)} のどれか")
-        if not isinstance(d["brief"], list) or any(not isinstance(x, str) or "`" in x for x in d["brief"]):
-            errors.append(f"{tid}: direct の brief が、コマンドの一覧でない")
         if not isinstance(d["arguments"], str) or not isinstance(d["basis"], str):
             errors.append(f"{tid}: direct の arguments と basis は文字列で書く")
         if not isinstance(d["body"], str) or "#" not in d["body"] or isinstance(docs.resolve(d["body"])[1], str):
