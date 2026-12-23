@@ -212,10 +212,22 @@ def spec_strings(ctx, x):
     return [ctx.text(x)]
 
 
+RELATIONS = {"list": "独立した項目の並び", "contrast-options": "2つの案の対比", "contrast-before-after": "前と後の対比", "structure": "上位と下位",
+             "causality": "原因と結果のつながり", "item-comparison": "項目ごとの比較", "branching-flow": "条件による分かれ道", "sequence": "順序"}
+
+
+def labelled(ctx, body):
+    """文だけの原稿(body.type: text)の中身を、(見出し, 文) の組にする。ほかの型では None。"""
+    if (body or {}).get("type") != "text":
+        return None
+    return [[ctx.text(x["label"]) if x.get("label") else "", ctx.text(x["text"])] for x in body.get("data") or []]
+
+
 def handoff(root, out, chapter=None):
     import render as R
     deck = R.Deck(Path(root), "full")
     slides = []
+    proof = {p["id"]: p for p in yaml.safe_load((Path(root) / "05-proof.yaml").read_text(encoding="utf-8")) or []} if (Path(root) / "05-proof.yaml").is_file() else {}
     for name in sorted((Path(root) / "07-slides").glob("*.yaml")):
         if chapter and name.stem != chapter:
             continue
@@ -228,6 +240,7 @@ def handoff(root, out, chapter=None):
                 "id": s["id"], "title": s.get("title") or "", "point": s.get("headline") if old else v.get("point"),
                 "body": [x for x in ([ctx.text(s["takeaway"])] if s.get("takeaway") else []) + spec_strings(ctx, s.get("body"))
                          + ([ctx.text(s["text"])] if s.get("text") else []) if x and not re.fullmatch(r"[A-Z]+-[\w-]+", x)],
+                "lines": labelled(ctx, s.get("body")), "relation": RELATIONS.get((proof.get(s["id"]) or {}).get("relation")),
                 "notes": ctx.text(s["notes"]) if s.get("notes") else "",
                 "qualifiers": [str(q) for q in s.get("qualifiers") or []],
                 "provenance": s.get("provenance"), "source": deck.source_names([f["id"] for f in facts]),
@@ -258,6 +271,7 @@ RULES = """# 渡す原稿
 6. 1枚を2枚に分けても、2枚を1枚にまとめてもよい。
 7. 各スライドのノート(発表者用のメモ)の1行目に、元になった番号を [ch1-s1] の形で書く。続けて、「ノート」と「限定」の文を、変えずに写す。
 8. 文字は、画像にせず、編集できる文字のまま置く。
+9. 「関係」がある場合は、中身どうしの関係を示す。図や配置を選ぶ手がかりにし、この語は画面に載せない。
 """
 
 
@@ -265,7 +279,18 @@ def handoff_md(base):
     out = [RULES, "語: " + "、".join(t["term"] for t in base["terms"] if t["term"]), ""]
     for s in base["slides"]:
         out += [f"## [{s['id']}] {s['title'] or s['point']}", "", f"- 要点: {s['point']}"]
-        out += [f"- 中身: {x}" for x in s["body"]]
+        if s.get("lines") is None:
+            out += [f"- 中身: {x}" for x in s["body"]]
+        else:                                                     # 文だけの原稿。同じ見出しの中身をまとめる
+            out += [f"- 関係: {s['relation']}"] if s["relation"] else []
+            seen = None
+            for label, text in s["lines"]:
+                if label and label != seen:
+                    out.append(f"- 中身の見出し: {label}")
+                out.append(f"  - {text}" if label else f"- 中身: {text}")
+                seen = label
+            pairs = {x for line in s["lines"] for x in line}
+            out += [f"- 中身: {x}" for x in s["body"] if x not in pairs]
         out += [f"- 出どころ: {PROVENANCE[s['provenance']]}"] if s["provenance"] in PROVENANCE else []
         out += [f"- 出典: {'、'.join(s['source'])}"] if s["source"] else []
         out += [f"- ノート: {s['notes']}"] if s["notes"] else []
@@ -376,7 +401,7 @@ class Checker:
         rows = [x for x in e["rows"] if x["no"] and self.cover(x["f"], pf) >= 0.4]      # 要点を述べているとみなす文。題は、言い切りにならないことが多いので数えない
         got = set().union(*[x["f"] for x in rows]) if rows else set()
         c = e["said"] = self.cover(pf, got)
-        if not e["home"] or c < self.MISSING:
+        if not e["home"] or (c < self.MISSING and not e["literal"]):       # 題の枠に要点を文字のまま載せた場合は、抜けでない
             return self.alert("要点の抜け", slide, None, e["id"], f"要点「{e['point']}」に当たる文がない(手がかりの一致 {c:.0%})")
         whole = set().union(*[x["f"] for x in e["rows"]])
         gone = [q for q in e["quals"] if q not in e["notes"] and len(feats(q)) >= 2 and self.cover(feats(q), whole) < 0.35]

@@ -320,6 +320,7 @@ python3 tools/status.py show <資料のディレクトリ> [--invalid]
 - 進行役(親のセッション)のトークンは、記録に入らない。
 - `trial/project.py`: `metrics.yaml` に作り方の変更(呼び出しを除く、足す、モデルを変える、道具の使用回数や文脈の大きさに掛ける)を順に当て、試行と同じ枚数と目標の枚数(200枚など)の金額を見積もる。変更と工程ごとの伸び方は案のファイル(`trial/scenarios/*.yaml`)に書く。試行を行わずに打ち手を比べるための見積もりで、効果の確かめは通しの試行で行う。
 - `trial/received.py`: 試作。外の道具に渡す原稿を作り(`handoff`)、仕上がった .pptx を読んで(`read`)、元とのずれを挙げる(`check`)。設計と限界は [docs/records/received-deck.md](../docs/records/received-deck.md)にある。
+- `trial/manuscript.py`: 試作。図の型のデータの代わりに、文だけの原稿を書く工程7の、作業票、機械の検査、裁定の作業票を作る。書き方は `trial/manuscript/write.md`。
 - `trial/received_eval.py`: `received.py` の測定。`trial/received/*.yaml` の言い換えた版に、誤りを1件ずつ入れて数える。
 
 ## selftest.py
