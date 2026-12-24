@@ -94,8 +94,7 @@ class Source:
         self.errors += errors
         self.ledger = {e["id"]: e for e in entries}
         if not self.errors:
-            judges = {cid: as_list(e["judge"]) for cid, e in self.ledger.items()}
-            self.errors = tasks_table.check(self.plan, self.docs, judges)
+            self.errors = tasks_table.check(self.plan, self.docs, self.ledger)
 
     def stage_title(self, stage):
         """工程の文書の題。「工程1 探索」の形。"""

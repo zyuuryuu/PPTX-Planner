@@ -361,11 +361,11 @@ def carried_rows(root, target, groups, newest, wording=(), fixed=()):
     return rows, carried, stale, dropped, used
 
 
-def ledger_checks_for(name):
+def ledger_checks_for(name, production):
     """その成果物を対象にする、工程0から7の合否にする検査のうち、機械と検査セッションが判定するもの。"""
     out = []
     for cid, e in C.ledger().items():
-        if "refers" in e or e.get("level") == "warning" or max(C.stages_of(e)) > 7:
+        if "refers" in e or not C.applies(e, production) or e.get("level") == "warning" or max(C.stages_of(e)) > 7:
             continue
         head = e.get("target", "").split(":")[0].strip()
         target = NAMES.get(head)
@@ -377,7 +377,7 @@ def ledger_checks_for(name):
 
 
 OTHER = {"状態の記録": C.STATUS, "実行の記録": "runs/", "全ての成果物": "*", "Issue": "*", "スライド仕様": C.SLIDES,
-         "型の見本": C.SAMPLES, "ビルドした実物": "build/", "要約": "*", "約束の一覧": C.PROMISES,
+         "型の見本": C.SAMPLES, "ビルドした実物": "build/", "仕上がった資料": "build/", "要約": "*", "約束の一覧": C.PROMISES,
          "章のブランチ": C.SLIDES, "描いた結果の画像": C.SLIDES, "描画上の診断": C.SLIDES, "章をビルドした実物": C.SLIDES, "要約、章のまとめ、節のまとめ": "*"}
 
 
@@ -424,6 +424,7 @@ def record_check(root, only=None, strict=False):
         wanted = {t for t, recs in by.items() if any(n in only for n, _ in recs)}
     status = load_status(root)
     accepted = accepted_failures(root)
+    way = C.Deck(root).production
     record_check.failed = False
     for target in sorted(wanted):
         recs = by[target]
@@ -438,7 +439,7 @@ def record_check(root, only=None, strict=False):
         if taken:
             lines.append(f"{target}: 受け入れた不合格として扱う({'、'.join(taken)})。資料の表現規約の accepted による")
         done = {row.get("check") for row in rows}
-        open_ = [c for c in ledger_checks_for(target) if c not in done]
+        open_ = [c for c in ledger_checks_for(target, way) if c not in done]
         waiting = [c for c in open_ if not (C.is_machine(C.ledger()[c]) and c not in C.CHECKS)]
         entry = dict(status["artifacts"].get(target) or {})
         was = entry.get("state")
@@ -446,7 +447,7 @@ def record_check(root, only=None, strict=False):
                "checks": sorted(n for n, _ in recs)}
         if carried and not stale_rows:
             new["carried_over"] = [{"record": n, "rows": k} for n, k in sorted(carried.items())]
-        if not failing and not done & set(ledger_checks_for(target)):
+        if not failing and not done & set(ledger_checks_for(target, way)):
             lines.append(f"{target}: 状態を変えない。この成果物を対象にする、工程0から7の検査の記録がない")
             continue
         stale = sorted(set(C.as_list(entry.get("checks"))) & set(new["checks"])) if was == "invalid" else []

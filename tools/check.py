@@ -128,6 +128,11 @@ def is_machine(entry):
     return "machine" in as_list(entry.get("judge")) and "refers" not in entry
 
 
+def applies(entry, production):
+    """検査の台帳か工程表の1件を、この作り方の資料で行うか。production の項目がなければ、どの作り方でも行う。"""
+    return entry.get("production", production) == production
+
+
 def is_warning(cid):
     return ledger().get(cid, {}).get("level") == "warning"
 
@@ -252,6 +257,10 @@ ARTIFACTS = {
     SLIDES: (7, None),
 }
 OPTIONAL = {MODEL, PROMISES}
+# スライドの作り方(資料の表現規約の production)。manuscript は文だけの原稿を書いて仕上げる、patterns は型のデータを書いて道具が描く。
+# 項目のない資料は、この項目ができる前(2026-12-24 より前)の資料とみなし、patterns とする。
+PRODUCTIONS = ("manuscript", "patterns")
+PATTERNS_ONLY = {PATTERNS, SAMPLES}      # 文だけの原稿を書く資料では作らない成果物
 # この工程までの検査では、なければ空とみなす成果物。語の登録は工程2から4で行う(docs/terms.md の「設計の時期: 登録する」)。
 EMPTY_UNTIL = {TERMS: (1, {})}
 
@@ -583,6 +592,12 @@ class Deck:
     @property
     def terms(self):
         return dicts(self.terms_doc.get("terms"))
+
+    @property
+    def production(self):
+        """スライドの作り方。"""
+        value = self.style.get("production")
+        return value if value in PRODUCTIONS else "patterns"
 
     @property
     def table(self):
@@ -2135,6 +2150,13 @@ def k06_table(d, r):
                      "まとまりや分割を伝える型なのに、立証の設計の axis が空である")
 
 
+@check("K06-23", needs=[STYLE])
+def k06_23(d, r):
+    value = d.style.get("production")
+    r.of("K06-23", STYLE).judge(value in PRODUCTIONS, "production", f"production: {value}",
+                                f"スライドの作り方(production)が決まっていない。{'、'.join(PRODUCTIONS)} のどちらかを書く")
+
+
 @check("K06-02", needs=[PATTERNS])
 def k06_02(d, r):
     R = r.of("K06-02", PATTERNS)
@@ -2374,6 +2396,29 @@ def k07_each(d, r):
         if s.get("status") == "blocked":
             R["K07-38"].judge(bool(text_of(s.get("issue")).strip()), sid, f"status: blocked、issue: {s.get('issue')}",
                               "保留のスライドに、Issueの番号(issue)がない")
+
+
+TEXT_KEYS = {"label", "text"}      # 文だけの原稿の、中身の1件の項目
+PLACE_RE = re.compile(r"[左右上下](?:側)?の(?:図|表|枠|欄|例|列|段)|矢印|(?:図|表|枠)の[左右上下]")
+
+
+@check("K07-48", needs=[STORY], partial="置き場所を指す語は、「右の図」「矢印」などの決まった形だけを見つける")
+def k07_48(d, r):
+    """文だけの原稿の、中身の書式。型も配置も決めない。"""
+    known = d.all_ids()
+    for name, s in d.slide_specs():
+        body, bad = s.get("body") if isinstance(s.get("body"), dict) else {}, []
+        rows = body.get("data")
+        if body.get("type") != "text" or set(body) - {"type", "data"}:
+            bad.append("body が {type: text, data: [...]} でない")
+        if not isinstance(rows, list) or not rows:
+            bad.append("data が、1件以上の並びでない")
+        for i, x in enumerate(rows if isinstance(rows, list) else []):
+            if not isinstance(x, dict) or not text_of(x.get("text")).strip() or set(x) - TEXT_KEYS:
+                bad.append(f"data[{i}] が {{label, text}} の組でない(label は省いてよい)")
+        shown = [(p, v) for p, v in body_strings(body, known) if isinstance(v, str)] + [("notes", text_of(s.get("notes")))]
+        bad += [f"{p} の「{m.group()}」が、置き場所を指す" for p, v in shown for m in [PLACE_RE.search(v)] if m and not is_verbatim(s, p)]
+        r.of("K07-48", name).judge(not bad, s.get("id"), f"type: {body.get('type')}、中身 {len(rows) if isinstance(rows, list) else 0}件", "。".join(bad))
 
 
 def git_lines(root, *args):
@@ -3637,6 +3682,39 @@ def k08_04(d, r):
         R.judge(not bad, sid, f"描画上の診断 {len(bad)}件" + (": " + diag_quote(bad) if bad else ""), "描画上の診断がある")
 
 
+# ---------------------------------------------------------------- 仕上がった資料と、原稿の照合(工程7、8)
+# 仕上がった資料は、tools/finish.py が finish/ のコードから build/deck.pptx に組み立てる。
+
+@check("K07-50", "K07-53", needs=[STORY, SLIDES],
+       partial={"K07-50": "仕上がっているスライドだけを見る。全てそろったかは K08-14 で見る。限定、打ち消し、主体の書き換えは見逃すことがある(docs/records/received-deck.md)",
+                "K07-53": "図の中の短い文は、原稿の語句が画面にあるかだけを見る。図の形が伝える関係は見ない"})
+def k07_finished(d, r):
+    import finish
+    rows, problem = finish.compare(d.root, BUILD_DIR)
+    R = {"止める": r.of("K07-50", "build/" + finish.PPTX), "警告": r.of("K07-53", "build/" + finish.PPTX)}
+    if problem:
+        return R["止める"].ng(None, "build/" + finish.PPTX, problem)
+    for sid, found in rows.items():
+        for lv, row in R.items():
+            hit = [f"{kind}: {why}" for level_, kind, why in found if level_ == lv]
+            row.judge(not hit, sid, f"{lv} {len(hit)}件", "。".join(hit))
+
+
+@check("K08-14", needs=[STORY, SLIDES], partial="原稿との照合の限りは K07-50 と同じ")
+def k08_14(d, r):
+    import finish
+    R = r.of("K08-14", "build/" + finish.PPTX)
+    rows, problem = finish.compare(d.root, BUILD_DIR)
+    if problem:
+        return R.ng(None, "build/" + finish.PPTX, problem)
+    want = [e["id"] for e in finish.entries(d.root)]
+    R.judge(want == list(rows), None, f"仕上がった資料 {len(rows)}枚、作るスライド {len(want)}枚",
+            "枚数か並びが、ストーリーラインと自動で作るスライドに合わない。まだないスライド: " + ("、".join(x for x in want if x not in rows) or "なし"))
+    for sid, found in rows.items():
+        bad = [f"{kind}: {why}" for level_, kind, why in found if level_ == "止める"]
+        R.judge(not bad, sid, f"止める {len(bad)}件", "。".join(bad))
+
+
 # ---------------------------------------------------------------- ビルドした実物の文を読む検査(工程8)
 # ビルドした実物は、tools/render.py が書く build/deck.html である。スライドは data-sid を持つ要素、
 # 文の役割は data-role(title、point、body、figure、note、footnote)で見分ける(tools/patterns-data.md)。
@@ -4397,6 +4475,7 @@ def check_format(d, names, required):
                 err(BRIEF, item, "未定の項目に「- 決める人と時期: 」がない")
     if have(STYLE):
         st = d.load(STYLE)
+        enum(STYLE, "production", "production", st.get("production"), set(PRODUCTIONS))
         for key in ("limits", "point_position"):
             if key in st and not isinstance(st[key], dict):
                 err(STYLE, key, "項目の集まりでない")
@@ -4695,9 +4774,13 @@ def run_checks(deck, selection):
     report = Report()
     wanted = {}
     for cid, stage in selection:
+        if not applies(ledger()[cid], deck.production):
+            continue
         wanted.setdefault(cid, []).append(stage)
 
     def run(fn, ids, needs, *args):
+        if deck.production == "manuscript":
+            needs = [n for n in needs if n not in PATTERNS_ONLY]
         missing = [n for n in needs if not available(deck, n)]
         before = len(report.rows)
         if missing:
@@ -4761,15 +4844,16 @@ def select(stage=None, task=None, cid=None):
 
 def format_scope(deck, stage=None, task=None):
     """書式を確かめる成果物と、なければ誤りとする成果物。"""
+    skip = PATTERNS_ONLY if deck.production == "manuscript" else set()
     if task is not None:
         names = set()
         for i in as_list(tasks()[task].get("inputs")):
             base = i.split("#")[0]
-            if base in ARTIFACTS:
+            if base in ARTIFACTS and base not in skip:
                 names.add(base)
         return sorted(names), names
     top = 8 if stage is None else stage
-    names = [n for n, (s, _) in ARTIFACTS.items() if s <= top]
+    names = [n for n, (s, _) in ARTIFACTS.items() if s <= top and n not in skip]
     required = {n for n in names if stage is not None and ARTIFACTS[n][0] == stage}
     if stage is None:
         required = {n for n in names if deck.exists(n)}
@@ -5151,7 +5235,10 @@ def run(root, stage=None, task=None, cid=None, chapter=None):
     deck = Deck(root, chapter)
     deck.task = task
     deck.stage_run = stage is not None
+    if task and not applies(tasks()[task], deck.production):
+        raise SystemExit(f"作業 {task} は、この資料の作り方(production: {deck.production})では行わない")
     selection, todo = select(stage, task, cid)
+    todo = [c for c in todo if applies(ledger()[c], deck.production)]
     task_stage = as_list(tasks()[task].get("stage"))[0] if task else None
     deck.stage = stage if stage is not None else task_stage
     scope_stage = stage if stage is not None else task_stage if task else (max(s for _, s in selection) if cid and selection else None)
@@ -5279,8 +5366,9 @@ def main(argv=None):
         if errors:
             print("書式の誤りがあるため、記録を書かない。", file=sys.stderr)
         else:
-            names = [args.task] if args.task else [t["id"] for t in tasks().values()
-                                                   if t.get("role") == "machine" and as_list(t.get("stage")) == [args.stage]]
+            way = Deck(args.deck).production
+            names = [args.task] if args.task else [t["id"] for t in tasks().values() if applies(t, way)
+                                                   and t.get("role") == "machine" and as_list(t.get("stage")) == [args.stage]]
             for name in names:
                 ids = {c for c, _ in select(task=name)[0]}
                 if not ids:

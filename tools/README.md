@@ -10,6 +10,9 @@
 | `ruling_edits.py` | 章の裁定が文をそのまま決めた直しを、執筆を起こさずにスライド仕様と型の見本に当てる(`--apply`)。上流の直しの後に、写す項目をそろえ、検査して、執筆に残る直しだけを `check.txt` に書く(`--finish`)。当てる先が一意に決まらない指示は、執筆に回す |
 | `decisions_index.py` | 設計の判断の記録(decisions.md)の索引を出す。番号、題、決めたことの頭、決めた人と日付を1行ずつ並べる。`--id` で要る判断の全文を、`--grep` で語を含む判断を開く。記録を毎回まるごと読まないための道具 |
 | `chapter_brief.py` | 章の作業票を作る。上流の成果物から、その章のスライド、立証の設計、使う事実、前提と到達点、関わる語、約束だけを抜き出し、1つのファイルにする。執筆が上流の成果物を開かずに書けるようにする |
+| `points_brief.py` | 題と要点と、根拠の事実だけの作業票を作る。中身の文を見せずに、要点の言い過ぎを確かめる検査(`K07-49`)に使う |
+| `finish.py` | 文だけの原稿から PowerPoint の資料を仕上げる。原稿を渡し(`brief`)、`finish/` のコードから資料を組み立て(`build`)、画像と文字にする(`view`、`text`)。照合(`K07-50`、`K07-53`、`K08-14`)も持つ |
+| `received.py` | .pptx の文字を読み、元の主張、数値、限定、用語とのずれを挙げる。外の道具で仕上げた資料には、`handoff` と `check` を使う。設計と限界は [docs/records/received-deck.md](../docs/records/received-deck.md)にある |
 | `chapter_check.py` | 執筆が、書いた1回の中で章を確かめる。章を一時の場所に描いて検査し、「執筆が直す」と「上流に戻す」に分けて短く出す。資料には書かず、章ごとに並べて動かせる。`--overlay` で、写しで渡した作業の結果も確かめられる |
 | `wording.py` | 言い方の求めを、全ての成果物にまとめて当てる。出典の写し、依頼者の言葉、禁じる語、スライドの引用と例文は残し、残した行も出す。`record-wording` の命令を出す |
 | `storyline_brief.py` | 工程4の作業票を作り、章の成果物をつなぐ。`--skeleton` は骨組みの呼び出しに、章と節、答え、事実の文、期限が工程4までの約束、語だけを渡す(限定は件数だけ)。`--chapter` は骨組みのその章の部分と全体の決まり、その章の答え、事実、約束、前提と到達点を渡す。`--join` は章の成果物を 04-storyline.yaml につなぎ、約束の果たす先を写す。決まりは docs/stages/04-storyline.md |
@@ -319,9 +322,7 @@ python3 tools/status.py show <資料のディレクトリ> [--invalid]
 - 子のセッションが返す `subagent_tokens` は、課金の合計ではなく、最後の文脈の大きさに近い(2026-12-19 に確かめた)。課金は道具を使うたびに文脈を読み直す分だけ大きくなるので、`cost.py` は `tool_uses` から回数を見積もる。見積もりの前提は `pricing.yaml` の `estimate` にある。
 - 進行役(親のセッション)のトークンは、記録に入らない。
 - `trial/project.py`: `metrics.yaml` に作り方の変更(呼び出しを除く、足す、モデルを変える、道具の使用回数や文脈の大きさに掛ける)を順に当て、試行と同じ枚数と目標の枚数(200枚など)の金額を見積もる。変更と工程ごとの伸び方は案のファイル(`trial/scenarios/*.yaml`)に書く。試行を行わずに打ち手を比べるための見積もりで、効果の確かめは通しの試行で行う。
-- `trial/received.py`: 試作。外の道具に渡す原稿を作り(`handoff`)、仕上がった .pptx を読んで(`read`)、元とのずれを挙げる(`check`)。設計と限界は [docs/records/received-deck.md](../docs/records/received-deck.md)にある。
-- `trial/manuscript.py`: 試作。図の型のデータの代わりに、文だけの原稿を書く工程7の、作業票、機械の検査、裁定の作業票を作る。書き方は `trial/manuscript/write.md`、題と要点だけを事実に当てる手順は `trial/manuscript/points.md`。
-- `trial/received_eval.py`: `received.py` の測定。`trial/received/*.yaml` の言い換えた版に、誤りを1件ずつ入れて数える。
+- `trial/received_eval.py`: `received.py`(1つ上の置き場)の測定。`trial/received/*.yaml` の言い換えた版に、誤りを1件ずつ入れて数える。
 
 ## selftest.py
 

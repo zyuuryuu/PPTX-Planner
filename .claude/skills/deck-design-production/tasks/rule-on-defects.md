@@ -139,5 +139,6 @@
 
 - `confirm-dismissed-defects` 設計セッションが退けた指摘を確かめる(ユーザー)
 - `write-chapter-slides` 章のスライド仕様を書く(執筆のセッション、スキル `deck-write`)
+- `write-chapter-manuscript` 章の文だけの原稿を書く(執筆のセッション、スキル `deck-write`)
 - `coordinate-regression` 回帰テストを進める(PM、スキル `deck-pm-8`)
 - `check-coverage` 網羅と終了の条件を機械で確かめる(機械)

@@ -69,4 +69,7 @@
 
 ## 次の作業
 
+分かれる場合と、順序が決まっていない場合がある。
+
 - `write-chapter-slides` 章のスライド仕様を書く(執筆のセッション、スキル `deck-write`)
+- `write-chapter-manuscript` 章の文だけの原稿を書く(執筆のセッション、スキル `deck-write`)

@@ -1554,6 +1554,141 @@ def test_work_order(t):
     shutil.rmtree(base)
 
 
+def manuscript_copy():
+    """見本を、文だけの原稿から仕上げる資料に直した写し。型の対応表と見本は持たない。仕上げのコードは、文をそのまま並べる。"""
+    deck = broken_copy([{"file": "style.yaml", "old": "production: patterns", "new": "production: manuscript"}])
+    (deck / "06-patterns.yaml").unlink()
+    shutil.rmtree(deck / "06-samples")
+    shutil.rmtree(deck / "build", ignore_errors=True)
+
+    def lines(v, label=None):
+        if isinstance(v, dict):
+            head = v.get("label") if isinstance(v.get("label"), str) else None
+            return [x for k, y in v.items() if k != "label" or not head for x in lines(y, head or label)]
+        if isinstance(v, list):
+            return [x for y in v for x in lines(y, label)]
+        text = f"{{{v}}}" if re.fullmatch(r"F\d{3}", str(v)) else str(v)
+        return [{**({"label": label} if label else {}), "text": text}]
+
+    for path in sorted((deck / "07-slides").glob("*.yaml")):
+        specs = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for s in specs:
+            body = s.get("body") or {}
+            data = body.get("data") if "data" in body else body.get("captions")
+            s["body"] = {"type": "text", "data": lines(data)}
+            s.pop("verbatim", None)
+        path.write_text(yaml.safe_dump(specs, allow_unicode=True, sort_keys=False, width=1000), encoding="utf-8")
+    return deck
+
+
+FINISH_PARTS = '''from pptx import Presentation
+from pptx.util import Inches
+
+prs = Presentation()
+
+
+def start():
+    return prs
+
+
+def page(prs, d):
+    s = prs.slides.add_slide(prs.slide_layouts[5])
+    s.shapes.title.text = d["title"]
+    lines = [d["label"], d["point"], *d["body"], d["foot"]]
+    s.shapes.add_textbox(Inches(1), Inches(1), Inches(8), Inches(5)).text_frame.text = "\\n".join(x for x in lines if x)
+'''
+
+
+def test_manuscript(t):
+    """文だけの原稿から仕上げる資料(style.yaml の production: manuscript): 検査の選び分け、仕上げ(tools/finish.py)、照合。"""
+    import finish
+    import seclude
+    covered = set()
+    deck = manuscript_copy()
+
+    def write_code(change=None):
+        """全てのスライドのコードを、今の原稿の版で書く。change は、スライドのIDから関数の本文への置き換え。"""
+        rows = finish.entries(deck)
+        out = ["from parts import page", ""]
+        for i, e in enumerate(rows):
+            out += [f"def s{i}(prs, d):", "    " + (change or {}).get(e["id"], "page(prs, d)"), ""]
+        out.append("SLIDES = {" + ", ".join(f"{e['id']!r}: ({e['rev']!r}, s{i})" for i, e in enumerate(rows)) + "}")
+        (deck / "finish").mkdir(exist_ok=True)
+        (deck / "finish" / "parts.py").write_text(FINISH_PARTS, encoding="utf-8")
+        (deck / "finish" / "all.py").write_text("\n".join(out) + "\n", encoding="utf-8")
+        return tool("finish.py", "build", deck)
+
+    def verdicts(*args):
+        code, out = check(deck, *args)
+        return {r["check"]: r["verdict"] for r in out["results"] if r["verdict"] != "pass"}, out
+
+    def broken(cid, why, *words):
+        covered.add(cid)
+        rows = [r for r in verdicts("--id", cid)[1]["results"] if r["verdict"] != "pass"]
+        t.expect(bool(rows) and all(w in str(rows) for w in words), f"{cid} が壊した版で通らない({why})", f"{rows[:3]}")
+
+    # 検査の選び分け
+    render(deck)
+    bad, out = verdicts("--stage", 6)
+    t.expect(not bad and not out["format_errors"], "文だけの原稿の資料が、型の対応表と見本がなくても、工程6の検査に通る", f"{bad} {out['format_errors']}")
+    broken("K07-50", "まだ仕上げていない", "仕上がった資料がない")
+    code, text, err = write_code()
+    bad, out = verdicts("--stage", 7)
+    t.expect(code == 0 and "まだないスライド: なし" in text and not bad and not out["format_errors"],
+             "文だけの原稿の資料が、仕上げた後に、工程7の検査に通る", f"{(text + err)[-300:]} {bad} {out['format_errors']}")
+    bad, _ = verdicts("--stage", 8)
+    t.expect("K08-14" not in bad, "全てのスライドを仕上げた資料が、K08-14 に通る", f"{bad}")
+    got = {r["check"] for r in verdicts("--stage", 7)[1]["results"]}
+    t.expect(not got & {"K07-03", "K07-07", "K07-41"} and {"K07-02", "K07-14", "K07-48"} <= got, "文だけの原稿の資料では、型と描画の検査を行わず、上流との一致の検査を行う", f"{sorted(got)}")
+    code, _, err = tool("check.py", deck, "--task", "build-samples")
+    t.expect(code != 0 and "作り方" in err, "型のデータの資料だけの作業を、文だけの原稿の資料で行おうとすると、止まる", err[-200:])
+
+    # 仕上げの原稿と、抜き出した文字
+    code, text, _ = tool("finish.py", "brief", deck, "--chapter", "ch1", "--front")
+    md = (deck / "work" / "finish" / "ch1-front.md").read_text(encoding="utf-8") if code == 0 else ""
+    t.expect(all(x in md for x in ("## ch1-s1(", "## ch1-cover(", "## toc(", "- 要点: 応答率は、2024年度の81%から19ポイント下がった")) and "## ch2-s1(" not in md,
+             "finish.py brief は、挙げた章と、章に入らないスライドだけの原稿を書く", md[:300])
+    tool("finish.py", "text", deck)
+    shown = (deck / "build" / "deck.txt").read_text(encoding="utf-8")
+    t.expect("応答率は、2024年度の81%から19ポイント下がった" in shown and "ch1-s1" not in shown and "(ノート)" not in shown,
+             "finish.py text は、画面の文字だけを抜き出し、内部のIDは資料に出ない", shown[:200])
+
+    # 壊した版
+    spec = deck / "07-slides" / "ch1.yaml"
+    kept = spec.read_text(encoding="utf-8")
+    spec.write_text(kept.replace("text: 着信がさらに増える", "text: 左の枠のとおり、着信がさらに増える"), encoding="utf-8")
+    broken("K07-48", "中身で、画面の置き場所を指す", "ch1-s3")
+    broken("K07-50", "仕上げた後に、原稿を変えた", "ch1-s3", "版")
+    code, text, _ = tool("finish.py", "brief", deck, "--changed")
+    t.expect("1枚を書いた" in text and "finish/all.py の ch1-s3" in text, "finish.py brief --changed は、原稿が変わったスライドだけを出す", text)
+    spec.write_text(kept, encoding="utf-8")
+    write_code({"ch1-s1": 'page(prs, {**d, "point": d["point"].replace("19", "18")})'})
+    broken("K07-50", "要点の数値を書き換える", "ch1-s1")
+    write_code({"ch1-s3": 'page(prs, {**d, "body": d["body"][:1]})'})
+    broken("K07-53", "中身の文を落とす", "ch1-s3")
+    write_code({"toc": 'page(prs, {**d, "body": d["body"][:-1]})'})
+    broken("K08-14", "目次の1行を落とす", "toc")
+    code, _, err = write_code({"ch1-s1": "page(prs, d); page(prs, d)"})
+    t.expect(code != 0 and "2枚足した" in err, "finish.py build は、1件で2枚を足すコードを止める", err[-200:])
+    write_code()
+    with open(deck / "build" / "deck.pptx", "ab") as f:
+        f.write(b" ")
+    broken("K07-50", "仕上がった資料を、手で変える", "道具が書いた後に変わっている")
+    style = deck / "style.yaml"
+    style.write_text(style.read_text(encoding="utf-8").replace("production: manuscript", "production: slides"), encoding="utf-8")
+    broken("K06-23", "作り方が、決めた2つのどちらでもない", "slides")
+
+    # 章の作業票と、執筆のスキル
+    code, text, _ = tool("points_brief.py", MINI, "--chapter", "ch1", "--out", deck / "points.yaml")
+    rows = yaml.safe_load((deck / "points.yaml").read_text(encoding="utf-8"))["slides"] if code == 0 else []
+    t.expect(rows and all(set(x) == {"id", "題", "要点", "出どころ", "事実"} for x in rows) and rows[0]["事実"],
+             "points_brief.py は、題と要点と事実だけを渡す", f"{rows[:1]}")
+    t.expect(seclude.TASKS["manuscript"][1] == "deck-manuscript-chapter" and (HERE.parent / ".claude/skills/deck-manuscript-chapter/SKILL.md").is_file(),
+             "文だけの原稿の資料の執筆のスキルがある")
+    shutil.rmtree(deck.parent)
+    return covered
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="道具の自己確認。")
     ap.add_argument("--break", dest="brk", nargs=2, metavar=("検査のID", "出力先"), help="壊した版を作る")
@@ -1583,7 +1718,7 @@ def main(argv=None):
     test_fixture(t)
     test_cases(t, breaks)
     test_format(t, breaks)
-    rendered = set(test_render(t)) | set(test_built_text(t)) | set(test_annotations(t)) | set(test_branch(t)) | set(test_promise_history(t))
+    rendered = set(test_render(t)) | set(test_built_text(t)) | set(test_annotations(t)) | set(test_branch(t)) | set(test_promise_history(t)) | set(test_manuscript(t))
     uncovered = test_tables(t, breaks, rendered)
     test_status(t)
     test_carry_over(t)
