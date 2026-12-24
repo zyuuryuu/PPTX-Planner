@@ -36,7 +36,7 @@ description: スライド資料の工程6(表現設計)で、設計セッショ�
 
 - 1回の呼び出しで行う作業は1件とする。作業票の入力の外は読まない。
 - 設計の判断の記録は、全文を読まない。`tools/decisions_index.py` の索引を読み、要る判断だけを `--id` で開く。
-- 章を書く執筆は、章の作業票と型の見本だけを読む。上流の成果物は開かない。
+- 章を書く執筆は、章の作業票と、型の見本があれば見本だけを読む。スライドの仕上げは、仕上げの原稿と、仕上げのコードと画像だけを読む。上流の成果物は開かない。
 - 工程表に `direct` がある作業は、作業1件だけの小さなスキルで行う([Claude Code での実現](../../../docs/environments/claude-code.md)の「小さなスキル」)。
 - 工程4と5の承認の答えの反映と、工程5の検査の後の直しは、`tools/rework_packet.py` の作業票だけで行う([作業票で直す](../../../docs/rework.md#作業票で直す))。
 - 裁定は、`tools/ruling_packet.py` の抜粋を先に読む。工程7の章の裁定は、同じ道具が作る作業票だけで行う。機械の検査の出力は `--brief` で受け取る。裁定が文を決めた直しは、`tools/ruling_edits.py` で当て、執筆を起こさない([裁定の直しを機械で当てる](../../../docs/stages/07-slide-spec.md#裁定の直しを機械で当てる))。
@@ -86,8 +86,9 @@ description: スライド資料の工程6(表現設計)で、設計セッショ�
 | 順 | 作業 | 名前 | 工程 | 手順 |
 |---|---|---|---|---|
 | 1 | `record-approval` | ユーザーの承認を状態の記録に書く | 0〜6 | [`deck-design-0`](../deck-design-0/tasks/record-approval.md) が持つ |
-| 2 | `map-patterns` | 主張の種類ごとに型を選ぶ | 6 | [tasks/map-patterns.md](tasks/map-patterns.md) |
-| 3 | `set-common-rules` | 要点の位置と資料に共通の規則を決める | 6 | [tasks/set-common-rules.md](tasks/set-common-rules.md) |
-| 4 | `write-samples` | 型の見本のスライド仕様を書く | 6 | [tasks/write-samples.md](tasks/write-samples.md) |
-| 5 | `propose-term-merges` | 語彙表の重なりの候補を挙げる | 6 | [tasks/propose-term-merges.md](tasks/propose-term-merges.md) |
-| 6 | `freeze-terms` | 語彙表を凍結し、見本を手本として渡す | 6 | [tasks/freeze-terms.md](tasks/freeze-terms.md) |
+| 2 | `choose-production` | スライドの作り方を選ぶ | 6 | [tasks/choose-production.md](tasks/choose-production.md) |
+| 3 | `map-patterns` | 主張の種類ごとに型を選ぶ | 6 | [tasks/map-patterns.md](tasks/map-patterns.md) |
+| 4 | `set-common-rules` | 要点の位置と資料に共通の規則を決める | 6 | [tasks/set-common-rules.md](tasks/set-common-rules.md) |
+| 5 | `write-samples` | 型の見本のスライド仕様を書く | 6 | [tasks/write-samples.md](tasks/write-samples.md) |
+| 6 | `propose-term-merges` | 語彙表の重なりの候補を挙げる | 6 | [tasks/propose-term-merges.md](tasks/propose-term-merges.md) |
+| 7 | `freeze-terms` | 語彙表を凍結し、見本があれば手本として渡す | 6 | [tasks/freeze-terms.md](tasks/freeze-terms.md) |

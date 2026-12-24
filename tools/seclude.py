@@ -26,8 +26,9 @@ import shutil
 import sys
 from pathlib import Path
 
-TASK = "write-chapter-slides"
-SKILL = "deck-slides-chapter"
+# 作り方(資料の表現規約の production)ごとの、作業の id と、小さなスキルの名前
+TASKS = {"patterns": ("write-chapter-slides", "deck-slides-chapter"),
+         "manuscript": ("write-chapter-manuscript", "deck-manuscript-chapter")}
 KEEP = {".git", ".claude"}
 PLACES = "restricted"
 STORE = "secluded-"
@@ -50,7 +51,8 @@ def prepare(deck, chapter, place, fix):
     import chapter_brief
     (place / "results" / "07-slides").mkdir(parents=True)
     doc = chapter_brief.build(deck, chapter)
-    doc["sample_specs"] = chapter_brief.sample_specs(Path(deck), doc)
+    if doc.get("patterns"):
+        doc["sample_specs"] = chapter_brief.sample_specs(Path(deck), doc)
     chapter_brief.write_split(place / "views" / "brief.yaml", chapter_brief.dump(doc))
     if fix:
         draft = Path(deck) / "work" / "chapter-draft" / chapter
@@ -90,8 +92,12 @@ def bring_back(repo, store):
 def take(repo, deck):
     """結果を資料に取り込み、作業の置き場を消す。(取り込んだファイル, 結果がない章, 取り込まなかったもの) を返す。"""
     took, empty, extra = [], [], []
-    for place in sorted((repo / PLACES).glob(f"{TASK}-*-*")):
-        chapter = re.fullmatch(rf"{TASK}-(.+)-[0-9a-f]+", place.name).group(1)
+    names = "|".join(task for task, _ in TASKS.values())
+    for place in sorted((repo / PLACES).glob("*")):
+        hit = re.fullmatch(rf"(?:{names})-(.+)-[0-9a-f]+", place.name)
+        if not hit:
+            continue
+        chapter = hit.group(1)
         want = place / "results" / "07-slides" / f"{chapter}.yaml"
         extra += [str(p.relative_to(place)) for p in place.rglob("*") if p.is_file() and p != want and place / "views" not in p.parents]
         if want.is_file():
@@ -141,14 +147,16 @@ def main(argv=None):
         raise SystemExit("始められない: 資料がリポジトリの根にある。根の下のディレクトリにする")
     if stores(repo):
         raise SystemExit(f"始められない: 前の退避が残っている。先に戻す: {stores(repo)[0]}/tools/seclude.py close <資料のディレクトリ>")
+    import check
+    task, skill = TASKS[check.Deck(deck).production]
     token = secrets.token_hex(8)
     lines, made = [], repo / ".git" / f"places-{token}"
     try:
         for chapter in a.chapter:
-            place = made / f"{TASK}-{chapter}-{secrets.token_hex(8)}"
+            place = made / f"{task}-{chapter}-{secrets.token_hex(8)}"
             prepare(deck, chapter, place, a.fix)
             rel = f"{PLACES}/{place.name}"
-            lines.append(f"/{SKILL} {rel} {chapter}" + (f" {rel}/views/check.txt" if a.fix else ""))
+            lines.append(f"/{skill} {rel} {chapter}" + (f" {rel}/views/check.txt" if a.fix else ""))
         store = hide(repo, token)
     except BaseException:
         shutil.rmtree(made, ignore_errors=True)

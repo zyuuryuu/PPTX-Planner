@@ -15,6 +15,7 @@
   states       その章の前提と到達点
   patterns     表現の対応表の全体と、その章が使う型の見本のファイル名(見本は 06-samples/ を読む)
   style        資料の表現規約の全体
+               文だけの原稿を書く資料(production: manuscript)では、patterns がなく、style からも見た目の決まりを除く
   terms        語彙表。その章の文と事実に出る語と、前提と到達点の語は全ての項目、ほかの語は語と使わない語だけ
   promises     約束のうち、果たす先にその章のスライドがあるもの、または資料の全体に当てるもの(must_not_in: deck)。
                中身、探す語、書かない語、位置だけを写し、果たす先はその章のスライドに限る
@@ -34,6 +35,7 @@ sys.path.insert(0, str(HERE))
 import check as C  # noqa: E402
 
 DROP_FACT = ("stance", "answers")      # 執筆に使わない事実の項目
+STYLE_DRAWN = ("common", "point_position")   # 見た目の決まり。文だけの原稿を書く執筆には渡さない
 PROMISE_KEYS = ("id", "what", "look_for", "look_for_none", "must_not", "must_not_in", "position")   # 執筆に要る約束の項目
 
 
@@ -171,7 +173,11 @@ def build(root, chapter):
             promises.append({k: v for k, v in q.items() if v is not None})
 
     brief = (root / C.BRIEF).read_text(encoding="utf-8") if (root / C.BRIEF).is_file() else None
-    return {
+    style = load(root, C.STYLE)
+    manuscript = C.Deck(root).production == "manuscript"
+    if manuscript:       # 型も見た目も決めずに書くため、型の対応表と、色や置き場の決まりを渡さない
+        style = {k: v for k, v in style.items() if k not in STYLE_DRAWN}
+    out = {
         "chapter_id": chapter,
         "note": "tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す",
         "brief": brief,
@@ -183,10 +189,13 @@ def build(root, chapter):
         "model": model_out or None,
         "states": states,
         "patterns": {"table": patterns, "samples": samples},
-        "style": load(root, C.STYLE),
+        "style": style,
         "terms": terms,
         "promises": promises,
     }
+    if manuscript:
+        del out["patterns"]
+    return out
 
 
 def dump(doc):
@@ -196,7 +205,7 @@ def dump(doc):
 def sample_specs(root, doc):
     """その章が使う型の見本の中身。書式の手本に要る、型のデータだけを写す。"""
     out = []
-    for name in doc["patterns"]["samples"]:
+    for name in (doc.get("patterns") or {}).get("samples") or []:
         for s in C.dicts(load(root, name)):
             out.append({k: s[k] for k in ("id", "body", "text", "sources", "notes", "verbatim") if k in s})
     return out
@@ -217,9 +226,9 @@ def main():
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(text, encoding="utf-8")
         print(f"{a.out} に書いた({len(text):,}字。スライド {len(doc['slides'])}枚、事実 {len(doc['facts'])}件、"
-              f"約束 {len(doc['promises'])}件、型の見本 {len(doc['patterns']['samples'])}件)")
+              f"約束 {len(doc['promises'])}件、型の見本 {len((doc.get('patterns') or {}).get('samples') or [])}件)")
         if a.split:
-            for path in write_split(Path(a.out), dump({**doc, "sample_specs": sample_specs(a.deck, doc)})):
+            for path in write_split(Path(a.out), dump({**doc, "sample_specs": sample_specs(a.deck, doc)} if doc.get("patterns") else doc)):
                 print(f"{path} に書いた")
     else:
         print(text)

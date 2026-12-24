@@ -10,6 +10,8 @@
 #   name        日本語の名前
 #   role        担当。user(ユーザー) / designer(設計セッション) / pm(PM) / collector(収集セッション) /
 #               writer(執筆のセッション) / inspector(検査セッション) / reader(読み手の役のセッション) / machine(機械)
+#   production  資料の作り方(資料の表現規約の production)。manuscript(文だけの原稿)か patterns(型のデータ)の、
+#               どちらかの資料だけで行う作業に書く。書かない作業は、どちらの資料でも行う
 #   notes       作業を行う条件と、未決定の点の覚え書き(open-items.md)。スキルと作業票に写す
 #   skill       手順を持つスキルの名前。下の skills にある名前で書く。機械とユーザーの作業は null
 #   direct      作業1件だけの小さなスキルを、あわせて作る。書かなければ作らない。項目は次の通り
@@ -197,7 +199,7 @@ skills:
     stages: [7, 8]
     description: スライド資料の読み手の役のセッションが、ビルドした実物を通読する手順。作業票の1行目がこの名前のときに使う。
 
-count: 138
+count: 148
 tasks:
 
 # ---- 工程0
@@ -384,7 +386,7 @@ tasks:
   references:
     - 'git.md#管理の方法'
   checks: []
-  next: [write-hypotheses, request-research, answer-questions, design-chapters, make-storyline-skeleton-brief, make-proof-skeleton-brief, map-patterns, freeze-terms]
+  next: [write-hypotheses, request-research, answer-questions, design-chapters, make-storyline-skeleton-brief, make-proof-skeleton-brief, choose-production, freeze-terms]
 
 # ---- 工程1
 
@@ -1654,11 +1656,26 @@ tasks:
 
 # ---- 工程6
 
+- id: choose-production
+  stage: 6
+  name: スライドの作り方を選ぶ
+  role: designer
+  skill: deck-design-6
+  inputs: [01-sources.yaml, 05-proof.yaml, style.yaml]
+  outputs: [style.yaml]
+  sections:
+    - 'stages/06-patterns.md#スライドの作り方'
+  references:
+    - 'rework.md#役割'
+  checks: []
+  next: [map-patterns, propose-term-merges]
+
 - id: map-patterns
   stage: 6
   name: 主張の種類ごとに型を選ぶ
   notes:
     - 'inputs: 型の定義も読む。ファイル名は未決定である'
+  production: patterns
   role: designer
   skill: deck-design-6
   inputs: [05-proof.yaml, style.yaml]
@@ -1689,6 +1706,7 @@ tasks:
   name: 要点の位置と資料に共通の規則を決める
   notes:
     - 'inputs: テンプレートも読む。ファイル名は未決定である'
+  production: patterns
   role: designer
   skill: deck-design-6
   inputs: [01-model.yaml, 06-patterns.yaml, style.yaml]
@@ -1712,6 +1730,7 @@ tasks:
   name: 型の見本のスライド仕様を書く
   notes:
     - 'checks: 見本のスライド仕様に、工程7の検査(K07、KX)を工程6で当てるかどうかは未決定である'
+  production: patterns
   role: designer
   skill: deck-design-6
   inputs: [01-sources.yaml, 01-model.yaml, 04-storyline.yaml, 05-proof.yaml, 06-patterns.yaml, style.yaml, terms.yaml]
@@ -1738,6 +1757,7 @@ tasks:
   name: 型の見本をビルドする
   notes:
     - 'outputs: 見本の画像のファイル名は未決定である'
+  production: patterns
   role: machine
   skill: null
   command: 'python3 tools/render.py <資料のディレクトリ> --samples ; python3 tools/check.py <資料のディレクトリ> --task build-samples --write --brief'
@@ -1781,14 +1801,15 @@ tasks:
     - 'checks.md#検査の実行'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K06-01, K06-02, K06-03, K06-04, K06-05, K06-06, K06-07, K06-08, K06-09, K06-10, K06-11, K06-15, K06-17, K06-18, K06-19, K06-21, K06-22, KX-24, KX-25, KX-26, KX-27, KX-29, KX-30, KX-31, KX-32, KX-33]
-  next: [read-relations-from-sample, inspect-samples]
+  checks: [K06-01, K06-02, K06-03, K06-04, K06-05, K06-06, K06-07, K06-08, K06-09, K06-10, K06-11, K06-15, K06-17, K06-18, K06-19, K06-21, K06-22, K06-23, KX-24, KX-25, KX-26, KX-27, KX-29, KX-30, KX-31, KX-32, KX-33]
+  next: [read-relations-from-sample, inspect-samples, approve-terms]
 
 - id: read-relations-from-sample
   stage: 6
   name: 見本の画像だけから関係を読み取る
   notes:
     - '答えは、見本ごとに relations(含意の語彙の識別子の並び)で書く。書式は stages/06-patterns.md の「形からの読み取りとの比較」による'
+  production: patterns
   role: inspector
   skill: deck-inspect
   inputs: ['build/#見本の画像']
@@ -1812,6 +1833,7 @@ tasks:
   name: 見本から読み取った関係を型の定義と比べる
   notes:
     - '機械が、答えの relations と型の implies の集合の差を取る'
+  production: patterns
   role: machine
   skill: null
   command: 'python3 tools/check.py <資料のディレクトリ> --task compare-sample-relations --write --brief'
@@ -1828,6 +1850,7 @@ tasks:
 - id: inspect-samples
   stage: 6
   name: 型の見本を検査する
+  production: patterns
   role: inspector
   skill: deck-inspect
   inputs: [build/, 05-proof.yaml, 06-samples/, style.yaml]
@@ -1850,6 +1873,7 @@ tasks:
   name: 型の見本を承認する
   notes:
     - 'K06-06 は、描画の実装が型の一覧を返せない場合だけ、ユーザーが確かめる'
+  production: patterns
   role: user
   skill: null
   inputs: [build/]
@@ -1864,7 +1888,7 @@ tasks:
   stage: 6
   name: 語彙表を承認する
   notes:
-    - '型の見本の承認とあわせて行う'
+    - '型の見本があれば、その承認とあわせて行う'
   role: user
   skill: null
   inputs: [terms.yaml]
@@ -1877,7 +1901,7 @@ tasks:
 
 - id: freeze-terms
   stage: 6
-  name: 語彙表を凍結し、見本を手本として渡す
+  name: 語彙表を凍結し、見本があれば手本として渡す
   role: designer
   skill: deck-design-6
   inputs: [terms.yaml, 06-samples/]
@@ -1983,7 +2007,7 @@ tasks:
     - 'organization.md#子セッション'
     - 'organization.md#執筆の確かめ'
   checks: []
-  next: [write-chapter-slides]
+  next: [write-chapter-slides, write-chapter-manuscript]
 
 - id: write-chapter-slides
   stage: 7
@@ -1991,6 +2015,7 @@ tasks:
   notes:
     - '章の作業票は work/chapter-brief/<章のID>.yaml(tools/chapter_brief.py が作る)。上流の成果物は開かない'
     - '報告の前に python3 tools/chapter_check.py <資料のディレクトリ> --chapter <章のID> を実行し、「執筆が直す」を直す(3回まで)。残ったものと「上流に戻す」は報告に写す'
+  production: patterns
   role: writer
   skill: deck-write
   direct:
@@ -1999,7 +2024,7 @@ tasks:
     model: opus
     arguments: <作業の置き場> <章のID> [直しの指摘のファイル]
     body: 'stages/07-slide-spec.md#章ごとのスキルの本文'
-    basis: 27985c2a7f8f
+    basis: 50d5011acc95
     secluded: true
   inputs: ['「章の作業票」', 06-samples/]
   restricted: true
@@ -2044,6 +2069,62 @@ tasks:
   checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-09, K07-10, K07-11, K07-12, K07-13, K07-14, K07-15, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-25, K07-26, K07-27, K07-28, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, K07-43, K07-44, K07-45, K07-46, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22, KX-23, KX-28, KX-32, KX-34]
   next: [check-chapter-machine, check-term-application]
 
+- id: write-chapter-manuscript
+  stage: 7
+  name: 章の文だけの原稿を書く
+  notes:
+    - '章の作業票は work/chapter-brief/<章のID>.yaml(tools/chapter_brief.py が作る)。上流の成果物は開かない'
+    - '報告の前に python3 tools/chapter_check.py <資料のディレクトリ> --chapter <章のID> を実行し、「執筆が直す」を直す(3回まで)。残ったものと「上流に戻す」は報告に写す'
+  production: manuscript
+  role: writer
+  skill: deck-write
+  direct:
+    name: deck-manuscript-chapter
+    agent: deck-author
+    model: opus
+    arguments: <作業の置き場> <章のID> [直しの指摘のファイル]
+    body: 'stages/07-slide-spec.md#文だけの原稿のスキルの本文'
+    basis: 58fcf02e9601
+    secluded: true
+  inputs: ['「章の作業票」']
+  restricted: true
+  restricted_by: ['organization.md#章の作業票', 'organization.md#セッションの分離']
+  outputs: [07-slides/]
+  sections:
+    - 'stages/07-slide-spec.md#前文'
+    - 'stages/07-slide-spec.md#成果物'
+    - 'stages/07-slide-spec.md#文だけの原稿'
+    - 'stages/07-slide-spec.md#引用と例文'
+    - 'stages/07-slide-spec.md#資料の中の言及'
+    - 'stages/07-slide-spec.md#2. スライド仕様を書く'
+    - 'organization.md#章の作業票'
+    - 'writing.md#項目ごとの書き方'
+    - 'writing.md#限定と出どころ'
+    - 'writing.md#限定を画面に出す'
+    - 'writing.md#内部のID'
+    - 'writing.md#表記'
+    - 'writing.md#ノート'
+    - 'writing.md#削ってよいものと、削ってはいけないもの'
+    - 'writing.md#技術的な内容の規則'
+    - 'writing.md#収まらないときの順序'
+  references:
+    - 'organization.md#セッションの分離'
+    - 'organization.md#完了の報告'
+    - 'organization.md#執筆の確かめ'
+    - 'organization.md#上流の問題の戻し方'
+    - 'terms.md#製造の時期: 登録済みの語だけで書く'
+    - 'terms.md#1. 申請'
+    - 'rework.md#原則'
+    - 'rework.md#不合格のときの手順'
+    - 'rework.md#直しの届け出'
+    - 'rework.md#検査と記録を守る'
+    - 'terms.md#語の登録の手順'
+    - 'git.md#管理の方法'
+    - 'checks.md#検査の実行'
+    - 'writing.md#限定の引き継ぎ'
+  checks: [K07-02, K07-04, K07-05, K07-10, K07-11, K07-12, K07-13, K07-14, K07-15, K07-21, K07-22, K07-24, K07-25, K07-26, K07-27, K07-28, K07-38, K07-43, K07-44, K07-45, K07-46, K07-48, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22, KX-23, KX-28, KX-32, KX-34]
+  next: [check-chapter-machine, check-term-application]
+
 - id: check-chapter-machine
   stage: 7
   name: 章のスライド仕様を機械で検査する
@@ -2062,8 +2143,8 @@ tasks:
     - 'rendering.md#ビルド'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-10, K07-11, K07-12, K07-14, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-29, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, K07-40, K07-41, K07-43, K07-44, K07-45, K07-46, K07-47, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22, KX-23, KX-24, KX-25, KX-26, KX-27, KX-28, KX-29, KX-30, KX-31, KX-32, KX-33, KX-34]
-  next: [inspect-chapter, build-chapter]
+  checks: [K07-02, K07-03, K07-04, K07-05, K07-06, K07-07, K07-08, K07-10, K07-11, K07-12, K07-14, K07-16, K07-18, K07-21, K07-22, K07-23, K07-24, K07-29, K07-30, K07-31, K07-32, K07-33, K07-34, K07-35, K07-36, K07-37, K07-38, K07-40, K07-41, K07-43, K07-44, K07-45, K07-46, K07-47, K07-48, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22, KX-23, KX-24, KX-25, KX-26, KX-27, KX-28, KX-29, KX-30, KX-31, KX-32, KX-33, KX-34]
+  next: [inspect-chapter, make-points-brief, build-chapter]
 
 - id: inspect-chapter
   stage: 7
@@ -2097,6 +2178,45 @@ tasks:
   checks: [K07-05, K07-09, K07-13, K07-14, K07-15, K07-25, K07-26, K07-27, K07-28, K07-29]
   next: [make-ruling-brief, rule-on-restatements, make-accept-brief]
 
+- id: make-points-brief
+  stage: 7
+  name: 題と要点だけの作業票を作る
+  production: manuscript
+  role: machine
+  skill: null
+  command: 'python3 tools/points_brief.py <資料のディレクトリ> --chapter <章のID>'
+  inputs: [00-brief.md, 01-sources.yaml, 01-model.yaml, 03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml, 05-proof.yaml, style.yaml, terms.yaml]
+  outputs: ['「題と要点の作業票」']
+  sections: []
+  references:
+    - 'stages/07-slide-spec.md#題と要点だけを事実に当てる'
+  checks: []
+  next: [check-chapter-points]
+
+- id: check-chapter-points
+  stage: 7
+  name: 題と要点だけを事実に当てる
+  production: manuscript
+  notes:
+    - '題と要点の作業票は work/points/<章のID>.yaml(tools/points_brief.py が作る)。章のスライド仕様は開かない'
+  role: inspector
+  skill: deck-inspect
+  inputs: ['「題と要点の作業票」']
+  restricted: true
+  restricted_by: ['stages/07-slide-spec.md#題と要点だけを事実に当てる']
+  outputs: [checks/]
+  sections:
+    - 'checks.md#検査セッションの手順'
+    - 'stages/07-slide-spec.md#題と要点だけを事実に当てる'
+  references:
+    - 'organization.md#セッションの分離'
+    - 'rework.md#原則'
+    - 'rework.md#不合格のときの手順'
+    - 'rework.md#記録'
+    - 'rework.md#検査と記録を守る'
+  checks: [K07-49]
+  next: [make-ruling-brief]
+
 - id: make-ruling-brief
   stage: 7
   name: 章を裁定する作業票を作る
@@ -2124,7 +2244,7 @@ tasks:
     model: opus
     arguments: <資料のディレクトリ> <章のID> [執筆の報告のファイル]
     body: stages/07-slide-spec.md#裁定のスキルの本文
-    basis: 18e15be8a3b6
+    basis: 3bdcd2148266
   inputs: ['「章を裁定する作業票」', checks/, runs/, 07-slides/]
   outputs: []
   sections:
@@ -2169,7 +2289,7 @@ tasks:
     - 'stages/07-slide-spec.md#裁定の直しを機械で当てる'
   references: []
   checks: []
-  next: [write-chapter-slides, make-accept-brief]
+  next: [write-chapter-slides, write-chapter-manuscript, make-accept-brief]
 
 - id: rule-on-restatements
   stage: 7
@@ -2213,6 +2333,7 @@ tasks:
     - '起こす前に check.py --needed で確かめる。省くと出たら行わない'
     - '画像の型のスライドがある章だけで行う'
     - '画像は tools/vcheck/vcheck.py の crop で、印の周辺を切り出して見る。全体の画像は、切り出しで判断できないときだけ開く'
+  production: patterns
   role: inspector
   skill: deck-inspect
   inputs: [build/, 01-sources.yaml, 07-slides/]
@@ -2255,7 +2376,7 @@ tasks:
     - 'rework.md#直す成果物と、無効になる範囲'
   references: []
   checks: [K07-39]
-  next: [write-chapter-slides]
+  next: [write-chapter-slides, write-chapter-manuscript]
 
 - id: read-chapter-as-reader
   stage: 7
@@ -2331,7 +2452,102 @@ tasks:
     - 'stages/08-integration.md#結合の進め方'
     - 'stages/08-integration.md#裁定'
   checks: [K07-39, K07-40, K07-41, K07-42]
-  next: [write-chapter-slides, coordinate-integration, coordinate-regression]
+  next: [write-chapter-slides, write-chapter-manuscript, make-finish-brief, coordinate-integration, coordinate-regression]
+
+- id: make-finish-brief
+  stage: 7
+  name: 仕上げの原稿を作る
+  production: manuscript
+  notes:
+    - '章は --chapter で挙げる。枚数の少ない章は、まとめて1回で挙げる。目次や要約など、章に入らないスライドは --front で出す。直しの後は、代わりに --changed を付ける'
+  role: machine
+  skill: null
+  command: 'python3 tools/finish.py brief <資料のディレクトリ> --chapter <章のID>'
+  inputs: [02-claims.yaml, 03-chapters.yaml, 04-storyline.yaml, 07-slides/, 01-sources.yaml, style.yaml, terms.yaml, finish/]
+  outputs: ['「仕上げの原稿」']
+  sections:
+    - 'stages/07-slide-spec.md#4. 仕上げる'
+  references: []
+  checks: []
+  next: [finish-chapters]
+
+- id: finish-chapters
+  stage: 7
+  name: 原稿からスライドを仕上げる
+  production: manuscript
+  notes:
+    - '仕上げの原稿は work/finish/ にある(tools/finish.py brief が作る)。読むのは、この原稿と finish/ と、作った画像だけにする'
+  role: writer
+  skill: deck-write
+  inputs: ['「仕上げの原稿」', finish/, build/]
+  outputs: [finish/, build/]
+  sections:
+    - 'stages/07-slide-spec.md#4. 仕上げる'
+    - 'stages/07-slide-spec.md#原稿からスライドを作る'
+  references:
+    - 'organization.md#完了の報告'
+    - 'organization.md#上流の問題の戻し方'
+    - 'rework.md#不合格のときの手順'
+  checks: [K07-50, K07-51]
+  next: [check-finished]
+
+- id: check-finished
+  stage: 7
+  name: 仕上がった資料を原稿と照合する
+  production: manuscript
+  notes:
+    - '「止める」があれば finish-chapters に、理由を写して戻す。戻すのは3回までとする'
+  role: machine
+  skill: null
+  command: 'python3 tools/finish.py build <資料のディレクトリ> ; python3 tools/check.py <資料のディレクトリ> --task check-finished --write --brief ; python3 tools/finish.py view <資料のディレクトリ>'
+  inputs: [finish/, build/]
+  outputs: [build/, checks/, status.yaml]
+  sections:
+    - 'stages/07-slide-spec.md#仕上がった資料を照合する'
+  references:
+    - 'checks.md#検査の実行'
+    - 'rework.md#記録'
+  checks: [K07-50, K07-53]
+  next: [finish-chapters, inspect-finished-images]
+
+- id: inspect-finished-images
+  stage: 7
+  name: 仕上がった画像を検査する
+  production: manuscript
+  notes:
+    - '見るのは、今回仕上げたスライドの画像だけである。画像は build/finish/ にある'
+  role: inspector
+  skill: deck-inspect
+  inputs: [build/, '「仕上げの原稿」']
+  outputs: [checks/]
+  sections:
+    - 'checks.md#検査セッションの手順'
+    - 'stages/07-slide-spec.md#仕上がった画像を検査する'
+  references:
+    - 'organization.md#セッションの分離'
+    - 'visual-grammar.md#D: 知覚の限界'
+    - 'rework.md#原則'
+    - 'rework.md#不合格のときの手順'
+    - 'rework.md#記録'
+    - 'rework.md#検査と記録を守る'
+  checks: [K07-51]
+  next: [finish-chapters, approve-look, coordinate-integration]
+
+- id: approve-look
+  stage: 7
+  name: 最初に仕上げた章の見た目を承認する
+  production: manuscript
+  notes:
+    - '最初の1回だけ行う。以後の章は、承認された部品を使って作る'
+  role: user
+  skill: null
+  inputs: [build/]
+  outputs: []
+  sections:
+    - 'stages/07-slide-spec.md#見た目を承認する'
+  references: []
+  checks: [K07-52]
+  next: [finish-chapters, make-finish-brief, coordinate-integration]
 
 - id: check-term-application
   stage: 7
@@ -2347,7 +2563,7 @@ tasks:
     - 'terms.md#2. 機械的な確認'
   references: []
   checks: []
-  next: [review-term-application, write-chapter-slides]
+  next: [review-term-application, write-chapter-slides, write-chapter-manuscript]
 
 - id: review-term-application
   stage: 7
@@ -2367,7 +2583,7 @@ tasks:
     - 'terms.md#成果物'
     - 'organization.md#ユーザーとのやり取り'
   checks: []
-  next: [decide-term-registration, write-chapter-slides]
+  next: [decide-term-registration, write-chapter-slides, write-chapter-manuscript]
 
 - id: decide-term-registration
   stage: 7
@@ -2382,7 +2598,7 @@ tasks:
     - 'terms.md#4. 結果'
   references: []
   checks: []
-  next: [write-chapter-slides]
+  next: [write-chapter-slides, write-chapter-manuscript]
 
 # ---- 工程8
 
@@ -2424,7 +2640,7 @@ tasks:
   references:
     - 'vocabulary.md#スライドの区分'
   checks: [K08-07, K08-08]
-  next: [build-full-deck]
+  next: [build-full-deck, make-finish-brief]
 
 - id: build-full-deck
   stage: 8
@@ -2442,7 +2658,26 @@ tasks:
     - 'vocabulary.md#スライドの区分'
     - 'rework.md#人の手直しを守る'
   checks: [K08-04, K08-05, K08-06, K08-07]
-  next: [check-integration-entry]
+  next: [check-integration-entry, build-finished-deck]
+
+- id: build-finished-deck
+  stage: 8
+  name: 仕上がった資料を結合し、読み手に渡す文字を抜き出す
+  production: manuscript
+  notes:
+    - '読み手の役には build/deck.txt を渡す。発表の通しの場面では、--notes を付けて抜き出したものを渡す'
+  role: machine
+  skill: null
+  command: 'python3 tools/finish.py build <資料のディレクトリ> ; python3 tools/check.py <資料のディレクトリ> --task build-finished-deck --write --brief ; python3 tools/finish.py text <資料のディレクトリ>'
+  inputs: [finish/, build/]
+  outputs: [build/, checks/, status.yaml]
+  sections:
+    - 'stages/08-integration.md#仕上がった資料を結合する'
+  references:
+    - 'checks.md#検査の実行'
+    - 'rework.md#記録'
+  checks: [K08-14]
+  next: [finish-chapters, check-integration-entry]
 
 - id: check-integration-entry
   stage: 8
@@ -2576,7 +2811,7 @@ tasks:
     - 'rework.md#不合格のときの手順'
     - 'rework.md#直す成果物と、無効になる範囲'
   checks: [K08-11, K08-12]
-  next: [confirm-dismissed-defects, write-chapter-slides, coordinate-regression, check-coverage]
+  next: [confirm-dismissed-defects, write-chapter-slides, write-chapter-manuscript, coordinate-regression, check-coverage]
 
 - id: confirm-dismissed-defects
   stage: 8
@@ -2608,7 +2843,7 @@ tasks:
     - 'organization.md#PM'
     - 'organization.md#セッションの分離'
   checks: []
-  next: [run-regression]
+  next: [run-regression, make-finish-brief]
 
 - id: run-regression
   stage: 8
@@ -2647,7 +2882,7 @@ tasks:
   references:
     - 'feedback.md#記録'
   checks: []
-  next: [write-chapter-slides]
+  next: [write-chapter-slides, write-chapter-manuscript]
 
 - id: check-coverage
   stage: 8
@@ -2704,10 +2939,12 @@ tasks:
 - id: build-final
   stage: 9
   name: 最終のビルドを行い、出力を機械で検査する
+  notes:
+    - '文だけの原稿の資料では、python3 tools/finish.py build <資料のディレクトリ> で作り、python3 tools/check.py <資料のディレクトリ> --task build-final で照合する。型のデータの資料の道具は、試作の tools/render_pptx.py だけである'
   role: machine
   skill: null
   command: null
-  inputs: [07-slides/, 01-sources.yaml, 04-storyline.yaml, 00-brief.md, style.yaml]
+  inputs: [07-slides/, finish/, 01-sources.yaml, 04-storyline.yaml, 00-brief.md, style.yaml]
   outputs: [build/deck.pptx, checks/]
   sections:
     - 'stages/09-finish.md#成果物'
@@ -2720,7 +2957,7 @@ tasks:
     - 'rework.md#人の手直しを守る'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K09-01, K09-02, K09-03, K09-04, K09-05, K09-06, K09-07, K09-08, K09-09, K09-10]
+  checks: [K09-01, K09-02, K09-03, K09-04, K09-05, K09-06, K09-07, K09-08, K09-09, K09-10, K08-14]
   next: [inspect-final-images, make-inspection-report]
 
 - id: inspect-final-images
@@ -2939,5 +3176,5 @@ tasks:
     - 'checks.md#守らせる方法の強さ'
     - 'rework.md#直す成果物と、無効になる範囲'
   checks: []
-  next: [write-chapter-slides]
+  next: [write-chapter-slides, write-chapter-manuscript]
 

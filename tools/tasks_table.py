@@ -26,6 +26,7 @@ sections と references は「文書#見出し」の形で書く。見出しは�
       直下が、検査の台帳から作る区間だけの見出し(合格条件、開始の条件、終了の条件)
   - 見出しの直下に「担当: 〇〇。」の行がある場合は、その見出しを sections に持つ作業の担当が、それと合う。
   - 台帳の検査が、判定者ごとに、その判定者が担当である作業の checks にある。
+    資料の作り方(production)を分けた検査では、その作り方の資料で行う作業にある。
   - 担当が、決めた一覧にある。skill が、工程表の skills にある、その担当と工程のスキルである。
   - 工程表の skills と roles の書式が正しい。roles の rules と report の見出しが実在する。
   - 工程表の formats が、成果物の名前から、実在する「文書#見出し」への対応である。その成果物が、いずれかの作業の outputs にある。
@@ -45,6 +46,8 @@ import sys
 
 import yaml
 
+from checks_table import PRODUCTIONS
+
 ROLES = {
     "user": "ユーザー",
     "designer": "設計セッション",
@@ -62,7 +65,7 @@ DIRECT = ("name", "agent", "model", "arguments", "body", "basis")   # 小さな�
 DIRECT_MODELS = ("opus", "sonnet", "haiku")
 AGENT = ("description", "tools", "prompt")   # 専用のエージェントの項目
 SECLUDED_TOOLS = {"Read", "Write", "Edit"}   # 入力を限る作業の、専用のエージェントに持たせてよい道具(tools/seclude.py)
-OPTIONAL = ("notes", "direct", "command", "restricted", "restricted_by", "start", "end")
+OPTIONAL = ("production", "notes", "direct", "command", "restricted", "restricted_by", "start", "end")
 BOUNDARY = ("external_inputs", "final_outputs")
 LISTS = ("inputs", "outputs", "sections", "references", "checks", "next")
 PREAMBLE = "前文"
@@ -374,6 +377,8 @@ def check(plan, docs, ledger):
             for stage in stages:
                 if plan.skill_for(role, stage) is None:
                     errors.append(f"{tid}: 担当 {role} の工程{stage}のスキルが skills にない")
+        if t.get("production", "patterns") not in PRODUCTIONS:
+            errors.append(f"{tid}: production は {'、'.join(PRODUCTIONS)} のどちらかである")
         if role == "machine":
             if "command" not in t:
                 errors.append(f"{tid}: 機械の作業に command がない")
@@ -413,10 +418,12 @@ def check(plan, docs, ledger):
             label = docs.get(path).role_of(title) if docs.get(path) else None
             if label and label != ROLES[t["role"]]:
                 errors.append(f"{t['id']}: {ref} の担当は {label} で、作業の担当は {ROLES[t['role']]} である")
-    for cid, judges in ledger.items():
-        for judge in judges:
-            if not any(t["role"] == judge and cid in t["checks"] for t in tasks):
-                errors.append(f"{cid}: 判定者 {ROLES.get(judge, judge)} が担当である作業の checks にない")
+    for cid, entry in ledger.items():
+        for judge in as_list(entry["judge"]):
+            for way in PRODUCTIONS:
+                if entry.get("production", way) == way and not any(
+                        t["role"] == judge and cid in t["checks"] and t.get("production", way) == way for t in tasks):
+                    errors.append(f"{cid}: {PRODUCTIONS[way]}で、判定者 {ROLES.get(judge, judge)} が担当である作業の checks にない")
     errors += uncovered(tasks, docs)
     return errors
 
@@ -608,7 +615,8 @@ def table(tasks):
     """工程ごとの作業の一覧を、Markdown の行の一覧で返す。"""
     out = ["| 工程 | 作業 | 名前 | 担当 |", "|---|---|---|---|"]
     for t in tasks:
-        out.append(f"| {stage_text(t['stage'])} | `{t['id']}` | {t['name']} | {ROLES[t['role']]} |")
+        only = f"({PRODUCTIONS[t['production']]}だけ)" if t.get("production") else ""
+        out.append(f"| {stage_text(t['stage'])} | `{t['id']}` | {t['name']}{only} | {ROLES[t['role']]} |")
     return out
 
 
@@ -689,7 +697,7 @@ def main():
     tasks = plan.tasks
     if not errors:
         with open(os.path.join(root, "checks.yaml"), encoding="utf-8") as f:
-            ledger = {e["id"]: as_list(e["judge"]) for e in yaml.safe_load(f)["checks"]}
+            ledger = {e["id"]: e for e in yaml.safe_load(f)["checks"]}
         errors = check(plan, Docs(root), ledger)
     if errors:
         print("工程表に誤りがある:", *errors, sep="\n  ")

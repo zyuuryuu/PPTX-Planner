@@ -32,7 +32,9 @@ JUDGES = {
     "pm": "PM",
 }
 REQUIRED = ("id", "stage", "target", "check", "judge")
-ALLOWED = REQUIRED + ("group", "judge_text", "critical", "level", "refers", "note", "defined_in")
+# 資料の作り方(資料の表現規約の production)。その作り方の資料だけで行う検査と作業に書く
+PRODUCTIONS = {"manuscript": "文だけの原稿の資料", "patterns": "型のデータの資料"}
+ALLOWED = REQUIRED + ("group", "judge_text", "critical", "level", "refers", "note", "defined_in", "production")
 BEGIN = re.compile(r"^<!-- checks:begin(?: (.+?))? -->$")
 END = "<!-- checks:end -->"
 HEADING = re.compile(r"^#{1,6} (.+)$")
@@ -95,6 +97,8 @@ def load(ledger, docs):
                 errors.append(f"{eid}: 知らない判定者 {j}")
         if not isinstance(e.get("critical", False), bool):
             errors.append(f"{eid}: critical が true でも false でもない")
+        if e.get("production", "patterns") not in PRODUCTIONS:
+            errors.append(f"{eid}: production は {'、'.join(PRODUCTIONS)} のどちらかである")
         if e.get("level", "warning") != "warning":
             errors.append(f"{eid}: level は warning だけを書ける")
         target = e.get("defined_in")
@@ -131,6 +135,7 @@ def relink(text, doc_dir):
 def judge_text(e):
     text = e.get("judge_text") or "と".join(JUDGES[j] for j in as_list(e["judge"]))
     text += "。重大な検査" if e.get("critical") else ""
+    text += f"。{PRODUCTIONS[e['production']]}だけ" if e.get("production") else ""
     return text + ("。警告" if e.get("level") == "warning" else "")
 
 

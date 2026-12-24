@@ -432,7 +432,8 @@ class Deck:
         # スライド仕様: 見本 → 章ごと(後のものが優先)。ファイルは、スライド仕様の並び、または1枚
         self.specs, self.spec_file, self.sample_ids = {}, {}, []
         for sub, sample in (('06-samples', True), ('07-slides', False)):
-            if level in ('toc', 'skeleton', 'placeholder') or (level == 'samples' and not sample):
+            if level in ('toc', 'skeleton', 'placeholder') or (level == 'samples' and not sample) \
+                    or (sample and level != 'samples' and self.c.production == 'manuscript'):
                 continue
             for f in sorted((root / sub).glob('*.yaml')) if (root / sub).is_dir() else []:
                 d = load_yaml(f)
@@ -835,6 +836,24 @@ def r_plain_list(ctx):
     out += f'<ul data-role="body" style="{mt}list-style:none;font-size:28px;line-height:1.7">{lis}</ul>'
     ctx.center = False
     return f'<div style="width:{CW}px">{out}</div>'
+
+
+def r_text(ctx):
+    """文だけの原稿(docs/stages/07-slide-spec.md の「文だけの原稿」)。通読と確認のために、見出しと文を順に並べる。
+    見た目は仕上げで決めるため、収まるまで字を小さくする。"""
+    rows, out, seen = [x for x in ctx.body.get('data') or [] if isinstance(x, dict)] if isinstance(ctx.body.get('data'), list) else [], '', None
+    if not rows:
+        ctx.diag('unrendered', '原稿の中身(body.data)がない', 'error', 'data')
+    pairs = [(ctx.text(x.get('label') or '', f'data[{i}]'), ctx.text(x.get('text') or '', f'data[{i}]')) for i, x in enumerate(rows)]
+    heads = len({a for a, _ in pairs if a})
+    size = next((fs for fs in (BODY, 20, 17, 14) if (sum(est_lines(b, fs, CW - 40) for _, b in pairs) + heads) * fs * 1.5 + heads * 8 <= ctx.avail_h), 12)
+    for label, text in pairs:
+        if label and label != seen:
+            out += f'<li style="font-weight:bold;margin-top:8px">{E(label)}</li>'
+        seen = label
+        out += f'<li style="padding-left:{40 if label else 0}px">{E(text)}</li>'
+    ctx.center = False
+    return f'<ul data-role="body" style="width:{CW}px;list-style:none;font-size:{size}px;line-height:1.5">{out}</ul>'
 
 
 def paras(ctx, desc, where):
@@ -2030,8 +2049,9 @@ RENDERERS = {
     'statement': r_statement, 'plain-list': r_plain_list, 'step-flow': r_step_flow, 'cause-chain': r_cause_chain,
     'pie-chart': r_pie_chart, 'bar-chart': r_bar_chart, 'before-after': r_before_after, 'versus': r_versus, 'table': r_table, 'tree': r_tree,
     'flowchart': r_flowchart, 'er-diagram': r_er, 'architecture-diagram': r_arch,
-    'annotated-image-steps': r_annotated_image_steps,
+    'annotated-image-steps': r_annotated_image_steps, 'text': r_text,
 }
+LAYOUT_KINDS = {'overflow', 'overlap', 'font-too-small'}   # 文だけの原稿では見ない診断。収まりは、仕上がった資料で見る
 
 
 # ---------------------------------------------------------------- 枠(題、要点、中身、脚注)
@@ -2665,7 +2685,7 @@ def main(argv=None, level=None):
     jf.unlink()
     rf.unlink()
     # 診断をまとめる
-    fit = pptx_fit(root, [it['id'] for it in rendered]) if lv == 'full' and rendered else {}
+    fit = pptx_fit(root, [it['id'] for it in rendered]) if lv == 'full' and rendered and deck.c.production != 'manuscript' else {}
     per = {}
     for it in seq:
         sid, ctx = it['id'], it['ctx']
@@ -2677,6 +2697,8 @@ def main(argv=None, level=None):
         ds = list(ctx.diags) + [{'slide': sid, **d} for d in br.get('diagnostics', [])]
         seen = {d['kind'] for d in ds if d['severity'] == 'error'}      # 確認用の描画でも出ている種類は、重ねて出さない
         ds += [d for d in fit.get(sid, []) if d['kind'] not in seen]
+        if deck.c.production == 'manuscript':
+            ds = [d for d in ds if d['kind'] not in LAYOUT_KINDS]
         hues = sorted({c for c in ctx.colors_used if not is_gray(c)})
         adj = [round(contrast(x, y), 2) for x, y in ctx.adjacent if x != y]
         per[sid] = {

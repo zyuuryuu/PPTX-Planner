@@ -86,3 +86,4 @@
 
 - `decide-term-registration` 語を登録するかを決める(ユーザー)
 - `write-chapter-slides` 章のスライド仕様を書く(執筆のセッション、スキル `deck-write`)
+- `write-chapter-manuscript` 章の文だけの原稿を書く(執筆のセッション、スキル `deck-write`)

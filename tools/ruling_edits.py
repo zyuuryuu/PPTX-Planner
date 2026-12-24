@@ -200,9 +200,13 @@ class Chapter:
             print(f"- {e.get('slide')} {e.get('at')}: {why}")
         return 0
 
+    def sample_files(self):
+        """型の見本。文だけの原稿を書く資料では、残っていても使わない。"""
+        return [] if C.Deck(self.root).production == "manuscript" else sorted((self.root / "06-samples").glob("*.yaml"))
+
     def sample(self, sid, rows):
         """スライドに当てた指示を、同じIDの見本にも当てる。"""
-        for p in sorted((self.root / "06-samples").glob("*.yaml")):
+        for p in self.sample_files():
             text = p.read_text(encoding="utf-8")
             now = next((s for s in C.dicts(C.load_yaml(text)) if str(s.get("id")) == sid), None)
             mine = [e for e in rows if now is not None and (path_steps(e.get("at")) or [None])[0] in now]   # 見本が持たない項目は、合わせなくてよい
@@ -223,7 +227,7 @@ class Chapter:
     def changed_samples(self, base):
         """裁定の後に、写す項目が変わった見本。{スライドのID: {項目: 今の値}}"""
         out = {}
-        for p in sorted((self.root / "06-samples").glob("*.yaml")):
+        for p in self.sample_files():
             was = {x.get("id"): x for x in C.dicts(S.read_artifact(self.root, base, f"06-samples/{p.name}"))}
             for s in C.dicts(C.load_yaml(p.read_text(encoding="utf-8"))):
                 diff = {k: s.get(k) for k in SAMPLED if s.get(k) != (was.get(s.get("id")) or {}).get(k)}

@@ -15,7 +15,8 @@ from pathlib import Path
 
 import yaml
 
-import received as D
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import received as D  # noqa: E402
 
 
 def write(slides, path):

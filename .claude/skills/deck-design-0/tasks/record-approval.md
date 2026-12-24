@@ -93,5 +93,5 @@ slides:
 - `design-chapters` 章構成を書く(設計セッション、スキル `deck-design-3`)
 - `make-storyline-skeleton-brief` ストーリーラインの骨組みの作業票を作る(機械)
 - `make-proof-skeleton-brief` 立証の設計の骨組みの作業票を作る(機械)
-- `map-patterns` 主張の種類ごとに型を選ぶ(設計セッション、スキル `deck-design-6`)
-- `freeze-terms` 語彙表を凍結し、見本を手本として渡す(設計セッション、スキル `deck-design-6`)
+- `choose-production` スライドの作り方を選ぶ(設計セッション、スキル `deck-design-6`)
+- `freeze-terms` 語彙表を凍結し、見本があれば手本として渡す(設計セッション、スキル `deck-design-6`)

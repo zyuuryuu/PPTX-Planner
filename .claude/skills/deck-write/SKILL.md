@@ -39,7 +39,7 @@ description: スライド資料の執筆のセッションが、章のスライ�
 
 - 1回の呼び出しで行う作業は1件とする。作業票の入力の外は読まない。
 - 設計の判断の記録は、全文を読まない。`tools/decisions_index.py` の索引を読み、要る判断だけを `--id` で開く。
-- 章を書く執筆は、章の作業票と型の見本だけを読む。上流の成果物は開かない。
+- 章を書く執筆は、章の作業票と、型の見本があれば見本だけを読む。スライドの仕上げは、仕上げの原稿と、仕上げのコードと画像だけを読む。上流の成果物は開かない。
 - 工程表に `direct` がある作業は、作業1件だけの小さなスキルで行う([Claude Code での実現](../../../docs/environments/claude-code.md)の「小さなスキル」)。
 - 工程4と5の承認の答えの反映と、工程5の検査の後の直しは、`tools/rework_packet.py` の作業票だけで行う([作業票で直す](../../../docs/rework.md#作業票で直す))。
 - 裁定は、`tools/ruling_packet.py` の抜粋を先に読む。工程7の章の裁定は、同じ道具が作る作業票だけで行う。機械の検査の出力は `--brief` で受け取る。裁定が文を決めた直しは、`tools/ruling_edits.py` で当て、執筆を起こさない([裁定の直しを機械で当てる](../../../docs/stages/07-slide-spec.md#裁定の直しを機械で当てる))。
@@ -101,3 +101,5 @@ description: スライド資料の執筆のセッションが、章のスライ�
 | 順 | 作業 | 名前 | 工程 | 手順 |
 |---|---|---|---|---|
 | 1 | `write-chapter-slides` | 章のスライド仕様を書く | 7 | [tasks/write-chapter-slides.md](tasks/write-chapter-slides.md) |
+| 2 | `write-chapter-manuscript` | 章の文だけの原稿を書く | 7 | [tasks/write-chapter-manuscript.md](tasks/write-chapter-manuscript.md) |
+| 3 | `finish-chapters` | 原稿からスライドを仕上げる | 7 | [tasks/finish-chapters.md](tasks/finish-chapters.md) |

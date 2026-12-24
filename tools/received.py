@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""試作: 外の道具で仕上げた資料(.pptx)を読み、元の主張、数値、限定、用語とのずれを挙げる。AI は使わない。
+"""仕上がった資料(.pptx)を読み、元の主張、数値、限定、用語とのずれを挙げる。AI は使わない。
 
 使い方:
-  python3 tools/trial/received.py handoff <資料のディレクトリ> --out <置き場> [--chapter ch5]
+  python3 tools/received.py handoff <資料のディレクトリ> --out <置き場> [--chapter ch5]
       渡す原稿(handoff.md)と、照合の元(handoff.yaml)を書く
-  python3 tools/trial/received.py check <仕上がった.pptx> --base <handoff.yaml> [--json] [--queue <書き出すファイル>]
+  python3 tools/received.py check <仕上がった.pptx> --base <handoff.yaml> [--json] [--queue <書き出すファイル>]
       ずれを挙げる。--queue は、要点が言い換えられたスライドだけを、元の文と並べて書き出す(AI の検査に渡す分)
-  python3 tools/trial/received.py read <仕上がった.pptx>                       読み取った文を出す
+  python3 tools/received.py read <仕上がった.pptx>                       読み取った文を出す
 
+文だけの原稿から仕上げる工程では、tools/finish.py と check.py(K07-50、K07-53、K08-14)が、この照合を使う。
 設計と測定の結果は docs/records/received-deck.md。
 """
 import argparse
@@ -22,7 +23,7 @@ from pathlib import Path
 
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # ---------------------------------------------------------------- 文の正規化と、語の取り出し
 
@@ -223,9 +224,10 @@ def labelled(ctx, body):
     return [[ctx.text(x["label"]) if x.get("label") else "", ctx.text(x["text"])] for x in body.get("data") or []]
 
 
-def handoff(root, out, chapter=None):
+def base_of(root, chapter=None, deck=None):
+    """照合の元。スライドごとの、要点、中身、限定、出典、根拠の事実と、資料の語彙。"""
     import render as R
-    deck = R.Deck(Path(root), "full")
+    deck = deck or R.Deck(Path(root), "full")
     slides = []
     proof = {p["id"]: p for p in yaml.safe_load((Path(root) / "05-proof.yaml").read_text(encoding="utf-8")) or []} if (Path(root) / "05-proof.yaml").is_file() else {}
     for name in sorted((Path(root) / "07-slides").glob("*.yaml")):
@@ -250,8 +252,11 @@ def handoff(root, out, chapter=None):
     doc = yaml.safe_load((Path(root) / "terms.yaml").read_text(encoding="utf-8")) or {}
     chapters = [str(x) for c in deck.c.chapters or [] for x in
                 [c.get("title"), c.get("question"), c.get("point"), c.get("headline")] + [y for s in c.get("sections") or [] for y in (s.get("title"), s.get("point"))] if x]
-    base = {"slides": slides, "terms": terms, "banned": [b.get("term") for b in doc.get("banned") or []], "frame": chapters}
-    out = Path(out)
+    return {"slides": slides, "terms": terms, "banned": [b.get("term") for b in doc.get("banned") or []], "frame": chapters}
+
+
+def handoff(root, out, chapter=None):
+    base, out = base_of(root, chapter), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "handoff.yaml").write_text(yaml.safe_dump(base, allow_unicode=True, sort_keys=False, width=1000), encoding="utf-8")
     (out / "handoff.md").write_text(handoff_md(base), encoding="utf-8")

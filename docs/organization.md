@@ -93,8 +93,8 @@ PMの説明を、主張の骨子、章構成、設計の判断の記録と比べ
 - 前後の章の、スライドの題と要点
 - その章のスライドが使う事実と、仕組みの定義の該当する部分
 - その章の前提と到達点
-- 表現の対応表、資料の表現規約、その章に関わる語彙
-- 該当する型の見本と、そのスライド仕様
+- 表現の対応表(型のデータの資料だけ)、資料の表現規約、その章に関わる語彙
+- 該当する型の見本と、そのスライド仕様(型のデータの資料だけ)
 
 素材台帳の全体は渡さない。読み込み量を抑えるためと、立証の設計が割り当てた以外の事実を使わせないためである。
 
@@ -147,7 +147,7 @@ PMの説明を、主張の骨子、章構成、設計の判断の記録と比べ
 
 - 1回の呼び出しで行う作業は1件とする。作業票の入力の外は読まない。
 - 設計の判断の記録は、全文を読まない。`tools/decisions_index.py` の索引を読み、要る判断だけを `--id` で開く。
-- 章を書く執筆は、章の作業票と型の見本だけを読む。上流の成果物は開かない。
+- 章を書く執筆は、章の作業票と、型の見本があれば見本だけを読む。スライドの仕上げは、仕上げの原稿と、仕上げのコードと画像だけを読む。上流の成果物は開かない。
 - 工程表に `direct` がある作業は、作業1件だけの小さなスキルで行う([Claude Code での実現](environments/claude-code.md)の「小さなスキル」)。
 - 工程4と5の承認の答えの反映と、工程5の検査の後の直しは、`tools/rework_packet.py` の作業票だけで行う([作業票で直す](rework.md#作業票で直す))。
 - 裁定は、`tools/ruling_packet.py` の抜粋を先に読む。工程7の章の裁定は、同じ道具が作る作業票だけで行う。機械の検査の出力は `--brief` で受け取る。裁定が文を決めた直しは、`tools/ruling_edits.py` で当て、執筆を起こさない([裁定の直しを機械で当てる](stages/07-slide-spec.md#裁定の直しを機械で当てる))。
@@ -433,44 +433,54 @@ not_promised:
 | 5 | `compare-restored-points` | 復元した要点を元の要点と比べる | 検査セッション |
 | 5 | `build-placeholder-deck` | 仮置きの資料をビルドする | 機械 |
 | 5 | `approve-proof` | 見せ方を承認する | ユーザー |
-| 6 | `map-patterns` | 主張の種類ごとに型を選ぶ | 設計セッション |
-| 6 | `set-common-rules` | 要点の位置と資料に共通の規則を決める | 設計セッション |
-| 6 | `write-samples` | 型の見本のスライド仕様を書く | 設計セッション |
-| 6 | `build-samples` | 型の見本をビルドする | 機械 |
+| 6 | `choose-production` | スライドの作り方を選ぶ | 設計セッション |
+| 6 | `map-patterns` | 主張の種類ごとに型を選ぶ(型のデータの資料だけ) | 設計セッション |
+| 6 | `set-common-rules` | 要点の位置と資料に共通の規則を決める(型のデータの資料だけ) | 設計セッション |
+| 6 | `write-samples` | 型の見本のスライド仕様を書く(型のデータの資料だけ) | 設計セッション |
+| 6 | `build-samples` | 型の見本をビルドする(型のデータの資料だけ) | 機械 |
 | 6 | `propose-term-merges` | 語彙表の重なりの候補を挙げる | 設計セッション |
 | 6 | `check-patterns-machine` | 表現の対応表、共通の規則、見本、語彙表を機械で検査する | 機械 |
-| 6 | `read-relations-from-sample` | 見本の画像だけから関係を読み取る | 検査セッション |
-| 6 | `compare-sample-relations` | 見本から読み取った関係を型の定義と比べる | 機械 |
-| 6 | `inspect-samples` | 型の見本を検査する | 検査セッション |
-| 6 | `approve-samples` | 型の見本を承認する | ユーザー |
+| 6 | `read-relations-from-sample` | 見本の画像だけから関係を読み取る(型のデータの資料だけ) | 検査セッション |
+| 6 | `compare-sample-relations` | 見本から読み取った関係を型の定義と比べる(型のデータの資料だけ) | 機械 |
+| 6 | `inspect-samples` | 型の見本を検査する(型のデータの資料だけ) | 検査セッション |
+| 6 | `approve-samples` | 型の見本を承認する(型のデータの資料だけ) | ユーザー |
 | 6 | `approve-terms` | 語彙表を承認する | ユーザー |
-| 6 | `freeze-terms` | 語彙表を凍結し、見本を手本として渡す | 設計セッション |
+| 6 | `freeze-terms` | 語彙表を凍結し、見本があれば手本として渡す | 設計セッション |
 | 7 | `handover-check` | 引き継ぎの検査で説明を書き、合否を判定する | PM |
 | 7 | `compare-handover` | PMの説明を設計の成果物と比べる | 検査セッション |
 | 7 | `decide-handover-fixes` | 引き継ぎの検査の食い違いについて、成果物を直すかを決める | 設計セッション |
 | 7 | `make-chapter-brief` | 章の作業票を作る | 機械 |
 | 7 | `assign-chapters` | 章を執筆のセッションに割り振る | PM |
-| 7 | `write-chapter-slides` | 章のスライド仕様を書く | 執筆のセッション |
+| 7 | `write-chapter-slides` | 章のスライド仕様を書く(型のデータの資料だけ) | 執筆のセッション |
+| 7 | `write-chapter-manuscript` | 章の文だけの原稿を書く(文だけの原稿の資料だけ) | 執筆のセッション |
 | 7 | `check-chapter-machine` | 章のスライド仕様を機械で検査する | 機械 |
 | 7 | `inspect-chapter` | 章のスライド仕様を1回で検査する(読み戻しを含む) | 検査セッション |
+| 7 | `make-points-brief` | 題と要点だけの作業票を作る(文だけの原稿の資料だけ) | 機械 |
+| 7 | `check-chapter-points` | 題と要点だけを事実に当てる(文だけの原稿の資料だけ) | 検査セッション |
 | 7 | `make-ruling-brief` | 章を裁定する作業票を作る | 機械 |
 | 7 | `rule-on-chapter-defects` | 章の指摘を1回で裁定する | 設計セッション |
 | 7 | `apply-ruling-edits` | 裁定が文を決めた直しを、スライド仕様に当てる | 機械 |
 | 7 | `finish-ruling-edits` | 上流の直しを写し、執筆に残る直しを出す | 機械 |
 | 7 | `rule-on-restatements` | 言い直しのスライドを統合するか残すかを決める | 設計セッション |
 | 7 | `build-chapter` | 章を実物に差し替えてビルドする | 機械 |
-| 7 | `inspect-chapter-images` | 描いた結果の画像を検査する | 検査セッション |
+| 7 | `inspect-chapter-images` | 描いた結果の画像を検査する(型のデータの資料だけ) | 検査セッション |
 | 7 | `tally-chapter-phrases` | 言い回しと文型の出現回数を集計する | 機械 |
 | 7 | `decide-phrase-fix` | 言い回しの反復の直し方を決める | 設計セッション |
 | 7 | `read-chapter-as-reader` | 章を主な読み手として通読する | 読み手の役のセッション |
 | 7 | `make-accept-brief` | 章の受け入れの作業票を作る | 機械 |
 | 7 | `accept-chapter` | 章を受け入れる | PM |
+| 7 | `make-finish-brief` | 仕上げの原稿を作る(文だけの原稿の資料だけ) | 機械 |
+| 7 | `finish-chapters` | 原稿からスライドを仕上げる(文だけの原稿の資料だけ) | 執筆のセッション |
+| 7 | `check-finished` | 仕上がった資料を原稿と照合する(文だけの原稿の資料だけ) | 機械 |
+| 7 | `inspect-finished-images` | 仕上がった画像を検査する(文だけの原稿の資料だけ) | 検査セッション |
+| 7 | `approve-look` | 最初に仕上げた章の見た目を承認する(文だけの原稿の資料だけ) | ユーザー |
 | 7 | `check-term-application` | 語の登録の申請を機械で確かめる | 機械 |
 | 7 | `review-term-application` | 語の登録の申請を審査する | 設計セッション |
 | 7 | `decide-term-registration` | 語を登録するかを決める | ユーザー |
 | 8 | `coordinate-integration` | 結合テストを進める | PM |
 | 8 | `prepare-summary` | 要約のスライドを用意する | 設計セッション |
 | 8 | `build-full-deck` | 全ての章を結合してビルドする | 機械 |
+| 8 | `build-finished-deck` | 仕上がった資料を結合し、読み手に渡す文字を抜き出す(文だけの原稿の資料だけ) | 機械 |
 | 8 | `check-integration-entry` | 結合テストの開始の条件を機械で確かめる | 機械 |
 | 8 | `inspect-summary-evidence` | 要約に添えた根拠を検査する | 検査セッション |
 | 8 | `extract-titles-and-points` | 題と要点の一覧を抜き出す | 機械 |
@@ -516,14 +526,14 @@ not_promised:
 | `deck-design-3` | 設計セッション | 3 | 1 |
 | `deck-design-4` | 設計セッション | 4 | 4 |
 | `deck-design-5` | 設計セッション | 5 | 3 |
-| `deck-design-6` | 設計セッション | 6 | 5 |
+| `deck-design-6` | 設計セッション | 6 | 6 |
 | `deck-design-production` | 設計セッション | 7〜9 | 11 |
 | `deck-pm-7` | PM | 7 | 3 |
 | `deck-pm-8` | PM | 8 | 3 |
 | `deck-pm-9` | PM | 9 | 2 |
 | `deck-collect` | 収集セッション | 1 | 3 |
-| `deck-write` | 執筆のセッション | 7 | 1 |
-| `deck-inspect` | 検査セッション | 0〜9 | 24 |
+| `deck-write` | 執筆のセッション | 7 | 3 |
+| `deck-inspect` | 検査セッション | 0〜9 | 26 |
 | `deck-read` | 読み手の役のセッション | 7〜8 | 3 |
 
 <!-- tasks:end -->

@@ -39,7 +39,7 @@ description: スライド資料の検査セッションが、成果物を検査�
 
 - 1回の呼び出しで行う作業は1件とする。作業票の入力の外は読まない。
 - 設計の判断の記録は、全文を読まない。`tools/decisions_index.py` の索引を読み、要る判断だけを `--id` で開く。
-- 章を書く執筆は、章の作業票と型の見本だけを読む。上流の成果物は開かない。
+- 章を書く執筆は、章の作業票と、型の見本があれば見本だけを読む。スライドの仕上げは、仕上げの原稿と、仕上げのコードと画像だけを読む。上流の成果物は開かない。
 - 工程表に `direct` がある作業は、作業1件だけの小さなスキルで行う([Claude Code での実現](../../../docs/environments/claude-code.md)の「小さなスキル」)。
 - 工程4と5の承認の答えの反映と、工程5の検査の後の直しは、`tools/rework_packet.py` の作業票だけで行う([作業票で直す](../../../docs/rework.md#作業票で直す))。
 - 裁定は、`tools/ruling_packet.py` の抜粋を先に読む。工程7の章の裁定は、同じ道具が作る作業票だけで行う。機械の検査の出力は `--brief` で受け取る。裁定が文を決めた直しは、`tools/ruling_edits.py` で当て、執筆を起こさない([裁定の直しを機械で当てる](../../../docs/stages/07-slide-spec.md#裁定の直しを機械で当てる))。
@@ -90,9 +90,11 @@ description: スライド資料の検査セッションが、成果物を検査�
 | 19 | `inspect-samples` | 型の見本を検査する | 6 | [tasks/inspect-samples.md](tasks/inspect-samples.md) |
 | 20 | `compare-handover` | PMの説明を設計の成果物と比べる | 7 | [tasks/compare-handover.md](tasks/compare-handover.md) |
 | 21 | `inspect-chapter` | 章のスライド仕様を1回で検査する(読み戻しを含む) | 7 | [tasks/inspect-chapter.md](tasks/inspect-chapter.md) |
-| 22 | `inspect-chapter-images` | 描いた結果の画像を検査する | 7 | [tasks/inspect-chapter-images.md](tasks/inspect-chapter-images.md) |
-| 23 | `inspect-summary-evidence` | 要約に添えた根拠を検査する | 8 | [tasks/inspect-summary-evidence.md](tasks/inspect-summary-evidence.md) |
-| 24 | `inspect-final-images` | 最終の出力の画像の写り込みを検査する | 9 | [tasks/inspect-final-images.md](tasks/inspect-final-images.md) |
+| 22 | `check-chapter-points` | 題と要点だけを事実に当てる | 7 | [tasks/check-chapter-points.md](tasks/check-chapter-points.md) |
+| 23 | `inspect-chapter-images` | 描いた結果の画像を検査する | 7 | [tasks/inspect-chapter-images.md](tasks/inspect-chapter-images.md) |
+| 24 | `inspect-finished-images` | 仕上がった画像を検査する | 7 | [tasks/inspect-finished-images.md](tasks/inspect-finished-images.md) |
+| 25 | `inspect-summary-evidence` | 要約に添えた根拠を検査する | 8 | [tasks/inspect-summary-evidence.md](tasks/inspect-summary-evidence.md) |
+| 26 | `inspect-final-images` | 最終の出力の画像の写り込みを検査する | 9 | [tasks/inspect-final-images.md](tasks/inspect-final-images.md) |
 
 ## 守ること(続き)
 
