@@ -2015,6 +2015,67 @@
     H4: neutral
   class:
   - T-fact
+- id: F331
+  statement: 警察庁などは、2023年に、MirrorFaceがネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf
+  as_of: '2025-01-08'
+  quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+  qualifiers:
+  - 中国の関与が疑われると評価
+  superseded_by: null
+  answers:
+  - Q4.1
+  - Q3.1.1
+  stance:
+    H1: supports
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+  verified: true
+- id: F332
+  statement: FBIと警察庁などは、TraderTraitorが、暗号資産の管理ソフトを扱うGincoの従業員に、採用前の試験を装って接触したと発表した
+  kind: fact
+  source: Infosecurity Magazine（FBIほかの発表）
+  locator: https://www.infosecurity-magazine.com/news/us-japan-north-korea-crypto-heist
+  as_of: '2024-12-24'
+  quote: contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company … under the guise of a pre-employment test located on a GitHub page.
+  qualifiers:
+  - 報道による
+  superseded_by: null
+  answers:
+  - Q4.1
+  - Q3.2.1
+  stance:
+    H1: neutral
+    H2: supports
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+  verified: true
+- id: F333
+  statement: 米欧などの共同勧告は、中国政府系の攻撃者が、信頼された接続を使って他の網へ移ると述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf
+  as_of: '2025-08-27'
+  quote: leverage compromised devices and trusted connections to pivot into other networks
+  qualifiers: []
+  superseded_by: null
+  answers:
+  - Q4.2
+  stance:
+    H1: supports
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+  verified: true
 - id: F325
   statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
   kind: fact
@@ -2027,6 +2088,7 @@
   origin: 警察庁
   answers:
   - Q4.1
+  - Q3.2.1
   verified: true
   superseded_by: null
   stance:

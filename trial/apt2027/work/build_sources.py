@@ -2,7 +2,7 @@
 import yaml
 L=[]
 DROP=__import__("re").compile(r"(時点|の勧告|の報告|の公表|の注意喚起|の報道|の予測|までの想定|の公表)$|^(予定|20\d\d年|2028年まで|2025年の事案|一部の被害環境|サイバー対処能力強化法|2026年上半期の公表|公式の訳ではない)$")
-for n in "abcde": L+=yaml.safe_load(open(f"work/collect/{n}.yaml"))
+for n in "abcdef": L+=yaml.safe_load(open(f"work/collect/{n}.yaml"))
 F={f["id"]:f for f in L}
 F["F230"]={**F["F204"],"id":"F230","quote":"Iran-aligned activity in Europe is also likely to increase, particularly against internet-exposed IT and operational technology (OT) systems, including programmable logic controllers (PLCs)."}
 S={}  # id: (statement, qualifiers)
@@ -105,6 +105,9 @@ s("F321","FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発
 s("F322","FBIは、求人を持ちかけた会社の実在を、独立した複数の経路で従業員に確認させるよう勧めている","2026年12月の勧告")
 s("F323","FBIは、社外の採用選考に関わるコードを、会社の端末で取得も実行もしないと定めるよう勧めている")
 s("F324","FBIは、北朝鮮のIT労働者への対策に、多層の検知、アクセス制御、雇用中も続く本人確認を挙げている","2026年10月の勧告")
+s("F331","警察庁などは、2023年に、MirrorFaceがネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した","中国の関与が疑われると評価")
+s("F332","FBIと警察庁などは、TraderTraitorが、暗号資産の管理ソフトを扱うGincoの従業員に、採用前の試験を装って接触したと発表した","報道による")
+s("F333","米欧などの共同勧告は、中国政府系の攻撃者が、信頼された接続を使って他の網へ移ると述べている")
 s("F325","警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している","件数は示されていない")
 s("F326","各国が共同で出した注意喚起は、企業に、身分証明書の厳格な審査や対面での面接による本人確認の強化を求めている","2026年7月の注意喚起")
 s("F327","米欧などの共同勧告は、改ざんできないログを、調査に足る期間、集約して保存するよう勧めている","具体的な日数は示されていない")
@@ -133,10 +136,10 @@ Q={"F001":"People's Republic of China (PRC) state-sponsored cyber threat actors 
 "F224":"It should also be noted that, to some extent, increased reporting of a specific threat does not necessarily reflect an increased tempo of activity"}
 A={"Q3.1.1":"F001 F002 F003 F004 F005 F006 F007","Q3.2.1":"F008 F009 F010 F011 F012 F013 F014 F321","Q3.3.1":"F015 F016 F017 F018 F019 F020","Q3.4.1":"F021 F022 F023",
 "Q1.4":"F025 F026 F027 F028","Q2.1":"F101 F102 F103 F104 F105 F106 F305","Q2.3":"F107 F108 F110 F111","Q2.4":"F112 F113 F114 F313 F314 F315 F316","Q2.5":"F115 F116 F117 F118",
-"Q4.1":"F119 F120 F121 F122 F301 F302 F303 F304 F306 F325","Q3.1.2":"F201 F206 F307","Q3.2.2":"F204 F310 F312","Q3.3.2":"F202 F308","Q3.4.2":"F309 F230",
-"Q2.2":"F203 F205 F207 F208 F209 F210 F211 F212","Q1.1":"F216 F217 F218 F219 F311","Q1.2":"F213 F214 F215","Q1.3":"F109 F220 F222 F223 F224","Q4.2":"F225 F226 F227 F228 F229 F322 F323 F324 F326 F327 F328"}
-EXTRA={"F307":"Q1.1","F308":"Q1.1","F309":"Q1.1","F310":"Q1.1","F109":"Q3.1.1"}
-ST={"supports":{"H1":"F001 F002 F004 F006 F007 F107 F108 F109 F110 F111 F119 F201 F206 F225 F301 F303 F304 F307","H2":"F008 F009 F010 F011 F012 F013 F014 F120 F204 F310 F312 F321 F325","H3":"F101 F102 F106 F205 F210 F305 F311 F108","H4":"F219 F201 F202 F208 F203"},
+"Q4.1":"F331 F332 F119 F120 F121 F122 F301 F302 F303 F304 F306 F325","Q3.1.2":"F201 F206 F307","Q3.2.2":"F204 F310 F312","Q3.3.2":"F202 F308","Q3.4.2":"F309 F230",
+"Q2.2":"F203 F205 F207 F208 F209 F210 F211 F212","Q1.1":"F216 F217 F218 F219 F311","Q1.2":"F213 F214 F215","Q1.3":"F109 F220 F222 F223 F224","Q4.2":"F333 F225 F226 F227 F228 F229 F322 F323 F324 F326 F327 F328"}
+EXTRA={"F331":"Q3.1.1","F332":"Q3.2.1","F325":"Q3.2.1","F307":"Q1.1","F308":"Q1.1","F309":"Q1.1","F310":"Q1.1","F109":"Q3.1.1"}
+ST={"supports":{"H1":"F331 F333 F001 F002 F004 F006 F007 F107 F108 F109 F110 F111 F119 F201 F206 F225 F301 F303 F304 F307","H2":"F332 F008 F009 F010 F011 F012 F013 F014 F120 F204 F310 F312 F321 F325","H3":"F101 F102 F106 F205 F210 F305 F311 F108","H4":"F219 F201 F202 F208 F203"},
 "contradicts":{"H1":"F003 F008 F009","H2":"F206","H3":"F103 F104 F203 F207 F208 F209 F211","H4":"F009 F101 F108 F115 F102"}}
 METRIC={"F004":"T-m-dwell-years","F008":"T-m-nk-share","F009":"T-m-nk-theft","F010":"T-m-binance","F011":"T-m-nk-theft-ca","F019":"T-m-cameras","F023":"T-m-muddy","F107":"T-m-vuln-mandiant","F108":"T-m-tte","F109":"T-m-dwell-esp","F110":"T-m-vuln-verizon","F111":"T-m-vpn","F120":"T-m-dmm","F213":"T-m-hl","F214":"T-m-icd","F218":"T-m-hit","F220":"T-m-dwell-all","F222":"T-m-selfdetect","F304":"T-m-digital"}
 THIRD=set("F102 F201 F202 F203 F204 F230 F205 F208 F209 F210 F212 F219 F307 F308 F309 F310 F311 F312".split())
