@@ -13,23 +13,23 @@
     type: text
     data:
     - label: 表の位置づけ
-      text: 兆候、確認先、見直し方は、この資料の提案である。兆候は、当たり外れより先に現れる変化である。
+      text: 兆候は、年の途中で確度を見直す材料であり、この資料の提案である。当たり外れは、年が終わった後に決める。
     - label: 予測A / 予測
       text: 脆弱性の悪用が首位を保つ
     - label: 予測A / 兆候
-      text: 割合が前の年より下がる（2025年は32%）
+      text: 悪用の割合が前の年より下がる（2025年は32%）
     - label: 予測A / 確認先
       text: MandiantとVerizonが毎年出す調査
     - label: 予測A / 見直し方
       text: やや高いに下げる
     - label: 予測B / 予測
-      text: 自律した攻撃が主流になる
+      text: 自律した攻撃は主流にならない
     - label: 予測B / 兆候
       text: 人の介入のない攻撃の報告が広がる
     - label: 予測B / 確認先
       text: Google、NCSC
     - label: 予測B / 見直し方
-      text: 低いに上げる
+      text: やや高いに下げる
     - label: 予測C / 予測
       text: 中国系の侵入が日本で公表される
     - label: 予測C / 兆候
@@ -39,13 +39,13 @@
     - label: 予測C / 見直し方
       text: 低いに下げる
     - label: 予測D / 予測
-      text: 日本の重要インフラが破壊で止まる
+      text: 日本の重要インフラは破壊で止まらない
     - label: 予測D / 兆候
       text: 日本の重要インフラで、長い潜伏が公表される
     - label: 予測D / 確認先
       text: 警察庁、JPCERT/CC
     - label: 予測D / 見直し方
-      text: 低いに上げる
+      text: やや高いに下げる
     - label: 予測E / 予測
       text: 北朝鮮系の侵入が日本で公表される
     - label: 予測E / 兆候
@@ -73,7 +73,7 @@
     - label: 予測H / 予測
       text: イラン系が制御装置への攻撃を続ける
     - label: 予測H / 兆候
-      text: イラン系による悪用が、米国の外で公表される
+      text: 制御装置への攻撃が、米国の外で公表される
     - label: 予測H / 確認先
       text: 米欧などの共同勧告
     - label: 予測H / 見直し方
@@ -85,25 +85,83 @@
   - F331
 - id: ch6-s2
   status: done
-  title: 予測の見直しと採点の日程
+  title: 見直しの時期と当たり外れの判定
   point_from: section
   role: null
   provenance: proposal
   body:
     type: text
     data:
-    - label: 日程の位置づけ
-      text: 見直しと採点の時期は、この資料の提案である
-    - label: 見直し / 四半期の終わりごと
-      text: 8件の予測について兆候を確かめ、確度を見直す
-    - label: 採点 / 2027年の年末
-      text: 予測C・D・E・G・Hを、公的機関などの公表の有無で採点する
-    - label: 採点 / 集計の公表後（2028年）
-      text: 予測Aは「M-Trends」で、予測FはTRM LabsとChainalysisの集計で採点する。予測Bは、複数の機関が出す報告で採点する。
-    - label: 採点の使い方
-      text: 当たり外れを確度ごとに数え、次の予測で過去の頻度として使う
-    - label: 採点の限界
-      text: 公表がないことは、侵入がなかったことを示さない。公表があっても、侵入が2027年に始まったとは限らない。
+    - label: 予測A / 予測
+      text: 脆弱性の悪用が首位を保つ
+    - label: 予測A / 見るもの
+      text: 翌年に出る「M-Trends」
+    - label: 予測A / 当たり
+      text: 首位が脆弱性の悪用
+    - label: 予測A / 外れ
+      text: 別の入口が首位
+    - label: 予測B / 予測
+      text: 自律した攻撃は主流にならない
+    - label: 予測B / 見るもの
+      text: Google、Mandiant、NCSCの報告
+    - label: 予測B / 当たり
+      text: どれも主流と評価しない
+    - label: 予測B / 外れ
+      text: 主流と評価
+    - label: 予測C / 予測
+      text: 中国系の侵入が日本で公表される
+    - label: 予測C / 見るもの
+      text: 日本の公的機関による公表
+    - label: 予測C / 当たり
+      text: 機器からの侵入の公表がある
+    - label: 予測C / 外れ
+      text: 公表がない
+    - label: 予測D / 予測
+      text: 日本の重要インフラは止まらない
+    - label: 予測D / 見るもの
+      text: 日本の公的機関による公表
+    - label: 予測D / 当たり
+      text: 破壊で止まった公表がない
+    - label: 予測D / 外れ
+      text: 公表がある
+    - label: 予測E / 予測
+      text: 北朝鮮系の侵入が日本で公表される
+    - label: 予測E / 見るもの
+      text: 日本の公的機関による公表
+    - label: 予測E / 当たり
+      text: 侵入か受注の公表がある
+    - label: 予測E / 外れ
+      text: 公表がない
+    - label: 予測F / 予測
+      text: 窃取額が10億ドル以上になる
+    - label: 予測F / 見るもの
+      text: TRM LabsとChainalysisの集計
+    - label: 予測F / 当たり
+      text: どちらかが10億ドル以上
+    - label: 予測F / 外れ
+      text: 両方が下回る
+    - label: 予測G / 予測
+      text: ウクライナへの攻撃が続く
+    - label: 予測G / 見るもの
+      text: ESETと、米欧の機関による報告
+    - label: 予測G / 当たり
+      text: 攻撃の報告がある
+    - label: 予測G / 外れ
+      text: 報告がない
+    - label: 予測H / 予測
+      text: 制御装置への攻撃が続く
+    - label: 予測H / 見るもの
+      text: 米欧の公的機関による公表
+    - label: 予測H / 当たり
+      text: 攻撃の公表がある
+    - label: 予測H / 外れ
+      text: 公表がない
+    - label: 見直しと判定の時期
+      text: 確度は四半期ごとに見直す。当たり外れは、年が終わった後に決める。A・B・Fは、翌年の集計や報告を待つ。
+    - label: 判定の使い方
+      text: 確度の付け方を確かめるために使う。一つの結果では決めず、「高い」とした予測の8〜9割が当たるかを、年をまたいで数える。
+    - label: 判定の限界
+      text: 公表がないことは、侵入がなかったことを示さない。戦争が終われば、予測Gは判定しない。
   verbatim: []
   sources:
   - F009
