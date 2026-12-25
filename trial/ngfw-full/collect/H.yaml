@@ -297,3 +297,31 @@
   title: Inline Sets and Passive Interfaces (Device Configuration Guide, 7.7)
   qual:
   - などで
+- id: F1141
+  q: H2
+  s: Inline Result には、パケットは宛先に届いた可能性があるが、その接続は今は遮断されていることを示す印もある
+  quote: IPS may have transmitted or delivered the packet to the destination, but the connection that contained this packet is now blocked.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Management Center Administration Guide, 7.7)
+  qual: [可能性がある]
+- id: F1142
+  q: H4
+  s: Unified Events では、今の時間の範囲を押し、固定の Fixed Time Range か、動く Sliding Time Range を選んで変える
+  quote: 'Step 2 Click the current time range. Step 3 Choose one of the following: If you want to see events for a fixed time range, click Fixed Time Range and choose the Start time and End time. To set the current time as the End time, click Now. If you want a sliding default time window (such as last one hour), select Sliding Time Range and specify the desired length.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-unified-events.html
+  title: Unified Events (Management Center Administration Guide, 7.7)
+  qual: []
+- id: F1143
+  q: H4
+  s: パケットビューは、侵入イベントの表の画面で、見るパケットを選んで開く
+  quote: Procedure Step 1 On the table view of intrusion events, choose packets to view as described in Intrusion event table view constraints.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Management Center Administration Guide, 7.7)
+  qual: []
+- id: F1144
+  q: H21
+  s: hit count(ルールに一致した接続の回数)は、アクセス制御とプレフィルタのルールで見られる
+  quote: Hit count indicates the number of times a policy rule or default action has been matched to a connection. The hit count is incremented only for the first packet of a connection that matches a rule. You can use this information to identify the efficacy of your rules. Hit count information is available only for access control and prefilter rules applied to Firewall Threat Defense devices.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-policies.html
+  title: Access Control Policies (Device Configuration Guide, 7.7)
+  qual: []

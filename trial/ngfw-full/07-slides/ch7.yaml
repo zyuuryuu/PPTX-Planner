@@ -1,0 +1,771 @@
+- id: ch7-s1
+  status: done
+  title: 調整の方法の種類
+  point: 方法によって、調べる通信、反応するルール、記録するイベントのどれを減らすかが違う
+  qualifiers: []
+  not_copied:
+  - qualifier: 違う侵入ポリシーが要るときは
+    reason: このスライドは方法の種類を並べる。使う条件は {ch7-s9} が述べる
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 調べる通信を減らす方法 / Fastpath
+      text: プレフィルタ（接続を早い段階で振り分ける機能）の動作で、以後の全ての検査と処理を通さない
+    - label: 調べる通信を減らす方法 / Trust
+      text: アクセス制御のルールの動作で、侵入の検査とネットワーク検出を免除する
+    - label: 反応する侵入のルールを変える方法 / 侵入ポリシーの分割
+      text: アクセス制御のルールを分け、通信ごとに違う侵入ポリシーで調べる
+    - label: 反応する侵入のルールを変える方法 / 侵入のルールの Disable
+      text: そのルールで通信を照合せず、イベントも生成しない
+    - label: 記録するイベントを減らす方法 / しきい値
+      text: 侵入イベントの件数を減らす
+    - label: 記録するイベントを減らす方法 / 抑制
+      text: 侵入イベントを出さない。通信の処理は続くため、性能に問題の起きる場合がある。
+  sources:
+  - F023
+  - F024
+  - F721
+  - F029
+  - F079
+  - F034
+- id: ch7-s2
+  status: done
+  title: 変更の範囲の絞り方
+  point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 選ぶ場面
+      text: 誤検知を減らす方法が複数ある
+    - label: 選び方
+      text: 影響の範囲がいちばん狭い変更を選ぶ
+    - label: 狭い変更の例
+      text: 侵入のルールを、適切なアプリケーションに限る
+    - label: 狭い変更の例
+      text: 侵入のルールを、適切なネットワークに限る
+    - label: 目指す結果
+      text: 検知の範囲を弱めずに、誤検知が減る
+  sources:
+  - F039
+  - F041
+- id: ch7-s3
+  status: done
+  title: 新旧の文書の勧め方
+  point: 2014年の文書は信頼する通信を検査なしで通す方法を示し、新しい文書は調整でいちばん狭い変更を勧める
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 対象 / 2014年の技術文書
+      text: 信頼する通信
+    - label: 対象 / 新しい文書（Threat Protection Best Practices、10.1 版）
+      text: 調整の変更の全般
+    - label: 勧める方法 / 2014年の技術文書
+      text: 侵入ポリシーを付けない Trust か Allow（許可）
+    - label: 勧める方法 / 新しい文書（Threat Protection Best Practices、10.1 版）
+      text: いちばん狭い変更
+    - label: 具体の形 / 2014年の技術文書
+      text: 信頼する通信を検査なしで通す
+    - label: 具体の形 / 新しい文書（Threat Protection Best Practices、10.1 版）
+      text: 侵入のルールを、適切なアプリケーションかネットワークに限る
+    - label: Trust の意味
+      text: アクセス制御のルールの動作で、侵入の検査とネットワーク検出を免除する
+  sources:
+  - F039
+  - F040
+  - F024
+- id: ch7-s4
+  status: done
+  title: 調整を始める時期
+  point: 資産の台帳がそろうのを待たずに侵入防御を始め、実際のイベントを見ながら調整する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 侵入防御の開始
+      text: 資産の台帳の完成を待たずに始める。信頼できる基本の設定から始め、代表的な通信を集める。
+    - label: 手順 / 実際の情報の確認
+      text: ホストの情報（ホストの OS やサービスなど）と、実際のイベントを見る
+    - label: 手順 / ポリシーの調整
+      text: 通信の傾向、アプリの要件、リスクの許容度、性能に応じて変える
+  sources:
+  - F758
+  - F757
+- id: ch7-s5
+  status: done
+  title: 変更の記録
+  point: Snort 3 の侵入ポリシーの変更は、変更者とルールが分かる形で監査ログに残る
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 監査ログ（変更の記録）で分かること
+      text: 変更者
+    - label: 監査ログ（変更の記録）で分かること
+      text: 変更した侵入ポリシー
+    - label: 監査ログ（変更の記録）で分かること
+      text: 変更した侵入のルール
+    - label: 監査ログの制限
+      text: Snort 3 では、ポリシーの変更に監査コメントを付けられない
+    - label: 侵入のルールのコメント
+      text: Snort 3 ではポリシーに保存され、他のポリシーには表示されない
+  sources:
+  - F760
+  - F761
+  - F738
+- id: ch7-s6
+  status: done
+  title: Fastpath を使う条件
+  point: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Fastpath の意味
+      text: プレフィルタの動作で、以後の全ての検査と処理を通さない
+    - label: 問い一
+      text: 信頼できる通信か
+    - label: 問い二
+      text: 調べる効果のない通信か
+    - label: 両方の答えが「はい」の場合
+      text: Fastpath を使う
+    - label: どちらかの答えが「いいえ」の場合
+      text: Fastpath を使わない
+    - label: 設定できる通信の例
+      text: 内部の信頼する端末間の SQL、スキャナ、音声と映像、バックアップの通信。スキャナの通信は、誤検知を多く生む場合がある。
+  sources:
+  - F026
+  - F023
+  - F025
+  - F1017
+- id: ch7-s7
+  status: done
+  title: Fastpath の後に働かない機能
+  point: Fastpath した通信は、Security Intelligence の Block のリストでも遮断できない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Security Intelligence の意味
+      text: 評価の悪い相手や、Block のリストに載せた相手との通信を、早い段階で遮断する機能である
+    - label: 手順 / 評価の順
+      text: プレフィルタの Fastpath を、Security Intelligence より先に評価する
+    - label: 手順 / 一致した通信の扱い
+      text: Fastpath に一致した通信は、Security Intelligence を通らない
+    - label: 手順 / 結果
+      text: 相手を Block のリストに載せても、Fastpath した通信は遮断できない
+    - label: 同じく通らない処理
+      text: アクセス制御のルール、深い検査、検出のほか、復号と帯域制限と利用者の識別も通らない
+  sources:
+  - F827
+  - F1016
+- id: ch7-s8
+  status: done
+  title: Trust の働き
+  point: Trust は原則として中身の検査なしで通すが、Fastpath と違い、認証の要求と帯域の制限は受ける
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 二つの動作の意味
+      text: Trust はアクセス制御のルールの動作である。Fastpath はプレフィルタの動作である。
+    - label: 追加の検査 / Trust
+      text: 受けない（復号を指示する復号のルールに一致した場合を除く）
+    - label: 追加の検査 / Fastpath
+      text: 受けない
+    - label: 認証の要求 / Trust
+      text: 受ける
+    - label: 認証の要求 / Fastpath
+      text: 受けない
+    - label: 帯域の制限 / Trust
+      text: 受ける
+    - label: 帯域の制限 / Fastpath
+      text: 受けない
+    - label: 復号 / Trust
+      text: 復号を指示する復号のルールに一致すれば、必要に応じて復号され、検査される
+    - label: 復号 / Fastpath
+      text: 復号の処理を通らない
+  sources:
+  - F212
+  - F1016
+  - F1037
+  - F023
+- id: ch7-s9
+  status: done
+  title: 侵入ポリシーを分ける方法
+  point: 通信ごとに違う侵入ポリシーが要るときは、アクセス制御のルールを分けて指定する
+  qualifiers: []
+  not_copied:
+  - qualifier: Allow か Interactive Block のルール
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Allow か Interactive Block 系
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 対象の通信の特定
+      text: 違う侵入ポリシーが要る通信を決める
+    - label: 手順 / アクセス制御のルールの分割
+      text: 対象の通信に当てるアクセス制御のルールを、別に作る
+    - label: 手順 / 侵入ポリシーの指定
+      text: 分けたアクセス制御のルールごとに、侵入ポリシーを一つ割り当てる
+    - label: 手順 / 位置と保存
+      text: 分けたルールを元のルールより上に置き、保存する。機器に適用（Deploy）して、初めて効く。
+    - label: 指定する画面
+      text: アクセス制御のルールの編集で、Inspection（検査の設定）を開いて選ぶ
+    - label: 指定できる条件
+      text: アクセス制御のルールの動作が、Allow（許可）か Interactive Block 系である
+  sources:
+  - F721
+  - F027
+  - F1116
+  - F210
+- id: ch7-s10
+  status: done
+  title: Fastpath のルールの作り方
+  point: Fastpath のルールは、自作のプレフィルタポリシーに、対象の通信を絞って加える
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 自作のプレフィルタポリシーの用意
+      text: Policies > Access Control > Prefilter を開く。New Policy を押し、名前を付けて Save を押す。
+    - label: 自作のポリシーが要る理由
+      text: 既定のプレフィルタポリシーには、ルールを作れない
+    - label: 手順 / プレフィルタのルールの追加
+      text: Add Prefilter Rule（プレフィルタのルールの追加）を押す
+    - label: 手順 / 動作の指定
+      text: 動作を Fastpath（以後の全ての検査と処理を通さない）とする
+    - label: 手順 / 対象の通信の絞り込み
+      text: Networks で、送信元を Add to Source、宛先を Add to Destination で指定する。空のままだと、全ての通信に一致する。
+    - label: 手順 / アクセス制御ポリシーへの関連付け
+      text: アクセス制御ポリシーの More > Advanced Settings で、プレフィルタの欄の Edit を押して選ぶ
+    - label: 手順 / 機器への適用
+      text: 保存した設定を機器に適用（Deploy）して、初めて効く（{ch1-s9}）
+    - label: 設定できる通信の例
+      text: 内部の信頼する端末間の SQL、スキャナ、音声と映像、バックアップの通信
+  sources:
+  - F1014
+  - F1015
+  - F1017
+  - F023
+  - F026
+  - F1211
+  - F1212
+  - F1213
+  - F111
+- id: ch7-s11
+  status: done
+  title: 侵入ポリシーの数の抑え方
+  point: 運用を簡素にするなら、環境の全体で侵入ポリシーを一つにしてもよい
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 侵入ポリシー / 数
+      text: 簡素にするなら、環境の全体で、ファイルポリシーとともに一つにしてもよい
+    - label: 侵入ポリシー / 調整できる中身
+      text: ルールグループ、検査のモード、変数セットで調整できる
+    - label: 変数セット / 意味
+      text: 変数（ルールが対象のネットワークやポートを指す値）をまとめた設定である
+    - label: 変数セット / 数
+      text: アクセス制御の Allow のルールごとに指定できるが、多くの顧客は機器の全ルールで一つを使う
+    - label: ポリシーの数え方
+      text: 侵入ポリシーが一つでも、組み合わせる変数セットが違えば、別のポリシーとして数える
+  sources:
+  - F722
+  - F701
+  - F1047
+  - F723
+- id: ch7-s12
+  status: done
+  title: 設定の層と優先の順
+  point: ルールの状態は最大4層の設定で決まり、個別の上書きが、ほかの全ての層に優先する
+  qualifiers: []
+  not_copied:
+  - qualifier: 推奨ルールを適用した後も
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 優先の順
+      text: 侵入のルールの状態は、一層目から四層目の順に、後の層ほど優先する
+    - label: 一層目 / Base Policy
+      text: 土台に選ぶ基本ポリシーの設定
+    - label: 二層目 / Group Overrides
+      text: ルールグループ（侵入のルールのまとまり）単位の変更
+    - label: 三層目 / Recommendations
+      text: 推奨ルール（ホストの情報をもとに、環境に合うルールの状態を提案する機能）の設定
+    - label: 四層目 / Rule Overrides
+      text: 侵入のルールごとの上書き
+    - label: 推奨ルールを適用した後の扱い
+      text: Rule Overrides で明示した設定が、引き続き全ての層に優先する
+  sources:
+  - F728
+  - F729
+  - F730
+  - F744
+- id: ch7-s13
+  status: done
+  title: 対象のルールの探し方
+  point: ルールは、View Effective Policy の絞り込みや、検索の欄のキーワードで探す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 対象の侵入ポリシーの表示
+      text: Policies > Intrusion で、対象のポリシーの Snort 3 Version を開く。設定ガイドでは、Policies > Access Control の Intrusion から開く。
+    - label: 手順 / ルールの一覧の表示
+      text: Summary（概要）タブの View Effective Policy（有効なポリシーの表示）を開く
+    - label: 手順 / 侵入のルールの絞り込み
+      text: Filter 欄に、GID（ルールに付く番号の一つ）を指定する
+    - label: もう一つの探し方
+      text: Snort 3 の検索欄に、侵入のルールのキーワードを指定する
+  sources:
+  - F731
+  - F732
+  - F737
+  - F1214
+- id: ch7-s14
+  status: done
+  title: ルールの動作の変え方
+  point: ルールの動作は、対象のルールの Rule Action の一覧から選んで変える
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 侵入ポリシーの表示
+      text: 対象のポリシーの Snort 3 Version を開く（{ch7-s13}）
+    - label: 手順 / 対象のルールの表示
+      text: Summary タブの View Effective Policy を開き、Filter 欄で絞り込む
+    - label: 手順 / 動作の変更
+      text: Rule Action（ルールの動作）のドロップダウンから選ぶ（例は Disabled から Block）
+    - label: 手順 / 結果の確認
+      text: Summary で、Overridden（上書きした）のルール数が増えたことを見る
+    - label: 手順 / 機器への適用
+      text: 変更はすぐ保存されるが、機器に適用（Deploy）して、初めて効く
+    - label: 選べる動作 / Alert
+      text: イベントだけを生成し、パケットも接続も落とさない
+    - label: 選べる動作 / Disable
+      text: その侵入のルールで通信を照合せず、イベントも生成しない
+  verbatim:
+  - path: body.data[2].text
+    kind: example
+  sources:
+  - F733
+  - F734
+  - F028
+  - F029
+  - F731
+  - F732
+  - F1253
+  - F111
+- id: ch7-s15
+  status: done
+  title: 個別の上書きの影響
+  point: 個別に上書きしたルールの状態は、ポリシーに残り続ける
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 対象
+      text: 誤検知が多く、環境に当てはまらない侵入のルールがある
+    - label: 手順 / 対処
+      text: 侵入のルールの状態を個別に上書きすると、対処できる場合がある
+    - label: 手順 / 残る影響
+      text: 上書きした状態は、その後も侵入ポリシーに残り続ける
+  sources:
+  - F033
+  - F702
+- id: ch7-s16
+  status: done
+  title: グループのレベルの調整
+  point: 使わない製品のルールは、ルールグループのレベルを下げると、有効な数を減らせる
+  qualifiers: []
+  not_copied:
+  - qualifier: Snort 3
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: ルールグループの意味
+      text: 侵入のルールをまとめた単位で、グループごとにセキュリティレベルを変えられる
+    - label: 使わない製品のルールグループ / 操作
+      text: セキュリティレベルを下げる。グループを選び、Security Level の横の Edit を押す。
+    - label: 使わない製品のルールグループ / 結果
+      text: 有効な侵入のルールの数が減る
+    - label: 標準で使う製品のルールグループ / 操作
+      text: セキュリティレベルを上げることも考えられる
+    - label: レベルを変えた後のルールの更新
+      text: Snort 3 では、Talos（付属のルールを作る Cisco の組織）の更新を引き続き生かせる
+    - label: レベルを変えた後の適用
+      text: 機器に適用（Deploy）して、初めて効く（{ch1-s9}）
+  sources:
+  - F703
+  - F742
+  - F032
+  - F744
+  - F1215
+  - F1237
+  - F111
+- id: ch7-s17
+  status: done
+  title: グループを外す調整
+  point: 要らない製品のルールグループは、レベルを下げるほか、ポリシーから外すこともできる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: ルールグループの意味
+      text: 侵入のルールをまとめた単位である
+    - label: 対象 / レベルを下げる方法
+      text: 不要な製品のルールグループ
+    - label: 対象 / ポリシーから外す方法
+      text: 不要な製品のルールグループ
+    - label: 操作 / レベルを下げる方法
+      text: グループを選び、Security Level の横の Edit を押して下げる
+    - label: 操作 / ポリシーから外す方法
+      text: グループを選び、Exclude を押す。戻すときは Add を押し、対象を選んで Save を押す。
+    - label: グループの扱い / レベルを下げる方法
+      text: 侵入ポリシーに残る。有効な侵入のルールが減る。
+    - label: グループの扱い / ポリシーから外す方法
+      text: 侵入ポリシーに残らない
+  sources:
+  - F743
+  - F744
+  - F1215
+  - F1216
+  - F1217
+  - F1237
+- id: ch7-s18
+  status: done
+  title: しきい値と抑制の違い
+  point: しきい値は侵入イベントの件数を減らし、抑制は侵入イベントを出さないようにする
+  qualifiers: []
+  not_copied:
+  - qualifier: 指定の時間内
+    reason: 本文が、指定した時間内の件数と述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 働き / しきい値
+      text: 侵入イベントの件数を減らす
+    - label: 働き / 抑制
+      text: 侵入イベントを出さないようにする
+    - label: 効く条件 / しきい値
+      text: 指定した時間内の件数
+    - label: 効く条件 / 抑制
+      text: 特定の IP アドレスや範囲が、特定の侵入のルールに一致した場合
+    - label: 残るもの / しきい値
+      text: 件数を絞った侵入イベントが残る
+    - label: 残るもの / 抑制
+      text: Snort（検知エンジン）の通信の処理は続く。性能に問題が起きる場合もある。
+  sources:
+  - F079
+  - F034
+  - F1010
+  - F1001
+  - F1005
+- id: ch7-s19
+  status: done
+  title: しきい値と抑制が効く範囲
+  point: Snort 3 のしきい値と抑制は、ルールごとの設定で、全てのポリシーに効く
+  qualifiers: []
+  not_copied:
+  - qualifier: 7.2 版の時点
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 設定の単位
+      text: しきい値も抑制も、侵入ポリシーごとではなく、侵入のルールごとに設定する
+    - label: 効く範囲
+      text: 一つの侵入のルールへの設定が、全ての侵入ポリシーに同じように効く
+    - label: 当てはまる版
+      text: Snort 3 の、7.2 版の時点の仕様である
+  sources:
+  - F036
+  - F037
+- id: ch7-s20
+  status: done
+  title: 抑制に残る影響
+  point: 抑制しても Snort は通信を処理し続け、2014年の文書では、通信を落とすルールも働き続ける
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 抑制でなくなるもの
+      text: 抑制を設定した侵入のルールのイベントは、出なくなる
+    - label: 残る影響 / 通信の処理
+      text: Snort（検知エンジン）は処理を続ける。このため、性能に問題の起きる場合がある。
+    - label: 残る影響 / 通信を落とす動作
+      text: 2014年の技術文書では、通信を落とす侵入のルールは働き続ける。イベントが出ないまま、通信も落ちる場合がある。
+    - label: 新しい文書での説明
+      text: 設定ガイドは、抑制しても侵入のルールは全てのパケットに反応し、イベントの表示だけが絞られるとする
+  sources:
+  - F034
+  - F035
+  - F1244
+- id: ch7-s21
+  status: done
+  title: しきい値に向くルール
+  point: しきい値は、通常の通信でも少数のイベントが出て、一定の数を超えると問題を示しうるルールに向く
+  qualifiers: []
+  not_copied:
+  - qualifier: 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Snort 3
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 7.2 版の時点
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: しきい値に向く侵入のルールの特徴 / 通常のとき
+      text: 通常の通信でも、限られた件数のイベントを定期的に起こす
+    - label: しきい値に向く侵入のルールの特徴 / 件数が増えたとき
+      text: イベントが一定の数を超えると、問題の兆候になりうる
+    - label: 初めからある制限 / 全体のしきい値
+      text: 侵入のルールと宛先の IP アドレスごとに、アラートを60秒で1件までとする
+    - label: 初めからある制限 / 値の変更
+      text: Snort 3 の 7.2 版の時点では、固定の値である
+    - label: 初めからある制限 / 個別のしきい値との優先
+      text: 確かめた公式の文書に、記載がない
+  sources:
+  - F038
+  - F071
+- id: ch7-s22
+  status: done
+  title: しきい値の種類
+  point: しきい値は Limit、Threshold、Both の種類で、記録するイベントの件数を絞る
+  qualifiers: []
+  not_copied:
+  - qualifier: 指定の時間内
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 指定の件数に達した後
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Limit / 記録して表示するイベント
+      text: 指定の時間内に、指定の件数までのイベントだけを記録する
+    - label: Threshold / 記録して表示するイベント
+      text: 指定の時間内に指定の件数へ達すると、イベントを1件記録する
+    - label: Both / 記録して表示するイベント
+      text: 指定の件数に達した後、指定の時間ごとに1回だけ記録する
+    - label: 設定の欄 / Count
+      text: 境目にする件数
+    - label: 設定の欄 / Seconds
+      text: 件数を数える秒数
+    - label: 件数を数える単位
+      text: 送信元 IP アドレスか宛先 IP アドレス
+    - label: 件数を超えて一致が続くときの違い
+      text: Limit は指定の件数まで、Both は1回だけを、指定の時間内に記録する
+  sources:
+  - F1001
+  - F1002
+  - F1003
+  - F1004
+  - F1005
+  - F1247
+- id: ch7-s23
+  status: done
+  title: しきい値と抑制の設定の手順
+  point: しきい値と抑制は、Objects > Intrusion Rules で、ルールごとに設定する
+  qualifiers: []
+  not_copied:
+  - qualifier: Snort 3
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / ルールの一覧の表示
+      text: Objects > Intrusion Rules の Snort 3 All Rules タブを開く
+    - label: 手順 / 設定画面の表示
+      text: 対象の侵入のルールの Alert Configuration（アラートの設定）列で、None を押す
+    - label: 設定 / しきい値
+      text: Threshold タブで Type（種類）と Track By（数える単位）を選ぶ。Count（件数）と Seconds（秒数）を入れて Save を押す。
+    - label: 設定 / しきい値の上書き
+      text: 一つの侵入のルールに一つだけ設定できる。追加すると、既存のしきい値を上書きする。
+    - label: 設定 / 抑制
+      text: Suppressions タブで、送信元か宛先の Networks（Source、Destination）を加え、保存する
+    - label: 不要になった設定の解除 / しきい値
+      text: Alert Configuration 列のリンクから編集を開く。Threshold タブで Reset を押し、保存する。
+    - label: 不要になった設定の解除 / 抑制
+      text: Suppressions タブで対象の Clear を押して保存する
+    - label: 機器への適用
+      text: 設定した後も解除した後も、機器に適用（Deploy）して、初めて効く（{ch1-s9}）
+  sources:
+  - F1006
+  - F1007
+  - F1009
+  - F1011
+  - F1012
+  - F1117
+  - F1118
+  - F1246
+  - F1247
+  - F1248
+  - F111
+- id: ch7-s24
+  status: done
+  title: 自作のルールの取り込み
+  point: Snort 3 の自作のルールは、取り込んだ後、侵入ポリシーに加えて有効にして初めて働く
+  qualifiers: []
+  not_copied:
+  - qualifier: Global ドメイン
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / ファイルの用意
+      text: 自作の侵入のルールを、拡張子が txt か rules のファイルにする
+    - label: 手順 / 取り込み
+      text: Objects > Intrusion Rules の Snort 3 All Rules で取り込む。この時点では、既定で全て無効である。
+    - label: 手順 / 有効化
+      text: Snort 3 All Rules の Local Rules（自作のルール）で、対象を選ぶ。Rule Actions の Per Intrusion Policy で、ポリシーごとに有効とする。
+    - label: 手順 / 侵入ポリシーへの追加
+      text: 侵入ポリシーで Add を押し、自作のルールグループを選んで Save を押す。加えないと、通信には適用されない。
+    - label: 手順 / 機器への適用
+      text: 設定を機器に適用（Deploy）して、初めて効く（{ch1-s9}）
+    - label: 補足 / GID（ルールに付く番号の一つ）
+      text: 自動で付き、Global ドメインの標準テキストルールでは 2000 になる
+    - label: 補足 / 自作のルールグループ
+      text: 複数作れ、システムのグループと同じようにポリシーへ加えられる
+    - label: 補足 / Talos が作った侵入のルール
+      text: 変更を保存できない。変更した複製は、自作のルールとして保存できる。
+  sources:
+  - F1043
+  - F1044
+  - F1042
+  - F1041
+  - F748
+  - F1119
+  - F1120
+  - F1216
+  - F111
+- id: ch7-s25
+  status: done
+  title: Pass の動作
+  point: Pass は、自作のルールだけで使え、一致したパケットを、以後のルールで調べずに通す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Pass を使える侵入のルール / 自作のルール
+      text: 使える
+    - label: Pass を使える侵入のルール / 付属のルール
+      text: 使えない
+    - label: Pass に一致したパケットの扱い / イベント
+      text: 生成しない
+    - label: Pass に一致したパケットの扱い / 以後の検査
+      text: 以後の侵入のルールで評価しない
+    - label: Pass に一致したパケットの扱い / 通信
+      text: パケットを通す
+  sources:
+  - F030
+  - F031
+- id: ch7-s26
+  status: done
+  title: Snort 2 からの移行
+  point: Snort 2 のしきい値と抑制は引き継がれず、変換した自作のルールは、検知が変わりうる
+  qualifiers: []
+  not_copied:
+  - qualifier: とは限らない
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: ことがある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: しきい値と抑制 / Snort 2 での設定
+      text: 侵入のルールに設定してある
+    - label: しきい値と抑制 / Snort 3 へ移った後
+      text: 設定は引き継がれない
+    - label: 自作のルール / Snort 2 での設定
+      text: Snort 2 のルール言語で書いてある
+    - label: 自作のルール / Snort 3 へ移った後
+      text: 変換ツールが構文を直す。ただし、検知が同じになるとは限らない。
+    - label: 自作のルールの注意 / ルール言語
+      text: Snort 2 と Snort 3 のルール言語には、互換性がない
+    - label: 自作のルールの注意 / 検査バッファ（ルールが調べるデータの場所）
+      text: Snort 3 では、検査バッファの指定がない変換ルールは、検知しないことがある
+  sources:
+  - F745
+  - F747
+  - F750
+  - F752
+- id: ch7-s27
+  status: done
+  title: 編集の画面の注意
+  point: Snort 3 のポリシーの編集は、変更がすぐに保存され、直前の変更を簡単には取り消せない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 操作
+      text: Snort 3 の侵入ポリシーを編集する
+    - label: 手順 / 保存
+      text: 変更がすぐに保存される。Save（保存）や Commit（確定）の操作はない。機器には、適用（Deploy）して初めて効く。
+    - label: 手順 / 結果
+      text: 直前の変更を簡単には取り消せない
+    - label: 複数人での編集の注意
+      text: 侵入ポリシーにはロックがないため、同じ侵入のルールの同時編集を避ける
+    - label: Save が要る画面
+      text: 侵入ポリシーを新しく作るときや、しきい値と抑制、アクセス制御ポリシーの画面では、保存の操作が要る
+  sources:
+  - F042
+  - F736
+  - F740
+  - F1253
+  - F508

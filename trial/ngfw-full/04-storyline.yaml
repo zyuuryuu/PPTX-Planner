@@ -51,7 +51,7 @@
   section: ch1-1
   question: Snort は、製品のどこで働くか
   title: Snort の役割
-  point: Snort は、許可した通信の中身を、侵入ポリシーに沿って深く検査する検知エンジンである
+  point: Snort は、侵入ポリシーを指定した通信の中身を深く検査する検知エンジンで、主に Allow のルールで指定する
   qualifiers: []
   not_copied:
   - qualifier: 主な方法
@@ -63,6 +63,7 @@
   - F119
   - F221
   - F1137
+  - F113
 - id: ch1-s5
   chapter: ch1
   section: ch1-1
@@ -149,7 +150,9 @@
   title: ライセンスと使える機能
   point: 侵入、マルウェア、URL の分類と評価には、それぞれに対応する有効なライセンスが要る
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: 7.3版
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q1.2
@@ -157,6 +160,7 @@
   - F114
   - F116
   - F117
+  - F1243
 - id: ch2-s1
   chapter: ch2
   section: ch2-1
@@ -174,6 +178,8 @@
   - F203
   - F827
   - F1034
+  - F205
+  - F023
 - id: ch2-s2
   chapter: ch2
   section: ch2-1
@@ -297,7 +303,7 @@
   section: ch2-2
   question: ルールは、どの順に並べるか
   title: ルールを並べる順
-  point: 条件が具体的なルールを上に、負荷の高い侵入やファイルの検査をするルールを下に置く
+  point: 一般に、条件が具体的なルールは上に、負荷の高い侵入やファイルの検査をするルールは下に置く
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -312,11 +318,9 @@
   section: ch2-3
   question: 侵入の検査は、どう有効にするか
   title: 侵入の検査の付け方
-  point: 侵入の検査は、Allow のルールの Inspection タブで侵入ポリシーを選んで有効にする
+  point: 侵入の検査を有効にする主な方法は、Allow のルールの Inspection タブで侵入ポリシーを選ぶことである
   qualifiers: []
   not_copied:
-  - qualifier: 主な方法
-    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   - qualifier: Allow か Interactive Block のルール
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
@@ -366,7 +370,7 @@
   section: ch2-3
   question: アプリケーションが分かる前のパケットは、調べられないのか
   title: アプリケーションが判明する前の検査
-  point: アプリケーションが判明する前のパケットは、詳細設定に指定した侵入ポリシーで調べる
+  point: アプリケーションが判明する前のパケットを調べるには、詳細設定で侵入ポリシーを指定する
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -395,6 +399,9 @@
   - F713
   - F714
   - F715
+  - F1232
+  - F1234
+  - F1254
 - id: ch3-s1
   chapter: ch3
   section: ch3-1
@@ -428,7 +435,7 @@
   section: ch3-1
   question: 有効なルールを増やすと、誤検知はどうなるか
   title: 有効なルールの数との関係
-  point: 有効なルールが多いポリシーほど、導入後に誤検知を減らす調整が増える見込みである
+  point: 有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が増える見込みである
   qualifiers: []
   not_copied:
   - qualifier: 可能性が高い
@@ -511,7 +518,9 @@
   title: ルールの番号
   point: GID は検知した Snort の部分、SID は個々のルール、Rev はルールの改訂の番号を示す
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: 推奨する
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q1.7
@@ -520,12 +529,13 @@
   - F314
   - F316
   - F317
+  - F1239
 - id: ch3-s9
   chapter: ch3
   section: ch3-2
   question: ルールの動作によって、通信の扱いはどう違うか
   title: 動作による落とし方の違い
-  point: 侵入のルールの Block は接続を、Drop は一致したパケットだけを落とし、Alert はどちらも落とさない
+  point: 防御モードでは、侵入のルールの Block は接続を、Drop は一致したパケットだけを落とし、Alert は落とさない
   qualifiers: []
   not_copied:
   - qualifier: Prevention モード
@@ -541,6 +551,7 @@
   - F321
   - F322
   - F323
+  - F075
 - id: ch3-s10
   chapter: ch3
   section: ch3-2
@@ -555,12 +566,14 @@
   evidence:
   - F324
   - F511
+  - F1236
+  - F1237
 - id: ch4-s1
   chapter: ch4
   section: ch4-1
   question: 検知や通信の記録には、どのような種類があるか
   title: イベントの種類
-  point: イベントには侵入、接続、Security Intelligence、ファイルとマルウェアの種類がある
+  point: イベントには侵入、接続（Security Intelligence によるものを含む）、ファイルとマルウェアの種類がある
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -591,7 +604,7 @@
   section: ch4-1
   question: 接続は、始まりと終わりのどちらで記録されるか
   title: 接続を記録する時点
-  point: 記録する設定では、遮断した接続は原則として始まりで、Monitor に一致した接続は終わりで記録される
+  point: 遮断した接続は、記録する設定なら原則として始まりで、Monitor に一致した接続は終わりで記録される
   qualifiers: []
   not_copied:
   - qualifier: 復号関連以外
@@ -617,6 +630,7 @@
   - F428
   - F429
   - F430
+  - F1245
 - id: ch4-s5
   chapter: ch4
   section: ch4-2
@@ -667,6 +681,7 @@
   - F412
   - F413
   - F1108
+  - F1142
 - id: ch4-s8
   chapter: ch4
   section: ch4-2
@@ -684,12 +699,13 @@
   - F1024
   - F1023
   - F1025
+  - F1143
 - id: ch4-s9
   chapter: ch4
   section: ch4-2
   question: 狙われたホストの情報は、どこで見られるか
   title: ホストプロファイル
-  point: ホストプロファイルは、イベントの画面から開け、構成に応じてホストの OS やサーバの情報を示す
+  point: ホストプロファイルは、イベントの画面から開け、ライセンスと構成に応じてホストの情報を示す
   qualifiers: []
   not_copied:
   - qualifier: 監視対象ネットワークのホスト
@@ -734,7 +750,7 @@
   section: ch4-3
   question: Priority の値は、誰が、何を基に決めるか
   title: 優先度の意味
-  point: Priority は、Talos がルールの優先度か攻撃の分類を基に決める、イベントの重さである
+  point: Talos のルールの Priority は、ルールの優先度か攻撃の分類を基に決まる、イベントの重さである
   qualifiers: []
   not_copied:
   - qualifier: 既定の分類
@@ -763,6 +779,8 @@
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   - qualifier: 明示的に落とさない限り
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 可能性がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q1.10
@@ -773,12 +791,13 @@
   - F1105
   - F1112
   - F1113
+  - F1141
 - id: ch4-s13
   chapter: ch4
   section: ch4-3
   question: どのルールと設定で検知したかは、どこで分かるか
   title: ルールとポリシーを示す欄
-  point: Message の末尾でルールの番号を、Access Control Rule で通信を処理したルールを確かめる
+  point: Message の末尾で侵入のルールの番号を、Access Control Rule で検査を呼び出したルールを見る
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -839,6 +858,8 @@
   not_copied:
   - qualifier: 検知の範囲の試験と、パッシブの構成
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 7.3版の解説では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q2.1
@@ -846,6 +867,7 @@
   - F002
   - F003
   - F1045
+  - F504
 - id: ch5-s3
   chapter: ch5
   section: ch5-1
@@ -860,6 +882,7 @@
   evidence:
   - F508
   - F509
+  - F1214
 - id: ch5-s4
   chapter: ch5
   section: ch5-1
@@ -915,6 +938,8 @@
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   - qualifier: 公開アドレスをネットワークで使わない場合
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 初心者には
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q2.2
@@ -922,6 +947,8 @@
   - F004
   - F005
   - F521
+  - F523
+  - F519
 - id: ch5-s8
   chapter: ch5
   section: ch5-2
@@ -946,7 +973,11 @@
   title: 変数セットの作成と選択
   point: 変数セットは Object Management で作り、侵入ポリシーを付けるルールで選び直す
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: 初心者には
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 使用中なら
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q2.2
@@ -955,6 +986,10 @@
   - F519
   - F522
   - F523
+  - F1201
+  - F1202
+  - F1203
+  - F111
 - id: ch5-s10
   chapter: ch5
   section: ch5-3
@@ -987,22 +1022,23 @@
   - F525
   - F526
   - F527
+  - F111
 - id: ch5-s12
   chapter: ch5
   section: ch5-3
   question: 検出の対象から、外したほうがよい機器はあるか
   title: 検出から外す機器
-  point: NAT の機器とロードバランサは、紛らわしいイベントを生むため、検出から外すことを検討する
+  point: NAT の機器とロードバランサは、紛らわしいイベントを大量に生む場合があるため、検出から外すことを検討する
   qualifiers: []
-  not_copied:
-  - qualifier: 場合がある
-    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  not_copied: []
   provenance: cited
   from:
   - Q2.3
   evidence:
   - F528
   - F530
+  - F1204
+  - F1205
 - id: ch5-s13
   chapter: ch5
   section: ch5-3
@@ -1018,6 +1054,7 @@
   - F008
   - F704
   - F540
+  - F536
 - id: ch5-s14
   chapter: ch5
   section: ch5-3
@@ -1030,6 +1067,8 @@
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   - qualifier: おそれがある
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 10.x 向けの手順では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q2.3
@@ -1037,12 +1076,14 @@
   - F009
   - F010
   - F541
+  - F534
+  - F535
 - id: ch5-s15
   chapter: ch5
   section: ch5-3
   question: 推奨ルールに、ルールを無効にさせてもよいか
   title: ルールの無効化を受け入れる設定
-  point: 推奨によるルールの無効化は、アラートが多すぎるか、性能の改善が要る場合だけ受け入れる
+  point: 推奨によるルールの無効化は、アラートが多すぎるか性能の改善が要る場合に限って、受け入れを検討する
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1104,6 +1145,10 @@
   evidence:
   - F545
   - F546
+  - F1206
+  - F1207
+  - F1208
+  - F111
 - id: ch6-s1
   chapter: ch6
   section: ch6-1
@@ -1180,7 +1225,7 @@
   section: ch6-2
   question: 影響レベルが高いのは、どのようなときか
   title: 影響がありうる条件
-  point: 脆弱性が対応付くと Vulnerable、ポートが使用中だと Potentially Vulnerable になる
+  point: 脆弱性が対応付くと Vulnerable、サーバが動くと Potentially Vulnerable になりうる
   qualifiers: []
   not_copied:
   - qualifier: 条件の1つ
@@ -1203,7 +1248,7 @@
   section: ch6-2
   question: 影響レベルが低ければ、無視してよいか
   title: 影響を確かめられない場合
-  point: 影響が低い段階には、ホストの情報がない場合も含まれ、安全とは限らない
+  point: ホストの情報がないために付く段階もあり、影響レベルだけで安全とは判断できない
   qualifiers: []
   not_copied:
   - qualifier: 監視の対象のネットワークにある
@@ -1222,7 +1267,7 @@
   section: ch6-2
   question: ホストの情報が不正確なときは、どうするか
   title: ホストの情報の不備への対処
-  point: ネットワーク検出で得たホストの情報が不正確なときは、機器の置き場所を見直す
+  point: ネットワーク検出で得たホストの情報が不正確なときは、機器の置き場所の見直しを検討する
   qualifiers: []
   not_copied:
   - qualifier: NetFlow のデータから加えたホスト
@@ -1262,6 +1307,8 @@
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   - qualifier: 有効な機器
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 既定で有効
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q3.3
@@ -1269,12 +1316,14 @@
   - F017
   - F018
   - F1021
+  - F1209
+  - F1210
 - id: ch6-s11
   chapter: ch6
   section: ch6-3
   question: 表示されたパケットは、届いたままの内容か
   title: 表示されるパケットの注意点
-  point: Snort 3 のパケットの表示は、正規化した項目を含み、届いたままの完全なデータではない
+  point: Snort 3 のパケットの表示は、正規化した一部の項目を含み、届いたままの完全なデータではない
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1295,6 +1344,7 @@
   - Q3.3
   evidence:
   - F608
+  - F732
 - id: ch6-s13
   chapter: ch6
   section: ch6-3
@@ -1343,9 +1393,9 @@
 - id: ch6-s16
   chapter: ch6
   section: ch6-4
-  question: 社内の脆弱性スキャナも、誤検知の原因になるか
+  question: 社内のスキャナも、誤検知の原因になるか
   title: スキャナによるイベント
-  point: 脆弱性スキャナの通信は、侵入ポリシーの誤検知を多く生む場合がある
+  point: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合がある
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1356,9 +1406,9 @@
 - id: ch6-s17
   chapter: ch6
   section: ch6-4
-  question: GID の大きいイベントは、何を示すか
+  question: 攻撃の特徴を調べるルールのほかに、何がイベントを出すか
   title: 組み込みのルールによるイベント
-  point: GID が 100 より大きいイベントは、Snort の組み込みのルールによる検知である
+  point: プロトコルの異常を見つける Snort の組み込みのルールは、GID が 100 より大きい
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1367,6 +1417,8 @@
   evidence:
   - F315
   - F612
+  - F618
+  - F314
 - id: ch6-s18
   chapter: ch6
   section: ch6-4
@@ -1384,12 +1436,13 @@
   - F618
   - F619
   - F620
+  - F732
 - id: ch6-s19
   chapter: ch6
   section: ch6-4
   question: 通信の遅れや切断は、必ず誤検知のせいか
   title: 性能の問題との見分け
-  point: 大きなフローは CPU を多く使い、誤検知がなくても、遅延やパケットの破棄を招く場合がある
+  point: 大きなフローは CPU を多く使い、遅延の増加やパケットの落ちを招く場合がある
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1421,7 +1474,7 @@
   section: ch7-1
   question: 方法が複数あるときは、どれを選ぶか
   title: 変更の範囲の絞り方
-  point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、狭い変更を選ぶ
+  point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1435,7 +1488,7 @@
   section: ch7-1
   question: 新旧の文書で、勧め方はどう違うか
   title: 新旧の文書の勧め方
-  point: 2014年の文書は信頼する通信の侵入の検査を外す方法を、新しい文書はいちばん狭い変更を勧める
+  point: 2014年の文書は信頼する通信を検査なしで通す方法を示し、新しい文書は調整でいちばん狭い変更を勧める
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1491,6 +1544,7 @@
   - F026
   - F023
   - F025
+  - F1017
   objection:
     claim: C4
     index: 0
@@ -1535,6 +1589,8 @@
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   - qualifier: Allow か Interactive Block 系
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Monitor のルールは例外
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q4.2
@@ -1542,6 +1598,7 @@
   - F721
   - F027
   - F1116
+  - F210
 - id: ch7-s10
   chapter: ch7
   section: ch7-2
@@ -1549,7 +1606,9 @@
   title: Fastpath のルールの作り方
   point: Fastpath のルールは、自作のプレフィルタポリシーに、対象の通信を絞って加える
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: 空なら全てに一致
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q4.2
@@ -1557,6 +1616,10 @@
   - F1014
   - F1015
   - F1017
+  - F1211
+  - F1212
+  - F1213
+  - F111
 - id: ch7-s11
   chapter: ch7
   section: ch7-2
@@ -1605,6 +1668,7 @@
   - F731
   - F732
   - F737
+  - F1214
 - id: ch7-s14
   chapter: ch7
   section: ch7-3
@@ -1621,6 +1685,8 @@
   - F734
   - F028
   - F029
+  - F1253
+  - F111
 - id: ch7-s15
   chapter: ch7
   section: ch7-3
@@ -1654,6 +1720,9 @@
   - F703
   - F742
   - F032
+  - F1215
+  - F1237
+  - F111
 - id: ch7-s17
   chapter: ch7
   section: ch7-3
@@ -1668,6 +1737,10 @@
   evidence:
   - F743
   - F744
+  - F1215
+  - F1216
+  - F1217
+  - F1237
 - id: ch7-s18
   chapter: ch7
   section: ch7-4
@@ -1717,6 +1790,7 @@
   evidence:
   - F034
   - F035
+  - F1244
   objection:
     claim: C4
     index: 1
@@ -1725,7 +1799,7 @@
   section: ch7-4
   question: しきい値は、どのようなルールに使うか
   title: しきい値に向くルール
-  point: しきい値は、通常の通信でも少数のイベントが出て、急増すると問題を示しうるルールに向く
+  point: しきい値は、通常の通信でも少数のイベントが出て、一定の数を超えると問題を示しうるルールに向く
   qualifiers: []
   not_copied:
   - qualifier: 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
@@ -1761,6 +1835,7 @@
   - F1003
   - F1004
   - F1005
+  - F1247
 - id: ch7-s23
   chapter: ch7
   section: ch7-4
@@ -1782,12 +1857,16 @@
   - F1012
   - F1117
   - F1118
+  - F1246
+  - F1247
+  - F1248
+  - F111
 - id: ch7-s24
   chapter: ch7
   section: ch7-5
   question: 自作のルールは、どう加えるか
   title: 自作のルールの取り込み
-  point: Snort 3 の自作のルールは、ファイルから取り込んだ後、有効にして初めて働く
+  point: Snort 3 の自作のルールは、取り込んだ後、侵入ポリシーに加えて有効にして初めて働く
   qualifiers: []
   not_copied:
   - qualifier: Global ドメイン
@@ -1803,6 +1882,8 @@
   - F748
   - F1119
   - F1120
+  - F1216
+  - F111
 - id: ch7-s25
   chapter: ch7
   section: ch7-5
@@ -1852,12 +1933,14 @@
   - F042
   - F736
   - F740
+  - F1253
+  - F508
 - id: ch8-s1
   chapter: ch8
   section: ch8-1
   question: 暗号化されたままの通信から、何が分かるか
   title: EVE の働き
-  point: EVE は、暗号化されていないハンドシェイクを調べ、通信元のアプリケーションを推定する
+  point: EVE は、暗号化通信の始めの、暗号化されていないハンドシェイクを調べ、通信元のアプリケーションを推定する
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1878,12 +1961,16 @@
   not_copied:
   - qualifier: ない場合は
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 7.3版
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q5.1
   evidence:
   - F805
   - F804
+  - F1243
+  - F111
 - id: ch8-s3
   chapter: ch8
   section: ch8-1
@@ -1891,7 +1978,9 @@
   title: EVE の初めのモード
   point: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: 遮断を有効にすると
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q5.1
@@ -1899,6 +1988,7 @@
   - F050
   - F1121
   - F1122
+  - F806
 - id: ch8-s4
   chapter: ch8
   section: ch8-1
@@ -1917,6 +2007,7 @@
   - F806
   - F808
   - F051
+  - F1250
 - id: ch8-s5
   chapter: ch8
   section: ch8-1
@@ -1954,7 +2045,7 @@
   section: ch8-2
   question: ポートスキャンの検出は、どの設定で始めるか
   title: 検出モードと感度の初期設定
-  point: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後にだけ防御モードへ移す
+  point: ポートスキャンの検出は検出モードと感度 Medium で始め、件数と誤検知を確かめてから防御モードへ移す
   qualifiers: []
   not_copied:
   - qualifier: イベントの件数が正確になり、誤検知に対処した後
@@ -2008,12 +2099,10 @@
   section: ch8-2
   question: 誤って遮断したホストは、いつ戻るか
   title: 遮断の期間と解除
-  point: 防御モードの遮断は、設定した期間の後に自動で解けるが、同じ相手を再び遮断する場合がある
+  point: 防御モードの遮断は、設定した期間の後に自動で解け、期限の前でも手動で解ける
   qualifiers: []
   not_copied:
   - qualifier: Prevention mode
-    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
-  - qualifier: 期限の前でも
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
@@ -2053,6 +2142,11 @@
   - F061
   - F829
   - F830
+  - F1218
+  - F1219
+  - F1220
+  - F1221
+  - F111
 - id: ch8-s13
   chapter: ch8
   section: ch8-3
@@ -2089,7 +2183,7 @@
   section: ch8-4
   question: どの評価の URL まで、遮断するか
   title: URL の評価と遮断の範囲
-  point: 評価が Untrusted の URL は遮断し、Questionable の遮断は厳しい方針の組織に限る
+  point: 評価が Untrusted の URL は遮断が勧められ、Questionable の遮断は厳しい方針の組織に限る
   qualifiers: []
   not_copied:
   - qualifier: 場合がある
@@ -2147,6 +2241,8 @@
   - F841
   - F842
   - F843
+  - F1222
+  - F1223
 - id: ch8-s19
   chapter: ch8
   section: ch8-5
@@ -2201,7 +2297,11 @@
   title: 適用する時間帯
   point: 適用は、保守の時間帯か、中断の影響がいちばん小さい時間に行う
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: ファイルポリシーがある場合
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: tap モードを除く
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q6.1
@@ -2212,19 +2312,28 @@
   - F1028
   - F1138
   - F1139
+  - F1224
+  - F1226
+  - F1227
+  - F1228
 - id: ch9-s3
   chapter: ch9
   section: ch9-1
   question: 適用すると、つながったままの通信にも効くか
   title: 既存の接続への効き方
-  point: 適用した新しいアクセス制御のルールは、適用の前からある接続には効かない
+  point: 適用したアクセス制御のルールの変更は、原則として、適用の前からある接続には効かない
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: 検査中の接続
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q6.1
   evidence:
   - F905
+  - F1240
+  - F1241
+  - F1242
 - id: ch9-s4
   chapter: ch9
   section: ch9-1
@@ -2287,6 +2396,9 @@
   evidence:
   - F087
   - F911
+  - F1229
+  - F1230
+  - F1231
 - id: ch9-s8
   chapter: ch9
   section: ch9-3
@@ -2377,9 +2489,11 @@
   section: ch10-1
   question: この例では、どの方法を選ぶか
   title: スキャナの例で選ぶ方法
-  point: この例では、Cisco が Fastpath の例に挙げるスキャナの通信に限って、全ての検査を外す
+  point: この例では、信頼でき検査の効果がないと確かめたスキャナの通信に限り、Fastpath で以後の検査を外す
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: 空なら全てに一致
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q6.4
@@ -2387,6 +2501,9 @@
   - F023
   - F1017
   - F026
+  - F1213
+  - F1212
+  - F111
 - id: ch10-s4
   chapter: ch10
   section: ch10-1
@@ -2407,6 +2524,8 @@
   - F070
   - F1131
   - F1132
+  - F1144
+  - F917
 - id: ch10-s5
   chapter: ch10
   section: ch10-2
@@ -2454,6 +2573,8 @@
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   - qualifier: Allow か Interactive Block のルール
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Monitor のルールは例外
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q6.5
@@ -2461,6 +2582,9 @@
   - F721
   - F027
   - F039
+  - F210
+  - F508
+  - F733
 - id: ch10-s8
   chapter: ch10
   section: ch10-2

@@ -1346,6 +1346,7 @@
   origin: Cisco
   answers:
   - Q1.6
+  - Q1.7
   - Q2.4
   stance:
     H1: neutral
@@ -1748,6 +1749,16 @@
   answers:
   - Q1.1
   - Q1.2
+  - Q2.2
+  - Q2.3
+  - Q2.4
+  - Q4.2
+  - Q4.3
+  - Q4.4
+  - Q4.5
+  - Q5.1
+  - Q5.3
+  - Q6.4
   stance:
     H1: neutral
     H2: neutral
@@ -1765,6 +1776,7 @@
   qualifiers: []
   origin: Cisco
   answers:
+  - Q1.1
   - Q1.2
   stance:
     H1: neutral
@@ -2056,6 +2068,8 @@
   origin: Cisco
   answers:
   - Q1.4
+  - Q4.2
+  - Q6.5
   stance:
     H1: neutral
     H2: neutral
@@ -2659,6 +2673,7 @@
   origin: Cisco
   answers:
   - Q1.7
+  - Q3.4
   stance:
     H1: neutral
     H2: neutral
@@ -3351,7 +3366,7 @@
     H3: neutral
   verified: true
 - id: F503
-  statement: 7.3版の解説では、Security Over Connectivity は負荷が増え、スループットが下がる場合がある
+  statement: 7.3版の解説では、Security Over Connectivity は約 19,000 のルールを有効にし、負荷が増え、スループットが下がる場合がある
   kind: fact
   source: Intrusion Policy(secure.cisco.com、7.3 版)
   locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
@@ -3439,6 +3454,8 @@
   origin: Cisco
   answers:
   - Q2.1
+  - Q4.5
+  - Q6.5
   stance:
     H1: neutral
     H2: neutral
@@ -3662,7 +3679,7 @@
     H3: neutral
   verified: true
 - id: F523
-  statement: 侵入ポリシーを選ぶと、アクセス制御ルールの変数セットは既定で Default-Set になる
+  statement: 侵入ポリシーを選ぶと、変数セットは既定で Default-Set になり、初心者には変更せずに使うことを勧める
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -3670,7 +3687,8 @@
   superseded_by: null
   quote: By default, the system-defined Default-Set is selected whenever an Intrusion Policy is chosen. If you are a beginner, keep the variable set as Default-Set with no changes.
   source_file: sources/threat-protection-best-practices.txt
-  qualifiers: []
+  qualifiers:
+  - 初心者には
   origin: Cisco
   answers:
   - Q2.2
@@ -3839,6 +3857,43 @@
   origin: Cisco
   answers:
   - Q3.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F534
+  statement: Snort 3 では、侵入ポリシー上部の Recommendations 層の Not in use から推奨ルールを設定する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'Step 1: On the FMC, navigate to Policies > Intrusion. Click on the Snort 3 Version link for the policy you want to edit. Step 2: Click the Not in use button next to the Recommendations layer near the top of the policy.'
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F535
+  statement: 10.x 向けの手順では、View Effective Policy の Recommendations タブで Start、Generate、Accept の順に進む
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Inside the Intrusion policy > View Effective policy > go to the Recommendations tab and click on Start > Generate. Review the generated rules and click on Accept.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers:
+  - 10.x 向けの手順では
+  origin: Cisco
+  answers:
+  - Q2.3
   stance:
     H1: neutral
     H2: neutral
@@ -4536,6 +4591,8 @@
   origin: Cisco
   answers:
   - Q2.1
+  - Q3.3
+  - Q3.4
   - Q4.3
   stance:
     H1: neutral
@@ -4555,6 +4612,7 @@
   origin: Cisco
   answers:
   - Q4.3
+  - Q6.5
   stance:
     H1: neutral
     H2: neutral
@@ -5639,6 +5697,24 @@
   origin: Cisco
   answers:
   - Q6.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F917
+  statement: 不要になりうるルールは、削除より無効化がベストプラクティスとされる
+  kind: fact
+  source: Policy Analyzer and Optimizer(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/policy-analyzer-and-optimizer
+  as_of: 2026-08
+  superseded_by: null
+  quote: It is considered a best practice to have Policy Analyzer and Optimizer disable rules instead of deleting them. Disabled rules can easily be re-enabled if needed in the future, and have the same firewall performance benefits as deleted rules.
+  source_file: sources/policy-analyzer-and-optimizer.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q6.4
   stance:
     H1: neutral
     H2: neutral
@@ -7018,6 +7094,893 @@
   origin: Cisco
   answers:
   - Q6.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1141
+  statement: Inline Result には、パケットは宛先に届いた可能性があるが、その接続は今は遮断されていることを示す印もある
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: IPS may have transmitted or delivered the packet to the destination, but the connection that contained this packet is now blocked.
+  qualifiers:
+  - 可能性がある
+  origin: Cisco
+  answers:
+  - Q1.10
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1142
+  statement: Unified Events では、今の時間の範囲を押し、固定の Fixed Time Range か、動く Sliding Time Range を選んで変える
+  kind: fact
+  source: Unified Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-unified-events.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Step 2 Click the current time range. Step 3 Choose one of the following: If you want to see events for a fixed time range, click Fixed Time Range and choose the Start time and End time. To set the current time as the End time, click Now. If you want a sliding default time window (such as last one hour), select Sliding Time Range and specify the desired length.'
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.9
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1143
+  statement: パケットビューは、侵入イベントの表の画面で、見るパケットを選んで開く
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Procedure Step 1 On the table view of intrusion events, choose packets to view as described in Intrusion event table view constraints.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.9
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1144
+  statement: hit count(ルールに一致した接続の回数)は、アクセス制御とプレフィルタのルールで見られる
+  kind: fact
+  source: Access Control Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-policies.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Hit count indicates the number of times a policy rule or default action has been matched to a connection. The hit count is incremented only for the first packet of a connection that matches a rule. You can use this information to identify the efficacy of your rules. Hit count information is available only for access control and prefilter rules applied to Firewall Threat Defense devices.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q6.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1201
+  statement: 変数セットは Objects > Object Management > Variable Set で Add Variable Set を押し、名前を入れて作る
+  kind: fact
+  source: Object Management(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Procedure Step 1 Choose Objects > Object Management > Variable Set. Step 2 Click Add Variable Set. Step 3 Enter a Name.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1202
+  statement: 変数の値は、変数の Edit を押し、項目を Include か Exclude に入れるか、値を1つ入力して Add を押して変える
+  kind: fact
+  source: Object Management(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: If you want to move items from the list of available networks or ports to the list of included or excluded items, you can select one or more items and then drag and drop, or click Include or Exclude.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1203
+  statement: 変数セットは Save で保存し、アクセス制御ポリシーが使用中なら Yes を押して変更の保存を確認する
+  kind: fact
+  source: Object Management(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Step 4 Click Save to save the variable set. If the variable set is in use by an access control policy, click Yes to confirm that you want to save your changes.
+  qualifiers:
+  - 使用中なら
+  origin: Cisco
+  answers:
+  - Q2.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1204
+  statement: 検出のルールは Policies > Network Discovery で Add Rule を押し、Action を設定して作る
+  kind: fact
+  source: Network Discovery Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/discovery-policies.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Procedure Step 1 Choose Policies > Network Discovery. Step 2 Click Add Rule. Step 3 Set the Action for the rule as described in Actions and discovered assets.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1205
+  statement: 検出から除外したホストの接続は記録されるが、そのホストの検出イベントは作られない
+  kind: fact
+  source: Network Discovery Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/discovery-policies.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: If the source or destination host for a connection is excluded from discovery, the connection is recorded but discovery events are not created for excluded hosts.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1206
+  statement: syslog の送り先は Policies > Actions > Alerts の Create Alert から Create Syslog Alert を選んで登録する
+  kind: fact
+  source: External Alerting(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/report-alert-responses.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Procedure Step 1 Choose Policies > Actions > Alerts. Step 2 From the Create Alert drop-down menu, choose Create Syslog Alert. Step 3 Enter a Name that you want to use for the alert. In the Host field, enter the hostname or IP address of your syslog server.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1207
+  statement: アクセス制御ポリシーの syslog の設定は、パケットの流れの行の右端の More から Logging を選んで開く
+  kind: fact
+  source: Access Control Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-policies.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: To configure logging settings for an access control policy, select Logging from the More drop-down arrow at the end of the packet flow line.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1208
+  statement: 侵入イベントは Send syslog messages for intrusion events の設定で syslog として送れる
+  kind: fact
+  source: Access Control Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-policies.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Send syslog messages for intrusion events: Send intrusion events as syslog messages. The defaults set above are used unless you override them.'
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1209
+  statement: 機器の登録時の Transfer Packets は、侵入イベントの情報とパケットのデータを FMC に送る設定で、既定で有効である
+  kind: fact
+  source: Device Registration(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-device-registration.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Select the Transfer Packets check box to allow the device to transfer event metadata and packet data associated with intrusion events to the Firewall Management Center. This option is enabled by default.
+  qualifiers:
+  - 既定で有効
+  origin: Cisco
+  answers:
+  - Q3.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1210
+  statement: 登録後の Transfer Packets は、Devices > Device Management の機器の Edit から Device タブの General で設定する
+  kind: fact
+  source: Device Settings(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-device.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Devices > Device Management. Step 2 Next to the device you want to modify, click Edit (). Step 3 Click Device. Step 4 In the General section, click Edit (). Enter a Name for the managed device. Check Transfer Packets
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1211
+  statement: プレフィルタポリシーは New Policy を押し、名前と任意の説明を入れて作り、Save の後に編集画面が開く
+  kind: fact
+  source: Prefilter Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Create—Click New Policy to create a custom prefilter policy. You are prompted for a name and an optional description. The new policy is opened for edit after you click Save.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1212
+  statement: プレフィルタポリシーは、アクセス制御ポリシーの More の Advanced Settings で関連付ける設定欄の Edit を押して選ぶ
+  kind: fact
+  source: Access Control Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-policies.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Step 1 In the access control policy editor, select Advanced Settings from the More drop-down arrow at the end of the packet flow line. Step 2 Locate the policy settings area for prefilter, decryption, or identity policies. Step 3 Click Edit () in the corresponding policy settings area.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.2
+  - Q6.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1213
+  statement: プレフィルタのルールの Networks では、送信元は Add to Source、宛先は Add to Destination で指定し、空なら全てに一致する
+  kind: fact
+  source: Prefilter Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Networks—Select the network objects that define the source (Add to Source) or destination (Add to Destination) IP addresses, or both. The default (no objects selected) matches all source and destination IP addresses.
+  qualifiers:
+  - 空なら全てに一致
+  origin: Cisco
+  answers:
+  - Q4.2
+  - Q6.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1214
+  statement: Snort 3 の侵入ポリシーは Policies > Access Control の Intrusion で、対象の Snort 3 Version を押して編集する
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Choose Policies > Access Control heading > Intrusion . Ensure the Intrusion Policies tab is selected. Click Snort 3 Version next to the intrusion policy you want to configure.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.1
+  - Q4.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1215
+  statement: ルールグループのレベルは、左の欄でグループを選び、Security Level の横の Edit を押して上げ下げする
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Set the security level for a rule group—Navigate to the required rule group on the left pane and click it. Click Edit next to the Security Level of the rule group to increase or decrease the security level
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1216
+  statement: 外したグループや自作ルールのグループは、Add を押してチェックを入れ、Save で加える
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: 'To include a new rule group or multiple rule groups with the uploaded custom rules or a previously excluded rule group: Click Add () next to the rule group filter dropdown list. Choose all the rule groups you want to add by checking the check box next to it. Click Save .'
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.3
+  - Q4.5
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1217
+  statement: ルールグループを外すには、グループを選び、右の欄の Exclude を押して、確認の Exclude を押す
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: 'To exclude a rule group: Navigate the Rule Groups pane and choose the rule group that you want to exclude. Click the Exclude hyperlink on the right-pane. Click Exclude .'
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1218
+  statement: 独自のフィードは Objects > Object Management > Security Intelligence で種類を選び、追加ボタンから登録する
+  kind: fact
+  source: Object Management(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Procedure Step 1 Choose Objects > Object Management > Security Intelligence node, then choose a feed type you want to add. Step 2 Click the option appropriate to the feed type you chose: Add Network Lists and Feeds (for IP addresses)'
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1219
+  statement: フィードの登録では、Name を入れ、Type に Feed を選び、Feed URL と更新間隔を指定して Save を押す
+  kind: fact
+  source: Object Management(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Step 3 Enter a Name for the feed. Step 4 Choose Feed from the Type drop-down list. Step 5 Enter a Feed URL. Step 6 (Optional) Enter an MD5 URL. You must specify MD5 URL for automatic updates shorter than 30 minutes.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1220
+  statement: Security Intelligence の設定は、アクセス制御ポリシーの編集画面で Security Intelligence を押して開く
+  kind: fact
+  source: Security Intelligence(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Step 3 In the access control policy editor, click Security Intelligence. If the controls are dimmed, settings are inherited from an ancestor policy, or you do not have permission to modify the configuration.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1221
+  statement: IP アドレスの遮断は、Networks で項目を選び、Add to Block List を押す
+  kind: fact
+  source: Security Intelligence(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Step 4 Click Networks to add blocking criteria for IP addresses. Scroll down in the Networks list and select all of the threat categories listed below the Global lists. If applicable, select the security zones for which you want to block these threats. Click Add to Block List.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1222
+  statement: ファイルポリシーは Policies > Access Control の Malware & File で New File Policy を押して作る
+  kind: fact
+  source: File Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Step 1 Select Policies > Access Control heading > Malware & File . Step 2 Manage your file policies: Click Compare Policies to compare file policies. For more information, see Comparing policies. To create a file policy, click New File Policy'
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.5
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1223
+  statement: ファイルのルールは Add Rule を押し、Application Protocol、Direction of Transfer、File Types を選んで足す
+  kind: fact
+  source: File Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Step 3 In the file policy editor, click Add Rule. Step 4 Choose the Application Protocol and Direction of Transfer for matching the file traffic. For more information, see File rule components. Step 5 Select one or more File Types.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.5
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1224
+  statement: 適用の画面の Inspect Interruption 列は、その設定で機器の Snort が再起動するかを示す
+  kind: fact
+  source: Configuration Deployment(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: When you deploy configurations, the Inspect Interruption column in the deploy page indicates if a deployed configuration will restart the Snort process on the Firewall Threat Defense device.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q6.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1226
+  statement: Inspect Archives を有効か無効に変える適用は、ファイルポリシーがある場合、Snort を再起動する
+  kind: fact
+  source: Configuration Deployment(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Take either of these actions: Enable or disable Inspect Archives when the deployed access control policy includes at least one file policy.'
+  qualifiers:
+  - ファイルポリシーがある場合
+  origin: Cisco
+  answers:
+  - Q6.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1227
+  statement: インラインセットは、機器の設定画面で Inline Sets を押し、Add Inline Set を押して追加する
+  kind: fact
+  source: Inline Sets and Passive Interfaces(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Step 4 Do these inline set configurations: Click Inline Sets. Click Add Inline Set. Figure 2. Add Inline Set'
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q6.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1228
+  statement: Snort Fail Open は、tap モードを除くインラインセットで設定できる
+  kind: fact
+  source: Inline Sets and Passive Interfaces(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: You can configure the Snort Fail Open option for inline sets other than those in tap mode. This option either drops traffic or allows traffic to pass without inspection when the Snort process is busy or down.
+  qualifiers:
+  - tap モードを除く
+  origin: Cisco
+  answers:
+  - Q6.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1229
+  statement: 新しく FMC のバックアップを作るには Firepower Management Backup を押し、プロファイルの名前を入れる
+  kind: fact
+  source: Backup/Restore(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/tools-backup.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Click Firepower Management Backup to start fresh and create a new backup profile. Enter a Name for the backup profile.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q6.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1230
+  statement: バックアップの画面は System > Tools > Backup/Restore で開き、保存済みのバックアップと空き容量が見られる
+  kind: fact
+  source: Backup/Restore(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/tools-backup.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Procedure Step 1 Select System () > Tools > Backup/Restore. The Backup Management page lists all locally and remotely stored backups. It also lists how much disk space you have available to store backups.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q6.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1231
+  statement: Start Backup を押すとすぐにバックアップが始まり、Save か Save As New ではプロファイルだけを保存できる
+  kind: fact
+  source: Backup/Restore(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/tools-backup.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Step 7 Click Start Backup to start the on-demand backup. If you are not using an existing backup profile, the system automatically creates one and uses it. If you decide not to run the backup now, you can click Save or Save As New to save the profile.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q6.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1232
+  statement: 大きなフローの設定は、アクセス制御ポリシーの More の Advanced Settings で Elephant Flow Settings の Edit を押して開く
+  kind: fact
+  source: Elephant Flow Detection(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-elephant-flow.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: In the access control policy editor, click Advanced Settings from the More drop-down arrow at the end of the packet flow line. Then, click Edit () next to Elephant Flow Settings.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.5
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1234
+  statement: 大きなフローの対処の既定の条件は、CPU 使用率 40%、固定の時間枠30秒、パケット破棄 5% である
+  kind: fact
+  source: Elephant Flow Detection(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-elephant-flow.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: For example, consider that configurations are set to the default, that is, CPU utilization of 40%, fixed time window of 30 seconds, and packet drop of 5%.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.5
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1236
+  statement: Balanced を基本ポリシーにしてポリシーを作ると、全てのルールグループのセキュリティレベルは 2 になる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: For example, if you selected the Balanced Security and Connectivity policy as your base, all your rule groups would be set to Security Level 2.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.7
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1237
+  statement: ルールグループのセキュリティレベルを下げると、そのグループで有効になるルールが減る
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: you could reduce the security level for that rule group. This means fewer Internet Explorer specific rules will be enabled.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.7
+  - Q4.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1239
+  statement: Cisco は、共有オブジェクトルールは変更せず、有効と無効の切り替えだけにすることを推奨する
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: We recommend that you do not modify shared object rules and you only enable or disable these rules for your threat defense device.
+  qualifiers:
+  - 推奨する
+  origin: Cisco
+  answers:
+  - Q1.7
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1240
+  statement: 使用中のルールを編集して適用しても、確立済みの接続には適用せず、以後の接続の照合に使う
+  kind: fact
+  source: Access Control Rules(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: If you edit an access control rule that is actively in use, the changes do not apply to established connections at deploy-time. The updated rule is used to match against future connections.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q6.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1241
+  statement: ただし侵入ポリシーなどで検査中の接続には、変更した一致の条件や動作が適用される
+  kind: fact
+  source: Access Control Rules(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: However, if the system is actively inspecting a connection (for example, with an intrusion policy), it will apply changed matching or action criteria to existing connections.
+  qualifiers:
+  - 検査中の接続
+  origin: Cisco
+  answers:
+  - Q6.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1242
+  statement: Threat Defense では、CLI の clear conn で確立済みの接続を終了させると、変更を全ての接続に効かせられる
+  kind: fact
+  source: Access Control Rules(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: For Firewall Threat Defense, you can ensure that your changes apply to all current connections by using the Firewall Threat Defense clear conn CLI command to end established connections.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q6.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1243
+  statement: 7.3版で画面のライセンス名が変わり、Threat は IPS に、Malware は Malware Defense になった
+  kind: fact
+  source: Licenses(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/system-licenses.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'We changed the license names in the Firewall Management Center GUI: Base is now Essentials Threat is now IPS Malware is now Malware Defense'
+  qualifiers:
+  - 7.3版
+  origin: Cisco
+  answers:
+  - Q1.2
+  - Q5.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1244
+  statement: 抑制してもルールは全てのパケットに反応し、表示されるイベントだけが絞られる
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: The rule triggers for all packets, but you only see events for legitimate attacks.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1245
+  statement: イベントの種類ごとの保存の上限に達すると、FMC は最も古いイベントから削除する
+  kind: fact
+  source: Logging Best Practices(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/logging-best-practices
+  as_of: 2026-08
+  superseded_by: null
+  quote: When the configured database limit is reached for an event type (e.g. intrusion events), the FMC will prune the oldest event in the set to avoid exceeding the database limit.
+  source_file: sources/logging-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.8
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1246
+  statement: しきい値は、ルールの Alert Configuration の Edit を押し、Threshold タブの Type で種類を選ぶ
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: 'From an intrusion rule''s Alert Configuration column, click the None link. Click Edit (). In the Alert Configuration window, click the Threshold tab. From the Type drop-down list, choose the type of threshold you want to set:'
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1247
+  statement: しきい値の画面では、Count に件数、Seconds に追跡する秒数を入れて Save を押す
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Enter the number of event instances you want to use as your threshold in the Count field. Enter a number that specifies the time period, in seconds, for which event instances are tracked in the Seconds field. Click Save.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1248
+  statement: Track By では、イベントを送信元と宛先のどちらの IP アドレスごとに数えるかを Source か Destination で選ぶ
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Choose Source or Destination in the Track By field to indicate whether you want the event instances tracked by source or destination IP address.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1250
+  statement: EVE の遮断のしきい値は、Advanced Mode を有効にすると、脅威の信頼度の値を指定できる
+  kind: fact
+  source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: For further granular control, enable the Advanced Mode toggle button. Now, you can assign a specific EVE Threat Confidence Level for blocking traffic.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1253
+  statement: Snort 3 の侵入ポリシーの編集は、変更がすぐに保存され、保存の操作は要らない
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: While editing a Snort 3 policy, all the changes are saved immediately. No additional action is required to save the changes.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.3
+  - Q4.5
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1254
+  statement: 大きなフローの設定は、既定では検出が有効だが、対処の動作は設定されていない
+  kind: fact
+  source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/elephant-flow-throttling
+  as_of: 2026-08
+  superseded_by: null
+  quote: While the default setting enables detection, no default action is configured.
+  source_file: sources/elephant-flow-throttling.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.5
   stance:
     H1: neutral
     H2: neutral

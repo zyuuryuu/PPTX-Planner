@@ -1,0 +1,529 @@
+- id: ch6-s1
+  status: done
+  title: 先に調べるイベント
+  point: 事業に欠かせない資産への影響や、繰り返す攻撃を示すイベントから調べる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 事業に欠かせない資産への影響
+      text: 事業に欠かせない資産が、影響を受けていることを示すイベント
+    - label: 繰り返す攻撃
+      text: 攻撃の試みが何度も続いていることを示すイベント
+    - label: 指令の通信の兆候
+      text: 攻撃者が端末に指令を送る通信（command and control）を疑わせるイベント
+    - label: 悪性ファイル転送
+      text: 悪性のファイルが送受信されたことを示すイベント
+  sources:
+  - F601
+- id: ch6-s2
+  status: done
+  title: 設定を変える前の確認
+  point: ポリシーを変える前に、Unified Events の詳細で、ルールに一致した理由を確かめる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / イベントの表示
+      text: Analysis > Unified Events を開く
+    - label: 手順 / 詳細の表示
+      text: 調べるイベントの行の左端にある記号から、詳細を開く
+    - label: 手順 / 一致した理由の確認
+      text: 一致した Snort のルールや、検知のもとになった URL を見る
+    - label: 手順 / ポリシーの変更
+      text: 変更が要る場合も、一致した理由を確かめた後に行う
+    - label: Unified Events の意味
+      text: 種類の違うイベントを、一つの表で見る画面
+    - label: Snort の意味
+      text: 通信の中身をルールと照らす、侵入の検知エンジン
+  sources:
+  - F078
+  - F607
+  - F611
+- id: ch6-s3
+  status: done
+  title: イベントの件数とルールの扱い
+  point: 件数が多いという理由だけで、ルールを無効にしない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 対象のルール
+      text: 侵入イベントを多く出している、侵入のルール
+    - label: 先に行う確認
+      text: 侵入のルールが反応する理由を確かめる
+    - label: 続けて行う確認
+      text: ポリシーの範囲や変数など、ほかの設定の直しが要るかを見る（{ch6-s4}）
+  sources:
+  - F020
+- id: ch6-s4
+  status: done
+  title: 先に見直す設定
+  point: ルールを止める前に、変数やアプリケーションの検出など、ほかの設定の直しが要るかを見る
+  qualifiers: []
+  not_copied:
+  - qualifier: 件数が多いという理由だけ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 件数の多い侵入イベント
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 見直しの前提
+      text: 件数が多いという理由だけで、侵入のルールを無効にしない
+    - label: ポリシーの範囲 / 確かめること
+      text: 対象の通信に、合う侵入ポリシーが付いているか（{ch7-s9}）
+    - label: 変数 / 確かめること
+      text: 変数の値に、直しが要るか（{ch5-s7}）。変数の誤りは、件数の多い侵入イベントの原因の一つである。
+    - label: アプリケーションの検出 / 確かめること
+      text: アプリケーションの検出が、ネットワーク検出のルールに含まれているか（{ch5-s11}）
+    - label: しきい値 / 確かめること
+      text: しきい値に、直しが要るか（{ch7-s23}）
+    - label: 変数の意味
+      text: 侵入のルールが、対象のネットワークやポートを指すために使う値
+    - label: しきい値の意味
+      text: 侵入イベントの件数を減らす設定
+  sources:
+  - F020
+  - F019
+- id: ch6-s5
+  status: done
+  title: 影響レベルの元になる情報
+  point: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 影響レベルの元になる情報
+      text: 侵入のデータ
+    - label: 影響レベルの元になる情報
+      text: ネットワーク検出のデータ
+    - label: 影響レベルの元になる情報
+      text: 脆弱性の情報
+    - label: 影響レベルの意味
+      text: 元になる情報の関連を、侵入イベントごとに示す段階。画面の名前は Impact である。
+    - label: ネットワーク検出の意味
+      text: 通信を監視して、ホストの情報を集める機能
+  sources:
+  - F014
+- id: ch6-s6
+  status: done
+  title: 影響がありうる条件
+  point: 脆弱性が対応付くと Vulnerable、サーバが動くと Potentially Vulnerable になりうる
+  qualifiers: []
+  not_copied:
+  - qualifier: 条件の1つ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 場合にも
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 可能性がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Vulnerable（赤） / 条件の一つ
+      text: ネットワークマップにある送信元か宛先のホストに、脆弱性が対応付いている
+    - label: Vulnerable（赤） / 別の条件
+      text: 送信元か宛先のホストが、ウイルスなどの悪意あるソフトで侵害された可能性がある
+    - label: Potentially Vulnerable（橙） / 条件の一つ
+      text: ネットワークマップにある送信元か宛先のホストで、対象のポートのサーバが動いている
+    - label: Potentially Vulnerable（橙） / 別の条件
+      text: ポートを使わない通信で、ネットワークマップにあるホストがそのプロトコルを使っている
+    - label: 条件の読み方
+      text: どちらの影響レベルも、示した条件の一つに当たれば付く
+    - label: 影響レベルの意味
+      text: 侵入のデータと、ホストの情報や脆弱性との関連を示す段階
+    - label: ネットワークマップの意味
+      text: 見つけたホストの情報の一覧
+  sources:
+  - F015
+  - F418
+  - F1101
+  - F1102
+  - F1020
+- id: ch6-s7
+  status: done
+  title: 影響を確かめられない場合
+  point: ホストの情報がないために付く段階もあり、影響レベルだけで安全とは判断できない
+  qualifiers: []
+  not_copied:
+  - qualifier: 監視の対象のネットワークにある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Currently Not Vulnerable（黄） / 条件
+      text: TCP や UDP では、ネットワークマップにあるホストのポートが開いていない
+    - label: Currently Not Vulnerable（黄） / 条件
+      text: ICMP などでは、ネットワークマップにあるホストがそのプロトコルを使っていない
+    - label: Currently Not Vulnerable（黄） / ホストの情報
+      text: ある
+    - label: Unknown Target（青） / 条件
+      text: 監視の対象のネットワークにある送信元か宛先のホストが、ネットワークマップにない
+    - label: Unknown Target（青） / ホストの情報
+      text: ない
+    - label: Unknown（灰） / 条件
+      text: 送信元も宛先も、ネットワーク検出の監視対象外である
+    - label: Unknown（灰） / ホストの情報
+      text: 監視対象外
+    - label: ネットワークマップの意味
+      text: 見つけたホストの情報の一覧
+  sources:
+  - F077
+  - F016
+  - F419
+  - F1048
+  - F1049
+- id: ch6-s8
+  status: done
+  title: ホストの情報の不備への対処
+  point: ネットワーク検出で得たホストの情報が不正確なときは、機器の置き場所の見直しを検討する
+  qualifiers: []
+  not_copied:
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 受動的な検出でホストの情報が不正確なとき
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / ホストの情報の表示
+      text: 監視対象ネットワークのホストの IP アドレスを含むイベント画面から、ホストプロファイルを開く
+    - label: 手順 / 不備の確認
+      text: OS やサービスの情報が、実際のホストと合うかを見る
+    - label: 手順 / 置き場所の見直し
+      text: 受動的な検出でホストの情報が不正確なときは、機器の置き場所の見直しを検討する
+    - label: NetFlow から加えたホスト
+      text: OS の情報がないため、影響レベルを Vulnerable にできない
+    - label: ホストプロファイルの意味
+      text: 一台のホストの OS やサーバなどの情報を示す画面
+    - label: 受動的な検出の意味
+      text: 流れる通信を監視して、ホストの情報を集める方式
+    - label: NetFlow の意味
+      text: ルータなどの機器が出す、通信の記録
+  sources:
+  - F021
+  - F022
+  - F415
+  - F610
+- id: ch6-s9
+  status: done
+  title: ホストの情報の期限
+  point: 一定の期間見えないホストは登録から消え、上限を超えたホストは既定では登録されない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 期限切れ / 原因
+      text: ホストが、既定では7日間見えない。この期間は変更できる。
+    - label: 期限切れ / 結果
+      text: そのホストは、データベースから期限切れになる
+    - label: 上限の超過 / 原因
+      text: ホストの数が、FMC の上限を超える
+    - label: 上限の超過 / 結果
+      text: FMC は、既定では新しいホストの登録を止める
+    - label: 上限の例
+      text: 機種で異なり、FMC 1700 は 50,000、FMC 4700 は 600,000 である
+    - label: FMC の意味
+      text: Management Center の略称。複数の機器の設定とイベントをまとめて扱う管理の製品である。
+  sources:
+  - F532
+  - F530
+  - F531
+- id: ch6-s10
+  status: done
+  title: パケットビューで見る情報
+  point: パケットビューはルールに関わるパケットを示すが、Transfer Packets を無効にした機器では中身が出ない
+  qualifiers: []
+  not_copied:
+  - qualifier: Transfer Packets(機器がパケットを管理側に送る設定)を無効にした機器
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 有効な機器
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Transfer Packets の意味
+      text: 機器がパケットを管理側に送る設定。通信を中継する設定ではない。
+    - label: パケットビューの意味
+      text: 侵入イベントを起こした侵入のルールに関わる、パケットの情報を示す画面
+    - label: 有効な機器 / 管理側へ送るもの
+      text: イベントの情報と、パケットのデータを送る
+    - label: 有効な機器 / パケットビュー
+      text: 侵入のルールに関わるパケットの情報を確認できる
+    - label: 無効にした機器 / パケットビュー
+      text: その機器のイベントでは、パケットの情報が入らない
+    - label: Transfer Packets の確かめ方
+      text: Devices > Device Management で、機器の Edit を押す。Device タブの General にあり、既定は有効である。
+  sources:
+  - F017
+  - F018
+  - F1021
+  - F1209
+  - F1210
+- id: ch6-s11
+  status: done
+  title: 表示されるパケットの注意点
+  point: Snort 3 のパケットの表示は、正規化した一部の項目を含み、届いたままの完全なデータではない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 完全なパケットデータ / 内容
+      text: 届いたままの内容
+    - label: 完全なパケットデータ / 完全なデータか
+      text: 完全
+    - label: Snort 3 で表示や保存をするパケット / 内容
+      text: 正規化した一部の項目を含む内容
+    - label: Snort 3 で表示や保存をするパケット / 完全なデータか
+      text: 完全ではない
+    - label: 正規化の意味
+      text: 通信を検査の前に整えること
+    - label: Snort 3 の意味
+      text: 通信の中身をルールと照らす検知エンジン Snort の、バージョン3
+  sources:
+  - F605
+- id: ch6-s12
+  status: done
+  title: ルールの情報の確認
+  point: 侵入ポリシーの画面で、ルールの番号や CVE 番号、既定の動作を確かめられる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 侵入ポリシーの意味
+      text: 侵入のルールと、一致したときの動作をまとめた設定
+    - label: 見る画面
+      text: 侵入ポリシーの View Effective Policy を開き、侵入のルールを絞り込む（{ch7-s13}）
+    - label: 侵入のルールごとに分かる情報
+      text: GID と SID。侵入のルールを見分ける番号の組である。
+    - label: 侵入のルールごとに分かる情報
+      text: CVE 番号。公開された脆弱性に付く番号である。
+    - label: 侵入のルールごとに分かる情報
+      text: 既定の動作。侵入のルールに、初めから決まっている動作である。
+    - label: 侵入のルールごとに分かる情報
+      text: 割り当てられたグループ。侵入のルールの論理的なまとまりである。
+  sources:
+  - F608
+  - F732
+- id: ch6-s13
+  status: done
+  title: 前後の接続の確認
+  point: 接続イベントを Unified Events で開き、その通信を通したか遮断したかを確かめる
+  qualifiers: []
+  not_copied:
+  - qualifier: 既定の動作で処理した接続は除かれる
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 画面の表示
+      text: Analysis > Unified Events を開く
+    - label: 手順 / 接続イベントの検索
+      text: 調べている通信の接続イベントを探す
+    - label: 手順 / 動作の確認
+      text: 許可か遮断かの動作が、想定どおりかを見る
+    - label: 接続イベントの意味
+      text: 機器を通る接続の記録
+    - label: 自動で残る記録
+      text: 侵入イベントに関わる接続は、自動で記録される
+    - label: 自動の記録の例外
+      text: アクセス制御ポリシーの既定の動作で処理した接続は、自動の記録から除かれる
+    - label: 既定の動作の意味
+      text: どのアクセス制御のルールにも一致しない通信に適用する動作
+  sources:
+  - F611
+  - F425
+- id: ch6-s14
+  status: done
+  title: ホストの役割との照合
+  point: ホストの OS やサービス、脆弱性の情報と照らして、反応した攻撃が当てはまるかを判断する
+  qualifiers: []
+  not_copied:
+  - qualifier: 監視対象ネットワークのホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: ホストプロファイルの意味
+      text: 一台のホストの OS やサーバなどの情報を示す画面
+    - label: ホストプロファイルの開き方
+      text: 監視対象ネットワークのホストの IP アドレスを含む、イベント画面から開く
+    - label: 侵入イベントと照らす情報
+      text: OS
+    - label: 侵入イベントと照らす情報
+      text: アプリとサービス
+    - label: 侵入イベントと照らす情報
+      text: ユーザー
+    - label: 侵入イベントと照らす情報
+      text: 脆弱性
+    - label: 判断の問い
+      text: 侵入イベントが示す攻撃は、このホストに当てはまるか
+    - label: 当てはまらない場合の進め方
+      text: 誤検知の候補とし、パケット（{ch6-s10}）とルールの情報（{ch6-s12}）も確かめる
+  sources:
+  - F610
+  - F415
+- id: ch6-s15
+  status: done
+  title: 件数の多いイベントの原因
+  point: 件数の多い侵入イベントには、攻撃のほか、想定どおりの動作や変数の誤りという原因もある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 原因の候補 / 攻撃
+      text: ホストの役割と脆弱性に照らす（{ch6-s14}）
+    - label: 原因の候補 / 脆弱なサービス
+      text: ホストプロファイルのサービスと脆弱性を見る（{ch6-s14}）
+    - label: 原因の候補 / 想定どおりのアプリケーションの動作
+      text: パケットとルールの情報を照らす（{ch6-s10}、{ch6-s12}）
+    - label: 原因の候補 / スキャナ
+      text: 送信元が社内のスキャナかを見る（{ch6-s16}）
+    - label: 原因の候補 / プロトコルの検出の問題
+      text: アプリケーションの検出の設定を見る（{ch6-s4}）
+    - label: 原因の候補 / 変数の誤り
+      text: HOME_NET などの変数の値を見る（{ch5-s7}）
+    - label: 候補の使い方
+      text: 件数の多い侵入イベントごとに、どの候補が原因かを判断する
+    - label: 変数の意味
+      text: 侵入のルールが、対象のネットワークやポートを指すために使う値
+  sources:
+  - F019
+- id: ch6-s16
+  status: done
+  title: スキャナによるイベント
+  point: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 原因
+      text: スキャナの通信が、機器を通る
+    - label: 途中の処理
+      text: 侵入ポリシーで、スキャナの通信を検査する
+    - label: 結果
+      text: 害のない通信を脅威とする誤検知が、多く出る場合がある
+    - label: スキャナの通信の扱い
+      text: Fastpath を設定できる通信の例に挙がる
+    - label: Fastpath の意味
+      text: 以後の全ての検査を通さずに、接続を通すプレフィルタの動作
+    - label: プレフィルタの意味
+      text: 外側のヘッダだけを見て、接続を早い段階で振り分ける機能
+  sources:
+  - F025
+- id: ch6-s17
+  status: done
+  title: 組み込みのルールによるイベント
+  point: プロトコルの異常を見つける Snort の組み込みのルールは、GID が 100 より大きい
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 組み込みのルールの番号
+      text: 組み込み（builtin）のルールの GID は、100 より大きい
+    - label: 検知の対象
+      text: プロトコルの決まりから外れた、異常な通信の振る舞い
+    - label: 検知から記録までの流れ
+      text: Snort の組み込みの inspector のルールがイベントを生成し、WEIRD が記録する
+    - label: GID の意味
+      text: 侵入のルールを見分ける番号の一つ
+    - label: inspector の意味
+      text: 通信を調べる、Snort の部品
+    - label: WEIRD の意味
+      text: 異常な通信の振る舞いの記録
+    - label: Snort の意味
+      text: 通信の中身をルールと照らす、侵入の検知エンジン
+    - label: 100 より大きい例外
+      text: 標準テキストルールでも、下の階層のドメインでは GID が 1000〜2000 になる（{ch3-s8}）。SnortML のルールは GID が 411 である。
+  sources:
+  - F315
+  - F612
+  - F618
+  - F314
+- id: ch6-s18
+  status: done
+  title: SnortML によるイベント
+  point: GID 411 のイベントは、機械学習で攻撃を見つける SnortML のルールによる検知である
+  qualifiers: []
+  not_copied:
+  - qualifier: 10.1版では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 見分ける目印 / GID
+      text: '411'
+    - label: 見分ける目印 / メッセージの先頭
+      text: (snort_ml)
+    - label: 既定の状態 / 2026年8月の解説
+      text: 基本ポリシーが Maximum Detection の場合だけ、既定で有効である
+    - label: 既定の状態 / 10.1 版以降
+      text: Security Over Connectivity の場合も、既定で有効である
+    - label: 自分の版での確かめ方
+      text: 侵入ポリシーの View Effective Policy で GID 411 を絞り込み、状態を見る（{ch7-s13}）
+    - label: GID の意味
+      text: 侵入のルールを見分ける番号の一つ
+    - label: 基本ポリシーの意味
+      text: 侵入ポリシーの土台として選ぶ、Cisco が付属で出すポリシー
+  verbatim:
+  - path: body.data[1].text
+    kind: example
+  sources:
+  - F618
+  - F619
+  - F620
+  - F732
+- id: ch6-s19
+  status: done
+  title: 性能の問題との見分け
+  point: 大きなフローは CPU を多く使い、遅延の増加やパケットの落ちを招く場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 原因
+      text: 大きなフロー（画面の名前は Elephant flow）が、機器を通る
+    - label: 途中の状態
+      text: 大きなフローが、機器の CPU を大きく消費する
+    - label: 結果
+      text: 遅延の増加や、パケットの落ちを招く場合がある
+    - label: 確認の場所
+      text: 機器の状態は、Troubleshooting > Health > Monitor で監視できる
+    - label: 大きなフローの意味
+      text: データの量が特に大きい、一続きの通信
+    - label: 誤検知との違い
+      text: 誤検知は侵入イベントに残るが、大きなフローの影響は性能に出る。対処は {ch2-s14} で示す。
+  sources:
+  - F615
+  - F616

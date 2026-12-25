@@ -1,0 +1,277 @@
+- id: ch1-s1
+  status: done
+  title: 新旧の名前
+  point: Firepower の名の管理の製品と検査の製品は、今は Secure Firewall の名で呼ばれる
+  qualifiers: []
+  not_copied:
+  - qualifier: secure.cisco.com の現版では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 管理の製品 / 旧名
+      text: Firepower Management Center
+    - label: 管理の製品 / 今の名前
+      text: Secure Firewall Management Center
+    - label: 管理の製品 / 役割
+      text: 複数の機器の設定とイベント（検知などの記録）の管理
+    - label: 管理の製品 / 略称
+      text: FMC
+    - label: 検査の製品 / 旧名
+      text: Firepower Threat Defense
+    - label: 検査の製品 / 今の名前
+      text: Secure Firewall Threat Defense
+    - label: 検査の製品 / 役割
+      text: ファイアウォールのソフトウェアとしての通信の検査
+    - label: 検査の製品 / 略称
+      text: FTD
+    - label: 今も Firepower と呼ぶ範囲
+      text: ハードウェアの 1000、2000、4100、9300 だけ（secure.cisco.com の製品の説明による）
+  sources:
+  - F102
+  - F103
+  - F104
+- id: ch1-s2
+  status: done
+  title: 名前に含まれる製品群
+  point: Secure Firewall は、ASA と Firepower の両方の製品群を含むブランドの名前である
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Secure Firewall
+      text: 一つの製品の名前ではなく、二つの製品群をまとめて呼ぶ名前である
+    - label: Secure Firewall に含まれる製品群
+      text: ASA（Adaptive Security Appliance）の製品群
+    - label: Secure Firewall に含まれる製品群
+      text: Firepower の製品群
+    - label: この資料の対象
+      text: 旧名に Firepower が付く、Management Center と Threat Defense を扱う（{ch1-s1}）
+  sources:
+  - F101
+- id: ch1-s3
+  status: done
+  title: 設定する側と通信を調べる側
+  point: Management Center で検査の決まり（ポリシー）を作り、Threat Defense の機器に届けて使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 一度に1つ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 役割 / Management Center（FMC）
+      text: Web で操作し、複数の機器を管理する
+    - label: 役割 / Threat Defense（FTD）の機器
+      text: 通信を検査する
+    - label: ポリシー / Management Center（FMC）
+      text: 検査の決まりをまとめた設定として作り、Deploy から機器に適用する
+    - label: ポリシー / Threat Defense（FTD）の機器
+      text: 受け取って使う。アクセス制御ポリシーを適用できるのは、一度に一つである。
+    - label: 相手に送るもの / Management Center（FMC）
+      text: 通信をどう分析するかの指示を送る。中身は、ポリシーに書いた検査の決まりである。
+    - label: 相手に送るもの / Threat Defense（FTD）の機器
+      text: 生成したイベント（検知などの記録）を、同じ経路で送り返す
+    - label: アクセス制御ポリシーの意味
+      text: 通信を許可するか遮断するかと、続けて行う検査を決める設定である
+    - label: 適用（Deploy）の意味
+      text: Management Center で作った設定を、機器に反映する操作である
+  sources:
+  - F1030
+  - F1032
+  - F109
+  - F111
+- id: ch1-s4
+  status: done
+  title: Snort の役割
+  point: Snort は、侵入ポリシーを指定した通信の中身を深く検査する検知エンジンで、主に Allow のルールで指定する
+  qualifiers: []
+  not_copied:
+  - qualifier: 主な方法
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Snort
+      text: オープンソースで公開されている、Cisco 製の IPS（侵入防御システム）である
+    - label: Snort が働く場所
+      text: Threat Defense の機器の中で動く
+    - label: Snort が検査する通信
+      text: 主に、侵入ポリシーを指定した、アクセス制御の Allow（許可）のルールに一致した通信である
+    - label: 侵入ポリシー
+      text: 侵入のルールと、一致したときの動作をまとめた設定である
+    - label: 侵入ポリシーの指定
+      text: アクセス制御の Allow のルールの Inspection（検査）タブで指定するのが、主な方法である
+    - label: Snort 3 の検査の単位
+      text: フロー（通信の流れ）を単位に検査する
+  sources:
+  - F119
+  - F221
+  - F1137
+  - F113
+- id: ch1-s5
+  status: done
+  title: Snort の版による違い
+  point: Snort 3 は、パケット単位ではなく、通信の流れを単位に検査する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Snort の意味
+      text: 通信の中身を侵入のルールと照らす、侵入の検知エンジンである
+    - label: 検査の単位 / Snort 2
+      text: パケット単位で、一つずつ検査する
+    - label: 検査の単位 / Snort 3
+      text: フロー（通信の流れ）単位で検査する
+    - label: 複数のパケットにまたがる通信 / Snort 2
+      text: 複数のパケットに分けた攻撃への対応に限界があった
+    - label: 複数のパケットにまたがる通信 / Snort 3
+      text: 通信の流れをまとめて扱うため、正規化（形をそろえること）がしやすい
+  sources:
+  - F118
+  - F119
+- id: ch1-s6
+  status: done
+  title: Talos の役割
+  point: Talos は、侵入のルールと、URL などの評価の情報を届ける、Cisco の調査組織である
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Talos の専門
+      text: 脅威インテリジェンス（脅威についての情報）の調査
+    - label: Talos が届ける侵入のルール / 内容
+      text: 通信を照らす条件と、一致したときの動作の組
+    - label: Talos が届ける侵入のルール / 公開の時期
+      text: 通常は週2回で、重大な更新は臨時にも公開
+    - label: Talos が届ける評価の情報 / Security Intelligence のフィード
+      text: 通信を素早くふるい分けるための、IP アドレスやドメイン名の集まり
+    - label: Talos が届ける評価の情報 / URL の分類と評価
+      text: Web サイトの種類と、危険の度合い
+    - label: 評価の情報を受け取る側
+      text: Threat Defense の機器
+    - label: Security Intelligence の意味
+      text: 評価の悪い IP アドレス、URL、ドメインの通信を、早い段階で遮断するか監視する機能
+  sources:
+  - F106
+  - F107
+  - F122
+  - F1136
+- id: ch1-s7
+  status: done
+  title: ポリシーの組み立て
+  point: 侵入、ファイル、ネットワーク分析の各ポリシーは、アクセス制御ポリシーから指定して使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 主な方法
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: ポリシーの意味
+      text: 検査の決まりをまとめた設定である
+    - label: アクセス制御ポリシーの役割
+      text: 通信を許可するか遮断するかと、続けて行う検査を決める
+    - label: 侵入ポリシー / 役割
+      text: 侵入の検査の決まりをまとめる
+    - label: 侵入ポリシー / 指定する場所
+      text: 主な方法では、アクセス制御の Allow（許可）のルールの Inspection（検査）タブで指定する
+    - label: ファイルポリシー / 役割
+      text: マルウェアとファイルの制御を決める
+    - label: ファイルポリシー / 指定する場所
+      text: 動作が Allow などのアクセス制御のルールに付ける（{ch2-s6}）
+    - label: ネットワーク分析ポリシー / 役割
+      text: 通信を検査の前に整える
+    - label: ネットワーク分析ポリシー / 指定する場所
+      text: 既定のものを、アクセス制御ポリシーの詳細設定で指定する。初期値は Balanced である。
+  sources:
+  - F221
+  - F222
+  - F227
+  - F116
+- id: ch1-s8
+  status: done
+  title: 機器への割り当て
+  point: 一つのアクセス制御ポリシーを複数の機器に使えるが、機器ごとに適用できるのは一度に一つである
+  qualifiers: []
+  not_copied:
+  - qualifier: 一度に1つ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: アクセス制御ポリシーの意味
+      text: 通信を許可するか遮断するかと、続けて行う検査を決める設定である
+    - label: アクセス制御ポリシーを作る場所
+      text: Policies > Access Control の New Policy（新しいポリシー）で作る
+    - label: ポリシーから見た割り当て
+      text: 同じポリシーを、何台もの Threat Defense の機器に割り当てられる
+    - label: 機器から見た割り当て
+      text: どの機器でも、一度に適用できるアクセス制御ポリシーは一つである
+  sources:
+  - F109
+  - F110
+- id: ch1-s9
+  status: done
+  title: 設定の適用
+  point: 作ったポリシーは、Deploy から対象の機器を選んで適用する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 適用の意味
+      text: Management Center で作った設定を、機器に送って反映する操作である
+    - label: 手順 / ポリシーの作成
+      text: Policies > Access Control の New Policy（新しいポリシー）で作る
+    - label: 手順 / 適用の開始
+      text: ポリシーを作っただけでは、機器に反映されない。Deploy（適用）から対象の機器を選んで始める。
+    - label: 手順 / 機器への適用
+      text: 侵入ポリシーとネットワーク分析ポリシーは、機器で動く Snort の版に対応するものが適用される
+    - label: 用語 / Snort
+      text: 通信の中身を侵入のルールと照らす、侵入の検知エンジンである
+    - label: 用語 / ネットワーク分析ポリシー
+      text: 通信を検査の前に整える設定である
+  sources:
+  - F110
+  - F111
+  - F113
+- id: ch1-s10
+  status: done
+  title: ライセンスと使える機能
+  point: 侵入、マルウェア、URL の分類と評価には、それぞれに対応する有効なライセンスが要る
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: アプリケーションの検出（暗号化されていない通信） / 必要なライセンス
+      text: Essentials
+    - label: 侵入ポリシー / 必要なライセンス
+      text: IPS（旧名は Threat）
+    - label: マルウェアとファイルの制御 / 必要なライセンス
+      text: Malware Defense（旧名は Malware）
+    - label: URL の分類と評価 / 必要なライセンス
+      text: URL
+    - label: 手動の URL の指定 / 必要なライセンス
+      text: URL ライセンスは不要
+    - label: ライセンスの名前の変更
+      text: 7.3 版で変わった。Threat は IPS に、Malware は Malware Defense になった。
+  sources:
+  - F114
+  - F116
+  - F117
+  - F1243

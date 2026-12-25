@@ -35,7 +35,7 @@ exec(open(R+'work/gen/srcnames.py').read())
 old=L(O+'01-sources.yaml');new=[]
 fix={r['id']:r for k in '123' for r in L(f'trial/ngfw-full/work/gen/res{k}.yaml')} if __import__('os').path.exists('trial/ngfw-full/work/gen/res1.yaml') else {}
 exec(open(R+'work/gen/factfix.py').read())
-for k in 'ABCDEGH':
+for k in 'ABCDEGHJ':
     for f in L(R+f'collect/{k}.yaml'):
         s,ql=f['s'],f.get('qual') or []
         if f['id'] in fix and fix[f['id']].get('直した文'): s,ql=fix[f['id']]['直した文'],fix[f['id']].get('qual') or []

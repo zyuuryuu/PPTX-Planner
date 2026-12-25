@@ -31,3 +31,28 @@ ADD={
 'ch10-s4':('F1131 F1132','Fastpath のルールは、今も使われているかを見直し、使われていないルールは無効にして削除する、と書く(アクセス制御のルールの一致回数は hit count で見られる)'),
 'ch10-s8':('F1131 F1132','分けたアクセス制御のルールは、hit count(一致した接続の回数)で使われているかを確かめ、使われていないルールは無効にして削除する、と書く'),
 }
+MORE={'ch1-s4':'F113','ch4-s7':'F1142','ch4-s8':'F1143','ch4-s12':'F1141','ch5-s7':'F523','ch6-s17':'F618','ch10-s4':'F1144','ch10-s7':'F210','ch2-s1':'F205 F023'}
+from ed2 import parse
+for _s,_o in parse('trial/ngfw-full/work/gen/edits-r2.txt').items():
+    for _x in _o:
+        if _x[0]=='src': MORE[_s]=(MORE.get(_s,'')+' '+' '.join(_x[3])).strip()
+def apply():
+    """割り当てを、題と要点の表(plan.txt)と見せ方(work/proof/chN.yaml)に入れる。何度実行しても同じ結果になる"""
+    import yaml
+    D='trial/ngfw-full/';A={}
+    for k,v in ADD.items(): A[k]=v[0].split()
+    for k,v in MORE.items(): A[k]=A.get(k,[])+v.split()
+    S=yaml.safe_load(open(D+'04-storyline.yaml'));S=S if isinstance(S,list) else S['slides']
+    N={}; L=open(D+'work/gen/plan.txt').read().split('\n'); c=k=0
+    for i,l in enumerate(L):
+        if l.startswith('@'): c+=1;k=0
+        elif l and l[0]!='#':
+            k+=1; key=f'ch{c}-s{k}'
+            if key in A:
+                a=l.split(' | ');h=a[3].split();a[3]=' '.join(h+[x for x in A[key] if x not in h]);L[i]=' | '.join(a)
+    open(D+'work/gen/plan.txt','w').write('\n'.join(L))
+    for n in range(1,11):
+        p=f'{D}work/proof/ch{n}.yaml';y=yaml.safe_load(open(p))
+        for s in y['slides']: s['facts']+=[x for x in A.get(s['id'],[]) if x not in s['facts']]
+        yaml.safe_dump(y,open(p,'w'),allow_unicode=True,sort_keys=False,width=9999)
+if __name__=='__main__': apply()
