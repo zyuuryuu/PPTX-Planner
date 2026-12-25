@@ -229,6 +229,9 @@ TERMS = "terms.yaml"
 STATUS = "status.yaml"
 DECISIONS = "decisions.md"
 PROMISES = "promises.yaml"
+ACCEPT = "acceptance.yaml"
+RULINGS = "rulings.yaml"
+HANDOVER = "07-notes.yaml"
 DECK_TYPE_FILE = "definitions/deck-type.yaml"
 PATTERN_DEFS_FILE = "definitions/patterns.yaml"
 READ_RELATIONS = "work/answers/read-relations-from-sample.yaml"
@@ -247,16 +250,17 @@ RENDER_INPUT_DIRS = ["definitions", "06-samples", "07-slides"]
 
 # 成果物ごとの、作る工程と最上位の型。
 ARTIFACTS = {
-    BRIEF: (0, None), STYLE: (0, dict), PROMISES: (0, dict),
+    BRIEF: (0, None), STYLE: (0, dict), PROMISES: (0, dict), ACCEPT: (0, dict),
     HYPS: (1, list), PLAN: (1, list), SOURCES: (1, list), MODEL: (1, dict), TERMS: (1, dict),
     ANSWERS: (2, list), CLAIMS: (2, dict),
     CHAPTERS: (3, dict),
     STORY: (4, list), STATES: (4, list), SCENARIOS: (4, list),
     PROOF: (5, list),
     PATTERNS: (6, list), SAMPLES: (6, None),
-    SLIDES: (7, None),
+    SLIDES: (7, None), HANDOVER: (7, dict), RULINGS: (7, list),
 }
-OPTIONAL = {MODEL, PROMISES}
+# 書くものがある資料だけに置く成果物。なくても、書式の誤りにしない。
+OPTIONAL = {MODEL, PROMISES, ACCEPT, HANDOVER, RULINGS}
 # スライドの作り方(資料の表現規約の production)。manuscript は文だけの原稿を書いて仕上げる、patterns は型のデータを書いて道具が描く。
 # 項目のない資料は、この項目ができる前(2026-12-24 より前)の資料とみなし、patterns とする。
 PRODUCTIONS = ("manuscript", "patterns")
@@ -388,6 +392,11 @@ class Deck:
         1枚は {id, kind, chapter, parts: [(役割, 文)]}。区分と章は、同じ描画の診断から引く。
         全スライドを描いた結果でない場合と、今の成果物より古い場合は、読めない理由を返す。"""
         if "built" in self._data:
+            return self._data["built"]
+        if self.production == "manuscript":          # 文だけの原稿の資料では、仕上がった PowerPoint の文を読む
+            import finish
+            slides, problem = finish.built(self.root, BUILD_DIR)
+            self._data["built"] = (slides, "build/" + finish.PPTX, problem)
             return self._data["built"]
         doc, diag, _, problem = self.diagnostics()
         base = Path(BUILD_DIR) if BUILD_DIR else self.root / "build"
@@ -1017,8 +1026,6 @@ TODO = {
     "K08-07": (R_FORMAT, "要約のスライドの仕様のファイル名がない。章のまとめと節のまとめは、ビルドが組み立てる"),
     "K08-08": (R_FORMAT, "要約に添えた根拠の書式がない"),
     "K08-10": (R_AMBIG, "つなぎ目を「通った」と判定する定めがない"),
-    "K08-11": (R_EXTERNAL, "Issueの状態が要る"),
-    "K08-13": (R_FORMAT, "検査の報告 09-report.md の書式がない"),
     "K09-01": (R_RENDER, "最終の出力の診断が要る"),
     "K09-03": (R_RENDER, "最終の出力から抜き出した枚数、題、要点が要る"),
     "K09-04": (R_RENDER, "最終の出力の目次、ページ番号、言及が要る"),
@@ -1028,7 +1035,7 @@ TODO = {
     "K09-08": (R_RENDER, "最終の出力のノートが要る"),
     "K09-09": (R_RENDER, "最終の出力の付帯情報が要る。表現規約の書式もない"),
     "K09-10": (R_VALUE, "話す速さの値が未確定。最終の出力のノートが要る"),
-    "K09-11": (R_FORMAT, "検査の報告 09-report.md の書式がない"),
+    "K09-11": (R_FORMAT, "検査の報告のうち、合格基準、残した指摘、完成の後の指摘のほかの項目を、道具がまだ書かない"),
     "K09-12": (R_FORMAT, "集計の記録 metrics.yaml の書式がない"),
 }
 
@@ -3927,15 +3934,15 @@ def k08_05(d, r):
 
 # 語の使用として数える文の役割と、数えないスライドの区分。
 TERM_ROLES = ("title", "point", "body", "figure")
-TERM_SKIP_KINDS = ("目次", "出どころの印の説明", "章扉", "付録の扉", "出典の一覧")
+TERM_SKIP_KINDS = ("表紙", "要約", "目次", "出どころの印の説明", "章扉", "付録の扉", "出典の一覧")
 
 
 @check("K08-06", needs=[STORY, TERMS],
        partial="語の使用は、題、要点、中身、図の文(data-role が title、point、body、figure)で見る。ノートと脚注(限定、出典、ページ番号)は見ない。"
-               "目次、章扉など、題と問いを写す導出のスライドは見ない。登録した長い語の一部(「応答率の変化」の中の「応答率」)は、その語の使用としない。"
+               "表紙、要約、目次、章扉など、ほかの文を写すスライドは見ない。文だけの原稿の資料では、仕上がった PowerPoint の文を読む。登録した長い語の一部(「応答率の変化」の中の「応答率」)は、その語の使用としない。"
                "ひらがなで終わる語は、ひらがなの前までに、ひらがなが続く箇所も使用とする")
 def k08_06(d, r):
-    R = r.of("K08-06", "build/" + DECK_HTML)
+    R = r.of("K08-06", "build/")
     targets = [t for t in d.terms if isinstance(t.get("term"), str) and t.get("defined_in")]
     if not targets:
         return R.ok(None, "defined_in のある語がない(対象がない)")
@@ -4011,6 +4018,62 @@ def k08_09(d, r):
             continue
         files = sorted(p.name for p in (d.root / "runs").glob(f"{sid}--*.yaml")) if (d.root / "runs").is_dir() else []
         R.judge(bool(files), sid, f"実行の記録: {files or 'なし'}", "この場面の実行の記録がない")
+
+
+# ---------------------------------------------------------------- 指摘の採否と、合格基準(工程8、9)
+# 指摘は tools/findings.py が、検査セッションの記録(checks/)と読み手の役の記録(runs/)から集める。
+
+@check("K08-15", "K08-11", partial={
+    "K08-15": "直すと決めた指摘は、スライドが、指摘を受けた版から変わったことだけを見る。直しが指摘を解消したかは見ない。本編と付録のほかのスライドと、Git の外の資料では、変わったことも見ない",
+    "K08-11": "重大度は、裁定が指摘の採否の記録に書いたものを見る"})
+def k08_findings(d, r):
+    import findings
+    R15, R11 = r.of("K08-15", RULINGS), r.of("K08-11", RULINGS)
+    rows = findings.state_of(d.root)
+    if not rows:
+        R15.ok(None, "検査セッションと読み手の役の指摘 0件")
+        return R11.ok(None, "指摘 0件")
+    for x in rows:
+        R15.judge(not x["problem"], x["finding"], f"{x['slide']} {x['kind']}: {x['note']}", x["problem"])
+        if x["finding"].startswith("runs/") or (x["row"] or {}).get("severity"):
+            sev, choice = (x["row"] or {}).get("severity"), (x["row"] or {}).get("decision")
+            bad = f"severity: {sev} が、高、中、低のどれでもない" if sev not in findings.SEVERITIES and findings.is_open(x) else \
+                "重大度が高の指摘が残っている" if sev == "高" and findings.is_open(x) else None
+            R11.judge(not bad, x["finding"], f"重大度 {sev}、採否 {choice}", bad)
+
+
+@check("K08-13", partial="検査の報告(09-report.md)に、指摘の番号があることを見る")
+def k08_13(d, r):
+    import findings
+    R = r.of("K08-13", "09-report.md")
+    text = d.text("09-report.md") or ""
+    rows = [x for x in findings.state_of(d.root) if x["row"] and x["row"].get("decision") != "reject"
+            and (findings.is_open(x) or x["row"].get("severity") == "低")]
+    if not rows:
+        return R.ok(None, "残した指摘と、重大度が低の指摘 0件")
+    for x in rows:
+        R.judge(f"`{x['finding']}`" in text, x["finding"], f"重大度 {x['row'].get('severity')}、採否 {x['row'].get('decision')}",
+                "検査の報告にない。python3 tools/acceptance.py <資料のディレクトリ> --write で作り直す")
+
+
+@check("K08-16", partial="版の番号が書いてあり、今の作業の場所の履歴にあることを見る。Git の外の資料では、番号の形だけを見る")
+def k08_16(d, r):
+    import findings
+    for name, doc in findings.records(d.root):
+        commit = str(doc.get("commit") or "")
+        shaped = bool(findings.COMMIT.fullmatch(commit))
+        ok = shaped and findings.in_history(d.root, commit) is not False
+        r.of("K08-16", name + ".yaml").judge(ok, None, f"commit: {commit or 'なし'}",
+                                             "検査か通読の前の版が、Git の履歴にない。" + ("" if shaped else "検査の前にコミットし、その版を書く"))
+
+
+@check("K09-17", partial="tools/acceptance.py の採点のとおり")
+def k09_17(d, r):
+    import acceptance
+    R = r.of("K09-17", "09-report.md")
+    for n, x in enumerate(acceptance.grade(d.root).items, 1):
+        got = acceptance.state(x)
+        R.judge(got == acceptance.OK, f"基準{n}", x["name"], f"{got}: " + "。".join(f"{what}({detail})" for what, state, detail in x["rows"] if state != acceptance.OK))
 
 
 # ---------------------------------------------------------------- 文の機械の検査と、語彙の検査
@@ -4207,7 +4270,7 @@ def kx_notation(d, r, texts):
     for t in texts:
         plain = strip_refs(t.value)
         found = [m.group() for m in ID_RE.finditer(plain)]
-        found += [i for i in known if i not in found and re.search(r"(?<![A-Za-z0-9_-])" + re.escape(i) + r"(?![A-Za-z0-9_-])", plain)]
+        found += [i for i in known if i in plain and i not in found and re.search(r"(?<![A-Za-z0-9_-])" + re.escape(i) + r"(?![A-Za-z0-9_-])", plain)]
         r.of("KX-15", t.artifact).judge(not found, t.where, t.value, "内部のIDがある: " + "、".join(found))
         problems = []
         if re.search(r"[０-９]", plain):
@@ -4586,6 +4649,31 @@ def check_format(d, names, required):
                     err(STYLE, f"rules[{i}].forbid", "語句の並びでない")
                 elif rule.get("check") != "mechanical":
                     err(STYLE, f"rules[{i}].check", "forbid を持つ規則は、check を mechanical にする")
+    if have(ACCEPT):
+        doc = d.load(ACCEPT)
+        enum(ACCEPT, "distribution", "distribution", doc.get("distribution"), {"internal", "external"})
+        for i, x in enumerate(dicts(doc.get("confirmed"))):
+            need(ACCEPT, x, f"confirmed[{i}]", ("item", "by", "on", "version", "result"))
+            enum(ACCEPT, f"confirmed[{i}]", "item", x.get("item"), {"powerpoint", "image-rights"})
+            enum(ACCEPT, f"confirmed[{i}]", "result", x.get("result"), {"ok", "ng"})
+    if have(HANDOVER):
+        known = chapter_ids | {"all", "appendix"}
+        for key, rows in (d.load(HANDOVER) or {}).items():
+            if key not in known:
+                err(HANDOVER, str(key), "章のIDでも all でもない")
+            if not (isinstance(rows, list) and all(isinstance(x, str) and x.strip() for x in rows)):
+                err(HANDOVER, str(key), "文の並びでない")
+    if have(RULINGS):
+        import findings
+        items = dicts(d.load(RULINGS))
+        unique(RULINGS, [x.get("finding") for x in items])
+        real = {x["finding"] for x in findings.findings(d.root)}
+        for x in items:
+            w = str(x.get("finding"))
+            if x.get("finding") not in real:
+                err(RULINGS, w, "この番号の指摘が、検査と通読の記録にない")
+            enum(RULINGS, w, "decision", x.get("decision"), {None, *findings.DECISIONS})
+            enum(RULINGS, w, "severity", x.get("severity"), {None, *findings.SEVERITIES})
     if have(PROMISES):
         items = dicts((d.load(PROMISES) or {}).get("promises"))
         unique(PROMISES, [x.get("id") for x in items])
@@ -5249,10 +5337,14 @@ def check_records(root):
                 err(path, w, "slide がない")
             if not isinstance(step.get("understood"), str) or not step["understood"].strip():
                 err(path, w, "understood がない")
+            if "can_do" in step and not isinstance(step["can_do"], bool):
+                err(path, w, "can_do が true でも false でもない")
+            elif step.get("can_do") is False and not step.get("stuck"):
+                err(path, w, "can_do が false なのに、できない理由(stuck)がない")
             if "carried" in step and not (isinstance(step["carried"], list) and all(isinstance(x, str) for x in step["carried"])):
                 err(path, w, "carried が語の並びでない")
             for key in step:
-                if key not in ("slide", "understood", "carried", "stuck"):
+                if key not in ("slide", "understood", "carried", "stuck", "can_do"):
                     err(path, w, f"知らない項目 {key}")
         if "findings" in doc and doc["findings"] is not None and not isinstance(doc["findings"], list):
             err(path, "findings", "findings が並びでない")

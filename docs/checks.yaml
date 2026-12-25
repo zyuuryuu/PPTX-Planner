@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 282
+count: 285
 checks:
 
 # ---- 工程0
@@ -1717,6 +1717,7 @@ checks:
   target: "ビルドした実物: 枚数、題、要点"
   check: "枚数、題、要点が、ストーリーライン、および自動で作るスライドと一致する"
   judge: machine
+  production: patterns
 
 - id: K08-06
   stage: 8
@@ -1759,15 +1760,15 @@ checks:
 - id: K08-11
   stage: 8
   group: "終了の条件"
-  target: "Issue: 重大度が高のエラー"
+  target: "指摘の採否の記録: 重大度が高のエラー"
   check: "重大度が高のエラーが0件である"
   judge: machine
-  judge_text: "機械。Issueの状態"
+  defined_in: stages/08-integration.md#裁定
 
 - id: K08-12
   stage: 8
   group: "終了の条件"
-  target: "Issue: 重大度が中のエラー"
+  target: "指摘の採否の記録: 重大度が中のエラー"
   check: "重大度が中のエラーは、直すか、ユーザーが受け入れると決めている"
   judge: user
 
@@ -1786,6 +1787,22 @@ checks:
   judge: machine
   production: manuscript
   defined_in: stages/07-slide-spec.md#仕上がった資料を照合する
+
+- id: K08-15
+  stage: 8
+  group: "終了の条件"
+  target: "指摘の採否の記録: 全ての指摘"
+  check: "検査セッションの不合格と、読み手の役の指摘の全てに、採否と理由がある。直すと決めた指摘のスライドが、指摘を受けた版から変わっている"
+  judge: machine
+  defined_in: rework.md#指摘の採否の記録
+
+- id: K08-16
+  stage: 8
+  group: "終了の条件"
+  target: "検査の記録、実行の記録: 版"
+  check: "検査と通読を受けた版、つまり直す前の版が、Git の履歴に残っている"
+  judge: machine
+  defined_in: rework.md#指摘の採否の記録
 
 # ---- 工程9
 
@@ -1908,6 +1925,14 @@ checks:
   target: "ユーザーの承認"
   check: "残っている問題を承知のうえで出せると、ユーザーが答えている"
   judge: user
+
+- id: K09-17
+  stage: 9
+  group: "受け入れ"
+  target: "検査の報告: 合格基準"
+  check: "合格基準の6項目が、全て合格である。不合格も未確認もない"
+  judge: machine
+  defined_in: stages/00-brief.md#合格基準
 
 # ---- 複数の工程で使う検査
 

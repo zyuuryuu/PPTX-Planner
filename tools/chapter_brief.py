@@ -195,6 +195,8 @@ def build(root, chapter):
     }
     if manuscript:
         del out["patterns"]
+        told = load(root, C.HANDOVER) or {}
+        out["notes_to_writer"] = [*C.as_list(told.get("all")), *C.as_list(told.get(chapter))]
     return out
 
 

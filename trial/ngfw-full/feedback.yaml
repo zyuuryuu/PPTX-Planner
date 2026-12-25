@@ -1,0 +1,25 @@
+# 完成の後にオーナーから受けた指摘。書式は docs/feedback.md
+- said: 土台、とかやっぱAI臭いというか、直訳臭い表現がちょいちょい残ってるな
+  on: 2026-12-25
+  meaning: 比喩と直訳調の語が残っている
+  scope: 今後の全ての資料
+  fixed: [04-storyline.yaml, 07-slides/, docs/writing.md]
+  prevented_by: KX-23
+- said: もっと図とかも入れないとね
+  on: 2026-12-25
+  meaning: 表と箇条書きが多く、関係を示す図が少ない
+  scope: 今後の全ての資料
+  fixed: [finish/layout.txt, finish/figs.py]
+  prevented_by: 工程7の仕上げで、関係を示せる中身に tools/finish_kit/figures.py の部品を選ぶ
+- said: あとてにをはもだめだな。のが2回連続続いているとかあるぞ
+  on: 2026-12-25
+  meaning: 名詞を「の」でつなげて圧縮した文が多い
+  scope: 今後の全ての資料
+  fixed: [04-storyline.yaml, 07-slides/, docs/writing.md]
+  prevented_by: style.yaml の max_no_chain
+- said: AのBのCとかね
+  on: 2026-12-25
+  meaning: 上と同じ
+  scope: 今後の全ての資料
+  fixed: [04-storyline.yaml, 07-slides/, docs/writing.md]
+  prevented_by: style.yaml の max_no_chain

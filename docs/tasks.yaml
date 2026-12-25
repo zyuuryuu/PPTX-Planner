@@ -213,11 +213,12 @@ tasks:
   role: designer
   skill: deck-design-0
   inputs: []
-  outputs: [00-brief.md]
+  outputs: [00-brief.md, acceptance.yaml]
   sections:
     - 'stages/00-brief.md#前文'
     - 'stages/00-brief.md#成果物'
     - 'stages/00-brief.md#受け入れの問い'
+    - 'stages/00-brief.md#合格基準'
     - 'stages/00-brief.md#1. ブリーフを書く'
     - 'stages/00-brief.md#3. 受け入れの問いを示す'
     - 'stages/00-brief.md#後から変える場合'
@@ -1515,8 +1516,9 @@ tasks:
   role: designer
   skill: deck-design-5
   inputs: [05-proof.yaml, '「立証の骨組み」', '「章の立証の作業票」']
-  outputs: [05-proof.yaml]
+  outputs: [05-proof.yaml, 07-notes.yaml]
   sections:
+    - 'stages/07-slide-spec.md#原稿への申し送り `07-notes.yaml`'
     - 'stages/05-proof.md#10. つないだ後に直す'
   references:
     - 'rework.md#不合格のときの手順'
@@ -1984,7 +1986,7 @@ tasks:
   role: machine
   skill: null
   command: 'python3 tools/chapter_brief.py <資料のディレクトリ> --chapter <章のID> --out <資料のディレクトリ>/work/chapter-brief/<章のID>.yaml --split'
-  inputs: [00-brief.md, 01-sources.yaml, 01-model.yaml, 03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml, 05-proof.yaml, 06-patterns.yaml, 06-samples/, style.yaml, terms.yaml]
+  inputs: [00-brief.md, 01-sources.yaml, 01-model.yaml, 03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml, 05-proof.yaml, 06-patterns.yaml, 06-samples/, style.yaml, terms.yaml, 07-notes.yaml]
   outputs: ['「章の作業票」']
   sections:
     - 'organization.md#章の作業票'
@@ -2087,7 +2089,7 @@ tasks:
     model: opus
     arguments: <作業の置き場> <章のID> [直しの指摘のファイル]
     body: 'stages/07-slide-spec.md#文だけの原稿のスキルの本文'
-    basis: 89157f8b5be6
+    basis: fb5631e1aa1c
     secluded: true
   inputs: ['「章の作業票」']
   restricted: true
@@ -2247,7 +2249,7 @@ tasks:
     model: opus
     arguments: <資料のディレクトリ> <章のID> [執筆の報告のファイル]
     body: stages/07-slide-spec.md#裁定のスキルの本文
-    basis: 3bdcd2148266
+    basis: 2e41ddebac47
   inputs: ['「章を裁定する作業票」', checks/, runs/, 07-slides/]
   outputs: []
   sections:
@@ -2432,7 +2434,7 @@ tasks:
     model: opus
     arguments: <資料のディレクトリ>
     body: stages/07-slide-spec.md#受け入れのスキルの本文
-    basis: a8242c3105a3
+    basis: f98257d8316b
   inputs: ['「章の受け入れの作業票」', status.yaml, checks/, runs/, 04-chapter-states.yaml]
   outputs: [status.yaml]
   sections:
@@ -2479,7 +2481,7 @@ tasks:
   name: 原稿からスライドを仕上げる
   production: manuscript
   notes:
-    - '仕上げの原稿は work/finish/ にある(tools/finish.py brief が作る)。読むのは、この原稿と finish/ と、作った画像だけにする'
+    - '仕上げの原稿は work/finish/ にある(tools/finish.py brief が作る)。読むのは、この原稿、tools/finish_kit/ の部品、finish/、作った画像だけにする'
   role: writer
   skill: deck-write
   inputs: ['「仕上げの原稿」', finish/, build/]
@@ -2775,13 +2777,12 @@ tasks:
 
 - id: file-defects
   stage: 8
-  name: エラーを1件ずつIssueにする
-  notes:
-    - 'outputs: Issue。置き場は未決定である'
-  role: pm
-  skill: deck-pm-8
-  inputs: [runs/]
-  outputs: []
+  name: 指摘を1件ずつの採否の記録に分ける
+  role: machine
+  skill: null
+  command: 'python3 tools/findings.py <資料のディレクトリ> stamp ; python3 tools/findings.py <資料のディレクトリ> sync'
+  inputs: [runs/, checks/, status.yaml, style.yaml, rulings.yaml]
+  outputs: [runs/, rulings.yaml]
   sections:
     - 'stages/08-integration.md#不具合の記録'
   references:
@@ -2793,13 +2794,13 @@ tasks:
   stage: 8
   name: エラーの候補を裁定する
   notes:
-    - 'inputs: Issueと、引用された箇所の成果物を読む'
+    - 'python3 tools/findings.py <資料のディレクトリ> list で、採否のない指摘を全文で読み、rulings.yaml に、採否、重大度、理由をまとめて書く'
     - '先に python3 tools/ruling_packet.py <資料のディレクトリ> runs/ の抜粋を読む。抜粋で決められないときだけ成果物を開く(費用を抑えるため)'
     - 'next: 修正は、混入した工程の作業に戻す。ここには章の執筆だけを書いた'
   role: designer
   skill: deck-design-production
-  inputs: [runs/]
-  outputs: []
+  inputs: [runs/, rulings.yaml]
+  outputs: [rulings.yaml]
   sections:
     - 'stages/08-integration.md#前文'
     - 'stages/08-integration.md#エラーの種類'
@@ -2811,6 +2812,7 @@ tasks:
   references:
     - 'stages/08-integration.md#不具合の記録'
     - 'rework.md#役割'
+    - 'rework.md#指摘の採否の記録'
     - 'rework.md#不合格のときの手順'
     - 'rework.md#直す成果物と、無効になる範囲'
   checks: [K08-11, K08-12]
@@ -2879,7 +2881,7 @@ tasks:
   role: designer
   skill: deck-design-production
   inputs: [04-scenarios.yaml]
-  outputs: [04-scenarios.yaml]
+  outputs: [04-scenarios.yaml, feedback.yaml]
   sections:
     - 'stages/08-integration.md#過去の指摘の場面'
   references:
@@ -2893,7 +2895,7 @@ tasks:
   role: machine
   skill: null
   command: 'python3 tools/check.py <資料のディレクトリ> --task check-coverage --write --brief'
-  inputs: [runs/, 00-brief.md, 02-claims.yaml, 03-chapters.yaml, 04-storyline.yaml, 07-slides/, terms.yaml]
+  inputs: [runs/, checks/, rulings.yaml, 00-brief.md, 02-claims.yaml, 03-chapters.yaml, 04-storyline.yaml, 07-slides/, terms.yaml]
   outputs: [checks/, status.yaml]
   sections:
     - 'stages/08-integration.md#網羅の確認'
@@ -2901,7 +2903,7 @@ tasks:
     - 'checks.md#検査の実行'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K08-09, K08-10, K08-11, K08-13]
+  checks: [K08-09, K08-10, K08-11, K08-13, K08-15, K08-16]
   next: [decide-medium-errors]
 
 - id: decide-medium-errors
@@ -2989,18 +2991,19 @@ tasks:
   stage: 9
   name: 検査の報告を作る
   notes:
-    - 'inputs: Issueも読む'
+    - '道具が書くのは、合格基準の採点、残した指摘、完成の後の指摘である。ほかの項目は、まだ書かない'
   role: machine
   skill: null
-  command: null
-  inputs: [00-brief.md, 02-claims.yaml, 04-storyline.yaml, runs/, checks/, status.yaml, decisions.md, style.yaml]
+  command: 'python3 tools/acceptance.py <資料のディレクトリ> --write'
+  inputs: [00-brief.md, 02-claims.yaml, 04-storyline.yaml, runs/, checks/, status.yaml, decisions.md, style.yaml, terms.yaml, acceptance.yaml, rulings.yaml, feedback.yaml, 07-slides/, build/]
   outputs: [09-report.md]
   sections:
     - 'stages/09-finish.md#2. 検査の報告を作る'
     - 'stages/00-brief.md#受け入れの問い'
+    - 'stages/00-brief.md#合格基準'
   references:
     - 'rework.md#警告'
-  checks: [K09-11, K08-13]
+  checks: [K09-11, K08-13, K09-17]
   next: [pick-samples]
 
 - id: pick-samples
@@ -3054,11 +3057,11 @@ tasks:
   stage: 9
   name: 実際の環境で確かめる
   notes:
-    - '結果の記録の置き場は未決定である'
+    - 'PowerPoint での表示と、図と画像を使ってよいことの確認は、PMが acceptance.yaml に書く。ほかの結果の記録の置き場は未決定である'
   role: user
   skill: null
   inputs: [build/deck.pptx]
-  outputs: []
+  outputs: [acceptance.yaml]
   sections:
     - 'stages/09-finish.md#5. 実際の環境で確かめる'
   references: []
