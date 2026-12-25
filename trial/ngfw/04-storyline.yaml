@@ -77,7 +77,7 @@
   section: ch1-2
   question: 通信を止めずに、誤検知を見つけられるか
   title: 誤検知の多いルールの洗い出し
-  point: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+  point: 検知モードでは、防御モードを選ぶ前に、誤検知の多い Block のルールを通信を止めずに見つけられる
   qualifiers:
   - 検知モード
   - 防御モードを選ぶ前
@@ -128,9 +128,8 @@
   section: ch2-1
   question: 影響レベルのほかに、何を見て確かめるか
   title: パケットビューで見る情報
-  point: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
-  qualifiers:
-  - パケットの転送を無効にした機器
+  point: パケットビューは、パケットの転送を無効にした機器を除き、ルールに関わるパケットの情報を示す
+  qualifiers: []
   not_copied: []
   provenance: cited
   from:
@@ -236,6 +235,10 @@
   - F036
   - F037
   - F038
+  - F071
+  objection:
+    claim: C3
+    index: 1
 - id: ch3-s5
   chapter: ch3
   section: ch3-2
@@ -253,9 +256,9 @@
 - id: ch3-s6
   chapter: ch3
   section: ch3-2
-  question: 古い文書の勧め方に従ってよいか
+  question: 新旧の文書で、勧め方はどう違うか
   title: 新旧の文書の勧め方
-  point: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+  point: 2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲がいちばん狭い変更を挙げる
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -268,7 +271,7 @@
   chapter: ch4
   section: ch4-1
   question: EVE は、どのモードで始めるか
-  title: 監視モードから保護モードへの移行
+  title: EVE の初めのモード
   point: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
   qualifiers: []
   not_copied:
@@ -286,10 +289,12 @@
   question: EVE の誤検知は、どう例外にするか
   title: EVE の例外の範囲と理由
   point: EVE の例外は、範囲を狭く保ち、理由を書く
-  qualifiers:
-  - 7.6.0 版以降
-  - Management Center 10.x
-  not_copied: []
+  qualifiers: []
+  not_copied:
+  - qualifier: 7.6.0 版以降
+    reason: 要点の範囲に関わらない。例外リストを使える版の限定で、要点は例外の作り方だけを述べる
+  - qualifier: Management Center 10.x
+    reason: 要点の範囲に関わらない。例外が効く範囲の限定で、要点は例外の作り方だけを述べる
   provenance: cited
   from:
   - Q4.1
@@ -302,10 +307,11 @@
   section: ch4-2
   question: ポートスキャンの検出は、どの設定で始めるか
   title: 検出モードと感度の初期設定
-  point: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
-  qualifiers:
-  - 誤検知に対処した後
-  not_copied: []
+  point: ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す
+  qualifiers: []
+  not_copied:
+  - qualifier: イベントの件数が正確になり、誤検知に対処した後
+    reason: 要点が「件数を確かめ、誤検知に対処した後」と別の言い方で述べている
   provenance: cited
   from:
   - Q4.2
@@ -348,7 +354,7 @@
   section: ch4-3
   question: 独自のフィードは、すぐに遮断してよいか
   title: 独自のフィードの始め方
-  point: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+  point: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
   qualifiers:
   - 新しいか信頼度の低い独自のフィード
   not_copied: []
@@ -391,7 +397,7 @@
   chapter: ch4
   section: ch4-4
   question: URL の誤った遮断を、どう直すか
-  title: 例外のルールと異議の申し立て
+  title: URL の誤った遮断の直し方
   point: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
   qualifiers:
   - 分類や評価に同意できないとき
@@ -406,8 +412,8 @@
   chapter: ch4
   section: ch4-4
   question: ファイルの誤った判定を、どう直すか
-  title: クリーンリストによる上書き
-  point: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+  title: ファイルの判定の上書き
+  point: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
   qualifiers:
   - 判定が誤りだと分かっているファイル
   not_copied: []
@@ -450,9 +456,9 @@
 - id: ch5-s3
   chapter: ch5
   section: ch5-2
-  question: 更新の後も、独自の設定は残るか
-  title: LSP の更新と残る設定
-  point: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+  question: 独自に変えた設定は、そのまま残してよいか
+  title: 残った設定と登録
+  point: 手動で有効にしたルールと例外の登録は、今も要るかを定期的に見直す
   qualifiers:
   - 手動で有効にしたルール
   not_copied: []

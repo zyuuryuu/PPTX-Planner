@@ -1,0 +1,210 @@
+task: inspect-claims
+target: 02-claims.yaml
+commit: 6ff52a3
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K02-03
+  item: Q1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K02-03
+  item: Q2
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: K02-03
+  item: Q3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K02-03
+  item: Q4
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: K02-03
+  item: Q5
+  verdict: fail
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+  reason: 子の答え(Q5.1〜Q5.3)と assumes に「見直す」がない。Q5.2 の答えは更新の頻度と、独自の設定が残ることだけを述べるため、「残した設定を定期的に見直す」を導けない
+- check: K02-03
+  item: Q0
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる
+- check: K02-04
+  item: Q1.1
+  verdict: pass
+  quote: 推奨される基本ポリシーは Balanced Security and Connectivity で、有効なルールを増やすほど調整が多く要る見込みである
+- check: K02-04
+  item: Q1.2
+  verdict: pass
+  quote: HOME_NET には守るネットワークを設定する。EXTERNAL_NET を変えるかは、公式の文書で案内が分かれる
+- check: K02-04
+  item: Q1.3
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+- check: K02-04
+  item: Q1.4
+  verdict: pass
+  quote: 検知モードにすると、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: K02-04
+  item: Q2.1
+  verdict: fail
+  quote: 影響レベルはホストの情報との関連を示し、パケットビューはルールに関わるパケットの情報を示す
+  reason: F018 の「パケットの転送を無効にした機器」は例外だが、答えは「パケットビューは…情報を示す」と無条件に述べる。qualifiers に語を置いても、情報が入らないという意味にならない
+- check: K02-04
+  item: Q2.2
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: K02-04
+  item: Q2.3
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: K02-04
+  item: Q3.1
+  verdict: pass
+  quote: Fastpath は全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K02-04
+  item: Q3.2
+  verdict: pass
+  quote: Alert は検知を残して通信を止めず、Disable は検知もやめる。Pass は自作のルールだけで使える
+- check: K02-04
+  item: Q3.3
+  verdict: pass
+  quote: しきい値と抑制はイベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: K02-04
+  item: Q3.4
+  verdict: fail
+  quote: 新しい文書は影響の範囲がいちばん狭い変更を勧め、2014年の文書は信頼する通信に Trust か Allow を勧める
+  reason: F040 は「侵入ポリシーを付けない」Trust か Allow を挙げる。答えはこの条件を落とし、「信頼する通信に Trust か Allow を勧める」と広く述べる
+- check: K02-04
+  item: Q4.1
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: K02-04
+  item: Q4.2
+  verdict: fail
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+  reason: F058 の対象は「確認済みの信頼できる送信元」である。答えは「信頼できる」を落とし、対象が広い
+- check: K02-04
+  item: Q4.3
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは監視だけで始め、Do Not Block は確認済みの例外にだけ使う
+- check: K02-04
+  item: Q4.4
+  verdict: pass
+  quote: URL の例外のルールは一般のルールより上に置き、分類や評価の誤りには異議を申し立てる
+- check: K02-04
+  item: Q4.5
+  verdict: fail
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+  reason: F068 は判定が誤りのファイルをファイルリストで上書きするとし、F069 はクリーンとして扱う場合にクリーンリストを使うとする。答えは誤りの向きを限らないため、悪意のあるファイルを誤ってクリーンとした場合にもクリーンリストに加えると読める
+- check: K02-04
+  item: Q5.1
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: K02-04
+  item: Q5.2
+  verdict: pass
+  quote: LSP は毎週火曜日と木曜日に更新され、独自に変えた設定は上書きされずに残る
+- check: K02-04
+  item: Q5.3
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K02-04
+  item: Q1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K02-04
+  item: Q2
+  verdict: fail
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+  reason: 子の限定「パケットの転送を無効にした機器」は「パケットを確かめて」に、「件数の多い侵入イベント」は原因の種類の確認に関わる。not_copied の理由「この答えはその細部を述べない」は成り立たない
+- check: K02-04
+  item: Q3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K02-04
+  item: Q4
+  verdict: fail
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+  reason: qualifiers は3機能に限るだけで、「新しいか信頼度の低い独自のフィード」を落としている。監視から始める案内(F061)が、Security Intelligence の全体に広がる
+- check: K02-04
+  item: Q5
+  verdict: fail
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+  reason: 子の限定「大きな検査の変更」は「変更の前後を比べ」の範囲に関わる。落とすと全ての変更に広がる
+- check: K02-04
+  item: Q0
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる
+- check: K02-08
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる
+- check: K02-08
+  item: C1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K02-08
+  item: C2
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: K02-08
+  item: C3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K02-08
+  item: C4
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: K02-08
+  item: C5
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: K02-09
+  verdict: fail
+  quote: 侵入防御の準備、原因の確認、調整の方法、侵入防御のほかの機能、調整の後
+  reason: 軸が項目の列挙で、分けた基準を一言で言えない。「準備、確認、方法、後」は調整の段階、「ほかの機能」は対象の機能で、水準が違う。ほかの機能の確認と調整は両方に入る
+- check: K02-11
+  item: C1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K02-11
+  item: C2
+  verdict: fail
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+  reason: F019 の「件数の多い侵入イベント」を落とし、原因の種類の確認を全ての誤検知の判断に広げている。not_copied の理由「章のスライドが述べる」は、認められる理由でない
+- check: K02-11
+  item: C3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K02-11
+  item: C4
+  verdict: fail
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+  reason: 監視から始める案内は、F061 では「新しいか信頼度の低い独自のフィード」に限る。主張は限定せず、Q4 の全機能に遮断前の確認を求める形になる
+- check: K02-11
+  item: C5
+  verdict: fail
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+  reason: F045 の「大きな検査の変更」を落とし、全ての変更の前後の比較に広げている。not_copied の理由「章のスライドが述べる」は、認められる理由でない
+- check: K02-15
+  item: C1
+  verdict: fail
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+  reason: disputed の Q1.2(変数の設定)に関わるが、案内が分かれることを述べていない
+- check: K02-15
+  item: C3
+  verdict: fail
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+  reason: disputed の Q3.4(調整の方法の順)に関わるが、新旧の文書で案内が違うことを述べていない
+- check: K02-16
+  verdict: pass
+  quote: 01-plan.yaml の result は answered と disputed だけで、探索の限界として残った問いはない
+- check: K02-19
+  verdict: fail
+  quote: 信頼する通信なら、検査から外すほうが早いのではないか
+  reason: 素材台帳から組める最も強い反論は「狭い方法を選んでも、狭くならず検知漏れも防げない」である。Snort 3 の抑制としきい値は全ポリシーに効き(F036、F037)、抑制しても通信は落ちる(F035)。この反論が objections にない
+- check: K02-22
+  verdict: fail
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。件数が多いだけの理由で、ルールを無効にしない
+  reason: 2文目「件数が多いだけの理由で、ルールを無効にしない」は、answer にも主張の文にもない内容で、summary が広い。C2 はこの限定(F020)を写していない

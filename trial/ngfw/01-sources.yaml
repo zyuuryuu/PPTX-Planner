@@ -1080,7 +1080,7 @@
   quote: Move to Prevention mode only after the event rate is accurate and false positives have been addressed.
   source_file: sources/bp.txt
   qualifiers:
-  - 誤検知に対処した後
+  - イベントの件数が正確になり、誤検知に対処した後
   origin: Cisco
   answers:
   - Q4.2
@@ -1264,6 +1264,26 @@
   origin: Cisco
   answers:
   - Q5.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F071
+  statement: Snort 3 の全体のしきい値は、アラートをルールと宛先の IP アドレスごとに60秒に1件までに限る固定の値である
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: This threshold limits intrusion rule alerting to one alert every 60 seconds per rule, per destination IP address. In Snort 2, this threshold can be adjusted or disabled. Snort 3 uses a fixed threshold.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  answers:
+  - Q3.3
   stance:
     H1: neutral
     H2: neutral

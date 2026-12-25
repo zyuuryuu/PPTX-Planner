@@ -1,0 +1,1122 @@
+task: inspect-storyline
+target: 04-storyline.yaml
+commit: 6ff52a3
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K04-08
+  verdict: pass
+  quote: 'research-report の required_slides: [](form の定めがあるスライドはない)'
+- check: K04-17
+  item: ch1-s1
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: K04-17
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: K04-17
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: K04-17
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: K04-17
+  item: ch1-s5
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: K04-17
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: K04-17
+  item: ch2-s2
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: K04-17
+  item: ch2-s3
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: K04-17
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: K04-17
+  item: ch2-s5
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: K04-17
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K04-17
+  item: ch3-s2
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: K04-17
+  item: ch3-s3
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: K04-17
+  item: ch3-s4
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: K04-17
+  item: ch3-s5
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: K04-17
+  item: ch3-s6
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: K04-17
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K04-17
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K04-17
+  item: ch4-s3
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: K04-17
+  item: ch4-s4
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: K04-17
+  item: ch4-s5
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: K04-17
+  item: ch4-s6
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: K04-17
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: K04-17
+  item: ch4-s8
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: K04-17
+  item: ch4-s9
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: K04-17
+  item: ch4-s10
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: K04-17
+  item: ch5-s1
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: K04-17
+  item: ch5-s2
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: K04-17
+  item: ch5-s3
+  verdict: fail
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+  reason: 「独自の設定は上書きされない」と「定期的な見直しが要る」の2つの主張を「ため」でつないでいる。F047・F048・F070 はこの因果を述べておらず、F048 の見直しの理由は現在の脅威である
+- check: K04-17
+  item: ch5-s4
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K04-19
+  item: ch1-s1
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: K04-19
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: K04-19
+  item: ch1-s3
+  verdict: pass
+  quote: 'EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる [qualifiers: 内部の機器で誤検知が多すぎる場合]'
+- check: K04-19
+  item: ch1-s4
+  verdict: pass
+  quote: '推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する [qualifiers: ネットワーク検出が代表的なホストの情報を集めた後]'
+- check: K04-19
+  item: ch1-s5
+  verdict: pass
+  quote: '検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる [qualifiers: 検知モード、防御モードを選ぶ前]'
+- check: K04-19
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: K04-19
+  item: ch2-s2
+  verdict: pass
+  quote: 'ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある [qualifiers: 影響レベルが Unknown Target のとき、NetFlow のデータから加えたホスト]'
+- check: K04-19
+  item: ch2-s3
+  verdict: fail
+  quote: '影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である [qualifiers: パケットの転送を無効にした機器]'
+  reason: qualifiers の「パケットの転送を無効にした機器」は、F018 ではパケット情報が入らない場合である。「入らない」が落ち、要点に添えると当てはまる条件に読めて意味が逆になる
+- check: K04-19
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: K04-19
+  item: ch2-s5
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: K04-19
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K04-19
+  item: ch3-s2
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: K04-19
+  item: ch3-s3
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: K04-19
+  item: ch3-s4
+  verdict: pass
+  quote: 'しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける [qualifiers: Snort 3、7.2 版の時点]'
+- check: K04-19
+  item: ch3-s5
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: K04-19
+  item: ch3-s6
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: K04-19
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K04-19
+  item: ch4-s2
+  verdict: pass
+  quote: 'EVE の例外は、範囲を狭く保ち、理由を書く [qualifiers: 7.6.0 版以降、Management Center 10.x]'
+- check: K04-19
+  item: ch4-s3
+  verdict: fail
+  quote: 'ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す [qualifiers: 誤検知に対処した後]'
+  reason: F060 の quote は "only after the event rate is accurate and false positives have been addressed" だが、要点は「件数が正確になり」の条件を落としている(F060 の qualifiers にもない)
+- check: K04-19
+  item: ch4-s4
+  verdict: pass
+  quote: '感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある [qualifiers: 感度 Medium、場合がある]'
+- check: K04-19
+  item: ch4-s5
+  verdict: pass
+  quote: 'Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える [qualifiers: スキャンに似た通信が想定される場合]'
+- check: K04-19
+  item: ch4-s6
+  verdict: pass
+  quote: '新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする [qualifiers: 新しいか信頼度の低い独自のフィード]'
+- check: K04-19
+  item: ch4-s7
+  verdict: pass
+  quote: '誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す [qualifiers: 確認済みの例外]'
+- check: K04-19
+  item: ch4-s8
+  verdict: pass
+  quote: '遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る [qualifiers: 場合がある]'
+- check: K04-19
+  item: ch4-s9
+  verdict: pass
+  quote: 'URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す [qualifiers: 分類や評価に同意できないとき]'
+- check: K04-19
+  item: ch4-s10
+  verdict: pass
+  quote: 'AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする [qualifiers: 判定が誤りだと分かっているファイル]'
+- check: K04-19
+  item: ch5-s1
+  verdict: pass
+  quote: '大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる [qualifiers: 大きな検査の変更]'
+- check: K04-19
+  item: ch5-s2
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: K04-19
+  item: ch5-s3
+  verdict: pass
+  quote: 'ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る [qualifiers: 手動で有効にしたルール]'
+- check: K04-19
+  item: ch5-s4
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K04-20
+  item: ch1-s1
+  verdict: pass
+  quote: どの基本ポリシーを選べばよいか → 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: K04-20
+  item: ch1-s2
+  verdict: pass
+  quote: 変数の HOME_NET には、何を設定するか → HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: K04-20
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET も変えてよいか → EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: K04-20
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールは、いつ使えばよいか → 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: K04-20
+  item: ch1-s5
+  verdict: pass
+  quote: 通信を止めずに、誤検知を見つけられるか → 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: K04-20
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルは、何を示すのか → 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: K04-20
+  item: ch2-s2
+  verdict: pass
+  quote: 影響レベルは、いつ信じられないのか → ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: K04-20
+  item: ch2-s3
+  verdict: pass
+  quote: 影響レベルのほかに、何を見て確かめるか → 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: K04-20
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多いイベントは、何が原因か → 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: K04-20
+  item: ch2-s5
+  verdict: pass
+  quote: 件数が多ければ、ルールを止めてよいか → 件数が多いという理由だけで、ルールを無効にしない
+- check: K04-20
+  item: ch3-s1
+  verdict: pass
+  quote: 通信を検査から外すと、何の検査が外れるか → Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K04-20
+  item: ch3-s2
+  verdict: pass
+  quote: 信頼する通信なら、検査から外すほうが早いのではないか → Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: K04-20
+  item: ch3-s3
+  verdict: pass
+  quote: ルールの動作を変えると、検知はどうなるか → Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: K04-20
+  item: ch3-s4
+  verdict: pass
+  quote: 抑制としきい値は、何を減らすのか → しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: K04-20
+  item: ch3-s5
+  verdict: pass
+  quote: 方法が複数あるとき、どれから選ぶか → 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: K04-20
+  item: ch3-s6
+  verdict: fail
+  quote: 古い文書の勧め方に従ってよいか → 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+  reason: 問いは「従ってよいか」だが、要点は2014年の文書の内容と違いを述べるだけで、従うかどうかを答えていない
+- check: K04-20
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は、どのモードで始めるか → EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K04-20
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の誤検知は、どう例外にするか → EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K04-20
+  item: ch4-s3
+  verdict: pass
+  quote: ポートスキャンの検出は、どの設定で始めるか → ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: K04-20
+  item: ch4-s4
+  verdict: pass
+  quote: 感度を下げれば、誤検知は減るか → 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: K04-20
+  item: ch4-s5
+  verdict: pass
+  quote: ポートスキャンの検出から、何を外してよいか → Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: K04-20
+  item: ch4-s6
+  verdict: pass
+  quote: 独自のフィードは、すぐに遮断してよいか → 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: K04-20
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先を、どう外すか → 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: K04-20
+  item: ch4-s8
+  verdict: pass
+  quote: URL の評価は、どこまで遮断するか → 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: K04-20
+  item: ch4-s9
+  verdict: pass
+  quote: URL の誤った遮断を、どう直すか → URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: K04-20
+  item: ch4-s10
+  verdict: pass
+  quote: ファイルの誤った判定を、どう直すか → AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: K04-20
+  item: ch5-s1
+  verdict: pass
+  quote: 変更の前後で、何を比べるか → 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: K04-20
+  item: ch5-s2
+  verdict: pass
+  quote: 変更の前に戻すと、何が起きるか → ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: K04-20
+  item: ch5-s3
+  verdict: pass
+  quote: 更新の後も、独自の設定は残るか → ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: K04-20
+  item: ch5-s4
+  verdict: pass
+  quote: 調整しても残る誤検知は、どうするか → 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K04-21
+  item: ch1-s1
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: K04-21
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: K04-21
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: K04-21
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: K04-21
+  item: ch1-s5
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: K04-21
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: K04-21
+  item: ch2-s2
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: K04-21
+  item: ch2-s3
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: K04-21
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: K04-21
+  item: ch2-s5
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: K04-21
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath と Trust
+- check: K04-21
+  item: ch3-s2
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: K04-21
+  item: ch3-s3
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: K04-21
+  item: ch3-s4
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: K04-21
+  item: ch3-s5
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: K04-21
+  item: ch3-s6
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: K04-21
+  item: ch4-s1
+  verdict: fail
+  quote: 監視モードから保護モードへの移行
+  reason: 題が要点の「監視モードで始め、保護モードに移す」を言い換えている
+- check: K04-21
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: K04-21
+  item: ch4-s3
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: K04-21
+  item: ch4-s4
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: K04-21
+  item: ch4-s5
+  verdict: pass
+  quote: 検出から外す送信元
+- check: K04-21
+  item: ch4-s6
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: K04-21
+  item: ch4-s7
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: K04-21
+  item: ch4-s8
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: K04-21
+  item: ch4-s9
+  verdict: fail
+  quote: 例外のルールと異議の申し立て
+  reason: 題が要点の答え(例外のルールか異議の申し立て)をそのまま並べている
+- check: K04-21
+  item: ch4-s10
+  verdict: fail
+  quote: クリーンリストによる上書き
+  reason: 題が要点の答え(クリーンリストで判定を上書きする)を言い換えている
+- check: K04-21
+  item: ch5-s1
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: K04-21
+  item: ch5-s2
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: K04-21
+  item: ch5-s3
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: K04-21
+  item: ch5-s4
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: K04-23
+  item: ch1-s1
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: K04-23
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: K04-23
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: K04-23
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: K04-23
+  item: ch1-s5
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: K04-23
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: K04-23
+  item: ch2-s2
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: K04-23
+  item: ch2-s3
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: K04-23
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: K04-23
+  item: ch2-s5
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: K04-23
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K04-23
+  item: ch3-s2
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: K04-23
+  item: ch3-s3
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: K04-23
+  item: ch3-s4
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: K04-23
+  item: ch3-s5
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: K04-23
+  item: ch3-s6
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: K04-23
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K04-23
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K04-23
+  item: ch4-s3
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: K04-23
+  item: ch4-s4
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: K04-23
+  item: ch4-s5
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: K04-23
+  item: ch4-s6
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: K04-23
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: K04-23
+  item: ch4-s8
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: K04-23
+  item: ch4-s9
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: K04-23
+  item: ch4-s10
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: K04-23
+  item: ch5-s1
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: K04-23
+  item: ch5-s2
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: K04-23
+  item: ch5-s3
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: K04-23
+  item: ch5-s4
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K04-24
+  item: ch1-s1
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: K04-24
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: K04-24
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: K04-24
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: K04-24
+  item: ch1-s5
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: K04-24
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: K04-24
+  item: ch2-s2
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: K04-24
+  item: ch2-s3
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: K04-24
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: K04-24
+  item: ch2-s5
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: K04-24
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K04-24
+  item: ch3-s2
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: K04-24
+  item: ch3-s3
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: K04-24
+  item: ch3-s4
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: K04-24
+  item: ch3-s5
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: K04-24
+  item: ch3-s6
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: K04-24
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K04-24
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K04-24
+  item: ch4-s3
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: K04-24
+  item: ch4-s4
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: K04-24
+  item: ch4-s5
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: K04-24
+  item: ch4-s6
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: K04-24
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: K04-24
+  item: ch4-s8
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: K04-24
+  item: ch4-s9
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: K04-24
+  item: ch4-s10
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: K04-24
+  item: ch5-s1
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: K04-24
+  item: ch5-s2
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: K04-24
+  item: ch5-s3
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: K04-24
+  item: ch5-s4
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K04-25
+  item: ch1-s1
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: K04-25
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: K04-25
+  item: ch1-s3
+  verdict: fail
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+  reason: 抜いても節 ch1-1 の要点(基本ポリシーと HOME_NET)と章の要点は成り立つ
+- check: K04-25
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: K04-25
+  item: ch1-s5
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: K04-25
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: K04-25
+  item: ch2-s2
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: K04-25
+  item: ch2-s3
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: K04-25
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: K04-25
+  item: ch2-s5
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: K04-25
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K04-25
+  item: ch3-s2
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: K04-25
+  item: ch3-s3
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: K04-25
+  item: ch3-s4
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: K04-25
+  item: ch3-s5
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: K04-25
+  item: ch3-s6
+  verdict: fail
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+  reason: 抜いても節 ch3-2 の要点は ch3-s5 だけで成り立つ
+- check: K04-25
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K04-25
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K04-25
+  item: ch4-s3
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: K04-25
+  item: ch4-s4
+  verdict: fail
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+  reason: 抜いても節 ch4-2 の要点(Medium で始め、確認済みの送信元だけ加える)は成り立つ
+- check: K04-25
+  item: ch4-s5
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: K04-25
+  item: ch4-s6
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: K04-25
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: K04-25
+  item: ch4-s8
+  verdict: fail
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+  reason: 抜いても節 ch4-4 の要点(誤った判定の直し方)と章の要点は成り立つ
+- check: K04-25
+  item: ch4-s9
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: K04-25
+  item: ch4-s10
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: K04-25
+  item: ch5-s1
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: K04-25
+  item: ch5-s2
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: K04-25
+  item: ch5-s3
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: K04-25
+  item: ch5-s4
+  verdict: fail
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  reason: 抜いても節 ch5-2 の要点(残る設定を定期的に見直す)と章の要点は成り立つ
+- check: K04-18
+  item: ch1-s4 と ch2-s1
+  verdict: pass
+  quote: '共通: 語「ネットワーク検出」。ch1-s4「推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する」/ ch2-s1「影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す」'
+- check: K04-18
+  item: ch1-s4 と ch2-s2
+  verdict: pass
+  quote: '共通: 語「ホストの情報」。ch1-s4「推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する」/ ch2-s2「ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある」'
+- check: K04-18
+  item: ch1-s4 と ch3-s1
+  verdict: pass
+  quote: '共通: 語「ネットワーク検出」。ch1-s4「推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する」/ ch3-s1「Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す」'
+- check: K04-18
+  item: ch1-s5 と ch2-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」'
+- check: K04-18
+  item: ch1-s5 と ch2-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch2-s5「件数が多いという理由だけで、ルールを無効にしない」'
+- check: K04-18
+  item: ch1-s5 と ch3-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」'
+- check: K04-18
+  item: ch1-s5 と ch3-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」'
+- check: K04-18
+  item: ch1-s5 と ch3-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」'
+- check: K04-18
+  item: ch1-s5 と ch4-s1
+  verdict: pass
+  quote: '共通: 語「誤検知」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch4-s1「EVE は監視モードで始め、誤検知を見直してから保護モードに移す」'
+- check: K04-18
+  item: ch1-s5 と ch4-s3
+  verdict: pass
+  quote: '共通: 語「誤検知」「防御モード」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch4-s3「ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防…'
+- check: K04-18
+  item: ch1-s5 と ch4-s4
+  verdict: pass
+  quote: '共通: 語「誤検知」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch4-s4「感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場…'
+- check: K04-18
+  item: ch1-s5 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直…'
+- check: K04-18
+  item: ch1-s5 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見…'
+- check: K04-18
+  item: ch1-s5 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch2-s1 と ch2-s2
+  verdict: pass
+  quote: '共通: 語「影響レベル」。ch2-s1「影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す」/ ch2-s2「ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある」'
+- check: K04-18
+  item: ch2-s1 と ch2-s3
+  verdict: pass
+  quote: '共通: 語「影響レベル」。ch2-s1「影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す」/ ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」'
+- check: K04-18
+  item: ch2-s1 と ch3-s1
+  verdict: pass
+  quote: '共通: 語「ネットワーク検出」。ch2-s1「影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す」/ ch3-s1「Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外…'
+- check: K04-18
+  item: ch2-s2 と ch2-s3
+  verdict: pass
+  quote: '共通: 語「影響レベル」。ch2-s2「ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある」/ ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」'
+- check: K04-18
+  item: ch2-s3 と ch2-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch2-s5「件数が多いという理由だけで、ルールを無効にしない」'
+- check: K04-18
+  item: ch2-s3 と ch3-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」'
+- check: K04-18
+  item: ch2-s3 と ch3-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」'
+- check: K04-18
+  item: ch2-s3 と ch3-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選…'
+- check: K04-18
+  item: ch2-s3 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで…'
+- check: K04-18
+  item: ch2-s3 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な…'
+- check: K04-18
+  item: ch2-s3 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch2-s4 と ch3-s3
+  verdict: pass
+  quote: '共通: 語「侵入イベント」。ch2-s4「件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある」/ ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う …'
+- check: K04-18
+  item: ch2-s4 と ch3-s4
+  verdict: pass
+  quote: '共通: 語「侵入イベント」。ch2-s4「件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある」/ ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは…'
+- check: K04-18
+  item: ch2-s5 と ch3-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」'
+- check: K04-18
+  item: ch2-s5 と ch3-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」'
+- check: K04-18
+  item: ch2-s5 と ch3-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」'
+- check: K04-18
+  item: ch2-s5 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す」'
+- check: K04-18
+  item: ch2-s5 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る」'
+- check: K04-18
+  item: ch2-s5 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch3-s3 と ch3-s4
+  verdict: pass
+  quote: '共通: 語「ルール」「侵入イベント」。ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」/ ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルール…'
+- check: K04-18
+  item: ch3-s3 と ch3-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」/ ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い…'
+- check: K04-18
+  item: ch3-s3 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申…'
+- check: K04-18
+  item: ch3-s3 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、…'
+- check: K04-18
+  item: ch3-s3 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch3-s4 と ch3-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」/ ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」'
+- check: K04-18
+  item: ch3-s4 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直…'
+- check: K04-18
+  item: ch3-s4 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見…'
+- check: K04-18
+  item: ch3-s4 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch3-s5 と ch3-s6
+  verdict: pass
+  quote: '共通: 事実 F039。ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」/ ch3-s6「2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow …'
+- check: K04-18
+  item: ch3-s5 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議…'
+- check: K04-18
+  item: ch3-s5 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録…'
+- check: K04-18
+  item: ch3-s5 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch4-s1 と ch4-s2
+  verdict: pass
+  quote: '共通: 語「EVE」。ch4-s1「EVE は監視モードで始め、誤検知を見直してから保護モードに移す」/ ch4-s2「EVE の例外は、範囲を狭く保ち、理由を書く」'
+- check: K04-18
+  item: ch4-s1 と ch4-s3
+  verdict: pass
+  quote: '共通: 語「誤検知」。ch4-s1「EVE は監視モードで始め、誤検知を見直してから保護モードに移す」/ ch4-s3「ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す」'
+- check: K04-18
+  item: ch4-s1 と ch4-s4
+  verdict: pass
+  quote: '共通: 語「誤検知」。ch4-s1「EVE は監視モードで始め、誤検知を見直してから保護モードに移す」/ ch4-s4「感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある」'
+- check: K04-18
+  item: ch4-s3 と ch4-s4
+  verdict: pass
+  quote: '共通: 語「ポートスキャン」「感度」「誤検知」。ch4-s3「ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す」/ ch4-s4「感度 Medium で出る誤検知は Low に下げると抑え…'
+- check: K04-18
+  item: ch4-s9 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登…'
+- check: K04-18
+  item: ch4-s9 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch5-s3 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-22
+  item: ch1-1
+  verdict: pass
+  quote: '土台に選ぶ基本ポリシー: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ / HOME_NET の設定値: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える / EXTERNAL_NET の扱い: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる'
+- check: K04-22
+  item: ch1-2
+  verdict: pass
+  quote: '推奨ルールを使う時期: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する / 誤検知の多いルールの洗い出し: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる'
+- check: K04-22
+  item: ch2-1
+  verdict: pass
+  quote: '影響レベルの元になる情報: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す / ホストの情報の不備による影響: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある / パケットビューで見る情報: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である'
+- check: K04-22
+  item: ch2-2
+  verdict: pass
+  quote: '件数の多いイベントの原因: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある / イベントの件数とルールの扱い: 件数が多いという理由だけで、ルールを無効にしない'
+- check: K04-22
+  item: ch3-1
+  verdict: pass
+  quote: 'Fastpath と Trust: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す / 検査から外す通信の条件: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う / ルールの動作と侵入イベント: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない / しきい値と抑制の働き: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける'
+- check: K04-22
+  item: ch3-2
+  verdict: pass
+  quote: '変更の範囲の絞り方: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ / 新旧の文書の勧め方: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う'
+- check: K04-22
+  item: ch4-1
+  verdict: pass
+  quote: '監視モードから保護モードへの移行: EVE は監視モードで始め、誤検知を見直してから保護モードに移す / EVE の例外の範囲と理由: EVE の例外は、範囲を狭く保ち、理由を書く'
+- check: K04-22
+  item: ch4-2
+  verdict: pass
+  quote: '検出モードと感度の初期設定: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す / 感度 Low の効果と見逃し: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある / 検出から外す送信元: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える'
+- check: K04-22
+  item: ch4-3
+  verdict: fail
+  quote: '独自のフィードの始め方: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする / Do Not Block に加える宛先: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す'
+  reason: 節の要点の主語「Security Intelligence」が、節内のどのスライドの題にも要点にもない。題と要点だけでは節の要点が導けない
+- check: K04-22
+  item: ch4-4
+  verdict: pass
+  quote: 'URL の評価と遮断の範囲: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る / 例外のルールと異議の申し立て: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す / クリーンリストによる上書き: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする'
+- check: K04-22
+  item: ch5-1
+  verdict: pass
+  quote: '変更の前後で比べる項目: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる / ロールバックが接続に与える影響: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる'
+- check: K04-22
+  item: ch5-2
+  verdict: pass
+  quote: 'LSP の更新と残る設定: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る / 調整しても残る誤検知の扱い: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する'

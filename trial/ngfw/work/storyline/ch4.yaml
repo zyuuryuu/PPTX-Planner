@@ -3,7 +3,7 @@ slides:
   chapter: ch4
   section: ch4-1
   question: EVE は、どのモードで始めるか
-  title: 監視モードから保護モードへの移行
+  title: EVE の初めのモード
   point: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
   qualifiers: []
   not_copied:
@@ -21,10 +21,12 @@ slides:
   question: EVE の誤検知は、どう例外にするか
   title: EVE の例外の範囲と理由
   point: EVE の例外は、範囲を狭く保ち、理由を書く
-  qualifiers:
-  - 7.6.0 版以降
-  - Management Center 10.x
-  not_copied: []
+  qualifiers: []
+  not_copied:
+  - qualifier: 7.6.0 版以降
+    reason: 要点の範囲に関わらない。例外リストを使える版の限定で、要点は例外の作り方だけを述べる
+  - qualifier: Management Center 10.x
+    reason: 要点の範囲に関わらない。例外が効く範囲の限定で、要点は例外の作り方だけを述べる
   provenance: cited
   from:
   - Q4.1
@@ -37,10 +39,11 @@ slides:
   section: ch4-2
   question: ポートスキャンの検出は、どの設定で始めるか
   title: 検出モードと感度の初期設定
-  point: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
-  qualifiers:
-  - 誤検知に対処した後
-  not_copied: []
+  point: ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す
+  qualifiers: []
+  not_copied:
+  - qualifier: イベントの件数が正確になり、誤検知に対処した後
+    reason: 要点が「件数を確かめ、誤検知に対処した後」と別の言い方で述べている
   provenance: cited
   from:
   - Q4.2
@@ -83,7 +86,7 @@ slides:
   section: ch4-3
   question: 独自のフィードは、すぐに遮断してよいか
   title: 独自のフィードの始め方
-  point: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+  point: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
   qualifiers:
   - 新しいか信頼度の低い独自のフィード
   not_copied: []
@@ -126,7 +129,7 @@ slides:
   chapter: ch4
   section: ch4-4
   question: URL の誤った遮断を、どう直すか
-  title: 例外のルールと異議の申し立て
+  title: URL の誤った遮断の直し方
   point: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
   qualifiers:
   - 分類や評価に同意できないとき
@@ -141,8 +144,8 @@ slides:
   chapter: ch4
   section: ch4-4
   question: ファイルの誤った判定を、どう直すか
-  title: クリーンリストによる上書き
-  point: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+  title: ファイルの判定の上書き
+  point: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
   qualifiers:
   - 判定が誤りだと分かっているファイル
   not_copied: []
