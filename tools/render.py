@@ -2341,27 +2341,28 @@ def render_cover(deck, i, ch, page, detail):
         ctx.diag('unrendered', 'この章で答える問い(章構成の question)がない', 'error', 'question')
     body = (f'<div class="cover"><div data-role="body" style="font-size:26px;color:{TEXT3}">第{i}章</div>'
             f'<div class="title" data-role="title">{E(ch.get("title") or "(題なし)")}</div>')
+    tight = detail and len([s for s in ch.get('sections') or [] if isinstance(s, dict)]) > 3   # 節が4つ以上なら、脚注と重ならないように間を詰める
     if q:
-        body += (f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:{30 if detail else 52}px">この章で答える問い</div>'
+        body += (f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:{(18 if tight else 30) if detail else 52}px">この章で答える問い</div>'
                  f'<div data-role="body" style="font-size:30px;line-height:1.45;margin-top:4px">{E(q)}</div>')
     foot = []
     if detail:
         quals = list(ch.get('qualifiers') or [])
         if ch.get('point'):
-            body += (f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:20px">章の要点</div>'
+            body += (f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:{10 if tight else 20}px">章の要点</div>'
                      f'<div class="point" data-role="point" style="margin-top:4px">{E(ch["point"])}</div>')
             ctx.point = ch['point']
         else:
             ctx.diag('unrendered', '章の要点がない', 'error', 'point')
         secs = [s for s in ch.get('sections') or [] if isinstance(s, dict)]
         if secs:
-            body += f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:20px">節の題と要点</div>'
+            body += f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:{10 if tight else 20}px">節の題と要点</div>'
         for j, sec in enumerate(secs, 1):
             p, sq = deck.section_point(sec.get('id'))
             same = sec.get('point_from') == 'chapter' or p == ch.get('point')
             quals = union(quals, [] if same else sq)
             ptxt = '(章の要点を引く)' if same else (p or '(要点なし)')
-            body += (f'<div data-role="body" style="font-size:{BODY}px;line-height:1.45;margin-top:8px;display:flex;gap:18px">'
+            body += (f'<div data-role="body" style="font-size:{BODY}px;line-height:{1.35 if tight else 1.45};margin-top:{4 if tight else 8}px;display:flex;gap:18px">'
                      f'<span style="flex:none;color:{TEXT3}">{i}.{j}</span><span><b>{E(sec.get("title", ""))}</b><br>{E(ptxt)}</span></div>')
         foot = qual_foot(deck, ctx, quals)
     body += '</div>'
