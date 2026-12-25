@@ -12,6 +12,8 @@
   body:
     type: text
     data:
+    - label: 基本ポリシー
+      text: 付属のポリシーで、保護の強さと接続のしやすさの釣り合いがそれぞれ違う（7.3 版）
     - label: Balanced Security and Connectivity の推奨の範囲
       text: 推奨される基本ポリシー（10.1 版）
     - label: Maximum Detection の推奨の範囲
@@ -22,6 +24,7 @@
   - F001
   - F002
   - F003
+  - F072
 - id: ch1-s2
   status: done
   title: HOME_NET の設定値
@@ -35,36 +38,38 @@
     type: text
     data:
     - label: 変数
-      text: HOME_NET
-    - label: 変更の前の値
+      text: ルールが検査する IP アドレスやポートなどを指すもの（7.3 版）
+    - label: HOME_NET の変更の前の値
       text: any（既定値）。誤検知を増やす場合がある（7.3 版）。
-    - label: 変更の後の値
+    - label: HOME_NET の変更の後の値
       text: ファイアウォールが守るネットワーク（10.1 版）
   sources:
   - F004
   - F005
+  - F073
 - id: ch1-s3
   status: done
   title: EXTERNAL_NET の扱い
   point: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
   qualifiers:
   - 内部の機器で誤検知が多すぎる場合
-  not_copied: []
+  not_copied:
+  - qualifier: 見込み
+    reason: 要点の範囲に関わらない。any のままにしたときの誤検知の増え方の限定で、要点は案内が分かれることだけを述べる
   provenance: cited
   body:
     type: text
     data:
     - label: 10.1 版の文書（Threat Protection Best Practices）
-      text: '対象の変数: HOME_NET のほかの変数'
-    - label: 10.1 版の文書（Threat Protection Best Practices）
-      text: '案内の内容: 値を変えないことを推奨'
+      text: HOME_NET のほかの変数は、値を変えないことを推奨
     - label: 7.3 版の文書（Intrusion Policy）
-      text: '対象の変数: EXTERNAL_NET'
-    - label: 7.3 版の文書（Intrusion Policy）
-      text: '案内の内容: 内部の機器で誤検知が多すぎる場合は、HOME_NET を除くことを検討'
+      text: 内部の機器で誤検知が多すぎる場合は、EXTERNAL_NET から HOME_NET を除くことを検討
+    - label: any のままにしたとき（7.3 版の文書）
+      text: 検知漏れはもっとも起こりにくい。誤検知は増える見込み。
   sources:
   - F006
   - F007
+  - F074
 - id: ch1-s4
   status: done
   title: 推奨ルールを使う時期
@@ -83,17 +88,15 @@
     type: text
     data:
     - label: 最初に行うこと
-      text: ネットワーク検出で、代表的なホストの情報を集める
+      text: ネットワーク検出で、代表的なホストの情報を集める（10.1 版）
     - label: 最初に確かめること
-      text: ホストを検出するルールか（既定のルールはアプリケーションだけを検出）
+      text: ネットワーク検出のルールが、ホストを検出する設定か（既定のルールはアプリケーションだけを検出）
     - label: 最初に確かめること
-      text: 境界の機器だけの構成ではないか（内部の通信が十分に見えていないおそれがある、7.3 版）
+      text: 境界の機器だけの構成ではないか（正確なホストの情報を得られるほど、内部の通信が見えていないおそれがある、7.3 版）
     - label: 次に行うこと
       text: 推奨ルールを実行する
     - label: 推奨ルールの働き
       text: ホストの情報から、環境に当てはまるルールを決める
-    - label: 次に確かめること
-      text: 代表的なホストの情報が集まった後か（10.1 版）
     - label: 最後に行うこと
       text: 変更を適用する
     - label: 最後に確かめること
@@ -106,7 +109,7 @@
 - id: ch1-s5
   status: done
   title: 誤検知の多いルールの洗い出し
-  point: 検知モードで Block のルールをアラートだけにし、防御モードを選ぶ前に、誤検知の多いルールを見つける
+  point: 防御モードを選ぶ前に、検知モードで Block のルールをアラートだけにすると、誤検知の多いルールを見つけられる
   qualifiers:
   - 検知モード
   - 防御モードを選ぶ前
@@ -115,16 +118,18 @@
   body:
     type: text
     data:
-    - label: 検知モードの使いどころ
-      text: 防御モードを選ぶ前に使える方法
     - label: 最初に行うこと
-      text: 検知モードで、Block のルールをアラートだけにする
-    - label: 最初に確かめること
-      text: Block のルールに一致しても、アラートだけが出ること
+      text: 侵入ポリシーの編集画面の Mode で、検知モードを選ぶ
+    - label: 検知モードの働き
+      text: Block のルールに一致しても、アラートだけを出す
     - label: 次に行うこと
       text: 出たアラートから、誤検知の多いルールを見つける
     - label: 最後に行うこと
       text: 防御モードを選ぶ
+    - label: 防御モードの働き
+      text: Block のルールに一致すると、アラートを出し、接続を落とす
   sources:
   - F012
   - F013
+  - F075
+  - F076

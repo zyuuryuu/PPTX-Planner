@@ -18,7 +18,7 @@ slides:
   section: ch3-1
   question: 信頼する通信なら、検査から外すほうが早いのではないか
   title: 検査から外す通信の条件
-  point: Fastpath は、スキャナの通信のように、信頼でき、セキュリティ機能の効果がない通信に使う
+  point: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
   qualifiers: []
   not_copied:
   - qualifier: 場合がある
@@ -53,7 +53,7 @@ slides:
   section: ch3-1
   question: 抑制としきい値は、何を減らすのか
   title: しきい値と抑制の働き
-  point: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+  point: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける（2014年の文書）
   qualifiers:
   - Snort 3
   - 7.2 版の時点
@@ -72,6 +72,7 @@ slides:
   - F037
   - F038
   - F071
+  - F079
   objection:
     claim: C3
     index: 1
@@ -94,7 +95,7 @@ slides:
   section: ch3-2
   question: 新旧の文書で、勧め方はどう違うか
   title: 新旧の文書の勧め方
-  point: 2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲がいちばん狭い変更を挙げる
+  point: 2014年の文書は信頼する通信を検査なしで通す場合の設定を、新しい文書は影響の範囲がいちばん狭い変更を勧める
   qualifiers: []
   not_copied: []
   provenance: cited

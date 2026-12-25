@@ -1,0 +1,174 @@
+# check-chapter-points(K07-49)。対象は restricted/points/views/ch1.yaml から ch5.yaml の30枚。
+# commit は、読んだ材料に版の情報がないため書いていない。
+# 不合格の reason の末尾の「案」は、題と要点の手順の定めによる。
+task: check-chapter-points
+target: all
+round: 1
+model: claude-sonnet-5-6
+results:
+  - check: K07-49
+    item: ch1-s1
+    verdict: pass
+    quote: "F002: is the recommended policy"
+  - check: K07-49
+    item: ch1-s2
+    verdict: pass
+    quote: "F005: Set $HOME_NET to the networks protected by the firewall. / F004: The default value for both variables is “any”"
+  - check: K07-49
+    item: ch1-s3
+    verdict: fail
+    quote: "要点: 公式の文書により、避ける案内と条件付きで検討する案内に分かれる"
+    reason: >-
+      「公式の文書により…分かれる」は、文書ごとに案内が違うと読める。F006とF007には、出た文書の情報がなく、
+      別の文書かを確かめられない(材料の不足。出典で別の公式の文書と確かめられれば、裁定で却下できる)。
+      案(要点): EXTERNAL_NET は変えないのが推奨である。内部の機器で誤検知が多すぎる場合は、HOME_NET を除くことを検討する
+  - check: K07-49
+    item: ch1-s4
+    verdict: pass
+    quote: "F009: Run Cisco Recommendations after Network Discovery has collected representative host data."
+  - check: K07-49
+    item: ch1-s5
+    verdict: fail
+    quote: "要点: 誤検知の多いルールを見つける"
+    reason: >-
+      強さが違う。F013は「you might want block rules to alert only so you can identify …」で、任意の方法を述べる。
+      要点は、必ず行う手順と読める。
+      案(要点): 防御モードを選ぶ前に、検知モードで Block のルールをアラートだけにすると、誤検知の多いルールを見つけられる
+  - check: K07-49
+    item: ch2-s1
+    verdict: pass
+    quote: "F014: indicates the correlation between intrusion data, network discovery data, and vulnerability information"
+  - check: K07-49
+    item: ch2-s2
+    verdict: pass
+    quote: "F021: the system cannot assign Vulnerable (impact level 1: red) impact levels / F016: there is no entry for the host in the network map"
+  - check: K07-49
+    item: ch2-s3
+    verdict: pass
+    quote: "F018: does not contain packet information when the Transfer Packets option is disabled for the device"
+  - check: K07-49
+    item: ch2-s4
+    verdict: pass
+    quote: "F019: an attack, a vulnerable service, expected application behavior, a scanner, a protocol-detection issue, or an incorrect variable"
+  - check: K07-49
+    item: ch2-s5
+    verdict: pass
+    quote: "F020: Do not disable a signature only because it is noisy."
+  - check: K07-49
+    item: ch3-s1
+    verdict: pass
+    quote: "F023: bypasses all further inspection and handling / F024: only exempt from intrusion inspection and discovery"
+  - check: K07-49
+    item: ch3-s2
+    verdict: fail
+    quote: "要点: スキャナの通信のように、信頼でき、セキュリティ機能の効果がない通信"
+    reason: >-
+      事実にない理由を述べる。F025は、スキャナの通信を、誤検知を多く生む場合がある通信の例に挙げる。
+      信頼でき、効果がないとは述べない。要点は、どのスキャナの通信も信頼できると読める。
+      案(要点): Fastpath は、信頼できるスキャナの通信のように、信頼でき、セキュリティ機能の効果がない通信に使う
+  - check: K07-49
+    item: ch3-s3
+    verdict: pass
+    quote: "F028: Generates only events / F029: No events are generated / F030: available only for custom rules / F031: No events are generated"
+  - check: K07-49
+    item: ch3-s4
+    verdict: pass
+    quote: "F035: Suppression does not prevent drop rules from dropping traffic / F071: limits intrusion rule alerting"
+  - check: K07-49
+    item: ch3-s5
+    verdict: pass
+    quote: "F039: Prefer the narrowest change, for example, limit the rule to the correct application or network."
+  - check: K07-49
+    item: ch3-s6
+    verdict: fail
+    quote: "題: 新旧の文書の勧め方 / 要点: 新しい文書は"
+    reason: >-
+      事実にない範囲を述べる。F039には年も版もなく、2014年の文書より新しいかを確かめられない
+      (材料の不足。出典の日付で新しいと確かめられれば、裁定で却下できる)。
+      案(題): 信頼する通信と、変更の範囲の勧め。
+      案(要点): 2014年の技術文書は、信頼する通信を検査なしで通す方法を挙げる。影響の範囲がいちばん狭い変更を選ぶ勧めもある
+  - check: K07-49
+    item: ch4-s1
+    verdict: fail
+    quote: "要点: 誤検知を見直してから保護モードに移す"
+    reason: >-
+      事実が並べる項目が落ちる。F050は、プロセス名、脅威の信頼度、誤検知の3つを見直すとする。
+      要点は、誤検知だけを見直せばよいと読める。
+      案(要点): EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
+  - check: K07-49
+    item: ch4-s2
+    verdict: pass
+    quote: "F052: keep EVE exceptions narrow and include a reason"
+  - check: K07-49
+    item: ch4-s3
+    verdict: fail
+    quote: "要点: 件数を確かめ"
+    reason: >-
+      条件が弱い。F060は「only after the event rate is accurate」で、件数が正確になることを条件とする。
+      確かめるだけで移せると読める。
+      案(要点): ポートスキャンの検出は、検出モードと感度 Medium で始める。件数が正確になり、誤検知に対処した後にだけ、防御モードへ移す
+  - check: K07-49
+    item: ch4-s4
+    verdict: pass
+    quote: "F057: to suppress false positives, but remember that some types of port scans … might be missed"
+  - check: K07-49
+    item: ch4-s5
+    verdict: fail
+    quote: "要点: 確認済みの信頼できる送信元だけを加え"
+    reason: >-
+      条件が落ちる。F058は「when their scanning-like traffic is expected」を条件とする。
+      確認済みで信頼できれば、どの送信元も加えてよいと読める。
+      案(要点): Ignore Scanner には、スキャンに似た通信が想定される、確認済みの信頼できる送信元だけを加える。Ignore Target は控えめに使う
+  - check: K07-49
+    item: ch4-s6
+    verdict: pass
+    quote: "F061: Place new or lower-confidence custom feeds in monitor-only mode first"
+  - check: K07-49
+    item: ch4-s7
+    verdict: fail
+    quote: "要点: 誤って遮断した宛先は…遮断から外す"
+    reason: >-
+      対象が広い。F063で Do Not Block が免除するのは、Block のリストによる遮断だけである。
+      要点は、どの機能で遮断した宛先も外せると読める。
+      案(要点): Security Intelligence の Block のリストで誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加える
+  - check: K07-49
+    item: ch4-s8
+    verdict: pass
+    quote: "F065: recommended to block URLs having Untrusted reputation / F064: Block Questionable reputation only if you have an aggressive security posture"
+  - check: K07-49
+    item: ch4-s9
+    verdict: fail
+    quote: "要点: 異議を申し立てる / 題: 誤った遮断の直し方"
+    reason: >-
+      強さが違う。F067は「allows you to challenge」で、申し立てができると述べるだけである。
+      また、題の「誤った遮断」は、F066とF067にない範囲である。F066は、ほかのルールへの例外の作り方を述べる。
+      案(題): URL の例外と、分類や評価への異議。
+      案(要点): URL の例外のルールは一般のルールより上に置く。Talos の分類や評価に同意できないときは、異議を申し立てられる
+  - check: K07-49
+    item: ch4-s10
+    verdict: pass
+    quote: "F069: To treat a file as if the AMP cloud assigned a clean disposition, add the file to the clean list."
+  - check: K07-49
+    item: ch5-s1
+    verdict: pass
+    quote: "F045: Compare event volume, application health, throughput, and Snort resource utilization before and after major inspection changes."
+  - check: K07-49
+    item: ch5-s2
+    verdict: pass
+    quote: "F043: Executing a rollback terminates all existing connections"
+  - check: K07-49
+    item: ch5-s3
+    verdict: fail
+    quote: "要点: 手動で有効にしたルールと例外の登録は"
+    reason: >-
+      事実が並べる対象の一部が落ちる。F070は、例外のほかに復号の除外(decryption bypasses)も見直すとする。
+      「例外の登録」に復号の除外が含まれるとは読み切れない。
+      案(要点): 手動で有効にしたルール、例外の登録、復号の除外は、今も要るかを定期的に見直す
+  - check: K07-49
+    item: ch5-s4
+    verdict: fail
+    quote: "題: 調整しても残る誤検知の扱い"
+    reason: >-
+      事実にない条件を述べる。F049は、害のない通信でアラートを出すルールを見つけたら報告するとする。
+      「調整しても残る」場合に限るとは述べない。
+      案(題): 害のない通信で反応するルールの報告

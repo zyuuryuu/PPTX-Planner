@@ -1,0 +1,117 @@
+# 題と要点と、根拠の事実(tools/points_brief.py が作った。直さない)
+slides:
+- id: ch3-s1
+  題: Fastpath と Trust
+  要点: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+  出どころ: cited
+  事実:
+  - id: F023
+    statement: プレフィルタの Fastpath は、以後の全ての検査と処理を通さない
+    quote: Fastpathing traffic in the prefilter stage bypasses all further inspection and handling.
+  - id: F024
+    statement: アクセス制御の Trust は、侵入の検査とネットワーク検出だけを免除する
+    quote: Traffic trusted by access control rules is only exempt from intrusion inspection and discovery.
+- id: ch3-s2
+  題: 検査から外す通信の条件
+  要点: Fastpath は、スキャナの通信のように、信頼でき、セキュリティ機能の効果がない通信に使う
+  出どころ: cited
+  事実:
+  - id: F025
+    statement: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
+    quote: Some examples of traffic that you can set fastpath prefiltering for are given below. VPN traffic that is going through the device. That is, the device is not an endpoint in the VPN topology. SQL traffic between trusted endpoints on the internal network. Scanner traffic. Scanner probes can create a lot of false-positive responses from intrusion policies.
+    qualifiers:
+    - 場合がある
+  - id: F026
+    statement: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+    quote: Use this action for traffic that you can trust and that would not benefit from any of the security features available.
+- id: ch3-s3
+  題: ルールの動作と侵入イベント
+  要点: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+  出どころ: cited
+  事実:
+  - id: F028
+    statement: Alert は、イベントだけを生成し、パケットも接続も落とさない
+    quote: Alert — Generates only events for matching packet and does not drop packet or connection.
+  - id: F029
+    statement: Disable は、そのルールで通信を照合せず、イベントも生成しない
+    quote: Disable —Does not match traffic against this rule. No events are generated.
+  - id: F030
+    statement: Pass は、自作のルールだけで使え、付属のルールでは使えない
+    quote: The Pass action is available only for custom rules and not for system-provided rules.
+  - id: F031
+    statement: Pass は、イベントを生成せず、以後の Snort のルールで評価せずにパケットを通す
+    quote: Pass — No events are generated, allows packet to pass without further evaluation by any subsequent Snort rules.
+- id: ch3-s4
+  題: しきい値と抑制の働き
+  要点: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+  出どころ: cited
+  事実:
+  - id: F034
+    statement: 抑制するとイベントは出なくなるが、Snort は通信の処理を続けるため、性能の問題が起きる場合がある
+    quote: Suppression can lead performance issues, because while no events are generated, Snort still has to process the traffic.
+    qualifiers:
+    - 場合がある
+  - id: F035
+    statement: 抑制しても、通信を落とすルールは働き続け、イベントが出ないまま通信が落ちる場合がある
+    quote: Suppression does not prevent drop rules from dropping traffic, so traffic may be silently dropped when it matches with drop rule.
+    qualifiers:
+    - 場合がある
+  - id: F036
+    statement: Snort 3 では、抑制はルールごとの設定で、全てのポリシーに効く
+    quote: Rule suppressions are per rule (apply to all policies).
+    qualifiers:
+    - Snort 3
+    - 7.2 版の時点
+  - id: F037
+    statement: Snort 3 では、しきい値はルールごとの設定で、全てのポリシーに効く
+    quote: Rule thresholds are per rule (apply to all policies).
+    qualifiers:
+    - Snort 3
+    - 7.2 版の時点
+  - id: F038
+    statement: しきい値は、通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルールに向く
+    quote: This is a good option to configure when a rule is expected to regularly trigger a limited number of events on normal traffic, but could be an indication of a problem if more than a certain number of packets match the rule.
+    qualifiers:
+    - 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+  - id: F071
+    statement: Snort 3 の全体のしきい値は、アラートをルールと宛先の IP アドレスごとに60秒に1件までに限る固定の値である
+    quote: This threshold limits intrusion rule alerting to one alert every 60 seconds per rule, per destination IP address. In Snort 2, this threshold can be adjusted or disabled. Snort 3 uses a fixed threshold.
+    qualifiers:
+    - Snort 3
+    - 7.2 版の時点
+- id: ch3-s5
+  題: 変更の範囲の絞り方
+  要点: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+  出どころ: cited
+  事実:
+  - id: F039
+    statement: 変更は、適切なアプリケーションかネットワークにルールを限るなど、いちばん狭いものを選ぶ
+    quote: Prefer the narrowest change, for example, limit the rule to the correct application or network.
+  - id: F041
+    statement: 調整は、検知の範囲を弱めずに誤検知を減らすものとする
+    quote: Tuning should reduce false positives without weakening coverage.
+- id: ch3-s6
+  題: 新旧の文書の勧め方
+  要点: 2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲がいちばん狭い変更を挙げる
+  出どころ: cited
+  事実:
+  - id: F039
+    statement: 変更は、適切なアプリケーションかネットワークにルールを限るなど、いちばん狭いものを選ぶ
+    quote: Prefer the narrowest change, for example, limit the rule to the correct application or network.
+  - id: F040
+    statement: 2014年の技術文書は、信頼する通信を検査なしで通す最善の方法として、侵入ポリシーを付けない Trust か Allow を挙げる
+    quote: The best option for permitting trusted traffic to pass through a Sourcefire appliance without inspection is enabling Trust or Allow action without an associated Intrusion Policy.
+    qualifiers:
+    - 2014年
+    - 信頼する通信
+terms:
+- 語: ルール
+  定義: 攻撃の通信を見つける条件と、一致したときの動作の組
+- 語: ネットワーク検出
+  定義: 通信を見て、ホストやアプリケーションの情報を集める機能
+- 語: 侵入イベント
+  定義: ルールに一致した通信の記録
+- 語: しきい値
+  定義: 一定の時間に出すイベントの件数を限る設定
+- 語: 抑制
+  定義: ルールごとに、侵入イベントを出さないようにする設定

@@ -1,0 +1,841 @@
+# 章の作業票(tools/chapter_brief.py が作った。直さない)
+chapter_id: ch3
+note: tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引き。侵入防御を中心に、ほかの機能の誤検知も扱う。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  FMC でイベントを見て、侵入ポリシーなどのセキュリティの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎。FMC の画面の基本操作。侵入防御が署名で攻撃を検知すること。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 30
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+chapter:
+  id: ch3
+  kind: body
+  title: 侵入防御の調整の選び方
+  question: どの方法を、どう選べばよいか
+  point: 方法ごとの影響を比べ、影響の範囲がいちばん狭いものを選ぶ
+  claims:
+  - C3
+  sections:
+  - id: ch3-1
+    title: 方法ごとの影響の違い
+    point: Fastpath と Trust は検査を、Disable は検知を、しきい値と抑制は侵入イベントだけを減らす
+    qualifiers:
+    - 場合がある
+    - Allow か Interactive Block のルール
+    - Snort 3
+    - 2014年
+    - 7.2 版の時点
+    - 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+    from:
+    - Q3.1
+    - Q3.2
+    - Q3.3
+  - id: ch3-2
+    title: 選ぶ順
+    point: 2014年の文書は信頼する通信を検査なしで通す場合の設定を、新しい文書は影響の範囲がいちばん狭い変更を勧める
+    from:
+    - Q3.4
+  slides: 6
+  slides_reason: 読み手の懸念(検知漏れと、ほかの方法)に答える章のため、多く充てる
+qualifiers_at: footnote
+slides:
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: 通信を検査から外すと、何の検査が外れるか
+  title: Fastpath と Trust
+  point: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F023
+  - F024
+  proof:
+    relation: contrast-options
+    real: false
+    show: 左に Fastpath、右に Trust を置き、同じ2行で比べる。1行目は設定する所で、左が「プレフィルタ」、右が「アクセス制御」。2行目は外れるもので、左が「以後の全ての検査と処理」、右が「侵入の検査とネットワーク検出だけ」。版は「7.7 版」と図の近くに書く
+    focus: 外れるものの行で、Fastpath は以後の全て、Trust は侵入の検査とネットワーク検出の2つだけと、範囲が違うこと
+    facts:
+    - F023
+    - F024
+    axis: null
+    base: none
+    holds:
+    - comparable
+    - opposed
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: 信頼する通信なら、検査から外すほうが早いのではないか
+  title: 検査から外す通信の条件
+  point: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。スキャナの通信が誤検知を生むことの限定で、要点も中身も、そのことに触れない
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F025
+  - F026
+  objection:
+    claim: C3
+    index: 0
+  proof:
+    relation: branching-flow
+    real: false
+    show: 1つ目に「信頼できる通信か」、2つ目に「セキュリティ機能の効果がない通信か」を確かめる。両方が「はい」なら Fastpath を設定し、どちらかが「いいえ」なら使わない。設定できる通信の例として、スキャナの通信を挙げる(7.7 版)
+    focus: 信頼できるだけでは Fastpath に進まず、セキュリティ機能の効果がないことも満たして初めて進むこと
+    facts:
+    - F025
+    - F026
+    axis: null
+    base: none
+    holds:
+    - ordered
+    - connected
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-1
+  question: ルールの動作を変えると、検知はどうなるか
+  title: ルールの動作と侵入イベント
+  point: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F028
+  - F029
+  - F030
+  - F031
+  proof:
+    relation: list
+    relation_reason: 3つの動作は互いに独立していて、2案の対比に収まらず、順序や上下の関係もないため
+    real: false
+    show: Alert、Disable、Pass の3つを上から並べ、それぞれに侵入イベントの有無と通信の扱いを書く。Alert は「イベントを残す」「パケットも接続も落とさない」。Disable は「イベントを残さない」「そのルールで照合しない」。Pass は「イベントを残さない」「以後の Snort のルールで評価せずに通す」とし、名前の横に「自作のルールだけ」と書く
+    focus: この3つの動作のうち、侵入イベントを残すのは Alert で、Disable と、自作のルールで使う Pass は残さないこと
+    facts:
+    - F028
+    - F029
+    - F030
+    - F031
+    axis: 誤検知の調整で使う動作ごとの、侵入イベントの有無
+    base: none
+    holds: []
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-1
+  question: 抑制としきい値は、何を減らすのか
+  title: しきい値と抑制の働き
+  point: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける（2014年の文書）
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  not_copied:
+  - qualifier: 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+    reason: 要点の範囲に関わらない。しきい値に向くルールの限定で、要点は向くルールに触れない
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。性能の問題と、イベントが出ないまま落ちることの限定で、要点はどちらにも触れない
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F034
+  - F035
+  - F036
+  - F037
+  - F038
+  - F071
+  - F079
+  objection:
+    claim: C3
+    index: 1
+  proof:
+    relation: contrast-options
+    real: false
+    show: しきい値と抑制を、同じ項目で比べる。減らすものは、両方とも「侵入イベント」。イベントの出方は、しきい値が「件数を減らす(2014年の文書)」、抑制が「出なくなる(2014年の文書)」。例として、Snort 3 の全体のしきい値は「ルールと宛先の IP アドレスごとに60秒に1件までで、変えられない(7.2 版の時点)」とする。抑制の注意として「通信を落とすルールは働き続け、イベントが出ないまま通信が落ちる場合がある(2014年の文書)」、両方の注意として「どちらもルールごとの設定で、全てのポリシーに効く(Snort 3、7.2 版の時点)」を書く
+    focus: しきい値も抑制も減らすのは侵入イベントで、全てのポリシーに効き、抑制しても通信を落とすルールは働き続けること
+    facts:
+    - F034
+    - F035
+    - F036
+    - F037
+    - F038
+    - F071
+    - F079
+    axis: null
+    base: none
+    holds:
+    - comparable
+    - opposed
+- id: ch3-s5
+  chapter: ch3
+  section: ch3-2
+  question: 方法が複数あるとき、どれから選ぶか
+  title: 変更の範囲の絞り方
+  point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F039
+  - F041
+  proof:
+    relation: statement
+    relation_reason: 選び方の決まりを1つ述べ、根拠の事実に比べる項目がないため
+    real: false
+    show: 中央に「いちばん狭い変更を選ぶ」と大きく書く。すぐ下に、狭い変更の例として「ルールを、適切なアプリケーションかネットワークに限る」と書き、その下に、調整の目的として「検知の範囲を弱めずに、誤検知を減らす」と小さく添える
+    focus: 方法を選ぶ基準は変更の狭さで、ルールを適切なアプリケーションかネットワークに限ることがその例であること
+    facts:
+    - F039
+    - F041
+    axis: null
+    base: none
+    holds: []
+- id: ch3-s6
+  chapter: ch3
+  section: ch3-2
+  question: 新旧の文書で、勧め方はどう違うか
+  title: 新旧の文書の勧め方
+  point: 2014年の文書は信頼する通信を検査なしで通す場合の設定を、新しい文書は影響の範囲がいちばん狭い変更を勧める
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F039
+  - F040
+  proof:
+    relation: contrast-options
+    real: false
+    show: 2014年の技術文書(2014-07-10)と、10.1 版の文書の勧め方を並べる。1つ目は勧める場面で、2014年の文書が「信頼する通信を検査なしで通す場合」、10.1 版の文書が「調整で変更を選ぶ場合」。2つ目は勧める内容で、2014年の文書が「侵入ポリシーを付けない Trust か Allow」、10.1 版の文書が「いちばん狭い変更。例は、適切なアプリケーションかネットワークにルールを限ること」。強調は 10.1 版の文書だけに付ける
+    focus: 挙げる方法が、2014年の文書では信頼する通信を検査なしで通すこと、新しい文書ではいちばん狭い変更を選ぶことと、違っていること
+    facts:
+    - F039
+    - F040
+    axis: null
+    base: none
+    holds:
+    - comparable
+neighbors:
+- chapter: ch2
+  slides:
+  - id: ch2-s1
+    title: 影響レベルの元になる情報
+    point: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  - id: ch2-s2
+    title: ホストの情報の不備による影響
+    point: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+  - id: ch2-s3
+    title: パケットビューで見る情報
+    point: パケットビューは、パケットの転送を無効にした機器を除き、ルールに関わるパケットの情報を示す
+  - id: ch2-s4
+    title: 件数の多いイベントの原因
+    point: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+  - id: ch2-s5
+    title: イベントの件数とルールの扱い
+    point: 件数が多いという理由だけで、ルールを無効にしない
+- chapter: ch4
+  slides:
+  - id: ch4-s1
+    title: EVE の初めのモード
+    point: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
+  - id: ch4-s2
+    title: EVE の例外の範囲と理由
+    point: EVE の例外は、範囲を狭く保ち、理由を書く
+  - id: ch4-s3
+    title: 検出モードと感度の初期設定
+    point: ポートスキャンは検出モードと感度 Medium で始め、件数が正確になり、誤検知に対処した後にだけ、防御モードへ移す
+  - id: ch4-s4
+    title: 感度 Low の効果と見逃し
+    point: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+  - id: ch4-s5
+    title: 検出から外すホスト
+    point: Ignore Scanner に加えるのは、スキャンに似た通信が想定される、確認済みの信頼できる送信元だけにする
+  - id: ch4-s6
+    title: 独自のフィードの始め方
+    point: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
+  - id: ch4-s7
+    title: Do Not Block に加える宛先
+    point: Block のリストで誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて、その遮断から外す
+  - id: ch4-s8
+    title: URL の評価と遮断の範囲
+    point: 評価が Untrusted の URL は遮断し、Questionable の遮断は厳しい方針の組織に限る
+  - id: ch4-s9
+    title: URL の例外と、分類や評価への異議
+    point: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てられる
+  - id: ch4-s10
+    title: ファイルの判定の上書き
+    point: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+facts:
+- id: F023
+  statement: プレフィルタの Fastpath は、以後の全ての検査と処理を通さない
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Prefilter Policies
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Fastpathing traffic in the prefilter stage bypasses all further inspection and handling.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F024
+  statement: アクセス制御の Trust は、侵入の検査とネットワーク検出だけを免除する
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Prefilter Policies
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Traffic trusted by access control rules is only exempt from intrusion inspection and discovery.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F025
+  statement: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Prefilter Policies
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Some examples of traffic that you can set fastpath prefiltering for are given below. VPN traffic that is going through the device. That is, the device is not an endpoint in the VPN topology. SQL traffic between trusted endpoints on the internal network. Scanner traffic. Scanner probes can create a lot of false-positive responses from intrusion policies.
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F026
+  statement: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Prefilter Policies
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Use this action for traffic that you can trust and that would not benefit from any of the security features available.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F028
+  statement: Alert は、イベントだけを生成し、パケットも接続も落とさない
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Alert — Generates only events for matching packet and does not drop packet or connection.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F029
+  statement: Disable は、そのルールで通信を照合せず、イベントも生成しない
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Disable —Does not match traffic against this rule. No events are generated.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F030
+  statement: Pass は、自作のルールだけで使え、付属のルールでは使えない
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: The Pass action is available only for custom rules and not for system-provided rules.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F031
+  statement: Pass は、イベントを生成せず、以後の Snort のルールで評価せずにパケットを通す
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Pass — No events are generated, allows packet to pass without further evaluation by any subsequent Snort rules.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F034
+  statement: 抑制するとイベントは出なくなるが、Snort は通信の処理を続けるため、性能の問題が起きる場合がある
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: Suppression can lead performance issues, because while no events are generated, Snort still has to process the traffic.
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F035
+  statement: 2014年の技術文書によると、抑制しても、通信を落とすルールは働き続け、イベントが出ないまま通信が落ちる場合がある
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: Suppression does not prevent drop rules from dropping traffic, so traffic may be silently dropped when it matches with drop rule.
+  qualifiers:
+  - 2014年
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F036
+  statement: Snort 3 では、抑制はルールごとの設定で、全てのポリシーに効く
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Rule suppressions are per rule (apply to all policies).
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  verified: true
+- id: F037
+  statement: Snort 3 では、しきい値はルールごとの設定で、全てのポリシーに効く
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Rule thresholds are per rule (apply to all policies).
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  verified: true
+- id: F038
+  statement: しきい値は、通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルールに向く
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: This is a good option to configure when a rule is expected to regularly trigger a limited number of events on normal traffic, but could be an indication of a problem if more than a certain number of packets match the rule.
+  qualifiers:
+  - 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+  origin: Cisco
+  verified: true
+- id: F039
+  statement: 変更は、適切なアプリケーションかネットワークにルールを限るなど、いちばん狭いものを選ぶ
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Prefer the narrowest change, for example, limit the rule to the correct application or network.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F040
+  statement: 2014年の技術文書は、信頼する通信を検査なしで通す最善の方法として、侵入ポリシーを付けない Trust か Allow を挙げる
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: The best option for permitting trusted traffic to pass through a Sourcefire appliance without inspection is enabling Trust or Allow action without an associated Intrusion Policy.
+  qualifiers:
+  - 2014年
+  - 信頼する通信
+  origin: Cisco
+  verified: true
+- id: F041
+  statement: 調整は、検知の範囲を弱めずに誤検知を減らすものとする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Tuning should reduce false positives without weakening coverage.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F071
+  statement: Snort 3 の全体のしきい値は、アラートをルールと宛先の IP アドレスごとに60秒に1件までに限る固定の値である
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: This threshold limits intrusion rule alerting to one alert every 60 seconds per rule, per destination IP address. In Snort 2, this threshold can be adjusted or disabled. Snort 3 uses a fixed threshold.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  verified: true
+- id: F079
+  statement: しきい値は、侵入イベントの件数を減らすために使える
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: You can use Threshold to reduce the number of intrusion events.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+model: null
+states:
+  chapter: ch3
+  entry:
+    terms:
+    - 誤検知
+    - 検知漏れ
+    - 調整
+    - 侵入ポリシー
+    - ルール
+    - 侵入イベント
+    - ポートスキャン
+    - 基本ポリシー
+    - 推奨ルール
+    - ホストの情報
+    - ネットワーク検出
+    - 変数
+    - 検知モード
+    - 防御モード
+    - 影響レベル
+    - パケットビュー
+    accepted:
+    - C1
+    - C2
+    open_questions:
+    - 原因ごとに、どの方法を選べばよいか
+  exit:
+    terms:
+    - 誤検知
+    - 検知漏れ
+    - 調整
+    - 侵入ポリシー
+    - ルール
+    - 侵入イベント
+    - ポートスキャン
+    - 基本ポリシー
+    - 推奨ルール
+    - ホストの情報
+    - ネットワーク検出
+    - 変数
+    - 検知モード
+    - 防御モード
+    - 影響レベル
+    - パケットビュー
+    - しきい値
+    - 抑制
+    accepted:
+    - C1
+    - C2
+    - C3
+    answered:
+    - 原因ごとに、どの方法を選べばよいか
+    open_questions:
+    - 侵入防御のほかの機能の誤検知を、どう減らすか
+    concerns_answered:
+    - 調整したせいで、本物の攻撃を見逃さないか
+    - ルールを止める以外に、どの方法があるのか分からない
+style:
+  production: manuscript
+  limits:
+    max_claims: 5
+    summary_max_chars: 80
+    title_max_chars: 20
+    point_max_chars: 60
+    section_max_slides: 6
+    section_summary_min_slides: 4
+    max_commas: 3
+    max_kanji_run: 8
+    max_no_chain: 2
+    sentence_max_chars:
+      default: 60
+      summary: 80
+    max_same_word: 3
+  rules:
+  - id: R001
+    rule: 情報を足さない飾りの形容を書かない
+    reason: 読み手の注意を、情報のない語に使わせない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R002
+    rule: 資料を作る過程の内部の書き方を、資料に出さない
+    reason: 読み手は、資料を作った過程の言い方を知らない
+    check: mechanical
+    forbid:
+    - 依頼者
+    issue: null
+    exceptions: []
+terms:
+- id: T-false-positive
+  term: 誤検知
+  kind: noun
+  definition: 害のない通信やファイルを、脅威として検知するか遮断すること
+  defined_in: null
+  no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う
+- id: T-miss
+  term: 検知漏れ
+  kind: noun
+  definition: 攻撃の通信やファイルを、検知できないこと
+  defined_in: null
+  no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う
+- id: T-tuning
+  term: 調整
+  kind: noun
+  definition: 誤検知を減らすために、設定を変えること
+  defined_in: null
+  no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う
+- id: T-base-policy
+  term: 基本ポリシー
+  kind: noun
+  definition: 侵入ポリシーの土台として選ぶ、Cisco が付属で出すポリシー
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-intrusion-policy
+  term: 侵入ポリシー
+  kind: noun
+  definition: 侵入防御のルールと動作をまとめた設定
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-rule
+  term: ルール
+  kind: noun
+  definition: 攻撃の通信を見つける条件と、一致したときの動作の組
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-recommended-rule
+  term: 推奨ルール
+  kind: noun
+  definition: ホストの情報をもとに、有効にするルールを提案する機能
+  defined_in: ch1-s4
+  no_definition: null
+- id: T-host-info
+  term: ホストの情報
+  kind: noun
+  definition: ネットワーク検出が集めた、ホストの OS、サービス、脆弱性などの情報
+  defined_in: ch1-s4
+  no_definition: null
+- id: T-discovery
+  term: ネットワーク検出
+  kind: noun
+  definition: 通信を見て、ホストやアプリケーションの情報を集める機能
+  defined_in: ch1-s4
+  no_definition: null
+- id: T-variable
+  term: 変数
+  kind: noun
+  definition: ルールが対象のネットワークやポートを指すために使う値
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-detection-mode
+  term: 検知モード
+  kind: noun
+  definition: Block のルールに一致しても、イベントだけを出す検査のモード
+  defined_in: ch1-s5
+  no_definition: null
+- id: T-prevention-mode
+  term: 防御モード
+  kind: noun
+  definition: 見つけた脅威の通信を遮断するモード。侵入防御とポートスキャンの検出にある
+  defined_in: ch1-s5
+  no_definition: null
+- id: T-event
+  term: 侵入イベント
+  kind: noun
+  definition: ルールに一致した通信の記録
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-impact-level
+  term: 影響レベル
+  kind: noun
+  definition: 侵入のデータと、ホストの情報や脆弱性との関連を示す段階
+  defined_in: ch2-s1
+  no_definition: null
+- id: T-packet-view
+  term: パケットビュー
+  kind: noun
+  definition: 侵入イベントを起こしたパケットの情報を示す画面
+  defined_in: ch2-s3
+  no_definition: null
+- id: T-threshold
+  term: しきい値
+  kind: noun
+  definition: 侵入イベントの件数を減らす設定
+  defined_in: ch3-s4
+  no_definition: null
+- id: T-suppression
+  term: 抑制
+  kind: noun
+  definition: ルールごとに、侵入イベントを出さないようにする設定
+  defined_in: ch3-s4
+  no_definition: null
+- id: T-eve
+  term: EVE
+- id: T-port-scan
+  term: ポートスキャン
+  kind: noun
+  definition: 開いているポートやホストを探すために、多くの宛先に接続を試みること
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-ignore-scanner
+  term: Ignore Scanner
+- id: T-ignore-target
+  term: Ignore Target
+- id: T-si
+  term: Security Intelligence
+- id: T-do-not-block
+  term: Do Not Block
+- id: T-clean-list
+  term: クリーンリスト
+- id: T-eve-monitor
+  term: 監視モード
+- id: T-eve-protect
+  term: 保護モード
+- id: T-scan-detect
+  term: 検出モード
+- id: T-sensitivity
+  term: 感度
+- id: T-custom-feed
+  term: 独自のフィード
+- id: T-rollback
+  term: ロールバック
+promises: []

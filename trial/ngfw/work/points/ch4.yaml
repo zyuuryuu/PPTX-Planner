@@ -1,0 +1,168 @@
+# 題と要点と、根拠の事実(tools/points_brief.py が作った。直さない)
+slides:
+- id: ch4-s1
+  題: EVE の初めのモード
+  要点: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+  出どころ: cited
+  事実:
+  - id: F050
+    statement: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから、保護モードに移す
+    quote: Start in Monitor mode and review process names, threat confidence and false positives before moving to Protect mode.
+  - id: F051
+    statement: EVE の遮断のしきい値が Very High のとき、悪意があると検知し、脅威の信頼度が 99% 以上の通信を遮断する
+    quote: The block threshold configured in the below example is Very High, which means that traffic detected as malicious with Encrypted Visibility Threat Confidence Score 99% and above will be blocked.
+    qualifiers:
+    - 遮断のしきい値が Very High のとき
+- id: ch4-s2
+  題: EVE の例外の範囲と理由
+  要点: EVE の例外は、範囲を狭く保ち、理由を書く
+  出どころ: cited
+  事実:
+  - id: F052
+    statement: EVE の例外は、範囲を狭く保ち、理由を書く
+    quote: keep EVE exceptions narrow and include a reason
+  - id: F053
+    statement: EVE の例外リストは、Threat Defense の 7.6.0 版以降で使える
+    quote: Exception list is supported only from threat defense version 7.6.0 or later.
+    qualifiers:
+    - 7.6.0 版以降
+  - id: F054
+    statement: Management Center 10.x では、EVE の例外リストは共通で、EVE を使う全てのアクセス制御ポリシーに効く
+    quote: In Management Center 10.x, the exception list is global and applies to all the access control policies that use EVE.
+    qualifiers:
+    - Management Center 10.x
+- id: ch4-s3
+  題: 検出モードと感度の初期設定
+  要点: ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す
+  出どころ: cited
+  事実:
+  - id: F055
+    statement: ポートスキャンの検出は、検出モードと既定の感度 Medium から始める
+    quote: Begin in Detection mode. Medium is the default sensitivity and is a practical starting point.
+  - id: F060
+    statement: ポートスキャンの防御モードには、イベントの件数が正確になり、誤検知に対処した後にだけ移す
+    quote: Move to Prevention mode only after the event rate is accurate and false positives have been addressed.
+    qualifiers:
+    - イベントの件数が正確になり、誤検知に対処した後
+- id: ch4-s4
+  題: 感度 Low の効果と見逃し
+  要点: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+  出どころ: cited
+  事実:
+  - id: F056
+    statement: 感度 Medium では、NAT の機器やプロキシなど、とても活発なホストが誤検知を生む場合がある
+    quote: Medium—This level uses moderate values for both the interval and port/protocol/host counts. However, very active hosts such as network address translators and proxies might generate false positives.
+    qualifiers:
+    - 感度 Medium
+    - 場合がある
+  - id: F057
+    statement: 感度を Low にすると誤検知は抑えられるが、遅いスキャンなど、一部のポートスキャンを見逃す場合がある
+    quote: Low—This level uses the shortest time window for portscan detection, coupled with high counts for ports, protocols, and hosts. Thus, you should see portscan events for the most aggressive scanners only. Select this sensitivity level to suppress false positives, but remember that some types of port scans, such as slow or filtered scans, might be missed.
+    qualifiers:
+    - 場合がある
+- id: ch4-s5
+  題: 検出から外すホスト
+  要点: Ignore Scanner には確認済みの信頼できる送信元だけを加え、Ignore Target は控えめに使う
+  出どころ: cited
+  事実:
+  - id: F058
+    statement: Ignore Scanner には、確認済みの信頼できる送信元だけを、スキャンに似た通信が想定される場合に加える
+    quote: Add only verified, trusted sources—such as authorized scanners, DNS servers, or web proxies—to Ignore Scanner when their scanning-like traffic is expected.
+    qualifiers:
+    - スキャンに似た通信が想定される場合
+  - id: F059
+    statement: Ignore Target は、選んだホストかネットワークでポートスキャンの検出を抑えるため、控えめに使う
+    quote: Use Ignore Target sparingly, because it suppresses port-scan detection for the selected hosts or networks.
+- id: ch4-s6
+  題: 独自のフィードの始め方
+  要点: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
+  出どころ: cited
+  事実:
+  - id: F061
+    statement: Security Intelligence では、新しいか信頼度の低い独自のフィードを、監視だけの設定で始め、一致を見直してから遮断にする
+    quote: Place new or lower-confidence custom feeds in monitor-only mode first, review the matches, and then enable blocking.
+    qualifiers:
+    - 新しいか信頼度の低い独自のフィード
+- id: ch4-s7
+  題: Do Not Block に加える宛先
+  要点: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+  出どころ: cited
+  事実:
+  - id: F062
+    statement: Do Not Block の登録は、確認済みの例外にだけ使う
+    quote: Use Do Not Block entries only for verified exceptions
+    qualifiers:
+    - 確認済みの例外
+  - id: F063
+    statement: Do Not Block のリストは Block のリストによる遮断を免除するが、一致した通信を自動で信頼も Fastpath もしない
+    quote: You can refine Security Intelligence Block listing with Do Not Block lists and monitor-only Block lists. These mechanisms exempt traffic from being blocked by a Block list, but do not automatically trust or fastpath matching traffic.
+- id: ch4-s8
+  題: URL の評価と遮断の範囲
+  要点: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+  出どころ: cited
+  事実:
+  - id: F064
+    statement: URL の評価が Questionable の通信の遮断は、誤検知を増やす場合があるため、厳しい方針の組織だけで使う
+    quote: Block Questionable reputation only if you have an aggressive security posture as it can increase false positives.
+    qualifiers:
+    - 場合がある
+  - id: F065
+    statement: URL の評価では、Untrusted の URL を遮断することが勧められている
+    quote: It is recommended to block URLs having Untrusted reputation.
+- id: ch4-s9
+  題: URL の誤った遮断の直し方
+  要点: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てる
+  出どころ: cited
+  事実:
+  - id: F066
+    statement: URL を手動で指定して例外を作るときは、例外のルールを、ほかに当たる一般のルールより上に置く
+    quote: If you use manual URL filtering to create exceptions to other rules, position the specific rule with the exceptions above the general rule that would otherwise apply.
+  - id: F067
+    statement: Talos が付けた URL の分類や評価に同意できないときは、異議を申し立てられる
+    quote: This task allows you to challenge URL categorizations or reputation scores when you disagree with the assignments made by Talos Intelligence.
+    qualifiers:
+    - 分類や評価に同意できないとき
+- id: ch4-s10
+  題: ファイルの判定の上書き
+  要点: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+  出どころ: cited
+  事実:
+  - id: F068
+    statement: AMP クラウドの判定が誤りだと分かっているファイルは、SHA-256 の値をファイルリストに加えて判定を上書きできる
+    quote: If a file has a disposition in the AMP cloud that you know to be incorrect, you can add the file's SHA-256 value to a file list that overrides the disposition from the cloud
+    qualifiers:
+    - 判定が誤りだと分かっているファイル
+  - id: F069
+    statement: ファイルをクリーンの判定として扱うには、クリーンリストに加える
+    quote: To treat a file as if the AMP cloud assigned a clean disposition, add the file to the clean list.
+terms:
+- 語: 誤検知
+  定義: 害のない通信やファイルを、脅威として検知するか遮断すること
+- 語: ルール
+  定義: 攻撃の通信を見つける条件と、一致したときの動作の組
+- 語: 防御モード
+  定義: 見つけた脅威の通信を遮断するモード。侵入防御とポートスキャンの検出にある
+- 語: EVE
+  定義: 暗号化された通信を復号せずに見て、送信元のアプリケーションや脅威を推定する機能
+- 語: ポートスキャン
+  定義: 開いているポートやホストを探すために、多くの宛先に接続を試みること
+- 語: Ignore Scanner
+  定義: ポートスキャンの検出で、送信元として無視するホストのリスト
+- 語: Ignore Target
+  定義: ポートスキャンの検出で、宛先として無視するホストのリスト
+- 語: Security Intelligence
+  定義: 評価の悪い IP アドレス、URL、ドメインの通信を、早い段階で遮断する機能
+- 語: Do Not Block
+  定義: Security Intelligence の遮断から外す、IP アドレスや URL のリスト
+- 語: クリーンリスト
+  定義: SHA-256 の値を登録したファイルを、クリーンの判定として扱うリスト
+- 語: 監視モード
+  定義: EVE で、通信を遮断せずに、結果だけを見るモード
+- 語: 保護モード
+  定義: EVE で、脅威の信頼度がしきい値以上の通信を遮断するモード
+- 語: 検出モード
+  定義: ポートスキャンの検出で、通信を遮断せずに、イベントを出すモード
+- 語: 感度
+  定義: ポートスキャンをどれだけ見つけやすくするかの段階。Low、Medium、High がある
+- 語: 独自のフィード
+  定義: Security Intelligence に、利用する組織が自分で加える、宛先の一覧

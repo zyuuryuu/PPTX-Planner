@@ -1,0 +1,535 @@
+# 章 ch4 の検査の記録
+# read_back は、章の作業票とスライド仕様を開く前に、スライドの文の写しだけから書いた
+read_back:
+- target: ch4-s1
+  answer: EVE はまず監視モードで動かし、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す。
+- target: ch4-s2
+  answer: EVE の例外は範囲を狭くし、理由を書き残す。例外リストは Threat Defense 7.6.0 以降で使え、Management Center 10.x では EVE を使う全アクセス制御ポリシーに共通で効く。
+- target: ch4-s3
+  answer: ポートスキャン検出は検出モードと既定の感度 Medium で始め、件数の正確さを確かめて誤検知に対処し、その後に限り防御モードへ移す。
+- target: ch4-s4
+  answer: 感度 Medium は活発なホスト(NAT 機器やプロキシなど)で誤検知を生む場合があり、Low に下げると抑えられるが、遅いスキャンなど一部を見逃す場合がある。
+- target: ch4-s5
+  answer: Ignore Scanner には、スキャンに似た通信が想定される確認済みの信頼できる送信元だけを加える。Ignore Target はポートスキャンの検出を抑えるホストやネットワークの指定で、控えめに使う。
+- target: ch4-s6
+  answer: 新しいか信頼度の低い独自の Security Intelligence フィードは、監視だけで始め、一致を見直してから遮断にする。
+- target: ch4-s7
+  answer: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加える。加えると Block のリストによる遮断は免れるが、自動で信頼や Fastpath にはならない。
+- target: ch4-s8
+  answer: URL の評価では Untrusted の遮断が勧められ、Questionable は誤検知が増える場合があるので厳しい方針の組織だけが遮断する。題の「までとし」は遮断する範囲の上限を指すと読める。
+- target: ch4-s9
+  answer: URL の手動指定で例外を作るときは例外ルールを該当する一般ルールより上に置き、Talos の分類や評価に同意できないときは異議を申し立てる。
+- target: ch4-s10
+  answer: AMP クラウドの判定が誤りと分かっている害のないファイルは、SHA-256 をクリーンリストに登録し、クリーンとして扱わせる。
+task: inspect-chapter
+target: 07-slides/ch4.yaml
+commit: bf25d07
+round: 1
+model: claude-sonnet-5-6
+results:
+- check: K07-13
+  item: ch4-s1 title
+  verdict: pass
+  quote: EVE の初めのモード
+- check: K07-13
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K07-13
+  item: ch4-s1 body1 最初
+  verdict: pass
+  quote: 監視モードで始める
+- check: K07-13
+  item: ch4-s1 body2 次に見直す項目
+  verdict: pass
+  quote: プロセス名
+- check: K07-13
+  item: ch4-s1 body3 次に見直す項目
+  verdict: pass
+  quote: 脅威の信頼度
+- check: K07-13
+  item: ch4-s1 body4 次に見直す項目
+  verdict: pass
+  quote: 誤検知
+- check: K07-13
+  item: ch4-s1 body5 見直した後
+  verdict: pass
+  quote: 保護モードに移す
+- check: K07-14
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K07-15
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K07-25
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K07-27
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K07-26
+  item: ch4-s1
+  verdict: pass
+  quote: 保護モードに移す
+- check: K07-13
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: K07-13
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K07-13
+  item: ch4-s2 body1 例外の範囲
+  verdict: pass
+  quote: 狭く保つ
+- check: K07-13
+  item: ch4-s2 body2 例外の理由
+  verdict: pass
+  quote: 書く
+- check: K07-13
+  item: ch4-s2 body3 例外リストを使える版
+  verdict: pass
+  quote: Threat Defense 7.6.0 版以降
+- check: K07-13
+  item: ch4-s2 body4 例外リストが効く先
+  verdict: pass
+  quote: Management Center 10.x では、EVE を使う全てのアクセス制御ポリシーに共通
+- check: K07-14
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K07-15
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K07-25
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K07-27
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K07-26
+  item: ch4-s2
+  verdict: pass
+  quote: Management Center 10.x では、EVE を使う全てのアクセス制御ポリシーに共通
+- check: K07-13
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: K07-13
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す
+- check: K07-13
+  item: ch4-s3 body1 最初
+  verdict: pass
+  quote: 検出モードと既定の感度 Medium で始める
+- check: K07-13
+  item: ch4-s3 body4 防御モードへ移す条件
+  verdict: pass
+  quote: 件数が正確になり、誤検知に対処した後だけ
+- check: K07-13
+  item: ch4-s3 body5 最後
+  verdict: pass
+  quote: 防御モードへ移す
+- check: K07-13
+  item: ch4-s3 body「次」「その次」
+  verdict: fail
+  severity: 中
+  quote: '次: イベントの件数が正確かを確かめる / その次: 誤検知に対処する'
+  reason: F055、F060 は、件数の確認と誤検知への対処の前後を述べていない。順序に裏付けがない
+  fix: '2項目をまとめ、「防御モードへ移す前: 件数が正確になるようにし、誤検知に対処する(順は問わない形で並べる)」'
+- check: K07-14
+  item: ch4-s3
+  verdict: fail
+  severity: 高
+  quote: 件数を確かめ、誤検知に対処した後、防御モードへ移す
+  reason: F060 の限定「件数が正確になり」が「件数を確かめ」に弱まる。確かめて不正確でも移せると読める。「後にだけ」も落ちた。not_copied の「別の言い方で述べている」という理由は成り立たない
+  fix: ポートスキャンの検出は検出モードと感度 Medium で始め、件数が正確になり誤検知に対処した後だけ防御モードにする
+- check: K07-15
+  item: ch4-s3
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す
+- check: K07-25
+  item: ch4-s3
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す
+- check: K07-27
+  item: ch4-s3
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す
+- check: K07-26
+  item: ch4-s3
+  verdict: pass
+  quote: 防御モードへ移す
+- check: K07-13
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: K07-13
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: K07-13
+  item: ch4-s4 body1 感度 Medium の誤検知
+  verdict: pass
+  quote: 生む場合がある
+- check: K07-13
+  item: ch4-s4 body2 感度 Low の誤検知
+  verdict: pass
+  quote: 抑えられる
+- check: K07-13
+  item: ch4-s4 body3 感度 Medium で注意する対象の例
+  verdict: pass
+  quote: NAT の機器やプロキシなど、とても活発なホストの誤検知
+- check: K07-13
+  item: ch4-s4 body4 感度 Low で注意する対象の例
+  verdict: pass
+  quote: 遅いスキャンなど、一部のポートスキャンを見逃す場合がある
+- check: K07-14
+  item: ch4-s4
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: K07-15
+  item: ch4-s4
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: K07-25
+  item: ch4-s4
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: K07-27
+  item: ch4-s4
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: K07-26
+  item: ch4-s4
+  verdict: pass
+  quote: 遅いスキャンなど、一部のポートスキャンを見逃す場合がある
+- check: K07-13
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外すホスト
+- check: K07-13
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には確認済みの信頼できる送信元だけを加え、Ignore Target は控えめに使う
+- check: K07-13
+  item: ch4-s5 body1 Ignore Scanner に指定するもの
+  verdict: pass
+  quote: 確認済みの信頼できる送信元だけ
+- check: K07-13
+  item: ch4-s5 body2 Ignore Target に指定するもの
+  verdict: pass
+  quote: ポートスキャンの検出を抑えるホストかネットワーク
+- check: K07-13
+  item: ch4-s5 body3 Ignore Scanner の使い方
+  verdict: pass
+  quote: スキャンに似た通信が想定される場合に加える
+- check: K07-13
+  item: ch4-s5 body4 Ignore Target の使い方
+  verdict: pass
+  quote: 控えめに使う
+- check: K07-14
+  item: ch4-s5
+  verdict: pass
+  quote: Ignore Scanner には確認済みの信頼できる送信元だけを加え、Ignore Target は控えめに使う
+- check: K07-15
+  item: ch4-s5
+  verdict: pass
+  quote: Ignore Scanner には確認済みの信頼できる送信元だけを加え、Ignore Target は控えめに使う
+- check: K07-25
+  item: ch4-s5
+  verdict: pass
+  quote: Ignore Scanner には確認済みの信頼できる送信元だけを加え、Ignore Target は控えめに使う
+- check: K07-27
+  item: ch4-s5
+  verdict: pass
+  quote: Ignore Scanner には確認済みの信頼できる送信元だけを加え、Ignore Target は控えめに使う
+- check: K07-26
+  item: ch4-s5
+  verdict: pass
+  quote: 控えめに使う
+- check: K07-13
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: K07-13
+  item: ch4-s6 point
+  verdict: pass
+  quote: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
+- check: K07-13
+  item: ch4-s6 body1 対象
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィード
+- check: K07-13
+  item: ch4-s6 body2 最初
+  verdict: pass
+  quote: 監視だけの設定で始める
+- check: K07-13
+  item: ch4-s6 body3 次
+  verdict: pass
+  quote: 一致を見直す
+- check: K07-13
+  item: ch4-s6 body4 見直した後
+  verdict: pass
+  quote: 遮断にする
+- check: K07-14
+  item: ch4-s6
+  verdict: pass
+  quote: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
+- check: K07-15
+  item: ch4-s6
+  verdict: pass
+  quote: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
+- check: K07-25
+  item: ch4-s6
+  verdict: pass
+  quote: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
+- check: K07-27
+  item: ch4-s6
+  verdict: pass
+  quote: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
+- check: K07-26
+  item: ch4-s6
+  verdict: fail
+  severity: 低(統合か残すかの判断が要る)
+  quote: 対象/監視だけの設定で始める/一致を見直す/遮断にする
+  reason: 中身は題と要点の言い直しで、新しい情報を足していない
+  fix: 前後のスライドへの統合を検討する。残すなら、定義の追加(K07-29 の案)で情報を足す
+- check: K07-13
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: K07-13
+  item: ch4-s7 body1 最初
+  verdict: pass
+  quote: 誤って遮断した宛先が、確認済みの例外かを確かめる
+- check: K07-13
+  item: ch4-s7 body2 次
+  verdict: pass
+  quote: 確認済みの例外だけを Do Not Block に加える
+- check: K07-13
+  item: ch4-s7 body3 加えた結果
+  verdict: pass
+  quote: Block のリストによる遮断が免除される
+- check: K07-13
+  item: ch4-s7 body4 Do Not Block に一致した通信の扱い
+  verdict: pass
+  quote: 自動で信頼も Fastpath もしない
+- check: K07-13
+  item: ch4-s7 point
+  verdict: fail
+  severity: 中
+  quote: 確認済みの例外だけを Do Not Block に加えて遮断から外す
+  reason: F063 が免除するのは Block のリストによる遮断だけである。要点は全ての遮断から外れると読める。要点と題に Security Intelligence の範囲もない
+  fix: Security Intelligence の誤った遮断は、確認済みの例外だけを Do Not Block で外す
+- check: K07-14
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: K07-15
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: K07-25
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: K07-27
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: K07-26
+  item: ch4-s7
+  verdict: pass
+  quote: 自動で信頼も Fastpath もしない
+- check: K07-13
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: K07-13
+  item: ch4-s8 body1 Untrusted の遮断の扱い
+  verdict: pass
+  quote: 遮断することが勧められている
+- check: K07-13
+  item: ch4-s8 body2 Questionable の遮断の扱い
+  verdict: pass
+  quote: 厳しい方針の組織だけで遮断する
+- check: K07-13
+  item: ch4-s8 body3 Questionable の遮断を限る理由
+  verdict: pass
+  quote: 遮断すると誤検知を増やす場合がある
+- check: K07-13
+  item: ch4-s8 point
+  verdict: fail
+  severity: 低
+  quote: 遮断する URL の評価は Untrusted までとし
+  reason: F065 は Untrusted の遮断を勧めるだけである。「までとし」は上限の指定になり、遮断の向きも読み取りにくい
+  fix: Untrusted の URL は遮断し、Questionable の遮断は厳しい方針の組織に限る
+- check: K07-14
+  item: ch4-s8
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: K07-15
+  item: ch4-s8
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: K07-25
+  item: ch4-s8
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: K07-27
+  item: ch4-s8
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: K07-26
+  item: ch4-s8
+  verdict: pass
+  quote: 遮断すると誤検知を増やす場合がある
+- check: K07-13
+  item: ch4-s9 title
+  verdict: pass
+  quote: URL の誤った遮断の直し方
+- check: K07-13
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てる
+- check: K07-13
+  item: ch4-s9 body1 例外のルールを使う場面
+  verdict: pass
+  quote: URL の手動の指定で例外を作るとき
+- check: K07-13
+  item: ch4-s9 body2 異議の申し立てを使う場面
+  verdict: pass
+  quote: Talos が付けた分類や評価に同意できないとき
+- check: K07-13
+  item: ch4-s9 body3 例外のルールで行う操作
+  verdict: pass
+  quote: 例外のルールを、該当する一般のルールより上に置く
+- check: K07-13
+  item: ch4-s9 body4 異議の申し立てで行う操作
+  verdict: pass
+  quote: 分類や評価への異議を申し立てる
+- check: K07-14
+  item: ch4-s9
+  verdict: pass
+  quote: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てる
+- check: K07-15
+  item: ch4-s9
+  verdict: pass
+  quote: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てる
+- check: K07-25
+  item: ch4-s9
+  verdict: pass
+  quote: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てる
+- check: K07-27
+  item: ch4-s9
+  verdict: pass
+  quote: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てる
+- check: K07-26
+  item: ch4-s9
+  verdict: pass
+  quote: 分類や評価への異議を申し立てる
+- check: K07-13
+  item: ch4-s10 title
+  verdict: pass
+  quote: ファイルの判定の上書き
+- check: K07-13
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+- check: K07-13
+  item: ch4-s10 body1 対象
+  verdict: pass
+  quote: 判定が誤りだと分かっている、害のないファイル
+- check: K07-13
+  item: ch4-s10 body2 上書きの前のクリーンリスト
+  verdict: pass
+  quote: 登録なし
+- check: K07-13
+  item: ch4-s10 body3 上書きの後のクリーンリスト
+  verdict: pass
+  quote: ファイルの SHA-256 の値を登録
+- check: K07-13
+  item: ch4-s10 body4 上書きの前のファイルの扱い
+  verdict: pass
+  quote: 誤りだと分かっている AMP クラウドの判定
+- check: K07-13
+  item: ch4-s10 body5 上書きの後のファイルの扱い
+  verdict: pass
+  quote: クリーンの判定として扱う
+- check: K07-14
+  item: ch4-s10
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+- check: K07-15
+  item: ch4-s10
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+- check: K07-25
+  item: ch4-s10
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+- check: K07-27
+  item: ch4-s10
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+- check: K07-26
+  item: ch4-s10
+  verdict: pass
+  quote: クリーンの判定として扱う
+- check: K07-29
+  item: ch4-s1 EVE
+  verdict: fail
+  severity: 中
+  quote: EVE は監視モードで始め
+  reason: 語彙表は ch4-s1 を定義のスライドとするが、EVE が何かを説明していない
+  fix: '中身に追加「EVE: 暗号化された通信を復号せずに見て、アプリケーションや脅威を推定する機能」'
+- check: K07-29
+  item: ch4-s1 監視モード・保護モード
+  verdict: fail
+  severity: 中
+  quote: 監視モードで始める / 保護モードに移す
+  reason: 2つのモードの定義がこのスライドにない。遮断の有無が分からない
+  fix: '中身に追加「監視モード: 遮断せず結果だけを見る」「保護モード: 脅威の信頼度がしきい値以上の通信を遮断する」'
+- check: K07-29
+  item: ch4-s3 検出モード・感度
+  verdict: fail
+  severity: 中
+  quote: 検出モードと既定の感度 Medium で始める
+  reason: 語彙表は ch4-s3 を定義のスライドとするが、どちらも説明していない
+  fix: '中身に追加「検出モード: 遮断せずにイベントを出す」「感度: ポートスキャンの見つけやすさの段階(Low、Medium、High)」'
+- check: K07-29
+  item: ch4-s5 Ignore Scanner
+  verdict: fail
+  severity: 中
+  quote: 確認済みの信頼できる送信元だけ
+  reason: Ignore Scanner が、指定した送信元を検出で無視するリストであることを説明していない
+  fix: '「Ignore Scanner に指定するもの: 送信元として検出で無視するホスト。確認済みの信頼できるものだけ」'
+- check: K07-29
+  item: ch4-s5 Ignore Target
+  verdict: pass
+  quote: ポートスキャンの検出を抑えるホストかネットワーク
+- check: K07-29
+  item: ch4-s6 Security Intelligence・独自のフィード
+  verdict: fail
+  severity: 中
+  quote: Security Intelligence の新しいか信頼度の低い独自のフィード
+  reason: 語彙表は ch4-s6 を定義のスライドとするが、どちらも説明していない
+  fix: '中身に追加「Security Intelligence: 評価の悪い IP アドレス、URL、ドメインを早い段階で遮断する機能」「独自のフィード: 利用する組織が自分で加える宛先の一覧」'
+- check: K07-29
+  item: ch4-s7 Do Not Block
+  verdict: pass
+  quote: Block のリストによる遮断が免除される
+- check: K07-29
+  item: ch4-s10 クリーンリスト
+  verdict: pass
+  quote: クリーンの判定として扱う

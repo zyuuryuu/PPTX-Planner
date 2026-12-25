@@ -92,7 +92,7 @@ terms:
 - id: T-threshold
   term: しきい値
   kind: noun
-  definition: 一定の時間に出すイベントの件数を限る設定
+  definition: 侵入イベントの件数を減らす設定
   defined_in: ch3-s4
   no_definition: null
 - id: T-suppression
@@ -195,6 +195,7 @@ allowed:
 - NET
 - Pass
 - Questionable
+- Revert
 - Security
 - Snort
 - Trust
@@ -203,12 +204,14 @@ allowed:
 - Vulnerable
 - and
 - any
+- default
+- to
 - アプリケーション
 - アラート
 - イベント
 - クラウド
 - サポート
-- スキャナ
+- スキャン
 - スループット
 - セキュリティ
 - データ
@@ -216,19 +219,21 @@ allowed:
 - パケット
 - ファイアウォール
 - ファイル
+- プロセス
 - ホスト
 - モード
+- リスト
 - 一般
 - 一部
 - 上
 - 上書
 - 下
 - 不備
-- 与
 - 今
 - 代表的
 - 以後
 - 件数
+- 似
 - 低
 - 使
 - 使用
@@ -258,8 +263,9 @@ allowed:
 - 勧
 - 原因
 - 厳
-- 合
+- 反応
 - 同意
+- 名
 - 土台
 - 基本
 - 報告
@@ -278,6 +284,7 @@ allowed:
 - 対処
 - 影響
 - 後
+- 復号
 - 悪
 - 情報
 - 想定
@@ -287,9 +294,7 @@ allowed:
 - 扱
 - 技術
 - 抑
-- 挙
 - 接続
-- 控
 - 推奨
 - 攻撃
 - 整
@@ -314,6 +319,7 @@ allowed:
 - 検討
 - 機器
 - 機能
+- 正確
 - 残
 - 段階
 - 比
@@ -342,6 +348,7 @@ allowed:
 - 絞
 - 続
 - 置
+- 脅威
 - 脆弱性
 - 自作
 - 落
@@ -373,6 +380,7 @@ allowed:
 - 関連
 - 限
 - 除
+- 除外
 - 集
 - 項目
 - 順

@@ -16,9 +16,9 @@ slides:
 - id: ch5-s2
   chapter: ch5
   section: ch5-1
-  question: 変更の前に戻すと、何が起きるか
-  title: ロールバックが接続に与える影響
-  point: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+  question: 調整を、どう元に戻すか
+  title: 調整を元に戻す方法
+  point: Revert to default はルールの動作を既定に戻し、ロールバックは設定を前の版に戻して既存の接続を全て切る
   qualifiers: []
   not_copied:
   - qualifier: 現在の版より前
@@ -29,12 +29,14 @@ slides:
   evidence:
   - F043
   - F044
+  - F086
+  - F087
 - id: ch5-s3
   chapter: ch5
   section: ch5-2
   question: 独自に変えた設定は、そのまま残してよいか
   title: 残った設定と登録
-  point: 手動で有効にしたルールと例外の登録は、今も要るかを定期的に見直す
+  point: 手動で有効にしたルール、例外の登録、復号の除外は、今も要るかを定期的に見直す
   qualifiers:
   - 手動で有効にしたルール
   not_copied: []
@@ -45,11 +47,12 @@ slides:
   - F047
   - F048
   - F070
+  - F088
 - id: ch5-s4
   chapter: ch5
   section: ch5-2
-  question: 調整しても残る誤検知は、どうするか
-  title: 調整しても残る誤検知の扱い
+  question: 害のない通信で反応するルールは、どうするか
+  title: 害のない通信で反応するルール
   point: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
   qualifiers: []
   not_copied: []

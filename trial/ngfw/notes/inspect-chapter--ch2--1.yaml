@@ -1,0 +1,245 @@
+task: inspect-chapter
+target: 07-slides/ch2.yaml
+round: 1
+model: claude-sonnet-5-6
+# 読み戻し(スライドの文の写しだけを読んで、ほかの入力を開く前に書いた)
+read_back:
+- target: ch2-s1
+  answer: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報という3つの関連から決まることを示す。Vulnerable になる条件の一例は、送信元か宛先のホストがネットワークマップにあり、かつ脆弱性がそのホストに対応付いていることである。
+- target: ch2-s2
+  answer: ホストの情報が足りないと、影響レベルが Vulnerable にならないことがある。NetFlow のデータから加えたホストには OS の情報がないため、Vulnerable にできない。監視の対象のネットワークにある送信元か宛先のホストがネットワークマップにないと、Unknown Target になる。受動的な検出でホストの情報が不正確なときは、機器の置き場所を見直す。
+- target: ch2-s3
+  answer: パケットの転送を無効にした機器を除き、パケットビューは、イベントを起こしたルールに関わるパケットの情報を示す。転送を無効にした機器のイベントでは、パケットの情報が入らない。
+- target: ch2-s4
+  answer: 件数の多い侵入イベントは、原因が何かを判断する必要がある。公式の文書は、攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤りを候補に挙げる。
+- target: ch2-s5
+  answer: 件数が多いことだけを理由に、ルールを無効にしてはならない。先にルールが反応する理由を確かめ、ポリシーの範囲、変数、アプリケーションの検出、しきい値の直しが要るかを確かめる。
+# K07-05 は contradiction を持つスライドがなく、対象外。K07-09 と K07-28 は文だけの原稿のため対象外。
+# Git の操作をしないため、commit は書かない。
+results:
+- check: K07-13
+  item: ch2-s1.title
+  verdict: pass
+  quote: '影響レベルの元になる情報(根拠: F014(関連の3つ))'
+- check: K07-13
+  item: ch2-s1.point
+  verdict: pass
+  quote: '影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す(根拠: F014(関連の3つ))'
+- check: K07-13
+  item: ch2-s1.body.data[0]
+  verdict: pass
+  quote: '影響レベルの元になる情報: 侵入のデータ(根拠: F014)'
+- check: K07-13
+  item: ch2-s1.body.data[1]
+  verdict: pass
+  quote: '影響レベルの元になる情報: ネットワーク検出のデータ(根拠: F014)'
+- check: K07-13
+  item: ch2-s1.body.data[2]
+  verdict: pass
+  quote: '影響レベルの元になる情報: 脆弱性の情報(根拠: F014)'
+- check: K07-13
+  item: ch2-s1.body.data[3]
+  verdict: pass
+  quote: 'Vulnerable になる条件の例: 送信元か宛先のホストがネットワークマップにある。かつ、脆弱性がそのホストに対応付いている。(根拠: F015(条件の1つ))'
+- check: K07-13
+  item: ch2-s2.title
+  verdict: pass
+  quote: 'ホストの情報の不備による影響(根拠: F021、Q2.3の答え)'
+- check: K07-13
+  item: ch2-s2.point
+  verdict: pass
+  quote: 'ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある(根拠: F021(Vulnerable にできない)、Q2.3の答え)'
+- check: K07-13
+  item: ch2-s2.body.data[0]
+  verdict: pass
+  quote: 'NetFlow のデータから加えたホスト: OS の情報がない(根拠: F021)'
+- check: K07-13
+  item: ch2-s2.body.data[1]
+  verdict: pass
+  quote: 'NetFlow のデータから加えたホスト: OS の情報がないため、影響レベルを Vulnerable にできない(根拠: F021)'
+- check: K07-13
+  item: ch2-s2.body.data[2]
+  verdict: pass
+  quote: '影響レベルが Unknown Target のとき: 送信元か宛先の、監視の対象のネットワークにあるホストが、ネットワークマップにない(根拠: F016)'
+- check: K07-13
+  item: ch2-s2.body.data[3]
+  verdict: pass
+  quote: '受動的な検出でホストの情報が不正確なとき: 機器の置き場所を見直す(根拠: F022)'
+- check: K07-13
+  item: ch2-s3.title
+  verdict: pass
+  quote: 'パケットビューで見る情報(根拠: F017)'
+- check: K07-13
+  item: ch2-s3.point
+  verdict: pass
+  quote: 'パケットビューは、パケットの転送を無効にした機器を除き、ルールに関わるパケットの情報を示す(根拠: F017、F018)'
+- check: K07-13
+  item: ch2-s3.body.data[0]
+  verdict: pass
+  quote: '確かめる問い: パケットの転送を無効にした機器のイベントか(根拠: F018の条件を問いにした)'
+- check: K07-13
+  item: ch2-s3.body.data[1]
+  verdict: pass
+  quote: 'いいえの場合: イベントを起こしたルールに関わるパケットの情報が、パケットビューで見られる(根拠: F017)'
+- check: K07-13
+  item: ch2-s3.body.data[2]
+  verdict: pass
+  quote: 'はいの場合: パケットビューにパケットの情報が入らない(根拠: F018)'
+- check: K07-13
+  item: ch2-s4.title
+  verdict: pass
+  quote: '件数の多いイベントの原因(根拠: F019)'
+- check: K07-13
+  item: ch2-s4.point
+  verdict: pass
+  quote: '件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある(根拠: F019(原因の候補))'
+- check: K07-13
+  item: ch2-s4.body.data[0]
+  verdict: pass
+  quote: '件数の多い侵入イベント: 原因が候補のどれに当たるかを判断する(根拠: F019)'
+- check: K07-13
+  item: ch2-s4.body.data[1]
+  verdict: pass
+  quote: '公式の文書が挙げる原因の候補: 攻撃(根拠: F019)'
+- check: K07-13
+  item: ch2-s4.body.data[2]
+  verdict: pass
+  quote: '公式の文書が挙げる原因の候補: 脆弱なサービス(根拠: F019)'
+- check: K07-13
+  item: ch2-s4.body.data[3]
+  verdict: pass
+  quote: '公式の文書が挙げる原因の候補: 想定どおりのアプリケーションの動作(根拠: F019)'
+- check: K07-13
+  item: ch2-s4.body.data[4]
+  verdict: pass
+  quote: '公式の文書が挙げる原因の候補: スキャナ(根拠: F019)'
+- check: K07-13
+  item: ch2-s4.body.data[5]
+  verdict: pass
+  quote: '公式の文書が挙げる原因の候補: プロトコルの検出の問題(根拠: F019)'
+- check: K07-13
+  item: ch2-s4.body.data[6]
+  verdict: pass
+  quote: '公式の文書が挙げる原因の候補: 変数の誤り(根拠: F019)'
+- check: K07-13
+  item: ch2-s5.title
+  verdict: pass
+  quote: 'イベントの件数とルールの扱い(根拠: F020)'
+- check: K07-13
+  item: ch2-s5.point
+  verdict: pass
+  quote: '件数が多いという理由だけで、ルールを無効にしない(根拠: F020)'
+- check: K07-13
+  item: ch2-s5.body.data[0]
+  verdict: pass
+  quote: '先に確かめること: ルールが反応する理由(根拠: F020)'
+- check: K07-13
+  item: ch2-s5.body.data[1]
+  verdict: pass
+  quote: '直しが要るかを確かめる項目: ポリシーの範囲(根拠: F020)'
+- check: K07-13
+  item: ch2-s5.body.data[2]
+  verdict: pass
+  quote: '直しが要るかを確かめる項目: 変数(根拠: F020)'
+- check: K07-13
+  item: ch2-s5.body.data[3]
+  verdict: pass
+  quote: '直しが要るかを確かめる項目: アプリケーションの検出(根拠: F020)'
+- check: K07-13
+  item: ch2-s5.body.data[4]
+  verdict: pass
+  quote: '直しが要るかを確かめる項目: しきい値(根拠: F020)'
+- check: K07-14
+  item: ch2-s1
+  verdict: pass
+  quote: Vulnerable になる条件の例(F015の「条件の1つ」を言い換え。not_copied の理由と合う)
+- check: K07-14
+  item: ch2-s2
+  verdict: pass
+  quote: 場合がある / NetFlow のデータから加えたホスト / 影響レベルが Unknown Target のとき / 受動的な検出でホストの情報が不正確なとき
+- check: K07-14
+  item: ch2-s3
+  verdict: pass
+  quote: パケットの転送を無効にした機器を除き
+- check: K07-14
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多い侵入イベント
+- check: K07-14
+  item: ch2-s5
+  verdict: pass
+  quote: 件数が多いという理由だけで
+- check: K07-15
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルは、…の関連を示す / Vulnerable になる条件の例
+- check: K07-15
+  item: ch2-s2
+  verdict: pass
+  quote: 影響レベルは Vulnerable にならない場合がある
+- check: K07-15
+  item: ch2-s3
+  verdict: fail
+  quote: パケットの転送を無効にした機器
+  reason: '出典(F018の quote)の条件は、イベントを検知した機器で設定「Transfer Packets」を無効にした場合である。文では、何の転送かが分からない。通信のパケットを中継しない機器とも読め、読み戻しでは条件を特定できない(重大度: 中)'
+- check: K07-15
+  item: ch2-s4
+  verdict: pass
+  quote: 原因が候補のどれに当たるかを判断する
+- check: K07-15
+  item: ch2-s5
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: K07-25
+  item: ch2-s1
+  verdict: pass
+  quote: 侵入のデータ / ネットワーク検出のデータ / 脆弱性の情報(要点の要素を中身で並べ、条件の例を足す)
+- check: K07-25
+  item: ch2-s2
+  verdict: fail
+  quote: OS の情報がない / OS の情報がないため、影響レベルを Vulnerable にできない
+  reason: '重複の検査。同じ見出しの1件目の文が、2件目の文にそのまま含まれる(重大度: 低)'
+- check: K07-25
+  item: ch2-s3
+  verdict: pass
+  quote: イベントを起こしたルールに関わるパケットの情報が、パケットビューで見られる
+- check: K07-25
+  item: ch2-s4
+  verdict: pass
+  quote: 公式の文書が挙げる原因の候補
+- check: K07-25
+  item: ch2-s5
+  verdict: pass
+  quote: 直しが要るかを確かめる項目
+- check: K07-26
+  item: ch2-s1
+  verdict: pass
+  quote: Vulnerable になる条件の例(要点にない条件を足す)
+- check: K07-26
+  item: ch2-s2
+  verdict: pass
+  quote: 影響レベルが Unknown Target のとき(要点にない場合を足す)
+- check: K07-26
+  item: ch2-s3
+  verdict: fail
+  quote: 'はいの場合: パケットビューにパケットの情報が入らない'
+  reason: '言い直しの検査に挙げる。中身は、要点の「機器を除き、…情報を示す」を問いと2つの場合に分けただけで、新しい情報がほぼない。統合するか残すかの判断が記録にない(重大度: 低。設計セッションが決める)'
+- check: K07-26
+  item: ch2-s4
+  verdict: pass
+  quote: 脆弱なサービス / スキャナ / プロトコルの検出の問題(要点にない候補を足す)
+- check: K07-26
+  item: ch2-s5
+  verdict: pass
+  quote: ルールが反応する理由 / ポリシーの範囲 / しきい値(要点にない確認の項目を足す)
+- check: K07-27
+  verdict: pass
+  quote: 説明の文(text)を持つスライドはない
+- check: K07-29
+  item: 影響レベル
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す(ch2-s1)
+- check: K07-29
+  item: パケットビュー
+  verdict: pass
+  quote: パケットビューは、…ルールに関わるパケットの情報を示す(ch2-s3)

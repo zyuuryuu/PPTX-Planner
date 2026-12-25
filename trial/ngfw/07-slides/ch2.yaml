@@ -18,9 +18,12 @@
       text: 脆弱性の情報
     - label: Vulnerable になる条件の例
       text: 送信元か宛先のホストがネットワークマップにある。かつ、脆弱性がそのホストに対応付いている。
+    - label: Currently Not Vulnerable になる条件
+      text: ホストがネットワークマップにある。かつ、対象のポートが開いていないか、ホストが対象のプロトコルを使っていない。
   sources:
   - F014
   - F015
+  - F077
 - id: ch2-s2
   status: done
   title: ホストの情報の不備による影響
@@ -35,8 +38,6 @@
   body:
     type: text
     data:
-    - label: NetFlow のデータから加えたホスト
-      text: OS の情報がない
     - label: NetFlow のデータから加えたホスト
       text: OS の情報がないため、影響レベルを Vulnerable にできない
     - label: 影響レベルが Unknown Target のとき
@@ -58,7 +59,7 @@
     type: text
     data:
     - label: 確かめる問い
-      text: パケットの転送を無効にした機器のイベントか
+      text: イベントを検知した機器で、パケットの転送（設定名は Transfer Packets）を無効にしているか
     - label: いいえの場合
       text: イベントを起こしたルールに関わるパケットの情報が、パケットビューで見られる
     - label: はいの場合
@@ -104,6 +105,8 @@
     data:
     - label: 先に確かめること
       text: ルールが反応する理由
+    - label: 確かめる画面
+      text: Unified Event Viewer の詳細
     - label: 直しが要るかを確かめる項目
       text: ポリシーの範囲
     - label: 直しが要るかを確かめる項目
@@ -114,3 +117,4 @@
       text: しきい値
   sources:
   - F020
+  - F078

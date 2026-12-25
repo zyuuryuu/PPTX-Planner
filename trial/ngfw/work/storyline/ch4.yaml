@@ -4,7 +4,7 @@ slides:
   section: ch4-1
   question: EVE は、どのモードで始めるか
   title: EVE の初めのモード
-  point: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+  point: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
   qualifiers: []
   not_copied:
   - qualifier: 遮断のしきい値が Very High のとき
@@ -15,6 +15,7 @@ slides:
   evidence:
   - F050
   - F051
+  - F080
 - id: ch4-s2
   chapter: ch4
   section: ch4-1
@@ -34,22 +35,24 @@ slides:
   - F052
   - F053
   - F054
+  - F081
 - id: ch4-s3
   chapter: ch4
   section: ch4-2
   question: ポートスキャンの検出は、どの設定で始めるか
   title: 検出モードと感度の初期設定
-  point: ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す
+  point: ポートスキャンは検出モードと感度 Medium で始め、件数が正確になり、誤検知に対処した後にだけ、防御モードへ移す
   qualifiers: []
   not_copied:
   - qualifier: イベントの件数が正確になり、誤検知に対処した後
-    reason: 要点が「件数を確かめ、誤検知に対処した後」と別の言い方で述べている
+    reason: 要点が「件数が正確になり、誤検知に対処した後」と別の言い方で述べている
   provenance: cited
   from:
   - Q4.2
   evidence:
   - F055
   - F060
+  - F082
 - id: ch4-s4
   chapter: ch4
   section: ch4-2
@@ -71,7 +74,7 @@ slides:
   section: ch4-2
   question: ポートスキャンの検出から、何を外してよいか
   title: 検出から外すホスト
-  point: Ignore Scanner には確認済みの信頼できる送信元だけを加え、Ignore Target は控えめに使う
+  point: Ignore Scanner に加えるのは、スキャンに似た通信が想定される、確認済みの信頼できる送信元だけにする
   qualifiers:
   - スキャンに似た通信が想定される場合
   not_copied: []
@@ -95,27 +98,31 @@ slides:
   - Q4.3
   evidence:
   - F061
+  - F083
 - id: ch4-s7
   chapter: ch4
   section: ch4-3
   question: 誤って遮断した宛先を、どう外すか
   title: Do Not Block に加える宛先
-  point: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+  point: Block のリストで誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて、その遮断から外す
   qualifiers:
   - 確認済みの例外
-  not_copied: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点が「その遮断から外す」と、外れる遮断を Block のリストによるものに限っている
   provenance: cited
   from:
   - Q4.3
   evidence:
   - F062
   - F063
+  - F084
 - id: ch4-s8
   chapter: ch4
   section: ch4-4
   question: URL の評価は、どこまで遮断するか
   title: URL の評価と遮断の範囲
-  point: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+  point: 評価が Untrusted の URL は遮断し、Questionable の遮断は厳しい方針の組織に限る
   qualifiers:
   - 場合がある
   not_copied: []
@@ -125,12 +132,13 @@ slides:
   evidence:
   - F064
   - F065
+  - F085
 - id: ch4-s9
   chapter: ch4
   section: ch4-4
-  question: URL の誤った遮断を、どう直すか
-  title: URL の誤った遮断の直し方
-  point: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てる
+  question: URL の例外を、どう作るか
+  title: URL の例外と、分類や評価への異議
+  point: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てられる
   qualifiers:
   - 分類や評価に同意できないとき
   not_copied: []

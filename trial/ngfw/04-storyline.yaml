@@ -18,6 +18,7 @@
   - F001
   - F002
   - F003
+  - F072
 - id: ch1-s2
   chapter: ch1
   section: ch1-1
@@ -34,6 +35,7 @@
   evidence:
   - F004
   - F005
+  - F073
 - id: ch1-s3
   chapter: ch1
   section: ch1-1
@@ -42,13 +44,16 @@
   point: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
   qualifiers:
   - 内部の機器で誤検知が多すぎる場合
-  not_copied: []
+  not_copied:
+  - qualifier: 見込み
+    reason: 要点の範囲に関わらない。any のままにしたときの誤検知の増え方の限定で、要点は案内が分かれることだけを述べる
   provenance: cited
   from:
   - Q1.2
   evidence:
   - F006
   - F007
+  - F074
 - id: ch1-s4
   chapter: ch1
   section: ch1-2
@@ -77,7 +82,7 @@
   section: ch1-2
   question: 通信を止めずに、誤検知を見つけられるか
   title: 誤検知の多いルールの洗い出し
-  point: 検知モードで Block のルールをアラートだけにし、防御モードを選ぶ前に、誤検知の多いルールを見つける
+  point: 防御モードを選ぶ前に、検知モードで Block のルールをアラートだけにすると、誤検知の多いルールを見つけられる
   qualifiers:
   - 検知モード
   - 防御モードを選ぶ前
@@ -88,6 +93,8 @@
   evidence:
   - F012
   - F013
+  - F075
+  - F076
 - id: ch2-s1
   chapter: ch2
   section: ch2-1
@@ -104,6 +111,7 @@
   evidence:
   - F014
   - F015
+  - F077
 - id: ch2-s2
   chapter: ch2
   section: ch2-1
@@ -163,6 +171,7 @@
   - Q2.2
   evidence:
   - F020
+  - F078
 - id: ch3-s1
   chapter: ch3
   section: ch3-1
@@ -182,7 +191,7 @@
   section: ch3-1
   question: 信頼する通信なら、検査から外すほうが早いのではないか
   title: 検査から外す通信の条件
-  point: Fastpath は、スキャナの通信のように、信頼でき、セキュリティ機能の効果がない通信に使う
+  point: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
   qualifiers: []
   not_copied:
   - qualifier: 場合がある
@@ -217,7 +226,7 @@
   section: ch3-1
   question: 抑制としきい値は、何を減らすのか
   title: しきい値と抑制の働き
-  point: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+  point: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける（2014年の文書）
   qualifiers:
   - Snort 3
   - 7.2 版の時点
@@ -236,6 +245,7 @@
   - F037
   - F038
   - F071
+  - F079
   objection:
     claim: C3
     index: 1
@@ -258,7 +268,7 @@
   section: ch3-2
   question: 新旧の文書で、勧め方はどう違うか
   title: 新旧の文書の勧め方
-  point: 2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲がいちばん狭い変更を挙げる
+  point: 2014年の文書は信頼する通信を検査なしで通す場合の設定を、新しい文書は影響の範囲がいちばん狭い変更を勧める
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -272,7 +282,7 @@
   section: ch4-1
   question: EVE は、どのモードで始めるか
   title: EVE の初めのモード
-  point: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+  point: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
   qualifiers: []
   not_copied:
   - qualifier: 遮断のしきい値が Very High のとき
@@ -283,6 +293,7 @@
   evidence:
   - F050
   - F051
+  - F080
 - id: ch4-s2
   chapter: ch4
   section: ch4-1
@@ -302,22 +313,24 @@
   - F052
   - F053
   - F054
+  - F081
 - id: ch4-s3
   chapter: ch4
   section: ch4-2
   question: ポートスキャンの検出は、どの設定で始めるか
   title: 検出モードと感度の初期設定
-  point: ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す
+  point: ポートスキャンは検出モードと感度 Medium で始め、件数が正確になり、誤検知に対処した後にだけ、防御モードへ移す
   qualifiers: []
   not_copied:
   - qualifier: イベントの件数が正確になり、誤検知に対処した後
-    reason: 要点が「件数を確かめ、誤検知に対処した後」と別の言い方で述べている
+    reason: 要点が「件数が正確になり、誤検知に対処した後」と別の言い方で述べている
   provenance: cited
   from:
   - Q4.2
   evidence:
   - F055
   - F060
+  - F082
 - id: ch4-s4
   chapter: ch4
   section: ch4-2
@@ -339,7 +352,7 @@
   section: ch4-2
   question: ポートスキャンの検出から、何を外してよいか
   title: 検出から外すホスト
-  point: Ignore Scanner には確認済みの信頼できる送信元だけを加え、Ignore Target は控えめに使う
+  point: Ignore Scanner に加えるのは、スキャンに似た通信が想定される、確認済みの信頼できる送信元だけにする
   qualifiers:
   - スキャンに似た通信が想定される場合
   not_copied: []
@@ -363,27 +376,31 @@
   - Q4.3
   evidence:
   - F061
+  - F083
 - id: ch4-s7
   chapter: ch4
   section: ch4-3
   question: 誤って遮断した宛先を、どう外すか
   title: Do Not Block に加える宛先
-  point: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+  point: Block のリストで誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて、その遮断から外す
   qualifiers:
   - 確認済みの例外
-  not_copied: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点が「その遮断から外す」と、外れる遮断を Block のリストによるものに限っている
   provenance: cited
   from:
   - Q4.3
   evidence:
   - F062
   - F063
+  - F084
 - id: ch4-s8
   chapter: ch4
   section: ch4-4
   question: URL の評価は、どこまで遮断するか
   title: URL の評価と遮断の範囲
-  point: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+  point: 評価が Untrusted の URL は遮断し、Questionable の遮断は厳しい方針の組織に限る
   qualifiers:
   - 場合がある
   not_copied: []
@@ -393,12 +410,13 @@
   evidence:
   - F064
   - F065
+  - F085
 - id: ch4-s9
   chapter: ch4
   section: ch4-4
-  question: URL の誤った遮断を、どう直すか
-  title: URL の誤った遮断の直し方
-  point: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てる
+  question: URL の例外を、どう作るか
+  title: URL の例外と、分類や評価への異議
+  point: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てられる
   qualifiers:
   - 分類や評価に同意できないとき
   not_copied: []
@@ -440,9 +458,9 @@
 - id: ch5-s2
   chapter: ch5
   section: ch5-1
-  question: 変更の前に戻すと、何が起きるか
-  title: ロールバックが接続に与える影響
-  point: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+  question: 調整を、どう元に戻すか
+  title: 調整を元に戻す方法
+  point: Revert to default はルールの動作を既定に戻し、ロールバックは設定を前の版に戻して既存の接続を全て切る
   qualifiers: []
   not_copied:
   - qualifier: 現在の版より前
@@ -453,12 +471,14 @@
   evidence:
   - F043
   - F044
+  - F086
+  - F087
 - id: ch5-s3
   chapter: ch5
   section: ch5-2
   question: 独自に変えた設定は、そのまま残してよいか
   title: 残った設定と登録
-  point: 手動で有効にしたルールと例外の登録は、今も要るかを定期的に見直す
+  point: 手動で有効にしたルール、例外の登録、復号の除外は、今も要るかを定期的に見直す
   qualifiers:
   - 手動で有効にしたルール
   not_copied: []
@@ -469,11 +489,12 @@
   - F047
   - F048
   - F070
+  - F088
 - id: ch5-s4
   chapter: ch5
   section: ch5-2
-  question: 調整しても残る誤検知は、どうするか
-  title: 調整しても残る誤検知の扱い
+  question: 害のない通信で反応するルールは、どうするか
+  title: 害のない通信で反応するルール
   point: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
   qualifiers: []
   not_copied: []
