@@ -1,0 +1,841 @@
+# 作業票 1/3
+# 章の作業票(tools/chapter_brief.py が作った。直さない)
+chapter_id: ch6
+note: tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引きの詳しい版。Firepower と呼ばれてきた製品に慣れていない読み手のために、仕組み、画面、手順から説明する。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  Firepower と呼ばれてきた製品に慣れておらず、これから FMC でイベントを見て、侵入ポリシーなどの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎(IP アドレス、ポート、TCP、TLS、NAT)。Web の画面での管理の操作。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、画面の見方が分からないまま、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 150
+
+  - 例: 架空の例を2つ、最後の章に置く。架空であることを示す
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+chapter:
+  id: ch6
+  kind: body
+  title: 誤検知の確かめ方
+  question: アラートが誤検知かどうかを、どう確かめるか
+  point: 誤検知かどうかは件数や影響レベルだけで決めず、一致した理由とパケットから原因を見分ける
+  claims:
+  - C3
+  sections:
+  - id: ch6-1
+    title: 調べる順
+    point: 重い被害につながるイベントから調べ、設定を変える前に、ルールが反応する理由を確かめる
+    from:
+    - Q3.1
+  - id: ch6-2
+    title: 影響レベルの読み方
+    point: 影響レベルはホストの情報を基に決まるため、情報が足りないと、実際の危険を示せない場合がある
+    from:
+    - Q3.2
+  - id: ch6-3
+    title: パケットとルールの確認
+    point: パケットとルールの情報に、前後の接続とホストの情報を照らし、正当な通信かを確かめる
+    from:
+    - Q3.3
+  - id: ch6-4
+    title: 原因の見分け
+    point: 攻撃のほか、想定どおりの動作やスキャナ、変数の誤り、検知の仕組みから原因を見分ける
+    from:
+    - Q3.4
+  slides: 19
+  slides_reason: 読み手は原因を確かめずにルールを止めているため、多く充てる
+qualifiers_at: footnote
+slides:
+- id: ch6-s1
+  chapter: ch6
+  section: ch6-1
+  question: 多数のイベントのうち、どれから調べるか
+  title: 先に調べるイベント
+  point: 事業に欠かせない資産への影響や、繰り返す攻撃を示すイベントから調べる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F601
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: '優先して調べるイベントを、4つの枠で並べる。枠は「重要な資産への影響」「繰り返す攻撃」「C2 通信の兆候」「悪性ファイル転送」とする。C2 の枠には「C2: 攻撃者が、乗っ取った端末に指令を送る通信」と短い説明を添える'
+    focus: 事業に欠かせない資産への影響や、繰り返す攻撃などを示すイベントが、先に調べる対象になること
+    facts:
+    - F601
+    axis: イベントが示す脅威の内容
+    base: none
+    holds: []
+- id: ch6-s2
+  chapter: ch6
+  section: ch6-1
+  question: ルールを変える前に、何を確かめるか
+  title: 設定を変える前の確認
+  point: ポリシーを変える前に、Unified Events の詳細で、ルールに一致した理由を確かめる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F078
+  - F607
+  proof:
+    relation: process
+    real: false
+    show: '左から右に3段で並べる。1段目「イベントの表示」は Analysis > Unified Events を開く。2段目「詳細の表示」は行の左端の記号から詳細を開く。3段目「一致した理由の確認」は Snort のルールや、検知のもとになった URL を見る。3段の右の外側に「ポリシーの変更は、この確認の後」と置く。1段目に「Unified Events: イベントを調べる画面」と短い説明を添える'
+    focus: ポリシーの変更より前に、Unified Events の詳細で、ルールに一致した理由を確かめること
+    facts:
+    - F078
+    - F607
+    - F611
+    axis: null
+    base: none
+    holds:
+    - ordered
+- id: ch6-s3
+  chapter: ch6
+  section: ch6-1
+  question: 件数の多いルールは、すぐに止めてよいか
+  title: イベントの件数とルールの扱い
+  point: 件数が多いという理由だけで、ルールを無効にしない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F020
+  proof:
+    relation: statement
+    relation_reason: 比べる相手や順序がなく、1つの決まりを言い切るため
+    real: false
+    show: 中央に「件数が多いという理由だけで、侵入のルールを無効にしない」と大きく置く。その下に、小さく「先に、反応する理由を確かめる」と添える
+    focus: 件数の多さだけでは、侵入のルールを無効にする理由にならないこと
+    facts:
+    - F020
+    axis: null
+    base: none
+    holds: []
+- id: ch6-s4
+  chapter: ch6
+  section: ch6-1
+  question: ルールを止める前に、見直す設定はあるか
+  title: 先に見直す設定
+  point: ルールを止める前に、変数やアプリケーションの検出など、ほかの設定の直しが要るかを見る
+  qualifiers: []
+  not_copied:
+  - qualifier: 件数が多いという理由だけ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 件数の多い侵入イベント
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F020
+  - F019
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 侵入のルールを止める前に見直す設定を、4行の表で並べる。列は「見直す設定」と「確かめること」とする。行は、ポリシーの範囲、変数、アプリケーションの検出、しきい値とし、それぞれ「直しが要るか」を問う形で書く。変数には「侵入のルールが使う、アドレスなどの値」、しきい値には「イベントを出す回数の決まり」と短い説明を添える。変数の行には「変数の誤りは、件数の多い侵入イベントの原因の1つ」と添える
+    focus: 侵入のルールそのもののほかに、直しが要るかを確かめる設定が4つあること
+    facts:
+    - F020
+    - F019
+    axis: 見直す設定の種類
+    base: none
+    holds: []
+- id: ch6-s5
+  chapter: ch6
+  section: ch6-2
+  question: 影響レベルは、何を基に決まるか
+  title: 影響レベルの元になる情報
+  point: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F014
+  proof:
+    relation: structure
+    real: false
+    show: 左に「侵入のデータ」「ネットワーク検出のデータ」「脆弱性の情報」の3つの箱を縦に並べ、それぞれから右の「影響レベル」の箱へ線を引く。ネットワーク検出には「通信を監視して、ホストの情報を集める機能」と短い説明を添える
+    focus: 影響レベルが、侵入のデータだけでなく、3つの情報の関連を示すこと
+    facts:
+    - F014
+    axis: null
+    base: none
+    holds:
+    - connected
+- id: ch6-s6
+  chapter: ch6
+  section: ch6-2
+  question: 影響レベルが高いのは、どのようなときか
+  title: 影響がありうる条件
+  point: 脆弱性が対応付くと Vulnerable、ポートが使用中だと Potentially Vulnerable になる
+  qualifiers: []
+  not_copied:
+  - qualifier: 条件の1つ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 場合にも
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 可能性がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F015
+  - F418
+  - F1101
+  - F1102
+  - F1020
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: '2行の表で並べる。列は「影響レベル」と「条件の1つ」とする。Vulnerable の行は「送信元か宛先のホストがネットワークマップにあり、脆弱性がホストに対応付いている」、Potentially Vulnerable(橙)の行は「送信元か宛先のホストがネットワークマップにあり、対象のポートでサーバが動いている」とする。表の下に「ネットワークマップ: 見つけたホストの情報の一覧」と「どちらも、条件はほかにもある」を添える。色は Vulnerable が赤。条件は、Vulnerable に侵害の可能性がある場合、Potentially Vulnerable にポートを使わない通信でホストがそのプロトコルを使う場合を加える'
+    focus: どちらもホストがネットワークマップにあり、条件の1つは、脆弱性の対応付けか、対象のポートで動くサーバかで分かれること
+    facts:
+    - F015
+    - F418
+    - F1101
+    - F1102
+    - F1020
+    axis: 影響レベルの段階
+    base: none
+    holds: []
+- id: ch6-s7
+  chapter: ch6
+  section: ch6-2
+  question: 影響レベルが低ければ、無視してよいか
+  title: 影響を確かめられない場合
+  point: 影響が低い段階には、ホストの情報がない場合も含まれ、安全とは限らない
+  qualifiers: []
+  not_copied:
+  - qualifier: 監視の対象のネットワークにある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F077
+  - F016
+  - F419
+  - F1048
+  - F1049
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: '3行の表で並べる。列は「影響レベル」「条件」「ホストの情報」とする。Currently Not Vulnerable の行は「ホストがネットワークマップにあり、TCP や UDP ではポートが開いていない。ICMP などではホストがそのプロトコルを使っていない」で、情報は「ある」。Unknown Target の行は「監視の対象のネットワークにある送信元か宛先のホストが、ネットワークマップにない」で、情報は「ない」。Unknown(灰)の行は「送信元も宛先も、ネットワーク検出の監視対象外」で、情報は「監視対象外」。表の下に「ネットワークマップ: 見つけたホストの情報の一覧」と添える。色は、Currently Not Vulnerable が黄、Unknown Target が青とする'
+    focus: Unknown Target と Unknown は、影響がないと確かめた結果ではなく、ホストの情報がないか、監視の対象外であること
+    facts:
+    - F077
+    - F016
+    - F419
+    - F1048
+    - F1049
+    axis: 影響レベルの段階
+    base: none
+    holds: []
+- id: ch6-s8
+  chapter: ch6
+  section: ch6-2
+  question: ホストの情報が不正確なときは、どうするか
+  title: ホストの情報の不備への対処
+  point: ネットワーク検出で得たホストの情報が不正確なときは、機器の置き場所を見直す
+  qualifiers: []
+  not_copied:
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 受動的な検出でホストの情報が不正確なとき
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F021
+  - F022
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段で並べる。1段目「ホストの情報の表示」は、ホストの IP アドレスを含むイベント画面から、ホストプロファイル(ホストごとの情報の画面)を開く。2段目「不備の確認」は、OS やサービスの情報が正しいかを見る。3段目「置き場所の見直し」は、受動的な検出で情報が不正確なときに、機器の置き場所を見直す。2段目の下に「NetFlow(通信の記録)のデータから加えたホストには OS の情報がなく、Vulnerable にできない」と注を置く
+    focus: 受動的な検出で得たホストの情報が不正確なときの対処は、機器の置き場所の見直しであること
+    facts:
+    - F021
+    - F022
+    - F415
+    - F610
+    axis: null
+    base: none
+    holds:
+    - ordered
+- id: ch6-s9
+  chapter: ch6
+  section: ch6-2
+  question: 集めたホストの情報は、ずっと残るか
+  title: ホストの情報の期限
+  point: 一定の期間見えないホストは登録から消え、上限を超えたホストは既定では登録されない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F532
+  - F530
+  - F531
+  proof:
+    relation: causality
+    real: false
+    show: 原因から結果への矢印を、上下に2本並べる。上は「7日間見えないホスト」から「データベースから期限切れになる」へつなぎ、「期間は変更できる」と添える。下は「ホストの数が FMC の上限を超える」から「既定では、新しいホストの登録を止める」へつなぎ、上限の例として「FMC 1700 は 50,000、FMC 4700 は 600,000」と添える。FMC には「管理側の製品、Management Center」と短い説明を添える
+    focus: ホストの情報が欠ける原因に、7日間見えないことと、上限を超えることの2つがあること
+    facts:
+    - F532
+    - F530
+    - F531
+    axis: null
+    base: none
+    holds:
+    - causal
+- id: ch6-s10
+  chapter: ch6
+  section: ch6-3
+  question: パケットの中身から、何が分かるか
+  title: パケットビューで見る情報
+  point: パケットビューはルールに関わるパケットを示すが、Transfer Packets を無効にした機器では中身が出ない
+  qualifiers: []
+  not_copied:
+  - qualifier: Transfer Packets(機器がパケットを管理側に送る設定)を無効にした機器
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 有効な機器
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F017
+  - F018
+  - F1021
+  proof:
+    relation: structure
+    real: false
+    show: '「機器」「管理側」「パケットビュー」を左から右に線でつなぎ、上下2段で並べる。上段は Transfer Packets が有効な機器で、イベントの情報とパケットのデータを管理側へ送り、パケットビューにルールに関わるパケットの情報が出る。下段は無効にした機器で、パケットビューにパケットの情報が入らない。図の上に「Transfer Packets: 機器がパケットを管理側に送る設定」「パケットビュー: イベントを起こした侵入のルールに関わるパケットを見る画面」と短い説明を添える'
+    focus: パケットビューでパケットの中身を見られるかどうかが、機器の Transfer Packets の設定で分かれること
+    facts:
+    - F017
+    - F018
+    - F1021
+    axis: null
+    base: none
+    holds:
+    - connected
+    - opposed
+- id: ch6-s11
+  chapter: ch6
+  section: ch6-3
+  question: 表示されたパケットは、届いたままの内容か
+  title: 表示されるパケットの注意点
+  point: Snort 3 のパケットの表示は、正規化した項目を含み、届いたままの完全なデータではない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F605
+  proof:
+    relation: contrast-options
+    real: false
+    show: '左に「完全なパケットデータ」、右に「Snort 3 で表示や保存をするパケット」を置き、同じ2行で比べる。「内容」の行は、左が「届いたままの内容」、右が「正規化した一部の項目を含む」。「完全なデータか」の行は、左が「完全」、右が「完全ではない」。右に「正規化: 通信を検査の前に整えること」と短い説明を添える'
+    focus: Snort 3 で見えるパケットは正規化した項目を含み、届いたままの完全なデータではないこと
+    facts:
+    - F605
+    axis: null
+    base: none
+    holds:
+    - opposed
+    - comparable
+- id: ch6-s12
+  chapter: ch6
+  section: ch6-3
+  question: 反応したルールについて、何を調べられるか
+  title: ルールの情報の確認
+  point: 侵入ポリシーの画面で、ルールの番号や CVE 番号、既定の動作を確かめられる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F608
+  proof:
+    relation: structure
+    real: false
+    show: 左に「侵入ポリシーの画面」の箱を置き、その中の「侵入のルール」1件から、確認できる5つの情報へ線を引く。情報は、GID、SID、CVE 番号、既定の動作、割り当てられたグループとする。GID と SID には「侵入のルールを見分ける番号の組」、CVE 番号には「公開された脆弱性に付く番号」と短い説明を添える
+    focus: 侵入ポリシーの画面だけで、侵入のルールの番号、CVE 番号、既定の動作がそろって分かること
+    facts:
+    - F608
+    axis: null
+    base: none
+    holds:
+    - contained
+- id: ch6-s13
+  chapter: ch6
+  section: ch6-3
+  question: 反応した通信の前後は、どこで分かるか
+  title: 前後の接続の確認
+  point: 接続イベントを Unified Events で開き、その通信を通したか遮断したかを確かめる
+  qualifiers: []
+  not_copied:
+  - qualifier: 既定の動作で処理した接続は除かれる
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F611
+  - F425
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段で並べる。1段目「画面の表示」は Analysis > Unified Events を開く。2段目「接続イベントの検索」は、その通信の接続イベント(接続の記録)を探す。3段目「動作の確認」は、許可か遮断かの動作が想定どおりかを見る。2段目の下に「侵入イベントに関わる接続は自動で記録される。ただし、既定の動作で処理した接続は除かれる」と注を置く
+    focus: 接続イベントの動作を見れば、その通信を通したか遮断したかが分かること
+    facts:
+    - F611
+    - F425
+    axis: null
+    base: none
+    holds:
+    - ordered
+- id: ch6-s14
+  chapter: ch6
+  section: ch6-3
+  question: 狙われたホストは、攻撃の対象に当たるか
+  title: ホストの役割との照合
+  point: ホストの OS やサービス、脆弱性の情報と照らして、反応した攻撃が当てはまるかを判断する
+  qualifiers: []
+  not_copied:
+  - qualifier: 監視対象ネットワークのホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F610
+  - F415
+  proof:
+    relation: structure
+    real: false
+    show: 左に「侵入イベント」、右に「ホストプロファイル(ホストごとの情報の画面)」を置いて線でつなぐ。線には「監視対象ネットワークのホストの IP アドレスを含むイベント画面から開く」と書く。右の箱の中に、OS、アプリ、サービス、ユーザー、脆弱性の5つを並べる。2つの箱の下に「反応した攻撃は、このホストに当てはまるか」という問いを置く
+    focus: 侵入イベントを、ホストの OS、サービス、脆弱性の情報と照らすと、攻撃が当てはまるかを判断できること
+    facts:
+    - F610
+    - F415
+    axis: null
+    base: none
+    holds:
+    - connected
+    - contained
+- id: ch6-s15
+  chapter: ch6
+  section: ch6-4
+  question: 件数の多いイベントには、どのような原因があるか
+  title: 件数の多いイベントの原因
+  point: 件数の多い侵入イベントには、攻撃のほか、想定どおりの動作や変数の誤りという原因もある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F019
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 件数の多い侵入イベントの原因を、6つの枠で並べる。枠は、攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤りとする。変数には「侵入のルールが使う、アドレスなどの値」と短い説明を添える
+    focus: 原因の候補が攻撃だけでなく、想定どおりの動作や変数の誤りにも及ぶこと
+    facts:
+    - F019
+    axis: イベントが多く出る原因
+    base: none
+    holds: []
+- id: ch6-s16
+  chapter: ch6
+  section: ch6-4
+  question: 社内の脆弱性スキャナも、誤検知の原因になるか
+  title: スキャナによるイベント
+  point: 脆弱性スキャナの通信は、侵入ポリシーの誤検知を多く生む場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F025
+  proof:
+    relation: causality
+    real: false
+    show: '左から右に「脆弱性スキャナの通信」「侵入ポリシーでの検査」「誤検知が多く出る場合がある」を矢印でつなぐ。脆弱性スキャナの箱の下に「Fastpath を設定できる通信の例に挙がる」と注を置き、「Fastpath: プレフィルタで、以後の検査を省いて通す動作」と短い説明を添える'
+    focus: 社内の脆弱性スキャナの通信も、侵入ポリシーの誤検知を多く生む原因になる場合があること
+    facts:
+    - F025
+    axis: null
+    base: none
+    holds:
+    - causal
+- id: ch6-s17
+  chapter: ch6
+  section: ch6-4
+  question: GID の大きいイベントは、何を示すか
+  title: 組み込みのルールによるイベント
+  point: GID が 100 より大きいイベントは、Snort の組み込みのルールによる検知である
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F315
+  - F612
+  proof:
+    relation: structure
+    real: false
+    show: 「Snort(侵入を検知するエンジン)」の箱の中に「組み込みのルール(builtin)」を置き、「GID は 100 より大きい」と書く。そこから「異常な通信の振る舞い」へ線を引き、「組み込みの inspector のルールが生成し、WEIRD が記録する」と添える。GID には「侵入のルールの番号の1つ」、inspector には「通信を調べる Snort の部品」、WEIRD には「異常な通信の振る舞いの記録」と短い説明を添える
+    focus: GID が 100 より大きければ、Snort の組み込みのルールによる検知だと見分けられること
+    facts:
+    - F315
+    - F612
+    axis: null
+    base: none
+    holds:
+    - contained
+    - connected
+- id: ch6-s18
+  chapter: ch6
+  section: ch6-4
+  question: (snort_ml) と付くイベントは、何か
+  title: SnortML によるイベント
+  point: GID 411 のイベントは、機械学習で攻撃を見つける SnortML のルールによる検知である
+  qualifiers: []
+  not_copied:
+  - qualifier: 10.1版では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F618
+  - F619
+  - F620
+  proof:
+    relation: structure
+    real: false
+    show: 上に、イベントのメッセージを「(snort_ml)」と「GID 411」の2つの部分に分けて示し、どちらからも「SnortML のルール」の箱へ線を引く。SnortML には「機械学習で攻撃を見つける機能」と短い説明を添える。下に、既定で有効になる範囲を2行で添える。「基本ポリシーが Maximum Detection 以外なら、既定で無効とする解説がある(2026年8月)」と「10.1版では、Security Over Connectivity の侵入ポリシーでも既定で有効」とする。基本ポリシーには「侵入ポリシーの土台にする設定」と短い説明を添える
+    focus: GID 411 と、メッセージの先頭の (snort_ml) が、SnortML のルールによる検知の目印であること
+    facts:
+    - F618
+    - F619
+    - F620
+    axis: null
+    base: none
+    holds:
+    - connected
+- id: ch6-s19
+  chapter: ch6
+  section: ch6-4
+  question: 通信の遅れや切断は、必ず誤検知のせいか
+  title: 性能の問題との見分け
+  point: 大きなフローは CPU を多く使い、誤検知がなくても、遅延やパケットの破棄を招く場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F615
+  - F616
+  proof:
+    relation: causality
+    real: false
+    show: 左から右に「Elephant flow(大きなフロー)」「CPU を大きく消費」「遅延の増加やパケットの落ちを招く場合がある」を矢印でつなぐ。CPU の箱の下に「機器の状態は Troubleshooting > Health > Monitor で監視できる」と確認の場所を添える
+    focus: 遅延やパケットの落ちが、誤検知ではなく、大きなフローによる CPU の消費から起きる場合もあること
+    facts:
+    - F615
+    - F616
+    axis: null
+    base: none
+    holds:
+    - causal
+neighbors:
+- chapter: ch5
+  slides:
+  - id: ch5-s1
+    title: 付属の基本ポリシーの種類
+    point: 付属の基本ポリシーは、有効なルールの範囲と、通信や性能への影響の大きさが違う
+  - id: ch5-s2
+    title: 土台に選ぶ基本ポリシー
+    point: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+  - id: ch5-s3
+    title: 侵入ポリシーを作る手順
+    point: Policies > Intrusion で作り、アクセス制御のルールの Intrusion Policy で選ぶ
+  - id: ch5-s4
+    title: ネットワーク分析ポリシーの基本ポリシー
+    point: ネットワーク分析ポリシーには、侵入ポリシーと同じ基本ポリシーを選ぶ
+  - id: ch5-s5
+    title: 侵入ポリシーのルールの確認
+    point: Snort 3 の侵入ポリシーに含まれるルールは、View Effective Policy で確かめる
+  - id: ch5-s6
+    title: 変数の働き
+    point: 変数は、ルールが検査するアドレスやポートを、環境に合わせて指すために使う
+  - id: ch5-s7
+    title: HOME_NET の設定値
+    point: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+  - id: ch5-s8
+    title: EXTERNAL_NET の扱い
+    point: EXTERNAL_NET は原則として変えず、内部の機器で誤検知が多すぎる場合だけ、変更を検討する
+  - id: ch5-s9
+    title: 変数セットの作成と選択
+    point: 変数セットは Object Management で作り、侵入ポリシーを付けるルールで選び直す
+  - id: ch5-s10
+    title: ネットワーク検出の働き
+    point: ネットワーク検出は、機器を通る通信を監視して、ホストの情報を集める
+  - id: ch5-s11
+    title: ホストを検出するルール
+    point: 既定のルールではホストを検出しないため、社内のアドレス範囲を対象にルールを足す
+  - id: ch5-s12
+    title: 検出から外す機器
+    point: NAT の機器とロードバランサは、紛らわしいイベントを生むため、検出から外すことを検討する
+  - id: ch5-s13
+    title: 推奨ルールの働き
+    point: 推奨ルールは、ホストの情報を使い、環境に当てはまるルールを決める
+  - id: ch5-s14
+    title: 推奨ルールを使う時期
+    point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+  - id: ch5-s15
+    title: ルールの無効化を受け入れる設定
+    point: 推奨によるルールの無効化は、アラートが多すぎるか、性能の改善が要る場合だけ受け入れる
+  - id: ch5-s16
+    title: モードの切り替え
+    point: 検査のモードは、侵入ポリシーの編集画面の Mode で切り替える
+  - id: ch5-s17
+    title: 誤検知の多いルールの洗い出し
+    point: 防御モードを選ぶ前に検知モードで動かすと、通信を止めずに、誤検知の多いルールを見つけられる
+  - id: ch5-s18
+    title: 記録の送り先の準備
+    point: 7.0 以降では、侵入イベントなどを syslog で送る設定を、アクセス制御ポリシーの Logging タブで行う
+- chapter: ch7
+  slides:
+  - id: ch7-s1
+    title: 調整の方法の種類
+    point: 方法によって、調べる通信、反応するルール、記録するイベントのどれを減らすかが違う
+  - id: ch7-s2
+    title: 変更の範囲の絞り方
+    point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、狭い変更を選ぶ
+  - id: ch7-s3
+    title: 新旧の文書の勧め方
+    point: 2014年の文書は信頼する通信の侵入の検査を外す方法を、新しい文書はいちばん狭い変更を勧める
+  - id: ch7-s4
+    title: 調整を始める時期
+    point: 資産の台帳がそろうのを待たずに侵入防御を始め、実際のイベントを見ながら調整する
+  - id: ch7-s5
+    title: 変更の記録
+    point: Snort 3 の侵入ポリシーの変更は、変更者とルールが分かる形で監査ログに残る
+  - id: ch7-s6
+    title: Fastpath を使う条件
+    point: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  - id: ch7-s7
+    title: Fastpath の後に働かない機能
+    point: Fastpath した通信は、Security Intelligence の Block のリストでも遮断できない
+  - id: ch7-s8
+    title: Trust の働き
+    point: Trust は原則として中身の検査なしで通すが、Fastpath と違い、認証の要求と帯域の制限は受ける
+  - id: ch7-s9
+    title: 侵入ポリシーを分ける方法
+    point: 通信ごとに違う侵入ポリシーが要るときは、アクセス制御のルールを分けて指定する
+  - id: ch7-s10
+    title: Fastpath のルールの作り方
+    point: Fastpath のルールは、自作のプレフィルタポリシーに、対象の通信を絞って加える
+  - id: ch7-s11
+    title: 侵入ポリシーの数の抑え方
+    point: 運用を簡素にするなら、環境の全体で侵入ポリシーを一つにしてもよい
+  - id: ch7-s12
+    title: 設定の層と優先の順
+    point: ルールの状態は最大4層の設定で決まり、個別の上書きが、ほかの全ての層に優先する
+  - id: ch7-s13
+    title: 対象のルールの探し方
+    point: ルールは、View Effective Policy の絞り込みや、検索の欄のキーワードで探す
+  - id: ch7-s14
+    title: ルールの動作の変え方
+    point: ルールの動作は、対象のルールの Rule Action の一覧から選んで変える
+  - id: ch7-s15
+    title: 個別の上書きの影響
+    point: 個別に上書きしたルールの状態は、ポリシーに残り続ける
+  - id: ch7-s16
+    title: グループのレベルの調整
+    point: 使わない製品のルールは、ルールグループのレベルを下げると、有効な数を減らせる
+  - id: ch7-s17
+    title: グループを外す調整
+    point: 要らない製品のルールグループは、レベルを下げるほか、ポリシーから外すこともできる
+  - id: ch7-s18
+    title: しきい値と抑制の違い
+    point: しきい値は侵入イベントの件数を減らし、抑制は侵入イベントを出さないようにする
+  - id: ch7-s19
+    title: しきい値と抑制が効く範囲
+    point: Snort 3 のしきい値と抑制は、ルールごとの設定で、全てのポリシーに効く
+  - id: ch7-s20
+    title: 抑制に残る影響
+    point: 抑制しても Snort は通信を処理し続け、2014年の文書では、通信を落とすルールも働き続ける
+  - id: ch7-s21
+    title: しきい値に向くルール
+    point: しきい値は、通常の通信でも少数のイベントが出て、急増すると問題を示しうるルールに向く
+  - id: ch7-s22
+    title: しきい値の種類
+    point: しきい値は Limit、Threshold、Both の種類で、記録するイベントの件数を絞る
+  - id: ch7-s23
+    title: しきい値と抑制の設定の手順
+    point: しきい値と抑制は、Objects > Intrusion Rules で、ルールごとに設定する
+  - id: ch7-s24
+    title: 自作のルールの取り込み
+    point: Snort 3 の自作のルールは、ファイルから取り込んだ後、有効にして初めて働く
+  - id: ch7-s25
+    title: Pass の動作
+    point: Pass は、自作のルールだけで使え、一致したパケットを、以後のルールで調べずに通す
+  - id: ch7-s26
+    title: Snort 2 からの移行
+    point: Snort 2 のしきい値と抑制は引き継がれず、変換した自作のルールは、検知が変わりうる
+  - id: ch7-s27
+    title: 編集の画面の注意
+    point: Snort 3 のポリシーの編集は、変更がすぐに保存され、直前の変更を簡単には取り消せない
+facts:

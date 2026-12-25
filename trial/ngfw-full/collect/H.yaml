@@ -1,0 +1,299 @@
+- id: F1101
+  q: H1
+  s: 影響レベル Potentially Vulnerable は、ホストがマップにあり、ポートを使わない通信ではホストがそのプロトコルを使う場合にも付く
+  quote: 'Either the source or the destination host is in the network map and one of these is true: for port-oriented traffic, the port is running a server application protocol for non-port-oriented traffic, the host uses the protocol'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Management Center Administration Guide, 7.7)
+  qual:
+  - 場合にも
+- id: F1102
+  q: H1
+  s: 影響レベル Vulnerable は、送信元か宛先のホストがウイルスなどの悪意あるソフトで侵害された可能性がある場合にも付く
+  quote: 'Either: the source or the destination host is in the network map, and a vulnerability is mapped to the host the source or destination host is potentially compromised by a virus, trojan, or other piece of malicious software'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Management Center Administration Guide, 7.7)
+  qual:
+  - 可能性がある
+- id: F1103
+  q: H2
+  s: Inline Result の印の1つは、ルールに反応したパケットを機器が落としたことを示す
+  quote: 'In workflow and table views, this field displays one of the following: Table 1. Inline Result Field Contents in Workflow and Table Views This Icon Indicates The system dropped the packet that triggered the rule.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Management Center Administration Guide, 7.7)
+  qual: []
+- id: F1104
+  q: H2
+  s: Would have dropped は、インラインの構成で Drop when Inline を有効にしていれば落としたパケットなどに表示される
+  quote: IPS would have dropped the packet if you enabled the Drop when Inline intrusion policy option (in an inline deployment), or if a Drop and Generate rule generated the event while the system was pruning.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Management Center Administration Guide, 7.7)
+  qual:
+  - インラインの構成で
+  - などに
+- id: F1105
+  q: H2
+  s: Inline Result が空欄のとき、反応したルールは Drop and Generate Events に設定されていない
+  quote: IPS may have transmitted or delivered the packet to the destination, but the connection that contained this packet is now blocked. No icon (blank) The triggered rule was not set to Drop and Generate Events
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Management Center Administration Guide, 7.7)
+  qual: []
+- id: F1106
+  q: H3
+  s: 侵入イベントの画面でイベントを選んで Review を押すか、Review All で全件に、確認済みの印を付ける
+  quote: 'On a page that displays intrusion events, you have two options: To mark one or more intrusion events from the list of events, check the check boxes next to the events and click Review. To mark all intrusion events from the list of events, click Review All.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Management Center Administration Guide, 7.7)
+  qual: []
+- id: F1107
+  q: H3
+  s: 確認済みにした侵入イベントは、Analysis > Intrusions > Reviewed Events で見られる
+  quote: View previously reviewed intrusion events In a multidomain deployment, if you mark an event reviewed, the system marks it reviewed in all domains that can view that event. Procedure Step 1 Choose Analysis > Intrusions > Reviewed Events.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Management Center Administration Guide, 7.7)
+  qual: []
+- id: F1108
+  q: H4
+  s: ワークフローの画面の右上にある日付の範囲が、表示するイベントの時間の範囲を決める
+  quote: Change the time constraints on the event view. The date range located in the upper right corner of the page sets a time range for events to include in the workflow.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/workflows-workflows.html
+  title: Workflows (Management Center Administration Guide, 7.7)
+  qual:
+  - 右上
+- id: F1109
+  q: H5
+  s: Access Control Rule 欄は、イベントを起こした侵入ポリシーを呼び出したアクセス制御のルールを示す
+  quote: 'Access Control Rule (Syslog: AccessControlRuleName) The access control rule that invoked the intrusion policy that generated the event.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Management Center Administration Guide, 7.7)
+  qual: []
+- id: F1110
+  q: H7
+  s: 多くのルールで、$HOME_NET は守るネットワーク、$EXTERNAL_NET は保護していない外側のネットワークを指す
+  quote: For example, the majority of the rules use the variable $HOME_NET to specify the protected network and the variable $EXTERNAL_NET to specify the unprotected (or outside) network.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  title: Object Management (Device Configuration Guide, 7.7)
+  qual:
+  - 多くのルールで
+- id: F1111
+  q: H7
+  s: $HOME_NET は機器ごとの値で、その機器から見た守るネットワークを指す
+  quote: $HOME_NET is specific to the firewall device. It’s the home/protected network from that device’s perspective.
+  src: intrusion-policy-73.txt
+  title: Intrusion Policy (secure.cisco.com, 7.3)
+  qual:
+  - 機器ごと
+- id: F1112
+  q: H8
+  s: インラインのインターフェイスは全ての通信を受け、明示的に落とさない限り、対のもう一方へ送り出す
+  quote: Inline interfaces receive all traffic unconditionally and retransmit all traffic out of the other interface in the inline pair unless traffic is explicitly dropped.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
+  title: Inline Sets and Passive Interfaces (Device Configuration Guide, 7.7)
+  qual:
+  - 明示的に落とさない限り
+- id: F1113
+  q: H8
+  s: passive のインターフェイスは、スイッチの SPAN かミラーポートで複製した通信を監視し、通信の流れに加わらない
+  quote: Passive interfaces monitor traffic flowing across a network using a switch SPAN or mirror port. The SPAN or mirror port allows for traffic to be copied from other ports on the switch. This function allows the system to view network traffic without participating in the flow of data.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
+  title: Inline Sets and Passive Interfaces (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1114
+  q: H9
+  s: ルールの動作は、Policies > Access Control > Intrusion で対象のポリシーの Snort 3 Version を開いて変える
+  quote: Procedure Choose Policies > Access Control heading > Intrusion. Click Snort 3 Version next to the policy you want to edit.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tuning Intrusion Policies Using Rules (Snort 3)
+  qual: []
+- id: F1115
+  q: H9
+  s: ポリシーの画面で Base Policy の層を選び、ルールを選んで Rule Action のリストで動作を設定し、Save を押す
+  quote: Choose Base Policy. Choose the rule or rules where you want to set the rule action. Choose one of the rule actions from the Rule Action drop-down list. See Edit Snort 3 Intrusion Policies for more information about the different rule actions. Click Save.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tuning Intrusion Policies Using Rules (Snort 3)
+  qual: []
+- id: F1116
+  q: H10
+  s: 侵入ポリシーは、動作が Allow か Interactive Block 系のルールの編集で、Inspection を開いて選ぶ
+  quote: Ensure the rule action is set to Allow, Interactive Block, or Interactive Block with reset. Click Inspection. Choose a system-provided or a custom intrusion policy, or choose None to disable intrusion inspection for traffic that matches the access control rule.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/c_access_control_rule_configuration_to_perform_intrusion_prevention_snort3.html
+  title: Access Control Rule Configuration to Perform Intrusion Prevention (Snort 3)
+  qual:
+  - Allow か Interactive Block 系
+- id: F1117
+  q: H11
+  s: Snort 3 の抑制は、Objects > Intrusion Rules の Snort 3 All Rules で Alert Configuration の None から設定する
+  quote: Procedure Choose Objects > Intrusion Rules. Click Snort 3 All Rules tab. Click the None link in the Alert Configuration column for the intrusion rule.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tuning Intrusion Policies Using Rules (Snort 3)
+  qual:
+  - Snort 3
+- id: F1118
+  q: H11
+  s: 抑制は Suppressions タブで、送信元の Source Networks か宛先の Destination Networks を追加して指定する
+  quote: 'From the Suppressions tab, click the add icon Add () next to any of these options: Choose Source Networks to suppress events generated by packets originating from a specified source IP address. Choose Destination Networks to suppress events generated by packets going to a specified destination IP address.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tuning Intrusion Policies Using Rules (Snort 3)
+  qual: []
+- id: F1119
+  q: H12
+  s: 自作のルールは、Objects > Intrusion Rules の Snort 3 All Rules で Local Rules を開き、選んで有効にする
+  quote: Procedure Choose Objects > Intrusion Rules. Click Snort 3 All Rules tab. Expand Local Rules and select the required rule group. Select the rules by checking the check boxes next to them. Select Per Intrusion Policy from the Rule Actions drop-down list.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tuning Intrusion Policies Using Rules (Snort 3)
+  qual: []
+- id: F1120
+  q: H12
+  s: 取り込んだ自作のルールは、侵入ポリシーに追加して有効にしないと、通信に適用されない
+  quote: Custom rules that are uploaded in the system have to be added to an intrusion policy and enabled to enforce those rules on the traffic. You can enable the uploaded custom rules across all policies or selectively on individual policies.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tuning Intrusion Policies Using Rules (Snort 3)
+  qual: []
+- id: F1121
+  q: H13
+  s: EVE の設定は、アクセス制御ポリシーの More > Advanced Settings で Encrypted Visibility Engine の Edit を押して開く
+  quote: From the More drop-down arrow at the end of the packet flow line, choose Advanced Settings. Step 4 Next to Encrypted Visibility Engine (EVE), click Edit ().
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1122
+  q: H13
+  s: EVE の遮断は、Block based on EVE threat confidence level のスイッチを有効にすると働く
+  quote: Step 6 Enable the Block based on EVE threat confidence level toggle button to block traffic based on EVE's threat confidence level.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1123
+  q: H14
+  s: ポートスキャンは、Advanced Settings の Threat Detection で Portscan mode を選ぶ。既定は Disable である
+  quote: 'In the Threat Detection window, select the Portscan mode: Disable—Turn off threat detection. This is the default mode.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide, 7.7)
+  qual:
+  - 既定
+- id: F1124
+  q: H14
+  s: Portscan mode の Detection は通知だけを行い、Prevention はスキャンしたホストを能動的に遮断する
+  quote: Detection—Perform portscan detection, but alert on problems only. Do not take action against potential attackers. We suggest you use this mode initially until you fine-tune the threat detection settings to avoid excessive false positives. Prevention—Perform portscan detection and actively block identified scanners
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1125
+  q: H15
+  s: 遮断されたホストは、期限の前でも、機器の CLI で clear threat-detection portscan attacker を実行して解除できる
+  quote: you can manually unblock the host before the host is automatically unblocked when the duration period expires. To manually unblock the host, log in to the device CLI where the host is blocked and enter the clear threat-detection portscan attacker command.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide, 7.7)
+  qual:
+  - 期限の前でも
+- id: F1126
+  q: H16
+  s: ファイルの判定 Unknown は、AMP クラウドに照会したが、ファイルがまだ分類されていないことを示す
+  quote: Unknown indicates that the system queried the AMP cloud, but the file has not been assigned a disposition; in other words, the AMP cloud has not categorized the file.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-file-malware.html
+  title: File/Malware Events (Management Center Administration Guide, 7.7)
+  qual:
+  - まだ
+- id: F1127
+  q: H18
+  s: ルールの動作は元の値に手で戻しても Overridden のままで、Rule Action の Revert to default で解消する
+  quote: Note that, once changed, the rule action status is Overridden even if you change it back to its original default action. However, if you select Revert to default from the Rule Action drop-down list, the Overridden status is removed.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  title: Edit Snort 3 Intrusion Policies
+  qual: []
+- id: F1128
+  q: H19
+  s: インラインの構成では、正規化の preprocessor が、攻撃者が検知を逃れる余地を減らすように通信を整形し直す
+  quote: In inline deployments, the inline normalization preprocessor reformats (normalizes) traffic to minimize the chances of attackers evading detection. It prepares packets for examination by other inspectors and intrusion rules
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/intrusion-overview.html
+  title: Network Analysis and Intrusion Policies (Device Configuration Guide, 7.7)
+  qual:
+  - インラインの構成では
+- id: F1129
+  q: H19
+  s: ネットワーク層と転送層の inspector は、IP の断片化を悪用する攻撃の検知や、TCP と UDP のセッションの前処理を行う
+  quote: Various network and transport layers inspectors detect attacks that exploit IP fragmentation, perform checksum validation, and perform TCP and UDP session preprocessing.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/intrusion-overview.html
+  title: Network Analysis and Intrusion Policies (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1130
+  q: H19
+  s: ネットワーク分析ポリシーは、Security Intelligence と任意の復号の後、ファイルや侵入のポリシーの検査の前に働く
+  quote: Network analysis policies govern these traffic-handling tasks after traffic is filtered by Security Intelligence, after encrypted traffic is decrypted by an optional SSL policy, and before traffic can be inspected by file or intrusion policies
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/intrusion-overview.html
+  title: Network Analysis and Intrusion Policies (Device Configuration Guide, 7.7)
+  qual:
+  - 任意の
+- id: F1131
+  q: H21
+  s: ルールの hit count は一致した接続の回数で、接続の最初のパケットだけを数え、ルールの効き目の確認に使える
+  quote: The hit count is incremented only for the first packet of a connection that matches a rule. You can use this information to identify the efficacy of your rules.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-policies.html
+  title: Access Control Policies (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1132
+  q: H21
+  s: 使われていないルールを無効にして削除すると性能が改善しうるため、保守のよい習慣とされる
+  quote: Disabling and removing dead rules can improve firewall performance and is a good maintenance practice.
+  src: policy-analyzer-and-optimizer.txt
+  title: Policy Analyzer and Optimizer (secure.cisco.com)
+  qual:
+  - しうる
+- id: F1133
+  q: H22
+  s: 7.3版の解説では、Maximum Detection は検証用で、有効なルールは 37,000 を超える
+  quote: Maximum Detection A policy for lab use and not recommended for production deployment due to the extremely high rule count. Customers are likely to experience low throughput, a high number of false positives and an impact on production traffic. This policy enables over 37,000 rules.
+  src: intrusion-policy-73.txt
+  title: Intrusion Policy (secure.cisco.com, 7.3)
+  qual:
+  - 7.3版の解説では
+- id: F1134
+  q: H23
+  s: EVE(Encrypted Visibility Engine)は、TLS を使うクライアントのアプリケーションとプロセスを見分ける
+  quote: Encrypted Visibility Engine (EVE) is used to identify client applications and processes utilizing Transport Layer Security (TLS) encryption. It enables visibility and allows administrators to take actions and enforce policy within their environments.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1135
+  q: H24
+  s: Security Intelligence のリストは手で管理する固定の集まりで、フィードは一定の間隔で自動に更新される集まりである
+  quote: A list is a static collection that you manage manually. A feed is a dynamic collection that updates on an interval over HTTP or HTTPS.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  title: Object Management (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1136
+  q: H24
+  s: Security Intelligence のリストとフィードは IP アドレスやドメイン名の集まりで、一致する通信を素早くふるい分ける
+  quote: Security Intelligence lists and feeds are collections of IP addresses, domain names. You can use these to quickly filter traffic that matches an entry on a list or feed.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  title: Object Management (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1137
+  q: H25
+  s: Snort はオープンソースで公開されている Cisco 製の IPS で、利用者は数十万人いる
+  quote: Snort is available in open source and has hundreds of thousands of users – it’s the de facto standard IPS, authored by Cisco.
+  src: threat-capabilities-of-cisco-secure-firewall.txt
+  title: Threat Capabilities of Cisco Secure Firewall (secure.cisco.com)
+  qual: []
+- id: F1138
+  q: H26
+  s: Snort Fail Open の Busy と Down は、有効なら Snort が多忙か停止のとき通信を検査せず通し、無効なら落とす
+  quote: Snort Fail Open —Enable or disable either or both of the Busy and Down options if you want new and existing traffic to pass without inspection (enabled) or drop (disabled) when the Snort process is busy or down.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
+  title: Inline Sets and Passive Interfaces (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1139
+  q: H26
+  s: Snort Fail Open の既定では、Snort の停止中は検査なしで通信を通し、多忙なときは落とす
+  quote: By default, traffic passes without inspection when the Snort process is down, and drops when it is busy.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
+  title: Inline Sets and Passive Interfaces (Device Configuration Guide, 7.7)
+  qual:
+  - 既定では
+- id: F1140
+  q: H26
+  s: Busy はトラフィックのバッファがあふれて処理が追いつかない状態、Down は設定の適用などで再起動中の状態である
+  quote: Busy—It cannot process traffic fast enough because traffic buffers are full, indicating that there is more traffic than the device can handle, or because of other software resource issues. Down—It is restarting because you deployed a configuration that requires it to restart.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
+  title: Inline Sets and Passive Interfaces (Device Configuration Guide, 7.7)
+  qual:
+  - などで

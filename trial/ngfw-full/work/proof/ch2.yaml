@@ -1,0 +1,213 @@
+slides:
+- id: ch2-s1
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目はプレフィルタ(負荷の高い検査に渡す前の第1段階)、2段目は Security Intelligence(相手の評価をもとに遮断か監視をする防御)、3段目はアクセス制御(ルールで接続を扱う段階)。1段目から2段目への矢印に、次の段階へ渡す動作の名前 Analyze を添える。3段目の枠の中に、ファイルの検査、侵入の検査の順を小さく書く。1段目の下に、プレフィルタの動作 Fastpath は2段目より先に評価され、Fastpath した通信は Block のリストで遮断できない、と注記する
+  focus: 接続は、プレフィルタ、Security Intelligence、アクセス制御の順に進み、ファイルと侵入の検査は最後の段階にあること
+  facts:
+  - F201
+  - F207
+  - F203
+  - F827
+  - F1034
+  - F083
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s2
+  relation: branching-flow
+  real: false
+  show: 左に接続、中央に問い「外側のヘッダの条件で、どの動作のルールに当たるか」を置き、右の3つの行き先に分ける。Fastpath は、Security Intelligence より先に評価され、その Block のリストでは遮断できない扱い。Block は、L3/L4 の条件で分かる接続を、できるだけ早い段階で遮断。Analyze は、Security Intelligence やアクセス制御などの次の段階へ渡す。図の下に、既定のプレフィルタポリシーは全ての通信をアクセス制御ポリシーに渡す、と添える。Fastpath の行き先には、以後の全ての検査と処理を通さないことを書く
+  focus: 外側のヘッダという限られた条件だけで、接続の行き先が3つの動作に素早く分かれること
+  facts:
+  - F205
+  - F706
+  - F206
+  - F207
+  - F208
+  - F827
+  - F023
+  - F1016
+  axis: null
+  base: none
+  holds:
+  - partition
+  - connected
+- id: ch2-s3
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目は接続の受け取り(プレフィルタの Analyze が渡した接続)、2段目は Security Intelligence での評価の確認(悪意があると分かっている IP アドレス、URL、ドメインか)、3段目はアクセス制御ポリシーへの受け渡し。2段目から下に矢印を出し、悪意があると分かっている相手との接続は、ここで遮断するか監視する、と書く。3段目には、深い検査はこの後、と添える
+  focus: 悪意があると分かっている相手との接続は、アクセス制御に渡す前の段階で、遮断か監視の対象になること
+  facts:
+  - F083
+  - F203
+  - F207
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s4
+  relation: contrast-options
+  real: false
+  show: 侵入の検査が要る暗号化通信について、左に「復号しない」、右に「復号する」を置き、同じ2行で比べる。行は、ファイアウォールから中身が見えるか(見えない / 見える)、中身を侵入のルールで調べられるか(調べられない / 調べられる)。右だけを強調の色にする。右の下に、復号ポリシー(通信の復号を決める設定)を設定した場合、その評価は侵入ポリシーやファイルポリシーより前に行う、と添える
+  focus: ファイアウォールは見える通信しか検査できないため、侵入の検査が要る暗号化通信では、復号するほうだけが中身を調べられること
+  facts:
+  - F232
+  - F202
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - emphasized
+- id: ch2-s5
+  relation: branching-flow
+  real: false
+  show: 左に、アクセス制御のルールを上から照らす流れを置く。問い1「このルールに一致するか」で、いいえなら次のルールへ進む。はいなら問い2「動作は Monitor か」へ進む。Monitor なら、通信を記録して後のルールとの照合を続ける。Monitor でなければ、その動作を適用し、後のルールは評価しない。右に、動作の働きを5行の小さな表で示す。Monitor は記録して照合を続ける。Allow は通し、侵入やファイルの検査を付けられる。Trust は追加の検査なしで通す。Block は追加の検査なしで遮断する。Interactive Block は遮断するが、利用者が回避できる
+  focus: Monitor のルールを除き、最初に一致したアクセス制御のルールの動作で扱いが決まり、後のルールは評価しないこと
+  facts:
+  - F210
+  - F211
+  - F212
+  - F213
+  - F214
+  - F215
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s6
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: アクセス制御のルールの動作を2行の表で並べる。列は、動作、働き、付けられる検査。Allow は、通信を許可し、侵入の検査だけ、ファイル検査だけ、追加の検査なし、のいずれにも設定できる。Interactive Block は、通常は警告の文を表示し、利用者が遮断を回避できる動作で、侵入ポリシーとファイルポリシーを付けられる。表の下に、侵入ポリシーはルールごとに一つ割り当てられること、ファイルポリシーは Interactive Block with reset のルールにも付けられることを添える
+  focus: Allow と Interactive Block のどちらのルールにも、侵入とファイルの検査を付けられること
+  facts:
+  - F215
+  - F214
+  - F222
+  - F027
+  axis: 侵入とファイルの検査を付けられる動作
+  base: none
+  holds: []
+- id: ch2-s7
+  relation: contrast-options
+  real: false
+  show: 左に Trust、右に Block を置き、同じ3行で比べる。行は、通信の扱い(通す / 遮断する)、追加の検査(しない / しない)、補足(認証の要求と帯域制限は適用される / なし)。追加の検査の行は、左右をつないで共通であることを示す。Trust の側に、復号ルールに一致した通信は、必要に応じて復号され検査される、という例外を添える。推奨の区別はないので、強調の色は使わない
+  focus: 通すか止めるかは逆だが、復号ルールに一致した Trust の通信を除き、どちらも追加の検査をしないこと
+  facts:
+  - F212
+  - F213
+  - F1037
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - shared
+- id: ch2-s8
+  relation: branching-flow
+  real: false
+  show: 左に、Security Intelligence や SSL の検査で遮断されなかった通信を置く。問い「アクセス制御のルールのどれかに一致するか」で、はいなら、そのルールの動作へ進む。いいえなら、既定の動作へ進む。既定の動作の枠には、設定できる3つを並べる。遮断、検査なしの信頼、侵入とネットワーク検出の分析。遮断だけを強調の色にし、多くの導入では、全て遮断にしてログに残すのが推奨、と添える。枠の下に、新しいポリシーに独自のルールがなければ、全ての通信がここに来る、と書く
+  focus: どのアクセス制御のルールにも一致しない通信は、3つから選んで決めておく既定の動作に行き着くこと
+  facts:
+  - F216
+  - F217
+  - F218
+  - F219
+  axis: null
+  base: none
+  holds:
+  - connected
+  - emphasized
+- id: ch2-s9
+  relation: process
+  real: false
+  show: アクセス制御のルールを評価する順に、左から右に3段で並べる。左端に「ポリシーの上の方」、右端に「下の方」と書く。1段目は具体的なルールの配置(条件が具体的なルールと、よく一致するルール。一般に上の方に置く)。2段目は URL やアプリケーションのルールの配置(侵入やファイルの検査をするルールより先に置く)。3段目は検査をするルールの配置(侵入やファイルの検査が要る、負荷の高いルールを後に置く)
+  focus: 条件の具体的なルールが上に、侵入やファイルの検査をする負荷の高いルールが下に来ること
+  facts:
+  - F724
+  - F725
+  - F220
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch2-s10
+  relation: structure
+  real: false
+  show: 入れ子の枠で示す。外側からアクセス制御ポリシー、その中に動作が Allow のアクセス制御のルール、その中に Inspection タブ(そのルールに付ける検査を指定する画面)、いちばん内側に侵入ポリシー(侵入の検査の決まりをまとめた設定)の指定欄を置く。指定欄だけを強調の色にし、ここで指定すると侵入の検査が有効になる、と添える。ルールの枠の横に、侵入ポリシーは、Allow か Interactive Block のルールごとに一つ、と書く。図の下に、これが主な方法であると書く
+  focus: 侵入の検査を有効にする主な方法は、Allow のルールの Inspection タブで侵入ポリシーを指定することで、指定の単位はルールであること
+  facts:
+  - F221
+  - F027
+  axis: null
+  base: none
+  holds:
+  - contained
+  - emphasized
+- id: ch2-s11
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目はルールとの一致(ファイルポリシーを付けたアクセス制御のルールに通信が一致する)、2段目はファイルの検査(ファイルポリシーで、一致した通信のファイルを調べる)、3段目はファイルの通過(検査の後)。ファイルポリシーには「ファイルの検査の決まりをまとめた設定」と添える。1段目の下に、付けられるルールの動作は Allow、Interactive Block、Interactive Block with reset、と書く。その横に、アクセス制御ポリシーの既定の動作には選べない、と書く
+  focus: ファイルの検査が、ルールとの一致の後、ファイルを通す前に入ること
+  facts:
+  - F223
+  - F222
+  - F224
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s12
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目は通信の受け取り、2段目はデコード(通信を読み解く)、3段目は正規化(通信を決まった形にそろえる)。2段目と3段目を1つの枠で囲み、ネットワーク分析ポリシーの inspector が行う、と書く。inspector には「デコードと正規化をする部品」と添え、枠の近くに Snort 2 では preprocessor と呼ぶ、と版の違いを書く。3段目に、そろえる例として、IP の断片化を悪用する攻撃の検知と、TCP と UDP のセッションの前処理を添える。右端に、この後にファイルと侵入の検査が続くことを書く
+  focus: ネットワーク分析ポリシーの inspector が、通信をデコードし、続けて正規化して形を整えること
+  facts:
+  - F225
+  - F512
+  - F1128
+  - F1129
+  - F1130
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s13
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目は判別前のパケットの通過(アプリケーションや URL がまだ分からない)、2段目はほかのルールの対象外(ポリシーの他のルールでは評価されない)、3段目は指定した侵入ポリシーでの検査。3段目に、アクセス制御ポリシーの詳細設定の項目名「Intrusion Policy used before Access Control rule is determined」と、その意味「アクセス制御のルールが決まる前に使う侵入ポリシー」を書く。3段目の下に、アプリケーションのルールを使う予定がなくても選択を勧める、という Cisco の案内を添える。その近くに、Snort 3 で URL やアプリケーションの条件を使うときは指定がより重要、と書く
+  focus: 他のルールで評価されない判別前のパケットを、詳細設定に指定した侵入ポリシーが調べること
+  facts:
+  - F228
+  - F229
+  - F230
+  - F231
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s14
+  relation: branching-flow
+  real: false
+  show: 左に、Allow のルールの侵入ポリシーで検査中の接続を置く。問い1「1GB 以上かつ10秒以上の接続か」で、はいなら大きなフローとして検出し、問い2へ進む。検出は既定で有効、と添える。問い2「Snort(侵入の検査をする部分)の使用率と破棄率が、両方ともしきい値を超えたか」で、はいなら、bypass を設定した場合は Snort の検査なしで通す。いいえなら、Allow のルールの侵入ポリシーで検査を続ける。bypass の行き先に「検査なしで通すこと」と意味を添える
+  focus: 大きなフローでも、bypass の条件を満たすまでは検査が続き、設定した場合に限り、条件を満たした後に検査なしで通ること
+  facts:
+  - F712
+  - F713
+  - F714
+  - F715
+  axis: null
+  base: none
+  holds:
+  - connected
+  - ordered
+issues: []

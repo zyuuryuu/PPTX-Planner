@@ -35,7 +35,7 @@ exec(open(R+'work/gen/srcnames.py').read())
 old=L(O+'01-sources.yaml');new=[]
 fix={r['id']:r for k in '123' for r in L(f'trial/ngfw-full/work/gen/res{k}.yaml')} if __import__('os').path.exists('trial/ngfw-full/work/gen/res1.yaml') else {}
 exec(open(R+'work/gen/factfix.py').read())
-for k in 'ABCDEG':
+for k in 'ABCDEGH':
     for f in L(R+f'collect/{k}.yaml'):
         s,ql=f['s'],f.get('qual') or []
         if f['id'] in fix and fix[f['id']].get('直した文'): s,ql=fix[f['id']]['直した文'],fix[f['id']].get('qual') or []
@@ -49,7 +49,7 @@ for k in 'ABCDEG':
         d['origin']='Snort' if 'snort.org' in u else 'Cisco'
         new.append(d)
 for f in old:
-    f=dict(f); f.pop('answers');f.pop('stance');f.pop('verified'); new.append(f)
+    f=dict(f); f['source']=f['source'].replace('Management Center Device Configuration Guide、7.7 版',_G).replace('Management Center Administration Guide、7.7 版',_A); f.pop('answers');f.pop('stance');f.pop('verified'); new.append(f)
 S=[]
 for f in sorted(new,key=lambda f:int(f['id'][1:])):
     if f['id'] in OLDFIX: f.update(OLDFIX[f['id']])

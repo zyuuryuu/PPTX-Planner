@@ -1,0 +1,775 @@
+# 作業票 1/3
+# 章の作業票(tools/chapter_brief.py が作った。直さない)
+chapter_id: ch4
+note: tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引きの詳しい版。Firepower と呼ばれてきた製品に慣れていない読み手のために、仕組み、画面、手順から説明する。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  Firepower と呼ばれてきた製品に慣れておらず、これから FMC でイベントを見て、侵入ポリシーなどの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎(IP アドレス、ポート、TCP、TLS、NAT)。Web の画面での管理の操作。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、画面の見方が分からないまま、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 150
+
+  - 例: 架空の例を2つ、最後の章に置く。架空であることを示す
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+chapter:
+  id: ch4
+  kind: body
+  title: イベントを見る画面と項目
+  question: 検知の結果は、どの画面で、どの項目を見ればよいか
+  point: 侵入イベントは Unified Events などの画面で開き、影響レベル、優先度、処理の結果を見る
+  claims:
+  - C1
+  sections:
+  - id: ch4-1
+    title: イベントの種類と記録
+    point: 侵入や接続などのイベントが別々に記録され、残る件数には機種ごとの上限がある
+    from:
+    - Q1.8
+  - id: ch4-2
+    title: イベントを見る画面
+    point: 全体は Unified Events で追い、詳しい中身はパケットビューとホストプロファイルで見る
+    from:
+    - Q1.9
+  - id: ch4-3
+    title: 侵入イベントの項目
+    point: 影響レベルでホストとの関係、優先度で重さ、Inline Result で通信の処理の結果を読み取る
+    from:
+    - Q1.10
+  slides: 14
+  slides_reason: 慣れていない読み手が、画面を探す手間を減らすため
+qualifiers_at: footnote
+slides:
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: 検知や通信の記録には、どのような種類があるか
+  title: イベントの種類
+  point: イベントには侵入、接続、Security Intelligence、ファイルとマルウェアの種類がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.8
+  evidence:
+  - F401
+  - F402
+  - F403
+  - F404
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 4行の表。列は「イベントの種類」と「何を記録するか、いつ作られるか」。侵入イベントは、侵入の可能性を検知した日時、攻撃の種類、送信元と対象の情報。接続イベントは、管理対象の機器が監視する接続のログ。Security-Related の接続イベントは、Security Intelligence(画面での機能名)が接続を遮断か監視するたびに作られる。ファイルイベントとマルウェアイベントは、通信がファイルポリシー(ファイルの検査の決まりをまとめた設定)に一致したときに自動で記録される
+    focus: 侵入の検知、接続、Security Intelligence の処理、ファイルの検査で、別の種類のイベントが残ること
+    facts:
+    - F401
+    - F402
+    - F403
+    - F404
+    axis: 記録のもとになる出来事
+    base: none
+    holds: []
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: 侵入イベントが出た接続の記録は、残っているか
+  title: 侵入イベントに関わる接続の記録
+  point: 侵入イベントに関わる接続は、既定の動作で処理したものを除き、自動で記録される
+  qualifiers: []
+  not_copied:
+  - qualifier: 既定の動作で処理した接続は除かれる
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.8
+  evidence:
+  - F425
+  proof:
+    relation: structure
+    real: false
+    show: 「侵入イベントに関わる接続」の大きな枠を、中で2つに分ける。広いほうは「下の例外を除く接続」で「自動で記録される」と書く。狭いほうは「アクセス制御の既定の動作(Default Action)で処理した接続」で「自動の記録から除かれる」と書く
+    focus: 自動の記録から除かれるのは、既定の動作で処理した接続であること
+    facts:
+    - F425
+    axis: null
+    base: none
+    holds:
+    - partition
+    - contained
+- id: ch4-s3
+  chapter: ch4
+  section: ch4-1
+  question: 接続は、始まりと終わりのどちらで記録されるか
+  title: 接続を記録する時点
+  point: 記録する設定では、遮断した接続は原則として始まりで、Monitor に一致した接続は終わりで記録される
+  qualifiers: []
+  not_copied:
+  - qualifier: 復号関連以外
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.8
+  evidence:
+  - F426
+  - F427
+  proof:
+    relation: contrast-options
+    real: false
+    show: 左に「遮断した接続」、右に「Monitor(監視の動作)に一致した接続」を置き、同じ3行で比べる。「記録の時点」は、左が接続の開始、右が接続の終了。「記録の条件」は、左が遮断の記録を有効にした場合、右が既定の動作のログが無効でも必ず記録。「注意」は、左が復号に関わる遮断は開始の記録の対象外で終わりに記録、右がなし。記録の時点の行には、開始から終了までの短い線を添え、記録される端に印を付ける
+    focus: 復号関連以外の遮断は開始で、Monitor は終了で記録され、時点が反対の端になること
+    facts:
+    - F426
+    - F427
+    axis: null
+    base: none
+    holds:
+    - opposed
+    - comparable
+- id: ch4-s4
+  chapter: ch4
+  section: ch4-1
+  question: イベントは、いつまでも残るか
+  title: 保存できる件数
+  point: イベントの保存には件数の上限があり、上限は Management Center の機種で違う
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.8
+  evidence:
+  - F428
+  - F429
+  - F430
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 3行の表。列は「イベントの種類」「Management Center(FMC、管理側の製品)の機種」「保存の上限」。接続イベントは仮想版で 5,000 万件、侵入イベントは仮想版で 1,000 万件、侵入イベントは FMC 1600 などで 3,000 万件。表の下に注意として「Maximum Connection Events(接続イベントの上限の設定)を 0 にすると、Security-Related 以外の既存の接続イベントはすぐに消える」を置く
+    focus: 同じ侵入イベントでも、仮想版の 1,000 万件と FMC 1600 などの 3,000 万件で上限が違うこと
+    facts:
+    - F428
+    - F429
+    - F430
+    axis: イベントの種類と機種
+    base: none
+    holds: []
+- id: ch4-s5
+  chapter: ch4
+  section: ch4-2
+  question: 最初に、どの画面を開けばよいか
+  title: 画面の使い分け
+  point: 複数の種類をまとめて見るなら Unified Events を、侵入イベントだけなら Intrusions の画面を開く
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.9
+  evidence:
+  - F405
+  - F408
+  - F409
+  - F410
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 4行の表。列は「見たいもの」「開く画面」「画面の特徴」。複数の種類をまとめて見るなら Unified Events(Analysis > Unified Events)で、接続、侵入、ファイル、マルウェアなどを1画面に表示。侵入イベントだけなら Analysis > Intrusions > Events。グラフで見るなら Context Explorer で、アプリケーション、接続、ホスト、セキュリティイベントなどを対話的なグラフで示し、更新は手動。自動で更新される表示ならダッシュボードで、リアルタイムに更新
+    focus: 複数の種類なら Unified Events、侵入イベントだけなら Intrusions と、見たいもので開く画面が決まること
+    facts:
+    - F405
+    - F406
+    - F408
+    - F409
+    - F410
+    axis: 見たいもの
+    base: none
+    holds: []
+- id: ch4-s6
+  chapter: ch4
+  section: ch4-2
+  question: 今起きているイベントを、どう追うか
+  title: Unified Events の使い方
+  point: Unified Events で Go Live を押すと、新しいイベントが、その場で表の先頭に加わる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.9
+  evidence:
+  - F405
+  - F406
+  - F407
+  - F607
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段。1段目「画面の表示」は、Analysis > Unified Events を開くと、接続、侵入、ファイル、マルウェアなどの直近1時間のイベントが1つの表に出る。2段目「リアルタイムの表示」は、Go Live を押すと、新しいイベントが表の先頭に出る。3段目「詳細の確認」は、行の左端の記号から詳細を開き、Snort(侵入を検知するエンジン)のルールや、検知のもとになった URL などを見る。2段目には、先頭に新しい行が加わる小さな表を添える
+    focus: 2段目の Go Live を押すと、新しいイベントが表の先頭に出ること
+    facts:
+    - F405
+    - F406
+    - F407
+    - F607
+    axis: null
+    base: none
+    holds:
+    - ordered
+    - emphasized
+- id: ch4-s7
+  chapter: ch4
+  section: ch4-2
+  question: 目的のイベントが表に出ないときは、どうするか
+  title: 時間の範囲と検索
+  point: 最初の表示は直近1時間のため、古いイベントは時間の範囲を広げるか検索で探す
+  qualifiers: []
+  not_copied:
+  - qualifier: 右上
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.9
+  evidence:
+  - F406
+  - F412
+  - F413
+  - F1108
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段。1段目「時間の範囲の確認」は、Unified Events の表も、ワークフロー(イベントを順に絞って見る画面)も、既定では直近1時間から始まることを確かめる。2段目「時間の範囲の拡大」は、見たいイベントの時刻が入るまで範囲を広げる。3段目「検索」は、Analysis > Search を開き、表の一覧から対象の種類を選ぶ。1段目には、直近1時間の帯と、その外にある古いイベントの印を添える。2段目に、ワークフローの画面では、右上の日付の範囲で変えることを添える
+    focus: 古いイベントは最初の直近1時間の外にあるため、範囲を広げるか検索で探すこと
+    facts:
+    - F406
+    - F412
+    - F413
+    - F1108
+    axis: null
+    base: none
+    holds:
+    - ordered
+- id: ch4-s8
+  chapter: ch4
+  section: ch4-2
+  question: パケットビューには、何が表示されるか
+  title: パケットビュー
+  point: パケットビューは、反応したルールと関わった通信とパケットの中身を、欄に分けて示す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.9
+  evidence:
+  - F017
+  - F1022
+  - F1024
+  - F1023
+  - F1025
+  proof:
+    relation: structure
+    real: false
+    show: パケットビュー(イベントを起こした侵入のルールに関わるパケットの情報を示す画面)を1つの大きな枠で描き、中に4つの部分を縦に並べ、右に分かることを書く。Event Information は、(GID:SID:Rev)の形の番号が付いたメッセージ、分類、優先度。IP アドレスは、押すと Whois、ホストプロファイル、Block リストへの追加を選べる。Packet Bytes は、パケットのデータを 16 進数と ASCII で表示。Download Packet は、パケットを libpcap 形式(パケットを保存する形式)で保存
+    focus: 侵入のルールは Event Information、通信の相手は IP アドレス、パケットの中身は Packet Bytes と、見る場所が分かれていること
+    facts:
+    - F017
+    - F1022
+    - F1024
+    - F1023
+    - F1025
+    axis: null
+    base: none
+    holds:
+    - contained
+    - distinct-kinds
+- id: ch4-s9
+  chapter: ch4
+  section: ch4-2
+  question: 狙われたホストの情報は、どこで見られるか
+  title: ホストプロファイル
+  point: ホストプロファイルは、イベントの画面から開け、構成に応じてホストの OS やサーバの情報を示す
+  qualifiers: []
+  not_copied:
+  - qualifier: 監視対象ネットワークのホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: ライセンスと構成により
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.9
+  evidence:
+  - F415
+  - F416
+  - F610
+  proof:
+    relation: structure
+    real: false
+    show: 左に「イベントの画面」の枠を置き、監視対象ネットワークのホストの IP アドレスから、右の「ホストプロファイル(ホスト1台の情報をまとめた画面)」の枠へ線でつなぐ。右の枠の中に、OS、サーバ、クライアントなどの情報を並べ、「示す情報はライセンスと構成による」と添える。枠の下に「ホストの情報は、ネットワーク検出が通信を監視して集めたもの(詳しくは第5章)」と「侵入イベントの分析に使える」を書く
+    focus: イベントの画面にある監視対象のホストの IP アドレスから、構成に応じた OS やサーバの情報に行き着けること
+    facts:
+    - F415
+    - F416
+    - F610
+    axis: null
+    base: none
+    holds:
+    - connected
+    - contained
+- id: ch4-s10
+  chapter: ch4
+  section: ch4-3
+  question: 影響レベルは、どのように分かれるか
+  title: ホストへの影響を示す段階
+  point: 影響レベルは赤や橙などの色で分かれ、ネットワーク検出で集めたホストの情報との関係を示す
+  qualifiers: []
+  not_copied:
+  - qualifier: 条件の1つ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 場合にも
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 可能性がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.10
+  evidence:
+  - F1020
+  - F418
+  - F1048
+  - F1049
+  - F419
+  - F1050
+  - F1101
+  - F1102
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 5行の表。列は「色」「影響レベルの名前」「付く条件」。赤は Vulnerable(影響レベル 1)で、ホストがネットワークマップにあり脆弱性が対応付く場合など。橙は Potentially Vulnerable で、条件の1つは、送信元か宛先のホストがネットワークマップにあり、対象のポートでサーバが動いていること。黄は Currently Not Vulnerable で、例えば TCP や UDP でポートが開いていない場合。青は Unknown Target で、監視対象ネットワークのホストがマップにない場合。灰は Unknown で、送信元も宛先もネットワーク検出の監視対象外の場合。表の下に「ネットワークマップは、ネットワーク検出が通信を監視して集めたホストの情報」「Impact 欄の検索では、色の名前でなく Impact 0 から Impact 5 までの値を指定」「判断のしかたは第6章」と添える。Vulnerable に、ホストが悪意のあるソフトで侵害された可能性がある場合も加える
+    focus: 色の違いが、ホストがマップにあるか、脆弱性やポートが対応するかという、ホストの情報との関係を表すこと
+    facts:
+    - F1020
+    - F418
+    - F1048
+    - F1049
+    - F419
+    - F1050
+    - F1101
+    - F1102
+    axis: イベントとホストの情報との関係
+    base: none
+    holds: []
+- id: ch4-s11
+  chapter: ch4
+  section: ch4-3
+  question: Priority の値は、誰が、何を基に決めるか
+  title: 優先度の意味
+  point: Priority は、Talos がルールの優先度か攻撃の分類を基に決める、イベントの重さである
+  qualifiers: []
+  not_copied:
+  - qualifier: 既定の分類
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.10
+  evidence:
+  - F420
+  - F318
+  - F319
+  - F106
+  proof:
+    relation: structure
+    real: false
+    show: '上に「Priority 欄(イベントの優先度): high、medium、low」の枠を置き、下の2つの枠から線でつなぐ。左の枠は「Talos が決める」で、侵入のルールの priority(優先度の指定)か classtype(攻撃の分類)の値に対応する。その中に「Snort の既定の分類の優先度は 1〜4 で、1 が最も重大、4 が最も軽い」「priority を使うと、classtype の優先度を上書きできる」と書く。右の小さな枠は「ほかの侵入イベント」で、デコーダかプリプロセッサ(通信を検査の前に整える部分)が決める。Talos に、Cisco の脅威インテリジェンスの調査組織、と説明を添える'
+    focus: Priority の値のもとが、侵入のルールの priority か classtype にあること
+    facts:
+    - F420
+    - F318
+    - F319
+    - F106
+    axis: null
+    base: none
+    holds:
+    - hierarchical
+    - connected
+    - main-and-sub
+- id: ch4-s12
+  chapter: ch4
+  section: ch4-3
+  question: 通信が実際に落ちたかは、どこで分かるか
+  title: Inline Result の意味
+  point: 通信の処理は Inline Result で分かり、Would have dropped は落としていないことを示す
+  qualifiers: []
+  not_copied:
+  - qualifier: Passive か Tap のインターフェイスや、Detection のモード
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: インラインの構成で
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: などに
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 明示的に落とさない限り
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.10
+  evidence:
+  - F422
+  - F1103
+  - F1104
+  - F1105
+  - F1112
+  - F1113
+  proof:
+    relation: causality
+    real: false
+    show: 左から右に、原因と表示をつなぐ。左に、Would have dropped が出る場合として「Passive か Tap のインターフェイス」と「Detection のモード(検知モード)」の2つの枠を上下に置く。どちらも中央の「通信は落ちていない」へ矢印でつなぎ、右の「Inline Result 欄(通信の処理の結果を示す欄)に Would have dropped と表示」へつなぐ。右の枠に「落としたはず、の意味で、落とした記録ではない」と添える。欄の値を、落とした印、Would have dropped、空欄の3つで示し、それぞれの意味を書く。Passive のインターフェイスには「複製した通信を見るだけ」と添える
+    focus: Passive か Tap のインターフェイスや Detection のモードで出る Would have dropped は、通信が落ちていないことを示すこと
+    facts:
+    - F422
+    - F1103
+    - F1104
+    - F1105
+    - F1112
+    - F1113
+    axis: null
+    base: none
+    holds:
+    - causal
+- id: ch4-s13
+  chapter: ch4
+  section: ch4-3
+  question: どのルールと設定で検知したかは、どこで分かるか
+  title: ルールとポリシーを示す欄
+  point: Message の末尾でルールの番号を、Access Control Rule で通信を処理したルールを確かめる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.10
+  evidence:
+  - F421
+  - F423
+  - F1109
+  proof:
+    relation: structure
+    real: false
+    show: 侵入イベントの1行を大きな枠で描き、2つの欄を取り出して、下に読み方を書く。Message 欄は「イベントの説明文 (GID:SID:Rev)」の形で示し、末尾の番号が検知した侵入のルールの番号だと書く。Access Control Rule 欄は「Default Action」と表示された場合を示し、侵入ポリシー(侵入の検査の決まりをまとめた設定)がアクセス制御の既定の動作に設定されたことを表すと書く。侵入のルールとアクセス制御のルールは別のものだと、2つの欄の見出しで区別する。Access Control Rule 欄は、イベントを起こした侵入ポリシーを呼び出したアクセス制御のルールを示すと書く
+    focus: 侵入のルールは Message の末尾の番号で、アクセス制御の側は Access Control Rule 欄で確かめること
+    facts:
+    - F421
+    - F423
+    - F1109
+    axis: null
+    base: none
+    holds:
+    - contained
+    - distinct-kinds
+- id: ch4-s14
+  chapter: ch4
+  section: ch4-3
+  question: 調べ終えたイベントは、どう分けるか
+  title: 確認済みにする操作
+  point: Reviewed にしたイベントは、記録に残したまま、既定の侵入イベントの画面から外れる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.10
+  evidence:
+  - F424
+  - F1106
+  - F1107
+  proof:
+    relation: contrast-before-after
+    real: false
+    show: 左に「Reviewed(確認済み)にする前」、右に「Reviewed にした後」を置き、同じ2行で比べる。「既定の侵入イベントの画面」は、前が出る、後が出ない。「データベース」は、前も後も残る。操作として、イベントを選んで Review を押すこと、確認済みのイベントは Analysis > Intrusions > Reviewed Events で見られることを添える
+    focus: Reviewed にして変わるのは既定の画面に出るかどうかだけで、イベントはデータベースに残ること
+    facts:
+    - F424
+    - F1106
+    - F1107
+    axis: null
+    base: none
+    holds:
+    - opposed
+    - comparable
+neighbors:
+- chapter: ch3
+  slides:
+  - id: ch3-s1
+    title: 誤検知と呼ぶ検知
+    point: 誤検知は、害のない正当な通信に、アラートを出すか遮断してしまうことである
+  - id: ch3-s2
+    title: 検査のモードによる影響の違い
+    point: Block のルールの誤検知は、検知モードではアラートだけになり、防御モードでは接続を切る
+  - id: ch3-s3
+    title: 有効なルールの数との関係
+    point: 有効なルールが多いポリシーほど、導入後に誤検知を減らす調整が増える見込みである
+  - id: ch3-s4
+    title: 検知漏れとの釣り合い
+    point: 誤検知を抑えるために条件を絞ったルールは、新しい攻撃を見逃す場合がある
+  - id: ch3-s5
+    title: ヘッダと本体の構成
+    point: Snort のルールは、対象の通信と動作を決めるヘッダと、中身の条件を書く本体からなる
+  - id: ch3-s6
+    title: ヘッダの読み方
+    point: ヘッダは、一致したときの動作と、対象のプロトコルやアドレス、ポートと向きを示す
+  - id: ch3-s7
+    title: 本体のオプション
+    point: 本体のオプションは、イベントに出る説明の文と、パケットや接続に求める条件を示す
+  - id: ch3-s8
+    title: ルールの番号
+    point: GID は検知した Snort の部分、SID は個々のルール、Rev はルールの改訂の番号を示す
+  - id: ch3-s9
+    title: 動作による落とし方の違い
+    point: 侵入のルールの Block は接続を、Drop は一致したパケットだけを落とし、Alert はどちらも落とさない
+  - id: ch3-s10
+    title: ルールグループとレベル
+    point: Snort 3 のルールはグループにまとめられ、グループごとにセキュリティレベルを持つ
+- chapter: ch5
+  slides:
+  - id: ch5-s1
+    title: 付属の基本ポリシーの種類
+    point: 付属の基本ポリシーは、有効なルールの範囲と、通信や性能への影響の大きさが違う
+  - id: ch5-s2
+    title: 土台に選ぶ基本ポリシー
+    point: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+  - id: ch5-s3
+    title: 侵入ポリシーを作る手順
+    point: Policies > Intrusion で作り、アクセス制御のルールの Intrusion Policy で選ぶ
+  - id: ch5-s4
+    title: ネットワーク分析ポリシーの基本ポリシー
+    point: ネットワーク分析ポリシーには、侵入ポリシーと同じ基本ポリシーを選ぶ
+  - id: ch5-s5
+    title: 侵入ポリシーのルールの確認
+    point: Snort 3 の侵入ポリシーに含まれるルールは、View Effective Policy で確かめる
+  - id: ch5-s6
+    title: 変数の働き
+    point: 変数は、ルールが検査するアドレスやポートを、環境に合わせて指すために使う
+  - id: ch5-s7
+    title: HOME_NET の設定値
+    point: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+  - id: ch5-s8
+    title: EXTERNAL_NET の扱い
+    point: EXTERNAL_NET は原則として変えず、内部の機器で誤検知が多すぎる場合だけ、変更を検討する
+  - id: ch5-s9
+    title: 変数セットの作成と選択
+    point: 変数セットは Object Management で作り、侵入ポリシーを付けるルールで選び直す
+  - id: ch5-s10
+    title: ネットワーク検出の働き
+    point: ネットワーク検出は、機器を通る通信を監視して、ホストの情報を集める
+  - id: ch5-s11
+    title: ホストを検出するルール
+    point: 既定のルールではホストを検出しないため、社内のアドレス範囲を対象にルールを足す
+  - id: ch5-s12
+    title: 検出から外す機器
+    point: NAT の機器とロードバランサは、紛らわしいイベントを生むため、検出から外すことを検討する
+  - id: ch5-s13
+    title: 推奨ルールの働き
+    point: 推奨ルールは、ホストの情報を使い、環境に当てはまるルールを決める
+  - id: ch5-s14
+    title: 推奨ルールを使う時期
+    point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+  - id: ch5-s15
+    title: ルールの無効化を受け入れる設定
+    point: 推奨によるルールの無効化は、アラートが多すぎるか、性能の改善が要る場合だけ受け入れる
+  - id: ch5-s16
+    title: モードの切り替え
+    point: 検査のモードは、侵入ポリシーの編集画面の Mode で切り替える
+  - id: ch5-s17
+    title: 誤検知の多いルールの洗い出し
+    point: 防御モードを選ぶ前に検知モードで動かすと、通信を止めずに、誤検知の多いルールを見つけられる
+  - id: ch5-s18
+    title: 記録の送り先の準備
+    point: 7.0 以降では、侵入イベントなどを syslog で送る設定を、アクセス制御ポリシーの Logging タブで行う
+facts:
+- id: F017
+  statement: パケットビューは、イベントを起こしたルールに関わるパケットの情報を示す
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: A packet view provides information about the packet data associated with the rule that generated an intrusion event.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F106
+  statement: Talos は Cisco の脅威インテリジェンスの調査組織である
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-capabilities-of-cisco-secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: Talos is Cisco’s threat intelligence research organization, an elite group of security experts devoted to providing superior protections for our customers, products and services.
+  source_file: sources/threat-capabilities-of-cisco-secure-firewall.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F318
+  statement: Snort の既定の分類の優先度は 1〜4 で、1 が最も重大、4 が最も軽い
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  locator: https://docs.snort.org/rules/options/general/classtype.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Snort's current default classifications use priority values 1-4, with 1 being the most severe and 4 being the least severe.
+  source_file: sources/snort-rules_options_general_classtype.txt
+  qualifiers:
+  - 既定の分類
+  origin: Snort
+  verified: true
+- id: F319
+  statement: priority オプションを使うと、classtype が持つ優先度を上書きできる
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  locator: https://docs.snort.org/rules/options/general/priority
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Although the builtin classifications set with classtype come with their own priority levels, rule writers can override those by using the priority option.
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F401
+  statement: 侵入イベントは、侵入の可能性を検知した日時と攻撃の種類、送信元と対象の情報を記録する
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: An intrusion event captures the date, time, and type of exploit when the system identifies a possible intrusion and provides contextual information about the source of the attack and its target.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F402
+  statement: 接続イベントは、管理対象の機器が監視する接続を記録するログである
+  kind: fact
+  source: Connection Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-connection-secint.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: A connection event is a log that records connections that your managed devices monitor. It includes Security-Related connection events.
+  qualifiers: []
+  origin: Cisco
+  verified: true

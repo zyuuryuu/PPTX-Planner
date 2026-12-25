@@ -1,0 +1,412 @@
+# 作業票 3/5
+- id: F702
+  statement: 誤検知が多く環境に当てはまらないルールは、状態を個別に上書きして対処できる場合がある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: After using one or more of the methods above to build your policy, you may still need to enable or disable individual rules. This is often the case if you have a specific rule that is frequently generating false positive alerts and you determine that the rule does not apply to your environment.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F703
+  statement: 使わない製品のルールは、そのルールグループのレベルを下げると有効な数が減る
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: For example, if your organization does not use Internet Explorer, you could reduce the security level for that rule group. This means fewer Internet Explorer specific rules will be enabled. If you use the Balanced policy as your base, you could reduce the Internet Explorer Rule Group Security Level from two to one.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F721
+  statement: 通信ごとに違う侵入ポリシーが要るときは、アクセス制御のルールを分ける
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Use separate access control rules inside the Access Control Policy when traffic classes require different intrusion or file policies. However, for simplicity, you could stick to a single Intrusion and File policy across your environment.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers:
+  - 違う侵入ポリシーが要るときは
+  origin: Cisco
+  verified: true
+- id: F722
+  statement: 簡素にするなら、環境全体で侵入ポリシーとファイルポリシーを1つにしてもよい
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: However, for simplicity, you could stick to a single Intrusion and File policy across your environment.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers:
+  - 簡素にするなら
+  origin: Cisco
+  verified: true
+- id: F723
+  statement: 変数セットは Allow のルールごとに指定できるが、多くの顧客は機器の全ルールで1つを使う
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: Since a variable set can be configured in each Access Control Allow rule, the $HOME_NET can differ for different rules even if the Intrusion policy is the same. However, to reduce complexity, most customers use a single Variable Set for all rules on a device, and many use a single Variable Set across their entire deployment.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F728
+  statement: 侵入ポリシーのルールの状態は、最大4層の設定で決まる
+  kind: fact
+  source: Tenable Connector(secure.cisco.com、2026年12月)
+  locator: https://secure.cisco.com/secure-firewall/docs/tenable-connector
+  as_of: 2026-12
+  superseded_by: null
+  quote: 'Intrusion policies contain up to four layers of rule state configuration: Base Policy > Group Overrides > Recommendations > Rule Overrides'
+  source_file: sources/tenable-connector.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F729
+  statement: 層は Base Policy、Group Overrides、Recommendations、Rule Overrides の順に後が優先する
+  kind: fact
+  source: Tenable Connector(secure.cisco.com、2026年12月)
+  locator: https://secure.cisco.com/secure-firewall/docs/tenable-connector
+  as_of: 2026-12
+  superseded_by: null
+  quote: Base Policy > Group Overrides > Recommendations > Rule Overrides For any given rule, the setting in the rightmost layer takes precedence.
+  source_file: sources/tenable-connector.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F730
+  statement: 推奨ルールを適用した後も、Rule Overrides の明示の設定が全ての層に優先する
+  kind: fact
+  source: Tenable Connector(secure.cisco.com、2026年12月)
+  locator: https://secure.cisco.com/secure-firewall/docs/tenable-connector
+  as_of: 2026-12
+  superseded_by: null
+  quote: However, you can still adjust individual rule behavior after accepting recommendations by creating explicit rule overrides, which take precedence over all other layers.
+  source_file: sources/tenable-connector.txt
+  qualifiers:
+  - 推奨ルールを適用した後も
+  origin: Cisco
+  verified: true
+- id: F731
+  statement: ルールの編集は、Policies > Intrusion で対象のポリシーの Snort 3 Version を開いて始める
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snortml-machine-learning-based-exploit-detection
+  as_of: 2026-08
+  superseded_by: null
+  quote: Login to the FMC GUI. Navigate to Policies > Intrusion Navigating to Intrusion Policy Click on Snort 3 Version against the Intrusion Policy you want to edit.
+  source_file: sources/snortml-machine-learning-based-exploit-detection.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F732
+  statement: Summary タブの View Effective Policy を開くと、Filter 欄で GID を指定してルールを絞り込める
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snortml-machine-learning-based-exploit-detection
+  as_of: 2026-08
+  superseded_by: null
+  quote: Under the Summary tab, click on View Effective Policy. View Effective Policy In the Filter bar, type in 'GID=411' to filter the SnortML rule. Hit Enter.
+  source_file: sources/snortml-machine-learning-based-exploit-detection.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F733
+  statement: ルールの動作は、Rule Action のドロップダウンで変える(例は Disabled から Block)
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snortml-machine-learning-based-exploit-detection
+  as_of: 2026-08
+  superseded_by: null
+  quote: Click on the drop-down menu under Rule Action and change the action from Disabled to Block.
+  source_file: sources/snortml-machine-learning-based-exploit-detection.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F734
+  statement: ルールの動作を変えた後、Summary で Overridden のルール数が増えたことを確認できる
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snortml-machine-learning-based-exploit-detection
+  as_of: 2026-08
+  superseded_by: null
+  quote: Once the Rule Action has been changed successfully, go back to the Summary page by clicking on Summary and verify if the number of Overridden rules has increased by one.
+  source_file: sources/snortml-machine-learning-based-exploit-detection.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F736
+  statement: Snort 3 のポリシー編集には Save や Commit がなく、直前の変更を簡単には取り消せない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: When editing a policy, changes are committed as soon as they are made in the user interface. There is no Save or Commit button. This means there is no easy way to back out recent changes or discard edits before they are written to the policy.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F737
+  statement: Snort 3 の検索欄では、ルールのキーワードを指定して探せる
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: However, the Snort 3 rule search bar conducts a more thorough Snort rule search that provides the ability to search for specific rule keywords, a feature not available for Snort 2 rule searches.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F738
+  statement: Snort 3 のルールのコメントはポリシーに保存され、他のポリシーには表示されない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: While supported on Snort 3, rule comments are not migrated from Snort 2 to Snort 3 rules. In addition, in Snort 3, comments are saved with the policy instead of the rule. Comments added to a rule in one policy will not be visible in other policies.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F740
+  statement: Snort 3 の侵入ポリシーにはロックがなく、同じルールの同時編集は避ける
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: There is also no multi-user locking or notification on Snort 3 Intrusion policies. Users should ensure that multiple administrators do not simultaneously edit the same Intrusion policy rules.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F742
+  statement: 標準で使う製品があれば、そのルールグループのレベルを上げることも考えられる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: At the same time, if your organization standardizes on the Chrome browser you may want to increase the security level for that rule group.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F743
+  statement: 不要な製品のルールグループは、レベルを下げるほか、ポリシーから外すこともできる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: If you use the Balanced policy as your base, you could reduce the Internet Explorer Rule Group Security Level from two to one. You could also remove the group from your policy altogether if desired.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F744
+  statement: ルールグループでは、グループ単位でセキュリティレベルを変えられる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: Rule Groups not only provide a way to view similar rules but the also allow you to customize the security level for a group.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F745
+  statement: Snort 3 では、Snort 2 のルールの抑制としきい値の設定は引き継がれない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Rule suppressions are per rule (apply to all policies). Existing suppressions are not migrated. | | Rule thresholds for different intrusion policies | Rule thresholds are per rule (apply to all policies). Existing thresholds are not migrated.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F747
+  statement: Snort 2 と Snort 3 のルール言語には互換性がない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Snort 3 has a new rule syntax similar to Snort 2. The Snort 3 syntax has a few new keyword options and has removed many Snort 2 syntax inconsistencies. Because of this, the two rule languages are not compatible.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F748
+  statement: 自作のルールグループは複数作れ、システムのグループと同じようにポリシーに加えられる
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: You can now create multiple custom rule groups that can be added to policies the same way as the system-created groups. A custom rule can be a member of one or more custom groups.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F750
+  statement: 変換ツールは Snort 2 の自作ルールの構文を直すが、検知が同じになるとは限らない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: The system provides a rule conversion utility to convert the syntax of your Snort 2 custom rules to Snort 3. For most Snort 2 rules, this works fine. However, you should be aware that while the Snort 3 rules will be syntactically correct, detection may not be identical between the two rule versions.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - とは限らない
+  origin: Cisco
+  verified: true
+- id: F752
+  statement: Snort 3 では、検査バッファの指定がない変換ルールは、検知しないことがある
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: One issue that can occur with Snort 2 to 3 conversion is failing to specify inspection buffers. In Snort 2, if the rule does not contain buffer information, Snort will still inspect the raw packet data. However, in Snort 3, if a buffer exists for the normalized flow data, then that data will not be available in the raw packet.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - ことがある
+  origin: Cisco
+  verified: true
+- id: F757
+  statement: 通信の傾向、アプリの要件、リスクの許容度、性能に応じて、ポリシーを後から調整する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: The recommendations in this guide are intentionally simple and are intended to serve as a baseline for new deployments. As you gain visibility into your network and applications, you can further tune your policies based on traffic patterns, application requirements, organizational risk tolerance, and performance considerations.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F758
+  statement: 資産台帳の完成を待たずに侵入防御を始め、後でホストの情報と実際のイベントで調整する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Do not wait for a perfect asset inventory before enabling intrusion prevention. Begin with a trusted baseline, collect representative traffic, and then tune the policy with host data and real events.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F760
+  statement: Snort 3 の侵入ポリシーの変更は監査ログに残り、変更者、ポリシー、ルールが分かる
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Changes to Snort 3 Intrusion policies are tracked on a per-change level in the audit log. Audit log entries give details about who made the change, which policy, and the modified rule.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F761
+  statement: Snort 3 では、ポリシーの変更に監査コメントを付けられない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: As a result of the change above, you can no longer add audit comments to a policy change. Changes to Snort 3 Intrusion policies are tracked on a per-change level in the audit log.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F827
+  statement: Fastpath は Security Intelligence より先に評価され、Fastpath した通信は Block のリストで遮断できない
+  kind: fact
+  source: Security Intelligence(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: You cannot use a Block list to block fastpathed traffic. Prefilter evaluation occurs before Security Intelligence filtering. Fastpathed traffic bypasses all further evaluation, including Security Intelligence.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1001
+  statement: しきい値の Limit は、指定の時間内に指定の件数までのイベントだけを記録して表示する
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Limit Logs and displays events for the specified number of packets (specified by the Count argument) that trigger the rule during the specified time period.
+  qualifiers:
+  - 指定の時間内
+  origin: Cisco
+  verified: true
+- id: F1002
+  statement: しきい値の Threshold は、指定の時間内に指定の件数に達すると、イベントを1件記録して表示する
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Threshold Logs and displays a single event when the specified number of packets (specified by the Count argument) trigger the rule during the specified time period.
+  qualifiers:
+  - 指定の時間内
+  origin: Cisco
+  verified: true
+- id: F1003
+  statement: しきい値の Both は、指定の件数に達した後、指定の時間ごとに1回だけイベントを記録して表示する
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Both Logs and displays an event once per specified time period, after the specified number (count) of packets trigger the rule.
+  qualifiers:
+  - 指定の件数に達した後
+  origin: Cisco
+  verified: true
+- id: F1004
+  statement: しきい値の件数は、追跡の単位を送信元 IP アドレスか宛先 IP アドレスにして数える
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Secondly, specify tracking, which determines whether the event threshold is calculated per source or destination IP address.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1005
+  statement: Count は IP アドレスごと、時間ごとの必要件数で、Seconds は件数が 0 に戻るまでの秒数である
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Count The number of event instances per specified time period per tracking IP address required to meet the threshold. Seconds The number of seconds that elapse before the count resets.
+  qualifiers: []
+  origin: Cisco
+  verified: true

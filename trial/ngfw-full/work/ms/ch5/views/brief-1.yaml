@@ -1,0 +1,840 @@
+# 作業票 1/3
+# 章の作業票(tools/chapter_brief.py が作った。直さない)
+chapter_id: ch5
+note: tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引きの詳しい版。Firepower と呼ばれてきた製品に慣れていない読み手のために、仕組み、画面、手順から説明する。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  Firepower と呼ばれてきた製品に慣れておらず、これから FMC でイベントを見て、侵入ポリシーなどの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎(IP アドレス、ポート、TCP、TLS、NAT)。Web の画面での管理の操作。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、画面の見方が分からないまま、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 150
+
+  - 例: 架空の例を2つ、最後の章に置く。架空であることを示す
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+chapter:
+  id: ch5
+  kind: body
+  title: 調整の前に整える土台
+  question: 誤検知を調べる前に、何を整えればよいか
+  point: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+  claims:
+  - C2
+  sections:
+  - id: ch5-1
+    title: 基本ポリシー
+    point: 推奨の基本ポリシーを土台にし、ネットワーク分析ポリシーにも同じものを選ぶ
+    from:
+    - Q2.1
+  - id: ch5-2
+    title: 変数
+    point: HOME_NET に守るネットワークを設定し、使う変数セットをアクセス制御のルールで選ぶ
+    from:
+    - Q2.2
+  - id: ch5-3
+    title: ホストの情報
+    point: 守るネットワークのホストの情報を集めてから、推奨ルールで環境に合うルールを選ぶ
+    from:
+    - Q2.3
+  - id: ch5-4
+    title: 検知モードの使い方
+    point: 検知モードで誤検知の多いルールを見つけ、記録の送り先を用意してから、防御モードを選ぶ
+    from:
+    - Q2.4
+  slides: 18
+  slides_reason: 土台の誤りは誤検知の原因になるため、設定ごとに1枚を充てる
+qualifiers_at: footnote
+slides:
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 付属の基本ポリシーは、何が違うか
+  title: 付属の基本ポリシーの種類
+  point: 付属の基本ポリシーは、有効なルールの範囲と、通信や性能への影響の大きさが違う
+  qualifiers: []
+  not_copied:
+  - qualifier: 7.3版の解説では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 約 600
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F072
+  - F501
+  - F502
+  - F506
+  - F503
+  - F504
+  - F505
+  - F1133
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 4行の表。行は付属の基本ポリシー(侵入ポリシーの土台にする付属の設定)の名前、列は「有効な侵入のルール」と「影響と向き不向き」。Connectivity Over Security は「約 600(遮断するルールのうち最も重要なものだけ)」「一般には推奨されない」。Balanced Security and Connectivity は「通常約 15,000」「保護と接続の釣り合いを取る」。Security Over Connectivity は「異常検知のルールを多く有効にする」「正当な通信にアラートを出すか落とし得る。負荷が増え、スループットが下がる場合がある」。Maximum Detection は「件数の記載なし」「検証用の環境向けで、本番への適用は推奨されない」。表の下に、件数、負荷、検証用の記述は7.3版の解説によると添える。Maximum Detection の有効な侵入のルールは「37,000 超」とする
+    focus: 有効なルールが約 600 のものから、正当な通信を落とし得るものまであり、範囲と影響がポリシーごとに違うこと
+    facts:
+    - F072
+    - F501
+    - F502
+    - F506
+    - F503
+    - F504
+    - F505
+    - F1133
+    axis: 保護の強さと接続のしやすさの釣り合い
+    base: none
+    holds: []
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: どの基本ポリシーを選べばよいか
+  title: 土台に選ぶ基本ポリシー
+  point: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+  qualifiers: []
+  not_copied:
+  - qualifier: 検知の範囲の試験と、パッシブの構成
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F002
+  - F003
+  - F1045
+  proof:
+    relation: contrast-options
+    real: false
+    show: 左に Balanced Security and Connectivity、右に Maximum Detection を置き、同じ2つの行で比べる。行「公式の文書の扱い」は、左が「推奨される基本ポリシー」、右が「限られた用途でだけ推奨」。行「使う場面」は、左が「侵入ポリシーの土台」、右が「検知の範囲の試験と、パッシブの構成(通信を遮断できない構成)だけ」。左だけを強調の色にする。下に、付属のポリシーを基に、自社のネットワークに合わせた独自のポリシーを作ることを Cisco が強く勧めると添える
+    focus: 推奨されるのは左の Balanced Security and Connectivity で、右の Maximum Detection は用途が限られること
+    facts:
+    - F002
+    - F003
+    - F1045
+    - F1039
+    axis: null
+    base: none
+    holds:
+    - opposed
+    - comparable
+    - emphasized
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-1
+  question: 侵入ポリシーは、どの画面で作り、どこで使うか
+  title: 侵入ポリシーを作る手順
+  point: Policies > Intrusion で作り、アクセス制御のルールの Intrusion Policy で選ぶ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F508
+  - F509
+  proof:
+    relation: process
+    real: false
+    show: 左から右に4段。1段目「作成の開始」は Policies > Intrusion で Create Policy を押す。2段目「土台の選択」は名前と Base Policy(土台にする基本ポリシー)を決める。3段目「保存」は侵入ポリシーを保存する。4段目「使う場所の指定」は、アクセス制御ポリシーのルールを追加する画面の Intrusion Policy で、作った侵入ポリシーを選ぶ。1〜3段目を「侵入ポリシーの画面」、4段目を「アクセス制御ポリシーの画面」と上の帯で分ける
+    focus: 作る画面と使う画面が別で、最後にアクセス制御のルールの Intrusion Policy で選ぶこと
+    facts:
+    - F508
+    - F509
+    axis: null
+    base: none
+    holds:
+    - ordered
+    - connected
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-1
+  question: ネットワーク分析ポリシーは、どれを選ぶか
+  title: ネットワーク分析ポリシーの基本ポリシー
+  point: ネットワーク分析ポリシーには、侵入ポリシーと同じ基本ポリシーを選ぶ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F513
+  - F514
+  - F516
+  proof:
+    relation: structure
+    real: false
+    show: 左の列に侵入ポリシー(侵入のルールで通信を検査する設定)、右の列にネットワーク分析ポリシー(通信を検査の前に整える設定)を置く。両方の列に、4種の基本ポリシー Connectivity Over Security、Balanced Security and Connectivity、Security Over Connectivity、Maximum Detection を同じ順に並べ、同じ名前どうしを横の線で結ぶ。右の列の下に、割り当てる場所は、アクセス制御ポリシーの Advanced 設定の Default Network Analysis Policy と書く
+    focus: 4種の基本ポリシーは同じ名前どうしが組で働くため、両方のポリシーで同じものを選ぶこと
+    facts:
+    - F513
+    - F514
+    - F516
+    - F501
+    - F502
+    - F503
+    - F504
+    axis: null
+    base: none
+    holds:
+    - connected
+    - grouped
+- id: ch5-s5
+  chapter: ch5
+  section: ch5-1
+  question: 選んだポリシーのルールは、どこで見られるか
+  title: 侵入ポリシーのルールの確認
+  point: Snort 3 の侵入ポリシーに含まれるルールは、View Effective Policy で確かめる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F510
+  - F732
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段。1段目「侵入ポリシーの表示」は、侵入ポリシーの Snort 3(検査エンジンの版)の画面を開く。2段目「ルールの一覧の表示」は、Summary タブの View Effective Policy を開き、含まれる侵入のルールを見る。3段目「絞り込み」は、Filter 欄で GID(ルールの発生元を示す番号)を指定する。2段目を強調の色にする
+    focus: Snort 3 の画面の View Effective Policy を開けば、含まれる侵入のルールを確認できること
+    facts:
+    - F510
+    - F732
+    axis: null
+    base: none
+    holds:
+    - ordered
+    - emphasized
+- id: ch5-s6
+  chapter: ch5
+  section: ch5-2
+  question: 変数は、何のためにあるか
+  title: 変数の働き
+  point: 変数は、ルールが検査するアドレスやポートを、環境に合わせて指すために使う
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F073
+  - F520
+  proof:
+    relation: structure
+    real: false
+    show: 左から右に3つの箱をつなぐ。左は「侵入のルール」で、Talos(Cisco の脅威調査の組織)のルールの大半が $HOME_NET と $EXTERNAL_NET を使うと書く。中央は「変数」で、HOME_NET と EXTERNAL_NET の2つを並べる。右は「検査する対象」で、IP アドレスやポートなどの、環境ごとの値と書く。左から中央の線に「名前で参照」、中央から右の線に「値を指す」と付ける
+    focus: 侵入のルールは変数の名前を使い、変数が検査するアドレスやポートを指すため、環境に合わせるのは変数の値であること
+    facts:
+    - F073
+    - F520
+    axis: null
+    base: none
+    holds:
+    - connected
+- id: ch5-s7
+  chapter: ch5
+  section: ch5-2
+  question: 変数の HOME_NET には、何を設定するか
+  title: HOME_NET の設定値
+  point: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 公開アドレスをネットワークで使わない場合
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F004
+  - F005
+  - F521
+  proof:
+    relation: contrast-before-after
+    real: false
+    show: 左に「既定」、右に「設定後」を置き、同じ2つの行で比べる。行「HOME_NET の値」は、左が「any(全てのアドレス)」、右が「ファイアウォールが守るネットワーク」。行「補足」は、左が「誤検知が増える場合がある」、右が「多くの利用者は IPv4-Private-All-RFC1918(プライベートアドレスをまとめたオブジェクト)を入れる。公開アドレスをネットワークで使わない場合に適する」。右を強調の色にする
+    focus: 既定の any を、ファイアウォールが守るネットワークに置き換えること
+    facts:
+    - F004
+    - F005
+    - F521
+    axis: null
+    base: none
+    holds:
+    - opposed
+    - comparable
+    - emphasized
+- id: ch5-s8
+  chapter: ch5
+  section: ch5-2
+  question: EXTERNAL_NET も変えてよいか
+  title: EXTERNAL_NET の扱い
+  point: EXTERNAL_NET は原則として変えず、内部の機器で誤検知が多すぎる場合だけ、変更を検討する
+  qualifiers: []
+  not_copied:
+  - qualifier: 見込み
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F006
+  - F007
+  - F074
+  proof:
+    relation: contrast-options
+    real: false
+    show: 左に「変えない(原則)」、右に「変更を検討する(例外)」を置き、同じ2つの行で比べる。行「EXTERNAL_NET の値」は、左が「any(全てのアドレス)のまま」、右が「HOME_NET(ファイアウォールが守るネットワーク)を除いたもの」。行「選ぶ場合」は、左が「通常。HOME_NET のほかの変数の値は変えないことが推奨される」、右が「内部の機器で誤検知が多すぎる場合」。左の下に、any のままでは検知漏れは最も起こりにくいが、誤検知は増える見込みと添える。左を強調の色にする
+    focus: 原則は any のままとし、変更を検討するのは、内部の機器で誤検知が多すぎる場合だけであること
+    facts:
+    - F006
+    - F007
+    - F074
+    - F004
+    - F005
+    axis: null
+    base: none
+    holds:
+    - opposed
+    - comparable
+    - emphasized
+- id: ch5-s9
+  chapter: ch5
+  section: ch5-2
+  question: 変数の値は、どこで変え、どこで使うか
+  title: 変数セットの作成と選択
+  point: 変数セットは Object Management で作り、侵入ポリシーを付けるルールで選び直す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F518
+  - F519
+  - F522
+  - F523
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段。1段目「変数セットの作成」は、Objects > Object Management > Variable Set で、独自の変数セット(変数の値をまとめたもの)を作る。システム提供の Default-Set は直接編集しないことが望ましいとする文書があると添える。2段目「侵入ポリシーの選択」は、アクセス制御のルールで侵入ポリシーを選ぶ。このとき変数セットは既定で Default-Set になると書く。3段目「変数セットの選び直し」は、同じアクセス制御のルールで独自の変数セットを選び、選ばれていることを確かめる。3段目を強調の色にする
+    focus: 侵入ポリシーを選ぶと変数セットは Default-Set になるため、作ったセットに選び直す必要があること
+    facts:
+    - F518
+    - F519
+    - F522
+    - F523
+    axis: null
+    base: none
+    holds:
+    - ordered
+    - emphasized
+- id: ch5-s10
+  chapter: ch5
+  section: ch5-3
+  question: ホストの情報は、どうやって集まるか
+  title: ネットワーク検出の働き
+  point: ネットワーク検出は、機器を通る通信を監視して、ホストの情報を集める
+  qualifiers: []
+  not_copied:
+  - qualifier: 可能性のある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F524
+  - F529
+  proof:
+    relation: causality
+    real: false
+    show: 左から右に3つの箱を矢印でつなぐ。左は「機器を通る通信」。中央は「ネットワーク検出ポリシー(検出データを作る対象を指定する設定)」で、通信を受動的に監視すると書く。右は「数日動かすと見られる情報」で、ホストの OS、サーバ、アプリケーション、存在する可能性のある脆弱性の4つを並べる
+    focus: 機器を通る通信を監視した結果として、ホストの OS やアプリケーションなどの情報が集まること
+    facts:
+    - F524
+    - F529
+    axis: null
+    base: none
+    holds:
+    - causal
+    - ordered
+- id: ch5-s11
+  chapter: ch5
+  section: ch5-3
+  question: 初めの設定のままで、ホストの情報は集まるか
+  title: ホストを検出するルール
+  point: 既定のルールではホストを検出しないため、社内のアドレス範囲を対象にルールを足す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F011
+  - F525
+  - F526
+  - F527
+  proof:
+    relation: process
+    real: false
+    show: 上に「既定のネットワーク検出のルール」の状態を、アプリケーションは検出する、ホストとユーザーは検出しない、と示す。その下に左から右へ3段。1段目「ルールの追加」は Policies > Network Discovery で Add Rule を押す。2段目「対象の指定」は、社内で実際に使うアドレス範囲だけを指定する(理想)。3段目「検出する種類の指定」は、ホストとともに Applications(アプリケーション)の検出も指定する
+    focus: 既定ではホストが検出されないため、社内のアドレス範囲を対象に、ホストを検出するルールを足す必要があること
+    facts:
+    - F011
+    - F525
+    - F526
+    - F527
+    axis: null
+    base: none
+    holds:
+    - ordered
+- id: ch5-s12
+  chapter: ch5
+  section: ch5-3
+  question: 検出の対象から、外したほうがよい機器はあるか
+  title: 検出から外す機器
+  point: NAT の機器とロードバランサは、紛らわしいイベントを生むため、検出から外すことを検討する
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F528
+  - F530
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 「検出から外す候補」として、NAT の機器(アドレスを変換する機器)と、ロードバランサ(通信を複数のサーバに振り分ける機器)を横に並べる。2つに共通の理由として「紛らわしいイベントを大量に生む場合がある」を下に書く。その下に補足として、FMC(管理側の Management Center)はホストの数の上限を超えると、既定では新しいホストの登録を止めると添える
+    focus: 2つの機器は、紛らわしいイベントを大量に生む場合があるという同じ理由で、検出から外す候補になること
+    facts:
+    - F528
+    - F530
+    axis: 検出から外す候補の機器の種類
+    base: none
+    holds: []
+- id: ch5-s13
+  chapter: ch5
+  section: ch5-3
+  question: 集めたホストの情報は、何に使われるか
+  title: 推奨ルールの働き
+  point: 推奨ルールは、ホストの情報を使い、環境に当てはまるルールを決める
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F008
+  - F704
+  - F540
+  proof:
+    relation: causality
+    real: false
+    show: 左から右に3つの箱を矢印でつなぐ。左は「ホストの情報」で、ネットワーク検出が集めたものと書く。中央は「推奨ルールの機能」で、どの侵入のルールが環境に当てはまるかを決めると書く。右は結果で、「ルールの追加」と「ネットワークにない脆弱性向けのルールの無効化」の2つに分ける。「ルールの追加」の下に、Snort 3(検査エンジンの版)では、追加されるルールの動作は Talos(Cisco の脅威調査の組織)のポリシーでの状態を引き継ぐと添える
+    focus: ホストの情報を基に、環境に当てはまる侵入のルールが追加され、ネットワークにない脆弱性向けのルールが無効になること
+    facts:
+    - F008
+    - F704
+    - F540
+    - F009
+    axis: null
+    base: none
+    holds:
+    - causal
+    - ordered
+- id: ch5-s14
+  chapter: ch5
+  section: ch5-3
+  question: 推奨ルールは、いつ使えばよいか
+  title: 推奨ルールを使う時期
+  point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+  qualifiers: []
+  not_copied:
+  - qualifier: 境界の機器だけの構成
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: おそれがある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F009
+  - F010
+  - F541
+  proof:
+    relation: process
+    real: false
+    show: 左から右に4段。1段目「ホストの情報の収集」は、ネットワーク検出が代表的なホストの情報を集めるまで待つ。境界の機器だけの構成では、内部の通信が十分に見えず、正確な情報を得られないおそれがあると添える。2段目「推奨ルールの実行」は、環境に当てはまる侵入のルールを決めさせる。3段目「見直しと適用」は、変更の案を見直してから適用する。4段目「定期の更新」は、System > Tools > Scheduling のタスクで、1〜2週間ごとの更新を予定できる。1段目と2段目の境に「ここから実行」の印を置く
+    focus: 推奨ルールの実行は、代表的なホストの情報が集まった後であること
+    facts:
+    - F009
+    - F010
+    - F541
+    - F008
+    axis: null
+    base: none
+    holds:
+    - ordered
+- id: ch5-s15
+  chapter: ch5
+  section: ch5-3
+  question: 推奨ルールに、ルールを無効にさせてもよいか
+  title: ルールの無効化を受け入れる設定
+  point: 推奨によるルールの無効化は、アラートが多すぎるか、性能の改善が要る場合だけ受け入れる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F536
+  - F537
+  proof:
+    relation: branching-flow
+    real: false
+    show: 問い「アラートが多すぎるか、性能の改善が要るか」から2つに分ける。「いいえ」の行き先は「Accept Recommendations to Disable Rules(推奨によるルールの無効化を受け入れる設定)を有効にしない」。「はい」の行き先は「この設定を有効にすることを検討する」。「はい」の行き先の近くに注意として、Tenable 連携の文書(2026年12月)は、基本の保護を外し得るため強く非推奨とすると書く。問いの根拠は侵入ポリシーの文書(7.3 版)と添える
+    focus: 無効化を受け入れるのは2つの場合だけで、その場合も、強く非推奨とする文書があること
+    facts:
+    - F536
+    - F537
+    axis: null
+    base: none
+    holds:
+    - connected
+    - opposed
+- id: ch5-s16
+  chapter: ch5
+  section: ch5-4
+  question: 検知モードと防御モードは、どこで切り替えるか
+  title: モードの切り替え
+  point: 検査のモードは、侵入ポリシーの編集画面の Mode で切り替える
+  qualifiers: []
+  not_copied:
+  - qualifier: 検知モード
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: passive の構成
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.4
+  evidence:
+  - F076
+  - F012
+  - F075
+  - F543
+  - F1039
+  - F1040
+  proof:
+    relation: contrast-options
+    real: false
+    show: 上に、切り替える場所は侵入ポリシーの編集画面の Mode と書く。その下で、左に Detection(検知モード)、右に Prevention(防御モード)を、同じ2つの行で比べる。行「Block の侵入のルールに一致したとき」は、左が「アラートだけを出す」、右が「アラートを出し、接続を落とす」。行「選ぶ場合」は、左が「パッシブの構成や、遮断させない場合」、右が「インライン(通信が機器を通る形)の構成」。下に補足として、passive の構成では通信の遮断ができず、inline tap ではパケットの複製を分析し、通信の流れを変えないと添える
+    focus: Mode の選択で、Block の侵入のルールに一致した通信を落とすかどうかが変わること
+    facts:
+    - F076
+    - F012
+    - F075
+    - F543
+    - F1039
+    - F1040
+    axis: null
+    base: none
+    holds:
+    - opposed
+    - comparable
+- id: ch5-s17
+  chapter: ch5
+  section: ch5-4
+  question: 通信を止めずに、誤検知の多いルールを見つけられるか
+  title: 誤検知の多いルールの洗い出し
+  point: 防御モードを選ぶ前に検知モードで動かすと、通信を止めずに、誤検知の多いルールを見つけられる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.4
+  evidence:
+  - F013
+  - F1114
+  - F1115
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段。1段目「検知モードでの運用」は、侵入ポリシーの編集画面の Mode で Detection を選ぶ。Block の侵入のルールに一致してもアラートだけを出すと書く。2段目「誤検知の洗い出し」は、出たアラートから、誤検知の多い侵入のルールを見つける。3段目「防御モードの選択」は、Mode で Prevention を選ぶ。Block の侵入のルールに一致すると接続を落とすと書く。1段目と2段目の上に「通信を止めない期間」の帯を置く。下に、Mode は侵入ポリシーの設定で、個別の侵入のルールの動作を変える操作とは別と添える。個別の侵入のルールの動作は、Policies > Access Control > Intrusion で開いた画面の Rule Action で変える別の操作だと添える
+    focus: 接続を落とし始める前の、アラートだけの期間に、誤検知の多い侵入のルールを見つけられること
+    facts:
+    - F013
+    - F012
+    - F075
+    - F076
+    - F543
+    - F1114
+    - F1115
+    axis: null
+    base: none
+    holds:
+    - ordered
+- id: ch5-s18
+  chapter: ch5
+  section: ch5-4
+  question: イベントを、機器の外にも残すにはどうするか
+  title: 記録の送り先の準備
+  point: 7.0 以降では、侵入イベントなどを syslog で送る設定を、アクセス制御ポリシーの Logging タブで行う
+  qualifiers: []
+  not_copied:
+  - qualifier: 新規の導入には
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.4
+  evidence:
+  - F545
+  - F546
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段。1段目「送り方の選択」は、ログの外部保存に syslog(記録を外部のサーバに送る標準の方式)を選ぶ。新規の導入には syslog が推奨されると書く。2段目「設定の場所」は、アクセス制御ポリシーの Logging タブを開く。「7.0 以降」と段の中に書く。3段目「送信の設定」は、Snort(検査エンジン)の侵入イベントなどの syslog 送信を設定する。2段目を強調の色にする
+    focus: 7.0 以降では、侵入イベントなどの syslog 送信を、アクセス制御ポリシーの Logging タブで設定すること
+    facts:
+    - F545
+    - F546
+    axis: null
+    base: none
+    holds:
+    - ordered
+    - emphasized
+neighbors:
+- chapter: ch4
+  slides:
+  - id: ch4-s1
+    title: イベントの種類
+    point: イベントには侵入、接続、Security Intelligence、ファイルとマルウェアの種類がある
+  - id: ch4-s2
+    title: 侵入イベントに関わる接続の記録
+    point: 侵入イベントに関わる接続は、既定の動作で処理したものを除き、自動で記録される
+  - id: ch4-s3
+    title: 接続を記録する時点
+    point: 記録する設定では、遮断した接続は原則として始まりで、Monitor に一致した接続は終わりで記録される
+  - id: ch4-s4
+    title: 保存できる件数
+    point: イベントの保存には件数の上限があり、上限は Management Center の機種で違う
+  - id: ch4-s5
+    title: 画面の使い分け
+    point: 複数の種類をまとめて見るなら Unified Events を、侵入イベントだけなら Intrusions の画面を開く
+  - id: ch4-s6
+    title: Unified Events の使い方
+    point: Unified Events で Go Live を押すと、新しいイベントが、その場で表の先頭に加わる
+  - id: ch4-s7
+    title: 時間の範囲と検索
+    point: 最初の表示は直近1時間のため、古いイベントは時間の範囲を広げるか検索で探す
+  - id: ch4-s8
+    title: パケットビュー
+    point: パケットビューは、反応したルールと関わった通信とパケットの中身を、欄に分けて示す
+  - id: ch4-s9
+    title: ホストプロファイル
+    point: ホストプロファイルは、イベントの画面から開け、構成に応じてホストの OS やサーバの情報を示す
+  - id: ch4-s10
+    title: ホストへの影響を示す段階
+    point: 影響レベルは赤や橙などの色で分かれ、ネットワーク検出で集めたホストの情報との関係を示す
+  - id: ch4-s11
+    title: 優先度の意味
+    point: Priority は、Talos がルールの優先度か攻撃の分類を基に決める、イベントの重さである
+  - id: ch4-s12
+    title: Inline Result の意味
+    point: 通信の処理は Inline Result で分かり、Would have dropped は落としていないことを示す
+  - id: ch4-s13
+    title: ルールとポリシーを示す欄
+    point: Message の末尾でルールの番号を、Access Control Rule で通信を処理したルールを確かめる
+  - id: ch4-s14
+    title: 確認済みにする操作
+    point: Reviewed にしたイベントは、記録に残したまま、既定の侵入イベントの画面から外れる
+- chapter: ch6
+  slides:
+  - id: ch6-s1
+    title: 先に調べるイベント
+    point: 事業に欠かせない資産への影響や、繰り返す攻撃を示すイベントから調べる
+  - id: ch6-s2
+    title: 設定を変える前の確認
+    point: ポリシーを変える前に、Unified Events の詳細で、ルールに一致した理由を確かめる
+  - id: ch6-s3
+    title: イベントの件数とルールの扱い
+    point: 件数が多いという理由だけで、ルールを無効にしない
+  - id: ch6-s4
+    title: 先に見直す設定
+    point: ルールを止める前に、変数やアプリケーションの検出など、ほかの設定の直しが要るかを見る
+  - id: ch6-s5
+    title: 影響レベルの元になる情報
+    point: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  - id: ch6-s6
+    title: 影響がありうる条件
+    point: 脆弱性が対応付くと Vulnerable、ポートが使用中だと Potentially Vulnerable になる
+  - id: ch6-s7
+    title: 影響を確かめられない場合
+    point: 影響が低い段階には、ホストの情報がない場合も含まれ、安全とは限らない
+  - id: ch6-s8
+    title: ホストの情報の不備への対処
+    point: ネットワーク検出で得たホストの情報が不正確なときは、機器の置き場所を見直す
+  - id: ch6-s9
+    title: ホストの情報の期限
+    point: 一定の期間見えないホストは登録から消え、上限を超えたホストは既定では登録されない
+  - id: ch6-s10
+    title: パケットビューで見る情報
+    point: パケットビューはルールに関わるパケットを示すが、Transfer Packets を無効にした機器では中身が出ない
+  - id: ch6-s11
+    title: 表示されるパケットの注意点
+    point: Snort 3 のパケットの表示は、正規化した項目を含み、届いたままの完全なデータではない
+  - id: ch6-s12
+    title: ルールの情報の確認
+    point: 侵入ポリシーの画面で、ルールの番号や CVE 番号、既定の動作を確かめられる
+  - id: ch6-s13
+    title: 前後の接続の確認
+    point: 接続イベントを Unified Events で開き、その通信を通したか遮断したかを確かめる
+  - id: ch6-s14
+    title: ホストの役割との照合
+    point: ホストの OS やサービス、脆弱性の情報と照らして、反応した攻撃が当てはまるかを判断する
+  - id: ch6-s15
+    title: 件数の多いイベントの原因
+    point: 件数の多い侵入イベントには、攻撃のほか、想定どおりの動作や変数の誤りという原因もある
+  - id: ch6-s16
+    title: スキャナによるイベント
+    point: 脆弱性スキャナの通信は、侵入ポリシーの誤検知を多く生む場合がある
+  - id: ch6-s17
+    title: 組み込みのルールによるイベント
+    point: GID が 100 より大きいイベントは、Snort の組み込みのルールによる検知である
+  - id: ch6-s18
+    title: SnortML によるイベント
+    point: GID 411 のイベントは、機械学習で攻撃を見つける SnortML のルールによる検知である
+  - id: ch6-s19
+    title: 性能の問題との見分け
+    point: 大きなフローは CPU を多く使い、誤検知がなくても、遅延やパケットの破棄を招く場合がある
+facts:

@@ -1,0 +1,361 @@
+# 作業票 2/3
+- id: F403
+  statement: Security-Related の接続イベントは、Security Intelligence が接続を遮断か監視するたびに作られる
+  kind: fact
+  source: Connection Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-connection-secint.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: A Security-Related connection event is a connection event that is generated whenever a session is blocked or monitored by the reputation-based Security Intelligence feature
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F404
+  statement: ファイルイベントとマルウェアイベントは、通信がファイルポリシーに一致したときに自動で記録される
+  kind: fact
+  source: File/Malware Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-file-malware.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: File and malware events are security data logs that are automatically generated and logged when matched traffic triggers a file policy
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F405
+  statement: Unified Events は、接続、侵入、ファイル、マルウェアなどのイベントを 1 画面に表示する
+  kind: fact
+  source: Unified Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-unified-events.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Provides a single-screen view of various firewall event types, including connection, intrusion, file, malware, and security-related connection events.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F406
+  statement: Analysis > Unified Events の表は、既定で直近1時間のイベントを表示する
+  kind: fact
+  source: Unified Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-unified-events.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Choose Analysis > Unified Events. By default, the unified events table displays events from the past hour.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F407
+  statement: Unified Events で Go Live を押すと、新しいイベントがリアルタイムで表の先頭に出る
+  kind: fact
+  source: Unified Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-unified-events.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Click Go Live to start real-time viewing of new events. New events are displayed at the top of the events table.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F408
+  statement: 侵入イベントは、FMC の画面の Analysis > Intrusions > Events で見られる
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: You can view intrusion event data in the Secure Firewall Management Center web interface at Analysis > Intrusions > Events or emit data from certain fields as syslog messages for consumption by an external tool.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F409
+  statement: Context Explorer は、アプリケーション、接続、ホスト、セキュリティイベントなどを対話的なグラフで示す
+  kind: fact
+  source: Context Explorer(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-context-explorer.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: The Context Explorer is a network monitoring tool that displays detailed, interactive graphical information about network status, including applications, connections, hosts, security events, and geolocation data
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F410
+  statement: ダッシュボードはリアルタイムに更新されるが、Context Explorer は手動で更新する
+  kind: fact
+  source: Context Explorer(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-context-explorer.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Dashboard Context Explorer Highly customizable and compartmentalized Single, consistent layout Updates in real time Manually updated
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F412
+  statement: ワークフローの時間の範囲は、既定で直近1時間から始まり、時間とともに広がる
+  kind: fact
+  source: Workflows(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/workflows-workflows.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: By default, workflows use an expanding time window set to the past hour. For example, if you log in at 11:30 AM, you will see events that occurred between 10:30 AM and 11:30 AM. As time moves forward, the time window expands.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F413
+  statement: イベントの検索では、Analysis > Search を開き、表の一覧から対象の種類を選ぶ
+  kind: fact
+  source: Event Search(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/workflows-event-search.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Analysis > Search. Alternatively, you may also click Search from any page on a workflow. Step 2 From the table drop-down list, select the type of event or data to search.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F415
+  statement: ホストプロファイルは、監視対象ネットワークのホストの IP アドレスを含むイベント画面から開ける
+  kind: fact
+  source: Host Profiles(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-host-profiles.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: navigate from any event view that includes the IP addresses of hosts on monitored networks. Host profiles provide basic information about detected hosts or devices, such as the host name or MAC addresses.
+  qualifiers:
+  - 監視対象ネットワークのホスト
+  origin: Cisco
+  verified: true
+- id: F416
+  statement: ホストプロファイルは、ライセンスと構成により、OS、サーバ、クライアントなどの情報を示す
+  kind: fact
+  source: Host Profiles(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-host-profiles.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Depending on your licenses and system configuration, host profiles can also provide you with this information: Device and application insights the operating system running on a host the servers running on a host the clients and web applications running on a host'
+  qualifiers:
+  - ライセンスと構成により
+  origin: Cisco
+  verified: true
+- id: F418
+  statement: 影響レベル Potentially Vulnerable(橙)の条件の1つは、送信元か宛先のホストがネットワークマップにあり、対象のポートでサーバが動いていることである
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Potentially Vulnerable () Potentially Vulnerable orange Either the source or the destination host is in the network map and one of these is true: for port-oriented traffic, the port is running a server application protocol'
+  qualifiers:
+  - 条件の1つ
+  origin: Cisco
+  verified: true
+- id: F419
+  statement: 影響レベル Unknown(灰)は、送信元も宛先もネットワーク検出の監視対象外のときである
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Unknown () Unknown gray Neither the source nor the destination host is on a network that is monitored by network discovery.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F420
+  statement: Priority は、Talos が決めるイベントの優先度で、値は high、medium、low である。priority か classtype の値に対応し、ほかの侵入イベントではデコーダかプリプロセッサが決める
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Priority (Syslog: Priority) The event priority as determined by the Talos Intelligence Group. The priority corresponds to either the value of the priority keyword or the value for the classtype keyword. For other intrusion events, the priority is determined by the decoder or preprocessor. Valid values are high, medium, and low.'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F421
+  statement: Message はイベントの説明文で、末尾に(GID:SID:Rev)の形の番号が付く
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: The Generator and Snort IDs (GID and SID) and the SID version (Revision) are appended in parentheses to the end of each message in the format of numbers separated by colons (GID:SID:version). For example (1:36330:2).
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F422
+  statement: Inline Result の Would have dropped は、Passive か Tap のインターフェイスや、Detection のモードでも表示される
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Table 2. Inline Result Reason Detailed Reason Would Have Dropped Interface in Passive or Tap mode You have configured the interfaces in inline tap or passive mode. Intrusion Policy in "Detection" Inspection Mode You have set the inspection mode in the intrusion policy to Detection.
+  qualifiers:
+  - Passive か Tap のインターフェイスや、Detection のモード
+  origin: Cisco
+  verified: true
+- id: F423
+  statement: Access Control Rule 欄の Default Action は、侵入ポリシーがアクセス制御の既定の動作に設定されたことを示す
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Default Action indicates that the intrusion policy where the rule is enabled is not associated with a specific access control rule but, instead, is configured as the default action of the access control policy.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F424
+  statement: Reviewed にしたイベントは、データベースに残るが、既定の侵入イベントの画面には出なくなる
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Reviewed events are stored in the event database and are included in the event summary statistics, but no longer appear in the default intrusion event pages. Your name appears as the reviewer.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F425
+  statement: 侵入イベントに関わる接続は自動で記録されるが、既定の動作で処理した接続は除かれる
+  kind: fact
+  source: Connection Logging(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-connect-logging.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Connections associated with intrusions: The system automatically logs connections associated with intrusion events, unless the connection is handled by the access control policy''s default action.'
+  qualifiers:
+  - 既定の動作で処理した接続は除かれる
+  origin: Cisco
+  verified: true
+- id: F426
+  statement: 遮断を記録する場合、復号関連以外の遮断の動作では、接続開始のイベントになる
+  kind: fact
+  source: Connection Logging(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-connect-logging.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: For decryption rules and decryption policy default actions that block encrypted traffic, the system logs end-of-connection events. This is because the system cannot determine if a connection is encrypted using the first packet in the session. For other blocking actions, the system logs beginning-of-connection events.
+  qualifiers:
+  - 復号関連以外
+  origin: Cisco
+  verified: true
+- id: F427
+  statement: 監視(Monitor)した通信は、既定の動作のログが無効でも、接続の終了が必ず記録される
+  kind: fact
+  source: Connection Logging(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-connect-logging.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Monitored connections: The system always logs the ends of connections for monitored traffic, even if the traffic matches no other rules and you do not enable default action logging.'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F428
+  statement: 接続イベントの保存上限は機種で異なり、仮想版 FMC では 5,000 万件である
+  kind: fact
+  source: System Configuration(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/system-config.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Connection events Security-related connection events 50 million ( Firewall Management Center Virtual ) 100 million ( Firewall Management Center 1000, Firewall Management Center 1600, Firewall Management Center 1700 )
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F429
+  statement: 侵入イベントの保存上限は、仮想版 FMC で 1,000 万件、FMC 1600 などで 3,000 万件である
+  kind: fact
+  source: System Configuration(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/system-config.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Intrusion events 10 million ( Firewall Management Center Virtual) 30 million ( Firewall Management Center 1000, Firewall Management Center 1600, Firewall Management Center 1700 )
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F430
+  statement: Maximum Connection Events を 0 にすると、Security-Related 以外の既存の接続イベントはすぐに消える
+  kind: fact
+  source: System Configuration(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/system-config.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Setting Maximum Connection Events to zero immediately purges existing connection events other than security-related connection events . This setting affects the Maximum Flow Rate, as described in the next section.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F607
+  statement: Unified Events で行の左端の記号から詳細を開くと、Snort のルールや、検知のもとになった URL などを確認できる
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snortml-machine-learning-based-exploit-detection
+  as_of: 2026-08
+  superseded_by: null
+  quote: To view the details of a particular event, click on the angle bracket on the left-most side of the event row. Event details will pop up on the right side as below. Event Details Scroll down through the Event Details to view further details such as the Snort rule, the URL triggering the rule, etc.
+  source_file: sources/snortml-machine-learning-based-exploit-detection.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F610
+  statement: ホストの情報は、OS、アプリ、サービス、ユーザー、脆弱性を示し、侵入イベントの分析に使える
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Host Profiles provide the operating-system, application, service, user, and vulnerability context used by Cisco Recommendations and intrusion-event analysis.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1020
+  statement: 影響レベル 1 の Vulnerable は赤で、ホストがネットワークマップにあり脆弱性が対応付く場合などに付く
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Vulnerable () Vulnerable red Either: the source or the destination host is in the network map, and a vulnerability is mapped to the host the source or destination host is potentially compromised by a virus, trojan, or other piece of malicious software'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1022
+  statement: パケットビューの Event Information は、(GID:SID:Rev)付きのメッセージや分類、優先度を示す
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Event The event message. For rule-based events, this corresponds to the rule message. For other events, this is determined by the decoder or preprocessor. The ID for the event is appended to the message in the format (GID:SID:Rev).
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1023
+  statement: パケットビューの IP アドレスを押すと、Whois、ホストプロファイル、Block リストへの追加を選べる
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Click the address or domain name to view the context menu, then select Whois to do a whois search on the host, View Host Profile to view host information, or choose an option to add the address to a global Block list or Do-Not-Block list.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1024
+  statement: Packet Bytes の欄は、イベントのパケットのデータを 16 進数と ASCII で表示する
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: On the packet view, click the arrow next to Packet Bytes to view hexadecimal and ASCII versions of the bytes included in the intrusion-event packet data.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1025
+  statement: パケットビューの Download Packet は、イベントのパケットを libpcap 形式で保存する
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: click Download Packetto save a copy of the captured packet for the event you are viewing or click Download All Packets to save copies of the captured packets for all the events whose packets you previously selected. The captured packet is saved in libpcap format.
+  qualifiers: []
+  origin: Cisco
+  verified: true

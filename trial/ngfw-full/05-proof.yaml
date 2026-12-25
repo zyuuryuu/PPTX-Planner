@@ -1,0 +1,2112 @@
+# 立証の設計(tools/proof_brief.py --join が章の成果物をつないだ)
+- id: ch1-s1
+  relation: contrast-before-after
+  real: false
+  show: 旧名と今の名前を左右に並べた表。行は2つで、1行目は管理の製品(Firepower Management Center → Secure Firewall Management Center、略称 FMC)、2行目は検査の製品(Firepower Threat Defense → Secure Firewall Threat Defense、略称 FTD)。略称は行の右端の列に置く。表の下に、secure.cisco.com の現版では、Firepower の語を 1000、2000、4100、9300 のハードウェアにだけ使うと添える
+  focus: どちらの製品も、名前の頭が Firepower から Secure Firewall に変わり、後ろの Management Center と Threat Defense は同じであること
+  facts:
+  - F102
+  - F103
+  - F104
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - ordered
+- id: ch1-s2
+  relation: structure
+  real: false
+  show: Secure Firewall(ブランドの名前)と書いた大きな枠の中に、ASA の製品群と Firepower の製品群の2つの枠を、同じ大きさで左右に置く
+  focus: Secure Firewall は1つの製品の名前ではなく、ASA と Firepower の2つの製品群を囲む外側の名前であること
+  facts:
+  - F101
+  axis: null
+  base: none
+  holds:
+  - contained
+  - equal-weight
+- id: ch1-s3
+  relation: contrast-options
+  real: false
+  show: 左に Management Center(FMC)、右に Threat Defense(FTD)の機器を置き、同じ3行で比べる表。役割の行は「Web で操作し、複数の機器を管理する」と「通信を検査する」。ポリシー(検査の決まりをまとめた設定)の行は「作り、Deploy から機器に適用する」と「受け取って使う。アクセス制御ポリシーは一度に1つ」。相手に送るものの行は「分析の指示」と「生成したイベント(検知などの記録)」
+  focus: 決まりを作るのは Management Center、届いた決まりで通信を調べるのは Threat Defense の機器という分担
+  facts:
+  - F1030
+  - F1032
+  - F109
+  - F111
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - connected
+- id: ch1-s4
+  relation: structure
+  real: false
+  show: Threat Defense の機器を表す枠の中に、左から、アクセス制御の Allow(許可)のルール、Snort(検知エンジン)を置いて線でつなぐ。侵入ポリシー(侵入の検査の決まりをまとめた設定)を Snort の上に置き、Allow のルールの Inspection タブで指定するのが主な方法だと添える。Snort には、Snort 3 は通信の流れ(フロー)を単位に検査すると添える。Snort に「公開されている侵入検知・防御のソフト」と短い説明を添える
+  focus: Allow のルールで許可した通信も、侵入ポリシーを指定しておけば、Snort が中身を検査すること
+  facts:
+  - F119
+  - F221
+  - F1137
+  axis: null
+  base: none
+  holds:
+  - connected
+  - distinct-kinds
+- id: ch1-s5
+  relation: contrast-options
+  real: false
+  show: 左に Snort 2、右に Snort 3 を置き、同じ2行で比べる図。検査の単位の行は、離れた1つずつのパケットの絵と「パケット単位」、つながった帯の絵と「フロー(通信の流れ)単位」。複数のパケットにまたがる通信の行は「分けた攻撃への対応に限界があった」と「通信の流れの正規化(形をそろえること)がしやすい」
+  focus: 検査の単位がパケットからフローに変わり、複数のパケットにまたがる通信を流れとして扱えること
+  facts:
+  - F118
+  - F119
+  - F120
+  - F121
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch1-s6
+  relation: structure
+  real: false
+  show: 左に Talos(Cisco の脅威インテリジェンスの調査組織)を置き、右へ2本の線を出す。上の線は「侵入のルール」で、通常は週2回、重大な更新は臨時にも公開と添える。下の線は「評価の情報」で、Security Intelligence のフィードと、URL の分類と評価を挙げ、受け取る側に Threat Defense の機器を置く。Security Intelligence のフィードに「IP アドレスやドメイン名の集まり」と短い説明を添える
+  focus: 侵入のルールも評価の情報も、出どころは同じ Talos であること
+  facts:
+  - F106
+  - F107
+  - F122
+  - F1136
+  axis: null
+  base: none
+  holds:
+  - connected
+  - distinct-kinds
+- id: ch1-s7
+  relation: structure
+  real: false
+  show: 上にアクセス制御ポリシーを置き、下の3つのポリシーへ線を引く。ポリシーは検査の決まりをまとめた設定だと添える。下の3つは表にし、列を役割と指定する場所とする。侵入ポリシーは「侵入の検査の決まり」で、主な方法は Allow のルールの Inspection タブでの指定。ファイルポリシーは「マルウェアとファイルの制御」で、動作が Allow などのアクセス制御のルールに付ける。ネットワーク分析ポリシーは「通信を検査の前に整える設定」で、既定のものをアクセス制御ポリシーの詳細設定で指定し、初期値は Balanced
+  focus: 3つのポリシーの指定する場所が、どれもアクセス制御ポリシーの中にあること
+  facts:
+  - F221
+  - F222
+  - F227
+  - F116
+  axis: null
+  base: none
+  holds:
+  - connected
+  - hierarchical
+- id: ch1-s8
+  relation: structure
+  real: false
+  show: 左にアクセス制御ポリシーを2つ、右に Threat Defense の機器を複数並べる。片方のポリシーから複数の機器へ線を引き、どの機器にも線は1本だけ入れる。機器の側に「一度に適用できるのは1つ」と添える。ポリシーの側に、作る場所として Policies > Access Control の New Policy を書く
+  focus: ポリシーから出る線は何本でもよいが、機器に入る線は1本だけであること
+  facts:
+  - F109
+  - F110
+  axis: null
+  base: none
+  holds:
+  - connected
+- id: ch1-s9
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目「ポリシーの作成」は、Policies > Access Control の New Policy で作る。2段目「適用の開始」は、Deploy から対象の機器を選んで適用(機器に設定を送って反映すること)を始める。3段目「機器への適用」は、侵入ポリシーとネットワーク分析ポリシー(通信を検査の前に整える設定)について、機器で動く Snort(検知エンジン)の版に対応するものが適用される
+  focus: ポリシーは作っただけでは機器に適用されず、2段目の Deploy の操作が要ること
+  facts:
+  - F110
+  - F111
+  - F113
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch1-s10
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 使う機能と必要なライセンスを並べた5行の表。アプリケーションの検出は Essentials、侵入ポリシーは Threat、マルウェアとファイルの制御は Malware、URL の分類と評価は URL、手動の URL の指定は URL ライセンス不要
+  focus: 侵入、マルウェア、URL の分類と評価の3つは、必要なライセンスがそれぞれ別であること
+  facts:
+  - F114
+  - F116
+  - F117
+  axis: 使う機能
+  base: none
+  holds: []
+- id: ch2-s1
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目はプレフィルタ(負荷の高い検査に渡す前の第1段階)、2段目は Security Intelligence(相手の評価をもとに遮断か監視をする防御)、3段目はアクセス制御(ルールで接続を扱う段階)。1段目から2段目への矢印に、次の段階へ渡す動作の名前 Analyze を添える。3段目の枠の中に、ファイルの検査、侵入の検査の順を小さく書く。1段目の下に、プレフィルタの動作 Fastpath は2段目より先に評価され、Fastpath した通信は Block のリストで遮断できない、と注記する
+  focus: 接続は、プレフィルタ、Security Intelligence、アクセス制御の順に進み、ファイルと侵入の検査は最後の段階にあること
+  facts:
+  - F201
+  - F207
+  - F203
+  - F827
+  - F1034
+  - F083
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s2
+  relation: branching-flow
+  real: false
+  show: 左に接続、中央に問い「外側のヘッダの条件で、どの動作のルールに当たるか」を置き、右の3つの行き先に分ける。Fastpath は、Security Intelligence より先に評価され、その Block のリストでは遮断できない扱い。Block は、L3/L4 の条件で分かる接続を、できるだけ早い段階で遮断。Analyze は、Security Intelligence やアクセス制御などの次の段階へ渡す。図の下に、既定のプレフィルタポリシーは全ての通信をアクセス制御ポリシーに渡す、と添える。Fastpath の行き先には、以後の全ての検査と処理を通さないことを書く
+  focus: 外側のヘッダという限られた条件だけで、接続の行き先が3つの動作に素早く分かれること
+  facts:
+  - F205
+  - F706
+  - F206
+  - F207
+  - F208
+  - F827
+  - F023
+  - F1016
+  axis: null
+  base: none
+  holds:
+  - partition
+  - connected
+- id: ch2-s3
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目は接続の受け取り(プレフィルタの Analyze が渡した接続)、2段目は Security Intelligence での評価の確認(悪意があると分かっている IP アドレス、URL、ドメインか)、3段目はアクセス制御ポリシーへの受け渡し。2段目から下に矢印を出し、悪意があると分かっている相手との接続は、ここで遮断するか監視する、と書く。3段目には、深い検査はこの後、と添える
+  focus: 悪意があると分かっている相手との接続は、アクセス制御に渡す前の段階で、遮断か監視の対象になること
+  facts:
+  - F083
+  - F203
+  - F207
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s4
+  relation: contrast-options
+  real: false
+  show: 侵入の検査が要る暗号化通信について、左に「復号しない」、右に「復号する」を置き、同じ2行で比べる。行は、ファイアウォールから中身が見えるか(見えない / 見える)、中身を侵入のルールで調べられるか(調べられない / 調べられる)。右だけを強調の色にする。右の下に、復号ポリシー(通信の復号を決める設定)を設定した場合、その評価は侵入ポリシーやファイルポリシーより前に行う、と添える
+  focus: ファイアウォールは見える通信しか検査できないため、侵入の検査が要る暗号化通信では、復号するほうだけが中身を調べられること
+  facts:
+  - F232
+  - F202
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - emphasized
+- id: ch2-s5
+  relation: branching-flow
+  real: false
+  show: 左に、アクセス制御のルールを上から照らす流れを置く。問い1「このルールに一致するか」で、いいえなら次のルールへ進む。はいなら問い2「動作は Monitor か」へ進む。Monitor なら、通信を記録して後のルールとの照合を続ける。Monitor でなければ、その動作を適用し、後のルールは評価しない。右に、動作の働きを5行の小さな表で示す。Monitor は記録して照合を続ける。Allow は通し、侵入やファイルの検査を付けられる。Trust は追加の検査なしで通す。Block は追加の検査なしで遮断する。Interactive Block は遮断するが、利用者が回避できる
+  focus: Monitor のルールを除き、最初に一致したアクセス制御のルールの動作で扱いが決まり、後のルールは評価しないこと
+  facts:
+  - F210
+  - F211
+  - F212
+  - F213
+  - F214
+  - F215
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s6
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: アクセス制御のルールの動作を2行の表で並べる。列は、動作、働き、付けられる検査。Allow は、通信を許可し、侵入の検査だけ、ファイル検査だけ、追加の検査なし、のいずれにも設定できる。Interactive Block は、通常は警告の文を表示し、利用者が遮断を回避できる動作で、侵入ポリシーとファイルポリシーを付けられる。表の下に、侵入ポリシーはルールごとに一つ割り当てられること、ファイルポリシーは Interactive Block with reset のルールにも付けられることを添える
+  focus: Allow と Interactive Block のどちらのルールにも、侵入とファイルの検査を付けられること
+  facts:
+  - F215
+  - F214
+  - F222
+  - F027
+  axis: 侵入とファイルの検査を付けられる動作
+  base: none
+  holds: []
+- id: ch2-s7
+  relation: contrast-options
+  real: false
+  show: 左に Trust、右に Block を置き、同じ3行で比べる。行は、通信の扱い(通す / 遮断する)、追加の検査(しない / しない)、補足(認証の要求と帯域制限は適用される / なし)。追加の検査の行は、左右をつないで共通であることを示す。Trust の側に、復号ルールに一致した通信は、必要に応じて復号され検査される、という例外を添える。推奨の区別はないので、強調の色は使わない
+  focus: 通すか止めるかは逆だが、復号ルールに一致した Trust の通信を除き、どちらも追加の検査をしないこと
+  facts:
+  - F212
+  - F213
+  - F1037
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - shared
+- id: ch2-s8
+  relation: branching-flow
+  real: false
+  show: 左に、Security Intelligence や SSL の検査で遮断されなかった通信を置く。問い「アクセス制御のルールのどれかに一致するか」で、はいなら、そのルールの動作へ進む。いいえなら、既定の動作へ進む。既定の動作の枠には、設定できる3つを並べる。遮断、検査なしの信頼、侵入とネットワーク検出の分析。遮断だけを強調の色にし、多くの導入では、全て遮断にしてログに残すのが推奨、と添える。枠の下に、新しいポリシーに独自のルールがなければ、全ての通信がここに来る、と書く
+  focus: どのアクセス制御のルールにも一致しない通信は、3つから選んで決めておく既定の動作に行き着くこと
+  facts:
+  - F216
+  - F217
+  - F218
+  - F219
+  axis: null
+  base: none
+  holds:
+  - connected
+  - emphasized
+- id: ch2-s9
+  relation: process
+  real: false
+  show: アクセス制御のルールを評価する順に、左から右に3段で並べる。左端に「ポリシーの上の方」、右端に「下の方」と書く。1段目は具体的なルールの配置(条件が具体的なルールと、よく一致するルール。一般に上の方に置く)。2段目は URL やアプリケーションのルールの配置(侵入やファイルの検査をするルールより先に置く)。3段目は検査をするルールの配置(侵入やファイルの検査が要る、負荷の高いルールを後に置く)
+  focus: 条件の具体的なルールが上に、侵入やファイルの検査をする負荷の高いルールが下に来ること
+  facts:
+  - F724
+  - F725
+  - F220
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch2-s10
+  relation: structure
+  real: false
+  show: 入れ子の枠で示す。外側からアクセス制御ポリシー、その中に動作が Allow のアクセス制御のルール、その中に Inspection タブ(そのルールに付ける検査を指定する画面)、いちばん内側に侵入ポリシー(侵入の検査の決まりをまとめた設定)の指定欄を置く。指定欄だけを強調の色にし、ここで指定すると侵入の検査が有効になる、と添える。ルールの枠の横に、侵入ポリシーは、Allow か Interactive Block のルールごとに一つ、と書く。図の下に、これが主な方法であると書く
+  focus: 侵入の検査を有効にする主な方法は、Allow のルールの Inspection タブで侵入ポリシーを指定することで、指定の単位はルールであること
+  facts:
+  - F221
+  - F027
+  axis: null
+  base: none
+  holds:
+  - contained
+  - emphasized
+- id: ch2-s11
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目はルールとの一致(ファイルポリシーを付けたアクセス制御のルールに通信が一致する)、2段目はファイルの検査(ファイルポリシーで、一致した通信のファイルを調べる)、3段目はファイルの通過(検査の後)。ファイルポリシーには「ファイルの検査の決まりをまとめた設定」と添える。1段目の下に、付けられるルールの動作は Allow、Interactive Block、Interactive Block with reset、と書く。その横に、アクセス制御ポリシーの既定の動作には選べない、と書く
+  focus: ファイルの検査が、ルールとの一致の後、ファイルを通す前に入ること
+  facts:
+  - F223
+  - F222
+  - F224
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s12
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目は通信の受け取り、2段目はデコード(通信を読み解く)、3段目は正規化(通信を決まった形にそろえる)。2段目と3段目を1つの枠で囲み、ネットワーク分析ポリシーの inspector が行う、と書く。inspector には「デコードと正規化をする部品」と添え、枠の近くに Snort 2 では preprocessor と呼ぶ、と版の違いを書く。3段目に、そろえる例として、IP の断片化を悪用する攻撃の検知と、TCP と UDP のセッションの前処理を添える。右端に、この後にファイルと侵入の検査が続くことを書く
+  focus: ネットワーク分析ポリシーの inspector が、通信をデコードし、続けて正規化して形を整えること
+  facts:
+  - F225
+  - F512
+  - F1128
+  - F1129
+  - F1130
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s13
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目は判別前のパケットの通過(アプリケーションや URL がまだ分からない)、2段目はほかのルールの対象外(ポリシーの他のルールでは評価されない)、3段目は指定した侵入ポリシーでの検査。3段目に、アクセス制御ポリシーの詳細設定の項目名「Intrusion Policy used before Access Control rule is determined」と、その意味「アクセス制御のルールが決まる前に使う侵入ポリシー」を書く。3段目の下に、アプリケーションのルールを使う予定がなくても選択を勧める、という Cisco の案内を添える。その近くに、Snort 3 で URL やアプリケーションの条件を使うときは指定がより重要、と書く
+  focus: 他のルールで評価されない判別前のパケットを、詳細設定に指定した侵入ポリシーが調べること
+  facts:
+  - F228
+  - F229
+  - F230
+  - F231
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch2-s14
+  relation: branching-flow
+  real: false
+  show: 左に、Allow のルールの侵入ポリシーで検査中の接続を置く。問い1「1GB 以上かつ10秒以上の接続か」で、はいなら大きなフローとして検出し、問い2へ進む。検出は既定で有効、と添える。問い2「Snort(侵入の検査をする部分)の使用率と破棄率が、両方ともしきい値を超えたか」で、はいなら、bypass を設定した場合は Snort の検査なしで通す。いいえなら、Allow のルールの侵入ポリシーで検査を続ける。bypass の行き先に「検査なしで通すこと」と意味を添える
+  focus: 大きなフローでも、bypass の条件を満たすまでは検査が続き、設定した場合に限り、条件を満たした後に検査なしで通ること
+  facts:
+  - F712
+  - F713
+  - F714
+  - F715
+  axis: null
+  base: none
+  holds:
+  - connected
+  - ordered
+- id: ch3-s1
+  relation: contrast-options
+  real: false
+  show: 誤検知の2つの現れ方を左右に置き、同じ2行で比べる図。左は「アラートだけが出る」、右は「通信が落とされる」。対象の通信の行は、左右とも「害のない正当な通信」。起きることの行は「アラート(検知の知らせ)が出る」と「正当な通信が遮断される」。左の下に、害のない通信でアラートを出す侵入のルールは Cisco の技術サポートに報告する(2014年の文書)と添える
+  focus: 起きることは違っても、対象が害のない正当な通信である点は左右で同じで、どちらも誤検知と呼ぶこと
+  facts:
+  - F506
+  - F049
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - shared
+- id: ch3-s2
+  relation: contrast-options
+  real: false
+  show: 左に検知モード、右に防御モード(Prevention)を置き、動作が Block の侵入のルールに一致したときを、同じ3行で比べる表。モードの意味の行は「一致してもアラートだけを出す」と「アラートを出し、接続も落とす」。アラートの行は「出る」と「出る」。接続の行は「落とさない」と「落とす」。Block は侵入のルールの動作で、アクセス制御の Block とは別だと添える
+  focus: アラートはどちらでも出て、違いは接続の行だけにあること。誤検知で接続が切れるのは防御モードである
+  facts:
+  - F012
+  - F075
+  - F320
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch3-s3
+  relation: causality
+  real: false
+  show: 左から右へ矢印でつなぐ3つの箱。「基本ポリシー(侵入ポリシーの土台)を選ぶ」、「有効な侵入のルールの数が決まる」、「多いほど、導入後に誤検知を減らす調整が多く要る見込み」。下に極端な場合として、検証用でルール数が極めて多いポリシーは、誤検知が多く本番の通信に影響する可能性が高いと添える
+  focus: 土台に選ぶ基本ポリシーの有効なルールが多いほど、導入後の調整も多くなる見込みであること
+  facts:
+  - F001
+  - F302
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch3-s4
+  relation: contrast-options
+  real: false
+  show: 上に「条件を絞った(特定的な)従来の侵入のルール」を置き、その下で、良い面と引き換えになる面を左右に比べる。対象の行は「害のない正当な通信」と「新種や亜種の攻撃」。結果の行は「誤検知を抑える」と「検知できない場合がある」。図の下に、調整は、検知の範囲を弱めずに誤検知を減らすものとすると添える
+  focus: 同じ「条件を絞る」ことが、誤検知を抑える一方で、新しい攻撃の見逃しにつながる場合があること
+  facts:
+  - F301
+  - F041
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch3-s5
+  relation: structure
+  real: false
+  show: Snort の侵入のルールの例を1つ大きく置き、2つの部分に分けて囲む。上の部分は「alert tcp $EXTERNAL_NET 80 -> $HOME_NET any」で、ヘッダ(最初の括弧までの部分。対象の通信と動作を決める)と添える。下の部分は括弧の中の msg、flow、content で、本体(2つの括弧の間の部分。中身の条件などを書く)と添える。msg などの値は省略と示す
+  focus: 最初の括弧が境目で、その前が対象の通信と動作、中が中身の条件であること
+  facts:
+  - F304
+  - F305
+  - F306
+  - F308
+  - F310
+  axis: null
+  base: none
+  holds:
+  - contained
+  - distinct-kinds
+- id: ch3-s6
+  relation: structure
+  real: false
+  show: 例のヘッダ「alert tcp $EXTERNAL_NET 80 -> $HOME_NET any」を上に大きく置き、各部分から下の5行の表へ線を引く。alert は一致したときの動作、tcp はプロトコル、$EXTERNAL_NET 80 は送信元のアドレスとポート、-> は通信の向き、$HOME_NET any は宛先のアドレスとポート。表の下に、送信元と宛先の IP アドレスが指定に合うときだけ一致すると添える。$HOME_NET に「守るネットワーク」、$EXTERNAL_NET に「保護していない外側のネットワーク」と意味を添える(多くのルールの場合)
+  focus: 先頭の alert だけが一致したときの動作で、残りは全て対象の通信の指定であること
+  facts:
+  - F305
+  - F308
+  - F755
+  - F1110
+  axis: null
+  base: none
+  holds:
+  - contained
+  - ordered
+- id: ch3-s7
+  relation: structure
+  real: false
+  show: 本体の枠の中を「説明の文」と「条件」の2つに分ける。説明の文には msg(ルールの目的を要約する文。イベントと一緒に出力される)を置く。条件には flow(通信の向きや TCP 接続の確立など、セッションの性質を調べる)と content(パケットのデータをパターンと照合する)を置く。枠の外に、全てのオプションが真と評価されたときにだけ、侵入のルールの動作を実行すると添える
+  focus: msg はイベントで読む説明で、flow と content は接続とパケットに求める条件という役割の違い
+  facts:
+  - F309
+  - F310
+  - F311
+  - F307
+  axis: null
+  base: none
+  holds:
+  - contained
+  - distinct-kinds
+- id: ch3-s8
+  relation: structure
+  real: false
+  show: イベント(検知の記録)の枠から3つの番号を引き出し、3行の表にする。GID は「イベントを生成した Snort の部分」、SID は「個々の侵入のルール」、Rev は「ルールの改訂。変更のたびに1ずつ増やす」。GID の行には、FMC(管理の製品)では共有オブジェクトルールという種類が 3 になるように、ルールの種類でも値が分かれると添える
+  focus: どのルールが検知したかを見分ける番号は SID で、GID は検知した部分、Rev は改訂を示すこと
+  facts:
+  - F313
+  - F314
+  - F316
+  - F317
+  axis: null
+  base: none
+  holds:
+  - distinct-kinds
+  - grouped
+- id: ch3-s9
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 表の上に「防御モード(Prevention)での侵入のルールの動作。アクセス制御の Block とは別」と示す。5行の表で、列は動作と通信の扱い。Block はイベントを作り、接続を落とす。Drop はイベントを作り、一致したパケットだけを落とし、後続の通信は遮断しない。Alert はイベントだけを作り、パケットも接続も落とさない。Reject はパケットを落として以後の通信を遮断し、TCP なら両端にリセットを送る。Rewrite はイベントを作り、replace オプションに従ってパケットの内容を書き換える
+  focus: Block は接続、Drop は一致したパケットだけ、Alert は何も落とさないという、落とす範囲の違い
+  facts:
+  - F028
+  - F320
+  - F321
+  - F322
+  - F323
+  axis: 侵入のルールに一致した通信の扱い
+  base: none
+  holds: []
+- id: ch3-s10
+  relation: structure
+  real: false
+  show: ルールグループ(侵入のルールの論理的なまとまり)の枠を2つ並べ、それぞれの中に複数の侵入のルールを入れる。各枠の横に、1〜4の4段の目盛りを Security Level(セキュリティレベル)として付け、グループごとに別の段を指す。目盛りに、レベルは基本ポリシー(侵入ポリシーの土台)に対応すると添える。枠の名前は架空とし、Snort 3 の場合だと示す
+  focus: レベルの目盛りは、個々のルールではなく、グループごとに1つ付いていること
+  facts:
+  - F324
+  - F511
+  axis: null
+  base: none
+  holds:
+  - contained
+  - hierarchical
+- id: ch4-s1
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 4行の表。列は「イベントの種類」と「何を記録するか、いつ作られるか」。侵入イベントは、侵入の可能性を検知した日時、攻撃の種類、送信元と対象の情報。接続イベントは、管理対象の機器が監視する接続のログ。Security-Related の接続イベントは、Security Intelligence(画面での機能名)が接続を遮断か監視するたびに作られる。ファイルイベントとマルウェアイベントは、通信がファイルポリシー(ファイルの検査の決まりをまとめた設定)に一致したときに自動で記録される
+  focus: 侵入の検知、接続、Security Intelligence の処理、ファイルの検査で、別の種類のイベントが残ること
+  facts:
+  - F401
+  - F402
+  - F403
+  - F404
+  axis: 記録のもとになる出来事
+  base: none
+  holds: []
+- id: ch4-s2
+  relation: structure
+  real: false
+  show: 「侵入イベントに関わる接続」の大きな枠を、中で2つに分ける。広いほうは「下の例外を除く接続」で「自動で記録される」と書く。狭いほうは「アクセス制御の既定の動作(Default Action)で処理した接続」で「自動の記録から除かれる」と書く
+  focus: 自動の記録から除かれるのは、既定の動作で処理した接続であること
+  facts:
+  - F425
+  axis: null
+  base: none
+  holds:
+  - partition
+  - contained
+- id: ch4-s3
+  relation: contrast-options
+  real: false
+  show: 左に「遮断した接続」、右に「Monitor(監視の動作)に一致した接続」を置き、同じ3行で比べる。「記録の時点」は、左が接続の開始、右が接続の終了。「記録の条件」は、左が遮断の記録を有効にした場合、右が既定の動作のログが無効でも必ず記録。「注意」は、左が復号に関わる遮断は開始の記録の対象外で終わりに記録、右がなし。記録の時点の行には、開始から終了までの短い線を添え、記録される端に印を付ける
+  focus: 復号関連以外の遮断は開始で、Monitor は終了で記録され、時点が反対の端になること
+  facts:
+  - F426
+  - F427
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch4-s4
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 3行の表。列は「イベントの種類」「Management Center(FMC、管理側の製品)の機種」「保存の上限」。接続イベントは仮想版で 5,000 万件、侵入イベントは仮想版で 1,000 万件、侵入イベントは FMC 1600 などで 3,000 万件。表の下に注意として「Maximum Connection Events(接続イベントの上限の設定)を 0 にすると、Security-Related 以外の既存の接続イベントはすぐに消える」を置く
+  focus: 同じ侵入イベントでも、仮想版の 1,000 万件と FMC 1600 などの 3,000 万件で上限が違うこと
+  facts:
+  - F428
+  - F429
+  - F430
+  axis: イベントの種類と機種
+  base: none
+  holds: []
+- id: ch4-s5
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 4行の表。列は「見たいもの」「開く画面」「画面の特徴」。複数の種類をまとめて見るなら Unified Events(Analysis > Unified Events)で、接続、侵入、ファイル、マルウェアなどを1画面に表示。侵入イベントだけなら Analysis > Intrusions > Events。グラフで見るなら Context Explorer で、アプリケーション、接続、ホスト、セキュリティイベントなどを対話的なグラフで示し、更新は手動。自動で更新される表示ならダッシュボードで、リアルタイムに更新
+  focus: 複数の種類なら Unified Events、侵入イベントだけなら Intrusions と、見たいもので開く画面が決まること
+  facts:
+  - F405
+  - F406
+  - F408
+  - F409
+  - F410
+  axis: 見たいもの
+  base: none
+  holds: []
+- id: ch4-s6
+  relation: process
+  real: false
+  show: 左から右に3段。1段目「画面の表示」は、Analysis > Unified Events を開くと、接続、侵入、ファイル、マルウェアなどの直近1時間のイベントが1つの表に出る。2段目「リアルタイムの表示」は、Go Live を押すと、新しいイベントが表の先頭に出る。3段目「詳細の確認」は、行の左端の記号から詳細を開き、Snort(侵入を検知するエンジン)のルールや、検知のもとになった URL などを見る。2段目には、先頭に新しい行が加わる小さな表を添える
+  focus: 2段目の Go Live を押すと、新しいイベントが表の先頭に出ること
+  facts:
+  - F405
+  - F406
+  - F407
+  - F607
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch4-s7
+  relation: process
+  real: false
+  show: 左から右に3段。1段目「時間の範囲の確認」は、Unified Events の表も、ワークフロー(イベントを順に絞って見る画面)も、既定では直近1時間から始まることを確かめる。2段目「時間の範囲の拡大」は、見たいイベントの時刻が入るまで範囲を広げる。3段目「検索」は、Analysis > Search を開き、表の一覧から対象の種類を選ぶ。1段目には、直近1時間の帯と、その外にある古いイベントの印を添える。2段目に、ワークフローの画面では、右上の日付の範囲で変えることを添える
+  focus: 古いイベントは最初の直近1時間の外にあるため、範囲を広げるか検索で探すこと
+  facts:
+  - F406
+  - F412
+  - F413
+  - F1108
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch4-s8
+  relation: structure
+  real: false
+  show: パケットビュー(イベントを起こした侵入のルールに関わるパケットの情報を示す画面)を1つの大きな枠で描き、中に4つの部分を縦に並べ、右に分かることを書く。Event Information は、(GID:SID:Rev)の形の番号が付いたメッセージ、分類、優先度。IP アドレスは、押すと Whois、ホストプロファイル、Block リストへの追加を選べる。Packet Bytes は、パケットのデータを 16 進数と ASCII で表示。Download Packet は、パケットを libpcap 形式(パケットを保存する形式)で保存
+  focus: 侵入のルールは Event Information、通信の相手は IP アドレス、パケットの中身は Packet Bytes と、見る場所が分かれていること
+  facts:
+  - F017
+  - F1022
+  - F1024
+  - F1023
+  - F1025
+  axis: null
+  base: none
+  holds:
+  - contained
+  - distinct-kinds
+- id: ch4-s9
+  relation: structure
+  real: false
+  show: 左に「イベントの画面」の枠を置き、監視対象ネットワークのホストの IP アドレスから、右の「ホストプロファイル(ホスト1台の情報をまとめた画面)」の枠へ線でつなぐ。右の枠の中に、OS、サーバ、クライアントなどの情報を並べ、「示す情報はライセンスと構成による」と添える。枠の下に「ホストの情報は、ネットワーク検出が通信を監視して集めたもの(詳しくは第5章)」と「侵入イベントの分析に使える」を書く
+  focus: イベントの画面にある監視対象のホストの IP アドレスから、構成に応じた OS やサーバの情報に行き着けること
+  facts:
+  - F415
+  - F416
+  - F610
+  axis: null
+  base: none
+  holds:
+  - connected
+  - contained
+- id: ch4-s10
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 5行の表。列は「色」「影響レベルの名前」「付く条件」。赤は Vulnerable(影響レベル 1)で、ホストがネットワークマップにあり脆弱性が対応付く場合など。橙は Potentially Vulnerable で、条件の1つは、送信元か宛先のホストがネットワークマップにあり、対象のポートでサーバが動いていること。黄は Currently Not Vulnerable で、例えば TCP や UDP でポートが開いていない場合。青は Unknown Target で、監視対象ネットワークのホストがマップにない場合。灰は Unknown で、送信元も宛先もネットワーク検出の監視対象外の場合。表の下に「ネットワークマップは、ネットワーク検出が通信を監視して集めたホストの情報」「Impact 欄の検索では、色の名前でなく Impact 0 から Impact 5 までの値を指定」「判断のしかたは第6章」と添える。Vulnerable に、ホストが悪意のあるソフトで侵害された可能性がある場合も加える
+  focus: 色の違いが、ホストがマップにあるか、脆弱性やポートが対応するかという、ホストの情報との関係を表すこと
+  facts:
+  - F1020
+  - F418
+  - F1048
+  - F1049
+  - F419
+  - F1050
+  - F1101
+  - F1102
+  axis: イベントとホストの情報との関係
+  base: none
+  holds: []
+- id: ch4-s11
+  relation: structure
+  real: false
+  show: '上に「Priority 欄(イベントの優先度): high、medium、low」の枠を置き、下の2つの枠から線でつなぐ。左の枠は「Talos が決める」で、侵入のルールの priority(優先度の指定)か classtype(攻撃の分類)の値に対応する。その中に「Snort の既定の分類の優先度は 1〜4 で、1 が最も重大、4 が最も軽い」「priority を使うと、classtype の優先度を上書きできる」と書く。右の小さな枠は「ほかの侵入イベント」で、デコーダかプリプロセッサ(通信を検査の前に整える部分)が決める。Talos に、Cisco の脅威インテリジェンスの調査組織、と説明を添える'
+  focus: Priority の値のもとが、侵入のルールの priority か classtype にあること
+  facts:
+  - F420
+  - F318
+  - F319
+  - F106
+  axis: null
+  base: none
+  holds:
+  - hierarchical
+  - connected
+  - main-and-sub
+- id: ch4-s12
+  relation: causality
+  real: false
+  show: 左から右に、原因と表示をつなぐ。左に、Would have dropped が出る場合として「Passive か Tap のインターフェイス」と「Detection のモード(検知モード)」の2つの枠を上下に置く。どちらも中央の「通信は落ちていない」へ矢印でつなぎ、右の「Inline Result 欄(通信の処理の結果を示す欄)に Would have dropped と表示」へつなぐ。右の枠に「落としたはず、の意味で、落とした記録ではない」と添える。欄の値を、落とした印、Would have dropped、空欄の3つで示し、それぞれの意味を書く。Passive のインターフェイスには「複製した通信を見るだけ」と添える
+  focus: Passive か Tap のインターフェイスや Detection のモードで出る Would have dropped は、通信が落ちていないことを示すこと
+  facts:
+  - F422
+  - F1103
+  - F1104
+  - F1105
+  - F1112
+  - F1113
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch4-s13
+  relation: structure
+  real: false
+  show: 侵入イベントの1行を大きな枠で描き、2つの欄を取り出して、下に読み方を書く。Message 欄は「イベントの説明文 (GID:SID:Rev)」の形で示し、末尾の番号が検知した侵入のルールの番号だと書く。Access Control Rule 欄は「Default Action」と表示された場合を示し、侵入ポリシー(侵入の検査の決まりをまとめた設定)がアクセス制御の既定の動作に設定されたことを表すと書く。侵入のルールとアクセス制御のルールは別のものだと、2つの欄の見出しで区別する。Access Control Rule 欄は、イベントを起こした侵入ポリシーを呼び出したアクセス制御のルールを示すと書く
+  focus: 侵入のルールは Message の末尾の番号で、アクセス制御の側は Access Control Rule 欄で確かめること
+  facts:
+  - F421
+  - F423
+  - F1109
+  axis: null
+  base: none
+  holds:
+  - contained
+  - distinct-kinds
+- id: ch4-s14
+  relation: contrast-before-after
+  real: false
+  show: 左に「Reviewed(確認済み)にする前」、右に「Reviewed にした後」を置き、同じ2行で比べる。「既定の侵入イベントの画面」は、前が出る、後が出ない。「データベース」は、前も後も残る。操作として、イベントを選んで Review を押すこと、確認済みのイベントは Analysis > Intrusions > Reviewed Events で見られることを添える
+  focus: Reviewed にして変わるのは既定の画面に出るかどうかだけで、イベントはデータベースに残ること
+  facts:
+  - F424
+  - F1106
+  - F1107
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch5-s1
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 4行の表。行は付属の基本ポリシー(侵入ポリシーの土台にする付属の設定)の名前、列は「有効な侵入のルール」と「影響と向き不向き」。Connectivity Over Security は「約 600(遮断するルールのうち最も重要なものだけ)」「一般には推奨されない」。Balanced Security and Connectivity は「通常約 15,000」「保護と接続の釣り合いを取る」。Security Over Connectivity は「異常検知のルールを多く有効にする」「正当な通信にアラートを出すか落とし得る。負荷が増え、スループットが下がる場合がある」。Maximum Detection は「件数の記載なし」「検証用の環境向けで、本番への適用は推奨されない」。表の下に、件数、負荷、検証用の記述は7.3版の解説によると添える。Maximum Detection の有効な侵入のルールは「37,000 超」とする
+  focus: 有効なルールが約 600 のものから、正当な通信を落とし得るものまであり、範囲と影響がポリシーごとに違うこと
+  facts:
+  - F072
+  - F501
+  - F502
+  - F506
+  - F503
+  - F504
+  - F505
+  - F1133
+  axis: 保護の強さと接続のしやすさの釣り合い
+  base: none
+  holds: []
+- id: ch5-s2
+  relation: contrast-options
+  real: false
+  show: 左に Balanced Security and Connectivity、右に Maximum Detection を置き、同じ2つの行で比べる。行「公式の文書の扱い」は、左が「推奨される基本ポリシー」、右が「限られた用途でだけ推奨」。行「使う場面」は、左が「侵入ポリシーの土台」、右が「検知の範囲の試験と、パッシブの構成(通信を遮断できない構成)だけ」。左だけを強調の色にする。下に、付属のポリシーを基に、自社のネットワークに合わせた独自のポリシーを作ることを Cisco が強く勧めると添える
+  focus: 推奨されるのは左の Balanced Security and Connectivity で、右の Maximum Detection は用途が限られること
+  facts:
+  - F002
+  - F003
+  - F1045
+  - F1039
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - emphasized
+- id: ch5-s3
+  relation: process
+  real: false
+  show: 左から右に4段。1段目「作成の開始」は Policies > Intrusion で Create Policy を押す。2段目「土台の選択」は名前と Base Policy(土台にする基本ポリシー)を決める。3段目「保存」は侵入ポリシーを保存する。4段目「使う場所の指定」は、アクセス制御ポリシーのルールを追加する画面の Intrusion Policy で、作った侵入ポリシーを選ぶ。1〜3段目を「侵入ポリシーの画面」、4段目を「アクセス制御ポリシーの画面」と上の帯で分ける
+  focus: 作る画面と使う画面が別で、最後にアクセス制御のルールの Intrusion Policy で選ぶこと
+  facts:
+  - F508
+  - F509
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch5-s4
+  relation: structure
+  real: false
+  show: 左の列に侵入ポリシー(侵入のルールで通信を検査する設定)、右の列にネットワーク分析ポリシー(通信を検査の前に整える設定)を置く。両方の列に、4種の基本ポリシー Connectivity Over Security、Balanced Security and Connectivity、Security Over Connectivity、Maximum Detection を同じ順に並べ、同じ名前どうしを横の線で結ぶ。右の列の下に、割り当てる場所は、アクセス制御ポリシーの Advanced 設定の Default Network Analysis Policy と書く
+  focus: 4種の基本ポリシーは同じ名前どうしが組で働くため、両方のポリシーで同じものを選ぶこと
+  facts:
+  - F513
+  - F514
+  - F516
+  - F501
+  - F502
+  - F503
+  - F504
+  axis: null
+  base: none
+  holds:
+  - connected
+  - grouped
+- id: ch5-s5
+  relation: process
+  real: false
+  show: 左から右に3段。1段目「侵入ポリシーの表示」は、侵入ポリシーの Snort 3(検査エンジンの版)の画面を開く。2段目「ルールの一覧の表示」は、Summary タブの View Effective Policy を開き、含まれる侵入のルールを見る。3段目「絞り込み」は、Filter 欄で GID(ルールの発生元を示す番号)を指定する。2段目を強調の色にする
+  focus: Snort 3 の画面の View Effective Policy を開けば、含まれる侵入のルールを確認できること
+  facts:
+  - F510
+  - F732
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch5-s6
+  relation: structure
+  real: false
+  show: 左から右に3つの箱をつなぐ。左は「侵入のルール」で、Talos(Cisco の脅威調査の組織)のルールの大半が $HOME_NET と $EXTERNAL_NET を使うと書く。中央は「変数」で、HOME_NET と EXTERNAL_NET の2つを並べる。右は「検査する対象」で、IP アドレスやポートなどの、環境ごとの値と書く。左から中央の線に「名前で参照」、中央から右の線に「値を指す」と付ける
+  focus: 侵入のルールは変数の名前を使い、変数が検査するアドレスやポートを指すため、環境に合わせるのは変数の値であること
+  facts:
+  - F073
+  - F520
+  axis: null
+  base: none
+  holds:
+  - connected
+- id: ch5-s7
+  relation: contrast-before-after
+  real: false
+  show: 左に「既定」、右に「設定後」を置き、同じ2つの行で比べる。行「HOME_NET の値」は、左が「any(全てのアドレス)」、右が「ファイアウォールが守るネットワーク」。行「補足」は、左が「誤検知が増える場合がある」、右が「多くの利用者は IPv4-Private-All-RFC1918(プライベートアドレスをまとめたオブジェクト)を入れる。公開アドレスをネットワークで使わない場合に適する」。右を強調の色にする
+  focus: 既定の any を、ファイアウォールが守るネットワークに置き換えること
+  facts:
+  - F004
+  - F005
+  - F521
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - emphasized
+- id: ch5-s8
+  relation: contrast-options
+  real: false
+  show: 左に「変えない(原則)」、右に「変更を検討する(例外)」を置き、同じ2つの行で比べる。行「EXTERNAL_NET の値」は、左が「any(全てのアドレス)のまま」、右が「HOME_NET(ファイアウォールが守るネットワーク)を除いたもの」。行「選ぶ場合」は、左が「通常。HOME_NET のほかの変数の値は変えないことが推奨される」、右が「内部の機器で誤検知が多すぎる場合」。左の下に、any のままでは検知漏れは最も起こりにくいが、誤検知は増える見込みと添える。左を強調の色にする
+  focus: 原則は any のままとし、変更を検討するのは、内部の機器で誤検知が多すぎる場合だけであること
+  facts:
+  - F006
+  - F007
+  - F074
+  - F004
+  - F005
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - emphasized
+- id: ch5-s9
+  relation: process
+  real: false
+  show: 左から右に3段。1段目「変数セットの作成」は、Objects > Object Management > Variable Set で、独自の変数セット(変数の値をまとめたもの)を作る。システム提供の Default-Set は直接編集しないことが望ましいとする文書があると添える。2段目「侵入ポリシーの選択」は、アクセス制御のルールで侵入ポリシーを選ぶ。このとき変数セットは既定で Default-Set になると書く。3段目「変数セットの選び直し」は、同じアクセス制御のルールで独自の変数セットを選び、選ばれていることを確かめる。3段目を強調の色にする
+  focus: 侵入ポリシーを選ぶと変数セットは Default-Set になるため、作ったセットに選び直す必要があること
+  facts:
+  - F518
+  - F519
+  - F522
+  - F523
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch5-s10
+  relation: causality
+  real: false
+  show: 左から右に3つの箱を矢印でつなぐ。左は「機器を通る通信」。中央は「ネットワーク検出ポリシー(検出データを作る対象を指定する設定)」で、通信を受動的に監視すると書く。右は「数日動かすと見られる情報」で、ホストの OS、サーバ、アプリケーション、存在する可能性のある脆弱性の4つを並べる
+  focus: 機器を通る通信を監視した結果として、ホストの OS やアプリケーションなどの情報が集まること
+  facts:
+  - F524
+  - F529
+  axis: null
+  base: none
+  holds:
+  - causal
+  - ordered
+- id: ch5-s11
+  relation: process
+  real: false
+  show: 上に「既定のネットワーク検出のルール」の状態を、アプリケーションは検出する、ホストとユーザーは検出しない、と示す。その下に左から右へ3段。1段目「ルールの追加」は Policies > Network Discovery で Add Rule を押す。2段目「対象の指定」は、社内で実際に使うアドレス範囲だけを指定する(理想)。3段目「検出する種類の指定」は、ホストとともに Applications(アプリケーション)の検出も指定する
+  focus: 既定ではホストが検出されないため、社内のアドレス範囲を対象に、ホストを検出するルールを足す必要があること
+  facts:
+  - F011
+  - F525
+  - F526
+  - F527
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch5-s12
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 「検出から外す候補」として、NAT の機器(アドレスを変換する機器)と、ロードバランサ(通信を複数のサーバに振り分ける機器)を横に並べる。2つに共通の理由として「紛らわしいイベントを大量に生む場合がある」を下に書く。その下に補足として、FMC(管理側の Management Center)はホストの数の上限を超えると、既定では新しいホストの登録を止めると添える
+  focus: 2つの機器は、紛らわしいイベントを大量に生む場合があるという同じ理由で、検出から外す候補になること
+  facts:
+  - F528
+  - F530
+  axis: 検出から外す候補の機器の種類
+  base: none
+  holds: []
+- id: ch5-s13
+  relation: causality
+  real: false
+  show: 左から右に3つの箱を矢印でつなぐ。左は「ホストの情報」で、ネットワーク検出が集めたものと書く。中央は「推奨ルールの機能」で、どの侵入のルールが環境に当てはまるかを決めると書く。右は結果で、「ルールの追加」と「ネットワークにない脆弱性向けのルールの無効化」の2つに分ける。「ルールの追加」の下に、Snort 3(検査エンジンの版)では、追加されるルールの動作は Talos(Cisco の脅威調査の組織)のポリシーでの状態を引き継ぐと添える
+  focus: ホストの情報を基に、環境に当てはまる侵入のルールが追加され、ネットワークにない脆弱性向けのルールが無効になること
+  facts:
+  - F008
+  - F704
+  - F540
+  - F009
+  axis: null
+  base: none
+  holds:
+  - causal
+  - ordered
+- id: ch5-s14
+  relation: process
+  real: false
+  show: 左から右に4段。1段目「ホストの情報の収集」は、ネットワーク検出が代表的なホストの情報を集めるまで待つ。境界の機器だけの構成では、内部の通信が十分に見えず、正確な情報を得られないおそれがあると添える。2段目「推奨ルールの実行」は、環境に当てはまる侵入のルールを決めさせる。3段目「見直しと適用」は、変更の案を見直してから適用する。4段目「定期の更新」は、System > Tools > Scheduling のタスクで、1〜2週間ごとの更新を予定できる。1段目と2段目の境に「ここから実行」の印を置く
+  focus: 推奨ルールの実行は、代表的なホストの情報が集まった後であること
+  facts:
+  - F009
+  - F010
+  - F541
+  - F008
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch5-s15
+  relation: branching-flow
+  real: false
+  show: 問い「アラートが多すぎるか、性能の改善が要るか」から2つに分ける。「いいえ」の行き先は「Accept Recommendations to Disable Rules(推奨によるルールの無効化を受け入れる設定)を有効にしない」。「はい」の行き先は「この設定を有効にすることを検討する」。「はい」の行き先の近くに注意として、Tenable 連携の文書(2026年12月)は、基本の保護を外し得るため強く非推奨とすると書く。問いの根拠は侵入ポリシーの文書(7.3 版)と添える
+  focus: 無効化を受け入れるのは2つの場合だけで、その場合も、強く非推奨とする文書があること
+  facts:
+  - F536
+  - F537
+  axis: null
+  base: none
+  holds:
+  - connected
+  - opposed
+- id: ch5-s16
+  relation: contrast-options
+  real: false
+  show: 上に、切り替える場所は侵入ポリシーの編集画面の Mode と書く。その下で、左に Detection(検知モード)、右に Prevention(防御モード)を、同じ2つの行で比べる。行「Block の侵入のルールに一致したとき」は、左が「アラートだけを出す」、右が「アラートを出し、接続を落とす」。行「選ぶ場合」は、左が「パッシブの構成や、遮断させない場合」、右が「インライン(通信が機器を通る形)の構成」。下に補足として、passive の構成では通信の遮断ができず、inline tap ではパケットの複製を分析し、通信の流れを変えないと添える
+  focus: Mode の選択で、Block の侵入のルールに一致した通信を落とすかどうかが変わること
+  facts:
+  - F076
+  - F012
+  - F075
+  - F543
+  - F1039
+  - F1040
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch5-s17
+  relation: process
+  real: false
+  show: 左から右に3段。1段目「検知モードでの運用」は、侵入ポリシーの編集画面の Mode で Detection を選ぶ。Block の侵入のルールに一致してもアラートだけを出すと書く。2段目「誤検知の洗い出し」は、出たアラートから、誤検知の多い侵入のルールを見つける。3段目「防御モードの選択」は、Mode で Prevention を選ぶ。Block の侵入のルールに一致すると接続を落とすと書く。1段目と2段目の上に「通信を止めない期間」の帯を置く。下に、Mode は侵入ポリシーの設定で、個別の侵入のルールの動作を変える操作とは別と添える。個別の侵入のルールの動作は、Policies > Access Control > Intrusion で開いた画面の Rule Action で変える別の操作だと添える
+  focus: 接続を落とし始める前の、アラートだけの期間に、誤検知の多い侵入のルールを見つけられること
+  facts:
+  - F013
+  - F012
+  - F075
+  - F076
+  - F543
+  - F1114
+  - F1115
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch5-s18
+  relation: process
+  real: false
+  show: 左から右に3段。1段目「送り方の選択」は、ログの外部保存に syslog(記録を外部のサーバに送る標準の方式)を選ぶ。新規の導入には syslog が推奨されると書く。2段目「設定の場所」は、アクセス制御ポリシーの Logging タブを開く。「7.0 以降」と段の中に書く。3段目「送信の設定」は、Snort(検査エンジン)の侵入イベントなどの syslog 送信を設定する。2段目を強調の色にする
+  focus: 7.0 以降では、侵入イベントなどの syslog 送信を、アクセス制御ポリシーの Logging タブで設定すること
+  facts:
+  - F545
+  - F546
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch6-s1
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: '優先して調べるイベントを、4つの枠で並べる。枠は「重要な資産への影響」「繰り返す攻撃」「C2 通信の兆候」「悪性ファイル転送」とする。C2 の枠には「C2: 攻撃者が、乗っ取った端末に指令を送る通信」と短い説明を添える'
+  focus: 事業に欠かせない資産への影響や、繰り返す攻撃などを示すイベントが、先に調べる対象になること
+  facts:
+  - F601
+  axis: イベントが示す脅威の内容
+  base: none
+  holds: []
+- id: ch6-s2
+  relation: process
+  real: false
+  show: '左から右に3段で並べる。1段目「イベントの表示」は Analysis > Unified Events を開く。2段目「詳細の表示」は行の左端の記号から詳細を開く。3段目「一致した理由の確認」は Snort のルールや、検知のもとになった URL を見る。3段の右の外側に「ポリシーの変更は、この確認の後」と置く。1段目に「Unified Events: イベントを調べる画面」と短い説明を添える'
+  focus: ポリシーの変更より前に、Unified Events の詳細で、ルールに一致した理由を確かめること
+  facts:
+  - F078
+  - F607
+  - F611
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch6-s3
+  relation: statement
+  relation_reason: 比べる相手や順序がなく、1つの決まりを言い切るため
+  real: false
+  show: 中央に「件数が多いという理由だけで、侵入のルールを無効にしない」と大きく置く。その下に、小さく「先に、反応する理由を確かめる」と添える
+  focus: 件数の多さだけでは、侵入のルールを無効にする理由にならないこと
+  facts:
+  - F020
+  axis: null
+  base: none
+  holds: []
+- id: ch6-s4
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 侵入のルールを止める前に見直す設定を、4行の表で並べる。列は「見直す設定」と「確かめること」とする。行は、ポリシーの範囲、変数、アプリケーションの検出、しきい値とし、それぞれ「直しが要るか」を問う形で書く。変数には「侵入のルールが使う、アドレスなどの値」、しきい値には「イベントを出す回数の決まり」と短い説明を添える。変数の行には「変数の誤りは、件数の多い侵入イベントの原因の1つ」と添える
+  focus: 侵入のルールそのもののほかに、直しが要るかを確かめる設定が4つあること
+  facts:
+  - F020
+  - F019
+  axis: 見直す設定の種類
+  base: none
+  holds: []
+- id: ch6-s5
+  relation: structure
+  real: false
+  show: 左に「侵入のデータ」「ネットワーク検出のデータ」「脆弱性の情報」の3つの箱を縦に並べ、それぞれから右の「影響レベル」の箱へ線を引く。ネットワーク検出には「通信を監視して、ホストの情報を集める機能」と短い説明を添える
+  focus: 影響レベルが、侵入のデータだけでなく、3つの情報の関連を示すこと
+  facts:
+  - F014
+  axis: null
+  base: none
+  holds:
+  - connected
+- id: ch6-s6
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: '2行の表で並べる。列は「影響レベル」と「条件の1つ」とする。Vulnerable の行は「送信元か宛先のホストがネットワークマップにあり、脆弱性がホストに対応付いている」、Potentially Vulnerable(橙)の行は「送信元か宛先のホストがネットワークマップにあり、対象のポートでサーバが動いている」とする。表の下に「ネットワークマップ: 見つけたホストの情報の一覧」と「どちらも、条件はほかにもある」を添える。色は Vulnerable が赤。条件は、Vulnerable に侵害の可能性がある場合、Potentially Vulnerable にポートを使わない通信でホストがそのプロトコルを使う場合を加える'
+  focus: どちらもホストがネットワークマップにあり、条件の1つは、脆弱性の対応付けか、対象のポートで動くサーバかで分かれること
+  facts:
+  - F015
+  - F418
+  - F1101
+  - F1102
+  - F1020
+  axis: 影響レベルの段階
+  base: none
+  holds: []
+- id: ch6-s7
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: '3行の表で並べる。列は「影響レベル」「条件」「ホストの情報」とする。Currently Not Vulnerable の行は「ホストがネットワークマップにあり、TCP や UDP ではポートが開いていない。ICMP などではホストがそのプロトコルを使っていない」で、情報は「ある」。Unknown Target の行は「監視の対象のネットワークにある送信元か宛先のホストが、ネットワークマップにない」で、情報は「ない」。Unknown(灰)の行は「送信元も宛先も、ネットワーク検出の監視対象外」で、情報は「監視対象外」。表の下に「ネットワークマップ: 見つけたホストの情報の一覧」と添える。色は、Currently Not Vulnerable が黄、Unknown Target が青とする'
+  focus: Unknown Target と Unknown は、影響がないと確かめた結果ではなく、ホストの情報がないか、監視の対象外であること
+  facts:
+  - F077
+  - F016
+  - F419
+  - F1048
+  - F1049
+  axis: 影響レベルの段階
+  base: none
+  holds: []
+- id: ch6-s8
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目「ホストの情報の表示」は、ホストの IP アドレスを含むイベント画面から、ホストプロファイル(ホストごとの情報の画面)を開く。2段目「不備の確認」は、OS やサービスの情報が正しいかを見る。3段目「置き場所の見直し」は、受動的な検出で情報が不正確なときに、機器の置き場所を見直す。2段目の下に「NetFlow(通信の記録)のデータから加えたホストには OS の情報がなく、Vulnerable にできない」と注を置く
+  focus: 受動的な検出で得たホストの情報が不正確なときの対処は、機器の置き場所の見直しであること
+  facts:
+  - F021
+  - F022
+  - F415
+  - F610
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch6-s9
+  relation: causality
+  real: false
+  show: 原因から結果への矢印を、上下に2本並べる。上は「7日間見えないホスト」から「データベースから期限切れになる」へつなぎ、「期間は変更できる」と添える。下は「ホストの数が FMC の上限を超える」から「既定では、新しいホストの登録を止める」へつなぎ、上限の例として「FMC 1700 は 50,000、FMC 4700 は 600,000」と添える。FMC には「管理側の製品、Management Center」と短い説明を添える
+  focus: ホストの情報が欠ける原因に、7日間見えないことと、上限を超えることの2つがあること
+  facts:
+  - F532
+  - F530
+  - F531
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch6-s10
+  relation: structure
+  real: false
+  show: '「機器」「管理側」「パケットビュー」を左から右に線でつなぎ、上下2段で並べる。上段は Transfer Packets が有効な機器で、イベントの情報とパケットのデータを管理側へ送り、パケットビューにルールに関わるパケットの情報が出る。下段は無効にした機器で、パケットビューにパケットの情報が入らない。図の上に「Transfer Packets: 機器がパケットを管理側に送る設定」「パケットビュー: イベントを起こした侵入のルールに関わるパケットを見る画面」と短い説明を添える'
+  focus: パケットビューでパケットの中身を見られるかどうかが、機器の Transfer Packets の設定で分かれること
+  facts:
+  - F017
+  - F018
+  - F1021
+  axis: null
+  base: none
+  holds:
+  - connected
+  - opposed
+- id: ch6-s11
+  relation: contrast-options
+  real: false
+  show: '左に「完全なパケットデータ」、右に「Snort 3 で表示や保存をするパケット」を置き、同じ2行で比べる。「内容」の行は、左が「届いたままの内容」、右が「正規化した一部の項目を含む」。「完全なデータか」の行は、左が「完全」、右が「完全ではない」。右に「正規化: 通信を検査の前に整えること」と短い説明を添える'
+  focus: Snort 3 で見えるパケットは正規化した項目を含み、届いたままの完全なデータではないこと
+  facts:
+  - F605
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch6-s12
+  relation: structure
+  real: false
+  show: 左に「侵入ポリシーの画面」の箱を置き、その中の「侵入のルール」1件から、確認できる5つの情報へ線を引く。情報は、GID、SID、CVE 番号、既定の動作、割り当てられたグループとする。GID と SID には「侵入のルールを見分ける番号の組」、CVE 番号には「公開された脆弱性に付く番号」と短い説明を添える
+  focus: 侵入ポリシーの画面だけで、侵入のルールの番号、CVE 番号、既定の動作がそろって分かること
+  facts:
+  - F608
+  axis: null
+  base: none
+  holds:
+  - contained
+- id: ch6-s13
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目「画面の表示」は Analysis > Unified Events を開く。2段目「接続イベントの検索」は、その通信の接続イベント(接続の記録)を探す。3段目「動作の確認」は、許可か遮断かの動作が想定どおりかを見る。2段目の下に「侵入イベントに関わる接続は自動で記録される。ただし、既定の動作で処理した接続は除かれる」と注を置く
+  focus: 接続イベントの動作を見れば、その通信を通したか遮断したかが分かること
+  facts:
+  - F611
+  - F425
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch6-s14
+  relation: structure
+  real: false
+  show: 左に「侵入イベント」、右に「ホストプロファイル(ホストごとの情報の画面)」を置いて線でつなぐ。線には「監視対象ネットワークのホストの IP アドレスを含むイベント画面から開く」と書く。右の箱の中に、OS、アプリ、サービス、ユーザー、脆弱性の5つを並べる。2つの箱の下に「反応した攻撃は、このホストに当てはまるか」という問いを置く
+  focus: 侵入イベントを、ホストの OS、サービス、脆弱性の情報と照らすと、攻撃が当てはまるかを判断できること
+  facts:
+  - F610
+  - F415
+  axis: null
+  base: none
+  holds:
+  - connected
+  - contained
+- id: ch6-s15
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 件数の多い侵入イベントの原因を、6つの枠で並べる。枠は、攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤りとする。変数には「侵入のルールが使う、アドレスなどの値」と短い説明を添える
+  focus: 原因の候補が攻撃だけでなく、想定どおりの動作や変数の誤りにも及ぶこと
+  facts:
+  - F019
+  axis: イベントが多く出る原因
+  base: none
+  holds: []
+- id: ch6-s16
+  relation: causality
+  real: false
+  show: '左から右に「脆弱性スキャナの通信」「侵入ポリシーでの検査」「誤検知が多く出る場合がある」を矢印でつなぐ。脆弱性スキャナの箱の下に「Fastpath を設定できる通信の例に挙がる」と注を置き、「Fastpath: プレフィルタで、以後の検査を省いて通す動作」と短い説明を添える'
+  focus: 社内の脆弱性スキャナの通信も、侵入ポリシーの誤検知を多く生む原因になる場合があること
+  facts:
+  - F025
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch6-s17
+  relation: structure
+  real: false
+  show: 「Snort(侵入を検知するエンジン)」の箱の中に「組み込みのルール(builtin)」を置き、「GID は 100 より大きい」と書く。そこから「異常な通信の振る舞い」へ線を引き、「組み込みの inspector のルールが生成し、WEIRD が記録する」と添える。GID には「侵入のルールの番号の1つ」、inspector には「通信を調べる Snort の部品」、WEIRD には「異常な通信の振る舞いの記録」と短い説明を添える
+  focus: GID が 100 より大きければ、Snort の組み込みのルールによる検知だと見分けられること
+  facts:
+  - F315
+  - F612
+  axis: null
+  base: none
+  holds:
+  - contained
+  - connected
+- id: ch6-s18
+  relation: structure
+  real: false
+  show: 上に、イベントのメッセージを「(snort_ml)」と「GID 411」の2つの部分に分けて示し、どちらからも「SnortML のルール」の箱へ線を引く。SnortML には「機械学習で攻撃を見つける機能」と短い説明を添える。下に、既定で有効になる範囲を2行で添える。「基本ポリシーが Maximum Detection 以外なら、既定で無効とする解説がある(2026年8月)」と「10.1版では、Security Over Connectivity の侵入ポリシーでも既定で有効」とする。基本ポリシーには「侵入ポリシーの土台にする設定」と短い説明を添える
+  focus: GID 411 と、メッセージの先頭の (snort_ml) が、SnortML のルールによる検知の目印であること
+  facts:
+  - F618
+  - F619
+  - F620
+  axis: null
+  base: none
+  holds:
+  - connected
+- id: ch6-s19
+  relation: causality
+  real: false
+  show: 左から右に「Elephant flow(大きなフロー)」「CPU を大きく消費」「遅延の増加やパケットの落ちを招く場合がある」を矢印でつなぐ。CPU の箱の下に「機器の状態は Troubleshooting > Health > Monitor で監視できる」と確認の場所を添える
+  focus: 遅延やパケットの落ちが、誤検知ではなく、大きなフローによる CPU の消費から起きる場合もあること
+  facts:
+  - F615
+  - F616
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch7-s1
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 6行の表。列は「減らすもの」「方法」「働き」。調べる通信を減らす行に、Fastpath(プレフィルタの動作。以後の全ての検査と処理を通さない)と Trust(アクセス制御のルールの動作。侵入の検査とネットワーク検出を免除する)。反応する侵入のルールを変える行に、侵入ポリシーの分割(アクセス制御のルールを分け、通信ごとに違う侵入ポリシーを使う)と侵入のルールの Disable(そのルールで照合せず、イベントも生成しない)。記録するイベントを減らす行に、しきい値(侵入イベントの件数を減らす)と抑制(イベントは出なくなるが、通信の処理は続く)
+  focus: 6つの方法は、調べる通信、反応する侵入のルール、記録するイベントのどれを減らすかで、3組に分かれること
+  facts:
+  - F023
+  - F029
+  - F079
+  - F034
+  - F024
+  - F721
+  axis: 減らすもの(調べる通信、反応する侵入のルール、記録するイベント)
+  base: none
+  holds: []
+- id: ch7-s2
+  relation: causality
+  real: false
+  show: 左から右へ3つの箱を矢印でつなぐ。左は「方法が複数ある」、中央は「いちばん狭い変更を選ぶ」で、例として、侵入のルールを適切なアプリケーションに限る、適切なネットワークに限る、の2つを添える。右は目指す結果の「検知の範囲を弱めずに、誤検知を減らす」。中央の箱だけを強調の色にする
+  focus: 検知の範囲を弱めずに誤検知を減らすために、アプリケーションかネットワークに限る狭い変更を選ぶこと
+  facts:
+  - F039
+  - F041
+  axis: null
+  base: none
+  holds:
+  - causal
+  - emphasized
+- id: ch7-s3
+  relation: contrast-options
+  real: false
+  show: 左右の対比の表。左は「2014年の技術文書」、右は「新しい文書(Threat Protection Best Practices、10.1 版)」。行は3つで、対象(左は信頼する通信、右は調整の変更の全般)、勧める方法(左は侵入ポリシーを付けない Trust か Allow、右はいちばん狭い変更)、具体の形(左は通信を検査なしで通す、右は侵入のルールを適切なアプリケーションかネットワークに限る)。表の下に、Trust はアクセス制御のルールの動作で、侵入の検査とネットワーク検出を免除する、と注を付ける。右の列を強調の色にする
+  focus: 2014年の文書は信頼する通信を検査なしで通す方法を挙げ、新しい文書はいちばん狭い変更を勧めること
+  facts:
+  - F039
+  - F040
+  - F024
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+  - emphasized
+- id: ch7-s4
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「侵入防御の開始」で、資産の台帳の完成を待たない。2段目は「実際の情報の確認」で、ホストの情報と実際のイベントを見る。3段目は「ポリシーの調整」で、通信の傾向、アプリの要件、リスクの許容度、性能に応じて変える。1段目の下に「台帳の完成は開始の条件ではない」と添える
+  focus: 台帳の完成を待たずに侵入防御を始め、調整はホストの情報と実際のイベントを見た後に行うこと
+  facts:
+  - F758
+  - F757
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch7-s5
+  relation: structure
+  real: false
+  show: 中央に「監査ログ(変更の記録)」の枠を置き、中に、Snort 3 の侵入ポリシーの変更で分かる3項目(変更者、ポリシー、ルール)を並べる。枠の外に「変更に監査コメントは付けられない」と書く。右に別の枠で「ルールのコメント」を置き、ポリシーに保存され、他のポリシーには表示されないと書く。図の近くに「Snort 3 の場合」と示す
+  focus: 監査ログから変更者、ポリシー、ルールは分かるが、変更に監査コメントは付けられないこと
+  facts:
+  - F760
+  - F761
+  - F738
+  axis: null
+  base: none
+  holds:
+  - contained
+  - main-and-sub
+- id: ch7-s6
+  relation: branching-flow
+  real: false
+  show: 問いを2つ、左から右へ置く。1つ目は「信頼できる通信か」、2つ目は「セキュリティ機能の効果がない通信か」。両方が「はい」なら「Fastpath を使う(以後の全ての検査と処理を通さない)」へ、どちらかが「いいえ」なら「Fastpath を使わない」へ進む。Fastpath の行き先の横に、スキャナの通信は侵入ポリシーの誤検知を多く生む場合があり、設定できる通信の例に挙がる、と添える。Fastpath はプレフィルタの動作であると短く示す
+  focus: 信頼でき、かつセキュリティ機能の効果がない通信だけが、Fastpath の行き先に届くこと
+  facts:
+  - F026
+  - F023
+  - F025
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - opposed
+- id: ch7-s7
+  relation: causality
+  real: false
+  show: 左から右へ3つの箱を矢印でつなぐ。左は「Fastpath を先に評価する」、中央は「一致した通信は Security Intelligence を通らない」、右は「Block のリストに載せても遮断できない」。Security Intelligence には「Block のリストで通信を遮断する機能」と説明を添える。下に、同じく通らないものとして、復号、深い検査、検出、帯域制限を小さく並べる
+  focus: Fastpath が Security Intelligence より先に評価されるため、Block のリストでは後から遮断できないこと
+  facts:
+  - F827
+  - F1016
+  axis: null
+  base: none
+  holds:
+  - causal
+  - ordered
+- id: ch7-s8
+  relation: contrast-options
+  real: false
+  show: 左右の対比の表。左は Trust(アクセス制御のルールの動作)、右は Fastpath(プレフィルタの動作)。行は4つで、追加の検査(左はなし、右もなし)、認証の要求(左は受ける、右は受けない)、帯域の制限(左は受ける、右は受けない)、復号(左は復号のルールに一致すれば、必要に応じて復号され、検査される。右は通らない)
+  focus: 追加の検査なしで通す点は同じだが、認証の要求、帯域の制限、復号のルールの扱いは Trust にだけ残ること
+  facts:
+  - F212
+  - F1016
+  - F1037
+  - F023
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+  - shared
+- id: ch7-s9
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「対象の通信の特定」で、違う侵入ポリシーが要る通信を決める。2段目は「アクセス制御のルールの分割」で、その通信のルールを別に作る。3段目は「侵入ポリシーの指定」で、分けたルールごとに侵入ポリシーを一つ割り当てる。3段目に、割り当てられるのは動作が Allow(許可)か Interactive Block のルール、と条件を添える。3段目に、画面の場所として、アクセス制御のルールの編集の Inspection を書く
+  focus: 侵入ポリシーはアクセス制御のルールごとに一つなので、通信ごとに変えるにはルールを分けること
+  facts:
+  - F721
+  - F027
+  - F1116
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch7-s10
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「自作のプレフィルタポリシーの用意」で、場所は Policies > Access Control > Prefilter。既定のポリシーにはルールを作れない、と添える。2段目は「ルールの追加」で、Add Prefilter Rule を押す。3段目は「対象の通信の絞り込み」で、動作を Fastpath(以後の全ての検査と処理を通さない)とし、信頼でき、セキュリティ機能の効果がない通信に限る。3段目の下に、設定できる例として SQL、スキャナ、音声と映像、バックアップの通信を並べる
+  focus: 既定ではなく自作のプレフィルタポリシーに、対象を絞ったルールを加えること
+  facts:
+  - F1014
+  - F1015
+  - F1017
+  - F023
+  - F026
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch7-s11
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 3行の表。列は「項目」「内容」。1行目は侵入ポリシーで、簡素にするなら、環境の全体でファイルポリシーとともに1つにしてもよい。中身はルールグループ、検査のモード、変数セットで調整できる。2行目は変数セット(侵入ポリシーと組にして使う設定)で、Allow のルールごとに指定できるが、多くの顧客は機器の全ルールで1つを使う。3行目は数え方で、侵入ポリシーと変数セットの異なる組は、それぞれ1つのポリシーとして数える
+  focus: 簡素にするなら侵入ポリシーを1つにしてもよく、変数セットとの組が増えるとポリシーの数も増えること
+  facts:
+  - F722
+  - F701
+  - F1047
+  - F723
+  axis: ポリシーの数に関わる項目
+  base: none
+  holds: []
+- id: ch7-s12
+  relation: structure
+  real: false
+  show: 4つの層を下から上へ積む。下から、Base Policy(土台の基本ポリシー)、Group Overrides(ルールグループ単位の変更)、Recommendations(推奨ルール)、Rule Overrides(個別のルールの上書き)。横に、上の層ほど優先することを示す上向きの矢印を置く。最上段を強調の色にし、推奨ルールを適用した後も、明示の設定が全ての層に優先する、と添える
+  focus: 侵入のルールの状態は最大4層で決まり、最上段の Rule Overrides がほかの全ての層に優先すること
+  facts:
+  - F728
+  - F729
+  - F730
+  - F744
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch7-s13
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「対象のポリシーの表示」で、Policies > Intrusion から、対象のポリシーの Snort 3 Version を開く。2段目は「ルールの一覧の表示」で、Summary タブの View Effective Policy を開く。3段目は「侵入のルールの絞り込み」で、Filter 欄に GID(ルールに付く番号の1つ)を指定する。3段目の下に、もう1つの探し方として、Snort 3 の検索欄にルールのキーワードを指定する、と並べる
+  focus: 対象の侵入のルールは、View Effective Policy で GID を指定するか、検索欄のキーワードで探せること
+  facts:
+  - F731
+  - F732
+  - F737
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch7-s14
+  relation: process
+  real: false
+  show: 左から右へ4段。1段目は「ポリシーの表示」で、Policies > Intrusion から Snort 3 Version を開く。2段目は「対象のルールの表示」で、Summary タブの View Effective Policy を開いて絞り込む。3段目は「動作の変更」で、Rule Action のドロップダウンから選ぶ(例は Disabled から Block)。4段目は「結果の確認」で、Summary で Overridden(上書きした)のルール数が増えたことを見る。3段目の下に、Alert はイベントだけを生成し、パケットも接続も落とさない、Disable は照合せず、イベントも生成しない、と2つの動作の意味を添える。3段目を強調の色にする
+  focus: 侵入のルールの動作は3段目の Rule Action の一覧で変わり、変えた結果は Overridden の数で確かめられること
+  facts:
+  - F733
+  - F734
+  - F028
+  - F029
+  - F731
+  - F732
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch7-s15
+  relation: causality
+  real: false
+  show: 左から右へ3つの箱を矢印でつなぐ。左は「誤検知が多く、環境に当てはまらない侵入のルール」、中央は「状態を個別に上書きする(対処できる場合がある)」、右は「上書きした状態が、ポリシーに残り続ける」。右の箱を強調の色にする
+  focus: 誤検知への対処で個別に上書きすると、その状態がポリシーに残り続けること
+  facts:
+  - F033
+  - F702
+  axis: null
+  base: none
+  holds:
+  - causal
+  - emphasized
+- id: ch7-s16
+  relation: causality
+  real: false
+  show: 上下2行の矢印の図。上の行は「使わない製品のルールグループ」から「セキュリティレベルを下げる」、「有効な侵入のルールの数が減る」へつなぐ。下の行は「標準で使う製品のルールグループ」から「レベルを上げることも考えられる」へつなぎ、小さく置く。ルールグループには「侵入のルールをまとめた単位」と説明を添える。図の下に、Snort 3 ではレベルを変えても Talos(付属のルールの作り手)のルールの更新を引き続き生かせる、と書く
+  focus: 使わない製品のルールグループのレベルを下げると、有効な侵入のルールの数が減ること
+  facts:
+  - F703
+  - F742
+  - F032
+  - F744
+  axis: null
+  base: none
+  holds:
+  - causal
+  - main-and-sub
+- id: ch7-s17
+  relation: contrast-options
+  real: false
+  show: 左右の対比の表。左は「レベルを下げる」、右は「ポリシーから外す」。行は3つで、対象(左右とも、不要な製品のルールグループ)、操作(左はグループ単位でセキュリティレベルを変える、右はグループをポリシーから外す)、グループの扱い(左はポリシーに残る、右はポリシーから外れる)。ルールグループには「侵入のルールをまとめた単位」と説明を添える
+  focus: 不要な製品のルールグループには、レベルを下げて残す方法と、ポリシーから外す方法の2つがあること
+  facts:
+  - F743
+  - F744
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+  - shared
+- id: ch7-s18
+  relation: contrast-options
+  real: false
+  show: 左右の対比の表。左は「しきい値」、右は「抑制」。行は3つで、働き(左は侵入イベントの件数を減らす、右は侵入イベントを出さないようにする)、効く条件(左は指定の時間と件数、右は特定の IP アドレスや範囲が、特定の侵入のルールに一致したとき)、残るもの(左は絞られた件数のイベント、右は Snort による通信の処理。性能の問題が起きる場合がある)。Snort には「検査を行うエンジン」と説明を添える
+  focus: しきい値ではイベントが件数を絞って残り、抑制では指定した IP アドレスのイベントが出なくなること
+  facts:
+  - F079
+  - F034
+  - F1010
+  - F1001
+  - F1005
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch7-s19
+  relation: structure
+  real: false
+  show: 上に「1つの侵入のルール」の箱を置き、中に「しきい値」と「抑制」の設定を入れる。箱から下へ線を伸ばし、「全ての侵入ポリシー」の枠につなぐ。枠の中に、名前を付けない侵入ポリシーの箱を3つ並べ、同じ設定が効くことを示す。図の近くに「Snort 3、7.2 版の時点」と書く
+  focus: しきい値と抑制はポリシーではなく侵入のルールに付く設定なので、全てのポリシーに同じように効くこと
+  facts:
+  - F036
+  - F037
+  axis: null
+  base: none
+  holds:
+  - connected
+  - contained
+- id: ch7-s20
+  relation: causality
+  real: false
+  show: 左の箱「抑制を設定する」から、右の3つの箱へ矢印を分ける。上は「イベントは出なくなる」。中央は「Snort(検査を行うエンジン)は通信の処理を続ける」で、性能の問題が起きる場合がある、と添える。下は「通信を落とす侵入のルールは働き続ける」で、イベントが出ないまま通信が落ちる場合がある、と添え、「2014年の技術文書による」と明記する。中央と下を「残る影響」の枠で囲む
+  focus: 抑制で消えるのはイベントだけで、通信の処理は残り、2014年の文書では通信を落とす動作も残ること
+  facts:
+  - F034
+  - F035
+  axis: null
+  base: none
+  holds:
+  - causal
+  - grouped
+- id: ch7-s21
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 3行の表。列は「見る点」「内容」。1行目は通常のときで、通常の通信でも、限られた件数のイベントを定期的に起こす。2行目は急増したときで、一定の数を超えると、問題の兆候になりうる。3行目は初めからある制限で、全体のしきい値は、アラートをルールと宛先の IP アドレスごとに60秒に1件までに限る固定の値(Snort 3、7.2 版の時点)。1行目と2行目を「しきい値に向く侵入のルールの特徴」としてまとめる
+  focus: しきい値に向くのは、少ない件数は通常どおりで、一定の数を超えたときだけ問題の兆候になりうる侵入のルールであること
+  facts:
+  - F038
+  - F071
+  axis: しきい値を使う前に見る点
+  base: none
+  holds: []
+- id: ch7-s22
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 3行の表。列は「種類」「記録して表示するイベント」。Limit は、指定の時間内に、指定の件数までのイベント。Threshold は、指定の時間内に指定の件数に達すると1件。Both は、指定の件数に達した後、指定の時間ごとに1回だけ。表の下に設定の欄の意味を添え、Count は IP アドレスごと、時間ごとの必要件数、Seconds は件数が0に戻るまでの秒数、数える単位は送信元か宛先の IP アドレスとする
+  focus: 3種類は、指定の件数まで記録するか、件数に達してから記録するかが違い、どれも記録する件数を絞ること
+  facts:
+  - F1001
+  - F1002
+  - F1003
+  - F1004
+  - F1005
+  axis: イベントを記録する条件
+  base: none
+  holds: []
+- id: ch7-s23
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「侵入のルールの一覧の表示」で、Objects > Intrusion Rules の Snort 3 All Rules タブを開く。2段目は「対象のルールへの設定」で、しきい値は1つのルールに1つ(追加すると上書き)、抑制は送信元か宛先のネットワークを指定する。3段目は「不要になった設定の解除」で、しきい値は Alert Configuration 列のリンクから編集を開き、Threshold タブで Reset を押す。抑制は Suppressions タブで対象の Clear を押して保存し、その後に設定を適用する。抑制も Alert Configuration 列から開き、Suppressions タブで Source Networks か Destination Networks を足すと書く
+  focus: しきい値と抑制は侵入ポリシーの画面ではなく、Objects > Intrusion Rules から、ルールごとに設定すること
+  facts:
+  - F1006
+  - F1007
+  - F1009
+  - F1011
+  - F1012
+  - F1117
+  - F1118
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch7-s24
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「ファイルの用意」で、自作の侵入のルールを .txt か .rules にする。2段目は「取り込み」で、Objects > Intrusion Rules の Snort 3 All Rules で取り込む。この時点では既定で全て無効、と添える。3段目は「有効化」で、ルールの状態を変える。3段目を強調の色にする。図の下に補足を3つ置き、GID(ルールに付く番号の1つ)は自動で付き、Global ドメインの標準テキストルールでは2000になる、自作のルールグループはポリシーに加えられる、Talos が作ったルールは変更を保存できないが、変更した複製は自作のルールとして保存できる、とする。3段目に、Snort 3 All Rules で Local Rules を開き、ルールを選んで有効にすることと、侵入ポリシーに追加して有効にしないと通信に適用されないことを書く
+  focus: 取り込んだ直後の自作のルールは全て無効で、状態を変えて初めて働くこと
+  facts:
+  - F1043
+  - F1044
+  - F1042
+  - F1041
+  - F748
+  - F1119
+  - F1120
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch7-s25
+  relation: structure
+  real: false
+  show: 左に侵入のルールの2つの種類を置き、自作のルールは「Pass を使える」、付属のルールは「Pass を使えない」とする。自作のルールから右へ線を伸ばし、「Pass に一致したパケット」の箱につなぐ。箱の中に、イベントを生成しない、以後の Snort(検査を行うエンジン)のルールで評価しない、パケットを通す、の3つを並べる
+  focus: Pass は自作のルールだけで使え、一致したパケットは以後のルールで調べられずに通ること
+  facts:
+  - F030
+  - F031
+  axis: null
+  base: none
+  holds:
+  - connected
+  - opposed
+- id: ch7-s26
+  relation: contrast-before-after
+  real: false
+  show: 左右の対比の表。左は「Snort 2 での設定」、右は「Snort 3 へ移った後」。行は2つで、しきい値と抑制(左は設定がある、右は引き継がれない)、自作のルール(左は Snort 2 のルール言語で書いてある、右は変換ツールで構文を直すが、検知が同じになるとは限らない)。自作のルールの行の下に、2つの版のルール言語には互換性がない、検査バッファ(ルールが調べるデータの場所)の指定がない変換ルールは検知しないことがある、と添える
+  focus: しきい値と抑制は引き継がれず、自作のルールは変換しても検知が同じになるとは限らないこと
+  facts:
+  - F745
+  - F747
+  - F750
+  - F752
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch7-s27
+  relation: causality
+  real: false
+  show: 左から右へ3つの箱を矢印でつなぐ。左は「Snort 3 のポリシーを編集する」、中央は「変更がすぐに保存される」で、Save や Commit の操作はない、と添える。右は「直前の変更を簡単には取り消せない」。図の下に別の注意として、ロックがないため、同じルールの同時編集は避ける、と書く
+  focus: Save や Commit がなく変更がすぐに保存されるため、直前の変更を簡単には取り消せないこと
+  facts:
+  - F042
+  - F736
+  - F740
+  axis: null
+  base: none
+  holds:
+  - causal
+  - ordered
+- id: ch8-s1
+  relation: causality
+  real: false
+  show: '左から右への3つの箱と矢印。左は「暗号化されていないハンドシェイク」で、中に TLS の Client Hello(サーバに最初に送るデータ)と宛先の情報を置く。中央は、それらから作る「指紋」。右は「推定の結果」で、ホスト上のクライアントのプロセス、アプリケーション、疑わしい接続を挙げる。図の上に「EVE(Encrypted Visibility Engine): 暗号化された通信を、復号せずに分析する機能」と添える'
+  focus: 復号しなくても、最初に送られる Client Hello などの指紋が、通信元のプロセスを推定する手がかりになること
+  facts:
+  - F080
+  - F801
+  - F802
+  - F805
+  - F1134
+  axis: null
+  base: none
+  holds:
+  - causal
+  - ordered
+- id: ch8-s2
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「ライセンスの確認」は、IPS ライセンスがあることを確かめる(ない場合は、設定の適用ができない)。2段目「設定画面の表示」は、アクセス制御ポリシーの More > Advanced Settings を開く。3段目「EVE の有効化」は、Encrypted Visibility Engine を編集して有効にする。2段目を強調の色にする
+  focus: EVE を有効にする場所が、アクセス制御ポリシーの More > Advanced Settings であること
+  facts:
+  - F805
+  - F804
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s3
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「監視モードでの開始」。2段目「結果の見直し」は、プロセス名、脅威の信頼度(悪意の可能性を 0% から 100% で示す値)、誤検知の3つを確認項目として並べる。3段目「保護モードへの移行」。2段目を強調の色にする。画面の場所(アクセス制御ポリシーの More > Advanced Settings)と、遮断は Block based on EVE threat confidence level を有効にしたときだけ働くことを添える
+  focus: 保護モードに移す前に、プロセス名、脅威の信頼度、誤検知の3つを見直す段があること
+  facts:
+  - F050
+  - F803
+  - F1121
+  - F1122
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s4
+  relation: causality
+  real: false
+  show: 上段は、条件から結果への矢印。左に「遮断を有効にしている」「プロセスの名前が malware_ で始まる」「脅威の信頼度がしきい値以上」の3つの条件を縦に並べ、右の「EVE が遮断」につなぐ。下段は、脅威の信頼度の 0%(無害の可能性が高い)から 100%(悪意の可能性が高い)までの横の目盛り。99% に「既定のしきい値(Very High のときも 99% 以上を遮断)」、50% に「性能を保つため、これ未満にしないことを推奨」と印を付ける
+  focus: 遮断を有効にしたときだけ、既定では信頼度が 99% 以上のマルウェアのプロセスが遮断されること
+  facts:
+  - F803
+  - F806
+  - F808
+  - F051
+  axis: null
+  base: none
+  holds:
+  - causal
+  - proportional
+- id: ch8-s5
+  relation: process
+  real: false
+  show: 左から右への4段。1段目「誤った遮断の特定」は、Unified Events の Reason 列で Encrypted Visibility Block の選択肢を開く。2段目「例外の追加」は、Add EVE exception rule を選ぶ。3段目「範囲と理由の記入」は、プロセス名、送信元と宛先の IP アドレスや FQDN、動的オブジェクトで範囲を狭く絞り、理由を書く。プロセス名は EVE が識別した名前だけが使え、大文字小文字と空白が区別されると添える。4段目「結果の確認」は、Reason 列の EVE Exempted(例外に一致し、遮断を免れた)を見る。3段目を強調の色にする
+  focus: 例外は、プロセス名や IP アドレスで狭く絞り、理由を書いて加えること
+  facts:
+  - F052
+  - F811
+  - F812
+  - F813
+  - F081
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s6
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「詳細設定の表示」は、アクセス制御ポリシーの Advanced Settings を開く。2段目「Threat Detection の選択」は、ポートスキャンの検出の設定を開く。3段目「監視する接続の選択」は、Permitted(既定)、Denied、All から選ぶ。段の下に、侵入ポリシーの側の注記として「GID 122 の侵入のルールの動作を変えても、ポートスキャンの検出と通知には影響しない」と置く。2段目を強調の色にする
+  focus: 設定する場所はアクセス制御ポリシーの Threat Detection で、侵入のルールを変えても検出に影響しないこと
+  facts:
+  - F815
+  - F816
+  - F823
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s7
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「検出モードでの開始」は、感度を既定の Medium にする。2段目「件数と誤検知の確認」は、イベントの件数が正確になり、誤検知に対処し終えたことを確かめる。3段目「防御モードへの移行」は、2段目の条件を満たした後にだけ行う。1段目を強調の色にし、2段目と3段目の間に「満たすまで移さない」と添える。画面での名前 Portscan mode の Detection(通知だけ)と Prevention(スキャンしたホストを遮断)、設定の場所を添える
+  focus: 検出モードと感度 Medium で始め、件数の正確さと誤検知への対処を確かめるまでは、防御モードに移さないこと
+  facts:
+  - F055
+  - F060
+  - F1123
+  - F1124
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s8
+  relation: contrast-options
+  real: false
+  show: 左に感度 High、右に感度 Low を置き、同じ3つの行で比べる表。「判定の条件」は、High が長い時間の枠と少ない件数、Low が、失敗した接続の割合と、ポートやプロトコルの数の両方がしきい値を超えた場合だけ。「誤検知」は、High が最も多くなる可能性があり、Low は抑えられる。「注意点」は、High がイベントも最も多くなる可能性があること、Low が遅いスキャンなど一部のポートスキャンを見逃す場合があること。表の下に「既定の Medium では、NAT の機器やプロキシなど、とても活発なホストが誤検知を生む場合がある」と添える
+  focus: 感度 Low は誤検知を抑える代わりに、遅いスキャンなど、一部のポートスキャンを見逃す場合があること
+  facts:
+  - F056
+  - F057
+  - F817
+  - F818
+  - F055
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch8-s9
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 2つの設定を行に並べ、「働き」「加える相手」「使い方」の列で示す表。Ignore Scanner は、送信元を検出から外す設定で、加える相手は認められたスキャナ、DNS サーバ、Web プロキシなど。使い方は、確認済みの信頼できる送信元だけを、スキャンに似た通信が想定される場合に加える。Ignore Target は、選んだホストかネットワークでポートスキャンの検出を抑える設定で、使い方は控えめにする
+  focus: Ignore Scanner に加える相手が、スキャンに似た通信が想定される、確認済みの信頼できる送信元に限られること
+  facts:
+  - F058
+  - F059
+  axis: 検出から外す設定の種類
+  base: none
+  holds: []
+- id: ch8-s10
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「有効化の前の決定」は、遮断の期間(既定の3600秒を推奨、600～2592000秒)と、手動で遮断を解く手順を決める。2段目「ホストの遮断」は、Prevention mode(防御モード。検出した相手を遮断する)が、決めた期間だけ遮断する。3段目「遮断の解除」は、期間の終了後に自動で解除される。3段目の下に「CLI で手動で解いても一時的で、設定が変わらなければ、同じ IP アドレスが再び遮断されうる」と添える。手動の解除は、機器の CLI の clear threat-detection portscan attacker で行うと添える
+  focus: 遮断は期間の後に自動で解けるが、設定を変えずに解いただけでは、同じ IP アドレスが再び遮断されうること
+  facts:
+  - F082
+  - F824
+  - F826
+  - F1125
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch8-s11
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「フィードの更新」は、Management Center が既定で2時間ごとに行う。2段目「機器による確認」は、機器が30分ごと(200 シリーズは24時間ごと)に更新を確認する。3段目「接続の遮断か監視」は、Security Intelligence(悪意があると分かっている IP アドレス、URL、ドメインの接続を、深い検査の前に遮断するか監視する機能)が行う。段の下に語の説明を3つ置く。フィードは定期的に更新される一覧、独自のリストは自分で差し替える一覧、Do Not Block は Block のリストによる遮断を免除する例外の一覧。リストは手で管理する固定の集まり、フィードは一定の間隔で自動に更新される集まり、と説明する
+  focus: フィードは、2時間ごとの更新と30分ごとの確認により、手で差し替えなくても機器に届くこと
+  facts:
+  - F832
+  - F083
+  - F828
+  - F063
+  - F1135
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch8-s12
+  relation: process
+  real: false
+  show: 新しいか信頼度の低い独自のフィードを扱う、左から右への4段。1段目「ログの有効化」は、Block のリストの対象になる接続のログを先に有効にする。2段目「監視だけの設定」は、対象を右クリックで Monitor-only(遮断せずに監視だけをする設定)にする。3段目「一致の見直し」は、フィードに一致した接続を見直す。4段目「遮断への切り替え」。2段目に「システム提供の Global リストは変えられない」と添え、3段目を強調の色にする
+  focus: 遮断に切り替える前に、監視だけの設定で一致を見直す段があること
+  facts:
+  - F061
+  - F829
+  - F830
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s13
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「例外の確認」は、Block のリストで遮断された相手が、本当に例外かを確かめる。2段目「Do Not Block への登録」は、確認済みの例外だけを加え、Block のリストによる遮断を免除する。3段目「続く検査」は、アクセス制御で評価され、ほかのセキュリティ機能に遮断される場合がある。3段目に「自動で信頼も Fastpath(以後の検査を省く扱い)もしない」と添え、2段目を強調の色にする
+  focus: Do Not Block は確認済みの例外だけに使い、免除されるのは Block のリストによる遮断に限られること
+  facts:
+  - F062
+  - F063
+  - F084
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s14
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「対象の右クリック」は、イベントに出た IP アドレスか URL を右クリックする。2段目「リストの選択」は、Do-Not-Block(Block のリストによる遮断を免除する一覧)に加える。3段目「登録の完了」は、リストにすぐ追加される。2段目に「同じ操作で Block のリストにも加えられる」と添える。段の下に、別の方法の注記として「独自の Block と Do Not Block のリストは、差し替えても設定の適用が要らない」と置く
+  focus: イベントの画面で右クリックするだけで、その相手を Do Not Block のリストにすぐ加えられること
+  facts:
+  - F831
+  - F828
+  - F063
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch8-s15
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 2つの評価を行に並べ、「評価の意味や注意」「遮断の扱い」の列で示す表。Untrusted(レベル 1)は、極めて悪い、悪意のある、または望ましくない動作を示す評価で、遮断が勧められている。Questionable は、遮断すると誤検知を増やす場合があるため、厳しい方針の組織だけで遮断する。表の上に「URL の評価は、Unknown(レベル 0)と、Untrusted(1)から Trusted(5)までで示される」と添える。Untrusted の行を強調の色にする
+  focus: 遮断が勧められているのは Untrusted で、Questionable の遮断は厳しい方針の組織に限られること
+  facts:
+  - F834
+  - F065
+  - F064
+  - F085
+  axis: URL の評価
+  base: none
+  holds: []
+- id: ch8-s16
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「例外の URL の指定」は、URL を手動で指定する。2段目「照合のされ方の確認」は、/ を含まなければホスト名だけで、含めば文字列全体の部分一致で照合されることを確かめる。/ を含む URL で個々のページを遮断や許可をすることは、推奨されていないと添える。3段目「ルールの配置」は、例外のルールを上、同じ通信に当たる一般のルールを下に置いた、2行の並びで見せる。例外のルールの行を強調の色にする
+  focus: 例外のルールが、同じ通信に当たる一般のルールより上にあること
+  facts:
+  - F066
+  - F839
+  - F840
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s17
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「URL の検索」は、Analysis > Advanced > URL で分類と評価を調べる。2段目「結果の確認」は、Talos(URL の分類や評価を付ける側)の分類や評価に同意できるかを見る。3段目「異議の申し立て」は、同意できないときに、検索結果のその URL の行の Dispute から申し立てる。3段目を強調の色にする
+  focus: 異議の入口が、URL の検索結果の行にある Dispute であること
+  facts:
+  - F067
+  - F836
+  - F838
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s18
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 4つの動作を行に並べ、「何を見るか」「ファイルの扱い」の列で示す表。Detect Files は、指定した種類を見て、記録して通す。Block Files は、指定した種類を見て、遮断する。Malware Cloud Lookup は、判定を取得して記録し、ファイルは通す。Block Malware は、SHA-256 値(ファイルから計算する値)を AMP クラウド(ファイルの判定の照会先)に照会し、脅威のファイルを遮断する
+  focus: 種類で見る動作にも判定で見る動作にも、記録して通すものと遮断するものが1つずつあること
+  facts:
+  - F841
+  - F842
+  - F843
+  axis: ファイルのルールの動作
+  base: none
+  holds: []
+- id: ch8-s19
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 4つの判定を、照会の結果で2つにまとめた表。「照会に成功」の行のまとまりに Malware、Clean、Unknown を置き、「照会できない」の行に Unavailable を置く。Unavailable には、AMP クラウド(ファイルの判定の照会先)に接続できない場合などと添える。Unknown は、照会したが、まだ分類されていない判定だと書く
+  focus: Unknown は照会に成功したときの判定で、照会できないときの Unavailable とは違うこと
+  facts:
+  - F844
+  - F845
+  - F843
+  - F1126
+  axis: AMP クラウドに照会できたかどうか
+  base: none
+  holds: []
+- id: ch8-s20
+  relation: process
+  real: false
+  show: 左から右への4段。1段目「誤判定の確認」は、AMP クラウド(ファイルの判定の照会先)の判定が誤りだと分かっているファイルに限る。2段目「ファイルリストの表示」は、Objects > Object Management の File List を開く。3段目「クリーンリストへの登録」は、clean list(クリーンの判定として扱うファイルの一覧)に SHA-256 の値(ファイルから計算する値)を加える。4段目「設定の適用」の後は、登録したファイルが AMP クラウドに照会されない。3段目を強調の色にする
+  focus: 誤りだと分かっているファイルの SHA-256 の値をクリーンリストに加えると、クリーンの判定として扱われること
+  facts:
+  - F068
+  - F069
+  - F847
+  - F848
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch9-s1
+  relation: process
+  real: false
+  show: 左から右に4段で並べる。1段目「変更の見比べ」は、適用前のプレビューの Comparison View を開き、前回の適用以降の機器の設定変更を左右で見比べる。2段目「検証結果の確認」は、警告とエラーを分け、「警告は無視して続けられる」「エラーがあると適用できない」と書く。3段目「エラーの修正」は、エラーの原因になった設定を直す。4段目「適用」は、設定を機器に反映する。Comparison View には「変更を左右に並べる画面」と短い説明を添える
+  focus: 警告は残っていても適用できるが、エラーは直すまで適用できないこと
+  facts:
+  - F901
+  - F902
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch9-s2
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 上に、Cisco が強く推奨する適用の時間「保守の時間帯か、中断の影響が最も小さい時間」を置く。その下に、理由となる影響を「状況」「通信への影響」の2列、3行の表で並べる。1行目は「一部の設定の適用で Snort が再起動する」と「検査が中断する。通信が落ちるか検査なしで通るかは、機器の扱いで決まる」。2行目は「inline の構成で、Fail Open の Down が無効」と「再起動中の通信は落ちる」。3行目は「inline の構成で、Fail Open の Down が有効」と「再起動中の通信は検査なしで通る」。表の下に「Snort は、通信を検査するエンジン」「Fail Open の Down は、Snort の再起動中に通信を通すかを決める設定」と短い説明を添える。Fail Open の Down の既定は有効(検査なしで通す)だと添える
+  focus: 一部の設定の適用では、通信が落ちるか、検査なしで通る時間ができること
+  facts:
+  - F903
+  - F904
+  - F1027
+  - F1028
+  - F1138
+  - F1139
+  axis: 適用で Snort が再起動するときの通信への影響
+  base: none
+  holds: []
+- id: ch9-s3
+  relation: contrast-options
+  real: false
+  show: 左に「適用の前からある接続」、右に「適用の後に始まる接続」を置き、同じ2行で比べる。1行目「接続が始まる時点」は、左が「新しいルールの適用より前」、右が「新しいルールの適用より後」。2行目「新しいアクセス制御のルール」は、左が「適用されない」、右が「既存の接続の制約は当てはまらない」。下に「アクセス制御のルールの話で、侵入のルールの話ではない」と添える
+  focus: 新しいアクセス制御のルールを適用しても、適用の前からある接続には効かないこと
+  facts:
+  - F905
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch9-s4
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目「変更前の記録」は、4つの項目の値を控える。2段目「大きな検査の変更」は、変更を適用する。3段目「変更後の比較」は、同じ4つの項目を変更前の値と比べる。1段目と3段目に、同じ順で「イベントの件数」「アプリケーションの状態」「スループット」「Snort(通信を検査するエンジン)の資源の使用」を書く。3段目に「Unified Events の Go Live で、イベントを実時間で表示できる」と添える
+  focus: 大きな検査の変更では、前と後で同じ4つの項目を比べること
+  facts:
+  - F045
+  - F906
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - comparable
+- id: ch9-s5
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目「変えた動作」は、侵入のルールの動作が、既定から変えた状態であること。2段目「既定への復帰」は、Snort 3 の侵入ポリシーの編集で Revert to default を選ぶこと。3段目「既定の動作」は、侵入のルールがシステムの既定の動作に戻ること。Revert to default に「既定に戻す操作」、ルールの動作に「一致した通信をどう扱うかの設定」と短い説明を添える。2段目に、Rule Action のリストで Revert to default を選ぶことと、元の値に手で戻しても Overridden のままであることを書く
+  focus: Revert to default で戻る先は、システムの既定の動作であること
+  facts:
+  - F086
+  - F1127
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch9-s6
+  relation: causality
+  real: false
+  show: 左に原因の箱「ロールバック(機器の設定を前の版に戻す操作)」を置き、「Deploy > Deployment History の Rollback から、選んだ機器だけに行う」と書く。右へ矢印を2本引き、結果の箱「既存の接続が全て切れる」と「ルーティングテーブルが初期化される」につなぐ。左の箱の下に、戻せる範囲として「現在の版より前の直近10版まで」「Management Center(管理側の製品)をアップグレードすると、前のソフトウェアの版で作られた設定の版は使えない」を添える
+  focus: 設定を戻す操作そのものが、選んだ機器の既存の接続を全て切ること
+  facts:
+  - F043
+  - F044
+  - F909
+  - F910
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch9-s7
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 「本番の変更の前に用意するもの」として、2つの項目を並べる。1つ目は「確かめたポリシーのバックアップ」、2つ目は「文書にしたロールバック(設定を前の版に戻す操作)の手順」。1つ目の項目に、注意として「Import/Export は、FMC(Management Center、管理側の製品)の間で設定を複製する機能で、バックアップの手段ではない」と添える
+  focus: バックアップと手順の2つを変更の前にそろえ、Import/Export をバックアップの代わりにしないこと
+  facts:
+  - F087
+  - F911
+  axis: 本番の変更の前に用意するもの
+  base: none
+  holds: []
+- id: ch9-s8
+  relation: structure
+  real: false
+  show: 1つの侵入ポリシーを大きな枠で描き、中を2つに分ける。上の部分は「独自に変えた設定」で、「ルールの更新は上書きしない」と書く。下の部分は「システムが提供するルール」で、枠の外の「LSP(侵入のルールの更新)、毎週火曜日と木曜日」から矢印を引く。枠の右に「更新の影響を受けたポリシーは古いと表示され、再び適用するまで変更が効かない」と添える
+  focus: 更新が届いても独自に変えた設定は残り、更新の変更は再び適用して初めて効くこと
+  facts:
+  - F046
+  - F047
+  - F1026
+  axis: null
+  base: none
+  holds:
+  - contained
+  - distinct-kinds
+- id: ch9-s9
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 「定期的に見直す設定」「見直すこと」の2列、5行の表で並べる。1行目は「手動で有効にした侵入のルール」と「今も要るか」。2行目は「Do Not Block(遮断しない相手)の登録」、3行目は「EVE の例外」、4行目は「URL の例外」、5行目は「復号の除外」で、いずれも「要らなくなった登録を消す」。表の下に「侵入、マルウェア、EVE、DNS、URL、ポートスキャンのイベントは、誤検知と遮断の漏れの両方について見直す」と添える。EVE に、TLS を使うアプリケーションとプロセスを見分ける機能、と説明を添える
+  focus: 手動で有効にしたルールも、例外や除外の登録も、今も要るかを定期的に見直す対象であること
+  facts:
+  - F048
+  - F070
+  - F088
+  - F1134
+  axis: 定期的に見直す設定の種類
+  base: none
+  holds: []
+- id: ch9-s10
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目「機器の選択」は、System > Health > Monitor で機器を選ぶ。2段目「元の状態の保存」は、問題を直す変更の前に、トラブルシューティングファイル(元の状態を残すファイル)を生成する。3段目「Cisco への報告」は、害のない通信でアラートを出す侵入のルールを、Cisco の技術サポートに報告する。3段目に「2014年の文書の案内」と添える
+  focus: 設定を変える前に元の状態を残し、ルールそのものの問題は Cisco の技術サポートに報告すること
+  facts:
+  - F049
+  - F919
+  - F920
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch10-s1
+  relation: causality
+  real: false
+  show: 右上に「架空の例」と示す。左から右に、原因から結果へ3つの箱を矢印でつなぐ。1つ目は「社内の脆弱性スキャナ(弱点を調べる装置)の通信」、2つ目は「侵入ポリシー(侵入の検査の決まりをまとめた設定)の誤検知」、3つ目は「多数の侵入イベント(検知の記録)」。1つ目と2つ目の間に「スキャナの通信は、誤検知を多く生む場合がある」と書く。3つ目の下に、判断する原因の候補として「攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤り」を並べ、「スキャナ」だけを強調する
+  focus: この例の多数の侵入イベントは、原因の候補のうち、スキャナの通信から出ていること
+  facts:
+  - F025
+  - F019
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch10-s2
+  relation: process
+  real: false
+  show: 右上に「架空の例」と示す。左から右に3段で並べる。1段目「一致した理由の確認」は、Unified Event Viewer(イベントを見る画面)の詳細で、侵入のルールに一致した理由を見る。2段目「送信元のホストの確認」は、ホストの IP アドレスを含むイベント画面から、ホストプロファイル(ホストの情報の画面)を開く。「監視対象ネットワークのホストの場合」と添える。3段目「正規のスキャナとの判断」は、この例の結果として、送信元が社内の正規のスキャナだったと書く。3つの段の下に「ポリシーを変える前に行う」と帯で示す
+  focus: ポリシーを変える前に、一致した理由と送信元のホストの両方を見て、正規のスキャナだと確かめること
+  facts:
+  - F078
+  - F415
+  - F416
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch10-s3
+  relation: contrast-options
+  real: false
+  show: 右上に「架空の例」と示す。左に「確認済みのスキャナの通信」、右に「ほかの通信」を置き、同じ3行で比べる。1行目「信頼と検査の効果」は、左が「信頼でき、セキュリティ機能の効果がない」、右が「そうだと確かめていない」。2行目「プレフィルタの Fastpath」は、左が「使う」、右が「使わない」。3行目「以後の検査と処理」は、左が「全て通さない」、右が「外さない」。左の列を強調の色で示す。表の下に「Fastpath は、以後の全ての検査と処理を通さない動作」「Cisco は、SQL、スキャナ、音声と映像、バックアップの通信を、Fastpath を設定できる例に挙げる」と添える
+  focus: 全ての検査を外すのは、信頼できると確かめたスキャナの通信だけであること
+  facts:
+  - F023
+  - F1017
+  - F026
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+  - emphasized
+- id: ch10-s4
+  relation: process
+  real: false
+  show: 右上に「架空の例」と示す。左から右に3段で並べる。1段目「変更前の記録」は、イベントの件数、アプリケーションの状態、スループット、Snort(通信を検査するエンジン)の資源の使用を控える。2段目「変更後の比較」は、スキャナの通信を Fastpath(以後の全ての検査を通さない動作)にした後、同じ4つの項目を比べる。「イベントの件数」を強調する。3段目「定期的な見直し」は、この例では、そのスキャナが今も使われているかを見る。3段目に、同じ考え方の案内として「例外や除外の登録は定期的に見直し、要らなくなったものを消す」と添える。Fastpath のルールは、今も使われているかを見直し、使われていないルールは無効にして削除する、と書く(アクセス制御のルールの一致回数は hit count で見られる)
+  focus: 変更の直後に件数を比べて終わりにせず、スキャナが今も使われているかを見直し続けること
+  facts:
+  - F045
+  - F070
+  - F023
+  - F1131
+  - F1132
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch10-s5
+  relation: causality
+  real: false
+  show: 右上に「架空の例」と示す。左から右に、原因から結果へ3つの箱を矢印でつなぐ。1つ目は「業務アプリケーションの想定どおりの動作」、2つ目は「同じ侵入のルール(攻撃の特徴を調べる決まり)に何度も一致」、3つ目は「件数の多い侵入イベント(検知の記録)」。3つ目の下に「件数が多いという理由だけで、侵入のルールを無効にしない」と書き、先に確かめることとして「反応する理由」「直しが要るか(ポリシーの範囲、変数、アプリケーションの検出、しきい値)」の2つを並べる
+  focus: 件数の多さの元が、攻撃ではなく、業務アプリケーションの想定どおりの動作である場合があること
+  facts:
+  - F019
+  - F020
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch10-s6
+  relation: process
+  real: false
+  show: 右上に「架空の例」と示す。左から右に3段で並べる。1段目「パケットの確認」は、パケットビュー(イベントのパケットを見る画面)で、イベントを起こした侵入のルールに関わるパケットの情報を見る。2段目「ルールの情報の確認」は、侵入ポリシーで、その侵入のルールの既定の動作、CVE 番号(公開された脆弱性の番号)、割り当てられたグループを見る。3段目「原因の判断」は、この例の結果として、両方を照らし、攻撃ではなく業務の想定どおりの動作だったと書く。3段目に「件数が多いという理由だけで、無効にしない」と添える
+  focus: パケットの中身と侵入のルールの情報を照らして、反応した理由を確かめてから判断すること
+  facts:
+  - F017
+  - F608
+  - F020
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch10-s7
+  relation: contrast-options
+  real: false
+  show: 右上に「架空の例」と示す。左に「業務の通信」、右に「ほかの通信」を置き、同じ4行で比べる。1行目「アクセス制御のルール(通信の扱いを決める)」は、左が「業務の通信用に分けたルール」、右が「元のルール」。2行目「アクセス制御のルールの動作」は、左右とも「Allow」。3行目「付ける侵入ポリシー」は、左が「業務の通信用のポリシー」、右が「元のポリシー」。4行目「該当の侵入のルール(攻撃の特徴を調べる)」は、左が「止める」、右が「止めない」。左の列を強調の色で示す。表の下に「侵入ポリシーは、Allow か Interactive Block のルールごとに一つ割り当てられる」「変更は、いちばん狭いものを選ぶ」と添える
+  focus: アクセス制御のルールを分けると、該当の侵入のルールを止める範囲が、業務の通信だけに収まること
+  facts:
+  - F721
+  - F027
+  - F039
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+  - emphasized
+- id: ch10-s8
+  relation: process
+  real: false
+  show: 右上に「架空の例」と示す。左から右に3段で並べる。1段目「変更前の記録」は、イベントの件数、アプリケーションの状態、スループット、Snort(通信を検査するエンジン)の資源の使用を控える。2段目「変更後の比較」は、業務の通信用に侵入ポリシーを分けた後、同じ4つの項目を比べる。「残した検査のイベントの件数」を強調する。3段目「定期的な見直し」は、この例では、分けた侵入ポリシーで止めた侵入のルールを見直す。3段目に、理由として「個別の侵入のルールの状態を上書きすると、その状態はポリシーに残り続ける」と添える。分けたアクセス制御のルールは、hit count(一致した接続の回数)で使われているかを確かめ、使われていないルールは無効にして削除する、と書く
+  focus: 止めた状態は自然には戻らずポリシーに残るため、前後の比較の後も見直しが要ること
+  facts:
+  - F045
+  - F033
+  - F1131
+  - F1132
+  axis: null
+  base: none
+  holds:
+  - ordered

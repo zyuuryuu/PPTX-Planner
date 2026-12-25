@@ -1,0 +1,321 @@
+# 作業票 2/2
+- id: F120
+  statement: Snort 3 は、1つの制御スレッドと複数の検知スレッドからなるマルチスレッドのプロセスである
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: One of the most anticipated features of Snort 3 addresses one of the most common complaints about Snort 2, its single-threaded nature. Snort 3 is now a multi-threaded process that consists of a single control thread and multiple detection processing threads.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F121
+  statement: 侵入ルールの更新パッケージは、Snort 2 では SRU、Snort 3 では LSP と呼ぶ
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: This process is unchanged regardless of the Snort version on your managed devices. The rule update package for Snort 2 is the SRU or Security Rule Update. For Snort 3, this package is an LSP or Lightweight Security Package.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F122
+  statement: Talos のルールは通常は週2回公開され、重大な更新は臨時にも公開される
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Talos rules are released twice a week as part of the normal release cycle and can also be released out of cycle for critical rule updates.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F221
+  statement: 侵入の検査を有効にする主な方法は、アクセス制御の Allow のルールの Inspection タブで、侵入ポリシーを指定することである
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Allow rules in the Access Control Policy are the primary method to enable Snort deep packet inspection on network traffic. This is done by specifying an Intrusion policy on the Inspection tab for an Allow rule.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - 主な方法
+  origin: Cisco
+  verified: true
+- id: F222
+  statement: ファイルポリシーは、動作が Allow、Interactive Block、Interactive Block with reset のルールに付けられる
+  kind: fact
+  source: Malware and File Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/malware-and-file-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'Step 4: On the Add Rule window, go to the Inspection tab to associate a file policy with this access rule. A single file policy can be associated with an access control rule whose action is Allow, Interactive Block, or Interactive Block with reset.'
+  source_file: sources/malware-and-file-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F227
+  statement: 既定のネットワーク分析ポリシーは、アクセス制御ポリシーの詳細設定で指定し、初期値は Balanced である
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: The Network Policy is assigned to the Access Control Policy under Advanced settings of the Access Control Policy > Network Analysis and Intrusion Policies > Default Network Analysis Policy. Balanced Security and Connectivity is selected by default.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1030
+  statement: Management Center は、専用のハードウェアか仮想で動く、Web で操作する複数機器の管理装置である
+  kind: fact
+  source: Management Center Overview(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/get-started-overview.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: The Firewall Management Center is a powerful web-based multi-device manager that runs on its own server hardware or as a virtual device on a hypervisor.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1032
+  statement: Management Center は機器へ分析の指示を送り、機器は生成したイベントを同じ経路で送り返す
+  kind: fact
+  source: Device Registration(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-device-registration.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: The Firewall Management Center uses this channel to send information to the device about how you want to analyze and manage your network traffic to the device. As the device evaluates the traffic, it generates events and sends them to the Firewall Management Center using the same channel.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1136
+  statement: Security Intelligence のリストとフィードは IP アドレスやドメイン名の集まりで、一致する通信を素早くふるい分ける
+  kind: fact
+  source: Object Management(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Security Intelligence lists and feeds are collections of IP addresses, domain names. You can use these to quickly filter traffic that matches an entry on a list or feed.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1137
+  statement: Snort はオープンソースで公開されている Cisco 製の IPS で、利用者は数十万人いる
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-capabilities-of-cisco-secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: Snort is available in open source and has hundreds of thousands of users – it’s the de facto standard IPS, authored by Cisco.
+  source_file: sources/threat-capabilities-of-cisco-secure-firewall.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+model: null
+states:
+  chapter: ch1
+  entry:
+    terms: []
+    accepted: []
+    open_questions: []
+  exit:
+    terms:
+    - Management Center
+    - Threat Defense
+    - Snort
+    - Talos
+    - 侵入ポリシー
+    - アクセス制御ポリシー
+    - ネットワーク分析ポリシー
+    - ファイルポリシー
+    - 適用
+    - Security Intelligence
+    accepted: []
+    answered: []
+    open_questions:
+    - 通信は、どの順に、何で検査されるか
+style:
+  production: manuscript
+  limits:
+    max_claims: 6
+    summary_max_chars: 80
+    title_max_chars: 20
+    point_max_chars: 60
+    section_max_slides: 6
+    section_summary_min_slides: 7
+    max_commas: 3
+    max_kanji_run: 8
+    max_no_chain: 2
+    sentence_max_chars:
+      default: 60
+      summary: 80
+    max_same_word: 3
+  rules:
+  - id: R001
+    rule: 情報を足さない飾りの形容を書かない
+    reason: 読み手の注意を、情報のない語に使わせない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R002
+    rule: 資料を作る過程の内部の書き方を、資料に出さない
+    reason: 読み手は、資料を作った過程の言い方を知らない
+    check: mechanical
+    forbid:
+    - 依頼者
+    issue: null
+    exceptions: []
+  - id: R003
+    rule: 題、見出し、ラベル、手順の段の名前、表の見出しは、体言止めにする。説明の文と要点は「〜する」「〜である」の常体で言い切る。同じ並びの中で、体言止めと文を混ぜない
+    reason: ユーザーが、公用文の手引き、IPA の解説資料の書き方、適切な体言止めを求めた
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R004
+    rule: 略語と製品に固有の語は、初めて出る所で、括弧か短い説明を添える。画面の場所は「Policies > Intrusion」の形で書く
+    reason: IPA の解説資料は、初めて出る略語に正式な名前と訳を添える。製品に慣れていない読み手のため
+    check: inspection
+    issue: null
+    exceptions: []
+terms:
+- id: T-miss
+  term: 検知漏れ
+- id: T-false-positive
+  term: 誤検知
+- id: T-tuning
+  term: 調整
+- id: T-mc
+  term: Management Center
+  kind: noun
+  definition: 複数の機器の設定とイベントをまとめて扱う管理の製品。略して FMC
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-td
+  term: Threat Defense
+  kind: noun
+  definition: 通信を検査するファイアウォールのソフトウェア。旧名の略は FTD
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-snort
+  term: Snort
+  kind: noun
+  definition: 通信の中身をルールと照らす、侵入の検知エンジン
+  defined_in: ch1-s4
+  no_definition: null
+- id: T-talos
+  term: Talos
+  kind: noun
+  definition: 脅威を調べ、ルールや評価の情報を作る Cisco の組織
+  defined_in: ch1-s6
+  no_definition: null
+- id: T-intrusion-policy
+  term: 侵入ポリシー
+  kind: noun
+  definition: 侵入のルールと、一致したときの動作をまとめた設定
+  defined_in: ch1-s4
+  no_definition: null
+- id: T-acp
+  term: アクセス制御ポリシー
+  kind: noun
+  definition: 通信を許可するか遮断するかと、続けて行う検査を決める設定
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-nap
+  term: ネットワーク分析ポリシー
+  kind: noun
+  definition: ルールで調べる前に、通信をデコードして正規化する設定
+  defined_in: ch1-s7
+  no_definition: null
+- id: T-file-policy
+  term: ファイルポリシー
+  kind: noun
+  definition: 通信で運ばれるファイルの扱いを決める設定
+  defined_in: ch1-s7
+  no_definition: null
+- id: T-deploy
+  term: 適用
+  kind: noun
+  definition: Management Center で作った設定を、機器に反映する操作。画面の名前は Deploy
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-prefilter
+  term: プレフィルタ
+- id: T-si
+  term: Security Intelligence
+  kind: noun
+  definition: 評価の悪い IP アドレス、URL、ドメインの通信を、早い段階で遮断する機能
+  defined_in: ch1-s6
+  no_definition: null
+- id: T-fastpath
+  term: Fastpath
+- id: T-default-action
+  term: 既定の動作
+- id: T-rule
+  term: ルール
+  kind: noun
+  definition: 条件と、一致した通信に行う動作の組
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-detection-mode
+  term: 検知モード
+- id: T-prevention-mode
+  term: 防御モード
+- id: T-rule-group
+  term: ルールグループ
+- id: T-event
+  term: 侵入イベント
+- id: T-unified
+  term: Unified Events
+- id: T-packet-view
+  term: パケットビュー
+- id: T-host-profile
+  term: ホストプロファイル
+- id: T-impact-level
+  term: 影響レベル
+- id: T-base-policy
+  term: 基本ポリシー
+- id: T-variable
+  term: 変数
+- id: T-variable-set
+  term: 変数セット
+- id: T-host-info
+  term: ホストの情報
+- id: T-discovery
+  term: ネットワーク検出
+- id: T-recommended-rule
+  term: 推奨ルール
+- id: T-threshold
+  term: しきい値
+- id: T-suppression
+  term: 抑制
+- id: T-eve
+  term: EVE
+- id: T-port-scan
+  term: ポートスキャン
+- id: T-eve-monitor
+  term: 監視モード
+- id: T-eve-protect
+  term: 保護モード
+- id: T-scan-detect
+  term: 検出モード
+- id: T-sensitivity
+  term: 感度
+- id: T-ignore-scanner
+  term: Ignore Scanner
+- id: T-ignore-target
+  term: Ignore Target
+- id: T-custom-feed
+  term: 独自のフィード
+- id: T-do-not-block
+  term: Do Not Block
+- id: T-clean-list
+  term: クリーンリスト
+- id: T-rollback
+  term: ロールバック
+promises: []

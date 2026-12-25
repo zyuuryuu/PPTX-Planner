@@ -62,6 +62,7 @@
   evidence:
   - F119
   - F221
+  - F1137
 - id: ch1-s5
   chapter: ch1
   section: ch1-1
@@ -93,6 +94,7 @@
   - F106
   - F107
   - F122
+  - F1136
 - id: ch1-s7
   chapter: ch1
   section: ch1-2
@@ -189,6 +191,8 @@
   - F206
   - F207
   - F208
+  - F023
+  - F1016
 - id: ch2-s3
   chapter: ch2
   section: ch2-1
@@ -343,13 +347,20 @@
   title: ネットワーク分析ポリシーの働き
   point: ネットワーク分析ポリシーは、通信をデコードし、検査しやすい形に正規化する
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: インラインの構成では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 任意の
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q1.5
   evidence:
   - F225
   - F512
+  - F1128
+  - F1129
+  - F1130
 - id: ch2-s13
   chapter: ch2
   section: ch2-3
@@ -464,7 +475,9 @@
   title: ヘッダの読み方
   point: ヘッダは、一致したときの動作と、対象のプロトコルやアドレス、ポートと向きを示す
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: 多くのルールで
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q1.7
@@ -472,6 +485,7 @@
   - F305
   - F308
   - F755
+  - F1110
 - id: ch3-s7
   chapter: ch3
   section: ch3-2
@@ -642,7 +656,9 @@
   title: 時間の範囲と検索
   point: 最初の表示は直近1時間のため、古いイベントは時間の範囲を広げるか検索で探す
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: 右上
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q1.9
@@ -650,6 +666,7 @@
   - F406
   - F412
   - F413
+  - F1108
 - id: ch4-s8
   chapter: ch4
   section: ch4-2
@@ -696,6 +713,10 @@
   not_copied:
   - qualifier: 条件の1つ
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 場合にも
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 可能性がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q1.10
@@ -706,6 +727,8 @@
   - F1049
   - F419
   - F1050
+  - F1101
+  - F1102
 - id: ch4-s11
   chapter: ch4
   section: ch4-3
@@ -723,6 +746,7 @@
   - F420
   - F318
   - F319
+  - F106
 - id: ch4-s12
   chapter: ch4
   section: ch4-3
@@ -733,11 +757,22 @@
   not_copied:
   - qualifier: Passive か Tap のインターフェイスや、Detection のモード
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: インラインの構成で
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: などに
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 明示的に落とさない限り
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q1.10
   evidence:
   - F422
+  - F1103
+  - F1104
+  - F1105
+  - F1112
+  - F1113
 - id: ch4-s13
   chapter: ch4
   section: ch4-3
@@ -752,6 +787,7 @@
   evidence:
   - F421
   - F423
+  - F1109
 - id: ch4-s14
   chapter: ch4
   section: ch4-3
@@ -765,6 +801,8 @@
   - Q1.10
   evidence:
   - F424
+  - F1106
+  - F1107
 - id: ch5-s1
   chapter: ch5
   section: ch5-1
@@ -790,6 +828,7 @@
   - F503
   - F504
   - F505
+  - F1133
 - id: ch5-s2
   chapter: ch5
   section: ch5-1
@@ -1047,6 +1086,8 @@
   - Q2.4
   evidence:
   - F013
+  - F1114
+  - F1115
 - id: ch5-s18
   chapter: ch5
   section: ch5-4
@@ -1144,12 +1185,19 @@
   not_copied:
   - qualifier: 条件の1つ
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 場合にも
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 可能性がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q3.2
   evidence:
   - F015
   - F418
+  - F1101
+  - F1102
+  - F1020
 - id: ch6-s7
   chapter: ch6
   section: ch6-2
@@ -1167,6 +1215,8 @@
   - F077
   - F016
   - F419
+  - F1048
+  - F1049
 - id: ch6-s8
   chapter: ch6
   section: ch6-2
@@ -1483,12 +1533,15 @@
   not_copied:
   - qualifier: Allow か Interactive Block のルール
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Allow か Interactive Block 系
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q4.2
   evidence:
   - F721
   - F027
+  - F1116
 - id: ch7-s10
   chapter: ch7
   section: ch7-2
@@ -1715,7 +1768,9 @@
   title: しきい値と抑制の設定の手順
   point: しきい値と抑制は、Objects > Intrusion Rules で、ルールごとに設定する
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: Snort 3
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q4.4
@@ -1725,6 +1780,8 @@
   - F1009
   - F1011
   - F1012
+  - F1117
+  - F1118
 - id: ch7-s24
   chapter: ch7
   section: ch7-5
@@ -1744,6 +1801,8 @@
   - F1042
   - F1041
   - F748
+  - F1119
+  - F1120
 - id: ch7-s25
   chapter: ch7
   section: ch7-5
@@ -1808,6 +1867,7 @@
   - F080
   - F801
   - F802
+  - F1134
 - id: ch8-s2
   chapter: ch8
   section: ch8-1
@@ -1837,6 +1897,8 @@
   - Q5.1
   evidence:
   - F050
+  - F1121
+  - F1122
 - id: ch8-s4
   chapter: ch8
   section: ch8-1
@@ -1903,6 +1965,8 @@
   evidence:
   - F055
   - F060
+  - F1123
+  - F1124
 - id: ch8-s8
   chapter: ch8
   section: ch8-2
@@ -1949,6 +2013,8 @@
   not_copied:
   - qualifier: Prevention mode
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 期限の前でも
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q5.2
@@ -1956,6 +2022,7 @@
   - F082
   - F824
   - F826
+  - F1125
 - id: ch8-s11
   chapter: ch8
   section: ch8-3
@@ -1970,6 +2037,7 @@
   evidence:
   - F832
   - F083
+  - F1135
 - id: ch8-s12
   chapter: ch8
   section: ch8-3
@@ -2086,13 +2154,16 @@
   title: マルウェアの判定の種類
   point: AMP クラウドの判定は Malware、Clean、Unknown で、照会できないと Unavailable になる
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: まだ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q5.5
   evidence:
   - F844
   - F845
+  - F1126
 - id: ch8-s20
   chapter: ch8
   section: ch8-5
@@ -2139,6 +2210,8 @@
   - F904
   - F1027
   - F1028
+  - F1138
+  - F1139
 - id: ch9-s3
   chapter: ch9
   section: ch9-1
@@ -2179,6 +2252,7 @@
   - Q6.2
   evidence:
   - F086
+  - F1127
 - id: ch9-s6
   chapter: ch9
   section: ch9-2
@@ -2245,6 +2319,7 @@
   - F048
   - F070
   - F088
+  - F1134
 - id: ch9-s10
   chapter: ch9
   section: ch9-3
@@ -2288,12 +2363,15 @@
   not_copied:
   - qualifier: 監視対象ネットワークのホスト
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: ライセンスと構成により
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q6.4
   evidence:
   - F078
   - F415
+  - F416
 - id: ch10-s3
   chapter: ch10
   section: ch10-1
@@ -2319,12 +2397,16 @@
   not_copied:
   - qualifier: 大きな検査の変更
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: しうる
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q6.4
   evidence:
   - F045
   - F070
+  - F1131
+  - F1132
 - id: ch10-s5
   chapter: ch10
   section: ch10-2
@@ -2389,9 +2471,13 @@
   not_copied:
   - qualifier: 大きな検査の変更
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: しうる
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q6.5
   evidence:
   - F045
   - F033
+  - F1131
+  - F1132

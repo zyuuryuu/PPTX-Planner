@@ -1,0 +1,358 @@
+# 作業票 3/4
+- id: F806
+  statement: 遮断を有効にすると、EVE は malware_ で始まるプロセスを脅威の信頼度に基づいて遮断し、既定のしきい値は 99% である
+  kind: fact
+  source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Enable the Block Malware Processes Based on Threat Confidence Level toggle button to block malicious client processes with the prefix malware_ based on EVE's threat confidence level. The default block threshold is 99 percent
+  qualifiers:
+  - 遮断を有効にすると
+  origin: Cisco
+  verified: true
+- id: F808
+  statement: Cisco は、性能を保つため、EVE の遮断しきい値を 50% 未満にしないことを推奨している
+  kind: fact
+  source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Caution We recommend that you do not set a threshold below 50 percent to ensure optimal performance.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F811
+  statement: EVE の例外ルールには、プロセス名、送信元と宛先の IP アドレスや FQDN、動的オブジェクトを指定できる
+  kind: fact
+  source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: You can add attributes such as process names, source and destination IP addresses/ FQDNs, and dynamic objects to the exception rule.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F812
+  statement: 例外のプロセス名は EVE が識別した名前だけが使え、大文字小文字と空白が区別される
+  kind: fact
+  source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: EVE exception list based on process names works only with EVE-identified process names, which are case- and space-sensitive.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F813
+  statement: EVE の例外に一致した接続は遮断を免れ、Reason 列に EVE Exempted と表示される
+  kind: fact
+  source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: When a connection matches an exception rule, it bypasses the EVE's block verdict. You can view EVE's action in the Connection Events or Unified Events page. The Reason column header displays EVE Exempted for identification of such EVE-bypassed traffic.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F815
+  statement: ポートスキャンの検出は、アクセス制御ポリシーの Advanced Settings の Threat Detection で設定する
+  kind: fact
+  source: Threat Detection(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'In the access control policy editor, click Advanced Settings from the More drop-down arrow at the end of the packet flow line. Then, click Edit () next to Threat Detection. Step 2 In the Threat Detection window, select the Portscan mode: Disable—Turn off threat detection. This is the default mode.'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F816
+  statement: 監視する接続は Permitted、Denied、All から選び、既定は Permitted である
+  kind: fact
+  source: Threat Detection(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Detection On Traffic—Select the types of connection that will be monitored for portscan activity: Permitted, Denied, or All traffic. The default is Permitted.'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F817
+  statement: 感度 Low は、失敗した接続の割合と、ポートやプロトコルの数の両方がしきい値を超えた場合だけ通知する
+  kind: fact
+  source: Threat Detection(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: When you select the low sensitivity level, the system tracks negative responses for TCP, UDP, and ICMP initial packets. An alert is triggered only when the number of unsuccessful connections exceeds the rejection threshold (10% for low sensitivity) and the port or IP protocol count exceeds the configured threshold.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F818
+  statement: 感度 High は長い時間の枠と少ない件数で判定し、イベントと誤検知が最も多くなる可能性がある
+  kind: fact
+  source: Threat Detection(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: High—This level uses a much longer time window for portscan detection, coupled with lower counts for ports, protocols, and hosts. With this level, you are most likely to see events for even the least aggressive port scans or sweeps, so you are more likely to notice all attackers. However, this level would likely result in the most portscan events issued, and potentially the highest number of false positives.
+  qualifiers:
+  - 可能性がある
+  origin: Cisco
+  verified: true
+- id: F823
+  statement: GID 122 の侵入ルールの動作を変えても、ポートスキャンの検出と通知には影響しない
+  kind: fact
+  source: Port Scan Detection(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/port-scan-detection
+  as_of: 2026-08
+  superseded_by: null
+  quote: Changing the rule action in the Snort 3 Intrusion policy for GID:122 rules has no impact on alerting or port scan detection behavior.
+  source_file: sources/port-scan-detection.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F824
+  statement: Prevention mode の遮断は 600～2592000秒で、期間の終了後は自動で解除される
+  kind: fact
+  source: Threat Detection(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Duration—How long, in seconds, automatically blocked scanner hosts should be prevented from sending traffic of any kind through the device. After the duration period ends, the hosts are automatically cleared and can again send traffic through the device. The allowed range is 600 to 2592000 seconds.
+  qualifiers:
+  - Prevention mode
+  origin: Cisco
+  verified: true
+- id: F826
+  statement: CLI で遮断を解いても一時的で、設定が変わらなければ同じ IP アドレスが再び遮断されうる
+  kind: fact
+  source: Port Scan Detection(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/port-scan-detection
+  as_of: 2026-08
+  superseded_by: null
+  quote: Removing a shun via the CLI is a temporary solution. As long as the portscan settings remain unchanged the IP can be blocked again.
+  source_file: sources/port-scan-detection.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F828
+  statement: 独自の Block と Do Not Block のリストは、差し替えても設定の適用が要らない
+  kind: fact
+  source: Object Management(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Custom Block and Do Not Block lists Upload new and replacement lists using the object manager. No
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F829
+  statement: Block の対象は右クリックで Monitor-only にできるが、システム提供の Global リストは変えられない
+  kind: fact
+  source: Security Intelligence(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Set objects on the Block list to monitor-only by right-clicking the object under Block List, then choosing Monitor-only (do not block). You cannot set system-provided global Security Intelligence lists to monitor only.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F830
+  statement: Block のリストの対象を Monitor-only にするには、先にその接続のログを有効にする
+  kind: fact
+  source: Security Intelligence(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Logging must be enabled for connections on the Block list before you can set objects on that list to monitor-only.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F831
+  statement: イベントの IP アドレスや URL を右クリックすると、Block か Do-Not-Block のリストにすぐ追加できる
+  kind: fact
+  source: Object Management(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Step 1 Navigate to an event that includes an IP address, domain, or URL that you want to always block using Security Intelligence, or exempt from Security Intelligence blocking. Step 2 Right-click the IP address, domain, or URL and choose the appropriate option.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F832
+  statement: フィードは既定で2時間ごとに FMC で更新され、機器は30分ごとに更新を確認する（200 シリーズは24時間ごと）
+  kind: fact
+  source: Object Management(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Each feed updates the Firewall Management Center every two hours by default; you can modify this frequency. Your managed devices checks for updates every 30 minutes, or every 24 hours on Secure Firewall 200 series.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F834
+  statement: URL の評価は、Unknown（レベル 0）と、Untrusted（1）から Trusted（5）までで示される
+  kind: fact
+  source: URL Filtering(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: assesses reputation levels from Unknown risk (level 0) or Untrusted (level 1) to Trusted (level 5) to determine how likely the URL is to be used for purposes that might be against the security policy for your organization
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F836
+  statement: Analysis > Advanced > URL で、URL の分類と評価を調べられる
+  kind: fact
+  source: Lookups(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-lookup.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Step 1 Select Analysis > Advanced > URL. Step 2 Enter one or more URLs or public, routable IP addresses, in any common format (with or without "http", "www", or subdomains; shortened URLs are also accepted).
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F838
+  statement: Talos の分類や評価への異議は、URL 検索結果の行の Dispute から申し立てられる
+  kind: fact
+  source: URL Filtering(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Manual URL Lookup page a. Navigate to the manual URL Lookup page: Analysis > Advanced > URL. b. Look up the URL in question. c. To see Dispute at the end of the table row, hover over the relevant entry in the list of results, then click Dispute.'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F839
+  statement: 手動の URL は、/を含まなければホスト名だけで、含めば文字列全体の部分一致で照合される
+  kind: fact
+  source: URL Filtering(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: If you do not include a path (that is, there are no slash (/) characters in the URL), the match is based on the server's hostname only. If you include one or more / character, the entire URL string is used for a substring match.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F840
+  statement: Cisco は、/を含む手動の URL で個々のページを遮断や許可をすることを推奨していない
+  kind: fact
+  source: URL Filtering(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: We recommend that you do not use manual URL filtering to block or allow individual web pages or parts of sites (that is, URL strings with / characters), as servers can be reorganized and pages moved to new paths. The Enter URL option does not support wildcards.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F841
+  statement: Detect Files は指定した種類のファイルを記録して通し、Block Files は遮断する
+  kind: fact
+  source: File Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Detect Files rules allow you to log the detection of specific file types to the database, while still allowing their transmission. Block Files rules allow you to block specific file types.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F842
+  statement: Malware Cloud Lookup は、ファイルを通したまま、判定を取得して記録する
+  kind: fact
+  source: File Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Malware Cloud Lookup rules allow you to obtain and log the disposition of files traversing your network, while still allowing their transmission.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F843
+  statement: Block Malware は、SHA-256 値を計算して AMP クラウドに照会し、脅威のファイルを遮断する
+  kind: fact
+  source: File Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Block Malware rules allow you to calculate the SHA-256 hash value of specific file types, query the AMP cloud to determine if files traversing your network contain malware, then block files that represent threats.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F844
+  statement: AMP クラウドの照会に成功すると、判定は Malware、Clean、Unknown のいずれかになる
+  kind: fact
+  source: File/Malware Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-file-malware.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: successfully queries the AMP cloud (performs a malware cloud lookup) for the file's disposition Malware, Clean, or Unknown
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F845
+  statement: AMP クラウドに接続できないなど照会できない場合、判定は Unavailable になる
+  kind: fact
+  source: File/Malware Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-file-malware.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: queries the AMP cloud but cannot establish a connection or the cloud is otherwise unavailable Unavailable You may see a small percentage of events with this disposition; this is expected behavior.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F847
+  statement: clean list への登録は、Objects > Object Management の File List で行う
+  kind: fact
+  source: Object Management(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Step 1 Choose Objects > Object Management. Step 2 Choose File List from the list of object types. Step 3 Click Edit () next to the clean list or custom detection list where you want to add a file.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F848
+  statement: ファイルリストを設定の適用で反映した後、登録したファイルは AMP クラウドに照会されない
+  kind: fact
+  source: Object Management(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Note After configuration changes are deployed, the system no longer queries the AMP cloud for files on the list.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1121
+  statement: EVE の設定は、アクセス制御ポリシーの More > Advanced Settings で Encrypted Visibility Engine の Edit を押して開く
+  kind: fact
+  source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: From the More drop-down arrow at the end of the packet flow line, choose Advanced Settings. Step 4 Next to Encrypted Visibility Engine (EVE), click Edit ().
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1122
+  statement: EVE の遮断は、Block based on EVE threat confidence level のスイッチを有効にすると働く
+  kind: fact
+  source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Step 6 Enable the Block based on EVE threat confidence level toggle button to block traffic based on EVE's threat confidence level.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1123
+  statement: ポートスキャンは、Advanced Settings の Threat Detection で Portscan mode を選ぶ。既定は Disable である
+  kind: fact
+  source: Threat Detection(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'In the Threat Detection window, select the Portscan mode: Disable—Turn off threat detection. This is the default mode.'
+  qualifiers: []
+  origin: Cisco
+  verified: true

@@ -1,0 +1,408 @@
+# 作業票 2/3
+- id: F014
+  statement: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: color indicates the correlation between intrusion data, network discovery data, and vulnerability information.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F015
+  statement: 影響レベルが Vulnerable になる条件の1つは、送信元か宛先のホストがネットワークマップにあり、脆弱性がホストに対応付いていることである
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: the source or the destination host is in the network map, and a vulnerability is mapped to the host
+  qualifiers:
+  - 条件の1つ
+  origin: Cisco
+  verified: true
+- id: F016
+  statement: 影響レベルが Unknown Target になるのは、監視の対象のネットワークにある送信元か宛先のホストが、ネットワークマップにないときである
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Either the source or destination host is on a monitored network, but there is no entry for the host in the network map.
+  qualifiers:
+  - 監視の対象のネットワークにある
+  origin: Cisco
+  verified: true
+- id: F017
+  statement: パケットビューは、イベントを起こしたルールに関わるパケットの情報を示す
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: A packet view provides information about the packet data associated with the rule that generated an intrusion event.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F018
+  statement: Transfer Packets(機器がパケットを管理側に送る設定)を無効にした機器のイベントでは、パケットビューにパケットの情報が入らない
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: The packet view on a Secure Firewall Management Center does not contain packet information when the Transfer Packets option is disabled for the device detecting the event.
+  qualifiers:
+  - Transfer Packets(機器がパケットを管理側に送る設定)を無効にした機器
+  origin: Cisco
+  verified: true
+- id: F019
+  statement: 件数の多い侵入イベントでは、攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤りのどれが原因かを判断する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: For high-volume intrusion events, determine whether the cause is an attack, a vulnerable service, expected application behavior, a scanner, a protocol-detection issue, or an incorrect variable.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 件数の多い侵入イベント
+  origin: Cisco
+  verified: true
+- id: F020
+  statement: 件数が多いという理由だけで、ルールを無効にしない。先に、反応する理由と、ポリシーの範囲、変数、アプリケーションの検出、しきい値の直しが要るかを確かめる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Do not disable a signature only because it is noisy. First determine why it is firing and whether the policy scope, variables, application detection, or threshold should be corrected.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 件数が多いという理由だけ
+  origin: Cisco
+  verified: true
+- id: F021
+  statement: NetFlow のデータから加えたホストには OS の情報がなく、影響レベルを Vulnerable にできない
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Because no operating system information is available for hosts added to the network map from NetFlow data, the system cannot assign Vulnerable (impact level 1: red) impact levels for intrusion events involving those hosts.'
+  qualifiers:
+  - NetFlow のデータから加えたホスト
+  origin: Cisco
+  verified: true
+- id: F022
+  statement: 受動的な検出でホストの情報が不正確なときは、機器の置き場所を見直す
+  kind: fact
+  source: Network Discovery Overview(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/discovery-overview.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: If passive detection inaccurately identifies your network assets, consider the placement of your managed devices.
+  qualifiers:
+  - 受動的な検出でホストの情報が不正確なとき
+  origin: Cisco
+  verified: true
+- id: F025
+  statement: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
+  kind: fact
+  source: Prefilter Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Some examples of traffic that you can set fastpath prefiltering for are given below. VPN traffic that is going through the device. That is, the device is not an endpoint in the VPN topology. SQL traffic between trusted endpoints on the internal network. Scanner traffic. Scanner probes can create a lot of false-positive responses from intrusion policies.
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F077
+  statement: 影響レベルが Currently Not Vulnerable になるのは、送信元か宛先のホストがネットワークマップにあり、TCP や UDP ではポートが開いていないとき、ICMP などではホストがそのプロトコルを使っていないときである
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Either the source or the destination host is in the network map and one of these is true: for port-oriented traffic (for example, TCP or UDP), the port is not open for non-port-oriented traffic (for example, ICMP), the host does not use the protocol'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F078
+  statement: ポリシーを変える前に、Unified Event Viewer の詳細で、ルールに一致した理由を確かめる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Use the Unified Event Viewer details to understand why a rule matched before changing the policy.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F315
+  statement: Snort の文書では、組み込み(builtin)ルールの GID は 100 より大きい
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  locator: https://docs.snort.org/rules/options/general/gid.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Standard text rules, for example, are identified with as GID 1, shared object rules are identified with GID 3, and builtin rules are identified with gids over 100.
+  source_file: sources/snort-rules_options_general_gid.txt
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F415
+  statement: ホストプロファイルは、監視対象ネットワークのホストの IP アドレスを含むイベント画面から開ける
+  kind: fact
+  source: Host Profiles(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-host-profiles.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: navigate from any event view that includes the IP addresses of hosts on monitored networks. Host profiles provide basic information about detected hosts or devices, such as the host name or MAC addresses.
+  qualifiers:
+  - 監視対象ネットワークのホスト
+  origin: Cisco
+  verified: true
+- id: F418
+  statement: 影響レベル Potentially Vulnerable(橙)の条件の1つは、送信元か宛先のホストがネットワークマップにあり、対象のポートでサーバが動いていることである
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Potentially Vulnerable () Potentially Vulnerable orange Either the source or the destination host is in the network map and one of these is true: for port-oriented traffic, the port is running a server application protocol'
+  qualifiers:
+  - 条件の1つ
+  origin: Cisco
+  verified: true
+- id: F419
+  statement: 影響レベル Unknown(灰)は、送信元も宛先もネットワーク検出の監視対象外のときである
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Unknown () Unknown gray Neither the source nor the destination host is on a network that is monitored by network discovery.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F425
+  statement: 侵入イベントに関わる接続は自動で記録されるが、既定の動作で処理した接続は除かれる
+  kind: fact
+  source: Connection Logging(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-connect-logging.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Connections associated with intrusions: The system automatically logs connections associated with intrusion events, unless the connection is handled by the access control policy''s default action.'
+  qualifiers:
+  - 既定の動作で処理した接続は除かれる
+  origin: Cisco
+  verified: true
+- id: F530
+  statement: FMC はホストの数の上限を超えると、既定では新しいホストの登録を止める
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/discovery-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: The FMC database has a limit of how many hosts and users it can store. If you exceed the host limits, by default, the FMC will stop inserting new hosts.
+  source_file: sources/discovery-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F531
+  statement: FMC のホスト数の上限は機種で異なり、FMC 1700 は 50,000、FMC 4700 は 600,000 である
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/discovery-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'Each FMC model has a different limit to how many hosts it can store: | Maximum network map size | FMC 1700 | FMC 2700 | FMC 4700 | FMCv | FMCv300 | Hosts | 50,000 | 150,000 | 600,000 | 50,000 | 150,000'
+  source_file: sources/discovery-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F532
+  statement: 7日間見えなかったホストはデータベースから期限切れになり、この期間は変更できる
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/discovery-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: Hosts which haven't been seen in seven days expire from the database, allowing more to be inserted. The host timeout length and host limit behavior can be modified by navigating to the Advanced tab of your network discovery policy.
+  source_file: sources/discovery-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F601
+  statement: 重要な資産への影響、繰り返す攻撃、C2 通信の兆候、悪性ファイル転送を示すイベントを優先する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Prioritize intrusion and malware events that affect critical assets, show repeated exploit attempts, indicate command-and-control activity, or involve malicious file transfer.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F605
+  statement: Snort 3 では、パケットの表示や保存は正規化した一部の項目を含み、完全なパケットデータではない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: '| Intrusion event packet view | Packet view/download includes select normalized fields not complete packet data'
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F607
+  statement: Unified Events で行の左端の記号から詳細を開くと、Snort のルールや、検知のもとになった URL などを確認できる
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snortml-machine-learning-based-exploit-detection
+  as_of: 2026-08
+  superseded_by: null
+  quote: To view the details of a particular event, click on the angle bracket on the left-most side of the event row. Event details will pop up on the right side as below. Event Details Scroll down through the Event Details to view further details such as the Snort rule, the URL triggering the rule, etc.
+  source_file: sources/snortml-machine-learning-based-exploit-detection.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F608
+  statement: 侵入ポリシーでは、ルールの既定の動作、CVE 番号、GID、SID、割り当てられたグループを確認できる
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-capabilities-of-cisco-secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: The default action for the rules, the CVE number, GID, SID, assigned rule groups, etc. can be viewed within the Intrusion policy.
+  source_file: sources/threat-capabilities-of-cisco-secure-firewall.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F610
+  statement: ホストの情報は、OS、アプリ、サービス、ユーザー、脆弱性を示し、侵入イベントの分析に使える
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Host Profiles provide the operating-system, application, service, user, and vulnerability context used by Cisco Recommendations and intrusion-event analysis.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F611
+  statement: Analysis > Unified Events で通信の接続イベントを探し、許可か遮断かの動作が想定どおりかを確認する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: Navigate to Analysis > Unified Events and verify that you can see connection events related to your activity. Then confirm that the action for that event is what you expect (e.g. allowed/blocked).
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F612
+  statement: WEIRD が記録する異常な通信の振る舞いは、Snort の組み込み inspector のルールが生成する
+  kind: fact
+  source: Advanced Logging(secure.cisco.com、2026年12月)
+  locator: https://secure.cisco.com/secure-firewall/docs/advanced-logging
+  as_of: 2026-12
+  superseded_by: null
+  quote: WEIRD records unusual or anomalous network behavior that does not conform to expected protocol norms. These events are generated by built-in Snort inspector rules.
+  source_file: sources/advanced-logging.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F615
+  statement: Elephant flow は CPU を大きく消費し、遅延の増加やパケットの落ちを招く場合がある
+  kind: fact
+  source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/elephant-flow-throttling
+  as_of: 2026-08
+  superseded_by: null
+  quote: Elephant flows are important because they can potentially consume an inordinate amount of CPU resources. This can impact other competing flows for detection resources and cause issues such as increased latency or packet drops.
+  source_file: sources/elephant-flow-throttling.txt
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F616
+  statement: 性能の確認では、機器の状態を Troubleshooting > Health > Monitor で監視できる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Compare event volume, application health, throughput, and Snort resource utilization before and after major inspection changes. Device Health can be monitored under Troubleshooting > Health > Monitor > Selecting the Device.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F618
+  statement: SnortML のルールは GID 411 で、ルールのメッセージの先頭に(snort_ml)が付く
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-capabilities-of-cisco-secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'The SnortML IPS rules have GID: 411and rule message: prepended with ''(snort_ml)''. GID stands for Generator ID which identifies the source or subsystem generator behind the rule.'
+  source_file: sources/threat-capabilities-of-cisco-secure-firewall.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F619
+  statement: SnortML のルールは、基本ポリシーが Maximum Detection 以外なら、既定で無効とする解説がある
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snortml-machine-learning-based-exploit-detection
+  as_of: 2026-08
+  superseded_by: null
+  quote: The SnortML rule is enabled by default when using the base intrusion policy Maximum Detection. If the base intrusion policy used in your configuration is other than Maximum Detection, the SnortML rule will be disabled by default.
+  source_file: sources/snortml-machine-learning-based-exploit-detection.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F620
+  statement: 10.1版では、SnortML は Security Over Connectivity の侵入ポリシーでも既定で有効になった
+  kind: fact
+  source: What's New in 10.1(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/whats-new-in-101
+  as_of: 2026-09
+  superseded_by: null
+  quote: As of 10.1, the latency impact of SnortML has now been reduced so far that it has been enabled by default in our Security Over Connectivity intrusion policy.
+  source_file: sources/whats-new-in-101.txt
+  qualifiers:
+  - 10.1版では
+  origin: Cisco
+  verified: true
+- id: F1020
+  statement: 影響レベル 1 の Vulnerable は赤で、ホストがネットワークマップにあり脆弱性が対応付く場合などに付く
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Vulnerable () Vulnerable red Either: the source or the destination host is in the network map, and a vulnerability is mapped to the host the source or destination host is potentially compromised by a virus, trojan, or other piece of malicious software'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1021
+  statement: Transfer Packets が有効な機器は、イベントの情報とパケットのデータを管理側へ送る
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: When the Transfer Packets option is enabled, the device sends event metadata and packet data associated with the intrusion event to the Secure Firewall Management Center.
+  qualifiers:
+  - 有効な機器
+  origin: Cisco
+  verified: true
