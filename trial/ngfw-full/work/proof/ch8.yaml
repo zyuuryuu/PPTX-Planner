@@ -1,0 +1,300 @@
+slides:
+- id: ch8-s1
+  relation: causality
+  real: false
+  show: '左から右への3つの箱と矢印。左は「暗号化されていないハンドシェイク」で、中に TLS の Client Hello(サーバに最初に送るデータ)と宛先の情報を置く。中央は、それらから作る「指紋」。右は「推定の結果」で、ホスト上のクライアントのプロセス、アプリケーション、疑わしい接続を挙げる。図の上に「EVE(Encrypted Visibility Engine): 暗号化された通信を、復号せずに分析する機能」と添える'
+  focus: 復号しなくても、最初に送られる Client Hello などの指紋が、通信元のプロセスを推定する手がかりになること
+  facts:
+  - F080
+  - F801
+  - F802
+  - F805
+  - F1134
+  axis: null
+  base: none
+  holds:
+  - causal
+  - ordered
+- id: ch8-s2
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「ライセンスの確認」は、IPS ライセンスがあることを確かめる(ない場合は、設定の適用ができない)。2段目「設定画面の表示」は、アクセス制御ポリシーの More > Advanced Settings を開く。3段目「EVE の有効化」は、Encrypted Visibility Engine を編集して有効にする。2段目を強調の色にする
+  focus: EVE を有効にする場所が、アクセス制御ポリシーの More > Advanced Settings であること
+  facts:
+  - F805
+  - F804
+  - F1243
+  - F111
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s3
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「監視モードでの開始」。2段目「結果の見直し」は、プロセス名、脅威の信頼度(悪意の可能性を 0% から 100% で示す値)、誤検知の3つを確認項目として並べる。3段目「保護モードへの移行」。2段目を強調の色にする。画面の場所(アクセス制御ポリシーの More > Advanced Settings)と、遮断は Block based on EVE threat confidence level を有効にしたときだけ働くことを添える
+  focus: 保護モードに移す前に、プロセス名、脅威の信頼度、誤検知の3つを見直す段があること
+  facts:
+  - F050
+  - F803
+  - F1121
+  - F1122
+  - F806
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s4
+  relation: causality
+  real: false
+  show: 上段は、条件から結果への矢印。左に「遮断を有効にしている」「プロセスの名前が malware_ で始まる」「脅威の信頼度がしきい値以上」の3つの条件を縦に並べ、右の「EVE が遮断」につなぐ。下段は、脅威の信頼度の 0%(無害の可能性が高い)から 100%(悪意の可能性が高い)までの横の目盛り。99% に「既定のしきい値(Very High のときも 99% 以上を遮断)」、50% に「性能を保つため、これ未満にしないことを推奨」と印を付ける
+  focus: 遮断を有効にしたときだけ、既定では信頼度が 99% 以上のマルウェアのプロセスが遮断されること
+  facts:
+  - F803
+  - F806
+  - F808
+  - F051
+  - F1250
+  axis: null
+  base: none
+  holds:
+  - causal
+  - proportional
+- id: ch8-s5
+  relation: process
+  real: false
+  show: 左から右への4段。1段目「誤った遮断の特定」は、Unified Events の Reason 列で Encrypted Visibility Block の選択肢を開く。2段目「例外の追加」は、Add EVE exception rule を選ぶ。3段目「範囲と理由の記入」は、プロセス名、送信元と宛先の IP アドレスや FQDN、動的オブジェクトで範囲を狭く絞り、理由を書く。プロセス名は EVE が識別した名前だけが使え、大文字小文字と空白が区別されると添える。4段目「結果の確認」は、Reason 列の EVE Exempted(例外に一致し、遮断を免れた)を見る。3段目を強調の色にする
+  focus: 例外は、プロセス名や IP アドレスで狭く絞り、理由を書いて加えること
+  facts:
+  - F052
+  - F811
+  - F812
+  - F813
+  - F081
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s6
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「詳細設定の表示」は、アクセス制御ポリシーの Advanced Settings を開く。2段目「Threat Detection の選択」は、ポートスキャンの検出の設定を開く。3段目「監視する接続の選択」は、Permitted(既定)、Denied、All から選ぶ。段の下に、侵入ポリシーの側の注記として「GID 122 の侵入のルールの動作を変えても、ポートスキャンの検出と通知には影響しない」と置く。2段目を強調の色にする
+  focus: 設定する場所はアクセス制御ポリシーの Threat Detection で、侵入のルールを変えても検出に影響しないこと
+  facts:
+  - F815
+  - F816
+  - F823
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s7
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「検出モードでの開始」は、感度を既定の Medium にする。2段目「件数と誤検知の確認」は、イベントの件数が正確になり、誤検知に対処し終えたことを確かめる。3段目「防御モードへの移行」は、2段目の条件を満たした後にだけ行う。1段目を強調の色にし、2段目と3段目の間に「満たすまで移さない」と添える。画面での名前 Portscan mode の Detection(通知だけ)と Prevention(スキャンしたホストを遮断)、設定の場所を添える
+  focus: 検出モードと感度 Medium で始め、件数の正確さと誤検知への対処を確かめるまでは、防御モードに移さないこと
+  facts:
+  - F055
+  - F060
+  - F1123
+  - F1124
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s8
+  relation: contrast-options
+  real: false
+  show: 左に感度 High、右に感度 Low を置き、同じ3つの行で比べる表。「判定の条件」は、High が長い時間の枠と少ない件数、Low が、失敗した接続の割合と、ポートやプロトコルの数の両方がしきい値を超えた場合だけ。「誤検知」は、High が最も多くなる可能性があり、Low は抑えられる。「注意点」は、High がイベントも最も多くなる可能性があること、Low が遅いスキャンなど一部のポートスキャンを見逃す場合があること。表の下に「既定の Medium では、NAT の機器やプロキシなど、とても活発なホストが誤検知を生む場合がある」と添える
+  focus: 感度 Low は誤検知を抑える代わりに、遅いスキャンなど、一部のポートスキャンを見逃す場合があること
+  facts:
+  - F056
+  - F057
+  - F817
+  - F818
+  - F055
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch8-s9
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 2つの設定を行に並べ、「働き」「加える相手」「使い方」の列で示す表。Ignore Scanner は、送信元を検出から外す設定で、加える相手は認められたスキャナ、DNS サーバ、Web プロキシなど。使い方は、確認済みの信頼できる送信元だけを、スキャンに似た通信が想定される場合に加える。Ignore Target は、選んだホストかネットワークでポートスキャンの検出を抑える設定で、使い方は控えめにする
+  focus: Ignore Scanner に加える相手が、スキャンに似た通信が想定される、確認済みの信頼できる送信元に限られること
+  facts:
+  - F058
+  - F059
+  axis: 検出から外す設定の種類
+  base: none
+  holds: []
+- id: ch8-s10
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「有効化の前の決定」は、遮断の期間(既定の3600秒を推奨、600～2592000秒)と、手動で遮断を解く手順を決める。2段目「ホストの遮断」は、Prevention mode(防御モード。検出した相手を遮断する)が、決めた期間だけ遮断する。3段目「遮断の解除」は、期間の終了後に自動で解除される。3段目の下に「CLI で手動で解いても一時的で、設定が変わらなければ、同じ IP アドレスが再び遮断されうる」と添える。手動の解除は、機器の CLI の clear threat-detection portscan attacker で行うと添える
+  focus: 遮断は期間の後に自動で解けるが、設定を変えずに解いただけでは、同じ IP アドレスが再び遮断されうること
+  facts:
+  - F082
+  - F824
+  - F826
+  - F1125
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch8-s11
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「フィードの更新」は、Management Center が既定で2時間ごとに行う。2段目「機器による確認」は、機器が30分ごと(200 シリーズは24時間ごと)に更新を確認する。3段目「接続の遮断か監視」は、Security Intelligence(悪意があると分かっている IP アドレス、URL、ドメインの接続を、深い検査の前に遮断するか監視する機能)が行う。段の下に語の説明を3つ置く。フィードは定期的に更新される一覧、独自のリストは自分で差し替える一覧、Do Not Block は Block のリストによる遮断を免除する例外の一覧。リストは手で管理する固定の集まり、フィードは一定の間隔で自動に更新される集まり、と説明する
+  focus: フィードは、2時間ごとの更新と30分ごとの確認により、手で差し替えなくても機器に届くこと
+  facts:
+  - F832
+  - F083
+  - F828
+  - F063
+  - F1135
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch8-s12
+  relation: process
+  real: false
+  show: 新しいか信頼度の低い独自のフィードを扱う、左から右への4段。1段目「ログの有効化」は、Block のリストの対象になる接続のログを先に有効にする。2段目「監視だけの設定」は、対象を右クリックで Monitor-only(遮断せずに監視だけをする設定)にする。3段目「一致の見直し」は、フィードに一致した接続を見直す。4段目「遮断への切り替え」。2段目に「システム提供の Global リストは変えられない」と添え、3段目を強調の色にする
+  focus: 遮断に切り替える前に、監視だけの設定で一致を見直す段があること
+  facts:
+  - F061
+  - F829
+  - F830
+  - F1218
+  - F1219
+  - F1220
+  - F1221
+  - F111
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s13
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「例外の確認」は、Block のリストで遮断された相手が、本当に例外かを確かめる。2段目「Do Not Block への登録」は、確認済みの例外だけを加え、Block のリストによる遮断を免除する。3段目「続く検査」は、アクセス制御で評価され、ほかのセキュリティ機能に遮断される場合がある。3段目に「自動で信頼も Fastpath(以後の検査を省く扱い)もしない」と添え、2段目を強調の色にする
+  focus: Do Not Block は確認済みの例外だけに使い、免除されるのは Block のリストによる遮断に限られること
+  facts:
+  - F062
+  - F063
+  - F084
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s14
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「対象の右クリック」は、イベントに出た IP アドレスか URL を右クリックする。2段目「リストの選択」は、Do-Not-Block(Block のリストによる遮断を免除する一覧)に加える。3段目「登録の完了」は、リストにすぐ追加される。2段目に「同じ操作で Block のリストにも加えられる」と添える。段の下に、別の方法の注記として「独自の Block と Do Not Block のリストは、差し替えても設定の適用が要らない」と置く
+  focus: イベントの画面で右クリックするだけで、その相手を Do Not Block のリストにすぐ加えられること
+  facts:
+  - F831
+  - F828
+  - F063
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch8-s15
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 2つの評価を行に並べ、「評価の意味や注意」「遮断の扱い」の列で示す表。Untrusted(レベル 1)は、極めて悪い、悪意のある、または望ましくない動作を示す評価で、遮断が勧められている。Questionable は、遮断すると誤検知を増やす場合があるため、厳しい方針の組織だけで遮断する。表の上に「URL の評価は、Unknown(レベル 0)と、Untrusted(1)から Trusted(5)までで示される」と添える。Untrusted の行を強調の色にする
+  focus: 遮断が勧められているのは Untrusted で、Questionable の遮断は厳しい方針の組織に限られること
+  facts:
+  - F834
+  - F065
+  - F064
+  - F085
+  axis: URL の評価
+  base: none
+  holds: []
+- id: ch8-s16
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「例外の URL の指定」は、URL を手動で指定する。2段目「照合のされ方の確認」は、/ を含まなければホスト名だけで、含めば文字列全体の部分一致で照合されることを確かめる。/ を含む URL で個々のページを遮断や許可をすることは、推奨されていないと添える。3段目「ルールの配置」は、例外のルールを上、同じ通信に当たる一般のルールを下に置いた、2行の並びで見せる。例外のルールの行を強調の色にする
+  focus: 例外のルールが、同じ通信に当たる一般のルールより上にあること
+  facts:
+  - F066
+  - F839
+  - F840
+  - F027
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s17
+  relation: process
+  real: false
+  show: 左から右への3段。1段目「URL の検索」は、Analysis > Advanced > URL で分類と評価を調べる。2段目「結果の確認」は、Talos(URL の分類や評価を付ける側)の分類や評価に同意できるかを見る。3段目「異議の申し立て」は、同意できないときに、検索結果のその URL の行の Dispute から申し立てる。3段目を強調の色にする
+  focus: 異議の入口が、URL の検索結果の行にある Dispute であること
+  facts:
+  - F067
+  - F836
+  - F838
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch8-s18
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 4つの動作を行に並べ、「何を見るか」「ファイルの扱い」の列で示す表。Detect Files は、指定した種類を見て、記録して通す。Block Files は、指定した種類を見て、遮断する。Malware Cloud Lookup は、判定を取得して記録し、ファイルは通す。Block Malware は、SHA-256 値(ファイルから計算する値)を AMP クラウド(ファイルの判定の照会先)に照会し、脅威のファイルを遮断する
+  focus: 種類で見る動作にも判定で見る動作にも、記録して通すものと遮断するものが1つずつあること
+  facts:
+  - F841
+  - F842
+  - F843
+  - F1222
+  - F1223
+  axis: ファイルのルールの動作
+  base: none
+  holds: []
+- id: ch8-s19
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 4つの判定を、照会の結果で2つにまとめた表。「照会に成功」の行のまとまりに Malware、Clean、Unknown を置き、「照会できない」の行に Unavailable を置く。Unavailable には、AMP クラウド(ファイルの判定の照会先)に接続できない場合などと添える。Unknown は、照会したが、まだ分類されていない判定だと書く
+  focus: Unknown は照会に成功したときの判定で、照会できないときの Unavailable とは違うこと
+  facts:
+  - F844
+  - F845
+  - F843
+  - F1126
+  axis: AMP クラウドに照会できたかどうか
+  base: none
+  holds: []
+- id: ch8-s20
+  relation: process
+  real: false
+  show: 左から右への4段。1段目「誤判定の確認」は、AMP クラウド(ファイルの判定の照会先)の判定が誤りだと分かっているファイルに限る。2段目「ファイルリストの表示」は、Objects > Object Management の File List を開く。3段目「クリーンリストへの登録」は、clean list(クリーンの判定として扱うファイルの一覧)に SHA-256 の値(ファイルから計算する値)を加える。4段目「設定の適用」の後は、登録したファイルが AMP クラウドに照会されない。3段目を強調の色にする
+  focus: 誤りだと分かっているファイルの SHA-256 の値をクリーンリストに加えると、クリーンの判定として扱われること
+  facts:
+  - F068
+  - F069
+  - F847
+  - F848
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+issues: []

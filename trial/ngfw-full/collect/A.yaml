@@ -1,0 +1,385 @@
+- id: F101
+  q: Q1.1
+  s: "Secure Firewall というブランドは、ASA と Firepower の両製品群を含む"
+  quote: "Secure Firewall The Secure Firewall brand encompasses the ASA and Firepower solutions. The main focus of this site is to provide best practice guidance and feature highlights for Secure Firewall Management Center managed deployments."
+  src: secure-firewall.txt
+  title: "Secure Firewall (secure.cisco.com)"
+  qual: []
+- id: F102
+  q: Q1.1
+  s: "旧名 Firepower Management Center は、Secure Firewall Management Center に対応する"
+  quote: "| Cisco Security Product | Cisco Secure Portfolio Product | Firepower Management Center (FMC) | Secure Firewall Management Center | cloud-delivered Secure Firewall Management Center (cdFMC)"
+  src: secure-firewall.txt
+  title: "Secure Firewall (secure.cisco.com)"
+  qual: []
+- id: F103
+  q: Q1.1
+  s: "旧名 Firepower Threat Defense(FTD)は、Secure Firewall Threat Defense に対応する"
+  quote: "| Firepower Threat Defense (FTD) | Secure Firewall Threat Defense | Firepower Threat Defense Virtual | Secure Firewall Threat Defense Virtual | Adaptive Security Appliance | Secure Firewall ASA"
+  src: secure-firewall.txt
+  title: "Secure Firewall (secure.cisco.com)"
+  qual: []
+- id: F104
+  q: Q1.1
+  s: "secure.cisco.com の現版では、Firepower の語は 1000、2000、4100、9300 のハードウェアにだけ使う"
+  quote: "Note This version of the site uses the new branding for Secure Firewall exclusively. Firepower is used only for the 1000, 2000, 4100, and 9300 series hardware."
+  src: secure-firewall.txt
+  title: "Secure Firewall (secure.cisco.com)"
+  qual: ["secure.cisco.com の現版では", "だけ"]
+- id: F105
+  q: Q1.2
+  s: "クラウド型の Management Center は、全ての形態の Secure Firewall を管理できる"
+  quote: "Like its privately managed counterpart, the cloud-delivered FMC can manage all Secure Firewall (Hardware, Private Cloud, Public Cloud, Container, as-a-Service) form factors."
+  src: cloud-delivered-firewall-management-center.txt
+  title: "Cloud-delivered Firewall Management Center"
+  qual: ["クラウド型の"]
+- id: F106
+  q: Q1.2
+  s: "Talos は Cisco の脅威インテリジェンスの調査組織である"
+  quote: "Talos is Cisco’s threat intelligence research organization, an elite group of security experts devoted to providing superior protections for our customers, products and services."
+  src: threat-capabilities-of-cisco-secure-firewall.txt
+  title: "Threat Capabilities of Cisco Secure Firewall"
+  qual: []
+- id: F107
+  q: Q1.2
+  s: "Threat Defense は Talos から、Security Intelligence のフィードと URL の分類と評価を受け取る"
+  quote: "The threat-related updates that the firewall receives from Talos are: • Security Intelligence feeds - Reputation intelligence to quickly block connections to or from IP addresses, URLs, and domain names • URL categories and reputation - Controlling access to websites based on the URL’s general classification and risk level"
+  src: threat-capabilities-of-cisco-secure-firewall.txt
+  title: "Threat Capabilities of Cisco Secure Firewall"
+  qual: []
+- id: F108
+  q: Q1.3
+  s: "クラウド型の Management Center の登録キー方式では、キーを機器の CLI に入力する"
+  quote: "The administrator generates a registration key from the Device Onboarding Wizard, which is then entered into the firewall using the CLI (similar to the FMC onboarding workflow)."
+  src: cloud-delivered-firewall-management-center.txt
+  title: "Cloud-delivered Firewall Management Center"
+  qual: ["クラウド型の", "登録キー方式では"]
+- id: F109
+  q: Q1.3
+  s: "1つのアクセス制御ポリシーは複数の機器に割り当てられるが、機器に適用できるのは一度に1つである"
+  quote: "An ACP can be assigned to one or more managed devices. However, a device can only have one ACP deployed at one time."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: ["一度に1つ"]
+- id: F110
+  q: Q1.3
+  s: "アクセス制御ポリシーは Policies > Access Control の New Policy で作る"
+  quote: "Step 1: Create a new Access Control Policy by navigating to Policies > Access Control Step 2: Click New Policy"
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F111
+  q: Q1.3
+  s: "ポリシーを機器に適用するには、Deploy から対象の機器への配備を始める"
+  quote: "Step 10: The access control policy is now ready to deploy to your device. Navigate to Deploy > Deploy this device icon to the right of the device to begin deployment."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F112
+  q: Q1.3
+  s: "版7.2のポリシーのロックは、他の管理者の編集を防ぐ。ロックなしの同時編集は、先に保存した人の変更が残る"
+  quote: "in version 7.2 the Access Control Policy Lock feature provides administrators the ability to lock the policy to prevent other administrators from editing it. Left unlocked, if multiple administrators edit the policy simultaneously, the first administrator who save changes wins, and the other administrators lose their changes."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: ["版7.2の", "ロックなし"]
+- id: F113
+  q: Q1.3
+  s: "ネットワーク分析ポリシーと侵入ポリシーは、機器で動く Snort の版に対応するものが配備される"
+  quote: "As with the Network Analysis policy, you have now created two Intrusion policies, one for Snort 2 and one for Snort 3. When you deploy to your devices, they will receive the Intrusion and Network Analysis policy specific to the Snort version running."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: []
+- id: F114
+  q: Q1.4
+  s: "アプリケーションの検出(application detection)に必要なライセンスは Essentials である"
+  quote: "In the case of non-encrypted protocols such as IoT / SCADA, VoIP apps etc., application detection is done via deep packet inspection and protocol decoding which requires the firewall to investigate 3-5 packets on average. License required: Essentials"
+  src: threat-capabilities-of-cisco-secure-firewall.txt
+  title: "Threat Capabilities of Cisco Secure Firewall"
+  qual: []
+- id: F115
+  q: Q1.4
+  s: "Security Intelligence のフィードの定期更新には、Threat ライセンスが必要である"
+  quote: "A Threat license is required to use SI, which enables the regular update of intelligence feeds. Cisco provides intelligence feeds and the option of using supplemental third-party and custom feeds without a license."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: ["定期更新"]
+- id: F116
+  q: Q1.4
+  s: "侵入ポリシーには Threat、マルウェアとファイルの制御には Malware の有効なライセンスが必要である"
+  quote: "A valid THREAT license (subscription) is required to use Intrusion policies, and a valid Malware license (subscription) is required to enable Malware & File control."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: ["有効な"]
+- id: F117
+  q: Q1.4
+  s: "URL の分類と評価には URL ライセンスが必要で、手動の URL の指定には不要である"
+  quote: "URL filtering controls browser-based HTTP and HTTPS access using URL category and reputation. URL license is required only for URL category and reputation feature, not for manual URL filtering."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices"
+  qual: ["手動の URL の指定には不要"]
+- id: F118
+  q: Q1.4
+  s: "Snort 2 はパケット単位で検査し、複数のパケットに分けた攻撃への対応に限界があった"
+  quote: "Snort 2 is packet-based, and many obfuscation techniques attempt to spread an attack across multiple packets. A better, flow-based detection engine was needed to overcome the inherent limits of packet-based inspection technology."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F119
+  q: Q1.4
+  s: "Snort 3 はフローを単位とする検知エンジンを使い、通信の流れの正規化がしやすい"
+  quote: "After over a decade of development, Cisco released the Open Source version of Snort 3 in January 2021. The new Snort uses a flow-based detection engine. This new engine makes it much easier to normalize network traffic flows without overcoming Snort 2's packet-based limitations."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F120
+  q: Q1.4
+  s: "Snort 3 は、1つの制御スレッドと複数の検知スレッドからなるマルチスレッドのプロセスである"
+  quote: "One of the most anticipated features of Snort 3 addresses one of the most common complaints about Snort 2, its single-threaded nature. Snort 3 is now a multi-threaded process that consists of a single control thread and multiple detection processing threads."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F121
+  q: Q1.4
+  s: "侵入ルールの更新パッケージは、Snort 2 では SRU、Snort 3 では LSP と呼ぶ"
+  quote: "This process is unchanged regardless of the Snort version on your managed devices. The rule update package for Snort 2 is the SRU or Security Rule Update. For Snort 3, this package is an LSP or Lightweight Security Package."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F122
+  q: Q1.4
+  s: "Talos のルールは通常は週2回公開され、重大な更新は臨時にも公開される"
+  quote: "Talos rules are released twice a week as part of the normal release cycle and can also be released out of cycle for critical rule updates."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["通常は", "重大な更新"]
+- id: F123
+  q: Q1.4
+  s: "定期的なルールの取り込みは、Administration > Content Updates > Rule Updates で有効にする"
+  quote: "For Snort 3 rules, have the latest LSP update by enabling Recurring Rule Update Imports. Go to Administration > Content Updates > Rule Updates."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices"
+  qual: ["定期的な"]
+- id: F201
+  q: Q1.5
+  s: "プレフィルタは、負荷の高い検査に接続を渡す前の、アクセス制御の第1段階と考えられる"
+  quote: "Prefiltering can be thought of as the first phase of access control before the firewall passes connections onto more resource-intensive evaluation controls. A prefilter policy uses limited, outer-header criteria to process connections quickly."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F202
+  q: Q1.5
+  s: "復号ポリシーを設定した場合、その評価は侵入ポリシーやファイルポリシーより前に行う"
+  quote: "If configured, Decryption Policy evaluation occurs before an Intrusion or File Policy"
+  src: decryption-policy.txt
+  title: "Decryption Policy"
+  qual: ["設定した場合"]
+- id: F203
+  q: Q1.5
+  s: "Security Intelligence は、接続をアクセス制御ポリシーに渡す前に適用する防御である"
+  quote: "Security Intelligence (SI) is another early defense against malicious activity applied before passing connections to the access control policy for further processing."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F204
+  q: Q1.5
+  s: "機器に入ったパケットは、既存の接続か、復号や NAT が要るかなどの確認の後、アクセス制御に渡る"
+  quote: "As packets ingress the firewall, many checks occur. For example, is the packet part of an existing connection, and does the packet require decryption or network address translation? Once the packet has had these checks applied, it passes into the Access Control Policy (ACP)."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: ["など"]
+- id: F205
+  q: Q1.6
+  s: "プレフィルタは、外側のヘッダという限られた条件で接続を素早く処理する"
+  quote: "A prefilter policy uses limited, outer-header criteria to process connections quickly. The rule actions available in a prefilter policy are Fastpath, Block and Analyze."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: ["外側のヘッダ"]
+- id: F206
+  q: Q1.6
+  s: "プレフィルタの Block は、L3/L4 の条件で分かる接続を、できるだけ早い段階で遮断する"
+  quote: "The prefilter policy's Block rule action allows the system to block connections at the earliest possible stage as they traverse the firewall. Useful for identifiable connections that can be blocked using basic layer-3/4 criteria, discarding them without requiring too much processing overhead."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: ["L3/L4 の条件で分かる"]
+- id: F207
+  q: Q1.6
+  s: "プレフィルタの Analyze は、接続を Security Intelligence やアクセス制御などの次の段階に渡す"
+  quote: "The Analyze rule action tells the policy to pass the connections to the next control point in the packet flow process, including sending the connections to the Security Intelligence checks, access control policy and potentially more advanced controls such as NGIPS and Malware control."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: ["など"]
+- id: F208
+  q: Q1.6
+  s: "既定のプレフィルタポリシーは、全ての通信をアクセス制御ポリシーに渡す"
+  quote: "Many admins use the default prefilter policy, which directs all traffic to the access control policy."
+  src: logging-best-practices.txt
+  title: "Logging Best Practices"
+  qual: ["既定の"]
+- id: F209
+  q: Q1.7
+  s: "アクセス制御の各ルールには、一致した通信の扱いを決める動作が必要である"
+  quote: "Each rule within an access policy requires an associated action determining how to handle the traffic that matches a rule. Figure 1 below details the various rule actions. Additional properties define how to record the activity in the form of logs or alerts."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F210
+  q: Q1.7
+  s: "ルールは上から順に評価し、一致した時点で動作を適用して後のルールは評価しない。Monitor は例外"
+  quote: "Normal rule processing is from top to bottom. As soon as a rule matches a given connection, the rule action is applied to the traffic (Trust, Allow, Block, etc.) and no further rules are evaluated. The exception is the Monitor action which allows the traffic to continue to be evaluated by subsequent rules."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Monitor は例外"]
+- id: F211
+  q: Q1.7
+  s: "Monitor のルールは通信を記録し、許可か拒否かは後のルールとの照合で決まる"
+  quote: "Rule 1: Monitor evaluates traffic first to track and log network traffic. The system continues matching traffic against additional rules to determine whether to permit or deny it."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F212
+  q: Q1.7
+  s: "Trust に一致した通信は追加の検査なしで通るが、認証の要求と帯域制限は適用される"
+  quote: "Rule 2: Trust evaluates traffic next. Matching traffic is allowed to pass to its destination without further inspection, though it is still subject to identity requirements and rate limiting."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F213
+  q: Q1.7
+  s: "Block に一致した通信は、追加の検査なしで遮断する"
+  quote: "Rule 3: Block evaluates traffic third. Matching traffic is blocked without further inspection. Traffic that does not match continues to the final rule."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F214
+  q: Q1.7
+  s: "Interactive Block は利用者が遮断を回避でき、通常は警告の文を表示する"
+  quote: "(Optional) Interactive Block allows a user to bypass the block if deemed appropriate. Typically, a user-defined warning message is displayed alongside an interactive block explaining the company security policy."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: ["通常は"]
+- id: F215
+  q: Q1.7
+  s: "Allow のルールは、ファイル検査だけ、侵入の検査だけ、追加の検査なし、のいずれにも設定できる"
+  quote: "Remaining non-prohibited, non-malicious traffic is allowed to its destination, though it is still subject to identity requirements and rate limiting. You can configure Allow rules that perform only file inspection, or only intrusion inspection, or no further inspection."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F216
+  q: Q1.7
+  s: "新しいポリシーは、独自のルールがなければ、全ての通信を既定の動作で処理する"
+  quote: "A newly created policy (without any custom rules) directs managed devices targeted by that policy to handle all traffic using the default action."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: ["独自のルールがなければ"]
+- id: F217
+  q: Q1.7
+  s: "既定の動作は、SI や SSL の検査で遮断されず、どのルールにも一致しない通信に適用する"
+  quote: "the default action applies to the traffic that: is not on a Security Intelligence block list is not blocked by SSL inspection does not match any of the rules in the policy defined by the administrator"
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F218
+  q: Q1.7
+  s: "既定の動作は、遮断、検査なしの信頼、侵入とネットワーク検出の分析のいずれかに設定できる"
+  quote: "The default action can be set to block traffic, trust traffic without further inspection or analyze traffic for intrusion and discovery data."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F219
+  q: Q1.7
+  s: "多くの導入では、既定の動作を全て遮断にしてログに残すのが推奨される"
+  quote: "In this scenario, the default action performs a Block All, which is considered best practice in most deployments, as any traffic that hasn't explicitly been allowed or denied per your organization's strategic security policy should be blocked and logged for further analysis."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: ["多くの導入では"]
+- id: F220
+  q: Q1.7
+  s: "URL やアプリケーションのルールを先に置き、侵入やファイルの検査が要る負荷の高いルールは後に置く"
+  quote: "Rules that filter on URL or application should come next, followed by the more resource-intensive rules that require the traffic to be processed further by Intrusion and/or file policies."
+  src: access-control-policy.txt
+  title: "Access Control Policy (FMC v7.2)"
+  qual: []
+- id: F221
+  q: Q1.8
+  s: "侵入ポリシーは、アクセス制御の Allow のルールの Inspection タブで指定する"
+  quote: "Allow rules in the Access Control Policy are the primary method to enable Snort deep packet inspection on network traffic. This is done by specifying an Intrusion policy on the Inspection tab for an Allow rule."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F222
+  q: Q1.8
+  s: "ファイルポリシーは、動作が Allow、Interactive Block、Interactive Block with reset のルールに付けられる"
+  quote: "Step 4: On the Add Rule window, go to the Inspection tab to associate a file policy with this access rule. A single file policy can be associated with an access control rule whose action is Allow, Interactive Block, or Interactive Block with reset."
+  src: malware-and-file-policy.txt
+  title: "Malware and File Policy"
+  qual: []
+- id: F223
+  q: Q1.8
+  s: "ファイルポリシーを付けたルールでは、一致した通信のファイルを通す前に検査する"
+  quote: "Associating a file policy to an access control rule ensures that before the system passes a file in traffic that matches an access control rule's conditions, it first inspects the file."
+  src: malware-and-file-policy.txt
+  title: "Malware and File Policy"
+  qual: []
+- id: F224
+  q: Q1.8
+  s: "ファイルポリシーは、アクセス制御ポリシーの既定の動作には選べない"
+  quote: "Note A file policy cannot be chosen as the default action for an access control policy."
+  src: malware-and-file-policy.txt
+  title: "Malware and File Policy"
+  qual: []
+- id: F225
+  q: Q1.8
+  s: "ネットワーク分析ポリシーの inspector(Snort 2 では preprocessor)は、通信を解読し正規化する"
+  quote: "The Network Analysis Policy controls the more advanced settings such as preprocessors (Snort 2) or Inspectors (Snort 3). These components are critical to the detection/inspection process because they decode and normalize network traffic."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: []
+- id: F226
+  q: Q1.8
+  s: "ネットワーク分析ポリシーは、侵入ポリシーと同じ基本ポリシーを使う"
+  quote: "The most important thing to remember about the Network Analysis Policy is that it should use the same base policy as your Intrusion policy. Base policies are explained below."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: []
+- id: F227
+  q: Q1.8
+  s: "既定のネットワーク分析ポリシーは、アクセス制御ポリシーの詳細設定で指定し、初期値は Balanced である"
+  quote: "The Network Policy is assigned to the Access Control Policy under Advanced settings of the Access Control Policy > Network Analysis and Intrusion Policies > Default Network Analysis Policy. Balanced Security and Connectivity is selected by default."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices"
+  qual: []
+- id: F228
+  q: Q1.9
+  s: "アプリケーションや URL が判明する前に通過するパケットは、ポリシーの他のルールで評価されない"
+  quote: "However, identifying the application or URL in a connection requires one or more data packets to pass through the firewall as the application or URL is determined. Because of how Snort inspects traffic, these packets that pass before the application or URL are identified do not get evaluated by other rules in the policy."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F229
+  q: Q1.9
+  s: "詳細設定の「Intrusion Policy used before Access Control rule is determined」で、判別中の通信を調べる"
+  quote: "To address this behavior, the Access Control policy contains an Advanced setting called \"Intrusion Policy used before Access Control rule is determined.\" This setting allows the user to select an Intrusion policy that will evaluate the traffic while an application or URL is being identified."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F230
+  q: Q1.9
+  s: "Cisco は、アプリケーションのルールを使う予定がなくても、判別前の侵入ポリシーの選択を勧める"
+  quote: "Even if you are not planning this now, Cisco recommends selecting an Intrusion policy in case you decide to add Application rules in the future."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: ["予定がなくても"]
+- id: F231
+  q: Q1.9
+  s: "Snort 3 では、URL やアプリケーションの条件を使うとき、判別前の侵入ポリシーの指定がより重要になる"
+  quote: "Because of the way Snort 3 performs inspection, this setting is more critical than it is for Snort 2. The use of application identification or URL rules in your Access Control policy has a greater potential to allow traffic to pass uninspected unless you specify an Intrusion policy in the Advanced setting mentioned above."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Snort 3 では"]
+- id: F232
+  q: Q1.9
+  s: "ファイアウォールは見える通信しか検査できないため、侵入の検査が要る暗号化通信は復号する"
+  quote: "Decrypt selected encrypted traffic when intrusion inspection is required; the firewall can inspect only traffic it can see."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices"
+  qual: ["侵入の検査が要る"]

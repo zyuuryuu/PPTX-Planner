@@ -1,0 +1,524 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch3
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 対比するスライドは、左右の2つを同じ項目の行で比べ、同じ順に並べる
+  - 手順のスライドは、左から右に3段か4段で並べる。段の名前は体言止めにし、行う操作と画面の場所を書く
+  - 枝分かれのスライドは、問いを1つか2つに絞り、行き先に、行う操作か結果を書く
+  - 推奨されるほうを1つの強調の色で示し、ほかの箇所に同じ色を使わない
+  - 版による違いは、図の中の近い場所に、版の番号とともに書く
+  - 略語と製品に固有の語が初めて出るスライドでは、図の中に短い説明を添える
+  - 例のスライドは、架空の例であることを示し、事実にない件数、名前、IP アドレスを作らない
+  slides:
+  - id: ch3-s1
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch3-s2
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch3-s3
+    relation: causality
+    real: false
+    reason: null
+  - id: ch3-s4
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch3-s5
+    relation: structure
+    real: false
+    reason: null
+  - id: ch3-s6
+    relation: structure
+    real: false
+    reason: null
+  - id: ch3-s7
+    relation: structure
+    real: false
+    reason: null
+  - id: ch3-s8
+    relation: structure
+    real: false
+    reason: null
+  - id: ch3-s9
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch3-s10
+    relation: structure
+    real: false
+    reason: null
+slides:
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: どのような検知を、誤検知と呼ぶか
+  title: 誤検知と呼ぶ検知
+  point: 誤検知は、害のない正当な通信に、アラートを出すか遮断してしまうことである
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.6
+  evidence:
+  - F506
+  - F049
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: 誤検知が起きると、通信は止まるか
+  title: 検査のモードによる影響の違い
+  point: Block のルールの誤検知は、検知モードではアラートだけになり、防御モードでは接続を切る
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.6
+  evidence:
+  - F012
+  - F075
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-1
+  question: 有効なルールを増やすと、誤検知はどうなるか
+  title: 有効なルールの数との関係
+  point: 有効なルールが多いポリシーほど、導入後に誤検知を減らす調整が増える見込みである
+  qualifiers: []
+  not_copied:
+  - qualifier: 可能性が高い
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.6
+  evidence:
+  - F001
+  - F302
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-1
+  question: 誤検知を減らすほど、よい設定になるか
+  title: 検知漏れとの釣り合い
+  point: 誤検知を抑えるために条件を絞ったルールは、新しい攻撃を見逃す場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.6
+  evidence:
+  - F301
+  - F041
+- id: ch3-s5
+  chapter: ch3
+  section: ch3-2
+  question: ルールは、どのような形で書かれているか
+  title: ヘッダと本体の構成
+  point: Snort のルールは、対象の通信と動作を決めるヘッダと、中身の条件を書く本体からなる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F304
+  - F306
+  - F308
+- id: ch3-s6
+  chapter: ch3
+  section: ch3-2
+  question: ルールの最初の行から、何が分かるか
+  title: ヘッダの読み方
+  point: ヘッダは、一致したときの動作と、対象のプロトコルやアドレス、ポートと向きを示す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F305
+  - F308
+  - F755
+- id: ch3-s7
+  chapter: ch3
+  section: ch3-2
+  question: ルールの本体には、何が書かれているか
+  title: 本体のオプション
+  point: 本体のオプションは、イベントに出る説明の文と、パケットや接続に求める条件を示す
+  qualifiers: []
+  not_copied:
+  - qualifier: 全てのオプションが真と評価されたときにだけ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F309
+  - F310
+  - F311
+  - F307
+- id: ch3-s8
+  chapter: ch3
+  section: ch3-2
+  question: イベントに付く3つの番号は、何を示すか
+  title: ルールの番号
+  point: GID は検知した Snort の部分、SID は個々のルール、Rev はルールの改訂の番号を示す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F313
+  - F314
+  - F316
+  - F317
+- id: ch3-s9
+  chapter: ch3
+  section: ch3-2
+  question: ルールの動作によって、通信の扱いはどう違うか
+  title: 動作による落とし方の違い
+  point: 侵入のルールの Block は接続を、Drop は一致したパケットだけを落とし、Alert はどちらも落とさない
+  qualifiers: []
+  not_copied:
+  - qualifier: Prevention モード
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: TCP なら
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F028
+  - F320
+  - F321
+  - F322
+  - F323
+- id: ch3-s10
+  chapter: ch3
+  section: ch3-2
+  question: 多数のルールは、どうまとめられているか
+  title: ルールグループとレベル
+  point: Snort 3 のルールはグループにまとめられ、グループごとにセキュリティレベルを持つ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F324
+  - F511
+facts:
+- id: F001
+  statement: 有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込みである
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 見込み
+  origin: Cisco
+  verified: true
+- id: F012
+  statement: 検知モードでは、Block のルールに一致してもアラートだけを出す
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - 検知モード
+  origin: Cisco
+  verified: true
+- id: F028
+  statement: Alert は、イベントだけを生成し、パケットも接続も落とさない
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F041
+  statement: 調整は、検知の範囲を弱めずに誤検知を減らすものとする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F049
+  statement: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F075
+  statement: 防御モードでは、Block のルールに一致すると、アラートを出し、接続を落とす
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F301
+  statement: 従来の侵入ルールは誤検知を抑えるため特定的で、新種や亜種の攻撃を検知できない場合がある
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F302
+  statement: 検証用でルール数が極めて多いポリシーは、誤検知が多く本番の通信に影響する可能性が高い
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 可能性が高い
+  origin: Cisco
+  verified: true
+- id: F304
+  statement: Snort のルールは、ヘッダと本体の2つの主な部分で構成される
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F305
+  statement: ルールヘッダは、一致時の動作と、対象のプロトコル、アドレス、ポート、向きを定める
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F306
+  statement: ヘッダは最初の括弧までの部分で、本体は2つの括弧の間の部分である
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F307
+  statement: ルールの動作は、全てのオプションが真と評価されたときにだけ実行される
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - 全てのオプションが真と評価されたときにだけ
+  origin: Snort
+  verified: true
+- id: F308
+  statement: 例のルールはヘッダ「alert tcp $EXTERNAL_NET 80 -> $HOME_NET any」と、msg や flow、content などの本体を持つ
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F309
+  statement: msg は、ルールの目的を要約する文で、そのルールのイベントと一緒に出力される
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F310
+  statement: content は、パケットのデータに対する基本的なパターン照合を行うオプションである
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F311
+  statement: flow は、通信の向きや TCP 接続の確立など、セッションの性質を調べるオプションである
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F313
+  statement: GID は、イベントを生成した Snort の部分を識別する番号である
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F314
+  statement: FMC では、標準テキストルールの GID は 1 か 1000〜2000、共有オブジェクトルールの GID は 3 である
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F316
+  statement: SID は、個々の Snort ルールを一意に識別する番号である
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F317
+  statement: Rev はルールの改訂番号で、ルールを変更するたびに 1 ずつ増やす決まりである
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F320
+  statement: Prevention モードでは、一致した Block のルールは、イベント(アラート)を作り、接続を落とす
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - Prevention モード
+  origin: Cisco
+  verified: true
+- id: F321
+  statement: Drop は、イベントを生成して一致したパケットを落とすが、その接続の後続の通信は遮断しない
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F322
+  statement: Reject は、パケットを落として接続の以後の通信を遮断し、TCP なら両端にリセットを送る
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - TCP なら
+  origin: Cisco
+  verified: true
+- id: F323
+  statement: Rewrite は、イベントを生成し、replace オプションに従ってパケットの内容を書き換える
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F324
+  statement: ルールグループはルールの論理的なまとまりで、探しやすさとセキュリティレベルの管理を助ける
+  kind: fact
+  source: Intrusion Overview(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F506
+  statement: Security Over Connectivity は、正当な通信にアラートを出すか落とし得る異常検知のルールを多く有効にする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F511
+  statement: Snort 3 では、ルールグループごとに Security Level(1〜4)があり、基本ポリシーに対応する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F755
+  statement: ルールは、パケットの送信元と宛先の IP アドレスがルールの指定に合うときだけ一致する
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

@@ -1,0 +1,715 @@
+# 作業票 1/2
+# 章の作業票(tools/chapter_brief.py が作った。直さない)
+chapter_id: ch9
+note: tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引きの詳しい版。Firepower と呼ばれてきた製品に慣れていない読み手のために、仕組み、画面、手順から説明する。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  Firepower と呼ばれてきた製品に慣れておらず、これから FMC でイベントを見て、侵入ポリシーなどの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎(IP アドレス、ポート、TCP、TLS、NAT)。Web の画面での管理の操作。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、画面の見方が分からないまま、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 150
+
+  - 例: 架空の例を2つ、最後の章に置く。架空であることを示す
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+chapter:
+  id: ch9
+  kind: body
+  title: 調整の後の確認と見直し
+  question: 調整した後に、何を確かめ、どう保つか
+  point: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+  claims:
+  - C6
+  sections:
+  - id: ch9-1
+    title: 適用と確認
+    point: 影響の小さい時間に適用し、大きな検査の変更の前後で、イベントと性能を比べる
+    from:
+    - Q6.1
+  - id: ch9-2
+    title: 調整の戻し方
+    point: ルールの動作は個別に既定へ戻せるが、設定の全体を戻すロールバックは、既存の接続を切る
+    from:
+    - Q6.2
+  - id: ch9-3
+    title: 定期の見直し
+    point: ルールの更新は独自の設定を残すため、手動の設定と例外を見直し、残る誤検知は Cisco に報告する
+    from:
+    - Q6.3
+  slides: 10
+  slides_reason: 手順が中心で、反論が少ないため、少なく充てる
+qualifiers_at: footnote
+slides:
+- id: ch9-s1
+  chapter: ch9
+  section: ch9-1
+  question: 適用の前に、変更の中身を見られるか
+  title: 適用の前の確認
+  point: 適用の前に、プレビューで変更を見比べ、検証のエラーを直す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.1
+  evidence:
+  - F901
+  - F902
+  proof:
+    relation: process
+    real: false
+    show: 左から右に4段で並べる。1段目「変更の見比べ」は、適用前のプレビューの Comparison View を開き、前回の適用以降の機器の設定変更を左右で見比べる。2段目「検証結果の確認」は、警告とエラーを分け、「警告は無視して続けられる」「エラーがあると適用できない」と書く。3段目「エラーの修正」は、エラーの原因になった設定を直す。4段目「適用」は、設定を機器に反映する。Comparison View には「変更を左右に並べる画面」と短い説明を添える
+    focus: 警告は残っていても適用できるが、エラーは直すまで適用できないこと
+    facts:
+    - F901
+    - F902
+    axis: null
+    base: none
+    holds:
+    - ordered
+- id: ch9-s2
+  chapter: ch9
+  section: ch9-1
+  question: 設定は、いつ適用すればよいか
+  title: 適用する時間帯
+  point: 適用は、保守の時間帯か、中断の影響がいちばん小さい時間に行う
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.1
+  evidence:
+  - F903
+  - F904
+  - F1027
+  - F1028
+  - F1138
+  - F1139
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 上に、Cisco が強く推奨する適用の時間「保守の時間帯か、中断の影響が最も小さい時間」を置く。その下に、理由となる影響を「状況」「通信への影響」の2列、3行の表で並べる。1行目は「一部の設定の適用で Snort が再起動する」と「検査が中断する。通信が落ちるか検査なしで通るかは、機器の扱いで決まる」。2行目は「inline の構成で、Fail Open の Down が無効」と「再起動中の通信は落ちる」。3行目は「inline の構成で、Fail Open の Down が有効」と「再起動中の通信は検査なしで通る」。表の下に「Snort は、通信を検査するエンジン」「Fail Open の Down は、Snort の再起動中に通信を通すかを決める設定」と短い説明を添える。Fail Open の Down の既定は有効(検査なしで通す)だと添える
+    focus: 一部の設定の適用では、通信が落ちるか、検査なしで通る時間ができること
+    facts:
+    - F903
+    - F904
+    - F1027
+    - F1028
+    - F1138
+    - F1139
+    axis: 適用で Snort が再起動するときの通信への影響
+    base: none
+    holds: []
+- id: ch9-s3
+  chapter: ch9
+  section: ch9-1
+  question: 適用すると、つながったままの通信にも効くか
+  title: 既存の接続への効き方
+  point: 適用した新しいアクセス制御のルールは、適用の前からある接続には効かない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.1
+  evidence:
+  - F905
+  proof:
+    relation: contrast-options
+    real: false
+    show: 左に「適用の前からある接続」、右に「適用の後に始まる接続」を置き、同じ2行で比べる。1行目「接続が始まる時点」は、左が「新しいルールの適用より前」、右が「新しいルールの適用より後」。2行目「新しいアクセス制御のルール」は、左が「適用されない」、右が「既存の接続の制約は当てはまらない」。下に「アクセス制御のルールの話で、侵入のルールの話ではない」と添える
+    focus: 新しいアクセス制御のルールを適用しても、適用の前からある接続には効かないこと
+    facts:
+    - F905
+    axis: null
+    base: none
+    holds:
+    - comparable
+    - opposed
+- id: ch9-s4
+  chapter: ch9
+  section: ch9-1
+  question: 調整の結果は、どう確かめるか
+  title: 変更の前後で比べる項目
+  point: 大きな検査の変更の前後で、イベントの件数や性能などを比べる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.1
+  evidence:
+  - F045
+  - F906
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段で並べる。1段目「変更前の記録」は、4つの項目の値を控える。2段目「大きな検査の変更」は、変更を適用する。3段目「変更後の比較」は、同じ4つの項目を変更前の値と比べる。1段目と3段目に、同じ順で「イベントの件数」「アプリケーションの状態」「スループット」「Snort(通信を検査するエンジン)の資源の使用」を書く。3段目に「Unified Events の Go Live で、イベントを実時間で表示できる」と添える
+    focus: 大きな検査の変更では、前と後で同じ4つの項目を比べること
+    facts:
+    - F045
+    - F906
+    axis: null
+    base: none
+    holds:
+    - ordered
+    - comparable
+- id: ch9-s5
+  chapter: ch9
+  section: ch9-2
+  question: 変えたルールを、1つだけ元に戻せるか
+  title: ルールの動作の戻し方
+  point: 変えたルールの動作は、Revert to default で、システムの既定の動作に戻る
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.2
+  evidence:
+  - F086
+  - F1127
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段で並べる。1段目「変えた動作」は、侵入のルールの動作が、既定から変えた状態であること。2段目「既定への復帰」は、Snort 3 の侵入ポリシーの編集で Revert to default を選ぶこと。3段目「既定の動作」は、侵入のルールがシステムの既定の動作に戻ること。Revert to default に「既定に戻す操作」、ルールの動作に「一致した通信をどう扱うかの設定」と短い説明を添える。2段目に、Rule Action のリストで Revert to default を選ぶことと、元の値に手で戻しても Overridden のままであることを書く
+    focus: Revert to default で戻る先は、システムの既定の動作であること
+    facts:
+    - F086
+    - F1127
+    axis: null
+    base: none
+    holds:
+    - ordered
+- id: ch9-s6
+  chapter: ch9
+  section: ch9-2
+  question: 設定の全体を戻すと、通信に影響はあるか
+  title: ロールバックの影響
+  point: ロールバックは、選んだ機器の設定を前の版に戻すが、既存の接続を全て切る
+  qualifiers: []
+  not_copied:
+  - qualifier: 現在の版より前
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Management Center をアップグレードすると
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q6.2
+  evidence:
+  - F043
+  - F044
+  - F909
+  - F910
+  proof:
+    relation: causality
+    real: false
+    show: 左に原因の箱「ロールバック(機器の設定を前の版に戻す操作)」を置き、「Deploy > Deployment History の Rollback から、選んだ機器だけに行う」と書く。右へ矢印を2本引き、結果の箱「既存の接続が全て切れる」と「ルーティングテーブルが初期化される」につなぐ。左の箱の下に、戻せる範囲として「現在の版より前の直近10版まで」「Management Center(管理側の製品)をアップグレードすると、前のソフトウェアの版で作られた設定の版は使えない」を添える
+    focus: 設定を戻す操作そのものが、選んだ機器の既存の接続を全て切ること
+    facts:
+    - F043
+    - F044
+    - F909
+    - F910
+    axis: null
+    base: none
+    holds:
+    - causal
+- id: ch9-s7
+  chapter: ch9
+  section: ch9-2
+  question: 変更の前に、何を用意しておくか
+  title: 戻すための備え
+  point: 本番の変更の前に、確認済みのポリシーのバックアップと、ロールバックの手順書を用意する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.2
+  evidence:
+  - F087
+  - F911
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 「本番の変更の前に用意するもの」として、2つの項目を並べる。1つ目は「確かめたポリシーのバックアップ」、2つ目は「文書にしたロールバック(設定を前の版に戻す操作)の手順」。1つ目の項目に、注意として「Import/Export は、FMC(Management Center、管理側の製品)の間で設定を複製する機能で、バックアップの手段ではない」と添える
+    focus: バックアップと手順の2つを変更の前にそろえ、Import/Export をバックアップの代わりにしないこと
+    facts:
+    - F087
+    - F911
+    axis: 本番の変更の前に用意するもの
+    base: none
+    holds: []
+- id: ch9-s8
+  chapter: ch9
+  section: ch9-3
+  question: ルールが更新されると、調整は消えるか
+  title: ルールの更新と独自の設定
+  point: ルールの更新は毎週届くが、独自に変えた設定は上書きしない
+  qualifiers: []
+  not_copied:
+  - qualifier: ルール更新の影響を受けた
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q6.3
+  evidence:
+  - F046
+  - F047
+  - F1026
+  proof:
+    relation: structure
+    real: false
+    show: 1つの侵入ポリシーを大きな枠で描き、中を2つに分ける。上の部分は「独自に変えた設定」で、「ルールの更新は上書きしない」と書く。下の部分は「システムが提供するルール」で、枠の外の「LSP(侵入のルールの更新)、毎週火曜日と木曜日」から矢印を引く。枠の右に「更新の影響を受けたポリシーは古いと表示され、再び適用するまで変更が効かない」と添える
+    focus: 更新が届いても独自に変えた設定は残り、更新の変更は再び適用して初めて効くこと
+    facts:
+    - F046
+    - F047
+    - F1026
+    axis: null
+    base: none
+    holds:
+    - contained
+    - distinct-kinds
+- id: ch9-s9
+  chapter: ch9
+  section: ch9-3
+  question: どの設定を、定期的に見直すか
+  title: 残った設定と登録
+  point: 手動で有効にしたルール、例外の登録、復号の除外は、今も要るかを定期的に見直す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.3
+  evidence:
+  - F048
+  - F070
+  - F088
+  - F1134
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 「定期的に見直す設定」「見直すこと」の2列、5行の表で並べる。1行目は「手動で有効にした侵入のルール」と「今も要るか」。2行目は「Do Not Block(遮断しない相手)の登録」、3行目は「EVE の例外」、4行目は「URL の例外」、5行目は「復号の除外」で、いずれも「要らなくなった登録を消す」。表の下に「侵入、マルウェア、EVE、DNS、URL、ポートスキャンのイベントは、誤検知と遮断の漏れの両方について見直す」と添える。EVE に、TLS を使うアプリケーションとプロセスを見分ける機能、と説明を添える
+    focus: 手動で有効にしたルールも、例外や除外の登録も、今も要るかを定期的に見直す対象であること
+    facts:
+    - F048
+    - F070
+    - F088
+    - F1134
+    axis: 定期的に見直す設定の種類
+    base: none
+    holds: []
+- id: ch9-s10
+  chapter: ch9
+  section: ch9-3
+  question: ルールそのものに問題があるときは、どうするか
+  title: 害のない通信で反応するルールの報告
+  point: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.3
+  evidence:
+  - F049
+  - F919
+  - F920
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段で並べる。1段目「機器の選択」は、System > Health > Monitor で機器を選ぶ。2段目「元の状態の保存」は、問題を直す変更の前に、トラブルシューティングファイル(元の状態を残すファイル)を生成する。3段目「Cisco への報告」は、害のない通信でアラートを出す侵入のルールを、Cisco の技術サポートに報告する。3段目に「2014年の文書の案内」と添える
+    focus: 設定を変える前に元の状態を残し、ルールそのものの問題は Cisco の技術サポートに報告すること
+    facts:
+    - F049
+    - F919
+    - F920
+    axis: null
+    base: none
+    holds:
+    - ordered
+neighbors:
+- chapter: ch8
+  slides:
+  - id: ch8-s1
+    title: EVE の働き
+    point: EVE は、暗号化されていないハンドシェイクを調べ、通信元のアプリケーションを推定する
+  - id: ch8-s2
+    title: EVE を有効にする場所
+    point: EVE は、アクセス制御ポリシーの Advanced Settings で有効にする
+  - id: ch8-s3
+    title: EVE の初めのモード
+    point: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
+  - id: ch8-s4
+    title: 脅威の信頼度と遮断のしきい値
+    point: 遮断を有効にすると、EVE は、脅威の信頼度がしきい値以上のマルウェアのプロセスを遮断する
+  - id: ch8-s5
+    title: EVE の例外の作り方
+    point: EVE の誤った遮断は、プロセス名や IP アドレスで範囲を絞った例外を加え、理由を書いて直す
+  - id: ch8-s6
+    title: 検出の設定の場所
+    point: ポートスキャンの検出は、侵入ポリシーではなく、アクセス制御ポリシーの Threat Detection で設定する
+  - id: ch8-s7
+    title: 検出モードと感度の初期設定
+    point: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後にだけ防御モードへ移す
+  - id: ch8-s8
+    title: 感度の違い
+    point: 感度を下げると誤検知は抑えられるが、遅いスキャンなどを見逃す場合がある
+  - id: ch8-s9
+    title: 検出から外すホスト
+    point: Ignore Scanner に加えるのは、スキャンに似た通信が想定される、確認済みの送信元だけにする
+  - id: ch8-s10
+    title: 遮断の期間と解除
+    point: 防御モードの遮断は、設定した期間の後に自動で解けるが、同じ相手を再び遮断する場合がある
+  - id: ch8-s11
+    title: フィードの更新
+    point: フィードは、既定で2時間ごとに Management Center で更新され、機器にも定期的に届く
+  - id: ch8-s12
+    title: 独自のフィードの始め方
+    point: 新しいか信頼度の低い独自のフィードは、監視だけで始め、一致を見直してから遮断にする
+  - id: ch8-s13
+    title: Do Not Block に加える例外
+    point: Block のリストによる誤った遮断は、確認済みの例外だけを Do Not Block に加えて直す
+  - id: ch8-s14
+    title: イベントからの登録
+    point: イベントの IP アドレスや URL を右クリックすると、Do Not Block のリストに加えられる
+  - id: ch8-s15
+    title: URL の評価と遮断の範囲
+    point: 評価が Untrusted の URL は遮断し、Questionable の遮断は厳しい方針の組織に限る
+  - id: ch8-s16
+    title: URL の例外のルール
+    point: URL の例外のルールは、同じ通信に当たる一般のルールより上に置く
+  - id: ch8-s17
+    title: 分類と評価への異議
+    point: URL の分類や評価に同意できないときは、検索の結果の Dispute から異議を申し立てられる
+  - id: ch8-s18
+    title: ファイルのルールの動作
+    point: ファイルのルールでは、記録して通す動作と、種類や判定で遮断する動作を選べる
+  - id: ch8-s19
+    title: マルウェアの判定の種類
+    point: AMP クラウドの判定は Malware、Clean、Unknown で、照会できないと Unavailable になる
+  - id: ch8-s20
+    title: ファイルの判定の上書き
+    point: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- chapter: ch10
+  slides:
+  - id: ch10-s1
+    title: スキャナの例の問題
+    point: 架空の例では、社内の脆弱性スキャナの通信から、多数の侵入イベントが出る
+  - id: ch10-s2
+    title: スキャナの例で確かめる原因
+    point: この例では、ルールに一致した理由と送信元のホストを見て、正規のスキャナだと確かめる
+  - id: ch10-s3
+    title: スキャナの例で選ぶ方法
+    point: この例では、Cisco が Fastpath の例に挙げるスキャナの通信に限って、全ての検査を外す
+  - id: ch10-s4
+    title: スキャナの例で変更後に見る項目
+    point: この例では、イベントの件数を前後で比べ、スキャナが使われているかを定期的に見直す
+  - id: ch10-s5
+    title: 業務の例の問題
+    point: 架空の例では、業務アプリケーションの想定どおりの動作に、同じルールが何度も反応する
+  - id: ch10-s6
+    title: 業務の例で確かめる原因
+    point: この例では、パケットとルールの情報を照らし、攻撃ではなく想定どおりの動作だと確かめる
+  - id: ch10-s7
+    title: 業務の例で選ぶ方法
+    point: この例では、業務の通信用にアクセス制御のルールを分け、該当の侵入のルールを止めたポリシーを付ける
+  - id: ch10-s8
+    title: 業務の例で変更後に見る項目
+    point: この例では、残した検査のイベントを前後で比べ、分けたポリシーを定期的に見直す
+facts:
+- id: F043
+  statement: ロールバックは、既存の接続を全て切り、ルーティングテーブルを初期化する
+  kind: fact
+  source: Configuration Deployment(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Rollback is a disruptive operation. Executing a rollback terminates all existing connections and resets routing tables
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F044
+  statement: ロールバックで戻せるのは、現在の版より前の直近10版までである
+  kind: fact
+  source: Configuration Deployment(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: You can roll back to any one of the last 10 versions before the currently deployed version.
+  qualifiers:
+  - 現在の版より前
+  origin: Cisco
+  verified: true
+- id: F045
+  statement: 大きな検査の変更の前後で、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を比べる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Compare event volume, application health, throughput, and Snort resource utilization before and after major inspection changes.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 大きな検査の変更
+  origin: Cisco
+  verified: true
+- id: F046
+  statement: LSP の更新の頻度は、毎週火曜日と木曜日である
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: leave the import frequency as per the LSP update frequency which is every Tuesday and Thursday
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F047
+  statement: ルールの更新は、独自に変えた設定を上書きしない
+  kind: fact
+  source: Updates(Management Center Administration Guide、7.6 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/760/management-center-admin-76/system-updates.html
+  as_of: 7.6 版
+  superseded_by: null
+  quote: Updates do not override customized settings.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F048
+  statement: 手動で有効にしたルールは、今も要るかを定期的に見直す
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: If you manually enable rules, you should revisit them regularly to ensure they are still needed based on the current threats in your network.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 手動で有効にしたルール
+  origin: Cisco
+  verified: true
+- id: F049
+  statement: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: If you find a Snort rule that triggers alerts on benign traffic, please report it to Cisco Technical Support.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F070
+  statement: Do Not Block の登録、EVE の例外、URL の例外、復号の除外は定期的に見直し、要らなくなった登録を消す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Review Do Not Block entries, EVE exceptions, URL exceptions and decryption bypasses periodically. Remove entries that are no longer required.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F086
+  statement: ルールの動作は、Revert to default で、システムの既定の動作に戻る
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Revert to default —Reverts to the system default action.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F087
+  statement: 本番の変更に備え、確かめたポリシーのバックアップと、文書にしたロールバックの手順を用意しておく
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Keep a tested policy backup and a documented rollback process for production changes.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F088
+  statement: 侵入、マルウェア、EVE、DNS、URL、ポートスキャンのイベントを、誤検知と遮断の漏れの両方について見直す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Review intrusion, malware, EVE, DNS, URL, and portscan events for false positives and missed enforcement.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F901
+  statement: 適用前のプレビューの Comparison View は、前回の適用以降の機器の設定変更を左右に並べて示す
+  kind: fact
+  source: Configuration Deployment(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Comparison View: Displays a side-by-side comparison of all the device configuration changes made since your last deployment. Advanced View: Displays the pending CLI commands to be applied to the device.'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F902
+  statement: 適用の検証で、警告は無視して続けられるが、エラーがあると適用できない
+  kind: fact
+  source: Configuration Deployment(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Deploy—Continue deploying without resolving warning conditions. Check the Ignore warnings checkbox, to ignore warnings and deploy the changes. You cannot proceed if the system identifies errors.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F903
+  statement: Cisco は、保守時間帯か、中断の影響が最も小さい時間の適用を強く推奨している
+  kind: fact
+  source: Configuration Deployment(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: We strongly recommend you deploy in a maintenance window or at a time when interruptions will have the least impact. When you deploy, resource demands may result in a small number of packets dropping without inspection.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F904
+  statement: 一部の設定の適用は Snort を再起動し、通信の検査が中断する
+  kind: fact
+  source: Configuration Deployment(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Additionally, deploying some configurations restarts the Snort process, which interrupts traffic inspection. Whether traffic drops during this interruption or passes without further inspection depends on how the target device handles traffic.
+  qualifiers: []
+  origin: Cisco
+  verified: true

@@ -1,0 +1,434 @@
+# 作業票 2/3
+- id: F002
+  statement: Balanced Security and Connectivity が、推奨される基本ポリシーである
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: The system uses the Balanced Security and Connectivity policies and settings as defaults in most cases and is the recommended policy.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F003
+  statement: Maximum Detection は、検知の範囲の試験と、パッシブの構成でだけ推奨される
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: It is recommended only for coverage testing and in passive deployment scenarios.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 検知の範囲の試験と、パッシブの構成
+  origin: Cisco
+  verified: true
+- id: F004
+  statement: HOME_NET と EXTERNAL_NET の既定値は any で、誤検知が増える場合がある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: The default value for both variables is “any” which means any IPv4 or IPv6 address. While this ensures complete traffic inspection, it is not as efficient and may result in additional false positive detections.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F005
+  statement: HOME_NET に、ファイアウォールが守るネットワークを設定する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Set $HOME_NET to the networks protected by the firewall.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F006
+  statement: HOME_NET のほかの変数の値は、変えないことが推奨される
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: It is recommended to not change any variable values other than $HOME_NET.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F007
+  statement: 内部の機器で誤検知が多すぎる場合は、EXTERNAL_NET から HOME_NET を除くことを検討する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: If you are getting too many false positives on your internal devices, consider modifying the $EXTERNAL_NET variable to exclude $HOME_NET.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 内部の機器で誤検知が多すぎる場合
+  origin: Cisco
+  verified: true
+- id: F008
+  statement: 推奨ルールの機能は、ホストの情報を使い、どのルールが環境に当てはまるかを決める
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: The Recommendations feature uses this host database to determine which Snort rules apply to your environment.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F009
+  statement: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Run Cisco Recommendations after Network Discovery has collected representative host data. Review the proposed rule changes before applying them and refresh recommendations after major environment changes.
+  source_file: sources/bp.txt
+  qualifiers:
+  - ネットワーク検出が代表的なホストの情報を集めた後
+  origin: Cisco
+  verified: true
+- id: F010
+  statement: 境界の機器だけの構成では、内部の通信が十分に見えず、正確なホストの情報を得られないおそれがある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: If your firewall deployment consists only of edge devices, they probably do not have exposure to enough internal host traffic to provide accurate host data.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 境界の機器だけの構成
+  - おそれがある
+  origin: Cisco
+  verified: true
+- id: F011
+  statement: 既定のネットワーク検出のルールは、アプリケーションだけを検出し、ホストとユーザーは検出しない
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/discovery-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: The system ships with a discovery rule that enables application discovery for all traffic. However, by default, host and user discovery is not defined.
+  source_file: sources/discovery-policy.txt
+  qualifiers:
+  - 既定
+  origin: Cisco
+  verified: true
+- id: F012
+  statement: 検知モードでは、Block のルールに一致してもアラートだけを出す
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Detection —Triggered Block rules create an alert.
+  qualifiers:
+  - 検知モード
+  origin: Cisco
+  verified: true
+- id: F013
+  statement: 防御モードを選ぶ前に、Block のルールをアラートだけにして、誤検知の多いルールを見つける方法がある
+  kind: fact
+  source: Create a Custom Snort 3 Intrusion Policy(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_creating_custom_snort3_intrusion_pol.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Before selecting the prevention mode, you might want block rules to alert only so you can identify rules that cause many false positives.
+  qualifiers:
+  - 防御モードを選ぶ前
+  origin: Cisco
+  verified: true
+- id: F072
+  statement: 基本ポリシーは付属のポリシーで、保護の強さと接続のしやすさの釣り合いがそれぞれ違う
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: The Secure Firewall includes several default base policies; each provides a different balance of security and connectivity.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F073
+  statement: 変数は、ルールが検査する IP アドレスやポートなどを指す
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: Variables are used in the Snort rule header as criteria for traffic inspection to control aspects such as the source/destination IP and port(s) that the rule inspects.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F074
+  statement: EXTERNAL_NET を any のままにすると、検知漏れは最も起こりにくいが、誤検知は増える見込みである
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: The first option of leaving it to the default is the least likely to result in a False Negative (missed) detection. It means all networks will be considered external. While this sounds like a concern, it really means “any network which could be a source or destination of an attack on my home network.” This includes the home network itself. By leaving this to “any,” you can detect attacks originating from your home network and targeting your home network – internal attacks. The downside of this setting is that you will likely have more false positives.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 見込み
+  origin: Cisco
+  verified: true
+- id: F075
+  statement: 防御モードでは、Block のルールに一致すると、アラートを出し、接続を落とす
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Prevention —Triggered Block rules create an event (alert) and drop the connection.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F076
+  statement: 検査のモードは、侵入ポリシーの編集画面の Mode で切り替える
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Change the mode—Click the Mode drop-down to change the inspection mode.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F501
+  statement: 7.3版の解説では、Connectivity Over Security は最小限の約 600 のルールを有効にする
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: A policy for customers who favor connectivity over security with a minimal set (about 600) of enabled Snort rules.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 7.3版の解説では
+  - 約 600
+  origin: Cisco
+  verified: true
+- id: F502
+  statement: 7.3版の解説では、Balanced Security and Connectivity は通常約 15,000 のルールを有効にする
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: The most popular policy represents a balance of security and connectivity that typically enables about 15,000 rules.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 7.3版の解説では
+  origin: Cisco
+  verified: true
+- id: F503
+  statement: 7.3版の解説では、Security Over Connectivity は負荷が増え、スループットが下がる場合がある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: A policy for customers who what the strongest security and are willing to potentially spend extra time tuning false positive alerts. This policy may increase the load on the firewall and reduce its overall throughput. This policy includes about 19,000 enabled rules.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 7.3版の解説では
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F504
+  statement: 7.3版の解説では、Maximum Detection は検証用の環境向けで、本番への適用は推奨されない
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: A policy for lab use and not recommended for production deployment due to the extremely high rule count. Customers are likely to experience low throughput, a high number of false positives and an impact on production traffic. This policy enables over 37,000 rules.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 7.3版の解説では
+  origin: Cisco
+  verified: true
+- id: F505
+  statement: Connectivity Over Security は、遮断するルールのうち最も重要なものだけを有効にし、一般には推奨されない
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: The intrusion policy enables far fewer rules than those enabled in the Security over Connectivity policy. Only the most critical rules that block traffic are enabled. Hence, it is not recommended in general.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F506
+  statement: Security Over Connectivity は、正当な通信にアラートを出すか落とし得る異常検知のルールを多く有効にする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: The intrusion policy enables numerous network anomaly intrusion rules that could alert on or drop legitimate traffic.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F508
+  statement: 侵入ポリシーは、Policies > Intrusion で Create Policy を押し、名前と Base Policy を決めて保存する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'Step 1: Navigate to Policies > Intrusion. Step 2: Click Create Policy. The Create Intrusion Policy window appears. Figure 3: Create Intrusion Policy Step 3: Give your policy a Name and optional Description. Step 4: Select a Base Policy (see description below) and Save your new policy.'
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F509
+  statement: 作った侵入ポリシーは、アクセス制御ポリシーのルールを追加する画面の Intrusion Policy で選ぶ
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: The Intrusion policy created is then selected under the Access Control Policy > Add Rule > Intrusion Policy. Leave the Variable-Set at Default-Set.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F510
+  statement: 侵入ポリシーの Snort 3 の画面で View Effective Policy を開くと、含まれる侵入ルールを確認できる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Click on Snort3 version of the newly created Intrusion policy > View Effective Policy to view the Intrusion rules under it.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F513
+  statement: ネットワーク分析ポリシーは、侵入ポリシーと同じ基本ポリシーを使うことが最も重要である
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: The most important thing to remember about the Network Analysis Policy is that it should use the same base policy as your Intrusion policy.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F514
+  statement: 両ポリシーの4種の基本ポリシーは組で働くよう設計され、常に対応するものを選ぶ
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: Base policies are explained below. Each policy type, Intrusion, and Network Analysis are available with the same four Talos base policies. They are designed to work together, so always select the Network Analysis policy that matches your Intrusion policy.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F516
+  statement: ネットワーク分析ポリシーは、アクセス制御ポリシーの Advanced 設定の Default Network Analysis Policy で割り当てる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: The Network Policy is assigned to the Access Control Policy under Advanced settings of the Access Control Policy > Network Analysis and Intrusion Policies > Default Network Analysis Policy. Balanced Security and Connectivity is selected by default.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F518
+  statement: 変数セットは、Objects > Object Management > Variable Set で編集や作成ができる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: You will find Variable Sets on the FMC under Objects > Object Management > Variable Set. Here you can edit the Default-Set or create your own custom Variable Sets.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F519
+  statement: システム提供の Default-Set は、直接編集しないことが望ましいとする文書がある
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: It is advisable to not edit the system-provided Default-Set. These are the variables used to define the networks and port numbers in the Intrusion rules under Intrusion policy.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F520
+  statement: Talos のルールの大半は、$HOME_NET と$EXTERNAL_NET を使う
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: There are two that stand out, $HOME_NET and $EXTERNAL_NET. These are used in the vast majority of Talos rules, in addition, several of the other variables are based on these.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F521
+  statement: 多くの利用者は HOME_NET に IPv4-Private-All-RFC1918 を入れる。公開アドレスをネットワークで使わない場合に適する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: To do this, many customers simply include the system object group IPv4-Private-All-RFC1918 in their $HOME_NET variable. This is appropriate assuming you do not use any public address space in your networks.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 公開アドレスをネットワークで使わない場合
+  origin: Cisco
+  verified: true
+- id: F522
+  statement: 独自の変数セットを使う場合は、対象のアクセス制御ルールでそのセットが選ばれていることを確かめる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: If using a custom Variable Set, make sure that it is selected under the relevant Access Control Rule under Policies > Access Control > Edit icon of the Access Control Policy > Edit icon of the Access Control Rule.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F523
+  statement: 侵入ポリシーを選ぶと、アクセス制御ルールの変数セットは既定で Default-Set になる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: By default, the system-defined Default-Set is selected whenever an Intrusion Policy is chosen. If you are a beginner, keep the variable set as Default-Set with no changes.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true

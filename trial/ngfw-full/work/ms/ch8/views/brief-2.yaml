@@ -1,0 +1,468 @@
+# 作業票 2/4
+- chapter: ch7
+  slides:
+  - id: ch7-s1
+    title: 調整の方法の種類
+    point: 方法によって、調べる通信、反応するルール、記録するイベントのどれを減らすかが違う
+  - id: ch7-s2
+    title: 変更の範囲の絞り方
+    point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、狭い変更を選ぶ
+  - id: ch7-s3
+    title: 新旧の文書の勧め方
+    point: 2014年の文書は信頼する通信の侵入の検査を外す方法を、新しい文書はいちばん狭い変更を勧める
+  - id: ch7-s4
+    title: 調整を始める時期
+    point: 資産の台帳がそろうのを待たずに侵入防御を始め、実際のイベントを見ながら調整する
+  - id: ch7-s5
+    title: 変更の記録
+    point: Snort 3 の侵入ポリシーの変更は、変更者とルールが分かる形で監査ログに残る
+  - id: ch7-s6
+    title: Fastpath を使う条件
+    point: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  - id: ch7-s7
+    title: Fastpath の後に働かない機能
+    point: Fastpath した通信は、Security Intelligence の Block のリストでも遮断できない
+  - id: ch7-s8
+    title: Trust の働き
+    point: Trust は原則として中身の検査なしで通すが、Fastpath と違い、認証の要求と帯域の制限は受ける
+  - id: ch7-s9
+    title: 侵入ポリシーを分ける方法
+    point: 通信ごとに違う侵入ポリシーが要るときは、アクセス制御のルールを分けて指定する
+  - id: ch7-s10
+    title: Fastpath のルールの作り方
+    point: Fastpath のルールは、自作のプレフィルタポリシーに、対象の通信を絞って加える
+  - id: ch7-s11
+    title: 侵入ポリシーの数の抑え方
+    point: 運用を簡素にするなら、環境の全体で侵入ポリシーを一つにしてもよい
+  - id: ch7-s12
+    title: 設定の層と優先の順
+    point: ルールの状態は最大4層の設定で決まり、個別の上書きが、ほかの全ての層に優先する
+  - id: ch7-s13
+    title: 対象のルールの探し方
+    point: ルールは、View Effective Policy の絞り込みや、検索の欄のキーワードで探す
+  - id: ch7-s14
+    title: ルールの動作の変え方
+    point: ルールの動作は、対象のルールの Rule Action の一覧から選んで変える
+  - id: ch7-s15
+    title: 個別の上書きの影響
+    point: 個別に上書きしたルールの状態は、ポリシーに残り続ける
+  - id: ch7-s16
+    title: グループのレベルの調整
+    point: 使わない製品のルールは、ルールグループのレベルを下げると、有効な数を減らせる
+  - id: ch7-s17
+    title: グループを外す調整
+    point: 要らない製品のルールグループは、レベルを下げるほか、ポリシーから外すこともできる
+  - id: ch7-s18
+    title: しきい値と抑制の違い
+    point: しきい値は侵入イベントの件数を減らし、抑制は侵入イベントを出さないようにする
+  - id: ch7-s19
+    title: しきい値と抑制が効く範囲
+    point: Snort 3 のしきい値と抑制は、ルールごとの設定で、全てのポリシーに効く
+  - id: ch7-s20
+    title: 抑制に残る影響
+    point: 抑制しても Snort は通信を処理し続け、2014年の文書では、通信を落とすルールも働き続ける
+  - id: ch7-s21
+    title: しきい値に向くルール
+    point: しきい値は、通常の通信でも少数のイベントが出て、急増すると問題を示しうるルールに向く
+  - id: ch7-s22
+    title: しきい値の種類
+    point: しきい値は Limit、Threshold、Both の種類で、記録するイベントの件数を絞る
+  - id: ch7-s23
+    title: しきい値と抑制の設定の手順
+    point: しきい値と抑制は、Objects > Intrusion Rules で、ルールごとに設定する
+  - id: ch7-s24
+    title: 自作のルールの取り込み
+    point: Snort 3 の自作のルールは、ファイルから取り込んだ後、有効にして初めて働く
+  - id: ch7-s25
+    title: Pass の動作
+    point: Pass は、自作のルールだけで使え、一致したパケットを、以後のルールで調べずに通す
+  - id: ch7-s26
+    title: Snort 2 からの移行
+    point: Snort 2 のしきい値と抑制は引き継がれず、変換した自作のルールは、検知が変わりうる
+  - id: ch7-s27
+    title: 編集の画面の注意
+    point: Snort 3 のポリシーの編集は、変更がすぐに保存され、直前の変更を簡単には取り消せない
+- chapter: ch9
+  slides:
+  - id: ch9-s1
+    title: 適用の前の確認
+    point: 適用の前に、プレビューで変更を見比べ、検証のエラーを直す
+  - id: ch9-s2
+    title: 適用する時間帯
+    point: 適用は、保守の時間帯か、中断の影響がいちばん小さい時間に行う
+  - id: ch9-s3
+    title: 既存の接続への効き方
+    point: 適用した新しいアクセス制御のルールは、適用の前からある接続には効かない
+  - id: ch9-s4
+    title: 変更の前後で比べる項目
+    point: 大きな検査の変更の前後で、イベントの件数や性能などを比べる
+  - id: ch9-s5
+    title: ルールの動作の戻し方
+    point: 変えたルールの動作は、Revert to default で、システムの既定の動作に戻る
+  - id: ch9-s6
+    title: ロールバックの影響
+    point: ロールバックは、選んだ機器の設定を前の版に戻すが、既存の接続を全て切る
+  - id: ch9-s7
+    title: 戻すための備え
+    point: 本番の変更の前に、確認済みのポリシーのバックアップと、ロールバックの手順書を用意する
+  - id: ch9-s8
+    title: ルールの更新と独自の設定
+    point: ルールの更新は毎週届くが、独自に変えた設定は上書きしない
+  - id: ch9-s9
+    title: 残った設定と登録
+    point: 手動で有効にしたルール、例外の登録、復号の除外は、今も要るかを定期的に見直す
+  - id: ch9-s10
+    title: 害のない通信で反応するルールの報告
+    point: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+facts:
+- id: F050
+  statement: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから、保護モードに移す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Start in Monitor mode and review process names, threat confidence and false positives before moving to Protect mode.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F051
+  statement: EVE の遮断のしきい値が Very High のとき、悪意があると検知し、脅威の信頼度が 99% 以上の通信を遮断する
+  kind: fact
+  source: EVE Exception List(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/eve-exception-list
+  as_of: 2026-08
+  superseded_by: null
+  quote: The block threshold configured in the below example is Very High, which means that traffic detected as malicious with Encrypted Visibility Threat Confidence Score 99% and above will be blocked.
+  source_file: sources/eve-exception-list.txt
+  qualifiers:
+  - 遮断のしきい値が Very High のとき
+  origin: Cisco
+  verified: true
+- id: F052
+  statement: EVE の例外は、範囲を狭く保ち、理由を書く
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: keep EVE exceptions narrow and include a reason
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F055
+  statement: ポートスキャンの検出は、検出モードと既定の感度 Medium から始める
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Begin in Detection mode. Medium is the default sensitivity and is a practical starting point.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F056
+  statement: 感度 Medium では、NAT の機器やプロキシなど、とても活発なホストが誤検知を生む場合がある
+  kind: fact
+  source: Threat Detection(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Medium—This level uses moderate values for both the interval and port/protocol/host counts. However, very active hosts such as network address translators and proxies might generate false positives.
+  qualifiers:
+  - 感度 Medium
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F057
+  statement: 感度を Low にすると誤検知は抑えられるが、遅いスキャンなど、一部のポートスキャンを見逃す場合がある
+  kind: fact
+  source: Threat Detection(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Low—This level uses the shortest time window for portscan detection, coupled with high counts for ports, protocols, and hosts. Thus, you should see portscan events for the most aggressive scanners only. Select this sensitivity level to suppress false positives, but remember that some types of port scans, such as slow or filtered scans, might be missed.
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F058
+  statement: Ignore Scanner には、認められたスキャナ、DNS サーバ、Web プロキシなど、確認済みの信頼できる送信元だけを、スキャンに似た通信が想定される場合に加える
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Add only verified, trusted sources—such as authorized scanners, DNS servers, or web proxies—to Ignore Scanner when their scanning-like traffic is expected.
+  source_file: sources/bp.txt
+  qualifiers:
+  - スキャンに似た通信が想定される場合
+  origin: Cisco
+  verified: true
+- id: F059
+  statement: Ignore Target は、選んだホストかネットワークでポートスキャンの検出を抑えるため、控えめに使う
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Use Ignore Target sparingly, because it suppresses port-scan detection for the selected hosts or networks.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F060
+  statement: ポートスキャンの防御モードには、イベントの件数が正確になり、誤検知に対処した後にだけ移す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Move to Prevention mode only after the event rate is accurate and false positives have been addressed.
+  source_file: sources/bp.txt
+  qualifiers:
+  - イベントの件数が正確になり、誤検知に対処した後
+  origin: Cisco
+  verified: true
+- id: F061
+  statement: Security Intelligence では、新しいか信頼度の低い独自のフィードを、監視だけの設定で始め、一致を見直してから遮断にする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Place new or lower-confidence custom feeds in monitor-only mode first, review the matches, and then enable blocking.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 新しいか信頼度の低い独自のフィード
+  origin: Cisco
+  verified: true
+- id: F062
+  statement: Do Not Block の登録は、確認済みの例外にだけ使う
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Use Do Not Block entries only for verified exceptions
+  source_file: sources/bp.txt
+  qualifiers:
+  - 確認済みの例外
+  origin: Cisco
+  verified: true
+- id: F063
+  statement: Do Not Block のリストは Block のリストによる遮断を免除するが、一致した通信を自動で信頼も Fastpath もしない
+  kind: fact
+  source: Security Intelligence(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: You can refine Security Intelligence Block listing with Do Not Block lists and monitor-only Block lists. These mechanisms exempt traffic from being blocked by a Block list, but do not automatically trust or fastpath matching traffic.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F064
+  statement: URL の評価が Questionable の通信の遮断は、誤検知を増やす場合があるため、厳しい方針の組織だけで使う
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Block Questionable reputation only if you have an aggressive security posture as it can increase false positives.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F065
+  statement: URL の評価では、Untrusted の URL を遮断することが勧められている
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: It is recommended to block URLs having Untrusted reputation.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F066
+  statement: URL を手動で指定して例外を作るときは、例外のルールを、ほかに当たる一般のルールより上に置く
+  kind: fact
+  source: URL Filtering(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: If you use manual URL filtering to create exceptions to other rules, position the specific rule with the exceptions above the general rule that would otherwise apply.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F067
+  statement: Talos が付けた URL の分類や評価に同意できないときは、異議を申し立てられる
+  kind: fact
+  source: URL Filtering(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: This task allows you to challenge URL categorizations or reputation scores when you disagree with the assignments made by Talos Intelligence.
+  qualifiers:
+  - 分類や評価に同意できないとき
+  origin: Cisco
+  verified: true
+- id: F068
+  statement: AMP クラウドの判定が誤りだと分かっているファイルは、SHA-256 の値をファイルリストに加えて判定を上書きできる
+  kind: fact
+  source: File Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: If a file has a disposition in the AMP cloud that you know to be incorrect, you can add the file's SHA-256 value to a file list that overrides the disposition from the cloud
+  qualifiers:
+  - 判定が誤りだと分かっているファイル
+  origin: Cisco
+  verified: true
+- id: F069
+  statement: ファイルをクリーンの判定として扱うには、クリーンリストに加える
+  kind: fact
+  source: File Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: To treat a file as if the AMP cloud assigned a clean disposition, add the file to the clean list.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F080
+  statement: EVE は、暗号化された通信を復号せずに分析し、アプリケーションや疑わしい接続を見分けられる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Encrypted Visibility Engine (EVE) analyzes encrypted-session metadata and fingerprints without decrypting the payload. It can identify client processes, applications, operating systems, and suspicious encrypted connections.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F081
+  statement: EVE が誤って遮断した通信は、Unified Events の Reason 列で Encrypted Visibility Block の選択肢を開いて Add EVE exception rule を選び、例外リストに加えられる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: If you see false positives wherein the traffic is getting blocked by EVE, you can easily add them to the EVE exception list. Click on the options against Encrypted Visibility Block under the Reason column of Unified Events as shown below, and click on Add EVE exception rule.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F082
+  statement: ポートスキャンの防御モードを有効にする前に、遮断の期間(既定の3600秒を推奨)と、手動で遮断を解く手順を決める
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Define the block duration and a manual unblock procedure before enabling prevention. When you select the Portscan Mode as Prevention, under Prevention tab, the duration is set at 3600 seconds by default which is recommended.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F083
+  statement: Security Intelligence は、悪意があると分かっている IP アドレス、URL、ドメインの接続を、評価をもとに、深い検査の前に遮断するか監視する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: It uses reputation intelligence to quickly block or monitor connections involving known malicious IP addresses, URLs, and domains before deeper inspection.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F084
+  statement: Do Not Block に一致した通信も、アクセス制御で評価され、ほかのセキュリティ機能に遮断される場合がある
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: A Do Not Block match is still evaluated by access control and can still be blocked by another security control.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F085
+  statement: Untrusted は、極めて悪い、悪意のある、または望ましくない動作を示す URL の評価である
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: The URLs having Untrusted reputation are the ones displaying behavior that is exceptionally bad, malicious, or undesirable.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F801
+  statement: EVE は、暗号化されていないハンドシェイクを調べ、TLS の Client Hello や宛先の情報などから指紋を作る
+  kind: fact
+  source: Understanding EVE(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/understanding-eve
+  as_of: 2026-08
+  superseded_by: null
+  quote: EVE looks within the unencrypted handshake data and generates fingerprints incorporating the TLS client hello, destination IP address, port, server name, and other signals.
+  source_file: sources/understanding-eve.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F802
+  statement: Client Hello は、サーバに最初に送るデータで、ホスト上のクライアントのプロセスを推定する手がかりになる
+  kind: fact
+  source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: EVE inspects the Client Hello portion of the TLS handshake to identify client processes. The Client Hello is the initial data packet that is sent to the server. This gives a good indication of the client process on the host.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F803
+  statement: EVE の脅威の信頼度のスコアは、0%（無害の可能性が高い）から 100%（悪意の可能性が高い）である
+  kind: fact
+  source: Understanding EVE(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/understanding-eve
+  as_of: 2026-08
+  superseded_by: null
+  quote: Potentially malicious traffic is rated with a Threat Confidence Score, ranging from 0% (high confidence the traffic is benign) to 100% (high confidence the traffic is malicious).
+  source_file: sources/understanding-eve.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F804
+  statement: FMC で EVE を使うには IPS ライセンスが要り、ない場合は設定の適用ができない
+  kind: fact
+  source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: To use EVE on Firewall Management Center, you must have a valid IPS license on your device. In the absence of an IPS license, the policy displays a warning and deployment is not allowed.
+  qualifiers:
+  - ない場合は
+  origin: Cisco
+  verified: true
+- id: F805
+  statement: EVE は、アクセス制御ポリシーの More > Advanced Settings で、Encrypted Visibility Engine を編集して有効にする
+  kind: fact
+  source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Choose Advanced Settings from the More drop-down arrow at the end of the packet flow line. Step 4 Click Edit () next to Encrypted Visibility Engine (EVE). Step 5 On the Encrypted Visibility Engine page, enable the Encrypted Visibility Engine (EVE) toggle button.
+  qualifiers: []
+  origin: Cisco
+  verified: true

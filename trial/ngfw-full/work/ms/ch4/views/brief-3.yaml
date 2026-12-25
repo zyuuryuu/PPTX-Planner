@@ -1,0 +1,472 @@
+# 作業票 3/3
+- id: F1048
+  statement: 影響レベル Currently Not Vulnerable の色は黄で、例えば TCP や UDP ではポートが開いていない場合である
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Currently Not Vulnerable () Currently Not Vulnerable yellow Either the source or the destination host is in the network map and one of these is true: for port-oriented traffic (for example, TCP or UDP), the port is not open'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1049
+  statement: 影響レベル Unknown Target の色は青で、監視対象ネットワークのホストがマップにない場合である
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Unknown Target () Unknown Target blue Either the source or destination host is on a monitored network, but there is no entry for the host in the network map.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1050
+  statement: Impact 欄の検索では、色の名前は指定せず、Impact 0 から Impact 5 までの値を指定する
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'For example, do not use blue, level 1, or 0. Valid case-insensitive values are: Impact 0, Impact Level 0 Impact 1, Impact Level 1 Impact 2, Impact Level 2 Impact 3, Impact Level 3 Impact 4, Impact Level 4 Impact 5, Impact Level 5'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1101
+  statement: 影響レベル Potentially Vulnerable は、ホストがマップにあり、ポートを使わない通信ではホストがそのプロトコルを使う場合にも付く
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Either the source or the destination host is in the network map and one of these is true: for port-oriented traffic, the port is running a server application protocol for non-port-oriented traffic, the host uses the protocol'
+  qualifiers:
+  - 場合にも
+  origin: Cisco
+  verified: true
+- id: F1102
+  statement: 影響レベル Vulnerable は、送信元か宛先のホストがウイルスなどの悪意あるソフトで侵害された可能性がある場合にも付く
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Either: the source or the destination host is in the network map, and a vulnerability is mapped to the host the source or destination host is potentially compromised by a virus, trojan, or other piece of malicious software'
+  qualifiers:
+  - 可能性がある
+  origin: Cisco
+  verified: true
+- id: F1103
+  statement: Inline Result の印の1つは、ルールに反応したパケットを機器が落としたことを示す
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'In workflow and table views, this field displays one of the following: Table 1. Inline Result Field Contents in Workflow and Table Views This Icon Indicates The system dropped the packet that triggered the rule.'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1104
+  statement: Would have dropped は、インラインの構成で Drop when Inline を有効にしていれば落としたパケットなどに表示される
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: IPS would have dropped the packet if you enabled the Drop when Inline intrusion policy option (in an inline deployment), or if a Drop and Generate rule generated the event while the system was pruning.
+  qualifiers:
+  - インラインの構成で
+  - などに
+  origin: Cisco
+  verified: true
+- id: F1105
+  statement: Inline Result が空欄のとき、反応したルールは Drop and Generate Events に設定されていない
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: IPS may have transmitted or delivered the packet to the destination, but the connection that contained this packet is now blocked. No icon (blank) The triggered rule was not set to Drop and Generate Events
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1106
+  statement: 侵入イベントの画面でイベントを選んで Review を押すか、Review All で全件に、確認済みの印を付ける
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'On a page that displays intrusion events, you have two options: To mark one or more intrusion events from the list of events, check the check boxes next to the events and click Review. To mark all intrusion events from the list of events, click Review All.'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1107
+  statement: 確認済みにした侵入イベントは、Analysis > Intrusions > Reviewed Events で見られる
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: View previously reviewed intrusion events In a multidomain deployment, if you mark an event reviewed, the system marks it reviewed in all domains that can view that event. Procedure Step 1 Choose Analysis > Intrusions > Reviewed Events.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1108
+  statement: ワークフローの画面の右上にある日付の範囲が、表示するイベントの時間の範囲を決める
+  kind: fact
+  source: Workflows(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/workflows-workflows.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Change the time constraints on the event view. The date range located in the upper right corner of the page sets a time range for events to include in the workflow.
+  qualifiers:
+  - 右上
+  origin: Cisco
+  verified: true
+- id: F1109
+  statement: Access Control Rule 欄は、イベントを起こした侵入ポリシーを呼び出したアクセス制御のルールを示す
+  kind: fact
+  source: Intrusion Events(Administration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Access Control Rule (Syslog: AccessControlRuleName) The access control rule that invoked the intrusion policy that generated the event.'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1112
+  statement: インラインのインターフェイスは全ての通信を受け、明示的に落とさない限り、対のもう一方へ送り出す
+  kind: fact
+  source: Inline Sets and Passive Interfaces(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Inline interfaces receive all traffic unconditionally and retransmit all traffic out of the other interface in the inline pair unless traffic is explicitly dropped.
+  qualifiers:
+  - 明示的に落とさない限り
+  origin: Cisco
+  verified: true
+- id: F1113
+  statement: passive のインターフェイスは、スイッチの SPAN かミラーポートで複製した通信を監視し、通信の流れに加わらない
+  kind: fact
+  source: Inline Sets and Passive Interfaces(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Passive interfaces monitor traffic flowing across a network using a switch SPAN or mirror port. The SPAN or mirror port allows for traffic to be copied from other ports on the switch. This function allows the system to view network traffic without participating in the flow of data.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+model: null
+states:
+  chapter: ch4
+  entry:
+    terms:
+    - Management Center
+    - Threat Defense
+    - Snort
+    - Talos
+    - 侵入ポリシー
+    - アクセス制御ポリシー
+    - ネットワーク分析ポリシー
+    - ファイルポリシー
+    - 適用
+    - Security Intelligence
+    - プレフィルタ
+    - Fastpath
+    - 既定の動作
+    - ネットワーク検出
+    - しきい値
+    - 検知漏れ
+    - 誤検知
+    - 検知モード
+    - 防御モード
+    - ルールグループ
+    - 基本ポリシー
+    accepted: []
+    open_questions:
+    - 検知の結果は、どの画面で、どの項目を見ればよいか
+  exit:
+    terms:
+    - Management Center
+    - Threat Defense
+    - Snort
+    - Talos
+    - 侵入ポリシー
+    - アクセス制御ポリシー
+    - ネットワーク分析ポリシー
+    - ファイルポリシー
+    - 適用
+    - Security Intelligence
+    - プレフィルタ
+    - Fastpath
+    - 既定の動作
+    - ネットワーク検出
+    - しきい値
+    - 検知漏れ
+    - 誤検知
+    - 検知モード
+    - 防御モード
+    - ルールグループ
+    - 基本ポリシー
+    - 侵入イベント
+    - Unified Events
+    - パケットビュー
+    - ホストプロファイル
+    - 影響レベル
+    - ホストの情報
+    accepted:
+    - C1
+    answered:
+    - 検知の結果は、どの画面で、どの項目を見ればよいか
+    open_questions:
+    - 誤検知を調べる前に、何を整えればよいか
+style:
+  production: manuscript
+  limits:
+    max_claims: 6
+    summary_max_chars: 80
+    title_max_chars: 20
+    point_max_chars: 60
+    section_max_slides: 6
+    section_summary_min_slides: 7
+    max_commas: 3
+    max_kanji_run: 8
+    max_no_chain: 2
+    sentence_max_chars:
+      default: 60
+      summary: 80
+    max_same_word: 3
+  rules:
+  - id: R001
+    rule: 情報を足さない飾りの形容を書かない
+    reason: 読み手の注意を、情報のない語に使わせない
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R002
+    rule: 資料を作る過程の内部の書き方を、資料に出さない
+    reason: 読み手は、資料を作った過程の言い方を知らない
+    check: mechanical
+    forbid:
+    - 依頼者
+    issue: null
+    exceptions: []
+  - id: R003
+    rule: 題、見出し、ラベル、手順の段の名前、表の見出しは、体言止めにする。説明の文と要点は「〜する」「〜である」の常体で言い切る。同じ並びの中で、体言止めと文を混ぜない
+    reason: ユーザーが、公用文の手引き、IPA の解説資料の書き方、適切な体言止めを求めた
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R004
+    rule: 略語と製品に固有の語は、初めて出る所で、括弧か短い説明を添える。画面の場所は「Policies > Intrusion」の形で書く
+    reason: IPA の解説資料は、初めて出る略語に正式な名前と訳を添える。製品に慣れていない読み手のため
+    check: inspection
+    issue: null
+    exceptions: []
+terms:
+- id: T-miss
+  term: 検知漏れ
+  kind: noun
+  definition: 攻撃の通信やファイルを、検知できないこと
+  defined_in: ch3-s4
+  no_definition: null
+- id: T-false-positive
+  term: 誤検知
+  kind: noun
+  definition: 害のない通信やファイルを、脅威として検知するか遮断すること
+  defined_in: ch3-s1
+  no_definition: null
+- id: T-tuning
+  term: 調整
+- id: T-mc
+  term: Management Center
+  kind: noun
+  definition: 複数の機器の設定とイベントをまとめて扱う管理の製品。略して FMC
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-td
+  term: Threat Defense
+  kind: noun
+  definition: 通信を検査するファイアウォールのソフトウェア。旧名の略は FTD
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-snort
+  term: Snort
+  kind: noun
+  definition: 通信の中身をルールと照らす、侵入の検知エンジン
+  defined_in: ch1-s4
+  no_definition: null
+- id: T-talos
+  term: Talos
+  kind: noun
+  definition: 脅威を調べ、ルールや評価の情報を作る Cisco の組織
+  defined_in: ch1-s6
+  no_definition: null
+- id: T-intrusion-policy
+  term: 侵入ポリシー
+  kind: noun
+  definition: 侵入のルールと、一致したときの動作をまとめた設定
+  defined_in: ch1-s4
+  no_definition: null
+- id: T-acp
+  term: アクセス制御ポリシー
+  kind: noun
+  definition: 通信を許可するか遮断するかと、続けて行う検査を決める設定
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-nap
+  term: ネットワーク分析ポリシー
+  kind: noun
+  definition: ルールで調べる前に、通信をデコードして正規化する設定
+  defined_in: ch1-s7
+  no_definition: null
+- id: T-file-policy
+  term: ファイルポリシー
+  kind: noun
+  definition: 通信で運ばれるファイルの扱いを決める設定
+  defined_in: ch1-s7
+  no_definition: null
+- id: T-deploy
+  term: 適用
+  kind: noun
+  definition: Management Center で作った設定を、機器に反映する操作。画面の名前は Deploy
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-prefilter
+  term: プレフィルタ
+  kind: noun
+  definition: 外側のヘッダだけを見て、接続を早い段階で振り分ける機能
+  defined_in: ch2-s1
+  no_definition: null
+- id: T-si
+  term: Security Intelligence
+  kind: noun
+  definition: 評価の悪い IP アドレス、URL、ドメインの通信を、早い段階で遮断する機能
+  defined_in: ch1-s6
+  no_definition: null
+- id: T-fastpath
+  term: Fastpath
+  kind: noun
+  definition: 以後の全ての検査を通さずに、接続を通すプレフィルタの動作
+  defined_in: ch2-s1
+  no_definition: null
+- id: T-default-action
+  term: 既定の動作
+  kind: noun
+  definition: どのルールにも一致しない通信に適用する、アクセス制御の動作
+  defined_in: ch2-s8
+  no_definition: null
+- id: T-rule
+  term: ルール
+  kind: noun
+  definition: 条件と、一致した通信に行う動作の組
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-detection-mode
+  term: 検知モード
+  kind: noun
+  definition: Block のルールに一致しても、アラートだけを出す検査のモード。画面の名前は Detection
+  defined_in: ch3-s2
+  no_definition: null
+- id: T-prevention-mode
+  term: 防御モード
+  kind: noun
+  definition: 見つけた脅威の通信を遮断するモード。画面の名前は Prevention。侵入防御とポートスキャンの検出にある
+  defined_in: ch3-s2
+  no_definition: null
+- id: T-rule-group
+  term: ルールグループ
+  kind: noun
+  definition: 侵入のルールの論理的なまとまり
+  defined_in: ch3-s10
+  no_definition: null
+- id: T-event
+  term: 侵入イベント
+  kind: noun
+  definition: 侵入のルールに一致した通信の記録
+  defined_in: ch4-s1
+  no_definition: null
+- id: T-unified
+  term: Unified Events
+  kind: noun
+  definition: 種類の違うイベントを、1つの表で見る画面
+  defined_in: ch4-s5
+  no_definition: null
+- id: T-packet-view
+  term: パケットビュー
+  kind: noun
+  definition: 侵入イベントを起こしたパケットの情報を示す画面
+  defined_in: ch4-s8
+  no_definition: null
+- id: T-host-profile
+  term: ホストプロファイル
+  kind: noun
+  definition: 1台のホストの OS やサーバなどの情報を示す画面
+  defined_in: ch4-s8
+  no_definition: null
+- id: T-impact-level
+  term: 影響レベル
+  kind: noun
+  definition: 侵入のデータと、ホストの情報や脆弱性との関連を示す段階。画面の名前は Impact
+  defined_in: ch4-s10
+  no_definition: null
+- id: T-base-policy
+  term: 基本ポリシー
+  kind: noun
+  definition: 侵入ポリシーの土台として選ぶ、Cisco が付属で出すポリシー
+  defined_in: ch3-s3
+  no_definition: null
+- id: T-variable
+  term: 変数
+- id: T-variable-set
+  term: 変数セット
+- id: T-host-info
+  term: ホストの情報
+  kind: noun
+  definition: ネットワーク検出が集めた、ホストの OS、サービス、脆弱性などの情報
+  defined_in: ch4-s9
+  no_definition: null
+- id: T-discovery
+  term: ネットワーク検出
+  kind: noun
+  definition: 通信を見て、ホストやアプリケーションの情報を集める機能
+  defined_in: ch2-s8
+  no_definition: null
+- id: T-recommended-rule
+  term: 推奨ルール
+- id: T-threshold
+  term: しきい値
+  kind: noun
+  definition: 侵入イベントの件数を減らす設定。EVE とポートスキャンの検出では、反応する境目の値
+  defined_in: ch2-s14
+  no_definition: null
+- id: T-suppression
+  term: 抑制
+- id: T-eve
+  term: EVE
+- id: T-port-scan
+  term: ポートスキャン
+- id: T-eve-monitor
+  term: 監視モード
+- id: T-eve-protect
+  term: 保護モード
+- id: T-scan-detect
+  term: 検出モード
+- id: T-sensitivity
+  term: 感度
+- id: T-ignore-scanner
+  term: Ignore Scanner
+- id: T-ignore-target
+  term: Ignore Target
+- id: T-custom-feed
+  term: 独自のフィード
+- id: T-do-not-block
+  term: Do Not Block
+- id: T-clean-list
+  term: クリーンリスト
+- id: T-rollback
+  term: ロールバック
+promises: []

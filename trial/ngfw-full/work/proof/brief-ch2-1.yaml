@@ -1,0 +1,729 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch2
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 対比するスライドは、左右の2つを同じ項目の行で比べ、同じ順に並べる
+  - 手順のスライドは、左から右に3段か4段で並べる。段の名前は体言止めにし、行う操作と画面の場所を書く
+  - 枝分かれのスライドは、問いを1つか2つに絞り、行き先に、行う操作か結果を書く
+  - 推奨されるほうを1つの強調の色で示し、ほかの箇所に同じ色を使わない
+  - 版による違いは、図の中の近い場所に、版の番号とともに書く
+  - 略語と製品に固有の語が初めて出るスライドでは、図の中に短い説明を添える
+  - 例のスライドは、架空の例であることを示し、事実にない件数、名前、IP アドレスを作らない
+  slides:
+  - id: ch2-s1
+    relation: process
+    real: false
+    reason: null
+  - id: ch2-s2
+    relation: branching-flow
+    real: false
+    reason: null
+  - id: ch2-s3
+    relation: process
+    real: false
+    reason: null
+  - id: ch2-s4
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch2-s5
+    relation: branching-flow
+    real: false
+    reason: null
+  - id: ch2-s6
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch2-s7
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch2-s8
+    relation: branching-flow
+    real: false
+    reason: null
+  - id: ch2-s9
+    relation: process
+    real: false
+    reason: null
+  - id: ch2-s10
+    relation: structure
+    real: false
+    reason: null
+  - id: ch2-s11
+    relation: process
+    real: false
+    reason: null
+  - id: ch2-s12
+    relation: process
+    real: false
+    reason: null
+  - id: ch2-s13
+    relation: process
+    real: false
+    reason: null
+  - id: ch2-s14
+    relation: branching-flow
+    real: false
+    reason: null
+slides:
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 通信は、どの機能を順に通るか
+  title: 検査の全体の流れ
+  point: 通信は、プレフィルタ、Security Intelligence、アクセス制御の順に進む
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3
+  evidence:
+  - F201
+  - F207
+  - F203
+  - F827
+  - F1034
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: プレフィルタは、何を見て、何をするか
+  title: プレフィルタの振り分け
+  point: プレフィルタは、外側のヘッダの限られた条件だけで、接続を素早く振り分ける
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3
+  evidence:
+  - F205
+  - F706
+  - F206
+  - F207
+  - F208
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-1
+  question: 評価の悪い宛先は、どこで止まるか
+  title: 評価による早い遮断
+  point: Security Intelligence は、悪意があると分かっている相手との接続を、アクセス制御の前に遮断か監視する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3
+  evidence:
+  - F083
+  - F203
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-1
+  question: 暗号化された通信の中身も、侵入のルールで調べられるか
+  title: 暗号化された通信の検査
+  point: 暗号化された通信の中身を侵入のルールで調べるには、通信の復号が要る
+  qualifiers: []
+  not_copied:
+  - qualifier: 侵入の検査が要る
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 設定した場合
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.3
+  evidence:
+  - F232
+  - F202
+- id: ch2-s5
+  chapter: ch2
+  section: ch2-2
+  question: 複数のルールに当たる通信は、どう扱われるか
+  title: ルールを照らす順
+  point: ルールは上から順に照らし、原則として、最初に一致したルールの動作を適用する
+  qualifiers: []
+  not_copied:
+  - qualifier: Monitor のルールは例外
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.4
+  evidence:
+  - F210
+  - F211
+- id: ch2-s6
+  chapter: ch2
+  section: ch2-2
+  question: どの動作なら、許可した後も中身を調べられるか
+  title: 中身の検査を続ける動作
+  point: Allow と Interactive Block のルールには、侵入とファイルの検査を付けられる
+  qualifiers: []
+  not_copied:
+  - qualifier: Allow か Interactive Block のルール
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.4
+  evidence:
+  - F215
+  - F214
+  - F222
+  - F027
+- id: ch2-s7
+  chapter: ch2
+  section: ch2-2
+  question: Trust と Block は、中身を調べるか
+  title: Trust と Block
+  point: Trust は通信を通し、Block は止めるが、原則として、どちらも以後の中身の検査をしない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.4
+  evidence:
+  - F212
+  - F213
+  - F1037
+- id: ch2-s8
+  chapter: ch2
+  section: ch2-2
+  question: どのルールにも一致しない通信は、どうなるか
+  title: 既定の動作
+  point: どのルールにも一致しない通信は、ポリシーごとに決めた既定の動作で処理する
+  qualifiers: []
+  not_copied:
+  - qualifier: 独自のルールがなければ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.4
+  evidence:
+  - F216
+  - F217
+  - F218
+  - F219
+- id: ch2-s9
+  chapter: ch2
+  section: ch2-2
+  question: ルールは、どの順に並べるか
+  title: ルールを並べる順
+  point: 条件が具体的なルールを上に、負荷の高い侵入やファイルの検査をするルールを下に置く
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.4
+  evidence:
+  - F724
+  - F725
+  - F220
+- id: ch2-s10
+  chapter: ch2
+  section: ch2-3
+  question: 侵入の検査は、どう有効にするか
+  title: 侵入の検査の付け方
+  point: 侵入の検査は、Allow のルールの Inspection タブで侵入ポリシーを選んで有効にする
+  qualifiers: []
+  not_copied:
+  - qualifier: 主な方法
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Allow か Interactive Block のルール
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.5
+  evidence:
+  - F221
+  - F027
+- id: ch2-s11
+  chapter: ch2
+  section: ch2-3
+  question: ファイルの検査は、いつ行われるか
+  title: ファイルの検査の付け方
+  point: ファイルポリシーを付けたルールでは、一致した通信のファイルを、通す前に検査する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.5
+  evidence:
+  - F223
+  - F222
+  - F224
+- id: ch2-s12
+  chapter: ch2
+  section: ch2-3
+  question: 侵入のルールの前に、何が行われるか
+  title: ネットワーク分析ポリシーの働き
+  point: ネットワーク分析ポリシーは、通信をデコードし、検査しやすい形に正規化する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.5
+  evidence:
+  - F225
+  - F512
+- id: ch2-s13
+  chapter: ch2
+  section: ch2-3
+  question: アプリケーションが分かる前のパケットは、調べられないのか
+  title: アプリケーションが判明する前の検査
+  point: アプリケーションが判明する前のパケットは、詳細設定に指定した侵入ポリシーで調べる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.5
+  evidence:
+  - F228
+  - F229
+  - F230
+  - F231
+- id: ch2-s14
+  chapter: ch2
+  section: ch2-3
+  question: 大量のデータを送る接続も、同じように調べるか
+  title: 大きなフローの扱い
+  point: 大きなフローは、条件を満たしたときに、Snort の検査なしで通すように設定できる
+  qualifiers: []
+  not_copied:
+  - qualifier: bypass の条件を満たすまで
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.5
+  evidence:
+  - F712
+  - F713
+  - F714
+  - F715
+facts:
+- id: F027
+  statement: アクセス制御の Allow か Interactive Block のルールには、侵入ポリシーをルールごとに一つ割り当てられる
+  kind: fact
+  source: Access Control Rules(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - Allow か Interactive Block のルール
+  origin: Cisco
+  verified: true
+- id: F083
+  statement: Security Intelligence は、悪意があると分かっている IP アドレス、URL、ドメインの接続を、評価をもとに、深い検査の前に遮断するか監視する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F201
+  statement: プレフィルタは、負荷の高い検査に接続を渡す前の、アクセス制御の第1段階と考えられる
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F202
+  statement: 復号ポリシーを設定した場合、その評価は侵入ポリシーやファイルポリシーより前に行う
+  kind: fact
+  source: Decryption Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 設定した場合
+  origin: Cisco
+  verified: true
+- id: F203
+  statement: Security Intelligence は、接続をアクセス制御ポリシーに渡す前に適用する防御である
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F205
+  statement: プレフィルタは、外側のヘッダという限られた条件で接続を素早く処理する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F206
+  statement: プレフィルタの Block は、L3/L4 の条件で分かる接続を、できるだけ早い段階で遮断する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F207
+  statement: プレフィルタの Analyze は、接続を Security Intelligence やアクセス制御などの次の段階に渡す
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F208
+  statement: 既定のプレフィルタポリシーは、全ての通信をアクセス制御ポリシーに渡す
+  kind: fact
+  source: Logging Best Practices(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F210
+  statement: ルールは上から順に評価し、一致した時点で動作を適用して後のルールは評価しない。Monitor のルールは例外である
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - Monitor のルールは例外
+  origin: Cisco
+  verified: true
+- id: F211
+  statement: Monitor のルールは通信を記録し、許可か拒否かは後のルールとの照合で決まる
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F212
+  statement: Trust に一致した通信は追加の検査なしで通るが、認証の要求と帯域制限は適用される
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F213
+  statement: Block に一致した通信は、追加の検査なしで遮断する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F214
+  statement: Interactive Block は利用者が遮断を回避でき、通常は警告の文を表示する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F215
+  statement: Allow のルールは、ファイル検査だけ、侵入の検査だけ、追加の検査なし、のいずれにも設定できる
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F216
+  statement: 新しいポリシーは、独自のルールがなければ、全ての通信を既定の動作で処理する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 独自のルールがなければ
+  origin: Cisco
+  verified: true
+- id: F217
+  statement: 既定の動作は、SI や SSL の検査で遮断されず、どのルールにも一致しない通信に適用する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F218
+  statement: 既定の動作は、遮断、検査なしの信頼、侵入とネットワーク検出の分析のいずれかに設定できる
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F219
+  statement: 多くの導入では、既定の動作を全て遮断にしてログに残すのが推奨される
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F220
+  statement: URL やアプリケーションのルールを先に置き、侵入やファイルの検査が要る負荷の高いルールは後に置く
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F221
+  statement: 侵入の検査を有効にする主な方法は、アクセス制御の Allow のルールの Inspection タブで、侵入ポリシーを指定することである
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 主な方法
+  origin: Cisco
+  verified: true
+- id: F222
+  statement: ファイルポリシーは、動作が Allow、Interactive Block、Interactive Block with reset のルールに付けられる
+  kind: fact
+  source: Malware and File Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F223
+  statement: ファイルポリシーを付けたルールでは、一致した通信のファイルを通す前に検査する
+  kind: fact
+  source: Malware and File Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F224
+  statement: ファイルポリシーは、アクセス制御ポリシーの既定の動作には選べない
+  kind: fact
+  source: Malware and File Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F225
+  statement: ネットワーク分析ポリシーの inspector(Snort 2 では preprocessor)は、通信をデコードして正規化する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F228
+  statement: アプリケーションや URL が判明する前に通過するパケットは、ポリシーの他のルールで評価されない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F229
+  statement: 詳細設定の「Intrusion Policy used before Access Control rule is determined」で、判別中の通信を調べる
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F230
+  statement: Cisco は、アプリケーションのルールを使う予定がなくても、判別前の侵入ポリシーの選択を勧める
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F231
+  statement: Snort 3 では、URL やアプリケーションの条件を使うとき、判別前の侵入ポリシーの指定がより重要になる
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F232
+  statement: ファイアウォールは見える通信しか検査できないため、侵入の検査が要る暗号化通信は復号する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 侵入の検査が要る
+  origin: Cisco
+  verified: true
+- id: F512
+  statement: ネットワーク分析ポリシーの preprocessor や inspector は、通信をデコードして正規化する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F706
+  statement: プレフィルタのルールの動作は、Fastpath、Block、Analyze の3つである
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F712
+  statement: 大きなフローの検出は既定で有効で、1GB 以上かつ10秒以上の接続を対象とする
+  kind: fact
+  source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F713
+  statement: 大きなフローの bypass は、通信を Snort の検査なしで通すことである
+  kind: fact
+  source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F714
+  statement: 大きなフローは、bypass の条件を満たすまで、Allow のルールの侵入ポリシーで検査される
+  kind: fact
+  source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - bypass の条件を満たすまで
+  origin: Cisco
+  verified: true
+- id: F715
+  statement: 大きなフローの対処は、Snort の使用率と破棄率の両方がしきい値を超えると働く
+  kind: fact
+  source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F724
+  statement: よく一致するルールと条件の具体的なルールは、一般にポリシーの上の方に置く
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F725
+  statement: URL やアプリケーションのルールの後に、侵入やファイルの検査をするルールを置くとよい
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F827
+  statement: Fastpath は Security Intelligence より先に評価され、Fastpath した通信は Block のリストで遮断できない
+  kind: fact
+  source: Security Intelligence(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1034
+  statement: アクセス制御のルールで扱う接続は、ファイルの検査を侵入の検査より先に行う
+  kind: fact
+  source: Access Control Rules(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1037
+  statement: Trust の通信でも、復号ルールに一致すれば、必要に応じて復号され、検査される
+  kind: fact
+  source: Access Control Rules(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

@@ -1,0 +1,441 @@
+- id: F701
+  q: Q4.1
+  s: "侵入ポリシーは、ルールグループ、検査のモード、変数セットで調整できる。"
+  quote: "The policy is applied through Access Control rules and can be tuned using rule groups, inspection modes, and variable sets."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices (Management Center 10.x)"
+  qual: []
+- id: F702
+  q: Q4.1
+  s: "誤検知が多く環境に当てはまらないルールは、状態を個別に上書きして対処できる場合がある。"
+  quote: "After using one or more of the methods above to build your policy, you may still need to enable or disable individual rules. This is often the case if you have a specific rule that is frequently generating false positive alerts and you determine that the rule does not apply to your environment."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: ["場合がある"]
+- id: F703
+  q: Q4.1
+  s: "使わない製品のルールは、そのルールグループのレベルを下げると有効な数が減る。"
+  quote: "For example, if your organization does not use Internet Explorer, you could reduce the security level for that rule group. This means fewer Internet Explorer specific rules will be enabled. If you use the Balanced policy as your base, you could reduce the Internet Explorer Rule Group Security Level from two to one."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: []
+- id: F704
+  q: Q4.1
+  s: "推奨ルールは、ルールの追加や、ネットワークにない脆弱性向けのルールの無効化を行う。"
+  quote: "The Recommendations feature enables additional rules or tunes the current rule set by disabling rules for vulnerabilities that are not present in your network."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: []
+- id: F705
+  q: Q4.1
+  s: "全体のしきい値はSnort 2では調整や無効化ができ、Snort 3では固定である。"
+  quote: "Global Rule Thresholding is enabled by default in both Snort versions. This threshold limits intrusion rule alerting to one alert every 60 seconds per rule, per destination IP address. In Snort 2, this threshold can be adjusted or disabled. Snort 3 uses a fixed threshold."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Snort 2では", "Snort 3では"]
+- id: F706
+  q: Q4.2
+  s: "プレフィルタのルールの動作は、Fastpath、Block、Analyzeの3つである。"
+  quote: "Prefiltering can be thought of as the first phase of access control before the firewall passes connections onto more resource-intensive evaluation controls. A prefilter policy uses limited, outer-header criteria to process connections quickly. The rule actions available in a prefilter policy are Fastpath, Block and Analyze."
+  src: access-control-policy.txt
+  title: "Access Control Policy"
+  qual: []
+- id: F707
+  q: Q4.2
+  s: "プレフィルタは、外側のヘッダの限られた条件で、接続を素早く処理する。"
+  quote: "A prefilter policy uses limited, outer-header criteria to process connections quickly."
+  src: access-control-policy.txt
+  title: "Access Control Policy"
+  qual: ["限られた条件で"]
+- id: F708
+  q: Q4.2
+  s: "Analyzeは接続を次の段階へ渡し、Security Intelligenceやアクセス制御で調べさせる。"
+  quote: "The Analyze rule action tells the policy to pass the connections to the next control point in the packet flow process, including sending the connections to the Security Intelligence checks, access control policy and potentially more advanced controls such as NGIPS and Malware control."
+  src: access-control-policy.txt
+  title: "Access Control Policy"
+  qual: []
+- id: F709
+  q: Q4.2
+  s: "プレフィルタのBlockは、レイヤ3・4の条件で分かる接続を最も早い段階で遮断する。"
+  quote: "The prefilter policy's Block rule action allows the system to block connections at the earliest possible stage as they traverse the firewall. Useful for identifiable connections that can be blocked using basic layer-3/4 criteria"
+  src: access-control-policy.txt
+  title: "Access Control Policy"
+  qual: ["最も早い段階で"]
+- id: F710
+  q: Q4.2
+  s: "Fastpathの本当の利点は、性能の向上である。"
+  quote: "Fastpathing traffic is useful where connections are trusted, therefore not requiring further controls or inspection. The real benefit of the fastpath action is improved performance."
+  src: access-control-policy.txt
+  title: "Access Control Policy"
+  qual: []
+- id: F711
+  q: Q4.2
+  s: "アクセス制御のTrustは、以後の検査なしで通すが、ユーザー認証と帯域制限は受ける。"
+  quote: "Rule 2: Trust evaluates traffic next. Matching traffic is allowed to pass to its destination without further inspection, though it is still subject to identity requirements and rate limiting."
+  src: access-control-policy.txt
+  title: "Access Control Policy"
+  qual: []
+- id: F712
+  q: Q4.2
+  s: "大きなフローの検出は既定で有効で、1GB以上かつ10秒以上の接続を対象とする。"
+  quote: "Elephant flow detection is enabled by default. The system identifies any connection that transfers 1024 MB (1GB) and has a duration of at least 10 seconds."
+  src: elephant-flow-throttling.txt
+  title: "Elephant Flow Throttling (Release 7.2)"
+  qual: ["既定で"]
+- id: F713
+  q: Q4.2
+  s: "大きなフローのbypassは、通信をSnortの検査なしで通すことである。"
+  quote: "When an elephant flow is detected, you can choose to bypass or throttle the flow. Bypassing a flow means that the traffic is allowed to pass without Snort inspection."
+  src: elephant-flow-throttling.txt
+  title: "Elephant Flow Throttling (Release 7.2)"
+  qual: []
+- id: F714
+  q: Q4.2
+  s: "大きなフローは、bypassの条件を満たすまで、Allowのルールの侵入ポリシーで検査される。"
+  quote: "Note that bypassing or throttling takes place after identifying the elephant flow and meeting the additional CPU and time window parameters. Prior to this, the flow is processed by your intrusion policy - assuming you have configured this in an Allow rule."
+  src: elephant-flow-throttling.txt
+  title: "Elephant Flow Throttling (Release 7.2)"
+  qual: ["bypassの条件を満たすまで"]
+- id: F715
+  q: Q4.2
+  s: "大きなフローの対処は、Snortの使用率と破棄率の両方がしきい値を超えると働く。"
+  quote: "When you enable remediation you can then configure thresholds for Snort utilization and packet drop percentage. Note that for remediation to occur the device must exceed both of these thresholds."
+  src: elephant-flow-throttling.txt
+  title: "Elephant Flow Throttling (Release 7.2)"
+  qual: ["両方が"]
+- id: F716
+  q: Q4.2
+  s: "Firepower 2100シリーズは、大きなフローへの対処の動作に対応しない。"
+  quote: "* Taking actions on an elephant flow is not supported on Firepower 2100 Series devices. Once a flow exceeds the bytes and duration threshold, the system logs a connection event with Elephant Flow in the Reason field."
+  src: elephant-flow-throttling.txt
+  title: "Elephant Flow Throttling (Release 7.2)"
+  qual: ["Firepower 2100シリーズは"]
+- id: F717
+  q: Q4.3
+  s: "Snortの深い検査は、主にAllowのルールのInspectionタブで侵入ポリシーを指定して行う。"
+  quote: "Allow rules in the Access Control Policy are the primary method to enable Snort deep packet inspection on network traffic. This is done by specifying an Intrusion policy on the Inspection tab for an Allow rule."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["主に"]
+- id: F718
+  q: Q4.3
+  s: "独自の変数セットは、Policies > Access Controlで対象のルールを編集して選ぶ。"
+  quote: "If using a custom Variable Set, make sure that it is selected under the relevant Access Control Rule under Policies > Access Control > Edit icon of the Access Control Policy > Edit icon of the Access Control Rule."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices (Management Center 10.x)"
+  qual: ["独自の"]
+- id: F719
+  q: Q4.3
+  s: "侵入ポリシーを選ぶと、変数セットは既定でDefault-Setになる。"
+  quote: "By default, the system-defined Default-Set is selected whenever an Intrusion Policy is chosen. If you are a beginner, keep the variable set as Default-Set with no changes."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices (Management Center 10.x)"
+  qual: ["既定で"]
+- id: F720
+  q: Q4.3
+  s: "変数はObjects > Variable Setで扱い、システム提供のDefault-Setは編集しないのがよい。"
+  quote: "On the Firewall Management Center, navigate to Objects > Variable Set. It is advisable to not edit the system-provided Default-Set."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices (Management Center 10.x)"
+  qual: ["のがよい"]
+- id: F721
+  q: Q4.3
+  s: "通信ごとに違う侵入ポリシーが要るときは、アクセス制御のルールを分ける。"
+  quote: "Use separate access control rules inside the Access Control Policy when traffic classes require different intrusion or file policies. However, for simplicity, you could stick to a single Intrusion and File policy across your environment."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices (Management Center 10.x)"
+  qual: ["違う侵入ポリシーが要るときは"]
+- id: F722
+  q: Q4.3
+  s: "簡素にするなら、環境全体で侵入ポリシーとファイルポリシーを1つにしてもよい。"
+  quote: "However, for simplicity, you could stick to a single Intrusion and File policy across your environment."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices (Management Center 10.x)"
+  qual: ["簡素にするなら"]
+- id: F723
+  q: Q4.3
+  s: "変数セットはAllowのルールごとに指定できるが、多くの顧客は機器の全ルールで1つを使う。"
+  quote: "Since a variable set can be configured in each Access Control Allow rule, the $HOME_NET can differ for different rules even if the Intrusion policy is the same. However, to reduce complexity, most customers use a single Variable Set for all rules on a device, and many use a single Variable Set across their entire deployment."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: ["多くの顧客は"]
+- id: F724
+  q: Q4.3
+  s: "よく一致するルールと条件の具体的なルールは、一般にポリシーの上の方に置く。"
+  quote: "In general, place rules that are likely to be \"hit\" the most towards the top of your policy, along with more specific rules."
+  src: access-control-policy.txt
+  title: "Access Control Policy"
+  qual: ["一般に"]
+- id: F725
+  q: Q4.3
+  s: "URLやアプリケーションのルールの後に、侵入やファイルの検査をするルールを置くとよい。"
+  quote: "Rules that filter on URL or application should come next, followed by the more resource-intensive rules that require the traffic to be processed further by Intrusion and/or file policies."
+  src: access-control-policy.txt
+  title: "Access Control Policy"
+  qual: ["とよい"]
+- id: F726
+  q: Q4.3
+  s: "接続がルールに一致すると後のルールは評価されないが、Monitorは例外である。"
+  quote: "As soon as a rule matches a given connection, the rule action is applied to the traffic (Trust, Allow, Block, etc.) and no further rules are evaluated. The exception is the Monitor action which allows the traffic to continue to be evaluated by subsequent rules."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Monitorは例外"]
+- id: F727
+  q: Q4.3
+  s: "アプリやURLの識別中の通信は、Advancedタブで指定した侵入ポリシーで調べる。"
+  quote: "To address this behavior, the Access Control policy contains an Advanced setting called \"Intrusion Policy used before Access Control rule is determined.\" This setting allows the user to select an Intrusion policy that will evaluate the traffic while an application or URL is being identified."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F728
+  q: Q4.4
+  s: "侵入ポリシーのルールの状態は、最大4層の設定で決まる。"
+  quote: "Intrusion policies contain up to four layers of rule state configuration: Base Policy > Group Overrides > Recommendations > Rule Overrides"
+  src: tenable-connector.txt
+  title: "Tenable Connector"
+  qual: ["最大4層"]
+- id: F729
+  q: Q4.4
+  s: "層はBase Policy、Group Overrides、Recommendations、Rule Overridesの順に後が優先する。"
+  quote: "Base Policy > Group Overrides > Recommendations > Rule Overrides For any given rule, the setting in the rightmost layer takes precedence."
+  src: tenable-connector.txt
+  title: "Tenable Connector"
+  qual: ["後が優先"]
+- id: F730
+  q: Q4.4
+  s: "推奨ルールを適用した後も、Rule Overridesの明示の設定が全ての層に優先する。"
+  quote: "However, you can still adjust individual rule behavior after accepting recommendations by creating explicit rule overrides, which take precedence over all other layers."
+  src: tenable-connector.txt
+  title: "Tenable Connector"
+  qual: ["推奨ルールを適用した後も"]
+- id: F731
+  q: Q4.4
+  s: "ルールの編集は、Policies > Intrusionで対象のポリシーのSnort 3 Versionを開いて始める。"
+  quote: "Login to the FMC GUI. Navigate to Policies > Intrusion Navigating to Intrusion Policy Click on Snort 3 Version against the Intrusion Policy you want to edit."
+  src: snortml-machine-learning-based-exploit-detection.txt
+  title: "SnortML - Machine Learning Based Exploit Detection"
+  qual: []
+- id: F732
+  q: Q4.4
+  s: "SummaryタブのView Effective Policyを開くと、Filter欄でGIDを指定してルールを絞り込める。"
+  quote: "Under the Summary tab, click on View Effective Policy. View Effective Policy In the Filter bar, type in 'GID=411' to filter the SnortML rule. Hit Enter."
+  src: snortml-machine-learning-based-exploit-detection.txt
+  title: "SnortML - Machine Learning Based Exploit Detection"
+  qual: []
+- id: F733
+  q: Q4.4
+  s: "ルールの動作は、Rule Actionのドロップダウンで変える(例はDisabledからBlock)。"
+  quote: "Click on the drop-down menu under Rule Action and change the action from Disabled to Block."
+  src: snortml-machine-learning-based-exploit-detection.txt
+  title: "SnortML - Machine Learning Based Exploit Detection"
+  qual: ["例は"]
+- id: F734
+  q: Q4.4
+  s: "ルールの動作を変えた後、SummaryでOverriddenのルール数が増えたことを確認できる。"
+  quote: "Once the Rule Action has been changed successfully, go back to the Summary page by clicking on Summary and verify if the number of Overridden rules has increased by one."
+  src: snortml-machine-learning-based-exploit-detection.txt
+  title: "SnortML - Machine Learning Based Exploit Detection"
+  qual: []
+- id: F735
+  q: Q4.4
+  s: "変更した侵入ポリシーは、対象のアクセス制御のルールに割り当てる。"
+  quote: "Note - Make sure to apply the modified Intrusion Policy/Maximum Detection Intrusion Policy in your Access Control policy's relevant Access Control rule."
+  src: snortml-machine-learning-based-exploit-detection.txt
+  title: "SnortML - Machine Learning Based Exploit Detection"
+  qual: []
+- id: F736
+  q: Q4.4
+  s: "Snort 3のポリシー編集にはSaveやCommitがなく、直前の変更を簡単には取り消せない。"
+  quote: "When editing a policy, changes are committed as soon as they are made in the user interface. There is no Save or Commit button. This means there is no easy way to back out recent changes or discard edits before they are written to the policy."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Snort 3の"]
+- id: F737
+  q: Q4.4
+  s: "Snort 3の検索欄では、ルールのキーワードを指定して探せる。"
+  quote: "However, the Snort 3 rule search bar conducts a more thorough Snort rule search that provides the ability to search for specific rule keywords, a feature not available for Snort 2 rule searches."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Snort 3の"]
+- id: F738
+  q: Q4.4
+  s: "Snort 3のルールのコメントはポリシーに保存され、他のポリシーには表示されない。"
+  quote: "While supported on Snort 3, rule comments are not migrated from Snort 2 to Snort 3 rules. In addition, in Snort 3, comments are saved with the policy instead of the rule. Comments added to a rule in one policy will not be visible in other policies."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Snort 3の"]
+- id: F739
+  q: Q4.4
+  s: "Snort 3では、ポリシーを削除すると、付けたルールのコメントも削除される。"
+  quote: "In addition, in Snort 3, comments are saved with the policy instead of the rule. Comments added to a rule in one policy will not be visible in other policies. When a policy is deleted, the associated rule comments are also removed."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Snort 3では"]
+- id: F740
+  q: Q4.4
+  s: "Snort 3の侵入ポリシーにはロックがなく、同じルールの同時編集は避ける。"
+  quote: "There is also no multi-user locking or notification on Snort 3 Intrusion policies. Users should ensure that multiple administrators do not simultaneously edit the same Intrusion policy rules."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Snort 3の"]
+- id: F741
+  q: Q4.5
+  s: "ポリシー作成時の各ルールグループのレベルは、基本ポリシーと同じになる。"
+  quote: "Each Rule Group is set to the same security level as the base on initial policy creation. For example, if you selected the Balanced Security and Connectivity policy as your base, all your rule groups would be set to Security Level 2."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: ["作成時の"]
+- id: F742
+  q: Q4.5
+  s: "標準で使う製品があれば、そのルールグループのレベルを上げることも考えられる。"
+  quote: "At the same time, if your organization standardizes on the Chrome browser you may want to increase the security level for that rule group."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: ["考えられる"]
+- id: F743
+  q: Q4.5
+  s: "不要な製品のルールグループは、レベルを下げるほか、ポリシーから外すこともできる。"
+  quote: "If you use the Balanced policy as your base, you could reduce the Internet Explorer Rule Group Security Level from two to one. You could also remove the group from your policy altogether if desired."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: []
+- id: F744
+  q: Q4.5
+  s: "ルールグループでは、グループ単位でセキュリティレベルを変えられる。"
+  quote: "Rule Groups not only provide a way to view similar rules but the also allow you to customize the security level for a group."
+  src: intrusion-policy-73.txt
+  title: "Intrusion Policy (Release 7.3)"
+  qual: []
+- id: F745
+  q: Q4.6
+  s: "Snort 2のルールごとの抑制としきい値は、Snort 3へ移行されない。"
+  quote: "Rule suppressions are per rule (apply to all policies). Existing suppressions are not migrated. | | Rule thresholds for different intrusion policies | Rule thresholds are per rule (apply to all policies). Existing thresholds are not migrated."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F746
+  q: Q4.6
+  s: "Snort 3では、解析のパケットビューからルールの有効化、抑制、しきい値を操作できる(7.0.1)。"
+  quote: "| Enable/disable/suppress/threshold from analysis packet view | Available (7.0.1)"
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["7.0.1"]
+- id: F747
+  q: Q4.8
+  s: "Snort 2とSnort 3のルール言語には互換性がない。"
+  quote: "Snort 3 has a new rule syntax similar to Snort 2. The Snort 3 syntax has a few new keyword options and has removed many Snort 2 syntax inconsistencies. Because of this, the two rule languages are not compatible."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F748
+  q: Q4.8
+  s: "自作のルールグループは複数作れ、システムのグループと同じようにポリシーに加えられる。"
+  quote: "You can now create multiple custom rule groups that can be added to policies the same way as the system-created groups. A custom rule can be a member of one or more custom groups."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F749
+  q: Q4.8
+  s: "Snort 3の自作ルールはテキストファイルで取り込め、FMCの画面で複製や編集もできる。"
+  quote: "Custom Snort 3 rule text files can be uploaded to the FMC, rules can now be duplicated or edited in the FMC UI."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F750
+  q: Q4.8
+  s: "変換ツールはSnort 2の自作ルールの構文を直すが、検知が同じになるとは限らない。"
+  quote: "The system provides a rule conversion utility to convert the syntax of your Snort 2 custom rules to Snort 3. For most Snort 2 rules, this works fine. However, you should be aware that while the Snort 3 rules will be syntactically correct, detection may not be identical between the two rule versions."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["とは限らない"]
+- id: F751
+  q: Q4.8
+  s: "Talosは、自作ルールが非常に多い場合を除き、手作業での変換を勧める。"
+  quote: "In fact, Talos recommends manually converting Snort 2 rules unless you have a large custom rule set, making manual conversion impractical."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["非常に多い場合を除き"]
+- id: F752
+  q: Q4.8
+  s: "Snort 3では、検査バッファの指定がない変換ルールは、検知しないことがある。"
+  quote: "One issue that can occur with Snort 2 to 3 conversion is failing to specify inspection buffers. In Snort 2, if the rule does not contain buffer information, Snort will still inspect the raw packet data. However, in Snort 3, if a buffer exists for the normalized flow data, then that data will not be available in the raw packet."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["ことがある"]
+- id: F753
+  q: Q4.8
+  s: "自作ルールのSIDは、1000000から始めて1ずつ増やすとよい。"
+  quote: "Snort \"reserves\" sid values 0-999999 because those are used in rules included with the Snort distribution. Therefore users should use for local rules sid values that start at 1000000, incrementing the sid values by one for each additional local rule."
+  src: snort-rules_options_general_sid.txt
+  title: "Snort 3 Rule Writing Guide: sid"
+  qual: ["とよい"]
+- id: F754
+  q: Q4.8
+  s: "Snort 2のPassの自作ルールは、状態をGenerate Eventsにして有効にする。"
+  quote: "Snort 2 custom rules can also be created using the Pass action. To enable these rules in a policy, you would set the state to Generate Events."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Snort 2の"]
+- id: F755
+  q: Q4.8
+  s: "ルールは、パケットの送信元と宛先のIPアドレスがルールの指定に合うときだけ一致する。"
+  quote: "A rule will only match if the source and destination IP addresses of a given packet match the IP addresses set in that rule."
+  src: snort-rules_headers_ips.txt
+  title: "Snort 3 Rule Writing Guide: IP Addresses"
+  qual: []
+- id: F756
+  q: Q4.8
+  s: "ルールのIPアドレスの指定は、!を付けると「それ以外」という否定になる。"
+  quote: "Note: IP address declarations can also be negated to tell Snort to match any IP address except for the ones listed. This negation is done with the ! operator."
+  src: snort-rules_headers_ips.txt
+  title: "Snort 3 Rule Writing Guide: IP Addresses"
+  qual: []
+- id: F757
+  q: Q4.9
+  s: "通信の傾向、アプリの要件、リスクの許容度、性能に応じて、ポリシーを後から調整する。"
+  quote: "The recommendations in this guide are intentionally simple and are intended to serve as a baseline for new deployments. As you gain visibility into your network and applications, you can further tune your policies based on traffic patterns, application requirements, organizational risk tolerance, and performance considerations."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices (Management Center 10.x)"
+  qual: []
+- id: F758
+  q: Q4.9
+  s: "資産台帳の完成を待たずに侵入防御を始め、後でホストの情報と実際のイベントで調整する。"
+  quote: "Do not wait for a perfect asset inventory before enabling intrusion prevention. Begin with a trusted baseline, collect representative traffic, and then tune the policy with host data and real events."
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices (Management Center 10.x)"
+  qual: []
+- id: F759
+  q: Q4.9
+  s: "LSPは最新に保ち、変更は通常の検証と変更管理の手順で適用する。"
+  quote: "Keep Lightweight Security Package (LSP) updates current and deploy changes through normal validation and change-control procedures"
+  src: threat-protection-best-practices.txt
+  title: "Threat Protection Best Practices (Management Center 10.x)"
+  qual: []
+- id: F760
+  q: Q4.9
+  s: "Snort 3の侵入ポリシーの変更は監査ログに残り、変更者、ポリシー、ルールが分かる。"
+  quote: "Changes to Snort 3 Intrusion policies are tracked on a per-change level in the audit log. Audit log entries give details about who made the change, which policy, and the modified rule."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: []
+- id: F761
+  q: Q4.9
+  s: "Snort 3では、ポリシーの変更に監査コメントを付けられない。"
+  quote: "As a result of the change above, you can no longer add audit comments to a policy change. Changes to Snort 3 Intrusion policies are tracked on a per-change level in the audit log."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Snort 3では"]
+- id: F762
+  q: Q4.9
+  s: "Snort 3の侵入ポリシーのレポートは、概要と、利用者が上書きしたグループとルールだけを示す。"
+  quote: "Intrusion policy comparison reports are not available for Snort 3 policies. Also, Intrusion policy reports are generated for the Snort 2 and Snort 3 versions of the policy. However, the Snort 3 report contains only policy summary information and details on group and rule user overrides."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["だけ"]
+- id: F763
+  q: Q4.9
+  s: "Snort 3の侵入ポリシーは、ポリシーの比較レポートを使えない。"
+  quote: "Intrusion policy comparison reports are not available for Snort 3 policies. Also, Intrusion policy reports are generated for the Snort 2 and Snort 3 versions of the policy."
+  src: snort-3-adoption.txt
+  title: "Snort 3 Adoption"
+  qual: ["Snort 3の"]

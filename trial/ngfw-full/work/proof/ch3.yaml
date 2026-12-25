@@ -1,0 +1,148 @@
+slides:
+- id: ch3-s1
+  relation: contrast-options
+  real: false
+  show: 誤検知の2つの現れ方を左右に置き、同じ2行で比べる図。左は「アラートだけが出る」、右は「通信が落とされる」。対象の通信の行は、左右とも「害のない正当な通信」。起きることの行は「アラート(検知の知らせ)が出る」と「正当な通信が遮断される」。左の下に、害のない通信でアラートを出す侵入のルールは Cisco の技術サポートに報告する(2014年の文書)と添える
+  focus: 起きることは違っても、対象が害のない正当な通信である点は左右で同じで、どちらも誤検知と呼ぶこと
+  facts:
+  - F506
+  - F049
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - shared
+- id: ch3-s2
+  relation: contrast-options
+  real: false
+  show: 左に検知モード、右に防御モード(Prevention)を置き、動作が Block の侵入のルールに一致したときを、同じ3行で比べる表。モードの意味の行は「一致してもアラートだけを出す」と「アラートを出し、接続も落とす」。アラートの行は「出る」と「出る」。接続の行は「落とさない」と「落とす」。Block は侵入のルールの動作で、アクセス制御の Block とは別だと添える
+  focus: アラートはどちらでも出て、違いは接続の行だけにあること。誤検知で接続が切れるのは防御モードである
+  facts:
+  - F012
+  - F075
+  - F320
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch3-s3
+  relation: causality
+  real: false
+  show: 左から右へ矢印でつなぐ3つの箱。「基本ポリシー(侵入ポリシーの土台)を選ぶ」、「有効な侵入のルールの数が決まる」、「多いほど、導入後に誤検知を減らす調整が多く要る見込み」。下に極端な場合として、検証用でルール数が極めて多いポリシーは、誤検知が多く本番の通信に影響する可能性が高いと添える
+  focus: 土台に選ぶ基本ポリシーの有効なルールが多いほど、導入後の調整も多くなる見込みであること
+  facts:
+  - F001
+  - F302
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch3-s4
+  relation: contrast-options
+  real: false
+  show: 上に「条件を絞った(特定的な)従来の侵入のルール」を置き、その下で、良い面と引き換えになる面を左右に比べる。対象の行は「害のない正当な通信」と「新種や亜種の攻撃」。結果の行は「誤検知を抑える」と「検知できない場合がある」。図の下に、調整は、検知の範囲を弱めずに誤検知を減らすものとすると添える
+  focus: 同じ「条件を絞る」ことが、誤検知を抑える一方で、新しい攻撃の見逃しにつながる場合があること
+  facts:
+  - F301
+  - F041
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch3-s5
+  relation: structure
+  real: false
+  show: Snort の侵入のルールの例を1つ大きく置き、2つの部分に分けて囲む。上の部分は「alert tcp $EXTERNAL_NET 80 -> $HOME_NET any」で、ヘッダ(最初の括弧までの部分。対象の通信と動作を決める)と添える。下の部分は括弧の中の msg、flow、content で、本体(2つの括弧の間の部分。中身の条件などを書く)と添える。msg などの値は省略と示す
+  focus: 最初の括弧が境目で、その前が対象の通信と動作、中が中身の条件であること
+  facts:
+  - F304
+  - F305
+  - F306
+  - F308
+  - F310
+  axis: null
+  base: none
+  holds:
+  - contained
+  - distinct-kinds
+- id: ch3-s6
+  relation: structure
+  real: false
+  show: 例のヘッダ「alert tcp $EXTERNAL_NET 80 -> $HOME_NET any」を上に大きく置き、各部分から下の5行の表へ線を引く。alert は一致したときの動作、tcp はプロトコル、$EXTERNAL_NET 80 は送信元のアドレスとポート、-> は通信の向き、$HOME_NET any は宛先のアドレスとポート。表の下に、送信元と宛先の IP アドレスが指定に合うときだけ一致すると添える。$HOME_NET に「守るネットワーク」、$EXTERNAL_NET に「保護していない外側のネットワーク」と意味を添える(多くのルールの場合)
+  focus: 先頭の alert だけが一致したときの動作で、残りは全て対象の通信の指定であること
+  facts:
+  - F305
+  - F308
+  - F755
+  - F1110
+  - F004
+  axis: null
+  base: none
+  holds:
+  - contained
+  - ordered
+- id: ch3-s7
+  relation: structure
+  real: false
+  show: 本体の枠の中を「説明の文」と「条件」の2つに分ける。説明の文には msg(ルールの目的を要約する文。イベントと一緒に出力される)を置く。条件には flow(通信の向きや TCP 接続の確立など、セッションの性質を調べる)と content(パケットのデータをパターンと照合する)を置く。枠の外に、全てのオプションが真と評価されたときにだけ、侵入のルールの動作を実行すると添える
+  focus: msg はイベントで読む説明で、flow と content は接続とパケットに求める条件という役割の違い
+  facts:
+  - F309
+  - F310
+  - F311
+  - F307
+  axis: null
+  base: none
+  holds:
+  - contained
+  - distinct-kinds
+- id: ch3-s8
+  relation: structure
+  real: false
+  show: イベント(検知の記録)の枠から3つの番号を引き出し、3行の表にする。GID は「イベントを生成した Snort の部分」、SID は「個々の侵入のルール」、Rev は「ルールの改訂。変更のたびに1ずつ増やす」。GID の行には、FMC(管理の製品)では共有オブジェクトルールという種類が 3 になるように、ルールの種類でも値が分かれると添える
+  focus: どのルールが検知したかを見分ける番号は SID で、GID は検知した部分、Rev は改訂を示すこと
+  facts:
+  - F313
+  - F314
+  - F316
+  - F317
+  - F1239
+  axis: null
+  base: none
+  holds:
+  - distinct-kinds
+  - grouped
+- id: ch3-s9
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 表の上に「防御モード(Prevention)での侵入のルールの動作。アクセス制御の Block とは別」と示す。5行の表で、列は動作と通信の扱い。Block はイベントを作り、接続を落とす。Drop はイベントを作り、一致したパケットだけを落とし、後続の通信は遮断しない。Alert はイベントだけを作り、パケットも接続も落とさない。Reject はパケットを落として以後の通信を遮断し、TCP なら両端にリセットを送る。Rewrite はイベントを作り、replace オプションに従ってパケットの内容を書き換える
+  focus: Block は接続、Drop は一致したパケットだけ、Alert は何も落とさないという、落とす範囲の違い
+  facts:
+  - F028
+  - F320
+  - F321
+  - F322
+  - F323
+  - F075
+  axis: 侵入のルールに一致した通信の扱い
+  base: none
+  holds: []
+- id: ch3-s10
+  relation: structure
+  real: false
+  show: ルールグループ(侵入のルールの論理的なまとまり)の枠を2つ並べ、それぞれの中に複数の侵入のルールを入れる。各枠の横に、1〜4の4段の目盛りを Security Level(セキュリティレベル)として付け、グループごとに別の段を指す。目盛りに、レベルは基本ポリシー(侵入ポリシーの土台)に対応すると添える。枠の名前は架空とし、Snort 3 の場合だと示す
+  focus: レベルの目盛りは、個々のルールではなく、グループごとに1つ付いていること
+  facts:
+  - F324
+  - F511
+  - F1236
+  - F1237
+  axis: null
+  base: none
+  holds:
+  - contained
+  - hierarchical
+issues: []

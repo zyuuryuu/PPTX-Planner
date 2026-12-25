@@ -1,0 +1,285 @@
+slides:
+- id: ch5-s1
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 4行の表。行は付属の基本ポリシー(侵入ポリシーの土台にする付属の設定)の名前、列は「有効な侵入のルール」と「影響と向き不向き」。Connectivity Over Security は「約 600(遮断するルールのうち最も重要なものだけ)」「一般には推奨されない」。Balanced Security and Connectivity は「通常約 15,000」「保護と接続の釣り合いを取る」。Security Over Connectivity は「異常検知のルールを多く有効にする」「正当な通信にアラートを出すか落とし得る。負荷が増え、スループットが下がる場合がある」。Maximum Detection は「件数の記載なし」「検証用の環境向けで、本番への適用は推奨されない」。表の下に、件数、負荷、検証用の記述は7.3版の解説によると添える。Maximum Detection の有効な侵入のルールは「37,000 超」とする
+  focus: 有効なルールが約 600 のものから、正当な通信を落とし得るものまであり、範囲と影響がポリシーごとに違うこと
+  facts:
+  - F072
+  - F501
+  - F502
+  - F506
+  - F503
+  - F504
+  - F505
+  - F1133
+  axis: 保護の強さと接続のしやすさの釣り合い
+  base: none
+  holds: []
+- id: ch5-s2
+  relation: contrast-options
+  real: false
+  show: 左に Balanced Security and Connectivity、右に Maximum Detection を置き、同じ2つの行で比べる。行「公式の文書の扱い」は、左が「推奨される基本ポリシー」、右が「限られた用途でだけ推奨」。行「使う場面」は、左が「侵入ポリシーの土台」、右が「検知の範囲の試験と、パッシブの構成(通信を遮断できない構成)だけ」。左だけを強調の色にする。下に、付属のポリシーを基に、自社のネットワークに合わせた独自のポリシーを作ることを Cisco が強く勧めると添える
+  focus: 推奨されるのは左の Balanced Security and Connectivity で、右の Maximum Detection は用途が限られること
+  facts:
+  - F002
+  - F003
+  - F1045
+  - F1039
+  - F504
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - emphasized
+- id: ch5-s3
+  relation: process
+  real: false
+  show: 左から右に4段。1段目「作成の開始」は Policies > Intrusion で Create Policy を押す。2段目「土台の選択」は名前と Base Policy(土台にする基本ポリシー)を決める。3段目「保存」は侵入ポリシーを保存する。4段目「使う場所の指定」は、アクセス制御ポリシーのルールを追加する画面の Intrusion Policy で、作った侵入ポリシーを選ぶ。1〜3段目を「侵入ポリシーの画面」、4段目を「アクセス制御ポリシーの画面」と上の帯で分ける
+  focus: 作る画面と使う画面が別で、最後にアクセス制御のルールの Intrusion Policy で選ぶこと
+  facts:
+  - F508
+  - F509
+  - F1214
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch5-s4
+  relation: structure
+  real: false
+  show: 左の列に侵入ポリシー(侵入のルールで通信を検査する設定)、右の列にネットワーク分析ポリシー(通信を検査の前に整える設定)を置く。両方の列に、4種の基本ポリシー Connectivity Over Security、Balanced Security and Connectivity、Security Over Connectivity、Maximum Detection を同じ順に並べ、同じ名前どうしを横の線で結ぶ。右の列の下に、割り当てる場所は、アクセス制御ポリシーの Advanced 設定の Default Network Analysis Policy と書く
+  focus: 4種の基本ポリシーは同じ名前どうしが組で働くため、両方のポリシーで同じものを選ぶこと
+  facts:
+  - F513
+  - F514
+  - F516
+  - F501
+  - F502
+  - F503
+  - F504
+  axis: null
+  base: none
+  holds:
+  - connected
+  - grouped
+- id: ch5-s5
+  relation: process
+  real: false
+  show: 左から右に3段。1段目「侵入ポリシーの表示」は、侵入ポリシーの Snort 3(検査エンジンの版)の画面を開く。2段目「ルールの一覧の表示」は、Summary タブの View Effective Policy を開き、含まれる侵入のルールを見る。3段目「絞り込み」は、Filter 欄で GID(ルールの発生元を示す番号)を指定する。2段目を強調の色にする
+  focus: Snort 3 の画面の View Effective Policy を開けば、含まれる侵入のルールを確認できること
+  facts:
+  - F510
+  - F732
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch5-s6
+  relation: structure
+  real: false
+  show: 左から右に3つの箱をつなぐ。左は「侵入のルール」で、Talos(Cisco の脅威調査の組織)のルールの大半が $HOME_NET と $EXTERNAL_NET を使うと書く。中央は「変数」で、HOME_NET と EXTERNAL_NET の2つを並べる。右は「検査する対象」で、IP アドレスやポートなどの、環境ごとの値と書く。左から中央の線に「名前で参照」、中央から右の線に「値を指す」と付ける
+  focus: 侵入のルールは変数の名前を使い、変数が検査するアドレスやポートを指すため、環境に合わせるのは変数の値であること
+  facts:
+  - F073
+  - F520
+  axis: null
+  base: none
+  holds:
+  - connected
+- id: ch5-s7
+  relation: contrast-before-after
+  real: false
+  show: 左に「既定」、右に「設定後」を置き、同じ2つの行で比べる。行「HOME_NET の値」は、左が「any(全てのアドレス)」、右が「ファイアウォールが守るネットワーク」。行「補足」は、左が「誤検知が増える場合がある」、右が「多くの利用者は IPv4-Private-All-RFC1918(プライベートアドレスをまとめたオブジェクト)を入れる。公開アドレスをネットワークで使わない場合に適する」。右を強調の色にする
+  focus: 既定の any を、ファイアウォールが守るネットワークに置き換えること
+  facts:
+  - F004
+  - F005
+  - F521
+  - F523
+  - F519
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - emphasized
+- id: ch5-s8
+  relation: contrast-options
+  real: false
+  show: 左に「変えない(原則)」、右に「変更を検討する(例外)」を置き、同じ2つの行で比べる。行「EXTERNAL_NET の値」は、左が「any(全てのアドレス)のまま」、右が「HOME_NET(ファイアウォールが守るネットワーク)を除いたもの」。行「選ぶ場合」は、左が「通常。HOME_NET のほかの変数の値は変えないことが推奨される」、右が「内部の機器で誤検知が多すぎる場合」。左の下に、any のままでは検知漏れは最も起こりにくいが、誤検知は増える見込みと添える。左を強調の色にする
+  focus: 原則は any のままとし、変更を検討するのは、内部の機器で誤検知が多すぎる場合だけであること
+  facts:
+  - F006
+  - F007
+  - F074
+  - F004
+  - F005
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - emphasized
+- id: ch5-s9
+  relation: process
+  real: false
+  show: 左から右に3段。1段目「変数セットの作成」は、Objects > Object Management > Variable Set で、独自の変数セット(変数の値をまとめたもの)を作る。システム提供の Default-Set は直接編集しないことが望ましいとする文書があると添える。2段目「侵入ポリシーの選択」は、アクセス制御のルールで侵入ポリシーを選ぶ。このとき変数セットは既定で Default-Set になると書く。3段目「変数セットの選び直し」は、同じアクセス制御のルールで独自の変数セットを選び、選ばれていることを確かめる。3段目を強調の色にする
+  focus: 侵入ポリシーを選ぶと変数セットは Default-Set になるため、作ったセットに選び直す必要があること
+  facts:
+  - F518
+  - F519
+  - F522
+  - F523
+  - F1201
+  - F1202
+  - F1203
+  - F111
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch5-s10
+  relation: causality
+  real: false
+  show: 左から右に3つの箱を矢印でつなぐ。左は「機器を通る通信」。中央は「ネットワーク検出ポリシー(検出データを作る対象を指定する設定)」で、通信を受動的に監視すると書く。右は「数日動かすと見られる情報」で、ホストの OS、サーバ、アプリケーション、存在する可能性のある脆弱性の4つを並べる
+  focus: 機器を通る通信を監視した結果として、ホストの OS やアプリケーションなどの情報が集まること
+  facts:
+  - F524
+  - F529
+  axis: null
+  base: none
+  holds:
+  - causal
+  - ordered
+- id: ch5-s11
+  relation: process
+  real: false
+  show: 上に「既定のネットワーク検出のルール」の状態を、アプリケーションは検出する、ホストとユーザーは検出しない、と示す。その下に左から右へ3段。1段目「ルールの追加」は Policies > Network Discovery で Add Rule を押す。2段目「対象の指定」は、社内で実際に使うアドレス範囲だけを指定する(理想)。3段目「検出する種類の指定」は、ホストとともに Applications(アプリケーション)の検出も指定する
+  focus: 既定ではホストが検出されないため、社内のアドレス範囲を対象に、ホストを検出するルールを足す必要があること
+  facts:
+  - F011
+  - F525
+  - F526
+  - F527
+  - F111
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch5-s12
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 「検出から外す候補」として、NAT の機器(アドレスを変換する機器)と、ロードバランサ(通信を複数のサーバに振り分ける機器)を横に並べる。2つに共通の理由として「紛らわしいイベントを大量に生む場合がある」を下に書く。その下に補足として、FMC(管理側の Management Center)はホストの数の上限を超えると、既定では新しいホストの登録を止めると添える
+  focus: 2つの機器は、紛らわしいイベントを大量に生む場合があるという同じ理由で、検出から外す候補になること
+  facts:
+  - F528
+  - F530
+  - F1204
+  - F1205
+  axis: 検出から外す候補の機器の種類
+  base: none
+  holds: []
+- id: ch5-s13
+  relation: causality
+  real: false
+  show: 左から右に3つの箱を矢印でつなぐ。左は「ホストの情報」で、ネットワーク検出が集めたものと書く。中央は「推奨ルールの機能」で、どの侵入のルールが環境に当てはまるかを決めると書く。右は結果で、「ルールの追加」と「ネットワークにない脆弱性向けのルールの無効化」の2つに分ける。「ルールの追加」の下に、Snort 3(検査エンジンの版)では、追加されるルールの動作は Talos(Cisco の脅威調査の組織)のポリシーでの状態を引き継ぐと添える
+  focus: ホストの情報を基に、環境に当てはまる侵入のルールが追加され、ネットワークにない脆弱性向けのルールが無効になること
+  facts:
+  - F008
+  - F704
+  - F540
+  - F009
+  - F536
+  axis: null
+  base: none
+  holds:
+  - causal
+  - ordered
+- id: ch5-s14
+  relation: process
+  real: false
+  show: 左から右に4段。1段目「ホストの情報の収集」は、ネットワーク検出が代表的なホストの情報を集めるまで待つ。境界の機器だけの構成では、内部の通信が十分に見えず、正確な情報を得られないおそれがあると添える。2段目「推奨ルールの実行」は、環境に当てはまる侵入のルールを決めさせる。3段目「見直しと適用」は、変更の案を見直してから適用する。4段目「定期の更新」は、System > Tools > Scheduling のタスクで、1〜2週間ごとの更新を予定できる。1段目と2段目の境に「ここから実行」の印を置く
+  focus: 推奨ルールの実行は、代表的なホストの情報が集まった後であること
+  facts:
+  - F009
+  - F010
+  - F541
+  - F008
+  - F534
+  - F535
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch5-s15
+  relation: branching-flow
+  real: false
+  show: 問い「アラートが多すぎるか、性能の改善が要るか」から2つに分ける。「いいえ」の行き先は「Accept Recommendations to Disable Rules(推奨によるルールの無効化を受け入れる設定)を有効にしない」。「はい」の行き先は「この設定を有効にすることを検討する」。「はい」の行き先の近くに注意として、Tenable 連携の文書(2026年12月)は、基本の保護を外し得るため強く非推奨とすると書く。問いの根拠は侵入ポリシーの文書(7.3 版)と添える
+  focus: 無効化を受け入れるのは2つの場合だけで、その場合も、強く非推奨とする文書があること
+  facts:
+  - F536
+  - F537
+  axis: null
+  base: none
+  holds:
+  - connected
+  - opposed
+- id: ch5-s16
+  relation: contrast-options
+  real: false
+  show: 上に、切り替える場所は侵入ポリシーの編集画面の Mode と書く。その下で、左に Detection(検知モード)、右に Prevention(防御モード)を、同じ2つの行で比べる。行「Block の侵入のルールに一致したとき」は、左が「アラートだけを出す」、右が「アラートを出し、接続を落とす」。行「選ぶ場合」は、左が「パッシブの構成や、遮断させない場合」、右が「インライン(通信が機器を通る形)の構成」。下に補足として、passive の構成では通信の遮断ができず、inline tap ではパケットの複製を分析し、通信の流れを変えないと添える
+  focus: Mode の選択で、Block の侵入のルールに一致した通信を落とすかどうかが変わること
+  facts:
+  - F076
+  - F012
+  - F075
+  - F543
+  - F1039
+  - F1040
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch5-s17
+  relation: process
+  real: false
+  show: 左から右に3段。1段目「検知モードでの運用」は、侵入ポリシーの編集画面の Mode で Detection を選ぶ。Block の侵入のルールに一致してもアラートだけを出すと書く。2段目「誤検知の洗い出し」は、出たアラートから、誤検知の多い侵入のルールを見つける。3段目「防御モードの選択」は、Mode で Prevention を選ぶ。Block の侵入のルールに一致すると接続を落とすと書く。1段目と2段目の上に「通信を止めない期間」の帯を置く。下に、Mode は侵入ポリシーの設定で、個別の侵入のルールの動作を変える操作とは別と添える。個別の侵入のルールの動作は、Policies > Access Control > Intrusion で開いた画面の Rule Action で変える別の操作だと添える
+  focus: 接続を落とし始める前の、アラートだけの期間に、誤検知の多い侵入のルールを見つけられること
+  facts:
+  - F013
+  - F012
+  - F075
+  - F076
+  - F543
+  - F1114
+  - F1115
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch5-s18
+  relation: process
+  real: false
+  show: 左から右に3段。1段目「送り方の選択」は、ログの外部保存に syslog(記録を外部のサーバに送る標準の方式)を選ぶ。新規の導入には syslog が推奨されると書く。2段目「設定の場所」は、アクセス制御ポリシーの Logging タブを開く。「7.0 以降」と段の中に書く。3段目「送信の設定」は、Snort(検査エンジン)の侵入イベントなどの syslog 送信を設定する。2段目を強調の色にする
+  focus: 7.0 以降では、侵入イベントなどの syslog 送信を、アクセス制御ポリシーの Logging タブで設定すること
+  facts:
+  - F545
+  - F546
+  - F1206
+  - F1207
+  - F1208
+  - F111
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+issues: []

@@ -1,0 +1,311 @@
+- id: ch3-s1
+  status: done
+  title: 誤検知と呼ぶ検知
+  point: 誤検知は、害のない正当な通信に、アラートを出すか遮断してしまうことである
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 対象の通信 / アラートだけが出る誤検知
+      text: 害のない正当な通信
+    - label: 対象の通信 / 通信が落とされる誤検知
+      text: 害のない正当な通信
+    - label: 起きること / アラートだけが出る誤検知
+      text: アラート（検知の知らせ）が出る
+    - label: 起きること / 通信が落とされる誤検知
+      text: 正当な通信が遮断される
+    - label: アラートだけが出る誤検知の報告先
+      text: 害のない通信でアラートを出す侵入のルールは、Cisco の技術サポートに報告する（2014年の文書の案内）
+  sources:
+  - F506
+  - F049
+- id: ch3-s2
+  status: done
+  title: 検査のモードによる影響の違い
+  point: Block のルールの誤検知は、検知モードではアラートだけになり、防御モードでは接続を切る
+  qualifiers: []
+  not_copied:
+  - qualifier: Prevention モード
+    reason: 本文と要点が、防御モード（Prevention）の場合として述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: モードの意味 / 検知モード（Detection）
+      text: Block の侵入のルールに一致しても、アラートだけを出す
+    - label: モードの意味 / 防御モード（Prevention）
+      text: Block の侵入のルールに一致すると、アラートを出し、接続も落とす
+    - label: アラート / 検知モード（Detection）
+      text: 出る
+    - label: アラート / 防御モード（Prevention）
+      text: 出る
+    - label: 接続 / 検知モード（Detection）
+      text: 落とさない
+    - label: 接続 / 防御モード（Prevention）
+      text: 落とす
+    - label: Block の意味
+      text: ここでの Block は侵入のルールの動作で、アクセス制御のルールの Block（第2章「{ch2-s7}」）とは別である
+  sources:
+  - F012
+  - F075
+  - F320
+- id: ch3-s3
+  status: done
+  title: 有効なルールの数との関係
+  point: 有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が増える見込みである
+  qualifiers: []
+  not_copied:
+  - qualifier: 可能性が高い
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 基本ポリシーの選択
+      text: 侵入ポリシーの土台として、Cisco が付属で出す基本ポリシーを選ぶ
+    - label: 選択で決まること
+      text: 有効な侵入のルールの数は、土台に選ぶ基本ポリシーによって変わる
+    - label: 導入後の見込み
+      text: 有効な侵入のルールが多いほど、誤検知を減らす調整も多く要る見込みである
+    - label: 調整の意味
+      text: 調整とは、誤検知を減らすために、設定を変えることである
+    - label: ルールの数が特に多い場合
+      text: 検証用の、ルールの数が特に多いポリシーは、誤検知が多く本番の通信に影響する可能性が高い。本番への導入は推奨されない。
+  sources:
+  - F001
+  - F302
+- id: ch3-s4
+  status: done
+  title: 検知漏れとの釣り合い
+  point: 誤検知を抑えるために条件を絞ったルールは、新しい攻撃を見逃す場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 比べる対象
+      text: 条件を絞った従来の侵入のルール
+    - label: 対象の通信 / 良い面
+      text: 害のない正当な通信
+    - label: 対象の通信 / 引き換えになる面
+      text: 新種や亜種の攻撃
+    - label: 結果 / 良い面
+      text: 誤検知を抑える
+    - label: 結果 / 引き換えになる面
+      text: 検知できない場合がある
+    - label: 検知漏れの意味
+      text: 検知漏れとは、攻撃の通信やファイルを検知できないことである
+    - label: 調整の原則
+      text: 調整は、検知の範囲を弱めずに、誤検知を減らすものとする
+  sources:
+  - F301
+  - F041
+- id: ch3-s5
+  status: done
+  title: ヘッダと本体の構成
+  point: Snort のルールは、対象の通信と動作を決めるヘッダと、中身の条件を書く本体からなる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: ヘッダ / 例
+      text: alert tcp $EXTERNAL_NET 80 -> $HOME_NET any
+    - label: ヘッダ / 範囲
+      text: ルールの最初の括弧までの部分
+    - label: ヘッダ / 役割
+      text: 対象の通信と、一致したときの動作を決める
+    - label: 本体 / 例
+      text: msg、flow、content（値は省略）
+    - label: 本体 / 範囲
+      text: 二つの括弧の間の部分
+    - label: 本体 / 役割
+      text: パケットのデータと照合するパターンなど、中身の条件を書く
+  verbatim:
+  - path: body.data[0].text
+    kind: example
+  - path: body.data[3].text
+    kind: example
+  sources:
+  - F304
+  - F305
+  - F306
+  - F308
+  - F310
+- id: ch3-s6
+  status: done
+  title: ヘッダの読み方
+  point: ヘッダは、一致したときの動作と、対象のプロトコルやアドレス、ポートと向きを示す
+  qualifiers: []
+  not_copied:
+  - qualifier: 多くのルールで
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: ヘッダの例
+      text: alert tcp $EXTERNAL_NET 80 -> $HOME_NET any
+    - label: alert / 示す内容
+      text: 一致したときの動作
+    - label: tcp / 示す内容
+      text: 対象のプロトコル
+    - label: $EXTERNAL_NET 80 / 示す内容
+      text: 送信元のアドレスとポート
+    - label: -> / 示す内容
+      text: 通信の向き
+    - label: $HOME_NET any / 示す内容
+      text: 宛先のアドレスとポート
+    - label: ネットワークを表す名前
+      text: 多くのルールで、$HOME_NET は守るネットワーク、$EXTERNAL_NET は外側のネットワークを表す。既定の値は、どちらも any（全てのアドレス）である（第5章「{ch5-s7}」）。
+    - label: 一致の条件
+      text: パケットの送信元と宛先の IP アドレスが、ルールの指定に合うときだけ一致する
+  verbatim:
+  - path: body.data[0].text
+    kind: example
+  - path: body.data[1].label
+    kind: example
+  - path: body.data[2].label
+    kind: example
+  - path: body.data[3].label
+    kind: example
+  - path: body.data[4].label
+    kind: example
+  - path: body.data[5].label
+    kind: example
+  sources:
+  - F305
+  - F308
+  - F755
+  - F1110
+  - F004
+- id: ch3-s7
+  status: done
+  title: 本体のオプション
+  point: 本体のオプションは、イベントに出る説明の文と、パケットや接続に求める条件を示す
+  qualifiers: []
+  not_copied:
+  - qualifier: 全てのオプションが真と評価されたときにだけ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 説明の文 / msg
+      text: 侵入のルールの目的を要約する文で、イベントと一緒に出力される
+    - label: 条件 / flow
+      text: 通信の向きや TCP 接続の確立など、セッションの性質を調べる
+    - label: 条件 / content
+      text: パケットのデータを、指定したパターンと照合する
+    - label: 動作が働く条件
+      text: 全てのオプションが真と評価されたときにだけ、侵入のルールの動作が働く
+  sources:
+  - F309
+  - F310
+  - F311
+  - F307
+- id: ch3-s8
+  status: done
+  title: ルールの番号
+  point: GID は検知した Snort の部分、SID は個々のルール、Rev はルールの改訂の番号を示す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 番号の付く場所
+      text: イベント（検知の記録）には、GID、SID、Rev の番号が付く
+    - label: GID / 示すもの
+      text: イベントを生成した Snort の部分
+    - label: SID / 示すもの
+      text: 個々の侵入のルール
+    - label: Rev / 示すもの
+      text: 侵入のルールの改訂。変更のたびに一つずつ増やす。
+    - label: FMC での GID / 標準テキストルール
+      text: 1 か 1000〜2000
+    - label: FMC での GID / 共有オブジェクトルール
+      text: 3。Cisco は、このルールは変更せず、有効か無効かだけを切り替えることを推奨する。
+    - label: 反応したルールの見分け方
+      text: どの侵入のルールが検知したかは、SID で見分ける
+  sources:
+  - F313
+  - F314
+  - F316
+  - F317
+  - F1239
+- id: ch3-s9
+  status: done
+  title: 動作による落とし方の違い
+  point: 防御モードでは、侵入のルールの Block は接続を、Drop は一致したパケットだけを落とし、Alert は落とさない
+  qualifiers: []
+  not_copied:
+  - qualifier: Prevention モード
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: TCP なら
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 表の前提
+      text: 防御モード（Prevention）での、侵入のルールの動作である。アクセス制御のルールの Block（第2章「{ch2-s7}」）とは別である。
+    - label: Block / 通信の扱い
+      text: イベントを作り、接続を落とす
+    - label: Drop / 通信の扱い
+      text: イベントを作り、一致したパケットだけを落とす。その接続の後続の通信は遮断しない。
+    - label: Alert / 通信の扱い
+      text: イベントだけを作り、パケットも接続も落とさない
+    - label: Reject / 通信の扱い
+      text: イベントを作ってパケットを落とし、接続の以後の通信を遮断する。TCP なら、両端にリセットを送る。
+    - label: Rewrite / 通信の扱い
+      text: イベントを作り、replace オプションに従ってパケットの内容を書き換える
+    - label: 検知モードでの扱い
+      text: Block はアラートだけになる。Drop と Reject の扱いは、確かめた公式の文書に記載がない。
+  sources:
+  - F028
+  - F320
+  - F321
+  - F322
+  - F323
+  - F075
+- id: ch3-s10
+  status: done
+  title: ルールグループとレベル
+  point: Snort 3 のルールはグループにまとめられ、グループごとにセキュリティレベルを持つ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: ルールグループの意味
+      text: 侵入のルールの論理的なまとまりで、探しやすさとセキュリティレベルの管理を助ける
+    - label: Security Level（セキュリティレベル）
+      text: Snort 3 では、1〜4 の段階を、ルールグループごとに一つ持つ
+    - label: 基本ポリシーとの関係
+      text: Security Level は、侵入ポリシーの土台である基本ポリシーに対応する。Balanced を土台にすると、全てのグループが 2 になる。
+    - label: レベルと有効なルールの数
+      text: レベルを下げると、そのグループで有効になる侵入のルールが減る
+    - label: グループA（架空の例） / 中身
+      text: 複数の侵入のルール
+    - label: グループA（架空の例） / Security Level
+      text: '1'
+    - label: グループB（架空の例） / 中身
+      text: 複数の侵入のルール
+    - label: グループB（架空の例） / Security Level
+      text: '3'
+  verbatim:
+  - path: body.data[4].text
+    kind: example
+  - path: body.data[6].text
+    kind: example
+  sources:
+  - F324
+  - F511
+  - F1236
+  - F1237

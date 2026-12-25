@@ -1,0 +1,152 @@
+# 作業票 2/2
+- id: F836
+  statement: Analysis > Advanced > URL で、URL の分類と評価を調べられる
+  kind: fact
+  source: Lookups(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F838
+  statement: Talos の分類や評価への異議は、URL 検索結果の行の Dispute から申し立てられる
+  kind: fact
+  source: URL Filtering(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F839
+  statement: 手動の URL は、/を含まなければホスト名だけで、含めば文字列全体の部分一致で照合される
+  kind: fact
+  source: URL Filtering(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F840
+  statement: Cisco は、/を含む手動の URL で個々のページを遮断や許可をすることを推奨していない
+  kind: fact
+  source: URL Filtering(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F841
+  statement: Detect Files は指定した種類のファイルを記録して通し、Block Files は遮断する
+  kind: fact
+  source: File Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F842
+  statement: Malware Cloud Lookup は、ファイルを通したまま、判定を取得して記録する
+  kind: fact
+  source: File Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F843
+  statement: Block Malware は、SHA-256 値を計算して AMP クラウドに照会し、脅威のファイルを遮断する
+  kind: fact
+  source: File Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F844
+  statement: AMP クラウドの照会に成功すると、判定は Malware、Clean、Unknown のいずれかになる
+  kind: fact
+  source: File/Malware Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F845
+  statement: AMP クラウドに接続できないなど照会できない場合、判定は Unavailable になる
+  kind: fact
+  source: File/Malware Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F847
+  statement: clean list への登録は、Objects > Object Management の File List で行う
+  kind: fact
+  source: Object Management(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F848
+  statement: ファイルリストを設定の適用で反映した後、登録したファイルは AMP クラウドに照会されない
+  kind: fact
+  source: Object Management(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

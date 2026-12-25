@@ -1,0 +1,383 @@
+# 作業票 2/2
+- id: F738
+  statement: Snort 3 のルールのコメントはポリシーに保存され、他のポリシーには表示されない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F740
+  statement: Snort 3 の侵入ポリシーにはロックがなく、同じルールの同時編集は避ける
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F742
+  statement: 標準で使う製品があれば、そのルールグループのレベルを上げることも考えられる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F743
+  statement: 不要な製品のルールグループは、レベルを下げるほか、ポリシーから外すこともできる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F744
+  statement: ルールグループでは、グループ単位でセキュリティレベルを変えられる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F745
+  statement: Snort 3 では、Snort 2 のルールの抑制としきい値の設定は引き継がれない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F747
+  statement: Snort 2 と Snort 3 のルール言語には互換性がない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F748
+  statement: 自作のルールグループは複数作れ、システムのグループと同じようにポリシーに加えられる
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F750
+  statement: 変換ツールは Snort 2 の自作ルールの構文を直すが、検知が同じになるとは限らない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - とは限らない
+  origin: Cisco
+  verified: true
+- id: F752
+  statement: Snort 3 では、検査バッファの指定がない変換ルールは、検知しないことがある
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - ことがある
+  origin: Cisco
+  verified: true
+- id: F757
+  statement: 通信の傾向、アプリの要件、リスクの許容度、性能に応じて、ポリシーを後から調整する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F758
+  statement: 資産台帳の完成を待たずに侵入防御を始め、後でホストの情報と実際のイベントで調整する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F760
+  statement: Snort 3 の侵入ポリシーの変更は監査ログに残り、変更者、ポリシー、ルールが分かる
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F761
+  statement: Snort 3 では、ポリシーの変更に監査コメントを付けられない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F827
+  statement: Fastpath は Security Intelligence より先に評価され、Fastpath した通信は Block のリストで遮断できない
+  kind: fact
+  source: Security Intelligence(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1001
+  statement: しきい値の Limit は、指定の時間内に指定の件数までのイベントだけを記録して表示する
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - 指定の時間内
+  origin: Cisco
+  verified: true
+- id: F1002
+  statement: しきい値の Threshold は、指定の時間内に指定の件数に達すると、イベントを1件記録して表示する
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - 指定の時間内
+  origin: Cisco
+  verified: true
+- id: F1003
+  statement: しきい値の Both は、指定の件数に達した後、指定の時間ごとに1回だけイベントを記録して表示する
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - 指定の件数に達した後
+  origin: Cisco
+  verified: true
+- id: F1004
+  statement: しきい値の件数は、追跡の単位を送信元 IP アドレスか宛先 IP アドレスにして数える
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1005
+  statement: Count は IP アドレスごと、時間ごとの必要件数で、Seconds は件数が 0 に戻るまでの秒数である
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1006
+  statement: Snort 3 のルールのしきい値は、Objects > Intrusion Rules の Snort 3 All Rules タブから設定する
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1007
+  statement: 1つのルールに設定できるしきい値は1つで、追加すると既存のしきい値を上書きする
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1009
+  statement: しきい値を消すには、Alert Configuration 列のリンクから編集を開き、Threshold タブで Reset を押す
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1010
+  statement: 抑制は、特定の IP アドレスや範囲が特定のルールに一致したときの、イベントの通知を止める
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1011
+  statement: Snort 3 の抑制では、送信元か宛先のネットワークを指定し、そのパケットのイベントを出さないようにする
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1012
+  statement: 抑制の解除は、Suppressions タブで対象の Clear を押して保存し、その後に設定を適用する
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1014
+  statement: プレフィルタのルールは自作のプレフィルタポリシーに作り、既定のポリシーには作れない
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1015
+  statement: プレフィルタのルールは、Policies > Access Control > Prefilter で Add Prefilter Rule を押して追加する
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1016
+  statement: Fastpath した通信は、Security Intelligence、復号、深い検査、検出、帯域制限などを通らない
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1017
+  statement: SQL、スキャナ、音声と映像、バックアップの通信は、Fastpath を設定できる例に挙がる
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1037
+  statement: Trust の通信でも、復号ルールに一致すれば、必要に応じて復号され、検査される
+  kind: fact
+  source: Access Control Rules(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1041
+  statement: Talos が作ったルールは変更を保存できないが、変更した複製は自作のルールとして保存できる
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1042
+  statement: Snort 3 の自作ルールの GID は自動で付き、Global ドメインの標準テキストルールでは 2000 になる
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - Global ドメイン
+  origin: Cisco
+  verified: true
+- id: F1043
+  statement: 自作ルールは、Objects > Intrusion Rules の Snort 3 All Rules で、.txt か.rules を取り込む
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1044
+  statement: 取り込んだ自作ルールは既定で全て無効で、有効にするには状態を変える
+  kind: fact
+  source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1047
+  statement: 侵入ポリシーと変数セットの異なる組は、それぞれ1つのポリシーとして数える
+  kind: fact
+  source: Access Control Rules(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

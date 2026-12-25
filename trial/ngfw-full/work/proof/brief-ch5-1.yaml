@@ -1,0 +1,876 @@
+# 作業票 1/2
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch5
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 対比するスライドは、左右の2つを同じ項目の行で比べ、同じ順に並べる
+  - 手順のスライドは、左から右に3段か4段で並べる。段の名前は体言止めにし、行う操作と画面の場所を書く
+  - 枝分かれのスライドは、問いを1つか2つに絞り、行き先に、行う操作か結果を書く
+  - 推奨されるほうを1つの強調の色で示し、ほかの箇所に同じ色を使わない
+  - 版による違いは、図の中の近い場所に、版の番号とともに書く
+  - 略語と製品に固有の語が初めて出るスライドでは、図の中に短い説明を添える
+  - 例のスライドは、架空の例であることを示し、事実にない件数、名前、IP アドレスを作らない
+  slides:
+  - id: ch5-s1
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch5-s2
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch5-s3
+    relation: process
+    real: false
+    reason: null
+  - id: ch5-s4
+    relation: structure
+    real: false
+    reason: null
+  - id: ch5-s5
+    relation: process
+    real: false
+    reason: null
+  - id: ch5-s6
+    relation: structure
+    real: false
+    reason: null
+  - id: ch5-s7
+    relation: contrast-before-after
+    real: false
+    reason: null
+  - id: ch5-s8
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch5-s9
+    relation: process
+    real: false
+    reason: null
+  - id: ch5-s10
+    relation: causality
+    real: false
+    reason: null
+  - id: ch5-s11
+    relation: process
+    real: false
+    reason: null
+  - id: ch5-s12
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch5-s13
+    relation: causality
+    real: false
+    reason: null
+  - id: ch5-s14
+    relation: process
+    real: false
+    reason: null
+  - id: ch5-s15
+    relation: branching-flow
+    real: false
+    reason: null
+  - id: ch5-s16
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch5-s17
+    relation: process
+    real: false
+    reason: null
+  - id: ch5-s18
+    relation: process
+    real: false
+    reason: null
+slides:
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 付属の基本ポリシーは、何が違うか
+  title: 付属の基本ポリシーの種類
+  point: 付属の基本ポリシーは、有効なルールの範囲と、通信や性能への影響の大きさが違う
+  qualifiers: []
+  not_copied:
+  - qualifier: 7.3版の解説では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 約 600
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F072
+  - F501
+  - F502
+  - F506
+  - F503
+  - F504
+  - F505
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: どの基本ポリシーを選べばよいか
+  title: 土台に選ぶ基本ポリシー
+  point: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+  qualifiers: []
+  not_copied:
+  - qualifier: 検知の範囲の試験と、パッシブの構成
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F002
+  - F003
+  - F1045
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-1
+  question: 侵入ポリシーは、どの画面で作り、どこで使うか
+  title: 侵入ポリシーを作る手順
+  point: Policies > Intrusion で作り、アクセス制御のルールの Intrusion Policy で選ぶ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F508
+  - F509
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-1
+  question: ネットワーク分析ポリシーは、どれを選ぶか
+  title: ネットワーク分析ポリシーの基本ポリシー
+  point: ネットワーク分析ポリシーには、侵入ポリシーと同じ基本ポリシーを選ぶ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F513
+  - F514
+  - F516
+- id: ch5-s5
+  chapter: ch5
+  section: ch5-1
+  question: 選んだポリシーのルールは、どこで見られるか
+  title: 侵入ポリシーのルールの確認
+  point: Snort 3 の侵入ポリシーに含まれるルールは、View Effective Policy で確かめる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F510
+  - F732
+- id: ch5-s6
+  chapter: ch5
+  section: ch5-2
+  question: 変数は、何のためにあるか
+  title: 変数の働き
+  point: 変数は、ルールが検査するアドレスやポートを、環境に合わせて指すために使う
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F073
+  - F520
+- id: ch5-s7
+  chapter: ch5
+  section: ch5-2
+  question: 変数の HOME_NET には、何を設定するか
+  title: HOME_NET の設定値
+  point: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 公開アドレスをネットワークで使わない場合
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F004
+  - F005
+  - F521
+- id: ch5-s8
+  chapter: ch5
+  section: ch5-2
+  question: EXTERNAL_NET も変えてよいか
+  title: EXTERNAL_NET の扱い
+  point: EXTERNAL_NET は原則として変えず、内部の機器で誤検知が多すぎる場合だけ、変更を検討する
+  qualifiers: []
+  not_copied:
+  - qualifier: 見込み
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F006
+  - F007
+  - F074
+- id: ch5-s9
+  chapter: ch5
+  section: ch5-2
+  question: 変数の値は、どこで変え、どこで使うか
+  title: 変数セットの作成と選択
+  point: 変数セットは Object Management で作り、侵入ポリシーを付けるルールで選び直す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F518
+  - F519
+  - F522
+  - F523
+- id: ch5-s10
+  chapter: ch5
+  section: ch5-3
+  question: ホストの情報は、どうやって集まるか
+  title: ネットワーク検出の働き
+  point: ネットワーク検出は、機器を通る通信を監視して、ホストの情報を集める
+  qualifiers: []
+  not_copied:
+  - qualifier: 可能性のある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F524
+  - F529
+- id: ch5-s11
+  chapter: ch5
+  section: ch5-3
+  question: 初めの設定のままで、ホストの情報は集まるか
+  title: ホストを検出するルール
+  point: 既定のルールではホストを検出しないため、社内のアドレス範囲を対象にルールを足す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F011
+  - F525
+  - F526
+  - F527
+- id: ch5-s12
+  chapter: ch5
+  section: ch5-3
+  question: 検出の対象から、外したほうがよい機器はあるか
+  title: 検出から外す機器
+  point: NAT の機器とロードバランサは、紛らわしいイベントを生むため、検出から外すことを検討する
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F528
+  - F530
+- id: ch5-s13
+  chapter: ch5
+  section: ch5-3
+  question: 集めたホストの情報は、何に使われるか
+  title: 推奨ルールの働き
+  point: 推奨ルールは、ホストの情報を使い、環境に当てはまるルールを決める
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F008
+  - F704
+  - F540
+- id: ch5-s14
+  chapter: ch5
+  section: ch5-3
+  question: 推奨ルールは、いつ使えばよいか
+  title: 推奨ルールを使う時期
+  point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+  qualifiers: []
+  not_copied:
+  - qualifier: 境界の機器だけの構成
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: おそれがある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F009
+  - F010
+  - F541
+- id: ch5-s15
+  chapter: ch5
+  section: ch5-3
+  question: 推奨ルールに、ルールを無効にさせてもよいか
+  title: ルールの無効化を受け入れる設定
+  point: 推奨によるルールの無効化は、アラートが多すぎるか、性能の改善が要る場合だけ受け入れる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F536
+  - F537
+- id: ch5-s16
+  chapter: ch5
+  section: ch5-4
+  question: 検知モードと防御モードは、どこで切り替えるか
+  title: モードの切り替え
+  point: 検査のモードは、侵入ポリシーの編集画面の Mode で切り替える
+  qualifiers: []
+  not_copied:
+  - qualifier: 検知モード
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: passive の構成
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.4
+  evidence:
+  - F076
+  - F012
+  - F075
+  - F543
+  - F1039
+  - F1040
+- id: ch5-s17
+  chapter: ch5
+  section: ch5-4
+  question: 通信を止めずに、誤検知の多いルールを見つけられるか
+  title: 誤検知の多いルールの洗い出し
+  point: 防御モードを選ぶ前に検知モードで動かすと、通信を止めずに、誤検知の多いルールを見つけられる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.4
+  evidence:
+  - F013
+- id: ch5-s18
+  chapter: ch5
+  section: ch5-4
+  question: イベントを、機器の外にも残すにはどうするか
+  title: 記録の送り先の準備
+  point: 7.0 以降では、侵入イベントなどを syslog で送る設定を、アクセス制御ポリシーの Logging タブで行う
+  qualifiers: []
+  not_copied:
+  - qualifier: 新規の導入には
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.4
+  evidence:
+  - F545
+  - F546
+facts:
+- id: F002
+  statement: Balanced Security and Connectivity が、推奨される基本ポリシーである
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F003
+  statement: Maximum Detection は、検知の範囲の試験と、パッシブの構成でだけ推奨される
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 検知の範囲の試験と、パッシブの構成
+  origin: Cisco
+  verified: true
+- id: F004
+  statement: HOME_NET と EXTERNAL_NET の既定値は any で、誤検知が増える場合がある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F005
+  statement: HOME_NET に、ファイアウォールが守るネットワークを設定する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F006
+  statement: HOME_NET のほかの変数の値は、変えないことが推奨される
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F007
+  statement: 内部の機器で誤検知が多すぎる場合は、EXTERNAL_NET から HOME_NET を除くことを検討する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 内部の機器で誤検知が多すぎる場合
+  origin: Cisco
+  verified: true
+- id: F008
+  statement: 推奨ルールの機能は、ホストの情報を使い、どのルールが環境に当てはまるかを決める
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F009
+  statement: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - ネットワーク検出が代表的なホストの情報を集めた後
+  origin: Cisco
+  verified: true
+- id: F010
+  statement: 境界の機器だけの構成では、内部の通信が十分に見えず、正確なホストの情報を得られないおそれがある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 境界の機器だけの構成
+  - おそれがある
+  origin: Cisco
+  verified: true
+- id: F011
+  statement: 既定のネットワーク検出のルールは、アプリケーションだけを検出し、ホストとユーザーは検出しない
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 既定
+  origin: Cisco
+  verified: true
+- id: F012
+  statement: 検知モードでは、Block のルールに一致してもアラートだけを出す
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - 検知モード
+  origin: Cisco
+  verified: true
+- id: F013
+  statement: 防御モードを選ぶ前に、Block のルールをアラートだけにして、誤検知の多いルールを見つける方法がある
+  kind: fact
+  source: Create a Custom Snort 3 Intrusion Policy(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - 防御モードを選ぶ前
+  origin: Cisco
+  verified: true
+- id: F072
+  statement: 基本ポリシーは付属のポリシーで、保護の強さと接続のしやすさの釣り合いがそれぞれ違う
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F073
+  statement: 変数は、ルールが検査する IP アドレスやポートなどを指す
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F074
+  statement: EXTERNAL_NET を any のままにすると、検知漏れは最も起こりにくいが、誤検知は増える見込みである
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 見込み
+  origin: Cisco
+  verified: true
+- id: F075
+  statement: 防御モードでは、Block のルールに一致すると、アラートを出し、接続を落とす
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F076
+  statement: 検査のモードは、侵入ポリシーの編集画面の Mode で切り替える
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F501
+  statement: 7.3版の解説では、Connectivity Over Security は最小限の約 600 のルールを有効にする
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 7.3版の解説では
+  - 約 600
+  origin: Cisco
+  verified: true
+- id: F502
+  statement: 7.3版の解説では、Balanced Security and Connectivity は通常約 15,000 のルールを有効にする
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 7.3版の解説では
+  origin: Cisco
+  verified: true
+- id: F503
+  statement: 7.3版の解説では、Security Over Connectivity は負荷が増え、スループットが下がる場合がある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 7.3版の解説では
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F504
+  statement: 7.3版の解説では、Maximum Detection は検証用の環境向けで、本番への適用は推奨されない
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 7.3版の解説では
+  origin: Cisco
+  verified: true
+- id: F505
+  statement: Connectivity Over Security は、遮断するルールのうち最も重要なものだけを有効にし、一般には推奨されない
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F506
+  statement: Security Over Connectivity は、正当な通信にアラートを出すか落とし得る異常検知のルールを多く有効にする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F508
+  statement: 侵入ポリシーは、Policies > Intrusion で Create Policy を押し、名前と Base Policy を決めて保存する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F509
+  statement: 作った侵入ポリシーは、アクセス制御ポリシーのルールを追加する画面の Intrusion Policy で選ぶ
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F510
+  statement: 侵入ポリシーの Snort 3 の画面で View Effective Policy を開くと、含まれる侵入ルールを確認できる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F513
+  statement: ネットワーク分析ポリシーは、侵入ポリシーと同じ基本ポリシーを使うことが最も重要である
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F514
+  statement: 両ポリシーの4種の基本ポリシーは組で働くよう設計され、常に対応するものを選ぶ
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F516
+  statement: ネットワーク分析ポリシーは、アクセス制御ポリシーの Advanced 設定の Default Network Analysis Policy で割り当てる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F518
+  statement: 変数セットは、Objects > Object Management > Variable Set で編集や作成ができる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F519
+  statement: システム提供の Default-Set は、直接編集しないことが望ましいとする文書がある
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F520
+  statement: Talos のルールの大半は、$HOME_NET と$EXTERNAL_NET を使う
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F521
+  statement: 多くの利用者は HOME_NET に IPv4-Private-All-RFC1918 を入れる。公開アドレスをネットワークで使わない場合に適する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 公開アドレスをネットワークで使わない場合
+  origin: Cisco
+  verified: true
+- id: F522
+  statement: 独自の変数セットを使う場合は、対象のアクセス制御ルールでそのセットが選ばれていることを確かめる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F523
+  statement: 侵入ポリシーを選ぶと、アクセス制御ルールの変数セットは既定で Default-Set になる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F524
+  statement: ネットワーク検出ポリシーは、通る通信を受動的に監視し、検出データを作る対象を指定する
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F525
+  statement: ネットワーク検出のルールは、Policies > Network Discovery の Add Rule で追加する
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F526
+  statement: 検出の対象には、社内で実際に使うアドレス範囲だけを指定するのが理想である
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F527
+  statement: ホストを検出するルールでは、Applications の検出も指定する必要がある
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F528
+  statement: NAT の機器やロードバランサは、紛らわしいイベントを大量に生む場合があるため、検出から外す候補になる
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F529
+  statement: 検出ポリシーを数日動かすと、ホストの OS、サーバ、アプリケーションと、存在する可能性のある脆弱性の情報が見られる
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 可能性のある
+  origin: Cisco
+  verified: true
+- id: F530
+  statement: FMC はホストの数の上限を超えると、既定では新しいホストの登録を止める
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F536
+  statement: Accept Recommendations to Disable Rules は、アラート過多か性能改善が必要な場合だけ有効にする
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F537
+  statement: Tenable 連携の文書は、ルール無効化の受け入れは基本の保護を外し得るため、強く非推奨とする
+  kind: fact
+  source: Tenable Connector(secure.cisco.com、2026年12月)
+  as_of: 2026-12
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F540
+  statement: Snort 3 の推奨で追加されるルールの動作は、Talos のポリシーでの状態を引き継ぐ
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F541
+  statement: 推奨ルールは、System > Tools > Scheduling のタスクで、1〜2週間ごとの更新を予定できる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F543
+  statement: インラインの構成では Prevention、パッシブや遮断させない場合は Detection を選ぶ
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F545
+  statement: Snort の侵入イベントなどの syslog 送信は、7.0 以降、アクセス制御ポリシーの Logging タブで設定する
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 7.0 以降
+  origin: Cisco
+  verified: true
+- id: F546
+  statement: ログの外部保存では、新規の導入には syslog が推奨される
+  kind: fact
+  source: Logging Best Practices(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 新規の導入には
+  origin: Cisco
+  verified: true
+- id: F704
+  statement: 推奨ルールは、ルールの追加や、ネットワークにない脆弱性向けのルールの無効化を行う
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F732
+  statement: Summary タブの View Effective Policy を開くと、Filter 欄で GID を指定してルールを絞り込める
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1039
+  statement: passive の構成では、Threat Defense は通信の遮断や帯域の調整などの操作ができない
+  kind: fact
+  source: Inline Sets and Passive Interfaces(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - passive の構成
+  origin: Cisco
+  verified: true

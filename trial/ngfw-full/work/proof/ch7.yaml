@@ -1,0 +1,418 @@
+slides:
+- id: ch7-s1
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 6行の表。列は「減らすもの」「方法」「働き」。調べる通信を減らす行に、Fastpath(プレフィルタの動作。以後の全ての検査と処理を通さない)と Trust(アクセス制御のルールの動作。侵入の検査とネットワーク検出を免除する)。反応する侵入のルールを変える行に、侵入ポリシーの分割(アクセス制御のルールを分け、通信ごとに違う侵入ポリシーを使う)と侵入のルールの Disable(そのルールで照合せず、イベントも生成しない)。記録するイベントを減らす行に、しきい値(侵入イベントの件数を減らす)と抑制(イベントは出なくなるが、通信の処理は続く)
+  focus: 6つの方法は、調べる通信、反応する侵入のルール、記録するイベントのどれを減らすかで、3組に分かれること
+  facts:
+  - F023
+  - F029
+  - F079
+  - F034
+  - F024
+  - F721
+  axis: 減らすもの(調べる通信、反応する侵入のルール、記録するイベント)
+  base: none
+  holds: []
+- id: ch7-s2
+  relation: causality
+  real: false
+  show: 左から右へ3つの箱を矢印でつなぐ。左は「方法が複数ある」、中央は「いちばん狭い変更を選ぶ」で、例として、侵入のルールを適切なアプリケーションに限る、適切なネットワークに限る、の2つを添える。右は目指す結果の「検知の範囲を弱めずに、誤検知を減らす」。中央の箱だけを強調の色にする
+  focus: 検知の範囲を弱めずに誤検知を減らすために、アプリケーションかネットワークに限る狭い変更を選ぶこと
+  facts:
+  - F039
+  - F041
+  - F721
+  axis: null
+  base: none
+  holds:
+  - causal
+  - emphasized
+- id: ch7-s3
+  relation: contrast-options
+  real: false
+  show: 左右の対比の表。左は「2014年の技術文書」、右は「新しい文書(Threat Protection Best Practices、10.1 版)」。行は3つで、対象(左は信頼する通信、右は調整の変更の全般)、勧める方法(左は侵入ポリシーを付けない Trust か Allow、右はいちばん狭い変更)、具体の形(左は通信を検査なしで通す、右は侵入のルールを適切なアプリケーションかネットワークに限る)。表の下に、Trust はアクセス制御のルールの動作で、侵入の検査とネットワーク検出を免除する、と注を付ける。右の列を強調の色にする
+  focus: 2014年の文書は信頼する通信を検査なしで通す方法を挙げ、新しい文書はいちばん狭い変更を勧めること
+  facts:
+  - F039
+  - F040
+  - F024
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+  - emphasized
+- id: ch7-s4
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「侵入防御の開始」で、資産の台帳の完成を待たない。2段目は「実際の情報の確認」で、ホストの情報と実際のイベントを見る。3段目は「ポリシーの調整」で、通信の傾向、アプリの要件、リスクの許容度、性能に応じて変える。1段目の下に「台帳の完成は開始の条件ではない」と添える
+  focus: 台帳の完成を待たずに侵入防御を始め、調整はホストの情報と実際のイベントを見た後に行うこと
+  facts:
+  - F758
+  - F757
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch7-s5
+  relation: structure
+  real: false
+  show: 中央に「監査ログ(変更の記録)」の枠を置き、中に、Snort 3 の侵入ポリシーの変更で分かる3項目(変更者、ポリシー、ルール)を並べる。枠の外に「変更に監査コメントは付けられない」と書く。右に別の枠で「ルールのコメント」を置き、ポリシーに保存され、他のポリシーには表示されないと書く。図の近くに「Snort 3 の場合」と示す
+  focus: 監査ログから変更者、ポリシー、ルールは分かるが、変更に監査コメントは付けられないこと
+  facts:
+  - F760
+  - F761
+  - F738
+  axis: null
+  base: none
+  holds:
+  - contained
+  - main-and-sub
+- id: ch7-s6
+  relation: branching-flow
+  real: false
+  show: 問いを2つ、左から右へ置く。1つ目は「信頼できる通信か」、2つ目は「セキュリティ機能の効果がない通信か」。両方が「はい」なら「Fastpath を使う(以後の全ての検査と処理を通さない)」へ、どちらかが「いいえ」なら「Fastpath を使わない」へ進む。Fastpath の行き先の横に、スキャナの通信は侵入ポリシーの誤検知を多く生む場合があり、設定できる通信の例に挙がる、と添える。Fastpath はプレフィルタの動作であると短く示す
+  focus: 信頼でき、かつセキュリティ機能の効果がない通信だけが、Fastpath の行き先に届くこと
+  facts:
+  - F026
+  - F023
+  - F025
+  - F1017
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - opposed
+- id: ch7-s7
+  relation: causality
+  real: false
+  show: 左から右へ3つの箱を矢印でつなぐ。左は「Fastpath を先に評価する」、中央は「一致した通信は Security Intelligence を通らない」、右は「Block のリストに載せても遮断できない」。Security Intelligence には「Block のリストで通信を遮断する機能」と説明を添える。下に、同じく通らないものとして、復号、深い検査、検出、帯域制限を小さく並べる
+  focus: Fastpath が Security Intelligence より先に評価されるため、Block のリストでは後から遮断できないこと
+  facts:
+  - F827
+  - F1016
+  axis: null
+  base: none
+  holds:
+  - causal
+  - ordered
+- id: ch7-s8
+  relation: contrast-options
+  real: false
+  show: 左右の対比の表。左は Trust(アクセス制御のルールの動作)、右は Fastpath(プレフィルタの動作)。行は4つで、追加の検査(左はなし、右もなし)、認証の要求(左は受ける、右は受けない)、帯域の制限(左は受ける、右は受けない)、復号(左は復号のルールに一致すれば、必要に応じて復号され、検査される。右は通らない)
+  focus: 追加の検査なしで通す点は同じだが、認証の要求、帯域の制限、復号のルールの扱いは Trust にだけ残ること
+  facts:
+  - F212
+  - F1016
+  - F1037
+  - F023
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+  - shared
+- id: ch7-s9
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「対象の通信の特定」で、違う侵入ポリシーが要る通信を決める。2段目は「アクセス制御のルールの分割」で、その通信のルールを別に作る。3段目は「侵入ポリシーの指定」で、分けたルールごとに侵入ポリシーを一つ割り当てる。3段目に、割り当てられるのは動作が Allow(許可)か Interactive Block のルール、と条件を添える。3段目に、画面の場所として、アクセス制御のルールの編集の Inspection を書く
+  focus: 侵入ポリシーはアクセス制御のルールごとに一つなので、通信ごとに変えるにはルールを分けること
+  facts:
+  - F721
+  - F027
+  - F1116
+  - F210
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch7-s10
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「自作のプレフィルタポリシーの用意」で、場所は Policies > Access Control > Prefilter。既定のポリシーにはルールを作れない、と添える。2段目は「ルールの追加」で、Add Prefilter Rule を押す。3段目は「対象の通信の絞り込み」で、動作を Fastpath(以後の全ての検査と処理を通さない)とし、信頼でき、セキュリティ機能の効果がない通信に限る。3段目の下に、設定できる例として SQL、スキャナ、音声と映像、バックアップの通信を並べる
+  focus: 既定ではなく自作のプレフィルタポリシーに、対象を絞ったルールを加えること
+  facts:
+  - F1014
+  - F1015
+  - F1017
+  - F023
+  - F026
+  - F1211
+  - F1212
+  - F1213
+  - F111
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch7-s11
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 3行の表。列は「項目」「内容」。1行目は侵入ポリシーで、簡素にするなら、環境の全体でファイルポリシーとともに1つにしてもよい。中身はルールグループ、検査のモード、変数セットで調整できる。2行目は変数セット(侵入ポリシーと組にして使う設定)で、Allow のルールごとに指定できるが、多くの顧客は機器の全ルールで1つを使う。3行目は数え方で、侵入ポリシーと変数セットの異なる組は、それぞれ1つのポリシーとして数える
+  focus: 簡素にするなら侵入ポリシーを1つにしてもよく、変数セットとの組が増えるとポリシーの数も増えること
+  facts:
+  - F722
+  - F701
+  - F1047
+  - F723
+  axis: ポリシーの数に関わる項目
+  base: none
+  holds: []
+- id: ch7-s12
+  relation: structure
+  real: false
+  show: 4つの層を下から上へ積む。下から、Base Policy(土台の基本ポリシー)、Group Overrides(ルールグループ単位の変更)、Recommendations(推奨ルール)、Rule Overrides(個別のルールの上書き)。横に、上の層ほど優先することを示す上向きの矢印を置く。最上段を強調の色にし、推奨ルールを適用した後も、明示の設定が全ての層に優先する、と添える
+  focus: 侵入のルールの状態は最大4層で決まり、最上段の Rule Overrides がほかの全ての層に優先すること
+  facts:
+  - F728
+  - F729
+  - F730
+  - F744
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch7-s13
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「対象のポリシーの表示」で、Policies > Intrusion から、対象のポリシーの Snort 3 Version を開く。2段目は「ルールの一覧の表示」で、Summary タブの View Effective Policy を開く。3段目は「侵入のルールの絞り込み」で、Filter 欄に GID(ルールに付く番号の1つ)を指定する。3段目の下に、もう1つの探し方として、Snort 3 の検索欄にルールのキーワードを指定する、と並べる
+  focus: 対象の侵入のルールは、View Effective Policy で GID を指定するか、検索欄のキーワードで探せること
+  facts:
+  - F731
+  - F732
+  - F737
+  - F1214
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch7-s14
+  relation: process
+  real: false
+  show: 左から右へ4段。1段目は「ポリシーの表示」で、Policies > Intrusion から Snort 3 Version を開く。2段目は「対象のルールの表示」で、Summary タブの View Effective Policy を開いて絞り込む。3段目は「動作の変更」で、Rule Action のドロップダウンから選ぶ(例は Disabled から Block)。4段目は「結果の確認」で、Summary で Overridden(上書きした)のルール数が増えたことを見る。3段目の下に、Alert はイベントだけを生成し、パケットも接続も落とさない、Disable は照合せず、イベントも生成しない、と2つの動作の意味を添える。3段目を強調の色にする
+  focus: 侵入のルールの動作は3段目の Rule Action の一覧で変わり、変えた結果は Overridden の数で確かめられること
+  facts:
+  - F733
+  - F734
+  - F028
+  - F029
+  - F731
+  - F732
+  - F1253
+  - F111
+  - F086
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch7-s15
+  relation: causality
+  real: false
+  show: 左から右へ3つの箱を矢印でつなぐ。左は「誤検知が多く、環境に当てはまらない侵入のルール」、中央は「状態を個別に上書きする(対処できる場合がある)」、右は「上書きした状態が、ポリシーに残り続ける」。右の箱を強調の色にする
+  focus: 誤検知への対処で個別に上書きすると、その状態がポリシーに残り続けること
+  facts:
+  - F033
+  - F702
+  axis: null
+  base: none
+  holds:
+  - causal
+  - emphasized
+- id: ch7-s16
+  relation: causality
+  real: false
+  show: 上下2行の矢印の図。上の行は「使わない製品のルールグループ」から「セキュリティレベルを下げる」、「有効な侵入のルールの数が減る」へつなぐ。下の行は「標準で使う製品のルールグループ」から「レベルを上げることも考えられる」へつなぎ、小さく置く。ルールグループには「侵入のルールをまとめた単位」と説明を添える。図の下に、Snort 3 ではレベルを変えても Talos(付属のルールの作り手)のルールの更新を引き続き生かせる、と書く
+  focus: 使わない製品のルールグループのレベルを下げると、有効な侵入のルールの数が減ること
+  facts:
+  - F703
+  - F742
+  - F032
+  - F744
+  - F1215
+  - F1237
+  - F111
+  axis: null
+  base: none
+  holds:
+  - causal
+  - main-and-sub
+- id: ch7-s17
+  relation: contrast-options
+  real: false
+  show: 左右の対比の表。左は「レベルを下げる」、右は「ポリシーから外す」。行は3つで、対象(左右とも、不要な製品のルールグループ)、操作(左はグループ単位でセキュリティレベルを変える、右はグループをポリシーから外す)、グループの扱い(左はポリシーに残る、右はポリシーから外れる)。ルールグループには「侵入のルールをまとめた単位」と説明を添える
+  focus: 不要な製品のルールグループには、レベルを下げて残す方法と、ポリシーから外す方法の2つがあること
+  facts:
+  - F743
+  - F744
+  - F1215
+  - F1216
+  - F1217
+  - F1237
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+  - shared
+- id: ch7-s18
+  relation: contrast-options
+  real: false
+  show: 左右の対比の表。左は「しきい値」、右は「抑制」。行は3つで、働き(左は侵入イベントの件数を減らす、右は侵入イベントを出さないようにする)、効く条件(左は指定の時間と件数、右は特定の IP アドレスや範囲が、特定の侵入のルールに一致したとき)、残るもの(左は絞られた件数のイベント、右は Snort による通信の処理。性能の問題が起きる場合がある)。Snort には「検査を行うエンジン」と説明を添える
+  focus: しきい値ではイベントが件数を絞って残り、抑制では指定した IP アドレスのイベントが出なくなること
+  facts:
+  - F079
+  - F034
+  - F1010
+  - F1001
+  - F1005
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch7-s19
+  relation: structure
+  real: false
+  show: 上に「1つの侵入のルール」の箱を置き、中に「しきい値」と「抑制」の設定を入れる。箱から下へ線を伸ばし、「全ての侵入ポリシー」の枠につなぐ。枠の中に、名前を付けない侵入ポリシーの箱を3つ並べ、同じ設定が効くことを示す。図の近くに「Snort 3、7.2 版の時点」と書く
+  focus: しきい値と抑制はポリシーではなく侵入のルールに付く設定なので、全てのポリシーに同じように効くこと
+  facts:
+  - F036
+  - F037
+  axis: null
+  base: none
+  holds:
+  - connected
+  - contained
+- id: ch7-s20
+  relation: causality
+  real: false
+  show: 左の箱「抑制を設定する」から、右の3つの箱へ矢印を分ける。上は「イベントは出なくなる」。中央は「Snort(検査を行うエンジン)は通信の処理を続ける」で、性能の問題が起きる場合がある、と添える。下は「通信を落とす侵入のルールは働き続ける」で、イベントが出ないまま通信が落ちる場合がある、と添え、「2014年の技術文書による」と明記する。中央と下を「残る影響」の枠で囲む
+  focus: 抑制で消えるのはイベントだけで、通信の処理は残り、2014年の文書では通信を落とす動作も残ること
+  facts:
+  - F034
+  - F035
+  - F1244
+  axis: null
+  base: none
+  holds:
+  - causal
+  - grouped
+- id: ch7-s21
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 3行の表。列は「見る点」「内容」。1行目は通常のときで、通常の通信でも、限られた件数のイベントを定期的に起こす。2行目は急増したときで、一定の数を超えると、問題の兆候になりうる。3行目は初めからある制限で、全体のしきい値は、アラートをルールと宛先の IP アドレスごとに60秒に1件までに限る固定の値(Snort 3、7.2 版の時点)。1行目と2行目を「しきい値に向く侵入のルールの特徴」としてまとめる
+  focus: しきい値に向くのは、少ない件数は通常どおりで、一定の数を超えたときだけ問題の兆候になりうる侵入のルールであること
+  facts:
+  - F038
+  - F071
+  axis: しきい値を使う前に見る点
+  base: none
+  holds: []
+- id: ch7-s22
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 3行の表。列は「種類」「記録して表示するイベント」。Limit は、指定の時間内に、指定の件数までのイベント。Threshold は、指定の時間内に指定の件数に達すると1件。Both は、指定の件数に達した後、指定の時間ごとに1回だけ。表の下に設定の欄の意味を添え、Count は IP アドレスごと、時間ごとの必要件数、Seconds は件数が0に戻るまでの秒数、数える単位は送信元か宛先の IP アドレスとする
+  focus: 3種類は、指定の件数まで記録するか、件数に達してから記録するかが違い、どれも記録する件数を絞ること
+  facts:
+  - F1001
+  - F1002
+  - F1003
+  - F1004
+  - F1005
+  - F1247
+  axis: イベントを記録する条件
+  base: none
+  holds: []
+- id: ch7-s23
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「侵入のルールの一覧の表示」で、Objects > Intrusion Rules の Snort 3 All Rules タブを開く。2段目は「対象のルールへの設定」で、しきい値は1つのルールに1つ(追加すると上書き)、抑制は送信元か宛先のネットワークを指定する。3段目は「不要になった設定の解除」で、しきい値は Alert Configuration 列のリンクから編集を開き、Threshold タブで Reset を押す。抑制は Suppressions タブで対象の Clear を押して保存し、その後に設定を適用する。抑制も Alert Configuration 列から開き、Suppressions タブで Source Networks か Destination Networks を足すと書く
+  focus: しきい値と抑制は侵入ポリシーの画面ではなく、Objects > Intrusion Rules から、ルールごとに設定すること
+  facts:
+  - F1006
+  - F1007
+  - F1009
+  - F1011
+  - F1012
+  - F1117
+  - F1118
+  - F1246
+  - F1247
+  - F1248
+  - F111
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch7-s24
+  relation: process
+  real: false
+  show: 左から右へ3段。1段目は「ファイルの用意」で、自作の侵入のルールを .txt か .rules にする。2段目は「取り込み」で、Objects > Intrusion Rules の Snort 3 All Rules で取り込む。この時点では既定で全て無効、と添える。3段目は「有効化」で、ルールの状態を変える。3段目を強調の色にする。図の下に補足を3つ置き、GID(ルールに付く番号の1つ)は自動で付き、Global ドメインの標準テキストルールでは2000になる、自作のルールグループはポリシーに加えられる、Talos が作ったルールは変更を保存できないが、変更した複製は自作のルールとして保存できる、とする。3段目に、Snort 3 All Rules で Local Rules を開き、ルールを選んで有効にすることと、侵入ポリシーに追加して有効にしないと通信に適用されないことを書く
+  focus: 取り込んだ直後の自作のルールは全て無効で、状態を変えて初めて働くこと
+  facts:
+  - F1043
+  - F1044
+  - F1042
+  - F1041
+  - F748
+  - F1119
+  - F1120
+  - F1216
+  - F111
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - emphasized
+- id: ch7-s25
+  relation: structure
+  real: false
+  show: 左に侵入のルールの2つの種類を置き、自作のルールは「Pass を使える」、付属のルールは「Pass を使えない」とする。自作のルールから右へ線を伸ばし、「Pass に一致したパケット」の箱につなぐ。箱の中に、イベントを生成しない、以後の Snort(検査を行うエンジン)のルールで評価しない、パケットを通す、の3つを並べる
+  focus: Pass は自作のルールだけで使え、一致したパケットは以後のルールで調べられずに通ること
+  facts:
+  - F030
+  - F031
+  axis: null
+  base: none
+  holds:
+  - connected
+  - opposed
+- id: ch7-s26
+  relation: contrast-before-after
+  real: false
+  show: 左右の対比の表。左は「Snort 2 での設定」、右は「Snort 3 へ移った後」。行は2つで、しきい値と抑制(左は設定がある、右は引き継がれない)、自作のルール(左は Snort 2 のルール言語で書いてある、右は変換ツールで構文を直すが、検知が同じになるとは限らない)。自作のルールの行の下に、2つの版のルール言語には互換性がない、検査バッファ(ルールが調べるデータの場所)の指定がない変換ルールは検知しないことがある、と添える
+  focus: しきい値と抑制は引き継がれず、自作のルールは変換しても検知が同じになるとは限らないこと
+  facts:
+  - F745
+  - F747
+  - F750
+  - F752
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch7-s27
+  relation: causality
+  real: false
+  show: 左から右へ3つの箱を矢印でつなぐ。左は「Snort 3 のポリシーを編集する」、中央は「変更がすぐに保存される」で、Save や Commit の操作はない、と添える。右は「直前の変更を簡単には取り消せない」。図の下に別の注意として、ロックがないため、同じルールの同時編集は避ける、と書く
+  focus: Save や Commit がなく変更がすぐに保存されるため、直前の変更を簡単には取り消せないこと
+  facts:
+  - F042
+  - F736
+  - F740
+  - F1253
+  - F508
+  axis: null
+  base: none
+  holds:
+  - causal
+  - ordered
+issues: []

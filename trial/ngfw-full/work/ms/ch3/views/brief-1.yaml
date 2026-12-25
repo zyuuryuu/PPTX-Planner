@@ -1,0 +1,730 @@
+# 作業票 1/2
+# 章の作業票(tools/chapter_brief.py が作った。直さない)
+chapter_id: ch3
+note: tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引きの詳しい版。Firepower と呼ばれてきた製品に慣れていない読み手のために、仕組み、画面、手順から説明する。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  Firepower と呼ばれてきた製品に慣れておらず、これから FMC でイベントを見て、侵入ポリシーなどの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎(IP アドレス、ポート、TCP、TLS、NAT)。Web の画面での管理の操作。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、画面の見方が分からないまま、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 150
+
+  - 例: 架空の例を2つ、最後の章に置く。架空であることを示す
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+chapter:
+  id: ch3
+  kind: body
+  title: 誤検知とルールの読み方
+  question: 誤検知はなぜ問題になり、反応したルールをどう読むか
+  point: 誤検知の影響は検査のモードで変わり、反応したルールは番号と書き方から読み取れる
+  claims:
+  - C1
+  sections:
+  - id: ch3-1
+    title: 誤検知の影響
+    point: 防御モードの誤検知は正当な通信を止めるが、減らしすぎると検知漏れにつながる
+    from:
+    - Q1.6
+  - id: ch3-2
+    title: ルールの構造と番号
+    point: ルールはヘッダと本体からなり、番号から検知の仕組みとルールが分かり、動作で通信の扱いが決まる
+    from:
+    - Q1.7
+  slides: 10
+  slides_reason: 反応したルールを読めないと、原因を確かめられないため
+qualifiers_at: footnote
+slides:
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: どのような検知を、誤検知と呼ぶか
+  title: 誤検知と呼ぶ検知
+  point: 誤検知は、害のない正当な通信に、アラートを出すか遮断してしまうことである
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.6
+  evidence:
+  - F506
+  - F049
+  proof:
+    relation: contrast-options
+    real: false
+    show: 誤検知の2つの現れ方を左右に置き、同じ2行で比べる図。左は「アラートだけが出る」、右は「通信が落とされる」。対象の通信の行は、左右とも「害のない正当な通信」。起きることの行は「アラート(検知の知らせ)が出る」と「正当な通信が遮断される」。左の下に、害のない通信でアラートを出す侵入のルールは Cisco の技術サポートに報告する(2014年の文書)と添える
+    focus: 起きることは違っても、対象が害のない正当な通信である点は左右で同じで、どちらも誤検知と呼ぶこと
+    facts:
+    - F506
+    - F049
+    axis: null
+    base: none
+    holds:
+    - comparable
+    - shared
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: 誤検知が起きると、通信は止まるか
+  title: 検査のモードによる影響の違い
+  point: Block のルールの誤検知は、検知モードではアラートだけになり、防御モードでは接続を切る
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.6
+  evidence:
+  - F012
+  - F075
+  proof:
+    relation: contrast-options
+    real: false
+    show: 左に検知モード、右に防御モード(Prevention)を置き、動作が Block の侵入のルールに一致したときを、同じ3行で比べる表。モードの意味の行は「一致してもアラートだけを出す」と「アラートを出し、接続も落とす」。アラートの行は「出る」と「出る」。接続の行は「落とさない」と「落とす」。Block は侵入のルールの動作で、アクセス制御の Block とは別だと添える
+    focus: アラートはどちらでも出て、違いは接続の行だけにあること。誤検知で接続が切れるのは防御モードである
+    facts:
+    - F012
+    - F075
+    - F320
+    axis: null
+    base: none
+    holds:
+    - comparable
+    - opposed
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-1
+  question: 有効なルールを増やすと、誤検知はどうなるか
+  title: 有効なルールの数との関係
+  point: 有効なルールが多いポリシーほど、導入後に誤検知を減らす調整が増える見込みである
+  qualifiers: []
+  not_copied:
+  - qualifier: 可能性が高い
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.6
+  evidence:
+  - F001
+  - F302
+  proof:
+    relation: causality
+    real: false
+    show: 左から右へ矢印でつなぐ3つの箱。「基本ポリシー(侵入ポリシーの土台)を選ぶ」、「有効な侵入のルールの数が決まる」、「多いほど、導入後に誤検知を減らす調整が多く要る見込み」。下に極端な場合として、検証用でルール数が極めて多いポリシーは、誤検知が多く本番の通信に影響する可能性が高いと添える
+    focus: 土台に選ぶ基本ポリシーの有効なルールが多いほど、導入後の調整も多くなる見込みであること
+    facts:
+    - F001
+    - F302
+    axis: null
+    base: none
+    holds:
+    - causal
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-1
+  question: 誤検知を減らすほど、よい設定になるか
+  title: 検知漏れとの釣り合い
+  point: 誤検知を抑えるために条件を絞ったルールは、新しい攻撃を見逃す場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.6
+  evidence:
+  - F301
+  - F041
+  proof:
+    relation: contrast-options
+    real: false
+    show: 上に「条件を絞った(特定的な)従来の侵入のルール」を置き、その下で、良い面と引き換えになる面を左右に比べる。対象の行は「害のない正当な通信」と「新種や亜種の攻撃」。結果の行は「誤検知を抑える」と「検知できない場合がある」。図の下に、調整は、検知の範囲を弱めずに誤検知を減らすものとすると添える
+    focus: 同じ「条件を絞る」ことが、誤検知を抑える一方で、新しい攻撃の見逃しにつながる場合があること
+    facts:
+    - F301
+    - F041
+    axis: null
+    base: none
+    holds:
+    - opposed
+    - comparable
+- id: ch3-s5
+  chapter: ch3
+  section: ch3-2
+  question: ルールは、どのような形で書かれているか
+  title: ヘッダと本体の構成
+  point: Snort のルールは、対象の通信と動作を決めるヘッダと、中身の条件を書く本体からなる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F304
+  - F306
+  - F308
+  proof:
+    relation: structure
+    real: false
+    show: Snort の侵入のルールの例を1つ大きく置き、2つの部分に分けて囲む。上の部分は「alert tcp $EXTERNAL_NET 80 -> $HOME_NET any」で、ヘッダ(最初の括弧までの部分。対象の通信と動作を決める)と添える。下の部分は括弧の中の msg、flow、content で、本体(2つの括弧の間の部分。中身の条件などを書く)と添える。msg などの値は省略と示す
+    focus: 最初の括弧が境目で、その前が対象の通信と動作、中が中身の条件であること
+    facts:
+    - F304
+    - F305
+    - F306
+    - F308
+    - F310
+    axis: null
+    base: none
+    holds:
+    - contained
+    - distinct-kinds
+- id: ch3-s6
+  chapter: ch3
+  section: ch3-2
+  question: ルールの最初の行から、何が分かるか
+  title: ヘッダの読み方
+  point: ヘッダは、一致したときの動作と、対象のプロトコルやアドレス、ポートと向きを示す
+  qualifiers: []
+  not_copied:
+  - qualifier: 多くのルールで
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F305
+  - F308
+  - F755
+  - F1110
+  proof:
+    relation: structure
+    real: false
+    show: 例のヘッダ「alert tcp $EXTERNAL_NET 80 -> $HOME_NET any」を上に大きく置き、各部分から下の5行の表へ線を引く。alert は一致したときの動作、tcp はプロトコル、$EXTERNAL_NET 80 は送信元のアドレスとポート、-> は通信の向き、$HOME_NET any は宛先のアドレスとポート。表の下に、送信元と宛先の IP アドレスが指定に合うときだけ一致すると添える。$HOME_NET に「守るネットワーク」、$EXTERNAL_NET に「保護していない外側のネットワーク」と意味を添える(多くのルールの場合)
+    focus: 先頭の alert だけが一致したときの動作で、残りは全て対象の通信の指定であること
+    facts:
+    - F305
+    - F308
+    - F755
+    - F1110
+    axis: null
+    base: none
+    holds:
+    - contained
+    - ordered
+- id: ch3-s7
+  chapter: ch3
+  section: ch3-2
+  question: ルールの本体には、何が書かれているか
+  title: 本体のオプション
+  point: 本体のオプションは、イベントに出る説明の文と、パケットや接続に求める条件を示す
+  qualifiers: []
+  not_copied:
+  - qualifier: 全てのオプションが真と評価されたときにだけ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F309
+  - F310
+  - F311
+  - F307
+  proof:
+    relation: structure
+    real: false
+    show: 本体の枠の中を「説明の文」と「条件」の2つに分ける。説明の文には msg(ルールの目的を要約する文。イベントと一緒に出力される)を置く。条件には flow(通信の向きや TCP 接続の確立など、セッションの性質を調べる)と content(パケットのデータをパターンと照合する)を置く。枠の外に、全てのオプションが真と評価されたときにだけ、侵入のルールの動作を実行すると添える
+    focus: msg はイベントで読む説明で、flow と content は接続とパケットに求める条件という役割の違い
+    facts:
+    - F309
+    - F310
+    - F311
+    - F307
+    axis: null
+    base: none
+    holds:
+    - contained
+    - distinct-kinds
+- id: ch3-s8
+  chapter: ch3
+  section: ch3-2
+  question: イベントに付く3つの番号は、何を示すか
+  title: ルールの番号
+  point: GID は検知した Snort の部分、SID は個々のルール、Rev はルールの改訂の番号を示す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F313
+  - F314
+  - F316
+  - F317
+  proof:
+    relation: structure
+    real: false
+    show: イベント(検知の記録)の枠から3つの番号を引き出し、3行の表にする。GID は「イベントを生成した Snort の部分」、SID は「個々の侵入のルール」、Rev は「ルールの改訂。変更のたびに1ずつ増やす」。GID の行には、FMC(管理の製品)では共有オブジェクトルールという種類が 3 になるように、ルールの種類でも値が分かれると添える
+    focus: どのルールが検知したかを見分ける番号は SID で、GID は検知した部分、Rev は改訂を示すこと
+    facts:
+    - F313
+    - F314
+    - F316
+    - F317
+    axis: null
+    base: none
+    holds:
+    - distinct-kinds
+    - grouped
+- id: ch3-s9
+  chapter: ch3
+  section: ch3-2
+  question: ルールの動作によって、通信の扱いはどう違うか
+  title: 動作による落とし方の違い
+  point: 侵入のルールの Block は接続を、Drop は一致したパケットだけを落とし、Alert はどちらも落とさない
+  qualifiers: []
+  not_copied:
+  - qualifier: Prevention モード
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: TCP なら
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F028
+  - F320
+  - F321
+  - F322
+  - F323
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 表の上に「防御モード(Prevention)での侵入のルールの動作。アクセス制御の Block とは別」と示す。5行の表で、列は動作と通信の扱い。Block はイベントを作り、接続を落とす。Drop はイベントを作り、一致したパケットだけを落とし、後続の通信は遮断しない。Alert はイベントだけを作り、パケットも接続も落とさない。Reject はパケットを落として以後の通信を遮断し、TCP なら両端にリセットを送る。Rewrite はイベントを作り、replace オプションに従ってパケットの内容を書き換える
+    focus: Block は接続、Drop は一致したパケットだけ、Alert は何も落とさないという、落とす範囲の違い
+    facts:
+    - F028
+    - F320
+    - F321
+    - F322
+    - F323
+    axis: 侵入のルールに一致した通信の扱い
+    base: none
+    holds: []
+- id: ch3-s10
+  chapter: ch3
+  section: ch3-2
+  question: 多数のルールは、どうまとめられているか
+  title: ルールグループとレベル
+  point: Snort 3 のルールはグループにまとめられ、グループごとにセキュリティレベルを持つ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F324
+  - F511
+  proof:
+    relation: structure
+    real: false
+    show: ルールグループ(侵入のルールの論理的なまとまり)の枠を2つ並べ、それぞれの中に複数の侵入のルールを入れる。各枠の横に、1〜4の4段の目盛りを Security Level(セキュリティレベル)として付け、グループごとに別の段を指す。目盛りに、レベルは基本ポリシー(侵入ポリシーの土台)に対応すると添える。枠の名前は架空とし、Snort 3 の場合だと示す
+    focus: レベルの目盛りは、個々のルールではなく、グループごとに1つ付いていること
+    facts:
+    - F324
+    - F511
+    axis: null
+    base: none
+    holds:
+    - contained
+    - hierarchical
+neighbors:
+- chapter: ch2
+  slides:
+  - id: ch2-s1
+    title: 検査の全体の流れ
+    point: 通信は、プレフィルタ、Security Intelligence、アクセス制御の順に進む
+  - id: ch2-s2
+    title: プレフィルタの振り分け
+    point: プレフィルタは、外側のヘッダの限られた条件だけで、接続を素早く振り分ける
+  - id: ch2-s3
+    title: 評価による早い遮断
+    point: Security Intelligence は、悪意があると分かっている相手との接続を、アクセス制御の前に遮断か監視する
+  - id: ch2-s4
+    title: 暗号化された通信の検査
+    point: 暗号化された通信の中身を侵入のルールで調べるには、通信の復号が要る
+  - id: ch2-s5
+    title: ルールを照らす順
+    point: ルールは上から順に照らし、原則として、最初に一致したルールの動作を適用する
+  - id: ch2-s6
+    title: 中身の検査を続ける動作
+    point: Allow と Interactive Block のルールには、侵入とファイルの検査を付けられる
+  - id: ch2-s7
+    title: Trust と Block
+    point: Trust は通信を通し、Block は止めるが、原則として、どちらも以後の中身の検査をしない
+  - id: ch2-s8
+    title: 既定の動作
+    point: どのルールにも一致しない通信は、ポリシーごとに決めた既定の動作で処理する
+  - id: ch2-s9
+    title: ルールを並べる順
+    point: 条件が具体的なルールを上に、負荷の高い侵入やファイルの検査をするルールを下に置く
+  - id: ch2-s10
+    title: 侵入の検査の付け方
+    point: 侵入の検査は、Allow のルールの Inspection タブで侵入ポリシーを選んで有効にする
+  - id: ch2-s11
+    title: ファイルの検査の付け方
+    point: ファイルポリシーを付けたルールでは、一致した通信のファイルを、通す前に検査する
+  - id: ch2-s12
+    title: ネットワーク分析ポリシーの働き
+    point: ネットワーク分析ポリシーは、通信をデコードし、検査しやすい形に正規化する
+  - id: ch2-s13
+    title: アプリケーションが判明する前の検査
+    point: アプリケーションが判明する前のパケットは、詳細設定に指定した侵入ポリシーで調べる
+  - id: ch2-s14
+    title: 大きなフローの扱い
+    point: 大きなフローは、条件を満たしたときに、Snort の検査なしで通すように設定できる
+- chapter: ch4
+  slides:
+  - id: ch4-s1
+    title: イベントの種類
+    point: イベントには侵入、接続、Security Intelligence、ファイルとマルウェアの種類がある
+  - id: ch4-s2
+    title: 侵入イベントに関わる接続の記録
+    point: 侵入イベントに関わる接続は、既定の動作で処理したものを除き、自動で記録される
+  - id: ch4-s3
+    title: 接続を記録する時点
+    point: 記録する設定では、遮断した接続は原則として始まりで、Monitor に一致した接続は終わりで記録される
+  - id: ch4-s4
+    title: 保存できる件数
+    point: イベントの保存には件数の上限があり、上限は Management Center の機種で違う
+  - id: ch4-s5
+    title: 画面の使い分け
+    point: 複数の種類をまとめて見るなら Unified Events を、侵入イベントだけなら Intrusions の画面を開く
+  - id: ch4-s6
+    title: Unified Events の使い方
+    point: Unified Events で Go Live を押すと、新しいイベントが、その場で表の先頭に加わる
+  - id: ch4-s7
+    title: 時間の範囲と検索
+    point: 最初の表示は直近1時間のため、古いイベントは時間の範囲を広げるか検索で探す
+  - id: ch4-s8
+    title: パケットビュー
+    point: パケットビューは、反応したルールと関わった通信とパケットの中身を、欄に分けて示す
+  - id: ch4-s9
+    title: ホストプロファイル
+    point: ホストプロファイルは、イベントの画面から開け、構成に応じてホストの OS やサーバの情報を示す
+  - id: ch4-s10
+    title: ホストへの影響を示す段階
+    point: 影響レベルは赤や橙などの色で分かれ、ネットワーク検出で集めたホストの情報との関係を示す
+  - id: ch4-s11
+    title: 優先度の意味
+    point: Priority は、Talos がルールの優先度か攻撃の分類を基に決める、イベントの重さである
+  - id: ch4-s12
+    title: Inline Result の意味
+    point: 通信の処理は Inline Result で分かり、Would have dropped は落としていないことを示す
+  - id: ch4-s13
+    title: ルールとポリシーを示す欄
+    point: Message の末尾でルールの番号を、Access Control Rule で通信を処理したルールを確かめる
+  - id: ch4-s14
+    title: 確認済みにする操作
+    point: Reviewed にしたイベントは、記録に残したまま、既定の侵入イベントの画面から外れる
+facts:
+- id: F001
+  statement: 有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込みである
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: policies with more enabled rules will likely require more tuning after deployment to reduce False Positive alerts
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 見込み
+  origin: Cisco
+  verified: true
+- id: F012
+  statement: 検知モードでは、Block のルールに一致してもアラートだけを出す
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Detection —Triggered Block rules create an alert.
+  qualifiers:
+  - 検知モード
+  origin: Cisco
+  verified: true
+- id: F028
+  statement: Alert は、イベントだけを生成し、パケットも接続も落とさない
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Alert — Generates only events for matching packet and does not drop packet or connection.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F041
+  statement: 調整は、検知の範囲を弱めずに誤検知を減らすものとする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Tuning should reduce false positives without weakening coverage.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F049
+  statement: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: If you find a Snort rule that triggers alerts on benign traffic, please report it to Cisco Technical Support.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F075
+  statement: 防御モードでは、Block のルールに一致すると、アラートを出し、接続を落とす
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Prevention —Triggered Block rules create an event (alert) and drop the connection.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F301
+  statement: 従来の侵入ルールは誤検知を抑えるため特定的で、新種や亜種の攻撃を検知できない場合がある
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-capabilities-of-cisco-secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: Traditional intrusion rules are designed to be highly specific to minimize false positives. However, this specificity means they may not detect new or variant forms of attacks.
+  source_file: sources/threat-capabilities-of-cisco-secure-firewall.txt
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F302
+  statement: 検証用でルール数が極めて多いポリシーは、誤検知が多く本番の通信に影響する可能性が高い
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: A policy for lab use and not recommended for production deployment due to the extremely high rule count. Customers are likely to experience low throughput, a high number of false positives and an impact on production traffic.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 可能性が高い
+  origin: Cisco
+  verified: true
+- id: F304
+  statement: Snort のルールは、ヘッダと本体の2つの主な部分で構成される
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  locator: https://docs.snort.org/rules/index.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: 'Snort''s intrusion detection and prevention system relies on the presence of Snort rules to protect networks, and those rules consist of two main sections:'
+  source_file: sources/snort-rules_index.txt
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F305
+  statement: ルールヘッダは、一致時の動作と、対象のプロトコル、アドレス、ポート、向きを定める
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  locator: https://docs.snort.org/rules/index.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: The rule header defines the action to take upon any matching traffic, as well as the protocols, network addresses, port numbers, and direction of traffic that the rule should apply to.
+  source_file: sources/snort-rules_index.txt
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F306
+  statement: ヘッダは最初の括弧までの部分で、本体は2つの括弧の間の部分である
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  locator: https://docs.snort.org/rules/index.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: The rule header includes all the text up to the first parenthesis, while the body includes everything between the two parentheses.
+  source_file: sources/snort-rules_index.txt
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F307
+  statement: ルールの動作は、全てのオプションが真と評価されたときにだけ実行される
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  locator: https://docs.snort.org/rules/index.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: The action defined in a given Snort rule's header is not taken unless all of the rule's individual options evaluate to true.
+  source_file: sources/snort-rules_index.txt
+  qualifiers:
+  - 全てのオプションが真と評価されたときにだけ
+  origin: Snort
+  verified: true
+- id: F308
+  statement: 例のルールはヘッダ「alert tcp $EXTERNAL_NET 80 -> $HOME_NET any」と、msg や flow、content などの本体を持つ
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  locator: https://docs.snort.org/rules/index.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: alert tcp $EXTERNAL_NET 80 -> $HOME_NET any ( msg:"Attack attempt!"; flow:to_client,established; file_data; content:"1337 hackz 1337",fast_pattern,nocase; service:http; sid:1; )
+  source_file: sources/snort-rules_index.txt
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F309
+  statement: msg は、ルールの目的を要約する文で、そのルールのイベントと一緒に出力される
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  locator: https://docs.snort.org/rules/options/general/msg
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: The msg rule option is used to add a message describing the rule. The message should summarize the rule's purpose, and it will be outputted along with events generated by the rule.
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F310
+  statement: content は、パケットのデータに対する基本的なパターン照合を行うオプションである
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  locator: https://docs.snort.org/rules/options/payload/content.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: The first option we will discuss is content, which is used to perform basic pattern matching against packet data.
+  source_file: sources/snort-rules_options_payload_content.txt
+  qualifiers: []
+  origin: Snort
+  verified: true

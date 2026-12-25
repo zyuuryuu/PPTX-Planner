@@ -1,0 +1,740 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch6
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 対比するスライドは、左右の2つを同じ項目の行で比べ、同じ順に並べる
+  - 手順のスライドは、左から右に3段か4段で並べる。段の名前は体言止めにし、行う操作と画面の場所を書く
+  - 枝分かれのスライドは、問いを1つか2つに絞り、行き先に、行う操作か結果を書く
+  - 推奨されるほうを1つの強調の色で示し、ほかの箇所に同じ色を使わない
+  - 版による違いは、図の中の近い場所に、版の番号とともに書く
+  - 略語と製品に固有の語が初めて出るスライドでは、図の中に短い説明を添える
+  - 例のスライドは、架空の例であることを示し、事実にない件数、名前、IP アドレスを作らない
+  slides:
+  - id: ch6-s1
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch6-s2
+    relation: process
+    real: false
+    reason: null
+  - id: ch6-s3
+    relation: statement
+    real: false
+    reason: 比べる相手や順序がなく、1つの決まりを言い切るため
+  - id: ch6-s4
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch6-s5
+    relation: structure
+    real: false
+    reason: null
+  - id: ch6-s6
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch6-s7
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch6-s8
+    relation: process
+    real: false
+    reason: null
+  - id: ch6-s9
+    relation: causality
+    real: false
+    reason: null
+  - id: ch6-s10
+    relation: structure
+    real: false
+    reason: null
+  - id: ch6-s11
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch6-s12
+    relation: structure
+    real: false
+    reason: null
+  - id: ch6-s13
+    relation: process
+    real: false
+    reason: null
+  - id: ch6-s14
+    relation: structure
+    real: false
+    reason: null
+  - id: ch6-s15
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch6-s16
+    relation: causality
+    real: false
+    reason: null
+  - id: ch6-s17
+    relation: structure
+    real: false
+    reason: null
+  - id: ch6-s18
+    relation: structure
+    real: false
+    reason: null
+  - id: ch6-s19
+    relation: causality
+    real: false
+    reason: null
+slides:
+- id: ch6-s1
+  chapter: ch6
+  section: ch6-1
+  question: 多数のイベントのうち、どれから調べるか
+  title: 先に調べるイベント
+  point: 事業に欠かせない資産への影響や、繰り返す攻撃を示すイベントから調べる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F601
+- id: ch6-s2
+  chapter: ch6
+  section: ch6-1
+  question: ルールを変える前に、何を確かめるか
+  title: 設定を変える前の確認
+  point: ポリシーを変える前に、Unified Events の詳細で、ルールに一致した理由を確かめる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F078
+  - F607
+- id: ch6-s3
+  chapter: ch6
+  section: ch6-1
+  question: 件数の多いルールは、すぐに止めてよいか
+  title: イベントの件数とルールの扱い
+  point: 件数が多いという理由だけで、ルールを無効にしない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F020
+- id: ch6-s4
+  chapter: ch6
+  section: ch6-1
+  question: ルールを止める前に、見直す設定はあるか
+  title: 先に見直す設定
+  point: ルールを止める前に、変数やアプリケーションの検出など、ほかの設定の直しが要るかを見る
+  qualifiers: []
+  not_copied:
+  - qualifier: 件数が多いという理由だけ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 件数の多い侵入イベント
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F020
+  - F019
+- id: ch6-s5
+  chapter: ch6
+  section: ch6-2
+  question: 影響レベルは、何を基に決まるか
+  title: 影響レベルの元になる情報
+  point: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F014
+- id: ch6-s6
+  chapter: ch6
+  section: ch6-2
+  question: 影響レベルが高いのは、どのようなときか
+  title: 影響がありうる条件
+  point: 脆弱性が対応付くと Vulnerable、ポートが使用中だと Potentially Vulnerable になる
+  qualifiers: []
+  not_copied:
+  - qualifier: 条件の1つ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F015
+  - F418
+- id: ch6-s7
+  chapter: ch6
+  section: ch6-2
+  question: 影響レベルが低ければ、無視してよいか
+  title: 影響を確かめられない場合
+  point: 影響が低い段階には、ホストの情報がない場合も含まれ、安全とは限らない
+  qualifiers: []
+  not_copied:
+  - qualifier: 監視の対象のネットワークにある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F077
+  - F016
+  - F419
+- id: ch6-s8
+  chapter: ch6
+  section: ch6-2
+  question: ホストの情報が不正確なときは、どうするか
+  title: ホストの情報の不備への対処
+  point: ネットワーク検出で得たホストの情報が不正確なときは、機器の置き場所を見直す
+  qualifiers: []
+  not_copied:
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 受動的な検出でホストの情報が不正確なとき
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F021
+  - F022
+- id: ch6-s9
+  chapter: ch6
+  section: ch6-2
+  question: 集めたホストの情報は、ずっと残るか
+  title: ホストの情報の期限
+  point: 一定の期間見えないホストは登録から消え、上限を超えたホストは既定では登録されない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F532
+  - F530
+  - F531
+- id: ch6-s10
+  chapter: ch6
+  section: ch6-3
+  question: パケットの中身から、何が分かるか
+  title: パケットビューで見る情報
+  point: パケットビューはルールに関わるパケットを示すが、Transfer Packets を無効にした機器では中身が出ない
+  qualifiers: []
+  not_copied:
+  - qualifier: Transfer Packets(機器がパケットを管理側に送る設定)を無効にした機器
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 有効な機器
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F017
+  - F018
+  - F1021
+- id: ch6-s11
+  chapter: ch6
+  section: ch6-3
+  question: 表示されたパケットは、届いたままの内容か
+  title: 表示されるパケットの注意点
+  point: Snort 3 のパケットの表示は、正規化した項目を含み、届いたままの完全なデータではない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F605
+- id: ch6-s12
+  chapter: ch6
+  section: ch6-3
+  question: 反応したルールについて、何を調べられるか
+  title: ルールの情報の確認
+  point: 侵入ポリシーの画面で、ルールの番号や CVE 番号、既定の動作を確かめられる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F608
+- id: ch6-s13
+  chapter: ch6
+  section: ch6-3
+  question: 反応した通信の前後は、どこで分かるか
+  title: 前後の接続の確認
+  point: 接続イベントを Unified Events で開き、その通信を通したか遮断したかを確かめる
+  qualifiers: []
+  not_copied:
+  - qualifier: 既定の動作で処理した接続は除かれる
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F611
+  - F425
+- id: ch6-s14
+  chapter: ch6
+  section: ch6-3
+  question: 狙われたホストは、攻撃の対象に当たるか
+  title: ホストの役割との照合
+  point: ホストの OS やサービス、脆弱性の情報と照らして、反応した攻撃が当てはまるかを判断する
+  qualifiers: []
+  not_copied:
+  - qualifier: 監視対象ネットワークのホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F610
+  - F415
+- id: ch6-s15
+  chapter: ch6
+  section: ch6-4
+  question: 件数の多いイベントには、どのような原因があるか
+  title: 件数の多いイベントの原因
+  point: 件数の多い侵入イベントには、攻撃のほか、想定どおりの動作や変数の誤りという原因もある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F019
+- id: ch6-s16
+  chapter: ch6
+  section: ch6-4
+  question: 社内の脆弱性スキャナも、誤検知の原因になるか
+  title: スキャナによるイベント
+  point: 脆弱性スキャナの通信は、侵入ポリシーの誤検知を多く生む場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F025
+- id: ch6-s17
+  chapter: ch6
+  section: ch6-4
+  question: GID の大きいイベントは、何を示すか
+  title: 組み込みのルールによるイベント
+  point: GID が 100 より大きいイベントは、Snort の組み込みのルールによる検知である
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F315
+  - F612
+- id: ch6-s18
+  chapter: ch6
+  section: ch6-4
+  question: (snort_ml) と付くイベントは、何か
+  title: SnortML によるイベント
+  point: GID 411 のイベントは、機械学習で攻撃を見つける SnortML のルールによる検知である
+  qualifiers: []
+  not_copied:
+  - qualifier: 10.1版では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F618
+  - F619
+  - F620
+- id: ch6-s19
+  chapter: ch6
+  section: ch6-4
+  question: 通信の遅れや切断は、必ず誤検知のせいか
+  title: 性能の問題との見分け
+  point: 大きなフローは CPU を多く使い、誤検知がなくても、遅延やパケットの破棄を招く場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F615
+  - F616
+facts:
+- id: F014
+  statement: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F015
+  statement: 影響レベルが Vulnerable になる条件の1つは、送信元か宛先のホストがネットワークマップにあり、脆弱性がホストに対応付いていることである
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 条件の1つ
+  origin: Cisco
+  verified: true
+- id: F016
+  statement: 影響レベルが Unknown Target になるのは、監視の対象のネットワークにある送信元か宛先のホストが、ネットワークマップにないときである
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 監視の対象のネットワークにある
+  origin: Cisco
+  verified: true
+- id: F017
+  statement: パケットビューは、イベントを起こしたルールに関わるパケットの情報を示す
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F018
+  statement: Transfer Packets(機器がパケットを管理側に送る設定)を無効にした機器のイベントでは、パケットビューにパケットの情報が入らない
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - Transfer Packets(機器がパケットを管理側に送る設定)を無効にした機器
+  origin: Cisco
+  verified: true
+- id: F019
+  statement: 件数の多い侵入イベントでは、攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤りのどれが原因かを判断する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 件数の多い侵入イベント
+  origin: Cisco
+  verified: true
+- id: F020
+  statement: 件数が多いという理由だけで、ルールを無効にしない。先に、反応する理由と、ポリシーの範囲、変数、アプリケーションの検出、しきい値の直しが要るかを確かめる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 件数が多いという理由だけ
+  origin: Cisco
+  verified: true
+- id: F021
+  statement: NetFlow のデータから加えたホストには OS の情報がなく、影響レベルを Vulnerable にできない
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - NetFlow のデータから加えたホスト
+  origin: Cisco
+  verified: true
+- id: F022
+  statement: 受動的な検出でホストの情報が不正確なときは、機器の置き場所を見直す
+  kind: fact
+  source: Network Discovery Overview(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 受動的な検出でホストの情報が不正確なとき
+  origin: Cisco
+  verified: true
+- id: F025
+  statement: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F077
+  statement: 影響レベルが Currently Not Vulnerable になるのは、送信元か宛先のホストがネットワークマップにあり、TCP や UDP ではポートが開いていないとき、ICMP などではホストがそのプロトコルを使っていないときである
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F078
+  statement: ポリシーを変える前に、Unified Event Viewer の詳細で、ルールに一致した理由を確かめる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F315
+  statement: Snort の文書では、組み込み(builtin)ルールの GID は 100 より大きい
+  kind: fact
+  source: Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Snort
+  verified: true
+- id: F415
+  statement: ホストプロファイルは、監視対象ネットワークのホストの IP アドレスを含むイベント画面から開ける
+  kind: fact
+  source: Host Profiles(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 監視対象ネットワークのホスト
+  origin: Cisco
+  verified: true
+- id: F418
+  statement: 影響レベル Potentially Vulnerable(橙)の条件の1つは、送信元か宛先のホストがネットワークマップにあり、対象のポートでサーバが動いていることである
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 条件の1つ
+  origin: Cisco
+  verified: true
+- id: F419
+  statement: 影響レベル Unknown(灰)は、送信元も宛先もネットワーク検出の監視対象外のときである
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F425
+  statement: 侵入イベントに関わる接続は自動で記録されるが、既定の動作で処理した接続は除かれる
+  kind: fact
+  source: Connection Logging(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 既定の動作で処理した接続は除かれる
+  origin: Cisco
+  verified: true
+- id: F530
+  statement: FMC はホストの数の上限を超えると、既定では新しいホストの登録を止める
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F531
+  statement: FMC のホスト数の上限は機種で異なり、FMC 1700 は 50,000、FMC 4700 は 600,000 である
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F532
+  statement: 7日間見えなかったホストはデータベースから期限切れになり、この期間は変更できる
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F601
+  statement: 重要な資産への影響、繰り返す攻撃、C2 通信の兆候、悪性ファイル転送を示すイベントを優先する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F605
+  statement: Snort 3 では、パケットの表示や保存は正規化した一部の項目を含み、完全なパケットデータではない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F607
+  statement: Unified Events で行の左端の記号から詳細を開くと、Snort のルールや、検知のもとになった URL などを確認できる
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F608
+  statement: 侵入ポリシーでは、ルールの既定の動作、CVE 番号、GID、SID、割り当てられたグループを確認できる
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F610
+  statement: ホストの情報は、OS、アプリ、サービス、ユーザー、脆弱性を示し、侵入イベントの分析に使える
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F611
+  statement: Analysis > Unified Events で通信の接続イベントを探し、許可か遮断かの動作が想定どおりかを確認する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F612
+  statement: WEIRD が記録する異常な通信の振る舞いは、Snort の組み込み inspector のルールが生成する
+  kind: fact
+  source: Advanced Logging(secure.cisco.com、2026年12月)
+  as_of: 2026-12
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F615
+  statement: Elephant flow は CPU を大きく消費し、遅延の増加やパケットの落ちを招く場合がある
+  kind: fact
+  source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F616
+  statement: 性能の確認では、機器の状態を Troubleshooting > Health > Monitor で監視できる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F618
+  statement: SnortML のルールは GID 411 で、ルールのメッセージの先頭に(snort_ml)が付く
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F619
+  statement: SnortML のルールは、基本ポリシーが Maximum Detection 以外なら、既定で無効とする解説がある
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F620
+  statement: 10.1版では、SnortML は Security Over Connectivity の侵入ポリシーでも既定で有効になった
+  kind: fact
+  source: What's New in 10.1(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 10.1版では
+  origin: Cisco
+  verified: true
+- id: F1021
+  statement: Transfer Packets が有効な機器は、イベントの情報とパケットのデータを管理側へ送る
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 有効な機器
+  origin: Cisco
+  verified: true
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

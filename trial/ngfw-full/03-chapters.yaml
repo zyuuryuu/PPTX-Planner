@@ -1,0 +1,381 @@
+order:
+  conclusion: first
+  basis: time
+chapters:
+- id: ch1
+  kind: body
+  title: 製品の全体像と名前
+  question: Firepower と呼ばれる製品は、何でできていて、どう管理するか
+  point: Management Center で作った設定を機器に適用し、機器の Snort が通信の中身を調べる
+  not_copied: []
+  claims:
+  - C1
+  sections:
+  - id: ch1-1
+    title: 製品の名前と役割
+    point: 今の名前は Secure Firewall で、設定する側と、通信を調べる側と、情報を届ける Talos がある
+    not_copied: []
+    from:
+    - Q1.1
+  - id: ch1-2
+    title: 設定を届ける流れ
+    point: 侵入ポリシーなどをアクセス制御ポリシーから指定し、ライセンスのある機能を、機器に適用する
+    not_copied: []
+    from:
+    - Q1.2
+  slides: 10
+  slides_reason: 製品に慣れていない読み手が、名前と役割の関係で迷わないため
+- id: ch2
+  kind: body
+  title: 通信が検査される順序
+  question: 通信は、どの順に、何で検査されるか
+  point: 通信はプレフィルタ、Security Intelligence、アクセス制御の順に調べ、許可した通信は中身も検査する
+  not_copied: []
+  claims:
+  - C1
+  sections:
+  - id: ch2-1
+    title: 検査の順
+    point: プレフィルタと Security Intelligence が先に振り分け、残りの通信をアクセス制御で調べる
+    not_copied: []
+    from:
+    - Q1.3
+  - id: ch2-2
+    title: アクセス制御のルール
+    point: 上から順に最初に一致したルールの動作を適用し、一致しない通信は既定の動作で処理する
+    not_copied: []
+    from:
+    - Q1.4
+  - id: ch2-3
+    title: 許可した通信の検査
+    point: 許可した通信は、ネットワーク分析ポリシーで正規化し、侵入ポリシーとファイルポリシーで調べる
+    not_copied:
+    - qualifier: 主な方法
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q1.5
+  slides: 14
+  slides_reason: 検査から外す範囲を選ぶには、検査の順を知る必要があるため
+- id: ch3
+  kind: body
+  title: 誤検知とルールの読み方
+  question: 誤検知はなぜ問題になり、反応したルールをどう読むか
+  point: 誤検知の影響は検査のモードで変わり、反応したルールは番号と書き方から読み取れる
+  not_copied: []
+  claims:
+  - C1
+  sections:
+  - id: ch3-1
+    title: 誤検知の影響
+    point: 防御モードの誤検知は正当な通信を止めるが、減らしすぎると検知漏れにつながる
+    not_copied:
+    - qualifier: 場合がある
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    - qualifier: 検知モード
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    - qualifier: 見込み
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q1.6
+  - id: ch3-2
+    title: ルールの構造と番号
+    point: ルールはヘッダと本体からなり、番号から検知の仕組みとルールが分かり、動作で通信の扱いが決まる
+    not_copied: []
+    from:
+    - Q1.7
+  slides: 10
+  slides_reason: 反応したルールを読めないと、原因を確かめられないため
+- id: ch4
+  kind: body
+  title: イベントを見る画面と項目
+  question: 検知の結果は、どの画面で、どの項目を見ればよいか
+  point: 侵入イベントは Unified Events などの画面で開き、影響レベル、優先度、処理の結果を見る
+  not_copied: []
+  claims:
+  - C1
+  sections:
+  - id: ch4-1
+    title: イベントの種類と記録
+    point: 侵入や接続などのイベントが別々に記録され、残る件数には機種ごとの上限がある
+    not_copied: []
+    from:
+    - Q1.8
+  - id: ch4-2
+    title: イベントを見る画面
+    point: 全体は Unified Events で追い、詳しい中身はパケットビューとホストプロファイルで見る
+    not_copied: []
+    from:
+    - Q1.9
+  - id: ch4-3
+    title: 侵入イベントの項目
+    point: 影響レベルでホストとの関係、優先度で重さ、Inline Result で通信の処理の結果を読み取る
+    not_copied: []
+    from:
+    - Q1.10
+  slides: 14
+  slides_reason: 慣れていない読み手が、画面を探す手間を減らすため
+- id: ch5
+  kind: body
+  title: 調整の前に整える土台
+  question: 誤検知を調べる前に、何を整えればよいか
+  point: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+  not_copied: []
+  claims:
+  - C2
+  sections:
+  - id: ch5-1
+    title: 基本ポリシー
+    point: 推奨の基本ポリシーを土台にし、ネットワーク分析ポリシーにも同じものを選ぶ
+    not_copied: []
+    from:
+    - Q2.1
+  - id: ch5-2
+    title: 変数
+    point: HOME_NET に守るネットワークを設定し、使う変数セットをアクセス制御のルールで選ぶ
+    not_copied:
+    - qualifier: 内部の機器で誤検知が多すぎる場合
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q2.2
+  - id: ch5-3
+    title: ホストの情報
+    point: 守るネットワークのホストの情報を集めてから、推奨ルールで環境に合うルールを選ぶ
+    not_copied:
+    - qualifier: ネットワーク検出が代表的なホストの情報を集めた後
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    - qualifier: 場合がある
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    - qualifier: 既定
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q2.3
+  - id: ch5-4
+    title: 検知モードの使い方
+    point: 検知モードで誤検知の多いルールを見つけ、記録の送り先を用意してから、防御モードを選ぶ
+    not_copied:
+    - qualifier: 7.0 以降
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    - qualifier: 防御モードを選ぶ前
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q2.4
+  slides: 18
+  slides_reason: 土台の誤りは誤検知の原因になるため、設定ごとに1枚を充てる
+- id: ch6
+  kind: body
+  title: 誤検知の確かめ方
+  question: アラートが誤検知かどうかを、どう確かめるか
+  point: 誤検知かどうかは件数や影響レベルだけで決めず、一致した理由とパケットから原因を見分ける
+  not_copied: []
+  claims:
+  - C3
+  sections:
+  - id: ch6-1
+    title: 調べる順
+    point: 重い被害につながるイベントから調べ、設定を変える前に、ルールが反応する理由を確かめる
+    not_copied:
+    - qualifier: 件数が多いという理由だけ
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q3.1
+  - id: ch6-2
+    title: 影響レベルの読み方
+    point: 影響レベルはホストの情報を基に決まるため、情報が足りないと、実際の危険を示せない場合がある
+    not_copied: []
+    from:
+    - Q3.2
+  - id: ch6-3
+    title: パケットとルールの確認
+    point: パケットとルールの情報に、前後の接続とホストの情報を照らし、正当な通信かを確かめる
+    not_copied: []
+    from:
+    - Q3.3
+  - id: ch6-4
+    title: 原因の見分け
+    point: 攻撃のほか、想定どおりの動作やスキャナ、変数の誤り、検知の仕組みから原因を見分ける
+    not_copied:
+    - qualifier: 件数の多い侵入イベント
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    - qualifier: 場合がある
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q3.4
+  slides: 19
+  slides_reason: 読み手は原因を確かめずにルールを止めているため、多く充てる
+- id: ch7
+  kind: body
+  title: 侵入防御の調整の選び方
+  question: どの方法を、どう選び、どう設定すればよいか
+  point: 方法ごとの影響を比べ、影響の範囲がいちばん狭いものを選ぶ
+  not_copied: []
+  claims:
+  - C4
+  sections:
+  - id: ch7-1
+    title: 方法の全体と選び方
+    point: 減らす対象は方法で違うため、検知の範囲をなるべく狭めない、いちばん狭い変更から考える
+    not_copied:
+    - qualifier: 2014年
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    - qualifier: 信頼する通信
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q4.1
+  - id: ch7-2
+    title: 対象の通信を分ける
+    point: 検査を外すのは効果がない通信に限り、それ以外はアクセス制御のルールで侵入ポリシーを分ける
+    not_copied:
+    - qualifier: 簡素にするなら
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    - qualifier: 違う侵入ポリシーが要るときは
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q4.2
+  - id: ch7-3
+    title: ルールの動作の変更
+    point: 設定の層の順を踏まえ、個別の上書きは必要なルールに限り、製品ごとの調整はグループで行う
+    not_copied: []
+    from:
+    - Q4.3
+  - id: ch7-4
+    title: しきい値と抑制
+    point: しきい値と抑制は侵入イベントを減らすだけで、全てのポリシーに効くため、使う場面を選ぶ
+    not_copied:
+    - qualifier: 2014年
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    - qualifier: Snort 3
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q4.4
+  - id: ch7-5
+    title: 自作のルールと編集の注意
+    point: 自作のルールは取り込みや移行の後に検知を確かめ、編集はすぐに保存されることを踏まえて行う
+    not_copied:
+    - qualifier: Snort 3
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q4.5
+  slides: 27
+  slides_reason: 読み手の懸念(検知漏れと、ほかの方法)に答える章のため、最も多く充てる
+- id: ch8
+  kind: body
+  title: 侵入防御のほかの誤検知の減らし方
+  question: 侵入防御のほかの機能の誤検知を、どう減らすか
+  point: EVE、ポートスキャン、独自のフィードは監視か検出だけで始め、誤った遮断と判定は例外の登録で直す
+  not_copied:
+  - qualifier: 感度 Medium
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  claims:
+  - C5
+  sections:
+  - id: ch8-1
+    title: EVE
+    point: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+    not_copied:
+    - qualifier: 遮断を有効にすると
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q5.1
+  - id: ch8-2
+    title: ポートスキャンの検出
+    point: 感度 Medium の検出モードで始め、確認済みの送信元だけを外し、遮断の期間を決めて防御に移す
+    not_copied:
+    - qualifier: 場合がある
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    - qualifier: 期限の前でも
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q5.2
+  - id: ch8-3
+    title: 評価の悪い相手の遮断
+    point: 独自のフィードは監視だけで始め、例外は確認済みのものだけを Do Not Block に加える
+    not_copied:
+    - qualifier: 新しいか信頼度の低い独自のフィード
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    - qualifier: 確認済みの例外
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q5.3
+  - id: ch8-4
+    title: URL の制御
+    point: URL は Untrusted の遮断を基本とし、誤った遮断は例外のルールで、誤った分類は異議で直す
+    not_copied:
+    - qualifier: 分類や評価に同意できないとき
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q5.4
+  - id: ch8-5
+    title: ファイルの検査
+    point: ファイルの扱いは判定で決まり、誤った判定はクリーンリストに加えて上書きする
+    not_copied:
+    - qualifier: 判定が誤りだと分かっているファイル
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q5.5
+  slides: 20
+  slides_reason: 機能が5つあり、機能ごとに始め方と例外の作り方が違うため
+- id: ch9
+  kind: body
+  title: 調整の後の確認と見直し
+  question: 調整した後に、何を確かめ、どう保つか
+  point: 大きな検査の変更の前後を比べ、戻す手順を備え、残した設定と例外の登録を定期的に見直す
+  not_copied: []
+  claims:
+  - C6
+  sections:
+  - id: ch9-1
+    title: 適用と確認
+    point: 影響の小さい時間に適用し、大きな検査の変更の前後で、イベントと性能を比べる
+    not_copied: []
+    from:
+    - Q6.1
+  - id: ch9-2
+    title: 調整の戻し方
+    point: ルールの動作は個別に既定へ戻せるが、設定の全体を戻すロールバックは、既存の接続を切る
+    not_copied: []
+    from:
+    - Q6.2
+  - id: ch9-3
+    title: 定期の見直し
+    point: ルールの更新は独自の設定を残すため、手動の設定と例外を見直し、残る誤検知は Cisco に報告する
+    not_copied:
+    - qualifier: 手動で有効にしたルール
+      reason: スライドの要点の限定で、節の要点はその細部を述べない
+    from:
+    - Q6.3
+  slides: 10
+  slides_reason: 手順が中心で、反論が少ないため、少なく充てる
+- id: ch10
+  kind: body
+  title: 架空の例で通す調整の手順
+  question: 確かめ方と選び方を、実際の場面でどう使うか
+  point: 原因が違えば選ぶ方法も違うが、理由の確認、狭い変更、前後の比較という順は変わらない
+  not_copied:
+  - qualifier: 大きな検査の変更
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  claims:
+  - C6
+  sections:
+  - id: ch10-1
+    title: スキャナの通信の例
+    point: この例では、正規のスキャナだと確かめ、その通信だけを検査から外し、登録を見直しの対象にする
+    not_copied: []
+    from:
+    - Q6.4
+  - id: ch10-2
+    title: 業務の通信の例
+    point: この例では、想定どおりの動作だと確かめ、その通信だけに別の侵入ポリシーを使って、検査を残す
+    not_copied: []
+    from:
+    - Q6.5
+  slides: 8
+  slides_reason: 2つの例に絞り、同じ順で進めることを示すため
+omitted: []
+contradictions: []
+objections:
+- claim: C4
+  index: 0
+  to: body
+- claim: C4
+  index: 1
+  to: body

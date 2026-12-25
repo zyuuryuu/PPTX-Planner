@@ -1,0 +1,517 @@
+- id: F801
+  q: Q5.1
+  s: EVEはTLSやQUICで、暗号化されていないハンドシェイクと宛先の情報などから指紋を作る。
+  quote: EVE looks within the unencrypted handshake data and generates fingerprints incorporating the TLS client hello, destination IP address, port, server name, and other signals.
+  src: understanding-eve.txt
+  title: Encrypted Visibility Engine (secure.cisco.com)
+  qual:
+  - TLSやQUICで
+- id: F802
+  q: Q5.1
+  s: Client Helloは、サーバに最初に送るデータで、ホスト上のクライアントのプロセスを推定する手がかりになる。
+  quote: EVE inspects the Client Hello portion of the TLS handshake to identify client processes. The Client Hello is the initial data packet that is sent to the server. This gives a good indication of the client process on the host.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide 7.7)
+  qual: []
+- id: F803
+  q: Q5.1
+  s: EVEの脅威の信頼度のスコアは、0%（無害の可能性が高い）から100%（悪意の可能性が高い）である。
+  quote: Potentially malicious traffic is rated with a Threat Confidence Score, ranging from 0% (high confidence the traffic is benign) to 100% (high confidence the traffic is malicious).
+  src: understanding-eve.txt
+  title: Encrypted Visibility Engine (secure.cisco.com)
+  qual: []
+- id: F804
+  q: Q5.1
+  s: FMCでEVEを使うにはIPSライセンスが要り、ない場合は設定の適用ができない。
+  quote: To use EVE on Firewall Management Center, you must have a valid IPS license on your device. In the absence of an IPS license, the policy displays a warning and deployment is not allowed.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide 7.7)
+  qual:
+  - ない場合は
+- id: F805
+  q: Q5.1
+  s: EVEは、アクセス制御ポリシーのMore > Advanced Settingsで、Encrypted Visibility Engineを編集して有効にする。
+  quote: Choose Advanced Settings from the More drop-down arrow at the end of the packet flow line. Step 4 Click Edit () next to Encrypted Visibility Engine (EVE). Step 5 On the Encrypted Visibility Engine page, enable the Encrypted Visibility Engine (EVE) toggle button.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide 7.7)
+  qual: []
+- id: F806
+  q: Q5.1
+  s: EVEの既定の遮断しきい値は99%で、malware_で始まるプロセスを99%以上で遮断する。
+  quote: Enable the Block Malware Processes Based on Threat Confidence Level toggle button to block malicious client processes with the prefix malware_ based on EVE's threat confidence level. The default block threshold is 99 percent
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide 7.7)
+  qual:
+  - 既定の
+- id: F807
+  q: Q5.1
+  s: EVEの遮断のしきい値は、Very LowからVery Highまでスライダーで調整する。
+  quote: Step 8 Use the slider to adjust the threshold for blocking based on EVE's threat confidence, which ranges from Very Low to Very High.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide 7.7)
+  qual: []
+- id: F808
+  q: Q5.1
+  s: Ciscoは、性能を保つため、EVEの遮断しきい値を50%未満にしないことを推奨している。
+  quote: Caution We recommend that you do not set a threshold below 50 percent to ensure optimal performance.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide 7.7)
+  qual:
+  - 推奨している
+- id: F809
+  q: Q5.1
+  s: EVEが指紋を認識できず、LowかVery Lowで遮断する設定では、最初の通信が遮断される。
+  quote: If you intend to block traffic based on EVE's Low or Very Low score thresholds, the initial flow is blocked. Future flows are allowed once the application's fingerprint is cached.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide 7.7)
+  qual:
+  - LowかVery Low
+- id: F810
+  q: Q5.1
+  s: Unified Eventsでは、Encrypted Visibility Process Nameなどの列を自分で表示させる。
+  quote: 'In the Unified Events page, explicitly enable these columns that are added for the Encrypted Visibility Engine: Encrypted Visibility Fingerprint Encrypted Visibility Process Name Encrypted Visibility Process Confidence Score Encrypted Visibility Threat Confidence Encrypted Visibility Threat Confidence Score Detection Type'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide 7.7)
+  qual: []
+- id: F811
+  q: Q5.2
+  s: EVEの例外ルールには、プロセス名、送信元と宛先のIPアドレスやFQDN、動的オブジェクトを指定できる。
+  quote: You can add attributes such as process names, source and destination IP addresses/ FQDNs, and dynamic objects to the exception rule.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide 7.7)
+  qual: []
+- id: F812
+  q: Q5.2
+  s: 例外のプロセス名はEVEが識別した名前だけが使え、大文字小文字と空白が区別される。
+  quote: EVE exception list based on process names works only with EVE-identified process names, which are case- and space-sensitive.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide 7.7)
+  qual:
+  - だけ
+- id: F813
+  q: Q5.2
+  s: EVEの例外に一致した接続は遮断を免れ、Reason列にEVE Exemptedと表示される。
+  quote: When a connection matches an exception rule, it bypasses the EVE's block verdict. You can view EVE's action in the Connection Events or Unified Events page. The Reason column header displays EVE Exempted for identification of such EVE-bypassed traffic.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  title: Encrypted Visibility Engine (Device Configuration Guide 7.7)
+  qual: []
+- id: F814
+  q: Q5.3
+  s: 7.2版で、ポートスキャンの検出はSnortからLinaに移り、走査の通信全体を見られるようになった。
+  quote: To address this, release 7.2 moves the port scan detection capability from Snort to Lina. By moving this capability, the device can now detect port scans more effectively as the port scan detection process has visibility of all the scan traffic for a given scanner.
+  src: port-scan-detection.txt
+  title: Port Scan Detection (secure.cisco.com)
+  qual:
+  - 7.2版で
+- id: F815
+  q: Q5.3
+  s: ポートスキャンの検出は、アクセス制御ポリシーのAdvanced SettingsのThreat Detectionで設定する。
+  quote: 'In the access control policy editor, click Advanced Settings from the More drop-down arrow at the end of the packet flow line. Then, click Edit () next to Threat Detection. Step 2 In the Threat Detection window, select the Portscan mode: Disable—Turn off threat detection. This is the default mode.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide 7.7)
+  qual: []
+- id: F816
+  q: Q5.3
+  s: 監視する接続はPermitted、Denied、Allから選び、既定はPermittedである。
+  quote: 'Detection On Traffic—Select the types of connection that will be monitored for portscan activity: Permitted, Denied, or All traffic. The default is Permitted.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide 7.7)
+  qual:
+  - 既定は
+- id: F817
+  q: Q5.3
+  s: 感度LowはTCP、UDP、ICMPの否定応答を追跡し、失敗した接続数がしきい値を超えた場合だけ通知する。
+  quote: When you select the low sensitivity level, the system tracks negative responses for TCP, UDP, and ICMP initial packets. An alert is triggered only when the number of unsuccessful connections exceeds the rejection threshold (10% for low sensitivity) and the port or IP protocol count exceeds the configured threshold.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide 7.7)
+  qual:
+  - 場合だけ
+- id: F818
+  q: Q5.3
+  s: 感度Highは長い時間の枠と少ない件数で判定し、イベントと誤検知が最も多くなる可能性がある。
+  quote: High—This level uses a much longer time window for portscan detection, coupled with lower counts for ports, protocols, and hosts. With this level, you are most likely to see events for even the least aggressive port scans or sweeps, so you are more likely to notice all attackers. However, this level would likely result in the most portscan events issued, and potentially the highest number of false positives.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide 7.7)
+  qual:
+  - 可能性がある
+- id: F819
+  q: Q5.3
+  s: 事前定義の値を変えるか、走査の種類を無効にすると、感度は自動でCustomになる。
+  quote: Custom—If you want to configure any setting differently than one of the predefined sensitivity levels, or disable a particular type of scan or sweep, the level automatically switches to custom.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide 7.7)
+  qual: []
+- id: F820
+  q: Q5.3
+  s: ポート数などは直前と異なるたびに数え、重複のない種類の数を数えるわけではない。
+  quote: When counting ports or protocols, threat detection increments the number if the port or protocol in the current packet differs from the previous packet. For example, if you have an application that opens connections in 10 set ports randomly, the total number of ports scanned could mount so quickly that your port number will be exceeded within the interval. The system does not count only unique ports.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide 7.7)
+  qual: []
+- id: F821
+  q: Q5.3
+  s: ポートスキャンのイベントはGID 122、SID 1～27の侵入イベントで、メッセージに(port_scan)が付く。
+  quote: Intrusion events with generator ID (GID) 122 and Snort ID from SIDs 1 through 27 are generated. For these events, the (port_scan) string is prepended in the event messages.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide 7.7)
+  qual: []
+- id: F822
+  q: Q5.3
+  s: スキャン元を遮断すると、122:100（host blocked due to portscan activity）のイベントが出る。
+  quote: ICMP Sweep 122:25 (port_scan) ICMP sweep Portscan Block 122:100 (port_scan) host blocked due to portscan activity
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide 7.7)
+  qual: []
+- id: F823
+  q: Q5.3
+  s: GID 122の侵入ルールの動作を変えても、ポートスキャンの検出と通知には影響しない。
+  quote: Changing the rule action in the Snort 3 Intrusion policy for GID:122 rules has no impact on alerting or port scan detection behavior.
+  src: port-scan-detection.txt
+  title: Port Scan Detection (secure.cisco.com)
+  qual: []
+- id: F824
+  q: Q5.3
+  s: Prevention modeの遮断は600～2592000秒で、期間の終了後は自動で解除される。
+  quote: Duration—How long, in seconds, automatically blocked scanner hosts should be prevented from sending traffic of any kind through the device. After the duration period ends, the hosts are automatically cleared and can again send traffic through the device. The allowed range is 600 to 2592000 seconds.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide 7.7)
+  qual:
+  - Prevention mode
+- id: F825
+  q: Q5.3
+  s: Excludeに指定したホストは、検出の条件を超えても自動では遮断されない。
+  quote: Exclude—Select the network objects that define the hosts or networks, from within the range of the monitored networks, that should be excluded from automatic blocking. Even if these hosts violate your scanning detection parameters, the system will not block them.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  title: Threat Detection (Device Configuration Guide 7.7)
+  qual: []
+- id: F826
+  q: Q5.3
+  s: CLIで遮断を解いても一時的で、設定が変わらなければ同じIPアドレスが再び遮断されうる。
+  quote: Removing a shun via the CLI is a temporary solution. As long as the portscan settings remain unchanged the IP can be blocked again.
+  src: port-scan-detection.txt
+  title: Port Scan Detection (secure.cisco.com)
+  qual:
+  - 一時的
+- id: F827
+  q: Q5.4
+  s: FastpathはSecurity Intelligenceより先に評価され、Fastpathした通信はBlockのリストで遮断できない。
+  quote: You cannot use a Block list to block fastpathed traffic. Prefilter evaluation occurs before Security Intelligence filtering. Fastpathed traffic bypasses all further evaluation, including Security Intelligence.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  title: Security Intelligence (Device Configuration Guide 7.7)
+  qual: []
+- id: F828
+  q: Q5.4
+  s: 独自のBlockとDo Not Blockのリストは、差し替えても設定の適用が要らない。
+  quote: Custom Block and Do Not Block lists Upload new and replacement lists using the object manager. No
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  title: Object Management (Device Configuration Guide 7.7)
+  qual: []
+- id: F829
+  q: Q5.4
+  s: Blockの対象は右クリックでMonitor-onlyにできるが、システム提供のGlobalリストは変えられない。
+  quote: Set objects on the Block list to monitor-only by right-clicking the object under Block List, then choosing Monitor-only (do not block). You cannot set system-provided global Security Intelligence lists to monitor only.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  title: Security Intelligence (Device Configuration Guide 7.7)
+  qual: []
+- id: F830
+  q: Q5.4
+  s: Blockのリストの対象をMonitor-onlyにするには、先にその接続のログを有効にする。
+  quote: Logging must be enabled for connections on the Block list before you can set objects on that list to monitor-only.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  title: Security Intelligence (Device Configuration Guide 7.7)
+  qual: []
+- id: F831
+  q: Q5.4
+  s: イベントのIPアドレスやURLを右クリックすると、BlockかDo-Not-Blockのリストにすぐ追加できる。
+  quote: Step 1 Navigate to an event that includes an IP address, domain, or URL that you want to always block using Security Intelligence, or exempt from Security Intelligence blocking. Step 2 Right-click the IP address, domain, or URL and choose the appropriate option.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  title: Object Management (Device Configuration Guide 7.7)
+  qual: []
+- id: F832
+  q: Q5.4
+  s: フィードは既定で2時間ごとにFMCで更新され、機器は30分ごとに更新を確認する（200シリーズは24時間ごと）。
+  quote: Each feed updates the Firewall Management Center every two hours by default; you can modify this frequency. Your managed devices checks for updates every 30 minutes, or every 24 hours on Secure Firewall 200 series.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  title: Object Management (Device Configuration Guide 7.7)
+  qual:
+  - 既定で
+  - 200シリーズは24時間ごと
+- id: F833
+  q: Q5.4
+  s: ドメインのSecurity Intelligenceには、DNSポリシーをアクセス制御ポリシーに関連付ける必要がある。
+  quote: In order to match DNS traffic using Security Intelligence, you must select a DNS policy for your Security Intelligence configuration.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  title: Security Intelligence (Device Configuration Guide 7.7)
+  qual: []
+- id: F834
+  q: Q5.5
+  s: URLの評価は、Unknown（レベル0）と、Untrusted（1）からTrusted（5）までで示される。
+  quote: assesses reputation levels from Unknown risk (level 0) or Untrusted (level 1) to Trusted (level 5) to determine how likely the URL is to be used for purposes that might be against the security policy for your organization
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  title: URL Filtering (Device Configuration Guide 7.7)
+  qual: []
+- id: F835
+  q: Q5.5
+  s: 分類と評価を選んだ後、Apply to unknown reputationで、評価が不明なサイトにもルールを適用できる。
+  quote: After selecting a category and a reputation level, you can optionally select Apply to unknown reputation. For example, you can create a rule that applies to sites with Untrusted, Questionable, and unknown reputations.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  title: URL Filtering (Device Configuration Guide 7.7)
+  qual: []
+- id: F836
+  q: Q5.5
+  s: Analysis > Advanced > URLで、URLの分類と評価を調べられる。
+  quote: Step 1 Select Analysis > Advanced > URL. Step 2 Enter one or more URLs or public, routable IP addresses, in any common format (with or without "http", "www", or subdomains; shortened URLs are also accepted).
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-lookup.html
+  title: Lookups (Administration Guide 7.7)
+  qual: []
+- id: F837
+  q: Q5.5
+  s: 1つのURLの分類は最大6つで、評価は1つだけである。
+  quote: A URL may belong to up to six categories but has only one reputation.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-lookup.html
+  title: Lookups (Administration Guide 7.7)
+  qual:
+  - 最大
+- id: F838
+  q: Q5.5
+  s: Talosの分類や評価への異議は、URL検索結果の行のDisputeから申し立てられる。
+  quote: 'Manual URL Lookup page a. Navigate to the manual URL Lookup page: Analysis > Advanced > URL. b. Look up the URL in question. c. To see Dispute at the end of the table row, hover over the relevant entry in the list of results, then click Dispute.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  title: URL Filtering (Device Configuration Guide 7.7)
+  qual: []
+- id: F839
+  q: Q5.5
+  s: 手動のURLは、/を含まなければホスト名だけで、含めば文字列全体の部分一致で照合される。
+  quote: If you do not include a path (that is, there are no slash (/) characters in the URL), the match is based on the server's hostname only. If you include one or more / character, the entire URL string is used for a substring match.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  title: URL Filtering (Device Configuration Guide 7.7)
+  qual: []
+- id: F840
+  q: Q5.5
+  s: Ciscoは、/を含む手動のURLで個々のページを遮断や許可をすることを推奨していない。
+  quote: We recommend that you do not use manual URL filtering to block or allow individual web pages or parts of sites (that is, URL strings with / characters), as servers can be reorganized and pages moved to new paths. The Enter URL option does not support wildcards.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  title: URL Filtering (Device Configuration Guide 7.7)
+  qual:
+  - 推奨していない
+- id: F841
+  q: Q5.6
+  s: Detect Filesは指定した種類のファイルを記録して通し、Block Filesは遮断する。
+  quote: Detect Files rules allow you to log the detection of specific file types to the database, while still allowing their transmission. Block Files rules allow you to block specific file types.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  title: File Policies for Network Malware Protection (Device Configuration Guide 7.7)
+  qual: []
+- id: F842
+  q: Q5.6
+  s: Malware Cloud Lookupは、ファイルを通したまま、判定を取得して記録する。
+  quote: Malware Cloud Lookup rules allow you to obtain and log the disposition of files traversing your network, while still allowing their transmission.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  title: File Policies for Network Malware Protection (Device Configuration Guide 7.7)
+  qual: []
+- id: F843
+  q: Q5.6
+  s: Block Malwareは、SHA-256値を計算してAMPクラウドに照会し、脅威のファイルを遮断する。
+  quote: Block Malware rules allow you to calculate the SHA-256 hash value of specific file types, query the AMP cloud to determine if files traversing your network contain malware, then block files that represent threats.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  title: File Policies for Network Malware Protection (Device Configuration Guide 7.7)
+  qual: []
+- id: F844
+  q: Q5.6
+  s: AMPクラウドの照会に成功すると、判定はMalware、Clean、Unknownのいずれかになる。
+  quote: successfully queries the AMP cloud (performs a malware cloud lookup) for the file's disposition Malware, Clean, or Unknown
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-file-malware.html
+  title: File/Malware Events and Network File Trajectory (Administration Guide 7.7)
+  qual: []
+- id: F845
+  q: Q5.6
+  s: AMPクラウドに接続できないなど照会できない場合、判定はUnavailableになる。
+  quote: queries the AMP cloud but cannot establish a connection or the cloud is otherwise unavailable Unavailable You may see a small percentage of events with this disposition; this is expected behavior.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-file-malware.html
+  title: File/Malware Events and Network File Trajectory (Administration Guide 7.7)
+  qual:
+  - 場合
+- id: F846
+  q: Q5.6
+  s: custom detection listのファイルはCustom Detection、clean listのファイルはCleanになる。
+  quote: it is on the custom detection list (manually marked as malware) Custom Detection it is on the on the clean list (manually marked as clean), Clean
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-file-malware.html
+  title: File/Malware Events and Network File Trajectory (Administration Guide 7.7)
+  qual: []
+- id: F847
+  q: Q5.6
+  s: clean listへの登録は、Objects > Object ManagementのFile Listで行う。
+  quote: Step 1 Choose Objects > Object Management. Step 2 Choose File List from the list of object types. Step 3 Click Edit () next to the clean list or custom detection list where you want to add a file.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  title: Object Management (Device Configuration Guide 7.7)
+  qual: []
+- id: F848
+  q: Q5.6
+  s: ファイルリストを設定の適用で反映した後、登録したファイルはAMPクラウドに照会されない。
+  quote: Note After configuration changes are deployed, the system no longer queries the AMP cloud for files on the list.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
+  title: Object Management (Device Configuration Guide 7.7)
+  qual:
+  - 反映した後
+- id: F849
+  q: Q5.6
+  s: network file trajectoryは、ファイルがホスト間をどう移動したかの地図である。
+  quote: you can use a malware file's network file trajectory (a map of how the file traversed your network, passing among hosts, as well as various file properties) to track the spread of an individual threat across hosts over time
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-file-malware.html
+  title: File/Malware Events and Network File Trajectory (Administration Guide 7.7)
+  qual: []
+- id: F850
+  q: Q5.6
+  s: 過去1週間に照会したファイルの判定が変わると、AMPクラウドが通知し、次の検出から反映される。
+  quote: When the disposition changes for a file you queried in the past week, the AMP cloud notifies the system so it can automatically take action the next time it detects that file being transmitted. A changed disposition is called a retrospective disposition.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  title: File Policies for Network Malware Protection (Device Configuration Guide 7.7)
+  qual:
+  - 過去1週間
+- id: F901
+  q: Q6.1
+  s: 適用前のプレビューのComparison Viewは、前回の適用以降の機器の設定変更を左右に並べて示す。
+  quote: 'Comparison View: Displays a side-by-side comparison of all the device configuration changes made since your last deployment. Advanced View: Displays the pending CLI commands to be applied to the device.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  title: Configuration Deployment (Device Configuration Guide 7.7)
+  qual: []
+- id: F902
+  q: Q6.1
+  s: 適用の検証で、警告は無視して続けられるが、エラーがあると適用できない。
+  quote: Deploy—Continue deploying without resolving warning conditions. Check the Ignore warnings checkbox, to ignore warnings and deploy the changes. You cannot proceed if the system identifies errors.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  title: Configuration Deployment (Device Configuration Guide 7.7)
+  qual: []
+- id: F903
+  q: Q6.1
+  s: Ciscoは、保守時間帯か、中断の影響が最も小さい時間の適用を強く推奨している。
+  quote: We strongly recommend you deploy in a maintenance window or at a time when interruptions will have the least impact. When you deploy, resource demands may result in a small number of packets dropping without inspection.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  title: Configuration Deployment (Device Configuration Guide 7.7)
+  qual:
+  - 強く推奨している
+- id: F904
+  q: Q6.1
+  s: 一部の設定の適用はSnortを再起動し、通信の検査が中断する。
+  quote: Additionally, deploying some configurations restarts the Snort process, which interrupts traffic inspection. Whether traffic drops during this interruption or passes without further inspection depends on how the target device handles traffic.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  title: Configuration Deployment (Device Configuration Guide 7.7)
+  qual:
+  - 一部の
+- id: F905
+  q: Q6.1
+  s: 適用した新しいルールは、既存の接続には適用されない。
+  quote: When you deploy an access control policy, its rules are not applied to existing connections. Traffic on an existing connection is not bound by the new policy that is deployed.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  title: Access Control Rules (Device Configuration Guide 7.7)
+  qual:
+  - 既存の接続
+- id: F906
+  q: Q6.2
+  s: Unified EventsのGo Liveで、イベントを実時間で表示できる。
+  quote: View events in real time Click Go Live. For more information, refer to Enable live event monitoring in unified events. If events stream too quickly, enter filter criteria.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-unified-events.html
+  title: Unified Events (Administration Guide 7.7)
+  qual: []
+- id: F907
+  q: Q6.2
+  s: 機器のヘルスモニタのCPU表示で、Data PlaneとSnortのコアの使われ方を確認できる。
+  quote: 'The Firewall Threat Defense CPU core allocation dashboard shows core assignments for these categories: Data Plane: Handles basic network functions, including core packet forwarding and network data processing. Snort: Manages intrusion detection and deep packet inspection features.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/health-health.html
+  title: Health (Administration Guide 7.7)
+  qual: []
+- id: F908
+  q: Q6.2
+  s: ヒット数は接続の最初のパケットだけで増え、適用前からある接続は数に入らない。
+  quote: the policy hit count is incremented only for the first packet of a connection that matches a policy. Thus, the traffic on an existing connection that could match a policy is omitted from the hit count.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  title: Access Control Rules (Device Configuration Guide 7.7)
+  qual: []
+- id: F909
+  q: Q6.3
+  s: ロールバックは、Deploy > Deployment HistoryのRollbackから、選んだ機器だけに行う。
+  quote: Rollback reverts the configuration only on the selected devices. Procedure Step 1 Choose Deploy >Deployment History (). A list of all the previous deployment jobs is displayed in reverse chronological order. Step 2 Click Rollback.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  title: Configuration Deployment (Device Configuration Guide 7.7)
+  qual:
+  - だけ
+- id: F910
+  q: Q6.3
+  s: FMCを更新すると、更新前の版にはロールバックできなくなる。
+  quote: If you upgrade the Firewall Management Center, all rollback versions from the previous software release will no longer be available for devices, even if you did not upgrade the devices.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  title: Configuration Deployment (Device Configuration Guide 7.7)
+  qual: []
+- id: F911
+  q: Q6.3
+  s: Import/ExportはFMC間で設定を複製する機能で、バックアップの手段ではない。
+  quote: You can use the Import/Export feature to copy configurations between Firewall Management Centers. Import/Export is not a backup tool but can simplify the process of adding a new Firewall Management Center.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/tools-import-export.html
+  title: Import/Export (Administration Guide 7.7)
+  qual: []
+- id: F912
+  q: Q6.3
+  s: ポリシー比較は、DNSやFileなどの2つのポリシーか、保存した版と稼働中の設定の違いを示す。
+  quote: 'Policy comparison allows you to examine the differences between two policies or between a saved policy and the running configuration to review policy changes for compliance with your organization''s standards or to optimize system performance. You can compare these policy types: DNS File'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  title: Configuration Deployment (Device Configuration Guide 7.7)
+  qual: []
+- id: F913
+  q: Q6.3
+  s: 監査ログは、System > Monitoring > Auditで見る。
+  quote: Step 1 Access the audit log from System () > Monitoring > Audit. Step 2 If no events are visible, adjust the time range to include the desired events.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/health-audit.html
+  title: Audit and Syslog (Administration Guide 7.7)
+  qual: []
+- id: F914
+  q: Q6.3
+  s: Change Managementでは、適用前に必要な承認者の数は既定で1人、最大5人である。
+  quote: Number of approvals required—How many administrators must approve the change for the ticket to be approved and deployable. The default is 1, but you can require up to 5 approvers per ticket.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/system-config.html
+  title: System Configuration (Administration Guide 7.7)
+  qual:
+  - 既定で
+  - 最大
+- id: F915
+  q: Q6.4
+  s: 初期設定では侵入ルール更新の毎日の予定が作られ、System > Content Updates > Rule Updatesで変える。
+  quote: Initial configuration creates a daily schedule for intrusion rule updates. Review the schedule and adjust the frequency as needed. You can also configure automatic deployment after each rule update. Automatic deployment can disrupt traffic inspection and flow. Procedure Step 1 Choose System () > Content Updates > Rule Updates.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/system-updates.html
+  title: System Updates (Administration Guide 7.7)
+  qual:
+  - 初期設定では
+- id: F916
+  q: Q6.4
+  s: Policy Analyzer and Optimizerは、重複ルール、重なるオブジェクト、期限切れ、統合できるルールを検出する。
+  quote: It does this by analyzing Access Control Policies to detect common design anomalies, including Duplicate Rules, Overlapping Objects, Expired Rules, and Mergeable Rules.
+  src: policy-analyzer-and-optimizer.txt
+  title: Policy Analyzer and Optimizer (secure.cisco.com)
+  qual: []
+- id: F917
+  q: Q6.4
+  s: 不要になりうるルールは、削除より無効化がベストプラクティスとされる。
+  quote: It is considered a best practice to have Policy Analyzer and Optimizer disable rules instead of deleting them. Disabled rules can easily be re-enabled if needed in the future, and have the same firewall performance benefits as deleted rules.
+  src: policy-analyzer-and-optimizer.txt
+  title: Policy Analyzer and Optimizer (secure.cisco.com)
+  qual: []
+- id: F918
+  q: Q6.4
+  s: Policy Analyzerの修正を適用する前に、FMCの完全バックアップかポリシーの書き出しが推奨される。
+  quote: It is recommended to complete a full backup of the Firewall Management Center or Policy Export before performing remediations. After remediations are completed, it is not possible to revert them without restoring a backup.
+  src: policy-analyzer-and-optimizer.txt
+  title: Policy Analyzer and Optimizer (secure.cisco.com)
+  qual:
+  - 推奨される
+- id: F919
+  q: Q6.5
+  s: 問題を直す変更の前に、元の状態を残すトラブルシューティングファイルを生成する。
+  quote: Before you make changes to try to fix a problem, generate a troubleshooting file to capture the original problem. See Health monitor reports for troubleshooting and its subsections. You may need this troubleshooting file if you need to contact Cisco TAC for support.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/health-troubleshoot.html
+  title: Troubleshooting (Administration Guide 7.7)
+  qual: []
+- id: F920
+  q: Q6.5
+  s: トラブルシューティングファイルは、System > Health > Monitorで機器を選んで生成する。
+  quote: Procedure Step 1 Choose System () > Health > Monitor. Use the Monitoring navigation pane to access device-specific health monitors. Step 2 In the device list, click Expand() and Collapse () to expand and collapse the list of managed devices. Step 3 Click a device to view a device-specific health monitor. Step 4 Click the link for View System & Troubleshoot Details
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/health-health.html
+  title: Health (Administration Guide 7.7)
+  qual: []

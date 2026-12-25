@@ -1,0 +1,684 @@
+# 作業票 1/2
+# 章の作業票(tools/chapter_brief.py が作った。直さない)
+chapter_id: ch1
+note: tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引きの詳しい版。Firepower と呼ばれてきた製品に慣れていない読み手のために、仕組み、画面、手順から説明する。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  Firepower と呼ばれてきた製品に慣れておらず、これから FMC でイベントを見て、侵入ポリシーなどの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎(IP アドレス、ポート、TCP、TLS、NAT)。Web の画面での管理の操作。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、画面の見方が分からないまま、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 150
+
+  - 例: 架空の例を2つ、最後の章に置く。架空であることを示す
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+chapter:
+  id: ch1
+  kind: body
+  title: 製品の全体像と名前
+  question: Firepower と呼ばれる製品は、何でできていて、どう管理するか
+  point: Management Center で作った設定を機器に適用し、機器の Snort が通信の中身を調べる
+  claims:
+  - C1
+  sections:
+  - id: ch1-1
+    title: 製品の名前と役割
+    point: 今の名前は Secure Firewall で、設定する側と、通信を調べる側と、情報を届ける Talos がある
+    from:
+    - Q1.1
+  - id: ch1-2
+    title: 設定を届ける流れ
+    point: 侵入ポリシーなどをアクセス制御ポリシーから指定し、ライセンスのある機能を、機器に適用する
+    from:
+    - Q1.2
+  slides: 10
+  slides_reason: 製品に慣れていない読み手が、名前と役割の関係で迷わないため
+qualifiers_at: footnote
+slides:
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  question: 旧名の Firepower は、今のどの製品か
+  title: 新旧の名前
+  point: Firepower の名の管理の製品と検査の製品は、今は Secure Firewall の名で呼ばれる
+  qualifiers: []
+  not_copied:
+  - qualifier: secure.cisco.com の現版では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F102
+  - F103
+  - F104
+  proof:
+    relation: contrast-before-after
+    real: false
+    show: 旧名と今の名前を左右に並べた表。行は2つで、1行目は管理の製品(Firepower Management Center → Secure Firewall Management Center、略称 FMC)、2行目は検査の製品(Firepower Threat Defense → Secure Firewall Threat Defense、略称 FTD)。略称は行の右端の列に置く。表の下に、secure.cisco.com の現版では、Firepower の語を 1000、2000、4100、9300 のハードウェアにだけ使うと添える
+    focus: どちらの製品も、名前の頭が Firepower から Secure Firewall に変わり、後ろの Management Center と Threat Defense は同じであること
+    facts:
+    - F102
+    - F103
+    - F104
+    axis: null
+    base: none
+    holds:
+    - comparable
+    - ordered
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-1
+  question: Secure Firewall は、1つの製品の名前か
+  title: 名前に含まれる製品群
+  point: Secure Firewall は、ASA と Firepower の両方の製品群を含むブランドの名前である
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F101
+  proof:
+    relation: structure
+    real: false
+    show: Secure Firewall(ブランドの名前)と書いた大きな枠の中に、ASA の製品群と Firepower の製品群の2つの枠を、同じ大きさで左右に置く
+    focus: Secure Firewall は1つの製品の名前ではなく、ASA と Firepower の2つの製品群を囲む外側の名前であること
+    facts:
+    - F101
+    axis: null
+    base: none
+    holds:
+    - contained
+    - equal-weight
+- id: ch1-s3
+  chapter: ch1
+  section: ch1-1
+  question: Management Center と Threat Defense は、何が違うか
+  title: 設定する側と通信を調べる側
+  point: Management Center で検査の決まり（ポリシー）を作り、Threat Defense の機器に届けて使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 一度に1つ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F1030
+  - F1032
+  - F109
+  - F111
+  proof:
+    relation: contrast-options
+    real: false
+    show: 左に Management Center(FMC)、右に Threat Defense(FTD)の機器を置き、同じ3行で比べる表。役割の行は「Web で操作し、複数の機器を管理する」と「通信を検査する」。ポリシー(検査の決まりをまとめた設定)の行は「作り、Deploy から機器に適用する」と「受け取って使う。アクセス制御ポリシーは一度に1つ」。相手に送るものの行は「分析の指示」と「生成したイベント(検知などの記録)」
+    focus: 決まりを作るのは Management Center、届いた決まりで通信を調べるのは Threat Defense の機器という分担
+    facts:
+    - F1030
+    - F1032
+    - F109
+    - F111
+    axis: null
+    base: none
+    holds:
+    - comparable
+    - connected
+- id: ch1-s4
+  chapter: ch1
+  section: ch1-1
+  question: Snort は、製品のどこで働くか
+  title: Snort の役割
+  point: Snort は、許可した通信の中身を、侵入ポリシーに沿って深く検査する検知エンジンである
+  qualifiers: []
+  not_copied:
+  - qualifier: 主な方法
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F119
+  - F221
+  - F1137
+  proof:
+    relation: structure
+    real: false
+    show: Threat Defense の機器を表す枠の中に、左から、アクセス制御の Allow(許可)のルール、Snort(検知エンジン)を置いて線でつなぐ。侵入ポリシー(侵入の検査の決まりをまとめた設定)を Snort の上に置き、Allow のルールの Inspection タブで指定するのが主な方法だと添える。Snort には、Snort 3 は通信の流れ(フロー)を単位に検査すると添える。Snort に「公開されている侵入検知・防御のソフト」と短い説明を添える
+    focus: Allow のルールで許可した通信も、侵入ポリシーを指定しておけば、Snort が中身を検査すること
+    facts:
+    - F119
+    - F221
+    - F1137
+    axis: null
+    base: none
+    holds:
+    - connected
+    - distinct-kinds
+- id: ch1-s5
+  chapter: ch1
+  section: ch1-1
+  question: Snort 3 は、前の版と何が違うか
+  title: Snort の版による違い
+  point: Snort 3 は、パケット単位ではなく、通信の流れを単位に検査する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F118
+  - F119
+  - F120
+  - F121
+  proof:
+    relation: contrast-options
+    real: false
+    show: 左に Snort 2、右に Snort 3 を置き、同じ2行で比べる図。検査の単位の行は、離れた1つずつのパケットの絵と「パケット単位」、つながった帯の絵と「フロー(通信の流れ)単位」。複数のパケットにまたがる通信の行は「分けた攻撃への対応に限界があった」と「通信の流れの正規化(形をそろえること)がしやすい」
+    focus: 検査の単位がパケットからフローに変わり、複数のパケットにまたがる通信を流れとして扱えること
+    facts:
+    - F118
+    - F119
+    - F120
+    - F121
+    axis: null
+    base: none
+    holds:
+    - comparable
+    - opposed
+- id: ch1-s6
+  chapter: ch1
+  section: ch1-1
+  question: ルールや評価の情報は、誰が作るか
+  title: Talos の役割
+  point: Talos は、侵入のルールと、URL などの評価の情報を届ける、Cisco の調査組織である
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F106
+  - F107
+  - F122
+  - F1136
+  proof:
+    relation: structure
+    real: false
+    show: 左に Talos(Cisco の脅威インテリジェンスの調査組織)を置き、右へ2本の線を出す。上の線は「侵入のルール」で、通常は週2回、重大な更新は臨時にも公開と添える。下の線は「評価の情報」で、Security Intelligence のフィードと、URL の分類と評価を挙げ、受け取る側に Threat Defense の機器を置く。Security Intelligence のフィードに「IP アドレスやドメイン名の集まり」と短い説明を添える
+    focus: 侵入のルールも評価の情報も、出どころは同じ Talos であること
+    facts:
+    - F106
+    - F107
+    - F122
+    - F1136
+    axis: null
+    base: none
+    holds:
+    - connected
+    - distinct-kinds
+- id: ch1-s7
+  chapter: ch1
+  section: ch1-2
+  question: 侵入ポリシーは、どこから使われるか
+  title: ポリシーの組み立て
+  point: 侵入、ファイル、ネットワーク分析の各ポリシーは、アクセス制御ポリシーから指定して使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 主な方法
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F221
+  - F222
+  - F227
+  proof:
+    relation: structure
+    real: false
+    show: 上にアクセス制御ポリシーを置き、下の3つのポリシーへ線を引く。ポリシーは検査の決まりをまとめた設定だと添える。下の3つは表にし、列を役割と指定する場所とする。侵入ポリシーは「侵入の検査の決まり」で、主な方法は Allow のルールの Inspection タブでの指定。ファイルポリシーは「マルウェアとファイルの制御」で、動作が Allow などのアクセス制御のルールに付ける。ネットワーク分析ポリシーは「通信を検査の前に整える設定」で、既定のものをアクセス制御ポリシーの詳細設定で指定し、初期値は Balanced
+    focus: 3つのポリシーの指定する場所が、どれもアクセス制御ポリシーの中にあること
+    facts:
+    - F221
+    - F222
+    - F227
+    - F116
+    axis: null
+    base: none
+    holds:
+    - connected
+    - hierarchical
+- id: ch1-s8
+  chapter: ch1
+  section: ch1-2
+  question: 1つのポリシーを、何台の機器に使えるか
+  title: 機器への割り当て
+  point: 一つのアクセス制御ポリシーを複数の機器に使えるが、機器ごとに適用できるのは一度に一つである
+  qualifiers: []
+  not_copied:
+  - qualifier: 一度に1つ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F109
+  - F110
+  proof:
+    relation: structure
+    real: false
+    show: 左にアクセス制御ポリシーを2つ、右に Threat Defense の機器を複数並べる。片方のポリシーから複数の機器へ線を引き、どの機器にも線は1本だけ入れる。機器の側に「一度に適用できるのは1つ」と添える。ポリシーの側に、作る場所として Policies > Access Control の New Policy を書く
+    focus: ポリシーから出る線は何本でもよいが、機器に入る線は1本だけであること
+    facts:
+    - F109
+    - F110
+    axis: null
+    base: none
+    holds:
+    - connected
+- id: ch1-s9
+  chapter: ch1
+  section: ch1-2
+  question: 作ったポリシーを、機器にどう反映するか
+  title: 設定の適用
+  point: 作ったポリシーは、Deploy から対象の機器を選んで適用する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F111
+  - F113
+  proof:
+    relation: process
+    real: false
+    show: 左から右に3段で並べる。1段目「ポリシーの作成」は、Policies > Access Control の New Policy で作る。2段目「適用の開始」は、Deploy から対象の機器を選んで適用(機器に設定を送って反映すること)を始める。3段目「機器への適用」は、侵入ポリシーとネットワーク分析ポリシー(通信を検査の前に整える設定)について、機器で動く Snort(検知エンジン)の版に対応するものが適用される
+    focus: ポリシーは作っただけでは機器に適用されず、2段目の Deploy の操作が要ること
+    facts:
+    - F110
+    - F111
+    - F113
+    axis: null
+    base: none
+    holds:
+    - ordered
+- id: ch1-s10
+  chapter: ch1
+  section: ch1-2
+  question: どの機能に、どのライセンスが要るか
+  title: ライセンスと使える機能
+  point: 侵入、マルウェア、URL の分類と評価には、それぞれに対応する有効なライセンスが要る
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F114
+  - F116
+  - F117
+  proof:
+    relation: list
+    relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+    real: false
+    show: 使う機能と必要なライセンスを並べた5行の表。アプリケーションの検出は Essentials、侵入ポリシーは Threat、マルウェアとファイルの制御は Malware、URL の分類と評価は URL、手動の URL の指定は URL ライセンス不要
+    focus: 侵入、マルウェア、URL の分類と評価の3つは、必要なライセンスがそれぞれ別であること
+    facts:
+    - F114
+    - F116
+    - F117
+    axis: 使う機能
+    base: none
+    holds: []
+neighbors:
+- chapter: ch2
+  slides:
+  - id: ch2-s1
+    title: 検査の全体の流れ
+    point: 通信は、プレフィルタ、Security Intelligence、アクセス制御の順に進む
+  - id: ch2-s2
+    title: プレフィルタの振り分け
+    point: プレフィルタは、外側のヘッダの限られた条件だけで、接続を素早く振り分ける
+  - id: ch2-s3
+    title: 評価による早い遮断
+    point: Security Intelligence は、悪意があると分かっている相手との接続を、アクセス制御の前に遮断か監視する
+  - id: ch2-s4
+    title: 暗号化された通信の検査
+    point: 暗号化された通信の中身を侵入のルールで調べるには、通信の復号が要る
+  - id: ch2-s5
+    title: ルールを照らす順
+    point: ルールは上から順に照らし、原則として、最初に一致したルールの動作を適用する
+  - id: ch2-s6
+    title: 中身の検査を続ける動作
+    point: Allow と Interactive Block のルールには、侵入とファイルの検査を付けられる
+  - id: ch2-s7
+    title: Trust と Block
+    point: Trust は通信を通し、Block は止めるが、原則として、どちらも以後の中身の検査をしない
+  - id: ch2-s8
+    title: 既定の動作
+    point: どのルールにも一致しない通信は、ポリシーごとに決めた既定の動作で処理する
+  - id: ch2-s9
+    title: ルールを並べる順
+    point: 条件が具体的なルールを上に、負荷の高い侵入やファイルの検査をするルールを下に置く
+  - id: ch2-s10
+    title: 侵入の検査の付け方
+    point: 侵入の検査は、Allow のルールの Inspection タブで侵入ポリシーを選んで有効にする
+  - id: ch2-s11
+    title: ファイルの検査の付け方
+    point: ファイルポリシーを付けたルールでは、一致した通信のファイルを、通す前に検査する
+  - id: ch2-s12
+    title: ネットワーク分析ポリシーの働き
+    point: ネットワーク分析ポリシーは、通信をデコードし、検査しやすい形に正規化する
+  - id: ch2-s13
+    title: アプリケーションが判明する前の検査
+    point: アプリケーションが判明する前のパケットは、詳細設定に指定した侵入ポリシーで調べる
+  - id: ch2-s14
+    title: 大きなフローの扱い
+    point: 大きなフローは、条件を満たしたときに、Snort の検査なしで通すように設定できる
+facts:
+- id: F101
+  statement: Secure Firewall というブランドは、ASA と Firepower の両製品群を含む
+  kind: fact
+  source: Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: Secure Firewall The Secure Firewall brand encompasses the ASA and Firepower solutions. The main focus of this site is to provide best practice guidance and feature highlights for Secure Firewall Management Center managed deployments.
+  source_file: sources/secure-firewall.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F102
+  statement: 旧名 Firepower Management Center は、Secure Firewall Management Center に対応する
+  kind: fact
+  source: Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: '| Cisco Security Product | Cisco Secure Portfolio Product | Firepower Management Center (FMC) | Secure Firewall Management Center | cloud-delivered Secure Firewall Management Center (cdFMC)'
+  source_file: sources/secure-firewall.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F103
+  statement: 旧名 Firepower Threat Defense(FTD)は、Secure Firewall Threat Defense に対応する
+  kind: fact
+  source: Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: '| Firepower Threat Defense (FTD) | Secure Firewall Threat Defense | Firepower Threat Defense Virtual | Secure Firewall Threat Defense Virtual | Adaptive Security Appliance | Secure Firewall ASA'
+  source_file: sources/secure-firewall.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F104
+  statement: secure.cisco.com の現版では、Firepower の語は 1000、2000、4100、9300 のハードウェアにだけ使う
+  kind: fact
+  source: Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: Note This version of the site uses the new branding for Secure Firewall exclusively. Firepower is used only for the 1000, 2000, 4100, and 9300 series hardware.
+  source_file: sources/secure-firewall.txt
+  qualifiers:
+  - secure.cisco.com の現版では
+  origin: Cisco
+  verified: true
+- id: F106
+  statement: Talos は Cisco の脅威インテリジェンスの調査組織である
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-capabilities-of-cisco-secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: Talos is Cisco’s threat intelligence research organization, an elite group of security experts devoted to providing superior protections for our customers, products and services.
+  source_file: sources/threat-capabilities-of-cisco-secure-firewall.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F107
+  statement: Threat Defense は Talos から、Security Intelligence のフィードと URL の分類と評価を受け取る
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-capabilities-of-cisco-secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'The threat-related updates that the firewall receives from Talos are: • Security Intelligence feeds - Reputation intelligence to quickly block connections to or from IP addresses, URLs, and domain names • URL categories and reputation - Controlling access to websites based on the URL’s general classification and risk level'
+  source_file: sources/threat-capabilities-of-cisco-secure-firewall.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F109
+  statement: 1つのアクセス制御ポリシーは複数の機器に割り当てられるが、機器に適用できるのは一度に1つである
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: An ACP can be assigned to one or more managed devices. However, a device can only have one ACP deployed at one time.
+  source_file: sources/access-control-policy.txt
+  qualifiers:
+  - 一度に1つ
+  origin: Cisco
+  verified: true
+- id: F110
+  statement: アクセス制御ポリシーは Policies > Access Control の New Policy で作る
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'Step 1: Create a new Access Control Policy by navigating to Policies > Access Control Step 2: Click New Policy'
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F111
+  statement: ポリシーを機器に適用するには、Deploy から対象の機器への配備を始める
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'Step 10: The access control policy is now ready to deploy to your device. Navigate to Deploy > Deploy this device icon to the right of the device to begin deployment.'
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F113
+  statement: ネットワーク分析ポリシーと侵入ポリシーは、機器で動く Snort の版に対応するものが配備される
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: As with the Network Analysis policy, you have now created two Intrusion policies, one for Snort 2 and one for Snort 3. When you deploy to your devices, they will receive the Intrusion and Network Analysis policy specific to the Snort version running.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F114
+  statement: アプリケーションの検出(application detection)に必要なライセンスは Essentials である
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-capabilities-of-cisco-secure-firewall
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'In the case of non-encrypted protocols such as IoT / SCADA, VoIP apps etc., application detection is done via deep packet inspection and protocol decoding which requires the firewall to investigate 3-5 packets on average. License required: Essentials'
+  source_file: sources/threat-capabilities-of-cisco-secure-firewall.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F116
+  statement: 侵入ポリシーには Threat、マルウェアとファイルの制御には Malware の有効なライセンスが必要である
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: A valid THREAT license (subscription) is required to use Intrusion policies, and a valid Malware license (subscription) is required to enable Malware & File control.
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F117
+  statement: URL の分類と評価には URL ライセンスが必要で、手動の URL の指定には不要である
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: URL filtering controls browser-based HTTP and HTTPS access using URL category and reputation. URL license is required only for URL category and reputation feature, not for manual URL filtering.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F118
+  statement: Snort 2 はパケット単位で検査し、複数のパケットに分けた攻撃への対応に限界があった
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Snort 2 is packet-based, and many obfuscation techniques attempt to spread an attack across multiple packets. A better, flow-based detection engine was needed to overcome the inherent limits of packet-based inspection technology.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F119
+  statement: Snort 3 はフローを単位とする検知エンジンを使い、通信の流れの正規化がしやすい
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: After over a decade of development, Cisco released the Open Source version of Snort 3 in January 2021. The new Snort uses a flow-based detection engine. This new engine makes it much easier to normalize network traffic flows without overcoming Snort 2's packet-based limitations.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true

@@ -1,0 +1,780 @@
+terms:
+- id: T-miss
+  term: 検知漏れ
+  kind: noun
+  definition: 攻撃の通信やファイルを、検知できないこと
+  defined_in: ch3-s4
+  no_definition: null
+- id: T-false-positive
+  term: 誤検知
+  kind: noun
+  definition: 害のない通信やファイルを、脅威として検知するか遮断すること
+  defined_in: ch3-s1
+  no_definition: null
+- id: T-tuning
+  term: 調整
+  kind: noun
+  definition: 誤検知を減らすために、設定を変えること
+  defined_in: null
+  no_definition: ブリーフの目的で使う語で、資料の題にある。第3章で改めて定義する
+- id: T-mc
+  term: Management Center
+  kind: noun
+  definition: 複数の機器の設定とイベントをまとめて扱う管理の製品。略して FMC
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-td
+  term: Threat Defense
+  kind: noun
+  definition: 通信を検査するファイアウォールのソフトウェア。旧名の略は FTD
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-snort
+  term: Snort
+  kind: noun
+  definition: 通信の中身をルールと照らす、侵入の検知エンジン
+  defined_in: ch1-s4
+  no_definition: null
+- id: T-talos
+  term: Talos
+  kind: noun
+  definition: 脅威を調べ、ルールや評価の情報を作る Cisco の組織
+  defined_in: ch1-s6
+  no_definition: null
+- id: T-intrusion-policy
+  term: 侵入ポリシー
+  kind: noun
+  definition: 侵入のルールと、一致したときの動作をまとめた設定
+  defined_in: ch1-s4
+  no_definition: null
+- id: T-acp
+  term: アクセス制御ポリシー
+  kind: noun
+  definition: 通信を許可するか遮断するかと、続けて行う検査を決める設定
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-nap
+  term: ネットワーク分析ポリシー
+  kind: noun
+  definition: ルールで調べる前に、通信をデコードして正規化する設定
+  defined_in: ch1-s7
+  no_definition: null
+- id: T-file-policy
+  term: ファイルポリシー
+  kind: noun
+  definition: 通信で運ばれるファイルの扱いを決める設定
+  defined_in: ch1-s7
+  no_definition: null
+- id: T-deploy
+  term: 適用
+  kind: noun
+  definition: Management Center で作った設定を、機器に反映する操作。画面の名前は Deploy
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-prefilter
+  term: プレフィルタ
+  kind: noun
+  definition: 外側のヘッダだけを見て、接続を早い段階で振り分ける機能
+  defined_in: ch2-s1
+  no_definition: null
+- id: T-si
+  term: Security Intelligence
+  kind: noun
+  definition: 評価の悪い IP アドレス、URL、ドメインの通信を、早い段階で遮断する機能
+  defined_in: ch1-s6
+  no_definition: null
+- id: T-fastpath
+  term: Fastpath
+  kind: noun
+  definition: 以後の全ての検査を通さずに、接続を通すプレフィルタの動作
+  defined_in: ch2-s1
+  no_definition: null
+- id: T-default-action
+  term: 既定の動作
+  kind: noun
+  definition: どのルールにも一致しない通信に適用する、アクセス制御の動作
+  defined_in: ch2-s8
+  no_definition: null
+- id: T-rule
+  term: ルール
+  kind: noun
+  definition: 条件と、一致した通信に行う動作の組
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-detection-mode
+  term: 検知モード
+  kind: noun
+  definition: Block のルールに一致しても、アラートだけを出す検査のモード。画面の名前は Detection
+  defined_in: ch3-s2
+  no_definition: null
+- id: T-prevention-mode
+  term: 防御モード
+  kind: noun
+  definition: 見つけた脅威の通信を遮断するモード。画面の名前は Prevention。侵入防御とポートスキャンの検出にある
+  defined_in: ch3-s2
+  no_definition: null
+- id: T-rule-group
+  term: ルールグループ
+  kind: noun
+  definition: 侵入のルールの論理的なまとまり
+  defined_in: ch3-s10
+  no_definition: null
+- id: T-event
+  term: 侵入イベント
+  kind: noun
+  definition: 侵入のルールに一致した通信の記録
+  defined_in: ch4-s1
+  no_definition: null
+- id: T-unified
+  term: Unified Events
+  kind: noun
+  definition: 種類の違うイベントを、1つの表で見る画面
+  defined_in: ch4-s5
+  no_definition: null
+- id: T-packet-view
+  term: パケットビュー
+  kind: noun
+  definition: 侵入イベントを起こしたパケットの情報を示す画面
+  defined_in: ch4-s8
+  no_definition: null
+- id: T-host-profile
+  term: ホストプロファイル
+  kind: noun
+  definition: 1台のホストの OS やサーバなどの情報を示す画面
+  defined_in: ch4-s8
+  no_definition: null
+- id: T-impact-level
+  term: 影響レベル
+  kind: noun
+  definition: 侵入のデータと、ホストの情報や脆弱性との関連を示す段階。画面の名前は Impact
+  defined_in: ch4-s10
+  no_definition: null
+- id: T-base-policy
+  term: 基本ポリシー
+  kind: noun
+  definition: 侵入ポリシーの土台として選ぶ、Cisco が付属で出すポリシー
+  defined_in: ch3-s3
+  no_definition: null
+- id: T-variable
+  term: 変数
+  kind: noun
+  definition: ルールが対象のネットワークやポートを指すために使う値
+  defined_in: ch5-s6
+  no_definition: null
+- id: T-variable-set
+  term: 変数セット
+  kind: noun
+  definition: 変数の値をまとめた設定
+  defined_in: ch5-s9
+  no_definition: null
+- id: T-host-info
+  term: ホストの情報
+  kind: noun
+  definition: ネットワーク検出が集めた、ホストの OS、サービス、脆弱性などの情報
+  defined_in: ch4-s9
+  no_definition: null
+- id: T-discovery
+  term: ネットワーク検出
+  kind: noun
+  definition: 通信を見て、ホストやアプリケーションの情報を集める機能
+  defined_in: ch2-s8
+  no_definition: null
+- id: T-recommended-rule
+  term: 推奨ルール
+  kind: noun
+  definition: ホストの情報をもとに、有効にするルールを提案する機能
+  defined_in: ch5-s13
+  no_definition: null
+- id: T-threshold
+  term: しきい値
+  kind: noun
+  definition: 反応や動作が切り替わる境目の値。侵入防御では、侵入イベントの件数を減らす設定の名前
+  defined_in: ch2-s14
+  no_definition: null
+- id: T-suppression
+  term: 抑制
+  kind: noun
+  definition: ルールごとに、侵入イベントを出さないようにする設定
+  defined_in: ch7-s1
+  no_definition: null
+- id: T-eve
+  term: EVE
+  kind: noun
+  definition: 暗号化された通信を復号せずに見て、送信元のアプリケーションや脅威を推定する機能
+  defined_in: ch8-s1
+  no_definition: null
+- id: T-port-scan
+  term: ポートスキャン
+  kind: noun
+  definition: 開いているポートやホストを探すために、多くの宛先に接続を試みること
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-eve-monitor
+  term: 監視モード
+  kind: noun
+  definition: EVE で、通信を遮断せずに、結果だけを見るモード
+  defined_in: ch8-s3
+  no_definition: null
+- id: T-eve-protect
+  term: 保護モード
+  kind: noun
+  definition: EVE で、脅威の信頼度がしきい値以上の通信を遮断するモード
+  defined_in: ch8-s3
+  no_definition: null
+- id: T-scan-detect
+  term: 検出モード
+  kind: noun
+  definition: ポートスキャンの検出で、通信を遮断せずに、イベントを出すモード
+  defined_in: ch8-s7
+  no_definition: null
+- id: T-sensitivity
+  term: 感度
+  kind: noun
+  definition: ポートスキャンをどれだけ見つけやすくするかの段階。Low、Medium、High がある
+  defined_in: ch8-s7
+  no_definition: null
+- id: T-ignore-scanner
+  term: Ignore Scanner
+  kind: noun
+  definition: ポートスキャンの検出で、送信元として無視するホストのリスト
+  defined_in: ch8-s9
+  no_definition: null
+- id: T-ignore-target
+  term: Ignore Target
+  kind: noun
+  definition: ポートスキャンの検出で、宛先として無視するホストのリスト
+  defined_in: ch8-s9
+  no_definition: null
+- id: T-custom-feed
+  term: 独自のフィード
+  kind: noun
+  definition: Security Intelligence に、利用する組織が自分で加える、宛先の一覧
+  defined_in: ch8-s12
+  no_definition: null
+- id: T-do-not-block
+  term: Do Not Block
+  kind: noun
+  definition: Security Intelligence の遮断から外す、IP アドレスや URL のリスト
+  defined_in: ch8-s11
+  no_definition: null
+- id: T-clean-list
+  term: クリーンリスト
+  kind: noun
+  definition: SHA-256 の値を登録したファイルを、クリーンの判定として扱うリスト
+  defined_in: ch8-s20
+  no_definition: null
+- id: T-rollback
+  term: ロールバック
+  kind: noun
+  definition: 機器の設定を、前に適用した版に戻す操作
+  defined_in: ch9-s6
+  no_definition: null
+allowed:
+- AMP
+- ASA
+- Access
+- Action
+- Advanced
+- Alert
+- Allow
+- Balanced
+- Block
+- Both
+- CPU
+- CVE
+- Cisco
+- Clean
+- Connectivity
+- Control
+- Deploy
+- Detection
+- Disable
+- Dispute
+- Drop
+- EXTERNAL
+- Effective
+- Fastpath
+- Firepower
+- Firewall
+- GID
+- Go
+- HOME
+- IP
+- Inline
+- Inspection
+- Interactive
+- Intrusion
+- Intrusions
+- Limit
+- Live
+- Logging
+- Low
+- ML
+- Malware
+- Management
+- Medium
+- Message
+- Mode
+- Moni
+- NAT
+- NET
+- OS
+- Object
+- Objects
+- Packets
+- Pass
+- Policies
+- Policy
+- Potentially
+- Priority
+- Questionable
+- Result
+- Rev
+- Revert
+- Reviewed
+- Rule
+- Rules
+- SID
+- Secure
+- Security
+- Settings
+- Snort
+- Threat
+- Threshold
+- Transfer
+- Trust
+- URL
+- Unavailable
+- Unknown
+- Untrusted
+- View
+- Vulnerable
+- Would
+- and
+- any
+- default
+- dropped
+- have
+- r
+- syslog
+- to
+- アクセス
+- アドレス
+- アプリケーション
+- アラート
+- イベント
+- エラー
+- エンジン
+- オプション
+- キーワード
+- クラウド
+- クリック
+- グループ
+- サポート
+- サーバ
+- サービス
+- システム
+- スキャナ
+- スキャン
+- スループット
+- セキュリティ
+- タブ
+- デコード
+- データ
+- ネットワーク
+- ハンドシェイク
+- バックアップ
+- パケット
+- ファイアウォール
+- ファイル
+- フィード
+- フロー
+- ブランド
+- プレビュー
+- プロセス
+- プロトコル
+- ヘッダ
+- ホスト
+- ポリシー
+- ポート
+- マルウェア
+- モード
+- ライセンス
+- リスト
+- レベル
+- ログ
+- ロードバランサ
+- 一
+- 一定
+- 一度
+- 一致
+- 一般
+- 一覧
+- 一部
+- 上
+- 上書
+- 下
+- 不
+- 不備
+- 両
+- 並
+- 中断
+- 中身
+- 主
+- 事業
+- 今
+- 仕組
+- 付
+- 付属
+- 代表的
+- 以
+- 以後
+- 以降
+- 件数
+- 似
+- 低
+- 体
+- 体像
+- 何度
+- 作
+- 作成
+- 使
+- 使用
+- 例
+- 例外
+- 侵入
+- 侵入防御
+- 係
+- 保
+- 信頼
+- 信頼度
+- 個々
+- 個別
+- 値
+- 側
+- 備
+- 働
+- 優先
+- 優先度
+- 元
+- 先
+- 先頭
+- 入
+- 全
+- 公式
+- 具体的
+- 内部
+- 処理
+- 出
+- 分
+- 分類
+- 切
+- 初
+- 初期設定
+- 判定
+- 判断
+- 判明
+- 別
+- 別々
+- 制
+- 制御
+- 前
+- 前後
+- 割
+- 加
+- 効
+- 効果
+- 動
+- 動作
+- 勧
+- 化
+- 単位
+- 危険
+- 原則
+- 原因
+- 厳
+- 反応
+- 取
+- 受
+- 古
+- 台帳
+- 右
+- 各
+- 合
+- 同
+- 同意
+- 名
+- 向
+- 含
+- 呼
+- 問題
+- 土台
+- 基
+- 基本
+- 報告
+- 場
+- 場合
+- 場所
+- 場面
+- 増
+- 変
+- 変更
+- 外
+- 多
+- 大
+- 始
+- 存
+- 守
+- 安
+- 完
+- 定期
+- 定期的
+- 宛先
+- 実行
+- 実際
+- 害
+- 対処
+- 対応
+- 対応付
+- 対象
+- 導入
+- 小
+- 少数
+- 届
+- 層
+- 帯域
+- 常
+- 広
+- 序
+- 引
+- 当
+- 形
+- 影響
+- 役割
+- 待
+- 後
+- 得
+- 復号
+- 必
+- 応
+- 性能
+- 悪
+- 情報
+- 想定
+- 意
+- 意味
+- 戻
+- 手
+- 手動
+- 扱
+- 技術
+- 抑
+- 択
+- 押
+- 招
+- 持
+- 指
+- 指定
+- 振
+- 探
+- 接続
+- 推奨
+- 推定
+- 換
+- 操作
+- 改善
+- 改訂
+- 攻撃
+- 数
+- 整
+- 文
+- 文書
+- 新
+- 新旧
+- 方
+- 方法
+- 方針
+- 既存
+- 既定
+- 早
+- 時期
+- 時点
+- 時間
+- 時間帯
+- 暗号化
+- 更新
+- 書
+- 替
+- 最
+- 有効
+- 期
+- 期間
+- 末尾
+- 本体
+- 本番
+- 条件
+- 条件付
+- 析
+- 架空
+- 案内
+- 検出
+- 検査
+- 検知
+- 検索
+- 検討
+- 検証
+- 業務
+- 構成
+- 構造
+- 橙
+- 機器
+- 機械学習
+- 機種
+- 機能
+- 欄
+- 欠
+- 止
+- 正当
+- 正確
+- 正規
+- 正規化
+- 残
+- 段階
+- 毎週届
+- 比
+- 求
+- 決
+- 注意
+- 洗
+- 流
+- 消
+- 深
+- 減
+- 満
+- 準備
+- 点
+- 無効
+- 照
+- 照会
+- 照合
+- 版
+- 状態
+- 独自
+- 狭
+- 理由
+- 環境
+- 生
+- 用
+- 用意
+- 申
+- 画面
+- 番号
+- 異常
+- 異議
+- 登録
+- 監査
+- 監視
+- 直
+- 相
+- 確
+- 確認
+- 確認済
+- 示
+- 社内
+- 移
+- 種類
+- 立
+- 管理
+- 範囲
+- 簡単
+- 簡素
+- 紛
+- 素早
+- 終
+- 組
+- 組織
+- 結果
+- 絞
+- 継
+- 続
+- 編
+- 繰
+- 置
+- 考
+- 者
+- 脅威
+- 脆弱性
+- 自作
+- 自動
+- 色
+- 落
+- 行
+- 表
+- 被
+- 製品
+- 製品群
+- 複数
+- 要
+- 見
+- 見分
+- 見直
+- 見逃
+- 解
+- 記録
+- 設定
+- 設定値
+- 許可
+- 評価
+- 該当
+- 詳
+- 詳細
+- 認証
+- 誤
+- 説明
+- 読
+- 調
+- 調査
+- 負荷
+- 資源
+- 資産
+- 赤
+- 起
+- 超
+- 足
+- 踏
+- 転送
+- 較
+- 込
+- 近
+- 返
+- 追
+- 送
+- 送信元
+- 通
+- 通信
+- 進
+- 遅
+- 遅延
+- 運用
+- 違
+- 適切
+- 適用
+- 遮断
+- 選
+- 避
+- 部
+- 重
+- 量
+- 釣
+- 開
+- 関
+- 関連
+- 防御
+- 限
+- 除
+- 除外
+- 集
+- 項目
+- 順
+- 高
+banned: []

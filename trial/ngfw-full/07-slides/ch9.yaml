@@ -1,0 +1,288 @@
+- id: ch9-s1
+  status: done
+  title: 適用の前の確認
+  point: 適用の前に、プレビューで変更を見比べ、検証のエラーを直す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 変更の見比べ
+      text: 適用前のプレビューで、Comparison View（変更の左右比較の画面）を開く
+    - label: 手順 / 変更の見比べ
+      text: 前回の適用以降に変えた、機器の設定を見比べる
+    - label: 手順 / 検証結果の確認
+      text: 警告は、無視して適用を続けられる
+    - label: 手順 / 検証結果の確認
+      text: エラーがあると、適用できない
+    - label: 手順 / エラーの修正
+      text: エラーの原因になった設定を直す
+    - label: 手順 / 適用
+      text: 設定を機器に反映する。画面の名前は Deploy である。
+  sources:
+  - F901
+  - F902
+- id: ch9-s2
+  status: done
+  title: 適用する時間帯
+  point: 適用は、保守の時間帯か、中断の影響がいちばん小さい時間に行う
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Cisco の案内
+      text: 保守の時間帯か、中断の影響がもっとも小さい時間の適用を強く推奨している
+    - label: 一部の設定の適用 / 通信への影響
+      text: 設定によっては、適用で Snort が再起動し、通信の検査が中断する。検査なしで通るか落ちるかは、機器の扱いによる。
+    - label: 再起動の見分け方
+      text: 適用の画面の Inspect Interruption 列が Yes なら、Snort が再起動する。ファイルポリシーの Inspect Archives を変えたときが一例である。
+    - label: inline の構成で、Fail Open の Down が無効 / 通信への影響
+      text: 再起動中の通信は落ちる
+    - label: inline の構成で、Fail Open の Down が有効 / 通信への影響
+      text: 再起動中の通信は、検査なしで通る
+    - label: Snort
+      text: 通信の中身をルールと照らす、侵入の検知エンジンである
+    - label: inline の構成
+      text: 通信の経路の途中に、機器を置く構成である
+    - label: Fail Open の Down
+      text: Snort の停止中に、検査なしで通信を通すかどうかの設定である。機器の設定画面の Inline Sets にあり、既定は有効である。
+  sources:
+  - F903
+  - F904
+  - F1027
+  - F1028
+  - F1138
+  - F1139
+  - F1224
+  - F1226
+  - F1227
+  - F1228
+- id: ch9-s3
+  status: done
+  title: 既存の接続への効き方
+  point: 適用したアクセス制御のルールの変更は、原則として、適用の前からある接続には効かない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 適用の前からある接続 / 接続が始まる時点
+      text: 新しいアクセス制御のルールの適用より前
+    - label: 適用の後に始まる接続 / 接続が始まる時点
+      text: 新しいアクセス制御のルールの適用より後
+    - label: 適用の前からある接続 / 新しいアクセス制御のルール
+      text: 原則として適用されない
+    - label: 適用の後に始まる接続 / 新しいアクセス制御のルール
+      text: 適用される
+    - label: '例外: 検査の途中の接続'
+      text: 侵入ポリシーなどで検査中の接続には、変更した条件や動作が適用される
+    - label: 全ての接続に効かせる方法
+      text: 機器の CLI の clear conn で、続いている接続を終わらせる。通信は切れる。
+    - label: 対象のルール
+      text: アクセス制御のルール（通信の許可や遮断の決まり）の話である。侵入のルールの話ではない。
+  sources:
+  - F905
+  - F1240
+  - F1241
+  - F1242
+- id: ch9-s4
+  status: done
+  title: 変更の前後で比べる項目
+  point: 大きな検査の変更の前後で、イベントの件数や性能などを比べる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 変更前の記録
+      text: イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を控える
+    - label: 手順 / 大きな検査の変更
+      text: 変更した設定を、機器に適用する
+    - label: 手順 / 変更後の比較
+      text: イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を再び見る
+    - label: 手順 / 変更後の比較
+      text: それぞれの項目を、変更前の値と比べる
+    - label: イベントの見方
+      text: Unified Events の Go Live から、イベントをリアルタイムで表示できる
+    - label: Unified Events
+      text: 種類の違うイベントを、一つの表で見る画面である
+    - label: Snort
+      text: 通信の中身をルールと照らす、侵入の検知エンジンである
+    - label: 比較で分からないこと
+      text: 件数が減っても、攻撃を見逃していないとは言えない。見逃しがないことの確かめ方は、確かめた公式の文書に記載がない。
+  sources:
+  - F045
+  - F906
+- id: ch9-s5
+  status: done
+  title: ルールの動作の戻し方
+  point: 変えたルールの動作は、Revert to default で、システムの既定の動作に戻る
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: ルールの動作
+      text: 侵入のルールに一致した通信を、どう扱うかの設定である
+    - label: 手順 / 変えた動作
+      text: 侵入のルールの動作を、既定から変えた状態である
+    - label: 手順 / 既定への復帰
+      text: Snort 3 の侵入ポリシーの編集で、Rule Action（ルールの動作）のリストを開く
+    - label: 手順 / 既定への復帰
+      text: リストから Revert to default（既定に戻す操作）を選ぶ
+    - label: 手順 / 既定の動作
+      text: 侵入のルールの動作が既定に戻り、Overridden（上書き済み）の状態も解消する
+    - label: 手で戻した場合
+      text: 動作を元の値に手で戻しても、Overridden のままである
+  sources:
+  - F086
+  - F1127
+- id: ch9-s6
+  status: done
+  title: ロールバックの影響
+  point: ロールバックは、選んだ機器の設定を前の版に戻すが、既存の接続を全て切る
+  qualifiers: []
+  not_copied:
+  - qualifier: 現在の版より前
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Management Center をアップグレードすると
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: ロールバック
+      text: 機器の設定を、前に適用した版へ戻す操作である
+    - label: 操作の場所
+      text: Deploy > Deployment History（適用の履歴）の Rollback から、選んだ機器だけに行う
+    - label: ロールバックで起きる影響
+      text: 既存の接続が全て切れる
+    - label: ロールバックで起きる影響
+      text: ルーティングテーブルが初期化される
+    - label: 戻せる範囲
+      text: 現在の版より前の、直近10版までである
+    - label: 戻せなくなる場合
+      text: Management Center をアップグレードすると、前のソフトウェアの版で作られた設定の版は使えない
+    - label: Management Center
+      text: 複数の機器の設定とイベントをまとめて扱う、管理の製品である
+  sources:
+  - F043
+  - F044
+  - F909
+  - F910
+- id: ch9-s7
+  status: done
+  title: 戻すための備え
+  point: 本番の変更の前に、確認済みのポリシーのバックアップと、ロールバックの手順書を用意する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / バックアップの画面
+      text: System > Tools > Backup/Restore を開く。Firepower Management Backup を押す。
+    - label: 手順 / バックアップの実行
+      text: プロファイルの名前を入れ、Start Backup を押す
+    - label: 手順 / 戻す手順の文書化
+      text: ロールバック（第9章「{ch9-s6}」）の操作の手順を、文書にしておく
+    - label: バックアップの注意
+      text: Import/Export は、バックアップの手段ではない
+    - label: Import/Export
+      text: Management Center（管理の製品。略して FMC）の間で、設定を複製する機能である。
+  sources:
+  - F087
+  - F911
+  - F1229
+  - F1230
+  - F1231
+- id: ch9-s8
+  status: done
+  title: ルールの更新と独自の設定
+  point: ルールの更新は毎週届くが、独自に変えた設定は上書きしない
+  qualifiers: []
+  not_copied:
+  - qualifier: ルール更新の影響を受けた
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 更新の頻度
+      text: LSP（侵入のルールの更新）は、毎週火曜日と木曜日に届く
+    - label: '侵入ポリシーの中身: システムが提供するルール'
+      text: LSP による更新の対象である
+    - label: '侵入ポリシーの中身: 独自に変えた設定'
+      text: ルールの更新では上書きされず、そのまま残る
+    - label: 更新の影響を受けたポリシー
+      text: 画面に、古いと表示される
+    - label: 更新の影響を受けたポリシー
+      text: 再び適用（機器への反映）をするまで、変更は効かない
+  sources:
+  - F046
+  - F047
+  - F1026
+- id: ch9-s9
+  status: done
+  title: 残った設定と登録
+  point: 手動で有効にしたルール、例外の登録、復号の除外は、今も要るかを定期的に見直す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手動で有効にした侵入のルール / 見直すこと
+      text: 今も要るかを確かめる
+    - label: Do Not Block（遮断しない相手）の登録 / 見直すこと
+      text: Block のリストによる遮断を免除する一覧から、要らなくなった登録を消す
+    - label: EVE の例外 / 見直すこと
+      text: 要らなくなった登録を消す
+    - label: URL の例外 / 見直すこと
+      text: 要らなくなった登録を消す
+    - label: 復号の除外（復号しない通信の登録） / 見直すこと
+      text: 要らなくなった登録を消す
+    - label: EVE
+      text: TLS の通信から、クライアントのアプリケーションとプロセスを見分ける機能である
+    - label: 'イベントの見直し: 対象'
+      text: 侵入・マルウェア・EVE・DNS・URL・ポートスキャンのイベントを見直す
+    - label: 'イベントの見直し: 観点'
+      text: 誤検知と、遮断の漏れの両方を見る
+    - label: 検知を減らした設定
+      text: ルールの無効化としきい値、抑制、Fastpath も、今も要るかを見直す
+  sources:
+  - F048
+  - F070
+  - F088
+  - F1134
+- id: ch9-s10
+  status: done
+  title: 害のない通信で反応するルールの報告
+  point: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 機器の選択
+      text: System > Health > Monitor（機器の状態を見る画面）で、対象の機器を選ぶ。新しい版の文書では Troubleshooting > Health > Monitor とある。
+    - label: 手順 / 元の状態の保存
+      text: 問題を直す変更の前に、トラブルシューティングファイルを生成する
+    - label: トラブルシューティングファイル
+      text: 問題が起きた元の状態を残すファイルである
+    - label: 手順 / Cisco への報告
+      text: 害のない通信でアラートの出る侵入のルールを、技術サポートに報告する
+    - label: 報告の案内の時期
+      text: 2014年の文書の案内である
+  sources:
+  - F049
+  - F919
+  - F920
+  - F616

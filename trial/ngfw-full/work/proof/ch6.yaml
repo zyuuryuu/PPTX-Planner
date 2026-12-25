@@ -1,0 +1,244 @@
+slides:
+- id: ch6-s1
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: '優先して調べるイベントを、4つの枠で並べる。枠は「重要な資産への影響」「繰り返す攻撃」「C2 通信の兆候」「悪性ファイル転送」とする。C2 の枠には「C2: 攻撃者が、乗っ取った端末に指令を送る通信」と短い説明を添える'
+  focus: 事業に欠かせない資産への影響や、繰り返す攻撃などを示すイベントが、先に調べる対象になること
+  facts:
+  - F601
+  axis: イベントが示す脅威の内容
+  base: none
+  holds: []
+- id: ch6-s2
+  relation: process
+  real: false
+  show: '左から右に3段で並べる。1段目「イベントの表示」は Analysis > Unified Events を開く。2段目「詳細の表示」は行の左端の記号から詳細を開く。3段目「一致した理由の確認」は Snort のルールや、検知のもとになった URL を見る。3段の右の外側に「ポリシーの変更は、この確認の後」と置く。1段目に「Unified Events: イベントを調べる画面」と短い説明を添える'
+  focus: ポリシーの変更より前に、Unified Events の詳細で、ルールに一致した理由を確かめること
+  facts:
+  - F078
+  - F607
+  - F611
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch6-s3
+  relation: statement
+  relation_reason: 比べる相手や順序がなく、1つの決まりを言い切るため
+  real: false
+  show: 中央に「件数が多いという理由だけで、侵入のルールを無効にしない」と大きく置く。その下に、小さく「先に、反応する理由を確かめる」と添える
+  focus: 件数の多さだけでは、侵入のルールを無効にする理由にならないこと
+  facts:
+  - F020
+  axis: null
+  base: none
+  holds: []
+- id: ch6-s4
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 侵入のルールを止める前に見直す設定を、4行の表で並べる。列は「見直す設定」と「確かめること」とする。行は、ポリシーの範囲、変数、アプリケーションの検出、しきい値とし、それぞれ「直しが要るか」を問う形で書く。変数には「侵入のルールが使う、アドレスなどの値」、しきい値には「イベントを出す回数の決まり」と短い説明を添える。変数の行には「変数の誤りは、件数の多い侵入イベントの原因の1つ」と添える
+  focus: 侵入のルールそのもののほかに、直しが要るかを確かめる設定が4つあること
+  facts:
+  - F020
+  - F019
+  axis: 見直す設定の種類
+  base: none
+  holds: []
+- id: ch6-s5
+  relation: structure
+  real: false
+  show: 左に「侵入のデータ」「ネットワーク検出のデータ」「脆弱性の情報」の3つの箱を縦に並べ、それぞれから右の「影響レベル」の箱へ線を引く。ネットワーク検出には「通信を監視して、ホストの情報を集める機能」と短い説明を添える
+  focus: 影響レベルが、侵入のデータだけでなく、3つの情報の関連を示すこと
+  facts:
+  - F014
+  axis: null
+  base: none
+  holds:
+  - connected
+- id: ch6-s6
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: '2行の表で並べる。列は「影響レベル」と「条件の1つ」とする。Vulnerable の行は「送信元か宛先のホストがネットワークマップにあり、脆弱性がホストに対応付いている」、Potentially Vulnerable(橙)の行は「送信元か宛先のホストがネットワークマップにあり、対象のポートでサーバが動いている」とする。表の下に「ネットワークマップ: 見つけたホストの情報の一覧」と「どちらも、条件はほかにもある」を添える。色は Vulnerable が赤。条件は、Vulnerable に侵害の可能性がある場合、Potentially Vulnerable にポートを使わない通信でホストがそのプロトコルを使う場合を加える'
+  focus: どちらもホストがネットワークマップにあり、条件の1つは、脆弱性の対応付けか、対象のポートで動くサーバかで分かれること
+  facts:
+  - F015
+  - F418
+  - F1101
+  - F1102
+  - F1020
+  axis: 影響レベルの段階
+  base: none
+  holds: []
+- id: ch6-s7
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: '3行の表で並べる。列は「影響レベル」「条件」「ホストの情報」とする。Currently Not Vulnerable の行は「ホストがネットワークマップにあり、TCP や UDP ではポートが開いていない。ICMP などではホストがそのプロトコルを使っていない」で、情報は「ある」。Unknown Target の行は「監視の対象のネットワークにある送信元か宛先のホストが、ネットワークマップにない」で、情報は「ない」。Unknown(灰)の行は「送信元も宛先も、ネットワーク検出の監視対象外」で、情報は「監視対象外」。表の下に「ネットワークマップ: 見つけたホストの情報の一覧」と添える。色は、Currently Not Vulnerable が黄、Unknown Target が青とする'
+  focus: Unknown Target と Unknown は、影響がないと確かめた結果ではなく、ホストの情報がないか、監視の対象外であること
+  facts:
+  - F077
+  - F016
+  - F419
+  - F1048
+  - F1049
+  axis: 影響レベルの段階
+  base: none
+  holds: []
+- id: ch6-s8
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目「ホストの情報の表示」は、ホストの IP アドレスを含むイベント画面から、ホストプロファイル(ホストごとの情報の画面)を開く。2段目「不備の確認」は、OS やサービスの情報が正しいかを見る。3段目「置き場所の見直し」は、受動的な検出で情報が不正確なときに、機器の置き場所を見直す。2段目の下に「NetFlow(通信の記録)のデータから加えたホストには OS の情報がなく、Vulnerable にできない」と注を置く
+  focus: 受動的な検出で得たホストの情報が不正確なときの対処は、機器の置き場所の見直しであること
+  facts:
+  - F021
+  - F022
+  - F415
+  - F610
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch6-s9
+  relation: causality
+  real: false
+  show: 原因から結果への矢印を、上下に2本並べる。上は「7日間見えないホスト」から「データベースから期限切れになる」へつなぎ、「期間は変更できる」と添える。下は「ホストの数が FMC の上限を超える」から「既定では、新しいホストの登録を止める」へつなぎ、上限の例として「FMC 1700 は 50,000、FMC 4700 は 600,000」と添える。FMC には「管理側の製品、Management Center」と短い説明を添える
+  focus: ホストの情報が欠ける原因に、7日間見えないことと、上限を超えることの2つがあること
+  facts:
+  - F532
+  - F530
+  - F531
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch6-s10
+  relation: structure
+  real: false
+  show: '「機器」「管理側」「パケットビュー」を左から右に線でつなぎ、上下2段で並べる。上段は Transfer Packets が有効な機器で、イベントの情報とパケットのデータを管理側へ送り、パケットビューにルールに関わるパケットの情報が出る。下段は無効にした機器で、パケットビューにパケットの情報が入らない。図の上に「Transfer Packets: 機器がパケットを管理側に送る設定」「パケットビュー: イベントを起こした侵入のルールに関わるパケットを見る画面」と短い説明を添える'
+  focus: パケットビューでパケットの中身を見られるかどうかが、機器の Transfer Packets の設定で分かれること
+  facts:
+  - F017
+  - F018
+  - F1021
+  - F1209
+  - F1210
+  axis: null
+  base: none
+  holds:
+  - connected
+  - opposed
+- id: ch6-s11
+  relation: contrast-options
+  real: false
+  show: '左に「完全なパケットデータ」、右に「Snort 3 で表示や保存をするパケット」を置き、同じ2行で比べる。「内容」の行は、左が「届いたままの内容」、右が「正規化した一部の項目を含む」。「完全なデータか」の行は、左が「完全」、右が「完全ではない」。右に「正規化: 通信を検査の前に整えること」と短い説明を添える'
+  focus: Snort 3 で見えるパケットは正規化した項目を含み、届いたままの完全なデータではないこと
+  facts:
+  - F605
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch6-s12
+  relation: structure
+  real: false
+  show: 左に「侵入ポリシーの画面」の箱を置き、その中の「侵入のルール」1件から、確認できる5つの情報へ線を引く。情報は、GID、SID、CVE 番号、既定の動作、割り当てられたグループとする。GID と SID には「侵入のルールを見分ける番号の組」、CVE 番号には「公開された脆弱性に付く番号」と短い説明を添える
+  focus: 侵入ポリシーの画面だけで、侵入のルールの番号、CVE 番号、既定の動作がそろって分かること
+  facts:
+  - F608
+  - F732
+  axis: null
+  base: none
+  holds:
+  - contained
+- id: ch6-s13
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目「画面の表示」は Analysis > Unified Events を開く。2段目「接続イベントの検索」は、その通信の接続イベント(接続の記録)を探す。3段目「動作の確認」は、許可か遮断かの動作が想定どおりかを見る。2段目の下に「侵入イベントに関わる接続は自動で記録される。ただし、既定の動作で処理した接続は除かれる」と注を置く
+  focus: 接続イベントの動作を見れば、その通信を通したか遮断したかが分かること
+  facts:
+  - F611
+  - F425
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch6-s14
+  relation: structure
+  real: false
+  show: 左に「侵入イベント」、右に「ホストプロファイル(ホストごとの情報の画面)」を置いて線でつなぐ。線には「監視対象ネットワークのホストの IP アドレスを含むイベント画面から開く」と書く。右の箱の中に、OS、アプリ、サービス、ユーザー、脆弱性の5つを並べる。2つの箱の下に「反応した攻撃は、このホストに当てはまるか」という問いを置く
+  focus: 侵入イベントを、ホストの OS、サービス、脆弱性の情報と照らすと、攻撃が当てはまるかを判断できること
+  facts:
+  - F610
+  - F415
+  axis: null
+  base: none
+  holds:
+  - connected
+  - contained
+- id: ch6-s15
+  relation: list
+  relation_reason: 互いに独立した項目で、順序や上下の関係がないため
+  real: false
+  show: 件数の多い侵入イベントの原因を、6つの枠で並べる。枠は、攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤りとする。変数には「侵入のルールが使う、アドレスなどの値」と短い説明を添える
+  focus: 原因の候補が攻撃だけでなく、想定どおりの動作や変数の誤りにも及ぶこと
+  facts:
+  - F019
+  axis: イベントが多く出る原因
+  base: none
+  holds: []
+- id: ch6-s16
+  relation: causality
+  real: false
+  show: '左から右に「脆弱性スキャナの通信」「侵入ポリシーでの検査」「誤検知が多く出る場合がある」を矢印でつなぐ。脆弱性スキャナの箱の下に「Fastpath を設定できる通信の例に挙がる」と注を置き、「Fastpath: プレフィルタで、以後の検査を省いて通す動作」と短い説明を添える'
+  focus: 社内の脆弱性スキャナの通信も、侵入ポリシーの誤検知を多く生む原因になる場合があること
+  facts:
+  - F025
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch6-s17
+  relation: structure
+  real: false
+  show: 「Snort(侵入を検知するエンジン)」の箱の中に「組み込みのルール(builtin)」を置き、「GID は 100 より大きい」と書く。そこから「異常な通信の振る舞い」へ線を引き、「組み込みの inspector のルールが生成し、WEIRD が記録する」と添える。GID には「侵入のルールの番号の1つ」、inspector には「通信を調べる Snort の部品」、WEIRD には「異常な通信の振る舞いの記録」と短い説明を添える
+  focus: GID が 100 より大きければ、Snort の組み込みのルールによる検知だと見分けられること
+  facts:
+  - F315
+  - F612
+  - F314
+  axis: null
+  base: none
+  holds:
+  - contained
+  - connected
+- id: ch6-s18
+  relation: structure
+  real: false
+  show: 上に、イベントのメッセージを「(snort_ml)」と「GID 411」の2つの部分に分けて示し、どちらからも「SnortML のルール」の箱へ線を引く。SnortML には「機械学習で攻撃を見つける機能」と短い説明を添える。下に、既定で有効になる範囲を2行で添える。「基本ポリシーが Maximum Detection 以外なら、既定で無効とする解説がある(2026年8月)」と「10.1版では、Security Over Connectivity の侵入ポリシーでも既定で有効」とする。基本ポリシーには「侵入ポリシーの土台にする設定」と短い説明を添える
+  focus: GID 411 と、メッセージの先頭の (snort_ml) が、SnortML のルールによる検知の目印であること
+  facts:
+  - F618
+  - F619
+  - F620
+  - F732
+  axis: null
+  base: none
+  holds:
+  - connected
+- id: ch6-s19
+  relation: causality
+  real: false
+  show: 左から右に「Elephant flow(大きなフロー)」「CPU を大きく消費」「遅延の増加やパケットの落ちを招く場合がある」を矢印でつなぐ。CPU の箱の下に「機器の状態は Troubleshooting > Health > Monitor で監視できる」と確認の場所を添える
+  focus: 遅延やパケットの落ちが、誤検知ではなく、大きなフローによる CPU の消費から起きる場合もあること
+  facts:
+  - F615
+  - F616
+  axis: null
+  base: none
+  holds:
+  - causal
+issues: []

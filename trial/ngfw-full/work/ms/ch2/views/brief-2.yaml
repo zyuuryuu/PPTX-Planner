@@ -1,0 +1,411 @@
+# 作業票 2/3
+- id: F207
+  statement: プレフィルタの Analyze は、接続を Security Intelligence やアクセス制御などの次の段階に渡す
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: The Analyze rule action tells the policy to pass the connections to the next control point in the packet flow process, including sending the connections to the Security Intelligence checks, access control policy and potentially more advanced controls such as NGIPS and Malware control.
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F208
+  statement: 既定のプレフィルタポリシーは、全ての通信をアクセス制御ポリシーに渡す
+  kind: fact
+  source: Logging Best Practices(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/logging-best-practices
+  as_of: 2026-08
+  superseded_by: null
+  quote: Many admins use the default prefilter policy, which directs all traffic to the access control policy.
+  source_file: sources/logging-best-practices.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F210
+  statement: ルールは上から順に評価し、一致した時点で動作を適用して後のルールは評価しない。Monitor のルールは例外である
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Normal rule processing is from top to bottom. As soon as a rule matches a given connection, the rule action is applied to the traffic (Trust, Allow, Block, etc.) and no further rules are evaluated. The exception is the Monitor action which allows the traffic to continue to be evaluated by subsequent rules.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - Monitor のルールは例外
+  origin: Cisco
+  verified: true
+- id: F211
+  statement: Monitor のルールは通信を記録し、許可か拒否かは後のルールとの照合で決まる
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'Rule 1: Monitor evaluates traffic first to track and log network traffic. The system continues matching traffic against additional rules to determine whether to permit or deny it.'
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F212
+  statement: Trust に一致した通信は追加の検査なしで通るが、認証の要求と帯域制限は適用される
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'Rule 2: Trust evaluates traffic next. Matching traffic is allowed to pass to its destination without further inspection, though it is still subject to identity requirements and rate limiting.'
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F213
+  statement: Block に一致した通信は、追加の検査なしで遮断する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'Rule 3: Block evaluates traffic third. Matching traffic is blocked without further inspection. Traffic that does not match continues to the final rule.'
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F214
+  statement: Interactive Block は利用者が遮断を回避でき、通常は警告の文を表示する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: (Optional) Interactive Block allows a user to bypass the block if deemed appropriate. Typically, a user-defined warning message is displayed alongside an interactive block explaining the company security policy.
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F215
+  statement: Allow のルールは、ファイル検査だけ、侵入の検査だけ、追加の検査なし、のいずれにも設定できる
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: Remaining non-prohibited, non-malicious traffic is allowed to its destination, though it is still subject to identity requirements and rate limiting. You can configure Allow rules that perform only file inspection, or only intrusion inspection, or no further inspection.
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F216
+  statement: 新しいポリシーは、独自のルールがなければ、全ての通信を既定の動作で処理する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: A newly created policy (without any custom rules) directs managed devices targeted by that policy to handle all traffic using the default action.
+  source_file: sources/access-control-policy.txt
+  qualifiers:
+  - 独自のルールがなければ
+  origin: Cisco
+  verified: true
+- id: F217
+  statement: 既定の動作は、SI や SSL の検査で遮断されず、どのルールにも一致しない通信に適用する
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'the default action applies to the traffic that: is not on a Security Intelligence block list is not blocked by SSL inspection does not match any of the rules in the policy defined by the administrator'
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F218
+  statement: 既定の動作は、遮断、検査なしの信頼、侵入とネットワーク検出の分析のいずれかに設定できる
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: The default action can be set to block traffic, trust traffic without further inspection or analyze traffic for intrusion and discovery data.
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F219
+  statement: 多くの導入では、既定の動作を全て遮断にしてログに残すのが推奨される
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: In this scenario, the default action performs a Block All, which is considered best practice in most deployments, as any traffic that hasn't explicitly been allowed or denied per your organization's strategic security policy should be blocked and logged for further analysis.
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F220
+  statement: URL やアプリケーションのルールを先に置き、侵入やファイルの検査が要る負荷の高いルールは後に置く
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: Rules that filter on URL or application should come next, followed by the more resource-intensive rules that require the traffic to be processed further by Intrusion and/or file policies.
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F221
+  statement: 侵入の検査を有効にする主な方法は、アクセス制御の Allow のルールの Inspection タブで、侵入ポリシーを指定することである
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Allow rules in the Access Control Policy are the primary method to enable Snort deep packet inspection on network traffic. This is done by specifying an Intrusion policy on the Inspection tab for an Allow rule.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - 主な方法
+  origin: Cisco
+  verified: true
+- id: F222
+  statement: ファイルポリシーは、動作が Allow、Interactive Block、Interactive Block with reset のルールに付けられる
+  kind: fact
+  source: Malware and File Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/malware-and-file-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: 'Step 4: On the Add Rule window, go to the Inspection tab to associate a file policy with this access rule. A single file policy can be associated with an access control rule whose action is Allow, Interactive Block, or Interactive Block with reset.'
+  source_file: sources/malware-and-file-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F223
+  statement: ファイルポリシーを付けたルールでは、一致した通信のファイルを通す前に検査する
+  kind: fact
+  source: Malware and File Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/malware-and-file-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: Associating a file policy to an access control rule ensures that before the system passes a file in traffic that matches an access control rule's conditions, it first inspects the file.
+  source_file: sources/malware-and-file-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F224
+  statement: ファイルポリシーは、アクセス制御ポリシーの既定の動作には選べない
+  kind: fact
+  source: Malware and File Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/malware-and-file-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: Note A file policy cannot be chosen as the default action for an access control policy.
+  source_file: sources/malware-and-file-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F225
+  statement: ネットワーク分析ポリシーの inspector(Snort 2 では preprocessor)は、通信をデコードして正規化する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: The Network Analysis Policy controls the more advanced settings such as preprocessors (Snort 2) or Inspectors (Snort 3). These components are critical to the detection/inspection process because they decode and normalize network traffic.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F228
+  statement: アプリケーションや URL が判明する前に通過するパケットは、ポリシーの他のルールで評価されない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: However, identifying the application or URL in a connection requires one or more data packets to pass through the firewall as the application or URL is determined. Because of how Snort inspects traffic, these packets that pass before the application or URL are identified do not get evaluated by other rules in the policy.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F229
+  statement: 詳細設定の「Intrusion Policy used before Access Control rule is determined」で、判別中の通信を調べる
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: To address this behavior, the Access Control policy contains an Advanced setting called "Intrusion Policy used before Access Control rule is determined." This setting allows the user to select an Intrusion policy that will evaluate the traffic while an application or URL is being identified.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F230
+  statement: Cisco は、アプリケーションのルールを使う予定がなくても、判別前の侵入ポリシーの選択を勧める
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: Even if you are not planning this now, Cisco recommends selecting an Intrusion policy in case you decide to add Application rules in the future.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F231
+  statement: Snort 3 では、URL やアプリケーションの条件を使うとき、判別前の侵入ポリシーの指定がより重要になる
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Because of the way Snort 3 performs inspection, this setting is more critical than it is for Snort 2. The use of application identification or URL rules in your Access Control policy has a greater potential to allow traffic to pass uninspected unless you specify an Intrusion policy in the Advanced setting mentioned above.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F232
+  statement: ファイアウォールは見える通信しか検査できないため、侵入の検査が要る暗号化通信は復号する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Decrypt selected encrypted traffic when intrusion inspection is required; the firewall can inspect only traffic it can see.
+  source_file: sources/threat-protection-best-practices.txt
+  qualifiers:
+  - 侵入の検査が要る
+  origin: Cisco
+  verified: true
+- id: F512
+  statement: ネットワーク分析ポリシーの preprocessor や inspector は、通信をデコードして正規化する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: These components are critical to the detection/inspection process because they decode and normalize network traffic.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F706
+  statement: プレフィルタのルールの動作は、Fastpath、Block、Analyze の3つである
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: Prefiltering can be thought of as the first phase of access control before the firewall passes connections onto more resource-intensive evaluation controls. A prefilter policy uses limited, outer-header criteria to process connections quickly. The rule actions available in a prefilter policy are Fastpath, Block and Analyze.
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F712
+  statement: 大きなフローの検出は既定で有効で、1GB 以上かつ10秒以上の接続を対象とする
+  kind: fact
+  source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/elephant-flow-throttling
+  as_of: 2026-08
+  superseded_by: null
+  quote: Elephant flow detection is enabled by default. The system identifies any connection that transfers 1024 MB (1GB) and has a duration of at least 10 seconds.
+  source_file: sources/elephant-flow-throttling.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F713
+  statement: 大きなフローの bypass は、通信を Snort の検査なしで通すことである
+  kind: fact
+  source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/elephant-flow-throttling
+  as_of: 2026-08
+  superseded_by: null
+  quote: When an elephant flow is detected, you can choose to bypass or throttle the flow. Bypassing a flow means that the traffic is allowed to pass without Snort inspection.
+  source_file: sources/elephant-flow-throttling.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F714
+  statement: 大きなフローは、bypass の条件を満たすまで、Allow のルールの侵入ポリシーで検査される
+  kind: fact
+  source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/elephant-flow-throttling
+  as_of: 2026-08
+  superseded_by: null
+  quote: Note that bypassing or throttling takes place after identifying the elephant flow and meeting the additional CPU and time window parameters. Prior to this, the flow is processed by your intrusion policy - assuming you have configured this in an Allow rule.
+  source_file: sources/elephant-flow-throttling.txt
+  qualifiers:
+  - bypass の条件を満たすまで
+  origin: Cisco
+  verified: true
+- id: F715
+  statement: 大きなフローの対処は、Snort の使用率と破棄率の両方がしきい値を超えると働く
+  kind: fact
+  source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/elephant-flow-throttling
+  as_of: 2026-08
+  superseded_by: null
+  quote: When you enable remediation you can then configure thresholds for Snort utilization and packet drop percentage. Note that for remediation to occur the device must exceed both of these thresholds.
+  source_file: sources/elephant-flow-throttling.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F724
+  statement: よく一致するルールと条件の具体的なルールは、一般にポリシーの上の方に置く
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: In general, place rules that are likely to be "hit" the most towards the top of your policy, along with more specific rules.
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F725
+  statement: URL やアプリケーションのルールの後に、侵入やファイルの検査をするルールを置くとよい
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: Rules that filter on URL or application should come next, followed by the more resource-intensive rules that require the traffic to be processed further by Intrusion and/or file policies.
+  source_file: sources/access-control-policy.txt
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F827
+  statement: Fastpath は Security Intelligence より先に評価され、Fastpath した通信は Block のリストで遮断できない
+  kind: fact
+  source: Security Intelligence(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: You cannot use a Block list to block fastpathed traffic. Prefilter evaluation occurs before Security Intelligence filtering. Fastpathed traffic bypasses all further evaluation, including Security Intelligence.
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1016
+  statement: Fastpath した通信は、Security Intelligence、復号、深い検査、検出、帯域制限などを通らない
+  kind: fact
+  source: Prefilter Policies(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Fastpathing traffic in the prefilter stage bypasses all further inspection and handling. This includes: Security Intelligence User identity discovery (identity policy) Decryption Access control rules Deep inspection of packet payloads Discovery Rate limiting'
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1034
+  statement: アクセス制御のルールで扱う接続は、ファイルの検査を侵入の検査より先に行う
+  kind: fact
+  source: Access Control Rules(Device Configuration Guide 7.7)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: File and intrusion inspection order defines the traffic processing sequence that performs file inspection before intrusion inspection for any single connection handled by an access control rule, preventing files blocked by a file policy from being inspected for intrusions
+  qualifiers: []
+  origin: Cisco
+  verified: true

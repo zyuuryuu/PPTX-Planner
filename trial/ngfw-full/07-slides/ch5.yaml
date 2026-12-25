@@ -1,0 +1,527 @@
+- id: ch5-s1
+  status: done
+  title: 付属の基本ポリシーの種類
+  point: 付属の基本ポリシーは、有効なルールの範囲と、通信や性能への影響の大きさが違う
+  qualifiers: []
+  not_copied:
+  - qualifier: 7.3版の解説では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 約 600
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Connectivity Over Security / 有効な侵入のルール
+      text: 約 600（遮断するルールの一部だけ）
+    - label: Connectivity Over Security / 影響と向き不向き
+      text: 一般には推奨されない
+    - label: Balanced Security and Connectivity / 有効な侵入のルール
+      text: 通常約 15,000
+    - label: Balanced Security and Connectivity / 影響と向き不向き
+      text: 保護の強さと接続のしやすさの釣り合いを取る
+    - label: Security Over Connectivity / 有効な侵入のルール
+      text: 約 19,000（異常検知のルールを多く含む）
+    - label: Security Over Connectivity / 影響と向き不向き
+      text: 正当な通信にアラートを出すか、落とすことがある。負荷が増え、スループットの下がる場合がある。
+    - label: Maximum Detection / 有効な侵入のルール
+      text: 37,000 超
+    - label: Maximum Detection / 影響と向き不向き
+      text: 検証用の環境向けで、本番への適用は推奨されない
+    - label: 表の見方
+      text: 基本ポリシーは、侵入ポリシーの土台にする付属の設定である。件数、負荷、検証用の記述は、7.3版の解説による。
+  sources:
+  - F072
+  - F501
+  - F502
+  - F503
+  - F504
+  - F505
+  - F506
+  - F1133
+- id: ch5-s2
+  status: done
+  title: 土台に選ぶ基本ポリシー
+  point: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+  qualifiers: []
+  not_copied:
+  - qualifier: 検知の範囲の試験と、パッシブの構成
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Balanced Security and Connectivity / 公式の文書の扱い
+      text: 推奨される基本ポリシー
+    - label: Balanced Security and Connectivity / 使う場面
+      text: 侵入ポリシー（侵入のルールと動作をまとめた設定）の土台
+    - label: Maximum Detection / 公式の文書の扱い
+      text: 限られた用途でだけ推奨
+    - label: Maximum Detection / 使う場面
+      text: 検知の範囲の試験と、passive の構成（通信を遮断できない構成）だけ。7.3 版の解説は、本番への適用を推奨していない。
+    - label: 土台を選んだ後の調整
+      text: Cisco は、付属のポリシーを基に、自社のネットワークに合わせた独自のポリシーの作成を強く勧める
+  sources:
+  - F002
+  - F003
+  - F1039
+  - F1045
+  - F504
+- id: ch5-s3
+  status: done
+  title: 侵入ポリシーを作る手順
+  point: Policies > Intrusion で作り、アクセス制御のルールの Intrusion Policy で選ぶ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 侵入ポリシーの画面 / 作成の開始
+      text: Policies > Intrusion で Create Policy を押す。設定ガイドでは、Policies > Access Control の Intrusion から開く。
+    - label: 侵入ポリシーの画面 / 土台の選択
+      text: 名前と Base Policy（土台にする基本ポリシー）を決める
+    - label: 侵入ポリシーの画面 / 保存
+      text: 侵入ポリシーを保存する
+    - label: アクセス制御ポリシーの画面 / 使う場所の指定
+      text: アクセス制御ポリシーの画面に移る。Allow のルールの Intrusion Policy で、作った侵入ポリシーを選び、保存する。
+    - label: 機器への適用
+      text: 設定を機器に適用（Deploy）して、初めて効く（第1章「{ch1-s9}」）
+  sources:
+  - F508
+  - F509
+  - F1214
+- id: ch5-s4
+  status: done
+  title: ネットワーク分析ポリシーの基本ポリシー
+  point: ネットワーク分析ポリシーには、侵入ポリシーと同じ基本ポリシーを選ぶ
+  qualifiers: []
+  not_copied:
+  - qualifier: 7.3版の解説では
+    reason: 本文は基本ポリシーの名前だけを挙げ、件数や負荷に触れない
+  - qualifier: 約 600
+    reason: 本文は基本ポリシーの名前だけを挙げ、件数に触れない
+  - qualifier: 場合がある
+    reason: 本文は基本ポリシーの名前だけを挙げ、負荷に触れない
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 侵入ポリシー
+      text: 侵入のルールで通信を検査する設定
+    - label: ネットワーク分析ポリシー
+      text: 通信を検査の前に整える設定
+    - label: 同じものを選ぶ理由
+      text: 4種の基本ポリシーは、同じ名前どうしが組で働くよう設計されている
+    - label: 両方のポリシーで選ぶ組
+      text: Connectivity Over Security どうし
+    - label: 両方のポリシーで選ぶ組
+      text: Balanced Security and Connectivity どうし
+    - label: 両方のポリシーで選ぶ組
+      text: Security Over Connectivity どうし
+    - label: 両方のポリシーで選ぶ組
+      text: Maximum Detection どうし
+    - label: ネットワーク分析ポリシーを割り当てる場所
+      text: アクセス制御ポリシーの Advanced 設定にある Default Network Analysis Policy
+  sources:
+  - F501
+  - F502
+  - F503
+  - F504
+  - F513
+  - F514
+  - F516
+- id: ch5-s5
+  status: done
+  title: 侵入ポリシーのルールの確認
+  point: Snort 3 の侵入ポリシーに含まれるルールは、View Effective Policy で確かめる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 侵入ポリシーの表示
+      text: 確かめたい侵入ポリシーの、Snort 3（検査エンジンの版）の画面を開く
+    - label: 手順 / ルールの一覧の表示
+      text: Summary タブの View Effective Policy を開き、含まれる侵入のルールを見る
+    - label: 手順 / 絞り込み
+      text: Filter 欄で GID（ルールの発生元を示す番号）を指定し、侵入のルールを絞り込む
+  sources:
+  - F510
+  - F732
+- id: ch5-s6
+  status: done
+  title: 変数の働き
+  point: 変数は、ルールが検査するアドレスやポートを、環境に合わせて指すために使う
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 侵入のルール
+      text: 変数を名前で参照する
+    - label: 侵入のルール
+      text: Talos（Cisco の脅威調査の組織）のルールの大半は、$HOME_NET と $EXTERNAL_NET を使う
+    - label: 変数
+      text: HOME_NET や EXTERNAL_NET という名前で、検査する対象の値を指す
+    - label: 検査する対象
+      text: IP アドレスやポートなどの、環境ごとの値
+    - label: 環境に合わせるところ
+      text: 侵入のルールではなく、変数の値を変える
+  sources:
+  - F073
+  - F520
+- id: ch5-s7
+  status: done
+  title: HOME_NET の設定値
+  point: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 公開アドレスをネットワークで使わない場合
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 既定 / HOME_NET の値
+      text: any（全てのアドレス）
+    - label: 既定 / 補足
+      text: 誤検知を増やす場合がある
+    - label: 設定後 / HOME_NET の値
+      text: ファイアウォールが守るネットワーク
+    - label: 設定後 / 補足
+      text: 多くの利用者は、プライベートアドレスをまとめた付属のオブジェクトを入れる。公開アドレスをネットワークで使わない場合に適する。
+    - label: 変え方
+      text: Default-Set は編集せず、独自の変数セットを作って HOME_NET だけを変える（第5章「{ch5-s9}」）
+    - label: 文書による案内の違い
+      text: 初心者には、変数セットを変更せずに使うことを勧める文書もある
+  sources:
+  - F004
+  - F005
+  - F521
+  - F523
+  - F519
+- id: ch5-s8
+  status: done
+  title: EXTERNAL_NET の扱い
+  point: EXTERNAL_NET は原則として変えず、内部の機器で誤検知が多すぎる場合だけ、変更を検討する
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 本文は、EXTERNAL_NET について誤検知が増える見込みと述べ、HOME_NET の any には触れない
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 変えない（原則） / EXTERNAL_NET の値
+      text: any（全てのアドレス）のまま
+    - label: 変えない（原則） / 選ぶ場合
+      text: 通常の場合。HOME_NET のほかの変数の値は、変えないことが推奨される。
+    - label: 変えない（原則） / 検知への影響
+      text: 検知漏れはもっとも起こりにくいが、誤検知の件数は増える見込みである
+    - label: 変更を検討する（例外） / EXTERNAL_NET の値
+      text: HOME_NET（ファイアウォールが守るネットワーク）を除いたもの
+    - label: 変更を検討する（例外） / 選ぶ場合
+      text: 内部の機器で誤検知が多すぎる場合。除いた後は、内部から内部への攻撃を見逃すおそれがある。
+  sources:
+  - F004
+  - F005
+  - F006
+  - F007
+  - F074
+- id: ch5-s9
+  status: done
+  title: 変数セットの作成と選択
+  point: 変数セットは Object Management で作り、侵入ポリシーを付けるルールで選び直す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 変数セットの意味
+      text: 変数の値をまとめた設定である
+    - label: 手順 / 変数セットの作成
+      text: Objects > Object Management > Variable Set を開く。Add Variable Set を押し、名前を入れる。
+    - label: 手順 / HOME_NET の変更
+      text: HOME_NET の Edit を押し、守るネットワークを Include（含める項目）に入れて Save を押す。変数セットも Save で保存する。
+    - label: 手順 / 侵入ポリシーの選択
+      text: アクセス制御のルールで侵入ポリシーを選ぶ。変数セットは、既定で Default-Set になる。
+    - label: 手順 / 変数セットの選び直し
+      text: 同じルールで独自の変数セットを選び、保存する。設定を機器に適用（Deploy）して、初めて効く。
+    - label: Default-Set の扱い
+      text: システム提供の Default-Set は、直接編集しないことが望ましいとする文書がある
+  sources:
+  - F518
+  - F519
+  - F522
+  - F523
+  - F1201
+  - F1202
+  - F1203
+  - F111
+- id: ch5-s10
+  status: done
+  title: ネットワーク検出の働き
+  point: ネットワーク検出は、機器を通る通信を監視して、ホストの情報を集める
+  qualifiers: []
+  not_copied:
+  - qualifier: 可能性のある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 監視する通信
+      text: 機器を通る通信
+    - label: 手順 / ネットワーク検出ポリシー
+      text: 検出データを作る対象を指定する設定。対象の通信を受動的に監視する。
+    - label: 手順 / 数日動かすと見られる情報
+      text: ホストの OS
+    - label: 手順 / 数日動かすと見られる情報
+      text: サーバ
+    - label: 手順 / 数日動かすと見られる情報
+      text: アプリケーション
+    - label: 手順 / 数日動かすと見られる情報
+      text: 存在する可能性のある脆弱性
+  sources:
+  - F524
+  - F529
+- id: ch5-s11
+  status: done
+  title: ホストを検出するルール
+  point: 既定のルールではホストを検出しないため、社内のアドレス範囲を対象にルールを足す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 既定のネットワーク検出のルール / アプリケーション
+      text: 検出する
+    - label: 既定のネットワーク検出のルール / ホストとユーザー
+      text: 検出しない
+    - label: 手順 / ルールの追加
+      text: Policies > Network Discovery で Add Rule を押し、ネットワーク検出のルールを足す
+    - label: 手順 / 対象の指定
+      text: 社内で実際に使うアドレス範囲だけを指定するのが理想である
+    - label: 手順 / 検出する種類の指定
+      text: ホストとともに、Applications（アプリケーション）の検出も指定する。ホストを検出するルールには、この指定が必要である。
+    - label: 手順 / 機器への適用
+      text: 設定を機器に適用（Deploy）して、初めて効く（第1章「{ch1-s9}」）
+  sources:
+  - F011
+  - F525
+  - F526
+  - F527
+  - F111
+- id: ch5-s12
+  status: done
+  title: 検出から外す機器
+  point: NAT の機器とロードバランサは、紛らわしいイベントを大量に生む場合があるため、検出から外すことを検討する
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: ネットワーク検出から外す候補
+      text: NAT の機器（アドレスを変換する機器）
+    - label: ネットワーク検出から外す候補
+      text: ロードバランサ（通信を複数のサーバに振り分ける機器）
+    - label: 二つに共通の理由
+      text: 紛らわしいイベントを大量に生む場合がある
+    - label: 除外の設定
+      text: Policies > Network Discovery で Add Rule を押す。Action を除外とし、対象の機器を指定する。
+    - label: 除外した後の記録
+      text: 接続は記録されるが、その機器の検出イベントは作られない
+    - label: ホストの数の上限
+      text: FMC（管理側の Management Center）は、上限を超えると、既定では新しいホストの登録を止める
+  sources:
+  - F528
+  - F530
+  - F1204
+  - F1205
+- id: ch5-s13
+  status: done
+  title: 推奨ルールの働き
+  point: 推奨ルールは、ホストの情報を使い、環境に当てはまるルールを決める
+  qualifiers: []
+  not_copied:
+  - qualifier: ネットワーク検出が代表的なホストの情報を集めた後
+    reason: 実行する時期は 第5章「{ch5-s14}」が述べ、このスライドは働きだけを述べる
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 基にするホストの情報
+      text: ネットワーク検出が集めた、ホストの OS や脆弱性などの情報
+    - label: 手順 / 推奨ルールの機能
+      text: どの侵入のルールが環境に当てはまるかを決める
+    - label: 結果 / ルールの追加
+      text: 環境に当てはまる侵入のルールを追加する
+    - label: 結果 / ルールの追加
+      text: Snort 3 では、追加されるルールの動作は、Talos のポリシーでの状態を引き継ぐ
+    - label: 結果 / ルールの無効化
+      text: 無効化を受け入れる設定を有効にした場合だけ、ネットワークにない脆弱性向けの侵入のルールを無効にする（第5章「{ch5-s15}」）
+  sources:
+  - F008
+  - F009
+  - F540
+  - F704
+  - F536
+- id: ch5-s14
+  status: done
+  title: 推奨ルールを使う時期
+  point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+  qualifiers: []
+  not_copied:
+  - qualifier: 境界の機器だけの構成
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: おそれがある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / ホストの情報の収集
+      text: 代表的なホストの情報が集まるまで待つ
+    - label: 手順 / ホストの情報の収集
+      text: 境界の機器だけの構成では、内部の通信が十分に見えず、正確なホストの情報を得られないおそれがある
+    - label: 手順 / 推奨ルールの実行
+      text: 7.3 版の解説では、侵入ポリシーの Snort 3 Version を開く。Recommendations の横の Not in use を押すと、推奨ルールの設定の画面が出る。
+    - label: 手順 / 推奨ルールの実行
+      text: 10.x 向けの手順では、View Effective Policy の Recommendations タブを開く。Start と Generate を押し、出たルールを見直してから Accept を押す。
+    - label: 手順 / 見直しと適用
+      text: 変更の案を見直してから適用する
+    - label: 手順 / 定期の更新
+      text: System > Tools > Scheduling のタスクで、1〜2週間ごとの更新を予定できる
+  sources:
+  - F008
+  - F009
+  - F010
+  - F541
+  - F534
+  - F535
+- id: ch5-s15
+  status: done
+  title: ルールの無効化を受け入れる設定
+  point: 推奨によるルールの無効化は、アラートが多すぎるか性能の改善が要る場合に限って、受け入れを検討する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 対象の設定
+      text: Accept Recommendations to Disable Rules（推奨による無効化を受け入れる設定）
+    - label: 判断の問い
+      text: アラートが多すぎるか、性能の改善が要るか
+    - label: 「いいえ」の場合
+      text: この設定を有効にしない
+    - label: 「はい」の場合
+      text: この設定を有効にすることを検討する
+    - label: 「はい」の場合の注意
+      text: Tenable 連携の文書は、基本の保護を外し得るため、無効化の受け入れを強く非推奨とする。検討は慎重に行う。
+    - label: 問いの根拠
+      text: 侵入ポリシーの文書（7.3 版）。Tenable 連携の文書とは案内が違う。
+  sources:
+  - F536
+  - F537
+- id: ch5-s16
+  status: done
+  title: モードの切り替え
+  point: 検査のモードは、侵入ポリシーの編集画面の Mode で切り替える
+  qualifiers: []
+  not_copied:
+  - qualifier: 検知モード
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: passive の構成
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Detection（検知モード） / Block の侵入のルールに一致したとき
+      text: アラートだけを出す
+    - label: Detection（検知モード） / 選ぶ場合
+      text: パッシブの構成や、遮断させない場合
+    - label: Prevention（防御モード） / Block の侵入のルールに一致したとき
+      text: アラートを出し、接続を落とす
+    - label: Prevention（防御モード） / 選ぶ場合
+      text: インライン（通信が機器を通る形）の構成
+    - label: passive の構成
+      text: Threat Defense は、通信の遮断ができない
+    - label: inline tap の構成
+      text: 機器はパケットの複製を分析し、通信の流れを変えない
+  sources:
+  - F012
+  - F075
+  - F076
+  - F543
+  - F1039
+  - F1040
+- id: ch5-s17
+  status: done
+  title: 誤検知の多いルールの洗い出し
+  point: 防御モードを選ぶ前に検知モードで動かすと、通信を止めずに、誤検知の多いルールを見つけられる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 通信を止めない期間 / 検知モードでの運用
+      text: 侵入ポリシーの編集画面の Mode で Detection を選び、機器に適用（Deploy）する。Block の侵入のルールに一致しても、アラートだけを出す。
+    - label: 通信を止めない期間 / 誤検知の洗い出し
+      text: 出たアラートから、誤検知の多い侵入のルールを見つける
+    - label: 接続を落とし始める時点 / 防御モードの選択
+      text: Mode で Prevention を選び、機器に適用（Deploy）する。Block の侵入のルールに一致すると、接続を落とす。
+    - label: 別の操作との違い / Mode の変更
+      text: 侵入ポリシーの検査のモードを切り替える
+    - label: 別の操作との違い / 個別のルールの変更
+      text: 侵入ポリシーの画面で、侵入のルールごとに Rule Action（ルールの動作）を選ぶ（第7章「{ch7-s14}」）
+  sources:
+  - F012
+  - F013
+  - F075
+  - F076
+  - F1114
+  - F1115
+- id: ch5-s18
+  status: done
+  title: 記録の送り先の準備
+  point: 7.0 以降では、侵入イベントなどを syslog で送る設定を、アクセス制御ポリシーの Logging タブで行う
+  qualifiers: []
+  not_copied:
+  - qualifier: 新規の導入には
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手順 / 送り方の選択
+      text: ログの外部保存に、syslog（記録を外部のサーバに送る標準の方式）を選ぶ。新規の導入には syslog が推奨される。
+    - label: 手順 / 送り先の登録
+      text: Policies > Actions > Alerts を開く。Create Alert から Create Syslog Alert を選び、送り先のホストを入れる。
+    - label: 手順 / 設定の場所
+      text: 7.0 以降では、アクセス制御ポリシーを開き、右端の More から Logging を選ぶ
+    - label: 手順 / 送信の設定
+      text: 既定の送り先に、登録した送り先を選ぶ。Send syslog messages for intrusion events（侵入イベントの送信）を有効にする。
+    - label: 手順 / 機器への適用
+      text: 保存した設定を機器に適用（Deploy）して、初めて効く（第1章「{ch1-s9}」）
+  sources:
+  - F545
+  - F546
+  - F1206
+  - F1207
+  - F1208
+  - F111

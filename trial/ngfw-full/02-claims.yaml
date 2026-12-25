@@ -1,0 +1,111 @@
+answer: 検査の仕組みと土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視か検出だけで始めて例外の登録で直す
+summary: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE（暗号化通信の分析）などの機能は、監視か検出だけで始める
+summary_not_copied:
+- qualifier: 大きな検査の変更
+  reason: 主張の細部の限定で、要約は手順の順だけを述べる。章のスライドが述べる
+hypothesis: H1
+axis: 読み手の作業の段階(仕組みの理解、準備、原因の確認、侵入防御の調整、ほかの機能の調整、調整の後)
+why: []
+claims:
+- id: C1
+  statement: 通信は決まった順に検査され、侵入のルールに一致した通信は、侵入イベントとして残る
+  not_copied:
+  - qualifier: Monitor のルールは例外
+    reason: 事実 F210 の限定で、この文はその細部を述べない。章のスライドが述べる
+  question: Q1
+  evidence:
+  - F210
+  - F203
+  - F401
+  - F608
+  assumes: []
+  objections: []
+- id: C2
+  statement: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+  not_copied:
+  - qualifier: ネットワーク検出が代表的なホストの情報を集めた後
+    reason: 事実 F009 の限定で、この文はその細部を述べない。章のスライドが述べる
+  - qualifier: 防御モードを選ぶ前
+    reason: 事実 F013 の限定で、この文はその細部を述べない。章のスライドが述べる
+  question: Q2
+  evidence:
+  - F002
+  - F005
+  - F009
+  - F013
+  assumes: []
+  objections: []
+- id: C3
+  statement: 誤検知かどうかは件数や影響レベルだけで決めず、一致した理由とパケットから原因を見分ける
+  not_copied:
+  - qualifier: 件数の多い侵入イベント
+    reason: 事実 F019 の限定で、この文はその細部を述べない。章のスライドが述べる
+  - qualifier: 件数が多いという理由だけ
+    reason: 事実 F020 の限定で、この文はその細部を述べない。章のスライドが述べる
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: 事実 F021 の限定で、この文はその細部を述べない。章のスライドが述べる
+  question: Q3
+  evidence:
+  - F078
+  - F017
+  - F019
+  - F020
+  - F021
+  assumes: []
+  objections: []
+- id: C4
+  statement: 方法ごとの影響を比べ、影響の範囲がいちばん狭いものを選ぶ
+  not_copied:
+  - qualifier: 2014年
+    reason: 事実 F035 の限定で、この文はその細部を述べない。章のスライドが述べる
+  - qualifier: 場合がある
+    reason: 事実 F035 の限定で、この文はその細部を述べない。章のスライドが述べる
+  question: Q4
+  evidence:
+  - F039
+  - F023
+  - F029
+  - F035
+  - F041
+  assumes: []
+  objections:
+  - objection: 信頼する通信なら、検査から外すほうが早いのではないか
+    response: Fastpath は、以後の全ての検査と処理を通さない。信頼でき、効果がない通信に限って使う
+    evidence:
+    - F023
+    - F026
+  - objection: しきい値や抑制は全てのポリシーに効くため、狭い変更のつもりでも、攻撃のイベントを見落とすのではないか
+    response: 抑制としきい値は、Snort 3 では全てのポリシーに効き、イベントが出ないまま通信が落ちる場合もある。使う前に、減らすものを確かめる
+    evidence:
+    - F035
+    - F036
+    - F037
+- id: C5
+  statement: EVE、ポートスキャン、独自のフィードは監視か検出だけで始め、誤った遮断と判定は例外の登録で直す
+  not_copied:
+  - qualifier: 新しいか信頼度の低い独自のフィード
+    reason: 事実 F061 の限定で、この文はその細部を述べない。章のスライドが述べる
+  - qualifier: 確認済みの例外
+    reason: 事実 F062 の限定で、この文はその細部を述べない。章のスライドが述べる
+  question: Q5
+  evidence:
+  - F050
+  - F055
+  - F061
+  - F062
+  assumes: []
+  objections: []
+- id: C6
+  statement: 大きな検査の変更の前後を比べ、戻す手順を備え、残した設定と例外の登録を定期的に見直す
+  not_copied:
+  - qualifier: 手動で有効にしたルール
+    reason: 事実 F048 の限定で、この文はその細部を述べない。章のスライドが述べる
+  question: Q6
+  evidence:
+  - F045
+  - F043
+  - F048
+  - F070
+  assumes: []
+  objections: []
+contradictions: []
