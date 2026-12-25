@@ -47,7 +47,7 @@
     - label: 例外の理由
       text: 書く
     - label: 誤って遮断した通信の加え方
-      text: Unified Events で Encrypted Visibility Block の欄を開く。Add EVE exception rule を選ぶ（10.1 版）。
+      text: Unified Events の Reason 列で Encrypted Visibility Block を開く。Add EVE exception rule を選ぶ（10.1 版）。
     - label: 例外リストを使える版
       text: Threat Defense 7.6.0 版以降
     - label: 例外リストが効く先
@@ -77,8 +77,8 @@
       text: 誤検知に対処したか
     - label: 両方が済んだ後
       text: 防御モードへ移す
-    - label: 防御モードの働き
-      text: 設定により、スキャンをした送信元を一定の期間遮断できる
+    - label: 防御モードの前に決めること
+      text: 遮断の期間（既定の3600秒を推奨）と、手動で遮断を解く手順
   sources:
   - F055
   - F060
@@ -152,8 +152,8 @@
   - F083
 - id: ch4-s7
   status: done
-  title: Do Not Block に加える宛先
-  point: Block のリストで誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて、その遮断から外す
+  title: Do Not Block に加える例外
+  point: Block のリストで誤って遮断した通信は、確認済みの例外だけを Do Not Block に加えて、その遮断から外す
   qualifiers:
   - 確認済みの例外
   not_copied:
@@ -164,7 +164,7 @@
     type: text
     data:
     - label: 最初
-      text: 誤って遮断した宛先が、確認済みの例外かを確かめる
+      text: 誤って遮断した通信が、確認済みの例外かを確かめる
     - label: 次
       text: 確認済みの例外だけを Do Not Block に加える
     - label: 加えた結果

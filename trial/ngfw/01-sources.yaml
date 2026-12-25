@@ -1380,7 +1380,7 @@
     H3: neutral
   verified: true
 - id: F077
-  statement: 影響レベルが Currently Not Vulnerable になるのは、ホストがネットワークマップにあり、対象のポートが開いていないか、ホストが対象のプロトコルを使っていないときである
+  statement: 影響レベルが Currently Not Vulnerable になるのは、送信元か宛先のホストがネットワークマップにあり、TCP や UDP ではポートが開いていないとき、ICMP などではホストがそのプロトコルを使っていないときである
   kind: fact
   source: Management Center Administration Guide 7.7, Intrusion Events
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
@@ -1450,7 +1450,7 @@
     H3: neutral
   verified: true
 - id: F081
-  statement: EVE が誤って遮断した通信は、Unified Events の Encrypted Visibility Block の欄から Add EVE exception rule を選び、例外リストに加えられる
+  statement: EVE が誤って遮断した通信は、Unified Events の Reason 列で Encrypted Visibility Block の選択肢を開いて Add EVE exception rule を選び、例外リストに加えられる
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -1468,13 +1468,13 @@
     H3: neutral
   verified: true
 - id: F082
-  statement: ポートスキャンの検出は、設定により、スキャンをした送信元を一定の期間遮断できる
+  statement: ポートスキャンの防御モードを有効にする前に、遮断の期間(既定の3600秒を推奨)と、手動で遮断を解く手順を決める
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
   as_of: 2026-09
   superseded_by: null
-  quote: Threat Detection can identify port scans and sweeps in permitted or denied traffic and can optionally block scanners for a configured period.
+  quote: Define the block duration and a manual unblock procedure before enabling prevention. When you select the Portscan Mode as Prevention, under Prevention tab, the duration is set at 3600 seconds by default which is recommended.
   source_file: sources/bp.txt
   qualifiers: []
   origin: Cisco
