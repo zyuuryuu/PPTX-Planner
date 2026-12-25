@@ -1469,6 +1469,20 @@ def test_direct_skill(t):
     code, out, err = tool("work_order.py", "write-storyline-chapter", "--chapter", "ch2", "--session")
     t.expect(code == 0 and out.startswith("/deck-design-4\n"), "--session では、子セッションへの作業票を出す", (out + err)[:300])
 
+    # 文の決まりは writing.md の1か所に置き、文を書く小さなスキルに、そのまま入る
+    skills = HERE.parent / ".claude" / "skills"
+    section = (HERE.parent / "docs" / "writing.md").read_text(encoding="utf-8").split("\n## 文の決まり\n", 1)[1].split("\n## ", 1)[0]
+    rules = [x for x in section.split("\n") if x.startswith("- ") or x.startswith("| ")]
+    for name in ("deck-storyline-chapter", "deck-slides-chapter", "deck-manuscript-chapter", "deck-ruling-chapter", "deck-rework"):
+        body = (skills / name / "SKILL.md").read_text(encoding="utf-8")
+        t.expect(len(rules) > 10 and all(x in body for x in rules) and "を写す。\n" not in body, f"{name} に、文の決まりが入っている")
+        # 書く AI は指示の言い回しをまねるため、指示の文も直訳調の辞書に掛ける。「」と `` の中と、例の表は除く
+        plain = "\n".join(x for x in body.split("```")[0].split("\n") if not x.startswith("|"))
+        plain = re.sub(r"「[^「」]*」|`[^`]*`", "", plain)
+        found, error = C.textlint_messages([C.Text("SKILL.md", name, "body", "text", x) for x in plain.split("\n") if x.strip()])
+        hits = [m for rows in (found or {}).values() for cid, m in rows if cid == "KX-08"]
+        t.expect(not error and not hits, f"{name} の指示が、直訳調の辞書に当たらない", str(error or hits)[:300])
+
     sys.path.insert(0, str(HERE))
     import chapter_brief
     text = "".join(f"- id: F{n}\n  statement: {'あ' * 90}\n" for n in range(400))
