@@ -59,9 +59,7 @@ slides:
   question: 感度を下げれば、誤検知は減るか
   title: 感度 Low の効果と見逃し
   point: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
-  qualifiers:
-  - 感度 Medium
-  - 場合がある
+  qualifiers: []
   not_copied: []
   provenance: cited
   from:
@@ -75,9 +73,10 @@ slides:
   question: ポートスキャンの検出から、何を外してよいか
   title: 検出から外すホスト
   point: Ignore Scanner に加えるのは、スキャンに似た通信が想定される、確認済みの信頼できる送信元だけにする
-  qualifiers:
-  - スキャンに似た通信が想定される場合
-  not_copied: []
+  qualifiers: []
+  not_copied:
+  - qualifier: スキャンに似た通信が想定される場合
+    reason: 要点が、同じ条件を別の言い方で述べている
   provenance: cited
   from:
   - Q4.2
@@ -90,8 +89,7 @@ slides:
   question: 独自のフィードは、すぐに遮断してよいか
   title: 独自のフィードの始め方
   point: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
-  qualifiers:
-  - 新しいか信頼度の低い独自のフィード
+  qualifiers: []
   not_copied: []
   provenance: cited
   from:
@@ -105,8 +103,7 @@ slides:
   question: 誤って遮断した宛先を、どう外すか
   title: Do Not Block に加える例外
   point: Block のリストで誤って遮断した通信は、確認済みの例外だけを Do Not Block に加えて、その遮断から外す
-  qualifiers:
-  - 確認済みの例外
+  qualifiers: []
   not_copied:
   - qualifier: 場合がある
     reason: 要点が「その遮断から外す」と、外れる遮断を Block のリストによるものに限っている
@@ -123,9 +120,10 @@ slides:
   question: URL の評価は、どこまで遮断するか
   title: URL の評価と遮断の範囲
   point: 評価が Untrusted の URL は遮断し、Questionable の遮断は厳しい方針の組織に限る
-  qualifiers:
-  - 場合がある
-  not_copied: []
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q4.4
@@ -139,8 +137,7 @@ slides:
   question: URL の例外を、どう作るか
   title: URL の例外と、分類や評価への異議
   point: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てられる
-  qualifiers:
-  - 分類や評価に同意できないとき
+  qualifiers: []
   not_copied: []
   provenance: cited
   from:
@@ -154,9 +151,10 @@ slides:
   question: ファイルの誤った判定を、どう直すか
   title: ファイルの判定の上書き
   point: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
-  qualifiers:
-  - 判定が誤りだと分かっているファイル
-  not_copied: []
+  qualifiers: []
+  not_copied:
+  - qualifier: 判定が誤りだと分かっているファイル
+    reason: 要点が、同じ条件を別の言い方で述べている
   provenance: cited
   from:
   - Q4.5

@@ -42,11 +42,12 @@
   question: EXTERNAL_NET も変えてよいか
   title: EXTERNAL_NET の扱い
   point: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
-  qualifiers:
-  - 内部の機器で誤検知が多すぎる場合
+  qualifiers: []
   not_copied:
   - qualifier: 見込み
     reason: 要点の範囲に関わらない。any のままにしたときの誤検知の増え方の限定で、要点は案内が分かれることだけを述べる
+  - qualifier: 内部の機器で誤検知が多すぎる場合
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q1.2
@@ -60,8 +61,7 @@
   question: 推奨ルールは、いつ使えばよいか
   title: 推奨ルールを使う時期
   point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
-  qualifiers:
-  - ネットワーク検出が代表的なホストの情報を集めた後
+  qualifiers: []
   not_copied:
   - qualifier: 境界の機器だけの構成
     reason: 要点の範囲に関わらない。情報を得にくい構成の限定で、要点は実行の時期だけを述べる
@@ -83,9 +83,7 @@
   question: 通信を止めずに、誤検知を見つけられるか
   title: 誤検知の多いルールの洗い出し
   point: 防御モードを選ぶ前に、検知モードで Block のルールをアラートだけにすると、誤検知の多いルールを見つけられる
-  qualifiers:
-  - 検知モード
-  - 防御モードを選ぶ前
+  qualifiers: []
   not_copied: []
   provenance: cited
   from:
@@ -118,12 +116,14 @@
   question: 影響レベルは、いつ信じられないのか
   title: ホストの情報の不備による影響
   point: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
-  qualifiers:
-  - 影響レベルが Unknown Target のとき
-  - NetFlow のデータから加えたホスト
+  qualifiers: []
   not_copied:
   - qualifier: 受動的な検出でホストの情報が不正確なとき
     reason: 要点の範囲に関わらない。機器の置き場所を見直す場合の限定で、要点は置き場所に触れない
+  - qualifier: 影響レベルが Unknown Target のとき
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q2.3
@@ -227,14 +227,16 @@
   question: 抑制としきい値は、何を減らすのか
   title: しきい値と抑制の働き
   point: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける（2014年の文書）
-  qualifiers:
-  - Snort 3
-  - 7.2 版の時点
+  qualifiers: []
   not_copied:
   - qualifier: 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
     reason: 要点の範囲に関わらない。しきい値に向くルールの限定で、要点は向くルールに触れない
   - qualifier: 場合がある
     reason: 要点の範囲に関わらない。性能の問題と、イベントが出ないまま落ちることの限定で、要点はどちらにも触れない
+  - qualifier: Snort 3
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 7.2 版の時点
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q3.3
@@ -338,9 +340,7 @@
   question: 感度を下げれば、誤検知は減るか
   title: 感度 Low の効果と見逃し
   point: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
-  qualifiers:
-  - 感度 Medium
-  - 場合がある
+  qualifiers: []
   not_copied: []
   provenance: cited
   from:
@@ -354,9 +354,10 @@
   question: ポートスキャンの検出から、何を外してよいか
   title: 検出から外すホスト
   point: Ignore Scanner に加えるのは、スキャンに似た通信が想定される、確認済みの信頼できる送信元だけにする
-  qualifiers:
-  - スキャンに似た通信が想定される場合
-  not_copied: []
+  qualifiers: []
+  not_copied:
+  - qualifier: スキャンに似た通信が想定される場合
+    reason: 要点が、同じ条件を別の言い方で述べている
   provenance: cited
   from:
   - Q4.2
@@ -369,8 +370,7 @@
   question: 独自のフィードは、すぐに遮断してよいか
   title: 独自のフィードの始め方
   point: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
-  qualifiers:
-  - 新しいか信頼度の低い独自のフィード
+  qualifiers: []
   not_copied: []
   provenance: cited
   from:
@@ -384,8 +384,7 @@
   question: 誤って遮断した宛先を、どう外すか
   title: Do Not Block に加える例外
   point: Block のリストで誤って遮断した通信は、確認済みの例外だけを Do Not Block に加えて、その遮断から外す
-  qualifiers:
-  - 確認済みの例外
+  qualifiers: []
   not_copied:
   - qualifier: 場合がある
     reason: 要点が「その遮断から外す」と、外れる遮断を Block のリストによるものに限っている
@@ -402,9 +401,10 @@
   question: URL の評価は、どこまで遮断するか
   title: URL の評価と遮断の範囲
   point: 評価が Untrusted の URL は遮断し、Questionable の遮断は厳しい方針の組織に限る
-  qualifiers:
-  - 場合がある
-  not_copied: []
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q4.4
@@ -418,8 +418,7 @@
   question: URL の例外を、どう作るか
   title: URL の例外と、分類や評価への異議
   point: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てられる
-  qualifiers:
-  - 分類や評価に同意できないとき
+  qualifiers: []
   not_copied: []
   provenance: cited
   from:
@@ -433,9 +432,10 @@
   question: ファイルの誤った判定を、どう直すか
   title: ファイルの判定の上書き
   point: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
-  qualifiers:
-  - 判定が誤りだと分かっているファイル
-  not_copied: []
+  qualifiers: []
+  not_copied:
+  - qualifier: 判定が誤りだと分かっているファイル
+    reason: 要点が、同じ条件を別の言い方で述べている
   provenance: cited
   from:
   - Q4.5
@@ -448,8 +448,7 @@
   question: 変更の前後で、何を比べるか
   title: 変更の前後で比べる項目
   point: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
-  qualifiers:
-  - 大きな検査の変更
+  qualifiers: []
   not_copied: []
   provenance: cited
   from:
@@ -480,8 +479,7 @@
   question: 独自に変えた設定は、そのまま残してよいか
   title: 残った設定と登録
   point: 手動で有効にしたルール、例外の登録、復号の除外は、今も要るかを定期的に見直す
-  qualifiers:
-  - 手動で有効にしたルール
+  qualifiers: []
   not_copied: []
   provenance: cited
   from:

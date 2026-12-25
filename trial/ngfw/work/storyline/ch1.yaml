@@ -42,11 +42,12 @@ slides:
   question: EXTERNAL_NET も変えてよいか
   title: EXTERNAL_NET の扱い
   point: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
-  qualifiers:
-  - 内部の機器で誤検知が多すぎる場合
+  qualifiers: []
   not_copied:
   - qualifier: 見込み
     reason: 要点の範囲に関わらない。any のままにしたときの誤検知の増え方の限定で、要点は案内が分かれることだけを述べる
+  - qualifier: 内部の機器で誤検知が多すぎる場合
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q1.2
@@ -60,8 +61,7 @@ slides:
   question: 推奨ルールは、いつ使えばよいか
   title: 推奨ルールを使う時期
   point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
-  qualifiers:
-  - ネットワーク検出が代表的なホストの情報を集めた後
+  qualifiers: []
   not_copied:
   - qualifier: 境界の機器だけの構成
     reason: 要点の範囲に関わらない。情報を得にくい構成の限定で、要点は実行の時期だけを述べる
@@ -83,9 +83,7 @@ slides:
   question: 通信を止めずに、誤検知を見つけられるか
   title: 誤検知の多いルールの洗い出し
   point: 防御モードを選ぶ前に、検知モードで Block のルールをアラートだけにすると、誤検知の多いルールを見つけられる
-  qualifiers:
-  - 検知モード
-  - 防御モードを選ぶ前
+  qualifiers: []
   not_copied: []
   provenance: cited
   from:

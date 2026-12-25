@@ -28,12 +28,14 @@
   status: done
   title: ホストの情報の不備による影響
   point: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
-  qualifiers:
-  - 影響レベルが Unknown Target のとき
-  - NetFlow のデータから加えたホスト
+  qualifiers: []
   not_copied:
   - qualifier: 受動的な検出でホストの情報が不正確なとき
     reason: 要点の範囲に関わらない。機器の置き場所を見直す場合の限定で、要点は置き場所に触れない
+  - qualifier: 影響レベルが Unknown Target のとき
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   body:
     type: text

@@ -54,7 +54,7 @@
 
 ## ch1-s3(本編)
 
-- 版: aac2e113
+- 版: 764f66fe
 - 題: EXTERNAL_NET の扱い
 - 要点: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
 - 関係: 2つの案の対比
@@ -64,11 +64,11 @@
   - 内部の機器で誤検知が多すぎる場合は、EXTERNAL_NET から HOME_NET を除くことを検討
 - 中身の見出し: any のままにしたとき（7.3 版の文書）
   - 検知漏れはもっとも起こりにくい。誤検知は増える見込み。
-- 脚注: 限定: 内部の機器で誤検知が多すぎる場合 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、Intrusion Policy(secure.cisco.com、7.3 版)
+- 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、Intrusion Policy(secure.cisco.com、7.3 版)
 
 ## ch1-s4(本編)
 
-- 版: b44a015c
+- 版: 61039f07
 - 題: 推奨ルールを使う時期
 - 要点: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
 - 中身の見出し: 最初に行うこと
@@ -84,11 +84,11 @@
   - 推奨ルールが示す変更の案（10.1 版）
 - 中身の見出し: 最後に行うこと
   - 変更を適用する
-- 脚注: 限定: ネットワーク検出が代表的なホストの情報を集めた後 出典: Intrusion Policy(secure.cisco.com、7.3 版)、Threat Protection Best Practices(secure.cisco.com、10.1 版)、Network Discovery Policy
+- 脚注: 出典: Intrusion Policy(secure.cisco.com、7.3 版)、Threat Protection Best Practices(secure.cisco.com、10.1 版)、Network Discovery Policy
 
 ## ch1-s5(本編)
 
-- 版: 931325b2
+- 版: 4d05584c
 - 題: 誤検知の多いルールの洗い出し
 - 要点: 防御モードを選ぶ前に、検知モードで Block のルールをアラートだけにすると、誤検知の多いルールを見つけられる
 - 中身の見出し: 最初に行うこと
@@ -101,7 +101,7 @@
   - 防御モードを選ぶ
 - 中身の見出し: 防御モードの働き
   - Block のルールに一致すると、アラートを出し、接続を落とす
-- 脚注: 限定: 検知モード、防御モードを選ぶ前 出典: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies、Custom Snort 3 Intrusion Policies for Access Control, Create a custom snort 3 intrusion policy
+- 脚注: 出典: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies、Custom Snort 3 Intrusion Policies for Access Control, Create a custom snort 3 intrusion policy
 
 ## ch1-summary(章のまとめ)
 
