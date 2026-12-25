@@ -1,0 +1,835 @@
+# checks/check-sources-machine--all--1.yaml
+task: check-sources-machine
+target:
+- 01-plan.yaml
+- 01-sources.yaml
+commit: 9ef5d75
+round: 1
+results:
+- check: K01-06
+  item: F001
+  verdict: pass
+  quote: policies with more enabled rules will likely require more tuning after deployment to reduce False Positive alerts
+- check: K01-06
+  item: F002
+  verdict: pass
+  quote: The system uses the Balanced Security and Connectivity policies and settings as defaults in most cases and is the recom…
+- check: K01-06
+  item: F003
+  verdict: pass
+  quote: It is recommended only for coverage testing and in passive deployment scenarios.
+- check: K01-06
+  item: F004
+  verdict: pass
+  quote: The default value for both variables is “any” which means any IPv4 or IPv6 address. While this ensures complete traffic…
+- check: K01-06
+  item: F005
+  verdict: pass
+  quote: Set $HOME_NET to the networks protected by the firewall.
+- check: K01-06
+  item: F006
+  verdict: pass
+  quote: It is recommended to not change any variable values other than $HOME_NET.
+- check: K01-06
+  item: F007
+  verdict: pass
+  quote: If you are getting too many false positives on your internal devices, consider modifying the $EXTERNAL_NET variable to …
+- check: K01-06
+  item: F008
+  verdict: pass
+  quote: The Recommendations feature uses this host database to determine which Snort rules apply to your environment.
+- check: K01-06
+  item: F009
+  verdict: pass
+  quote: Run Cisco Recommendations after Network Discovery has collected representative host data. Review the proposed rule chan…
+- check: K01-06
+  item: F010
+  verdict: pass
+  quote: If your firewall deployment consists only of edge devices, they probably do not have exposure to enough internal host t…
+- check: K01-06
+  item: F011
+  verdict: pass
+  quote: The system ships with a discovery rule that enables application discovery for all traffic. However, by default, host an…
+- check: K01-06
+  item: F012
+  verdict: pass
+  quote: Detection —Triggered Block rules create an alert.
+- check: K01-06
+  item: F013
+  verdict: pass
+  quote: Before selecting the prevention mode, you might want block rules to alert only so you can identify rules that cause man…
+- check: K01-06
+  item: F014
+  verdict: pass
+  quote: color indicates the correlation between intrusion data, network discovery data, and vulnerability information.
+- check: K01-06
+  item: F015
+  verdict: pass
+  quote: the source or the destination host is in the network map, and a vulnerability is mapped to the host
+- check: K01-06
+  item: F016
+  verdict: pass
+  quote: Either the source or destination host is on a monitored network, but there is no entry for the host in the network map.
+- check: K01-06
+  item: F017
+  verdict: pass
+  quote: A packet view provides information about the packet data associated with the rule that generated an intrusion event.
+- check: K01-06
+  item: F018
+  verdict: pass
+  quote: The packet view on a Secure Firewall Management Center does not contain packet information when the Transfer Packets op…
+- check: K01-06
+  item: F019
+  verdict: pass
+  quote: For high-volume intrusion events, determine whether the cause is an attack, a vulnerable service, expected application …
+- check: K01-06
+  item: F020
+  verdict: pass
+  quote: Do not disable a signature only because it is noisy. First determine why it is firing and whether the policy scope, var…
+- check: K01-06
+  item: F021
+  verdict: pass
+  quote: Because no operating system information is available for hosts added to the network map from NetFlow data, the system c…
+- check: K01-06
+  item: F022
+  verdict: pass
+  quote: If passive detection inaccurately identifies your network assets, consider the placement of your managed devices.
+- check: K01-06
+  item: F023
+  verdict: pass
+  quote: Fastpathing traffic in the prefilter stage bypasses all further inspection and handling.
+- check: K01-06
+  item: F024
+  verdict: pass
+  quote: Traffic trusted by access control rules is only exempt from intrusion inspection and discovery.
+- check: K01-06
+  item: F025
+  verdict: pass
+  quote: Some examples of traffic that you can set fastpath prefiltering for are given below. VPN traffic that is going through …
+- check: K01-06
+  item: F026
+  verdict: pass
+  quote: Use this action for traffic that you can trust and that would not benefit from any of the security features available.
+- check: K01-06
+  item: F027
+  verdict: pass
+  quote: In an access control policy, you can associate one intrusion policy with each Allow and Interactive Block rule
+- check: K01-06
+  item: F028
+  verdict: pass
+  quote: Alert — Generates only events for matching packet and does not drop packet or connection.
+- check: K01-06
+  item: F029
+  verdict: pass
+  quote: Disable —Does not match traffic against this rule. No events are generated.
+- check: K01-06
+  item: F030
+  verdict: pass
+  quote: The Pass action is available only for custom rules and not for system-provided rules.
+- check: K01-06
+  item: F031
+  verdict: pass
+  quote: Pass — No events are generated, allows packet to pass without further evaluation by any subsequent Snort rules.
+- check: K01-06
+  item: F032
+  verdict: pass
+  quote: Modifying the Security Level for a group allows you to customize your protection but still take advantage of regular Ta…
+- check: K01-06
+  item: F033
+  verdict: pass
+  quote: Keep in mind that this overridden rule state is permanent in your policy.
+- check: K01-06
+  item: F034
+  verdict: pass
+  quote: Suppression can lead performance issues, because while no events are generated, Snort still has to process the traffic.
+- check: K01-06
+  item: F035
+  verdict: pass
+  quote: Suppression does not prevent drop rules from dropping traffic, so traffic may be silently dropped when it matches with …
+- check: K01-06
+  item: F036
+  verdict: pass
+  quote: Rule suppressions are per rule (apply to all policies).
+- check: K01-06
+  item: F037
+  verdict: pass
+  quote: Rule thresholds are per rule (apply to all policies).
+- check: K01-06
+  item: F038
+  verdict: pass
+  quote: This is a good option to configure when a rule is expected to regularly trigger a limited number of events on normal tr…
+- check: K01-06
+  item: F039
+  verdict: pass
+  quote: Prefer the narrowest change, for example, limit the rule to the correct application or network.
+- check: K01-06
+  item: F040
+  verdict: pass
+  quote: The best option for permitting trusted traffic to pass through a Sourcefire appliance without inspection is enabling Tr…
+- check: K01-06
+  item: F041
+  verdict: pass
+  quote: Tuning should reduce false positives without weakening coverage.
+- check: K01-06
+  item: F042
+  verdict: pass
+  quote: While editing a Snort 3 policy, all the changes are saved immediately.
+- check: K01-06
+  item: F043
+  verdict: pass
+  quote: Rollback is a disruptive operation. Executing a rollback terminates all existing connections and resets routing tables
+- check: K01-06
+  item: F044
+  verdict: pass
+  quote: You can roll back to any one of the last 10 versions before the currently deployed version.
+- check: K01-06
+  item: F045
+  verdict: pass
+  quote: Compare event volume, application health, throughput, and Snort resource utilization before and after major inspection …
+- check: K01-06
+  item: F046
+  verdict: pass
+  quote: leave the import frequency as per the LSP update frequency which is every Tuesday and Thursday
+- check: K01-06
+  item: F047
+  verdict: pass
+  quote: Updates do not override customized settings.
+- check: K01-06
+  item: F048
+  verdict: pass
+  quote: If you manually enable rules, you should revisit them regularly to ensure they are still needed based on the current th…
+- check: K01-06
+  item: F049
+  verdict: pass
+  quote: If you find a Snort rule that triggers alerts on benign traffic, please report it to Cisco Technical Support.
+- check: K01-06
+  item: F050
+  verdict: pass
+  quote: Start in Monitor mode and review process names, threat confidence and false positives before moving to Protect mode.
+- check: K01-06
+  item: F051
+  verdict: pass
+  quote: The block threshold configured in the below example is Very High, which means that traffic detected as malicious with E…
+- check: K01-06
+  item: F052
+  verdict: pass
+  quote: keep EVE exceptions narrow and include a reason
+- check: K01-06
+  item: F053
+  verdict: pass
+  quote: Exception list is supported only from threat defense version 7.6.0 or later.
+- check: K01-06
+  item: F054
+  verdict: pass
+  quote: In Management Center 10.x, the exception list is global and applies to all the access control policies that use EVE.
+- check: K01-06
+  item: F055
+  verdict: pass
+  quote: Begin in Detection mode. Medium is the default sensitivity and is a practical starting point.
+- check: K01-06
+  item: F056
+  verdict: pass
+  quote: Medium—This level uses moderate values for both the interval and port/protocol/host counts. However, very active hosts …
+- check: K01-06
+  item: F057
+  verdict: pass
+  quote: Low—This level uses the shortest time window for portscan detection, coupled with high counts for ports, protocols, and…
+- check: K01-06
+  item: F058
+  verdict: pass
+  quote: Add only verified, trusted sources—such as authorized scanners, DNS servers, or web proxies—to Ignore Scanner when thei…
+- check: K01-06
+  item: F059
+  verdict: pass
+  quote: Use Ignore Target sparingly, because it suppresses port-scan detection for the selected hosts or networks.
+- check: K01-06
+  item: F060
+  verdict: pass
+  quote: Move to Prevention mode only after the event rate is accurate and false positives have been addressed.
+- check: K01-06
+  item: F061
+  verdict: pass
+  quote: Place new or lower-confidence custom feeds in monitor-only mode first, review the matches, and then enable blocking.
+- check: K01-06
+  item: F062
+  verdict: pass
+  quote: Use Do Not Block entries only for verified exceptions
+- check: K01-06
+  item: F063
+  verdict: pass
+  quote: You can refine Security Intelligence Block listing with Do Not Block lists and monitor-only Block lists. These mechanis…
+- check: K01-06
+  item: F064
+  verdict: pass
+  quote: Block Questionable reputation only if you have an aggressive security posture as it can increase false positives.
+- check: K01-06
+  item: F065
+  verdict: pass
+  quote: It is recommended to block URLs having Untrusted reputation.
+- check: K01-06
+  item: F066
+  verdict: pass
+  quote: If you use manual URL filtering to create exceptions to other rules, position the specific rule with the exceptions abo…
+- check: K01-06
+  item: F067
+  verdict: pass
+  quote: This task allows you to challenge URL categorizations or reputation scores when you disagree with the assignments made …
+- check: K01-06
+  item: F068
+  verdict: pass
+  quote: If a file has a disposition in the AMP cloud that you know to be incorrect, you can add the file's SHA-256 value to a f…
+- check: K01-06
+  item: F069
+  verdict: pass
+  quote: To treat a file as if the AMP cloud assigned a clean disposition, add the file to the clean list.
+- check: K01-06
+  item: F070
+  verdict: pass
+  quote: Review Do Not Block entries, EVE exceptions, URL exceptions and decryption bypasses periodically. Remove entries that a…
+- check: K01-08
+  item: F001
+  verdict: pass
+  quote: policies with more enabled rules will likely requ…
+- check: K01-08
+  item: F002
+  verdict: pass
+  quote: The system uses the Balanced Security and Connect…
+- check: K01-08
+  item: F003
+  verdict: pass
+  quote: It is recommended only for coverage testing and i…
+- check: K01-08
+  item: F004
+  verdict: pass
+  quote: The default value for both variables is “any” whi…
+- check: K01-08
+  item: F005
+  verdict: pass
+  quote: Set $HOME_NET to the networks protected by the fi…
+- check: K01-08
+  item: F006
+  verdict: pass
+  quote: It is recommended to not change any variable valu…
+- check: K01-08
+  item: F007
+  verdict: pass
+  quote: If you are getting too many false positives on yo…
+- check: K01-08
+  item: F008
+  verdict: pass
+  quote: The Recommendations feature uses this host databa…
+- check: K01-08
+  item: F009
+  verdict: pass
+  quote: Run Cisco Recommendations after Network Discovery…
+- check: K01-08
+  item: F010
+  verdict: pass
+  quote: If your firewall deployment consists only of edge…
+- check: K01-08
+  item: F011
+  verdict: pass
+  quote: The system ships with a discovery rule that enabl…
+- check: K01-08
+  item: F019
+  verdict: pass
+  quote: For high-volume intrusion events, determine wheth…
+- check: K01-08
+  item: F020
+  verdict: pass
+  quote: Do not disable a signature only because it is noi…
+- check: K01-08
+  item: F032
+  verdict: pass
+  quote: Modifying the Security Level for a group allows y…
+- check: K01-08
+  item: F033
+  verdict: pass
+  quote: Keep in mind that this overridden rule state is p…
+- check: K01-08
+  item: F036
+  verdict: pass
+  quote: Rule suppressions are per rule (apply to all poli…
+- check: K01-08
+  item: F037
+  verdict: pass
+  quote: Rule thresholds are per rule (apply to all polici…
+- check: K01-08
+  item: F039
+  verdict: pass
+  quote: Prefer the narrowest change, for example, limit t…
+- check: K01-08
+  item: F041
+  verdict: pass
+  quote: Tuning should reduce false positives without weak…
+- check: K01-08
+  item: F045
+  verdict: pass
+  quote: Compare event volume, application health, through…
+- check: K01-08
+  item: F046
+  verdict: pass
+  quote: leave the import frequency as per the LSP update …
+- check: K01-08
+  item: F048
+  verdict: pass
+  quote: If you manually enable rules, you should revisit …
+- check: K01-08
+  item: F050
+  verdict: pass
+  quote: Start in Monitor mode and review process names, t…
+- check: K01-08
+  item: F051
+  verdict: pass
+  quote: The block threshold configured in the below examp…
+- check: K01-08
+  item: F052
+  verdict: pass
+  quote: keep EVE exceptions narrow and include a reason
+- check: K01-08
+  item: F054
+  verdict: pass
+  quote: In Management Center 10.x, the exception list is …
+- check: K01-08
+  item: F055
+  verdict: pass
+  quote: Begin in Detection mode. Medium is the default se…
+- check: K01-08
+  item: F058
+  verdict: pass
+  quote: Add only verified, trusted sources—such as author…
+- check: K01-08
+  item: F059
+  verdict: pass
+  quote: Use Ignore Target sparingly, because it suppresse…
+- check: K01-08
+  item: F060
+  verdict: pass
+  quote: Move to Prevention mode only after the event rate…
+- check: K01-08
+  item: F061
+  verdict: pass
+  quote: Place new or lower-confidence custom feeds in mon…
+- check: K01-08
+  item: F062
+  verdict: pass
+  quote: Use Do Not Block entries only for verified except…
+- check: K01-08
+  item: F064
+  verdict: pass
+  quote: Block Questionable reputation only if you have an…
+- check: K01-08
+  item: F065
+  verdict: pass
+  quote: It is recommended to block URLs having Untrusted …
+- check: K01-08
+  item: F070
+  verdict: pass
+  quote: Review Do Not Block entries, EVE exceptions, URL …
+- check: K01-09
+  verdict: pass
+  quote: 対象がない
+- check: K01-11
+  verdict: pass
+  quote: 対象がない
+- check: K01-12
+  verdict: pass
+  quote: 対象がない
+- check: K01-13
+  verdict: pass
+  quote: 対象がない
+- check: K01-31
+  verdict: pass
+  quote: 対象がない
+- check: K01-14
+  item: Q1.1
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q1.2
+  verdict: pass
+  quote: 'result: disputed'
+- check: K01-14
+  item: Q1.3
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q1.4
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q2.1
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q2.2
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q2.3
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q3.1
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q3.2
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q3.3
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q3.4
+  verdict: pass
+  quote: 'result: disputed'
+- check: K01-14
+  item: Q4.1
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q4.2
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q4.3
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q4.4
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q4.5
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q5.1
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q5.2
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-14
+  item: Q5.3
+  verdict: pass
+  quote: 'result: answered'
+- check: K01-16
+  item: F001
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F002
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F003
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F004
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F005
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F006
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F007
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F008
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''supports''}'
+- check: K01-16
+  item: F009
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F010
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''contradicts''}'
+- check: K01-16
+  item: F011
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F012
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F013
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F014
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F015
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F016
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F017
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F018
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F019
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''contradicts'', ''H3'': ''contradicts''}'
+- check: K01-16
+  item: F020
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''contradicts'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F021
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F022
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F023
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F024
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F025
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F026
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F027
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F028
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F029
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F030
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F031
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F032
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F033
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''contradicts'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F034
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F035
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F036
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F037
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F038
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F039
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''contradicts'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F040
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F041
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''contradicts'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F042
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F043
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F044
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F045
+  verdict: pass
+  quote: 'stance: {''H1'': ''supports'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F046
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F047
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F048
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F049
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F050
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F051
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F052
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F053
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F054
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F055
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F056
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F057
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F058
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F059
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F060
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F061
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F062
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F063
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F064
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F065
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F066
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F067
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F068
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F069
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-16
+  item: F070
+  verdict: pass
+  quote: 'stance: {''H1'': ''neutral'', ''H2'': ''neutral'', ''H3'': ''neutral''}'
+- check: K01-18
+  verdict: pass
+  quote: 重要度が high の問い 17件
+- check: K01-19
+  verdict: pass
+  quote: 対象がない
+- check: K01-24
+  verdict: pass
+  quote: 仕組みの定義がない
+- check: K01-28
+  verdict: pass
+  quote: 仕組みの定義がない
+- check: KX-24
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-25
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-26
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-29
+  verdict: pass
+  quote: 載せない約束がない
+- check: KX-33
+  verdict: pass
+  quote: 言い方の求めがない
+- check: KX-31
+  verdict: pass
+  quote: 依頼者の答えの記録(requests/A*.md)がない
+- check: KX-30
+  verdict: pass
+  quote: 約束の一覧をまだコミットしていない
+- check: KX-27
+  verdict: pass
+  quote: 位置を約束したものがない

@@ -1,0 +1,6834 @@
+# checks/check-storyline-machine--all--1.yaml
+task: check-storyline-machine
+target:
+- 03-chapters.yaml
+- 04-chapter-states.yaml
+- 04-scenarios.yaml
+- 04-storyline.yaml
+commit: 9ef5d75
+round: 1
+results:
+- check: K04-01
+  item: ch1-s1
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: K04-03
+  item: ch1-s1
+  verdict: pass
+  quote: 'point: 基本ポリシーには、公式の文書が推奨する Balanced …、point_from: None、role: None'
+- check: K04-13
+  item: ch1-s1
+  verdict: pass
+  quote: どの基本ポリシーを選べばよいか
+- check: K04-01
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: K04-03
+  item: ch1-s2
+  verdict: pass
+  quote: 'point: HOME_NET の値は、既定の any から、ファイアウ…、point_from: None、role: None'
+- check: K04-13
+  item: ch1-s2
+  verdict: pass
+  quote: 変数の HOME_NET には、何を設定するか
+- check: K04-01
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: K04-03
+  item: ch1-s3
+  verdict: pass
+  quote: 'point: EXTERNAL_NET の変更は、公式の文書により、避け…、point_from: None、role: None'
+- check: K04-13
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET も変えてよいか
+- check: K04-01
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: K04-03
+  item: ch1-s4
+  verdict: pass
+  quote: 'point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集め…、point_from: None、role: None'
+- check: K04-13
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールは、いつ使えばよいか
+- check: K04-01
+  item: ch1-s5
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: K04-03
+  item: ch1-s5
+  verdict: pass
+  quote: 'point: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを…、point_from: None、role: None'
+- check: K04-13
+  item: ch1-s5
+  verdict: pass
+  quote: 通信を止めずに、誤検知を見つけられるか
+- check: K04-01
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: K04-03
+  item: ch2-s1
+  verdict: pass
+  quote: 'point: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱…、point_from: None、role: None'
+- check: K04-13
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルは、何を示すのか
+- check: K04-01
+  item: ch2-s2
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: K04-03
+  item: ch2-s2
+  verdict: pass
+  quote: 'point: ホストの情報が足りないと、影響レベルは Vulnerabl…、point_from: None、role: None'
+- check: K04-13
+  item: ch2-s2
+  verdict: pass
+  quote: 影響レベルは、いつ信じられないのか
+- check: K04-01
+  item: ch2-s3
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: K04-03
+  item: ch2-s3
+  verdict: pass
+  quote: 'point: 影響レベルのほかに見る材料は、パケットビューが示す、ルール…、point_from: None、role: None'
+- check: K04-13
+  item: ch2-s3
+  verdict: pass
+  quote: 影響レベルのほかに、何を見て確かめるか
+- check: K04-01
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: K04-03
+  item: ch2-s4
+  verdict: pass
+  quote: 'point: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの…、point_from: None、role: None'
+- check: K04-13
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多いイベントは、何が原因か
+- check: K04-01
+  item: ch2-s5
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: K04-03
+  item: ch2-s5
+  verdict: pass
+  quote: 'point: 件数が多いという理由だけで、ルールを無効にしない、point_from: None、role: None'
+- check: K04-13
+  item: ch2-s5
+  verdict: pass
+  quote: 件数が多ければ、ルールを止めてよいか
+- check: K04-01
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath と Trust
+- check: K04-03
+  item: ch3-s1
+  verdict: pass
+  quote: 'point: Fastpath は以後の全ての検査を外し、Trust は…、point_from: None、role: None'
+- check: K04-13
+  item: ch3-s1
+  verdict: pass
+  quote: 通信を検査から外すと、何の検査が外れるか
+- check: K04-01
+  item: ch3-s2
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: K04-03
+  item: ch3-s2
+  verdict: pass
+  quote: 'point: Fastpath は、スキャナのように信頼でき、セキュリテ…、point_from: None、role: None'
+- check: K04-13
+  item: ch3-s2
+  verdict: pass
+  quote: 信頼する通信なら、検査から外すほうが早いのではないか
+- check: K04-01
+  item: ch3-s3
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: K04-03
+  item: ch3-s3
+  verdict: pass
+  quote: 'point: Alert は侵入イベントを残し、Disable と、自作…、point_from: None、role: None'
+- check: K04-13
+  item: ch3-s3
+  verdict: pass
+  quote: ルールの動作を変えると、検知はどうなるか
+- check: K04-01
+  item: ch3-s4
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: K04-03
+  item: ch3-s4
+  verdict: pass
+  quote: 'point: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信…、point_from: None、role: None'
+- check: K04-13
+  item: ch3-s4
+  verdict: pass
+  quote: 抑制としきい値は、何を減らすのか
+- check: K04-01
+  item: ch3-s5
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: K04-03
+  item: ch3-s5
+  verdict: pass
+  quote: 'point: 方法が複数あれば、ルールを適切なアプリケーションかネットワ…、point_from: None、role: None'
+- check: K04-13
+  item: ch3-s5
+  verdict: pass
+  quote: 方法が複数あるとき、どれから選ぶか
+- check: K04-01
+  item: ch3-s6
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: K04-03
+  item: ch3-s6
+  verdict: pass
+  quote: 'point: 2014年の文書は、信頼する通信に侵入ポリシーなしの Tr…、point_from: None、role: None'
+- check: K04-13
+  item: ch3-s6
+  verdict: pass
+  quote: 古い文書の勧め方に従ってよいか
+- check: K04-01
+  item: ch4-s1
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: K04-03
+  item: ch4-s1
+  verdict: pass
+  quote: 'point: EVE は監視モードで始め、誤検知を見直してから保護モード…、point_from: None、role: None'
+- check: K04-13
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は、どのモードで始めるか
+- check: K04-01
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: K04-03
+  item: ch4-s2
+  verdict: pass
+  quote: 'point: EVE の例外は、範囲を狭く保ち、理由を書く、point_from: None、role: None'
+- check: K04-13
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の誤検知は、どう例外にするか
+- check: K04-01
+  item: ch4-s3
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: K04-03
+  item: ch4-s3
+  verdict: pass
+  quote: 'point: ポートスキャンの検出は検出モードと感度 Medium で始…、point_from: None、role: None'
+- check: K04-13
+  item: ch4-s3
+  verdict: pass
+  quote: ポートスキャンの検出は、どの設定で始めるか
+- check: K04-01
+  item: ch4-s4
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: K04-03
+  item: ch4-s4
+  verdict: pass
+  quote: 'point: 感度 Medium で出る誤検知は Low に下げると抑え…、point_from: None、role: None'
+- check: K04-13
+  item: ch4-s4
+  verdict: pass
+  quote: 感度を下げれば、誤検知は減るか
+- check: K04-01
+  item: ch4-s5
+  verdict: pass
+  quote: 検出から外す送信元
+- check: K04-03
+  item: ch4-s5
+  verdict: pass
+  quote: 'point: Ignore Scanner には、スキャンに似た通信が想…、point_from: None、role: None'
+- check: K04-13
+  item: ch4-s5
+  verdict: pass
+  quote: ポートスキャンの検出から、何を外してよいか
+- check: K04-01
+  item: ch4-s6
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: K04-03
+  item: ch4-s6
+  verdict: pass
+  quote: 'point: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め…、point_from: None、role: None'
+- check: K04-13
+  item: ch4-s6
+  verdict: pass
+  quote: 独自のフィードは、すぐに遮断してよいか
+- check: K04-01
+  item: ch4-s7
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: K04-03
+  item: ch4-s7
+  verdict: pass
+  quote: 'point: 誤って遮断した宛先は、確認済みの例外だけを Do Not …、point_from: None、role: None'
+- check: K04-13
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先を、どう外すか
+- check: K04-01
+  item: ch4-s8
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: K04-03
+  item: ch4-s8
+  verdict: pass
+  quote: 'point: 遮断する URL の評価は Untrusted までとし、…、point_from: None、role: None'
+- check: K04-13
+  item: ch4-s8
+  verdict: pass
+  quote: URL の評価は、どこまで遮断するか
+- check: K04-01
+  item: ch4-s9
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: K04-03
+  item: ch4-s9
+  verdict: pass
+  quote: 'point: URL の誤った遮断は、一般のルールより上に置いた例外のル…、point_from: None、role: None'
+- check: K04-13
+  item: ch4-s9
+  verdict: pass
+  quote: URL の誤った遮断を、どう直すか
+- check: K04-01
+  item: ch4-s10
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: K04-03
+  item: ch4-s10
+  verdict: pass
+  quote: 'point: AMP クラウドの判定が誤りだと分かっているファイルは、ク…、point_from: None、role: None'
+- check: K04-13
+  item: ch4-s10
+  verdict: pass
+  quote: ファイルの誤った判定を、どう直すか
+- check: K04-01
+  item: ch5-s1
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: K04-03
+  item: ch5-s1
+  verdict: pass
+  quote: 'point: 大きな検査の変更の前後で、イベントの件数やアプリケーション…、point_from: None、role: None'
+- check: K04-13
+  item: ch5-s1
+  verdict: pass
+  quote: 変更の前後で、何を比べるか
+- check: K04-01
+  item: ch5-s2
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: K04-03
+  item: ch5-s2
+  verdict: pass
+  quote: 'point: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる、point_from: None、role: None'
+- check: K04-13
+  item: ch5-s2
+  verdict: pass
+  quote: 変更の前に戻すと、何が起きるか
+- check: K04-01
+  item: ch5-s3
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: K04-03
+  item: ch5-s3
+  verdict: pass
+  quote: 'point: ルールの更新は独自に変えた設定を上書きしないため、手動で有…、point_from: None、role: None'
+- check: K04-13
+  item: ch5-s3
+  verdict: pass
+  quote: 更新の後も、独自の設定は残るか
+- check: K04-01
+  item: ch5-s4
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: K04-03
+  item: ch5-s4
+  verdict: pass
+  quote: 'point: 害のない通信でアラートを出すルールは、Cisco の技術サ…、point_from: None、role: None'
+- check: K04-13
+  item: ch5-s4
+  verdict: pass
+  quote: 調整しても残る誤検知は、どうするか
+- check: K04-31
+  verdict: pass
+  quote: 対象がない
+- check: K04-02
+  verdict: pass
+  quote: 'annotation: {''qualifiers'': ''footnote'', ''provenance'': ''none''}(出どころの区別を求めない)'
+- check: K04-04
+  item: ch1-s1
+  verdict: pass
+  quote: 'section: ch1-1'
+- check: K04-04
+  item: ch1-s2
+  verdict: pass
+  quote: 'section: ch1-1'
+- check: K04-04
+  item: ch1-s3
+  verdict: pass
+  quote: 'section: ch1-1'
+- check: K04-04
+  item: ch1-s4
+  verdict: pass
+  quote: 'section: ch1-2'
+- check: K04-04
+  item: ch1-s5
+  verdict: pass
+  quote: 'section: ch1-2'
+- check: K04-04
+  item: ch2-s1
+  verdict: pass
+  quote: 'section: ch2-1'
+- check: K04-04
+  item: ch2-s2
+  verdict: pass
+  quote: 'section: ch2-1'
+- check: K04-04
+  item: ch2-s3
+  verdict: pass
+  quote: 'section: ch2-1'
+- check: K04-04
+  item: ch2-s4
+  verdict: pass
+  quote: 'section: ch2-2'
+- check: K04-04
+  item: ch2-s5
+  verdict: pass
+  quote: 'section: ch2-2'
+- check: K04-04
+  item: ch3-s1
+  verdict: pass
+  quote: 'section: ch3-1'
+- check: K04-04
+  item: ch3-s2
+  verdict: pass
+  quote: 'section: ch3-1'
+- check: K04-04
+  item: ch3-s3
+  verdict: pass
+  quote: 'section: ch3-1'
+- check: K04-04
+  item: ch3-s4
+  verdict: pass
+  quote: 'section: ch3-1'
+- check: K04-04
+  item: ch3-s5
+  verdict: pass
+  quote: 'section: ch3-2'
+- check: K04-04
+  item: ch3-s6
+  verdict: pass
+  quote: 'section: ch3-2'
+- check: K04-04
+  item: ch4-s1
+  verdict: pass
+  quote: 'section: ch4-1'
+- check: K04-04
+  item: ch4-s2
+  verdict: pass
+  quote: 'section: ch4-1'
+- check: K04-04
+  item: ch4-s3
+  verdict: pass
+  quote: 'section: ch4-2'
+- check: K04-04
+  item: ch4-s4
+  verdict: pass
+  quote: 'section: ch4-2'
+- check: K04-04
+  item: ch4-s5
+  verdict: pass
+  quote: 'section: ch4-2'
+- check: K04-04
+  item: ch4-s6
+  verdict: pass
+  quote: 'section: ch4-3'
+- check: K04-04
+  item: ch4-s7
+  verdict: pass
+  quote: 'section: ch4-3'
+- check: K04-04
+  item: ch4-s8
+  verdict: pass
+  quote: 'section: ch4-4'
+- check: K04-04
+  item: ch4-s9
+  verdict: pass
+  quote: 'section: ch4-4'
+- check: K04-04
+  item: ch4-s10
+  verdict: pass
+  quote: 'section: ch4-4'
+- check: K04-04
+  item: ch5-s1
+  verdict: pass
+  quote: 'section: ch5-1'
+- check: K04-04
+  item: ch5-s2
+  verdict: pass
+  quote: 'section: ch5-1'
+- check: K04-04
+  item: ch5-s3
+  verdict: pass
+  quote: 'section: ch5-2'
+- check: K04-04
+  item: ch5-s4
+  verdict: pass
+  quote: 'section: ch5-2'
+- check: K04-04
+  item: ch1-1
+  verdict: pass
+  quote: 節のスライド 3枚
+- check: K04-05
+  item: ch1-1
+  verdict: pass
+  quote: 節の項の数 3、上限 6
+- check: K04-06
+  item: ch1-1
+  verdict: pass
+  quote: '項の数 3、境目 4、節の要点を引くスライド: なし'
+- check: K04-04
+  item: ch1-2
+  verdict: pass
+  quote: 節のスライド 2枚
+- check: K04-05
+  item: ch1-2
+  verdict: pass
+  quote: 節の項の数 2、上限 6
+- check: K04-06
+  item: ch1-2
+  verdict: pass
+  quote: '項の数 2、境目 4、節の要点を引くスライド: なし'
+- check: K04-04
+  item: ch2-1
+  verdict: pass
+  quote: 節のスライド 3枚
+- check: K04-05
+  item: ch2-1
+  verdict: pass
+  quote: 節の項の数 3、上限 6
+- check: K04-06
+  item: ch2-1
+  verdict: pass
+  quote: '項の数 3、境目 4、節の要点を引くスライド: なし'
+- check: K04-04
+  item: ch2-2
+  verdict: pass
+  quote: 節のスライド 2枚
+- check: K04-05
+  item: ch2-2
+  verdict: pass
+  quote: 節の項の数 2、上限 6
+- check: K04-06
+  item: ch2-2
+  verdict: pass
+  quote: '項の数 2、境目 4、節の要点を引くスライド: なし'
+- check: K04-04
+  item: ch3-1
+  verdict: pass
+  quote: 節のスライド 4枚
+- check: K04-05
+  item: ch3-1
+  verdict: pass
+  quote: 節の項の数 4、上限 6
+- check: K04-06
+  item: ch3-1
+  verdict: pass
+  quote: '項の数 4、境目 4、節の要点を引くスライド: なし'
+- check: K04-04
+  item: ch3-2
+  verdict: pass
+  quote: 節のスライド 2枚
+- check: K04-05
+  item: ch3-2
+  verdict: pass
+  quote: 節の項の数 2、上限 6
+- check: K04-06
+  item: ch3-2
+  verdict: pass
+  quote: '項の数 2、境目 4、節の要点を引くスライド: なし'
+- check: K04-04
+  item: ch4-1
+  verdict: pass
+  quote: 節のスライド 2枚
+- check: K04-05
+  item: ch4-1
+  verdict: pass
+  quote: 節の項の数 2、上限 6
+- check: K04-06
+  item: ch4-1
+  verdict: pass
+  quote: '項の数 2、境目 4、節の要点を引くスライド: なし'
+- check: K04-04
+  item: ch4-2
+  verdict: pass
+  quote: 節のスライド 3枚
+- check: K04-05
+  item: ch4-2
+  verdict: pass
+  quote: 節の項の数 3、上限 6
+- check: K04-06
+  item: ch4-2
+  verdict: pass
+  quote: '項の数 3、境目 4、節の要点を引くスライド: なし'
+- check: K04-04
+  item: ch4-3
+  verdict: pass
+  quote: 節のスライド 2枚
+- check: K04-05
+  item: ch4-3
+  verdict: pass
+  quote: 節の項の数 2、上限 6
+- check: K04-06
+  item: ch4-3
+  verdict: pass
+  quote: '項の数 2、境目 4、節の要点を引くスライド: なし'
+- check: K04-04
+  item: ch4-4
+  verdict: pass
+  quote: 節のスライド 3枚
+- check: K04-05
+  item: ch4-4
+  verdict: pass
+  quote: 節の項の数 3、上限 6
+- check: K04-06
+  item: ch4-4
+  verdict: pass
+  quote: '項の数 3、境目 4、節の要点を引くスライド: なし'
+- check: K04-04
+  item: ch5-1
+  verdict: pass
+  quote: 節のスライド 2枚
+- check: K04-05
+  item: ch5-1
+  verdict: pass
+  quote: 節の項の数 2、上限 6
+- check: K04-06
+  item: ch5-1
+  verdict: pass
+  quote: '項の数 2、境目 4、節の要点を引くスライド: なし'
+- check: K04-04
+  item: ch5-2
+  verdict: pass
+  quote: 節のスライド 2枚
+- check: K04-05
+  item: ch5-2
+  verdict: pass
+  quote: 節の項の数 2、上限 6
+- check: K04-06
+  item: ch5-2
+  verdict: pass
+  quote: '項の数 2、境目 4、節の要点を引くスライド: なし'
+- check: K04-07
+  verdict: pass
+  quote: 'required_slides: [](必ず置くスライドがない)'
+- check: K04-09
+  item: ch1
+  verdict: pass
+  quote: '5枚、配分 5枚。自動で作るスライド: 章扉 5枚、章のまとめ 5枚、節のまとめ 1枚'
+- check: K04-09
+  item: ch2
+  verdict: pass
+  quote: '5枚、配分 5枚。自動で作るスライド: 章扉 5枚、章のまとめ 5枚、節のまとめ 1枚'
+- check: K04-09
+  item: ch3
+  verdict: pass
+  quote: '6枚、配分 6枚。自動で作るスライド: 章扉 5枚、章のまとめ 5枚、節のまとめ 1枚'
+- check: K04-09
+  item: ch4
+  verdict: pass
+  quote: '10枚、配分 10枚。自動で作るスライド: 章扉 5枚、章のまとめ 5枚、節のまとめ 1枚'
+- check: K04-09
+  item: ch5
+  verdict: pass
+  quote: '4枚、配分 4枚。自動で作るスライド: 章扉 5枚、章のまとめ 5枚、節のまとめ 1枚'
+- check: K04-11
+  item: objections C3[0]
+  verdict: pass
+  quote: 'to: body、参照するスライド: [''ch3-s2'']'
+- check: K04-14
+  item: ch1-s1
+  verdict: pass
+  quote: 'from: [''Q1.1'']、evidence: [''F001'', ''F002'', ''F003'']'
+- check: K04-14
+  item: ch1-s2
+  verdict: pass
+  quote: 'from: [''Q1.2'']、evidence: [''F004'', ''F005'']'
+- check: K04-14
+  item: ch1-s3
+  verdict: pass
+  quote: 'from: [''Q1.2'']、evidence: [''F006'', ''F007'']'
+- check: K04-14
+  item: ch1-s4
+  verdict: pass
+  quote: 'from: [''Q1.3'']、evidence: [''F008'', ''F009'', ''F010'', ''F011'']'
+- check: K04-14
+  item: ch1-s5
+  verdict: pass
+  quote: 'from: [''Q1.4'']、evidence: [''F012'', ''F013'']'
+- check: K04-14
+  item: ch2-s1
+  verdict: pass
+  quote: 'from: [''Q2.1'']、evidence: [''F014'', ''F015'']'
+- check: K04-14
+  item: ch2-s2
+  verdict: pass
+  quote: 'from: [''Q2.3'']、evidence: [''F016'', ''F021'', ''F022'']'
+- check: K04-14
+  item: ch2-s3
+  verdict: pass
+  quote: 'from: [''Q2.1'']、evidence: [''F017'', ''F018'']'
+- check: K04-14
+  item: ch2-s4
+  verdict: pass
+  quote: 'from: [''Q2.2'']、evidence: [''F019'']'
+- check: K04-14
+  item: ch2-s5
+  verdict: pass
+  quote: 'from: [''Q2.2'']、evidence: [''F020'']'
+- check: K04-14
+  item: ch3-s1
+  verdict: pass
+  quote: 'from: [''Q3.1'']、evidence: [''F023'', ''F024'']'
+- check: K04-14
+  item: ch3-s2
+  verdict: pass
+  quote: 'from: [''Q3.1'']、evidence: [''F025'', ''F026'']'
+- check: K04-14
+  item: ch3-s3
+  verdict: pass
+  quote: 'from: [''Q3.2'']、evidence: [''F028'', ''F029'', ''F030'', ''F031'']'
+- check: K04-14
+  item: ch3-s4
+  verdict: pass
+  quote: 'from: [''Q3.3'']、evidence: [''F034'', ''F035'', ''F036'', ''F037'', ''F038'']'
+- check: K04-14
+  item: ch3-s5
+  verdict: pass
+  quote: 'from: [''Q3.4'']、evidence: [''F039'', ''F041'']'
+- check: K04-14
+  item: ch3-s6
+  verdict: pass
+  quote: 'from: [''Q3.4'']、evidence: [''F039'', ''F040'']'
+- check: K04-14
+  item: ch4-s1
+  verdict: pass
+  quote: 'from: [''Q4.1'']、evidence: [''F050'', ''F051'']'
+- check: K04-14
+  item: ch4-s2
+  verdict: pass
+  quote: 'from: [''Q4.1'']、evidence: [''F052'', ''F053'', ''F054'']'
+- check: K04-14
+  item: ch4-s3
+  verdict: pass
+  quote: 'from: [''Q4.2'']、evidence: [''F055'', ''F060'']'
+- check: K04-14
+  item: ch4-s4
+  verdict: pass
+  quote: 'from: [''Q4.2'']、evidence: [''F056'', ''F057'']'
+- check: K04-14
+  item: ch4-s5
+  verdict: pass
+  quote: 'from: [''Q4.2'']、evidence: [''F058'', ''F059'']'
+- check: K04-14
+  item: ch4-s6
+  verdict: pass
+  quote: 'from: [''Q4.3'']、evidence: [''F061'']'
+- check: K04-14
+  item: ch4-s7
+  verdict: pass
+  quote: 'from: [''Q4.3'']、evidence: [''F062'', ''F063'']'
+- check: K04-14
+  item: ch4-s8
+  verdict: pass
+  quote: 'from: [''Q4.4'']、evidence: [''F064'', ''F065'']'
+- check: K04-14
+  item: ch4-s9
+  verdict: pass
+  quote: 'from: [''Q4.4'']、evidence: [''F066'', ''F067'']'
+- check: K04-14
+  item: ch4-s10
+  verdict: pass
+  quote: 'from: [''Q4.5'']、evidence: [''F068'', ''F069'']'
+- check: K04-14
+  item: ch5-s1
+  verdict: pass
+  quote: 'from: [''Q5.1'']、evidence: [''F045'']'
+- check: K04-14
+  item: ch5-s2
+  verdict: pass
+  quote: 'from: [''Q5.1'']、evidence: [''F043'', ''F044'']'
+- check: K04-14
+  item: ch5-s3
+  verdict: pass
+  quote: 'from: [''Q5.2'']、evidence: [''F046'', ''F047'', ''F048'', ''F070'']'
+- check: K04-14
+  item: ch5-s4
+  verdict: pass
+  quote: 'from: [''Q5.3'']、evidence: [''F049'']'
+- check: K04-10
+  verdict: pass
+  quote: 対象がない
+- check: K04-12
+  verdict: pass
+  quote: 対象がない
+- check: K04-16
+  item: ch1-s1
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: K04-16
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: K04-16
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: K04-16
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: K04-16
+  item: ch1-s5
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: K04-16
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: K04-16
+  item: ch2-s2
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: K04-16
+  item: ch2-s3
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: K04-16
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: K04-16
+  item: ch2-s5
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: K04-16
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K04-16
+  item: ch3-s2
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: K04-16
+  item: ch3-s3
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: K04-16
+  item: ch3-s4
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: K04-16
+  item: ch3-s5
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: K04-16
+  item: ch3-s6
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: K04-16
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K04-16
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K04-16
+  item: ch4-s3
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: K04-16
+  item: ch4-s4
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: K04-16
+  item: ch4-s5
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: K04-16
+  item: ch4-s6
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: K04-16
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: K04-16
+  item: ch4-s8
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: K04-16
+  item: ch4-s9
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: K04-16
+  item: ch4-s10
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: K04-16
+  item: ch5-s1
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: K04-16
+  item: ch5-s2
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: K04-16
+  item: ch5-s3
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: K04-16
+  item: ch5-s4
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K04-18
+  item: ch1-s1
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: K04-18
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: K04-18
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: K04-18
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: K04-18
+  item: ch1-s5
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: K04-18
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: K04-18
+  item: ch2-s2
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: K04-18
+  item: ch2-s3
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: K04-18
+  item: ch2-s4
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: K04-18
+  item: ch2-s5
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: K04-18
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K04-18
+  item: ch3-s2
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: K04-18
+  item: ch3-s3
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: K04-18
+  item: ch3-s4
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: K04-18
+  item: ch3-s5
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: K04-18
+  item: ch3-s6
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: K04-18
+  item: ch4-s1
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: K04-18
+  item: ch4-s2
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: K04-18
+  item: ch4-s3
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: K04-18
+  item: ch4-s4
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: K04-18
+  item: ch4-s5
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: K04-18
+  item: ch4-s6
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: K04-18
+  item: ch4-s7
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: K04-18
+  item: ch4-s8
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: K04-18
+  item: ch4-s9
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: K04-18
+  item: ch4-s10
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: K04-18
+  item: ch5-s1
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: K04-18
+  item: ch5-s2
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: K04-18
+  item: ch5-s3
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: K04-18
+  item: ch5-s4
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K04-18
+  item: ch1-s4 と ch2-s1
+  verdict: pass
+  quote: '共通: 語「ネットワーク検出」。ch1-s4「推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する」/ ch2-s1「影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す」'
+- check: K04-18
+  item: ch1-s4 と ch2-s2
+  verdict: pass
+  quote: '共通: 語「ホストの情報」。ch1-s4「推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する」/ ch2-s2「ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある」'
+- check: K04-18
+  item: ch1-s4 と ch3-s1
+  verdict: pass
+  quote: '共通: 語「ネットワーク検出」。ch1-s4「推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する」/ ch3-s1「Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す」'
+- check: K04-18
+  item: ch1-s5 と ch2-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」'
+- check: K04-18
+  item: ch1-s5 と ch2-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch2-s5「件数が多いという理由だけで、ルールを無効にしない」'
+- check: K04-18
+  item: ch1-s5 と ch3-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」'
+- check: K04-18
+  item: ch1-s5 と ch3-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」'
+- check: K04-18
+  item: ch1-s5 と ch3-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」'
+- check: K04-18
+  item: ch1-s5 と ch4-s1
+  verdict: pass
+  quote: '共通: 語「誤検知」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch4-s1「EVE は監視モードで始め、誤検知を見直してから保護モードに移す」'
+- check: K04-18
+  item: ch1-s5 と ch4-s3
+  verdict: pass
+  quote: '共通: 語「誤検知」「防御モード」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch4-s3「ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防…'
+- check: K04-18
+  item: ch1-s5 と ch4-s4
+  verdict: pass
+  quote: '共通: 語「誤検知」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch4-s4「感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場…'
+- check: K04-18
+  item: ch1-s5 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直…'
+- check: K04-18
+  item: ch1-s5 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見…'
+- check: K04-18
+  item: ch1-s5 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch1-s5「検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch2-s1 と ch2-s2
+  verdict: pass
+  quote: '共通: 語「影響レベル」。ch2-s1「影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す」/ ch2-s2「ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある」'
+- check: K04-18
+  item: ch2-s1 と ch2-s3
+  verdict: pass
+  quote: '共通: 語「影響レベル」。ch2-s1「影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す」/ ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」'
+- check: K04-18
+  item: ch2-s1 と ch3-s1
+  verdict: pass
+  quote: '共通: 語「ネットワーク検出」。ch2-s1「影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す」/ ch3-s1「Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外…'
+- check: K04-18
+  item: ch2-s2 と ch2-s3
+  verdict: pass
+  quote: '共通: 語「影響レベル」。ch2-s2「ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある」/ ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」'
+- check: K04-18
+  item: ch2-s3 と ch2-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch2-s5「件数が多いという理由だけで、ルールを無効にしない」'
+- check: K04-18
+  item: ch2-s3 と ch3-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」'
+- check: K04-18
+  item: ch2-s3 と ch3-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」'
+- check: K04-18
+  item: ch2-s3 と ch3-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選…'
+- check: K04-18
+  item: ch2-s3 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで…'
+- check: K04-18
+  item: ch2-s3 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な…'
+- check: K04-18
+  item: ch2-s3 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s3「影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch2-s4 と ch3-s3
+  verdict: pass
+  quote: '共通: 語「侵入イベント」。ch2-s4「件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある」/ ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う …'
+- check: K04-18
+  item: ch2-s4 と ch3-s4
+  verdict: pass
+  quote: '共通: 語「侵入イベント」。ch2-s4「件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある」/ ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは…'
+- check: K04-18
+  item: ch2-s5 と ch3-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」'
+- check: K04-18
+  item: ch2-s5 と ch3-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」'
+- check: K04-18
+  item: ch2-s5 と ch3-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」'
+- check: K04-18
+  item: ch2-s5 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す」'
+- check: K04-18
+  item: ch2-s5 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る」'
+- check: K04-18
+  item: ch2-s5 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch2-s5「件数が多いという理由だけで、ルールを無効にしない」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch3-s3 と ch3-s4
+  verdict: pass
+  quote: '共通: 語「ルール」「侵入イベント」。ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」/ ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルール…'
+- check: K04-18
+  item: ch3-s3 と ch3-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」/ ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い…'
+- check: K04-18
+  item: ch3-s3 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申…'
+- check: K04-18
+  item: ch3-s3 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、…'
+- check: K04-18
+  item: ch3-s3 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s3「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch3-s4 と ch3-s5
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」/ ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」'
+- check: K04-18
+  item: ch3-s4 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直…'
+- check: K04-18
+  item: ch3-s4 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見…'
+- check: K04-18
+  item: ch3-s4 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s4「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch3-s5 と ch3-s6
+  verdict: pass
+  quote: '共通: 事実 F039。ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」/ ch3-s6「2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow …'
+- check: K04-18
+  item: ch3-s5 と ch4-s9
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」/ ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議…'
+- check: K04-18
+  item: ch3-s5 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録…'
+- check: K04-18
+  item: ch3-s5 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch3-s5「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch4-s1 と ch4-s2
+  verdict: pass
+  quote: '共通: 語「EVE」。ch4-s1「EVE は監視モードで始め、誤検知を見直してから保護モードに移す」/ ch4-s2「EVE の例外は、範囲を狭く保ち、理由を書く」'
+- check: K04-18
+  item: ch4-s1 と ch4-s3
+  verdict: pass
+  quote: '共通: 語「誤検知」。ch4-s1「EVE は監視モードで始め、誤検知を見直してから保護モードに移す」/ ch4-s3「ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す」'
+- check: K04-18
+  item: ch4-s1 と ch4-s4
+  verdict: pass
+  quote: '共通: 語「誤検知」。ch4-s1「EVE は監視モードで始め、誤検知を見直してから保護モードに移す」/ ch4-s4「感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある」'
+- check: K04-18
+  item: ch4-s3 と ch4-s4
+  verdict: pass
+  quote: '共通: 語「ポートスキャン」「感度」「誤検知」。ch4-s3「ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す」/ ch4-s4「感度 Medium で出る誤検知は Low に下げると抑え…'
+- check: K04-18
+  item: ch4-s9 と ch5-s3
+  verdict: pass
+  quote: '共通: 語「ルール」。ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す」/ ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登…'
+- check: K04-18
+  item: ch4-s9 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch4-s9「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  item: ch5-s3 と ch5-s4
+  verdict: pass
+  quote: '共通: 語「ルール」。ch5-s3「ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る」/ ch5-s4「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K04-18
+  verdict: pass
+  quote: 要点30件の組435組のうち、検査セッションが見る組は53組
+- check: K04-19
+  item: ch1-s1
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 0件、not_copied 2件(見込み、検知の範囲の試験と、パッシブの構成)'
+- check: K04-19
+  item: ch1-s2
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 0件、not_copied 1件(場合がある)'
+- check: K04-19
+  item: ch1-s3
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch1-s4
+  verdict: pass
+  quote: '根拠の限定 4件: 写した 1件、not_copied 3件(境界の機器だけの構成、おそれがある、既定)'
+- check: K04-19
+  item: ch1-s5
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K04-19
+  item: ch2-s1
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 0件、not_copied 1件(条件の1つ)'
+- check: K04-19
+  item: ch2-s2
+  verdict: pass
+  quote: '根拠の限定 3件: 写した 2件、not_copied 1件(受動的な検出でホストの情報が不正確なとき)'
+- check: K04-19
+  item: ch2-s3
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch2-s4
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch2-s5
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch3-s1
+  verdict: pass
+  quote: '根拠の限定 0件: 写した 0件、not_copied 0件'
+- check: K04-19
+  item: ch3-s2
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 0件、not_copied 1件(場合がある)'
+- check: K04-19
+  item: ch3-s3
+  verdict: pass
+  quote: '根拠の限定 0件: 写した 0件、not_copied 0件'
+- check: K04-19
+  item: ch3-s4
+  verdict: pass
+  quote: '根拠の限定 4件: 写した 2件、not_copied 2件(場合がある、通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール)'
+- check: K04-19
+  item: ch3-s5
+  verdict: pass
+  quote: '根拠の限定 0件: 写した 0件、not_copied 0件'
+- check: K04-19
+  item: ch3-s6
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K04-19
+  item: ch4-s1
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 0件、not_copied 1件(遮断のしきい値が Very High のとき)'
+- check: K04-19
+  item: ch4-s2
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K04-19
+  item: ch4-s3
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch4-s4
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K04-19
+  item: ch4-s5
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch4-s6
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch4-s7
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch4-s8
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch4-s9
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch4-s10
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch5-s1
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch5-s2
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 0件、not_copied 1件(現在の版より前)'
+- check: K04-19
+  item: ch5-s3
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K04-19
+  item: ch5-s4
+  verdict: pass
+  quote: '根拠の限定 0件: 写した 0件、not_copied 0件'
+- check: K04-26
+  item: ch1
+  verdict: pass
+  quote: 'entry: {''terms'': [], ''accepted'': [], ''open_questions'': []}'
+- check: K04-26
+  item: ch2
+  verdict: pass
+  quote: 'entry: {''terms'': [''誤検知'', ''検知漏れ'', ''調整'', ''侵入ポリシー'', ''ルール'', ''侵入イベント'', ''ポートスキャン'', ''基本ポリシー'', ''推奨ルール'', ''ホストの情報'', ''ネットワーク検出'', ''…'
+- check: K04-26
+  item: ch3
+  verdict: pass
+  quote: 'entry: {''terms'': [''誤検知'', ''検知漏れ'', ''調整'', ''侵入ポリシー'', ''ルール'', ''侵入イベント'', ''ポートスキャン'', ''基本ポリシー'', ''推奨ルール'', ''ホストの情報'', ''ネットワーク検出'', ''…'
+- check: K04-26
+  item: ch4
+  verdict: pass
+  quote: 'entry: {''terms'': [''誤検知'', ''検知漏れ'', ''調整'', ''侵入ポリシー'', ''ルール'', ''侵入イベント'', ''ポートスキャン'', ''基本ポリシー'', ''推奨ルール'', ''ホストの情報'', ''ネットワーク検出'', ''…'
+- check: K04-26
+  item: ch5
+  verdict: pass
+  quote: 'entry: {''terms'': [''誤検知'', ''検知漏れ'', ''調整'', ''侵入ポリシー'', ''ルール'', ''侵入イベント'', ''ポートスキャン'', ''基本ポリシー'', ''推奨ルール'', ''ホストの情報'', ''ネットワーク検出'', ''…'
+- check: K04-27
+  item: ch5
+  verdict: pass
+  quote: 'open_questions: []'
+- check: K04-28
+  item: 調整したせいで、本物の攻撃を見逃さないか
+  verdict: pass
+  quote: 'concerns_answered: 調整したせいで、本物の攻撃を見逃さないか'
+- check: K04-28
+  item: ルールを止める以外に、どの方法があるのか分からない
+  verdict: pass
+  quote: 'concerns_answered: ルールを止める以外に、どの方法があるのか分からない'
+- check: K04-28
+  item: 調整した後に、戻し方が分からなくならないか
+  verdict: pass
+  quote: 'concerns_answered: 調整した後に、戻し方が分からなくならないか'
+- check: K04-29
+  item: main-reader
+  verdict: pass
+  quote: 各章の出口で、定めた到達点の通りの状態になる。土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べることを述べられる。件数が多いだけではルールを止めないことと、方法ごとに何の検査が外れるかを説明できる。未回答の疑…
+- check: K04-29
+  item: skeptic
+  verdict: pass
+  quote: 「信頼する通信なら、検査から外すほうが早いのではないか」に、本編で答えを得る。調整で攻撃を見逃すおそれと、その抑え方を、方法ごとに述べられる
+- check: K04-29
+  item: summary-only
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べること、件数が多いだけの理由でルールを無効にしないことを述べられる
+- check: K04-29
+  item: titles-and-points
+  verdict: pass
+  quote: 章の要点から結論を、節の要点から章の要点を、スライドの要点から節の要点を述べられる。題に重複がなく、話題の順が自然である
+- check: K04-29
+  item: mid-entry
+  verdict: pass
+  quote: 第4章から読み始めても、章扉と第3章のまとめから、入口の状態を得られる。機能ごとの始め方と例外の作り方を述べられる
+- check: K04-29
+  item: talk-through
+  verdict: pass
+  quote: 'applicable: false、reason: 配布して読む資料で、発表をしない'
+- check: K04-29
+  item: past-feedback
+  verdict: pass
+  quote: 'applicable: false、reason: 初めて作る資料で、過去の指摘がない'
+- check: K04-34
+  item: ch1-s1
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch1-s2
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch1-s3
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 2行
+- check: K04-34
+  item: ch1-s4
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 2行
+- check: K04-34
+  item: ch1-s5
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 2行
+- check: K04-34
+  item: ch2-s1
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch2-s2
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 2行
+- check: K04-34
+  item: ch2-s3
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch2-s4
+  verdict: pass
+  quote: 題 1行、要点 2行、脚注 1行
+- check: K04-34
+  item: ch2-s5
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch3-s1
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch3-s2
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch3-s3
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch3-s4
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch3-s5
+  verdict: pass
+  quote: 題 1行、要点 2行、脚注 1行
+- check: K04-34
+  item: ch3-s6
+  verdict: pass
+  quote: 題 1行、要点 2行、脚注 1行
+- check: K04-34
+  item: ch4-s1
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch4-s2
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 2行
+- check: K04-34
+  item: ch4-s3
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch4-s4
+  verdict: pass
+  quote: 題 1行、要点 2行、脚注 1行
+- check: K04-34
+  item: ch4-s5
+  verdict: pass
+  quote: 題 1行、要点 2行、脚注 1行
+- check: K04-34
+  item: ch4-s6
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch4-s7
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 2行
+- check: K04-34
+  item: ch4-s8
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch4-s9
+  verdict: pass
+  quote: 題 1行、要点 2行、脚注 1行
+- check: K04-34
+  item: ch4-s10
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch5-s1
+  verdict: pass
+  quote: 題 1行、要点 2行、脚注 1行
+- check: K04-34
+  item: ch5-s2
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch5-s3
+  verdict: pass
+  quote: 題 1行、要点 2行、脚注 2行
+- check: K04-34
+  item: ch5-s4
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 1行
+- check: K04-34
+  item: ch1-summary
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 0行
+- check: K04-34
+  item: ch2-summary
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 0行
+- check: K04-34
+  item: ch3-1-summary
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 2行
+- check: K04-34
+  item: ch3-summary
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 0行
+- check: K04-34
+  item: ch4-summary
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 0行
+- check: K04-34
+  item: ch5-summary
+  verdict: pass
+  quote: 題 1行、要点 1行、脚注 0行
+- check: KX-24
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-25
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-26
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-29
+  verdict: pass
+  quote: 載せない約束がない
+- check: KX-33
+  verdict: pass
+  quote: 言い方の求めがない
+- check: KX-31
+  verdict: pass
+  quote: 依頼者の答えの記録(requests/A*.md)がない
+- check: KX-30
+  verdict: pass
+  quote: 約束の一覧をまだコミットしていない
+- check: KX-27
+  verdict: pass
+  quote: 位置を約束したものがない
+- check: KX-32
+  verdict: pass
+  quote: 対象がない
+- check: KX-34
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-34
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-34
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-34
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-34
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-34
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-34
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-34
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-34
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-34
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-34
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-34
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-34
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-34
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-34
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-34
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-34
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-34
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-34
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-34
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-34
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-34
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-34
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-34
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-34
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-34
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-34
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-34
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-34
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-34
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-34
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-34
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-34
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-34
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-34
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-34
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-34
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-34
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-34
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-34
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-34
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-34
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-34
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-34
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-34
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-34
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-34
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-34
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-34
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-34
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-34
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-34
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-34
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-34
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-34
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-34
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-34
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-34
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-34
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-34
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K04-32
+  verdict: pass
+  quote: 語彙表に excludes がない
+- check: K04-33
+  item: ch1-1
+  verdict: pass
+  quote: 'qualifiers: [''検知の範囲の試験と、パッシブの構成'', ''見込み'', ''場合がある'', ''内部の機器で誤検知が多すぎる場合'']'
+- check: K04-33
+  item: ch1-2
+  verdict: pass
+  quote: 'qualifiers: [''境界の機器だけの構成'', ''おそれがある'', ''既定'', ''ネットワーク検出が代表的なホストの情報を集めた後'', ''防御モードを選ぶ前'']'
+- check: K04-33
+  item: ch1
+  verdict: pass
+  quote: 'qualifiers: []'
+- check: K04-33
+  item: ch2-1
+  verdict: pass
+  quote: 'qualifiers: [''条件の1つ'', ''影響レベルが Unknown Target のとき'', ''パケットの転送を無効にした機器'', ''場合がある'', ''NetFlow のデータから加えたホスト'', ''受動的な検出でホストの情報が不…'
+- check: K04-33
+  item: ch2-2
+  verdict: pass
+  quote: 'qualifiers: [''件数が多いという理由だけ'']'
+- check: K04-33
+  item: ch2
+  verdict: pass
+  quote: 'qualifiers: []'
+- check: K04-33
+  item: ch3-1
+  verdict: pass
+  quote: 'qualifiers: [''場合がある'', ''Allow か Interactive Block のルール'', ''Snort 3'', ''7.2 版の時点'', ''通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の…'
+- check: K04-33
+  item: ch3-2
+  verdict: pass
+  quote: 'qualifiers: [''2014年'', ''信頼する通信'']'
+- check: K04-33
+  item: ch3
+  verdict: pass
+  quote: 'qualifiers: []'
+- check: K04-33
+  item: ch4-1
+  verdict: pass
+  quote: 'qualifiers: []'
+- check: K04-33
+  item: ch4-2
+  verdict: pass
+  quote: 'qualifiers: [''場合がある'', ''スキャンに似た通信が想定される場合'']'
+- check: K04-33
+  item: ch4-3
+  verdict: pass
+  quote: 'qualifiers: [''新しいか信頼度の低い独自のフィード'', ''確認済みの例外'']'
+- check: K04-33
+  item: ch4-4
+  verdict: pass
+  quote: 'qualifiers: [''場合がある'', ''判定が誤りだと分かっているファイル'']'
+- check: K04-33
+  item: ch4
+  verdict: pass
+  quote: 'qualifiers: []'
+- check: K04-33
+  item: ch5-1
+  verdict: pass
+  quote: 'qualifiers: [''Snort 3'', ''現在の版より前'', ''大きな検査の変更'']'
+- check: K04-33
+  item: ch5-2
+  verdict: pass
+  quote: 'qualifiers: [''手動で有効にしたルール'']'
+- check: K04-33
+  item: ch5
+  verdict: pass
+  quote: 'qualifiers: []'
+- check: KX-02
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-04
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-02
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-04
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-02
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-04
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-02
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-04
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-02
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-04
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-02
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-04
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-02
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-04
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-02
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-04
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-02
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-04
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-02
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-04
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-02
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-04
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-02
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-04
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-02
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-04
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-02
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-04
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-02
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-04
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-02
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-04
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-02
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-04
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-02
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-04
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-02
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-04
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-02
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-04
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-02
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-04
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-02
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-04
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-02
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-04
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-02
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-04
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-02
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-04
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-02
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-04
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-02
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-04
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-02
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-04
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-02
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-04
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-02
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-04
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-02
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-04
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-02
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-04
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-02
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-04
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-02
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-04
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-02
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-04
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-02
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-04
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-02
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-04
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-02
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-04
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-02
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-04
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-02
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-04
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-02
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-04
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-02
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-04
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-02
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-04
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-02
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-04
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-02
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-04
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-02
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-04
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-02
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-04
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-02
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-04
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-02
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-04
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-02
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-04
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-02
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-04
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-02
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-04
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-02
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-04
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-02
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-04
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-02
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-04
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-02
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-04
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-02
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-04
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-02
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-04
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-02
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-04
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-02
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-04
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-01
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-01
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-01
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-01
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-01
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-01
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-01
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-01
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-01
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-01
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-01
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-01
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-01
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-01
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-01
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-01
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-01
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-01
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-01
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-01
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-01
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-01
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-01
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-01
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-01
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-01
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-01
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-01
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-01
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-01
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-11
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-11
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-11
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-11
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-11
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-11
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-11
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-11
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-11
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-11
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-11
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-11
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-11
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-11
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-11
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-11
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-11
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-11
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-11
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-11
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-11
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-11
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-11
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-11
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-11
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-11
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-11
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-11
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-11
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-11
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-11
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-11
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-11
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-11
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-11
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-11
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-11
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-11
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-11
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-11
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-11
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-11
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-11
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-11
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-11
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-11
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-11
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-11
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-11
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-11
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-11
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-11
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-11
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-11
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-11
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-11
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-11
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-11
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-11
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-11
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-13
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-14
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-13
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-14
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-13
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-14
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-13
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-14
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-13
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-14
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-13
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-14
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-13
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-14
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-13
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-14
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-13
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-14
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-13
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-14
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-13
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-14
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-13
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-14
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-13
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-14
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-13
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-14
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-13
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-14
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-13
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-14
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-13
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-14
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-13
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-14
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-13
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-14
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-13
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-14
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-13
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-14
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-13
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-14
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-13
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-14
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-13
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-14
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-13
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-14
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-13
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-14
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-13
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-14
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-13
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-14
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-13
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-14
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-13
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-14
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-15
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-16
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-15
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-16
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-15
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-16
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-15
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-16
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-15
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-16
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-15
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-16
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-15
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-16
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-15
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-16
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-15
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-16
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-15
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-16
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-15
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-16
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-15
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-16
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-15
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-16
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-15
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-16
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-15
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-16
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-15
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-16
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-15
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-16
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-15
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-16
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-15
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-16
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-15
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-16
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-15
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-16
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-15
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-16
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-15
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-16
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-15
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-16
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-15
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-16
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-15
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-16
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-15
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-16
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-15
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-16
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-15
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-16
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-15
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-16
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-15
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-16
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-15
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-16
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-15
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-16
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-15
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-16
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-15
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-16
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-15
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-16
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-15
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-16
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-15
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-16
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-15
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-16
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-15
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-16
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-15
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-16
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-15
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-16
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-15
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-16
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-15
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-16
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-15
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-16
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-15
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-16
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-15
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-16
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-15
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-16
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-15
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-16
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-15
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-16
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-15
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-16
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-15
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-16
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-15
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-16
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-15
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-16
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-15
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-16
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-15
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-16
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-15
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-16
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-15
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-16
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-15
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-16
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-15
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-16
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-17
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-18
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-19
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-17
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-18
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-19
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-17
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-18
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-19
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-17
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-18
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-19
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-17
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-18
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-19
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-17
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-18
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-19
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-17
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-18
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-19
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-17
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-18
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-19
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-17
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-18
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-19
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-17
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-18
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-19
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-17
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-18
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-19
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-17
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-18
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-19
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-17
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-18
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-19
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-17
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-18
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-19
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-17
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-18
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-19
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-17
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-18
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-19
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-17
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-18
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-19
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-17
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-18
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-19
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-17
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-18
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-19
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-17
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-18
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-19
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-17
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-18
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-19
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-17
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-18
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-19
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-17
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-18
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-19
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-17
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-18
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-19
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-17
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-18
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-19
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-17
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-18
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-19
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-17
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-18
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-19
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-17
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-18
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-19
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-17
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-18
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-19
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-17
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-18
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-19
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-17
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-18
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-19
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-17
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-18
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-19
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-17
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-18
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-19
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-17
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-18
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-19
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-17
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-18
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-19
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-17
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-18
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-19
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-17
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-18
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-19
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-17
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-18
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-19
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-17
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-18
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-19
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-17
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-18
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-19
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-17
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-18
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-19
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-17
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-18
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-19
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-17
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-18
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-19
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-17
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-18
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-19
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-17
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-18
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-19
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-17
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-18
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-19
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-17
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-18
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-19
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-17
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-18
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-19
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-17
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-18
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-19
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-17
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-18
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-19
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-17
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-18
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-19
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-17
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-18
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-19
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-17
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-18
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-19
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-17
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-18
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-19
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-17
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-18
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-19
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-17
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-18
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-19
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-17
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-18
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-19
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-17
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-18
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-19
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-17
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-18
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-19
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-17
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-18
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-19
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-28
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-28
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-28
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-28
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-28
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-28
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-28
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-28
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-28
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-28
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-28
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-28
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-28
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-28
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-28
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-28
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-28
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-28
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-28
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-28
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-28
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-28
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-28
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-28
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-28
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-28
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-28
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-28
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-28
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-28
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-28
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-28
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-28
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-28
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-28
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-28
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-28
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-28
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-28
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-28
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-28
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-28
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-28
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-28
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-28
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-28
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-28
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-28
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-28
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-28
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-28
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-28
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-28
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-28
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-28
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-28
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-28
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-28
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-28
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-28
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-23
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-23
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-23
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-23
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-23
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-23
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-23
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-23
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-23
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-23
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-23
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-23
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-23
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-23
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-23
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-23
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-23
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-23
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-23
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-23
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-23
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-23
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-23
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-23
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-23
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-23
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-23
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-23
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-23
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-23
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-23
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-23
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-23
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-23
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-23
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-23
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-23
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-23
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-23
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-23
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-23
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-23
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-23
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-23
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-23
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-23
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-23
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-23
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-23
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-23
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-23
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-23
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-23
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-23
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-23
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-23
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-23
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-23
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-23
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-23
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-03
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-05
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-06
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-07
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-08
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-12
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-20
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-21
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-22
+  item: ch1-s1 title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: KX-03
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-05
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-06
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-07
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-08
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-12
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-20
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-21
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-22
+  item: ch1-s1 point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: KX-03
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-05
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-06
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-07
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-08
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-12
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-20
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-21
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-22
+  item: ch1-s2 title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: KX-03
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-05
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-06
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-07
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-08
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-12
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-20
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-21
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-22
+  item: ch1-s2 point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: KX-03
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-05
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-06
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-07
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-08
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-12
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-20
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-21
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-22
+  item: ch1-s3 title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: KX-03
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-05
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-06
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-07
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-08
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-12
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-20
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-21
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-22
+  item: ch1-s3 point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: KX-03
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-05
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-06
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-07
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-08
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-12
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-20
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-21
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-22
+  item: ch1-s4 title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: KX-03
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-05
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-06
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-07
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-08
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-12
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-20
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-21
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-22
+  item: ch1-s4 point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: KX-03
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-05
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-06
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-07
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-08
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-12
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-20
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-21
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-22
+  item: ch1-s5 title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: KX-03
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-05
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-06
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-07
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-08
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-12
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-20
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-21
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-22
+  item: ch1-s5 point
+  verdict: pass
+  quote: 検知モードでは、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: KX-03
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-05
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-06
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-07
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-08
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-12
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-20
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-21
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-22
+  item: ch2-s1 title
+  verdict: pass
+  quote: 影響レベルの元になる情報
+- check: KX-03
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-05
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-06
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-07
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-08
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-12
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-20
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-21
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-22
+  item: ch2-s1 point
+  verdict: pass
+  quote: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- check: KX-03
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-05
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-06
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-07
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-08
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-12
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-20
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-21
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-22
+  item: ch2-s2 title
+  verdict: pass
+  quote: ホストの情報の不備による影響
+- check: KX-03
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-05
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-06
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-07
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-08
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-12
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-20
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-21
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-22
+  item: ch2-s2 point
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: KX-03
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-05
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-06
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-07
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-08
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-12
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-20
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-21
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-22
+  item: ch2-s3 title
+  verdict: pass
+  quote: パケットビューで見る情報
+- check: KX-03
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-05
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-06
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-07
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-08
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-12
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-20
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-21
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-22
+  item: ch2-s3 point
+  verdict: pass
+  quote: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+- check: KX-03
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-05
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-06
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-07
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-08
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-12
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-20
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-21
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-22
+  item: ch2-s4 title
+  verdict: pass
+  quote: 件数の多いイベントの原因
+- check: KX-03
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-05
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-06
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-07
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-08
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-12
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-20
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-21
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-22
+  item: ch2-s4 point
+  verdict: pass
+  quote: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+- check: KX-03
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-05
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-06
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-07
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-08
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-12
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-20
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-21
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-22
+  item: ch2-s5 title
+  verdict: pass
+  quote: イベントの件数とルールの扱い
+- check: KX-03
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-05
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-06
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-07
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-08
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-12
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-20
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-21
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-22
+  item: ch2-s5 point
+  verdict: pass
+  quote: 件数が多いという理由だけで、ルールを無効にしない
+- check: KX-03
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-05
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-06
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-07
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-08
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-12
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-20
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-21
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-22
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: KX-03
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-05
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-06
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-07
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-08
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-12
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-20
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-21
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-22
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: KX-03
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-05
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-06
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-07
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-08
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-12
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-20
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-21
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-22
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: KX-03
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-05
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-06
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-07
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-08
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-12
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-20
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-21
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-22
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+- check: KX-03
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-05
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-06
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-07
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-08
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-12
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-20
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-21
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-22
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: KX-03
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-05
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-06
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-07
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-08
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-12
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-20
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-21
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-22
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: KX-03
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-05
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-06
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-07
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-08
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-12
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-20
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-21
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-22
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: KX-03
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-05
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-06
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-07
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-08
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-12
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-20
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-21
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-22
+  item: ch3-s4 point
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: KX-03
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-05
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-06
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-07
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-08
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-12
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-20
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-21
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-22
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: KX-03
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-05
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-06
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-07
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-08
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-12
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-20
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-21
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-22
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: KX-03
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-05
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-06
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-07
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-08
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-12
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-20
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-21
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-22
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: KX-03
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-05
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-06
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-07
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-08
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-12
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-20
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-21
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-22
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は、信頼する通信に侵入ポリシーなしの Trust か Allow を挙げ、新しい文書の勧め方と違う
+- check: KX-03
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-05
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-06
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-07
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-08
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-12
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-20
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-21
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-22
+  item: ch4-s1 title
+  verdict: pass
+  quote: 監視モードから保護モードへの移行
+- check: KX-03
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-05
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-06
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-07
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-08
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-12
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-20
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-21
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-22
+  item: ch4-s1 point
+  verdict: pass
+  quote: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+- check: KX-03
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-05
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-06
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-07
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-08
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-12
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-20
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-21
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-22
+  item: ch4-s2 title
+  verdict: pass
+  quote: EVE の例外の範囲と理由
+- check: KX-03
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-05
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-06
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-07
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-08
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-12
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-20
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-21
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-22
+  item: ch4-s2 point
+  verdict: pass
+  quote: EVE の例外は、範囲を狭く保ち、理由を書く
+- check: KX-03
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-05
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-06
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-07
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-08
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-12
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-20
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-21
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-22
+  item: ch4-s3 title
+  verdict: pass
+  quote: 検出モードと感度の初期設定
+- check: KX-03
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-05
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-06
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-07
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-08
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-12
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-20
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-21
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-22
+  item: ch4-s3 point
+  verdict: pass
+  quote: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+- check: KX-03
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-05
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-06
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-07
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-08
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-12
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-20
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-21
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-22
+  item: ch4-s4 title
+  verdict: pass
+  quote: 感度 Low の効果と見逃し
+- check: KX-03
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-05
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-06
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-07
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-08
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-12
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-20
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-21
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-22
+  item: ch4-s4 point
+  verdict: pass
+  quote: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+- check: KX-03
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-05
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-06
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-07
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-08
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-12
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-20
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-21
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-22
+  item: ch4-s5 title
+  verdict: pass
+  quote: 検出から外す送信元
+- check: KX-03
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-05
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-06
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-07
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-08
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-12
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-20
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-21
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-22
+  item: ch4-s5 point
+  verdict: pass
+  quote: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+- check: KX-03
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-05
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-06
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-07
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-08
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-12
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-20
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-21
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-22
+  item: ch4-s6 title
+  verdict: pass
+  quote: 独自のフィードの始め方
+- check: KX-03
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-05
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-06
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-07
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-08
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-12
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-20
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-21
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-22
+  item: ch4-s6 point
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+- check: KX-03
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-05
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-06
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-07
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-08
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-12
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-20
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-21
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-22
+  item: ch4-s7 title
+  verdict: pass
+  quote: Do Not Block に加える宛先
+- check: KX-03
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-05
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-06
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-07
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-08
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-12
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-20
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-21
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-22
+  item: ch4-s7 point
+  verdict: pass
+  quote: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+- check: KX-03
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-05
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-06
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-07
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-08
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-12
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-20
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-21
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-22
+  item: ch4-s8 title
+  verdict: pass
+  quote: URL の評価と遮断の範囲
+- check: KX-03
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-05
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-06
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-07
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-08
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-12
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-20
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-21
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-22
+  item: ch4-s8 point
+  verdict: pass
+  quote: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+- check: KX-03
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-05
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-06
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-07
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-08
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-12
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-20
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-21
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-22
+  item: ch4-s9 title
+  verdict: pass
+  quote: 例外のルールと異議の申し立て
+- check: KX-03
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-05
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-06
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-07
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-08
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-12
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-20
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-21
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-22
+  item: ch4-s9 point
+  verdict: pass
+  quote: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+- check: KX-03
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-05
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-06
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-07
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-08
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-12
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-20
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-21
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-22
+  item: ch4-s10 title
+  verdict: pass
+  quote: クリーンリストによる上書き
+- check: KX-03
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-05
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-06
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-07
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-08
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-12
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-20
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-21
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-22
+  item: ch4-s10 point
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+- check: KX-03
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-05
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-06
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-07
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-08
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-12
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-20
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-21
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-22
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: KX-03
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-05
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-06
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-07
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-08
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-12
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-20
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-21
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-22
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: KX-03
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-05
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-06
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-07
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-08
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-12
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-20
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-21
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-22
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: KX-03
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-05
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-06
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-07
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-08
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-12
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-20
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-21
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-22
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: KX-03
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-05
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-06
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-07
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-08
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-12
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-20
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-21
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-22
+  item: ch5-s3 title
+  verdict: pass
+  quote: LSP の更新と残る設定
+- check: KX-03
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-05
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-06
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-07
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-08
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-12
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-20
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-21
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-22
+  item: ch5-s3 point
+  verdict: pass
+  quote: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+- check: KX-03
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-05
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-06
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-07
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-08
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-12
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-20
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-21
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-22
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: KX-03
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-05
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-06
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-07
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-08
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-12
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-20
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-21
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: KX-22
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
