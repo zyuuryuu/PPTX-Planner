@@ -1661,6 +1661,15 @@ def test_manuscript(t):
     t.expect("応答率は、2024年度の81%から19ポイント下がった" in shown and "ch1-s1" not in shown and "(ノート)" not in shown,
              "finish.py text は、画面の文字だけを抜き出し、内部のIDは資料に出ない", shown[:200])
 
+    # 表紙と要約は、front.yaml がある資料だけに置く
+    plain = finish.entries(deck)
+    (deck / "front.yaml").write_text("title: 応答率の報告\nlines:\n  - {label: 読み手, text: 担当者}\n", encoding="utf-8")
+    rows = finish.entries(deck)
+    t.expect([e["id"] for e in rows[:3]] == ["cover", "summary", "toc"] and [e["no"] for e in rows] == list(range(1, len(plain) + 3))
+             and rows[1]["point"] == C.yaml.safe_load((deck / "02-claims.yaml").read_text(encoding="utf-8"))["summary"],
+             "front.yaml がある資料は、表紙と要約が先頭に入り、ページ番号が続く", f"{[(e['no'], e['id']) for e in rows[:4]]}")
+    (deck / "front.yaml").unlink()
+
     # 壊した版
     spec = deck / "07-slides" / "ch1.yaml"
     kept = spec.read_text(encoding="utf-8")

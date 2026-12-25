@@ -2509,7 +2509,7 @@ def deck_order(deck):
         add('appendix-cover', '付録の扉', 'appendix', lambda page: render_appendix_cover(deck, page))
         for sid in app:
             add(sid, '付録', 'appendix', lambda page, sid=sid: render_content(deck, sid, page))
-    for n, it in enumerate(seq, 1):
+    for n, it in enumerate(seq, getattr(deck, 'first_page', 1)):   # 表紙と要約を前に置く資料では、その分だけ後ろにずれる
         it['no'] = n
     pages = source_pages(deck, seq)
     for k, items in enumerate(pages, 1):
