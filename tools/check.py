@@ -3416,6 +3416,30 @@ def k04_34(d, r):
 CHAPTER_NO_RE = re.compile(r"第[0-9０-９]+[章節部]")
 
 
+# 版の番号、年、製品の型番などの数字の並び。前の英字と、後ろの単位まで含めて比べる。
+NUMBER_TOKEN_RE = re.compile(r"(?:[A-Za-z]+-?)?[0-9]+(?:[.\-:][0-9]+)*(?:\.x)?(?:時台|年度|[版年月日時分秒件度])?")
+
+
+def join_unit(x):
+    """数字と、その後ろの単位の間の空白を除く。"""
+    return re.sub(r"(?<=[0-9x])[ \t]+(?=[版年月日時分秒件度])", "", x)
+
+
+def unvalued_text(facts):
+    """値(value)のない事実の、文、限定、時点、出典の文字。この中にそのままある数字は、事実の文字の通りに書いてよい。"""
+    out = []
+    for f in facts:
+        if f.get("value") is None:
+            out += [str(f.get(k) or "") for k in ("statement", "as_of", "source")] + [str(q) for q in as_list(f.get("qualifiers"))]
+            out += [f"{y}年" for y in re.findall(r"^((?:19|20)[0-9]{2})-[0-9]{2}", str(f.get("as_of") or ""))]
+    return "\n".join(map(join_unit, out))
+
+
+def number_in(token, text):
+    """数字の並び token が、text に、前後の数字まで含めてそのままあるか。"""
+    return re.search(r"(?<![0-9A-Za-z.\-])" + re.escape(token) + r"(?![0-9])(?![.\-][0-9])", text) is not None
+
+
 @check("K07-11", "K07-24", needs=[SOURCES, STORY])
 def k07_refs(d, r):
     known = d.all_ids()
@@ -3427,6 +3451,7 @@ def k07_refs(d, r):
         sid = s.get("id")
         body = s.get("body") if isinstance(s.get("body"), dict) else {}
         bad = []
+        plain = unvalued_text([d.facts[i] for i in as_list(s.get("sources")) if i in d.facts])
 
         def scan(x, path):
             if isinstance(x, bool) or x is None:
@@ -3437,7 +3462,9 @@ def k07_refs(d, r):
                 rest = strip_refs(x)
                 if is_verbatim(s, path):
                     return
-                if x not in known and re.search(r"[0-9０-９]", CHAPTER_NO_RE.sub("", ID_RE.sub("", rest))):
+                rest = join_unit(CHAPTER_NO_RE.sub("", ID_RE.sub("", rest)))
+                rest = NUMBER_TOKEN_RE.sub(lambda m: "" if number_in(m.group(), plain) else m.group(), rest)
+                if x not in known and re.search(r"[0-9０-９]", rest):
                     bad.append(f"{path}: {short(x, 30)}")
             elif isinstance(x, list):
                 for i, v in enumerate(x):
