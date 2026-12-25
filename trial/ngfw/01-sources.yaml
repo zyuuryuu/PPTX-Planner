@@ -276,7 +276,7 @@
     H3: neutral
   verified: true
 - id: F016
-  statement: 影響レベルが Unknown Target のとき、監視の対象のネットワークにあるホストが、ネットワークマップにない
+  statement: 影響レベルが Unknown Target のとき、送信元か宛先の、監視の対象のネットワークにあるホストが、ネットワークマップにない
   kind: fact
   source: Management Center Administration Guide 7.7, Intrusion Events
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
@@ -348,7 +348,7 @@
     H3: contradicts
   verified: true
 - id: F020
-  statement: 件数が多いという理由だけで、ルールを無効にしない
+  statement: 件数が多いという理由だけで、ルールを無効にしない。先に、反応する理由と、ポリシーの範囲、変数、アプリケーションの検出、しきい値の直しが要るかを確かめる
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices

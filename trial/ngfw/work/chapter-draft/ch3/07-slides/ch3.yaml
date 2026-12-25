@@ -1,0 +1,108 @@
+- id: ch3-s1
+  status: done
+  title: Fastpath と Trust
+  point: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "Fastpath", text: "設定する所は、プレフィルタ"}
+    - {label: "Fastpath", text: "外れるものは、以後の全ての検査と処理"}
+    - {label: "Trust", text: "設定する所は、アクセス制御"}
+    - {label: "Trust", text: "外れるものは、侵入の検査とネットワーク検出だけ"}
+    - {label: "対象の版", text: "7.7 版"}
+  sources: [F023, F024]
+- id: ch3-s2
+  status: done
+  title: 検査から外す通信の条件
+  point: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。スキャナの通信が誤検知を生むことの限定で、要点は Fastpath の使い所だけを述べる
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "はじめに確かめること", text: "信頼できる通信か"}
+    - {label: "次に確かめること", text: "セキュリティ機能の効果がない通信か"}
+    - {label: "両方が「はい」の場合", text: "Fastpath を設定する"}
+    - {label: "設定できる通信の例", text: "スキャナの通信"}
+    - {label: "どちらかが「いいえ」の場合", text: "Fastpath を使わない"}
+    - {label: "対象の版", text: "7.7 版"}
+  sources: [F025, F026]
+- id: ch3-s3
+  status: done
+  title: ルールの動作と侵入イベント
+  point: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "Alert", text: "侵入イベントを残す"}
+    - {label: "Alert", text: "パケットも接続も落とさない"}
+    - {label: "Disable", text: "侵入イベントを残さない"}
+    - {label: "Disable", text: "そのルールで通信を照合しない"}
+    - {label: "Pass（自作のルールだけ）", text: "侵入イベントを残さない"}
+    - {label: "Pass（自作のルールだけ）", text: "以後の Snort のルールで評価せずに、パケットを通す"}
+  sources: [F028, F029, F030, F031]
+- id: ch3-s4
+  status: done
+  title: しきい値と抑制の働き
+  point: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  not_copied:
+  - qualifier: 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+    reason: 要点の範囲に関わらない。しきい値に向くルールの限定で、要点は向くルールに触れない
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。性能の問題と、イベントが出ないまま落ちることの限定で、要点はどちらにも触れない
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "しきい値", text: "減らすものは、侵入イベント"}
+    - {label: "しきい値", text: "一定の時間に出す侵入イベントを、決まった件数までとする"}
+    - {label: "Snort 3 の全体のしきい値（7.2 版の時点）", text: "ルールと宛先の IP アドレスごとに、60秒に1件まで"}
+    - {label: "Snort 3 の全体のしきい値（7.2 版の時点）", text: "固定の値で、変えられない"}
+    - {label: "抑制", text: "減らすものは、侵入イベント"}
+    - {label: "抑制", text: "侵入イベントが出なくなる（2014年の文書）"}
+    - {label: "抑制の注意", text: "通信を落とすルールは働き続け、侵入イベントを出さないまま通信が落ちる場合がある（2014年の文書）"}
+    - {label: "しきい値と抑制の両方の注意", text: "ルールごとの設定で、全てのポリシーに効く（Snort 3、7.2 版の時点）"}
+  verbatim:
+  - {path: "body.data[2].text", kind: example}
+  sources: [F034, F035, F036, F037, F071]
+- id: ch3-s5
+  status: done
+  title: 変更の範囲の絞り方
+  point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {text: "いちばん狭い変更を選ぶ"}
+    - {label: "狭い変更の例", text: "ルールを、適切なアプリケーションかネットワークに限る"}
+    - {label: "調整の目的", text: "検知の範囲を弱めずに、誤検知を減らす"}
+  sources: [F039, F041]
+- id: ch3-s6
+  status: done
+  title: 新旧の文書の勧め方
+  point: 2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲がいちばん狭い変更を挙げる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "2014年の技術文書（2014-07-10）", text: "挙げる方法は、信頼する通信を検査なしで通すこと"}
+    - {label: "2014年の技術文書（2014-07-10）", text: "設定の例は、侵入ポリシーを付けない Trust か Allow"}
+    - {label: "新しい文書（10.1 版）", text: "挙げる方法は、いちばん狭い変更を選ぶこと"}
+    - {label: "新しい文書（10.1 版）", text: "設定の例は、適切なアプリケーションかネットワークにルールを限ること"}
+  sources: [F039, F040]

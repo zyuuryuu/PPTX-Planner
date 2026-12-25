@@ -77,7 +77,7 @@
   section: ch1-2
   question: 通信を止めずに、誤検知を見つけられるか
   title: 誤検知の多いルールの洗い出し
-  point: 検知モードでは、防御モードを選ぶ前に、誤検知の多い Block のルールを通信を止めずに見つけられる
+  point: 検知モードで Block のルールをアラートだけにし、防御モードを選ぶ前に、誤検知の多いルールを見つける
   qualifiers:
   - 検知モード
   - 防御モードを選ぶ前
@@ -97,7 +97,7 @@
   qualifiers: []
   not_copied:
   - qualifier: 条件の1つ
-    reason: 要点の範囲に関わらない。Vulnerable になる条件の限定で、要点は個々の段階の条件を述べない
+    reason: 中身の見出し「Vulnerable になる条件の例」が、別の言い方で述べている
   provenance: cited
   from:
   - Q2.1
@@ -182,11 +182,11 @@
   section: ch3-1
   question: 信頼する通信なら、検査から外すほうが早いのではないか
   title: 検査から外す通信の条件
-  point: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+  point: Fastpath は、スキャナの通信のように、信頼でき、セキュリティ機能の効果がない通信に使う
   qualifiers: []
   not_copied:
   - qualifier: 場合がある
-    reason: 要点の範囲に関わらない。スキャナの通信が誤検知を生むことの限定で、要点は Fastpath の使い所だけを述べる
+    reason: 要点の範囲に関わらない。スキャナの通信が誤検知を生むことの限定で、要点も中身も、そのことに触れない
   provenance: cited
   from:
   - Q3.1
@@ -398,7 +398,7 @@
   section: ch4-4
   question: URL の誤った遮断を、どう直すか
   title: URL の誤った遮断の直し方
-  point: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+  point: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てる
   qualifiers:
   - 分類や評価に同意できないとき
   not_copied: []
@@ -466,7 +466,6 @@
   from:
   - Q5.2
   evidence:
-  - F046
   - F047
   - F048
   - F070

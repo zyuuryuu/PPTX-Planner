@@ -1,0 +1,94 @@
+- id: ch1-s1
+  status: done
+  title: 土台に選ぶ基本ポリシー
+  point: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+  qualifiers: []
+  not_copied:
+  - qualifier: 見込み
+    reason: 要点の範囲に関わらない。要点は選ぶポリシーを述べ、調整の量に触れない
+  - qualifier: 検知の範囲の試験と、パッシブの構成
+    reason: 要点の範囲に関わらない。Maximum Detection の限定で、要点はそのポリシーに触れない
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "Balanced Security and Connectivity の推奨の範囲", text: "推奨される基本ポリシー（10.1 版）"}
+    - {label: "Maximum Detection の推奨の範囲", text: "検知の範囲の試験と、パッシブの構成でだけ推奨（10.1 版）"}
+    - {label: "選ぶときの注意", text: "有効なルールの多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込み（7.3 版）"}
+  sources: [F001, F002, F003]
+- id: ch1-s2
+  status: done
+  title: HOME_NET の設定値
+  point: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。誤検知が増えることの限定で、要点は設定する値だけを述べる
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "変更前の HOME_NET の値", text: "any（既定値）"}
+    - {label: "変更前の HOME_NET の値", text: "既定の any では、誤検知が増える場合がある（7.3 版）"}
+    - {label: "変更後の HOME_NET の値", text: "ファイアウォールが守るネットワーク（10.1 版）"}
+  sources: [F004, F005]
+- id: ch1-s3
+  status: done
+  title: EXTERNAL_NET の扱い
+  point: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+  qualifiers:
+  - 内部の機器で誤検知が多すぎる場合
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "10.1 版の文書（Threat Protection Best Practices）", text: "対象の変数: HOME_NET のほかの変数"}
+    - {label: "10.1 版の文書（Threat Protection Best Practices）", text: "案内の内容: 値を変えないことを推奨"}
+    - {label: "7.3 版の文書（Intrusion Policy）", text: "対象の変数: EXTERNAL_NET"}
+    - {label: "7.3 版の文書（Intrusion Policy）", text: "案内の内容: 内部の機器で誤検知が多すぎる場合は、HOME_NET を除くことを検討"}
+  sources: [F006, F007]
+- id: ch1-s4
+  status: done
+  title: 推奨ルールを使う時期
+  point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+  qualifiers:
+  - ネットワーク検出が代表的なホストの情報を集めた後
+  not_copied:
+  - qualifier: 境界の機器だけの構成
+    reason: 要点の範囲に関わらない。情報を得にくい構成の限定で、要点は実行の時期だけを述べる
+  - qualifier: おそれがある
+    reason: 要点の範囲に関わらない。情報を得にくい構成の限定で、要点は実行の時期だけを述べる
+  - qualifier: 既定
+    reason: 要点の範囲に関わらない。ネットワーク検出の既定のルールの限定で、要点はその設定に触れない
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "最初に行うこと", text: "ネットワーク検出で、代表的なホストの情報を集める"}
+    - {label: "最初に確かめること", text: "ホストを検出するルールか（既定のルールはアプリケーションだけを検出）"}
+    - {label: "最初に確かめること", text: "境界の機器だけの構成ではないか（内部の通信が十分に見えていないおそれがある、7.3 版）"}
+    - {label: "次に行うこと", text: "推奨ルールを実行する"}
+    - {label: "推奨ルールの働き", text: "ホストの情報から、環境に当てはまるルールを決める"}
+    - {label: "次に確かめること", text: "代表的なホストの情報が集まった後か（10.1 版）"}
+    - {label: "最後に行うこと", text: "変更を適用する"}
+    - {label: "最後に確かめること", text: "変更の案を見直したか（10.1 版）"}
+  sources: [F008, F009, F010, F011]
+- id: ch1-s5
+  status: done
+  title: 誤検知の多いルールの洗い出し
+  point: 検知モードでは、防御モードを選ぶ前に、誤検知の多い Block のルールを通信を止めずに見つけられる
+  qualifiers:
+  - 検知モード
+  - 防御モードを選ぶ前
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "検知モードの使いどころ", text: "防御モードを選ぶ前に使える方法"}
+    - {label: "最初に行うこと", text: "検知モードで、Block のルールをアラートだけにする"}
+    - {label: "最初に確かめること", text: "Block のルールに一致しても、アラートだけが出ること"}
+    - {label: "次に行うこと", text: "出たアラートから、誤検知の多いルールを見つける"}
+    - {label: "最後に行うこと", text: "防御モードを選ぶ"}
+  sources: [F012, F013]

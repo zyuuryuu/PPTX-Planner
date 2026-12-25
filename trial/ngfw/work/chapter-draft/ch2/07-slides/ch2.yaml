@@ -1,0 +1,79 @@
+- id: ch2-s1
+  status: done
+  title: 影響レベルの元になる情報
+  point: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  qualifiers: []
+  not_copied:
+  - qualifier: 条件の1つ
+    reason: 要点の範囲に関わらない。Vulnerable になる条件の限定で、要点は個々の段階の条件を述べない
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "影響レベルの元になる情報", text: "侵入のデータ"}
+    - {label: "影響レベルの元になる情報", text: "ネットワーク検出のデータ"}
+    - {label: "影響レベルの元になる情報", text: "脆弱性の情報"}
+    - {label: "Vulnerable になる条件の1つ", text: "送信元か宛先のホストがネットワークマップにある。かつ、脆弱性がそのホストに対応付いている。"}
+  sources: [F014, F015]
+- id: ch2-s2
+  status: done
+  title: ホストの情報の不備による影響
+  point: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+  qualifiers:
+  - 影響レベルが Unknown Target のとき
+  - NetFlow のデータから加えたホスト
+  not_copied:
+  - qualifier: 受動的な検出でホストの情報が不正確なとき
+    reason: 要点の範囲に関わらない。機器の置き場所を見直す場合の限定で、要点は置き場所に触れない
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "NetFlow のデータから加えたホスト", text: "OS の情報がない"}
+    - {label: "NetFlow のデータから加えたホスト", text: "OS の情報がないため、影響レベルを Vulnerable にできない"}
+    - {label: "影響レベルが Unknown Target のとき", text: "監視対象のネットワークのホストが、ネットワークマップにない"}
+  sources: [F016, F021]
+- id: ch2-s3
+  status: done
+  title: パケットビューで見る情報
+  point: パケットビューは、パケットの転送を無効にした機器を除き、ルールに関わるパケットの情報を示す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "確かめる問い", text: "パケットの転送を無効にした機器のイベントか"}
+    - {label: "いいえの場合", text: "イベントを起こしたルールに関わるパケットの情報が、パケットビューで見られる"}
+    - {label: "はいの場合", text: "パケットビューにパケットの情報が入らない"}
+  sources: [F017, F018]
+- id: ch2-s4
+  status: done
+  title: 件数の多いイベントの原因
+  point: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "件数の多い侵入イベント", text: "原因が候補のどれに当たるかを判断する"}
+    - {label: "公式の文書が挙げる原因の候補", text: "攻撃"}
+    - {label: "公式の文書が挙げる原因の候補", text: "脆弱なサービス"}
+    - {label: "公式の文書が挙げる原因の候補", text: "想定どおりのアプリケーションの動作"}
+    - {label: "公式の文書が挙げる原因の候補", text: "スキャナ"}
+    - {label: "公式の文書が挙げる原因の候補", text: "プロトコルの検出の問題"}
+    - {label: "公式の文書が挙げる原因の候補", text: "変数の誤り"}
+  sources: [F019]
+- id: ch2-s5
+  status: done
+  title: イベントの件数とルールの扱い
+  point: 件数が多いという理由だけで、ルールを無効にしない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {text: "件数が多いという理由だけで、ルールを無効にしない"}
+  sources: [F020]
