@@ -6,7 +6,7 @@ ch2-s2 @3f236e k.put(k.scale((0, 80, 90), (1, 55, 75), (2, 25, 35), (3, 0, 20)),
 ch2-s4 @8e00c5 k.put(k.bars((0, 68.1, None, None), (1, 36.8, None, None)), k.reason(("事実", None, [2]), ("事実", None, [3]), ("事実", None, [4]), ("判断", None, [5])))
 ch2-s5 @8e00c5 k.put(k.bars((1, 14, None, None), (2, 122, None, None)), k.reason(("事実", None, [0]), ("事実", None, [3]), ("判断", None, [4]), ("事実", None, [5])))
 ch3-s1 @8e00c5 k.mark("事実") ;; k.put(k.notes(0), k.panels([1, 2], [3, 4, 5]))
-ch3-s2 @8e00c5 k.put(k.notes(0), k.panels([1, 2], [3], [4], kinds=["main", "plain", "warn"]), k.reason(("判断", None, [5])))
+ch3-s2 @3f236e k.put(k.notes(0, 2), k.panels([2, 3], [4], [5], kinds=["main", "plain", "warn"]), k.reason(("判断", None, [6])))
 ch3-s3 @c67ba5 k.mark("事実") ;; k.put(k.flow(0, 3, kinds=["warn", "line", "main"]))
 ch3-s4 @a51704 k.put(k.reason(("事実", None, [0], [5]), ("予測", None, [1], [6]), ("判断", None, [2]), ("判断", None, [11], [7]), ("判断", None, [3], [8]), ("提案", None, [4], [9]), heads=[k.kind(0), k.kind(5)], label_w=1.35), k.notes(10))
 ch3-s6 @c67ba5 k.mark("事実") ;; k.put(k.panels([0, 1], [2], kinds=["main", "line"]))
