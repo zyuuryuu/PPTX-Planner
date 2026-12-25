@@ -1,0 +1,217 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch5
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 対比するスライドは、左右の2つを同じ項目の行で比べ、同じ順に並べる
+  - 手順のスライドは、左から右に3段か4段で並べ、段ごとに、行うことと確かめることを書く
+  - 枝分かれのスライドは、問いを1つか2つに絞り、行き先に、行う操作を書く
+  - 推奨されるほうを1つの強調の色で示し、ほかの箇所に同じ色を使わない
+  - 版による違いは、図の中の近い場所に、版の番号とともに書く
+  slides:
+  - id: ch5-s1
+    relation: list
+    real: false
+    reason: 比べる4つの項目は互いに独立していて、順序や上下の関係がないため
+  - id: ch5-s2
+    relation: causality
+    real: false
+    reason: null
+  - id: ch5-s3
+    relation: branching-flow
+    real: false
+    reason: null
+  - id: ch5-s4
+    relation: statement
+    real: false
+    reason: 報告する先を1つ述べ、比べる相手や順序がないため
+slides:
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 変更の前後で、何を比べるか
+  title: 変更の前後で比べる項目
+  point: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+  qualifiers:
+  - 大きな検査の変更
+  not_copied: []
+  provenance: cited
+  from:
+  - Q5.1
+  evidence:
+  - F045
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 変更の前に戻すと、何が起きるか
+  title: ロールバックが接続に与える影響
+  point: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+  qualifiers: []
+  not_copied:
+  - qualifier: 現在の版より前
+    reason: 要点が「前の版」と別の言い方で述べている
+  provenance: cited
+  from:
+  - Q5.1
+  evidence:
+  - F043
+  - F044
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-2
+  question: 独自に変えた設定は、そのまま残してよいか
+  title: 残った設定と登録
+  point: 手動で有効にしたルールと例外の登録は、今も要るかを定期的に見直す
+  qualifiers:
+  - 手動で有効にしたルール
+  not_copied: []
+  provenance: cited
+  from:
+  - Q5.2
+  evidence:
+  - F046
+  - F047
+  - F048
+  - F070
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 調整しても残る誤検知は、どうするか
+  title: 調整しても残る誤検知の扱い
+  point: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q5.3
+  evidence:
+  - F049
+facts:
+- id: F043
+  statement: ロールバックは、既存の接続を全て切り、ルーティングテーブルを初期化する
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Configuration Deployment
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F044
+  statement: ロールバックで戻せるのは、現在の版より前の直近10版までである
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Configuration Deployment
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 現在の版より前
+  origin: Cisco
+  verified: true
+- id: F045
+  statement: 大きな検査の変更の前後で、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を比べる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 大きな検査の変更
+  origin: Cisco
+  verified: true
+- id: F046
+  statement: LSP の更新の頻度は、毎週火曜日と木曜日である
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F047
+  statement: ルールの更新は、独自に変えた設定を上書きしない
+  kind: fact
+  source: Management Center Administration Guide 7.6, Updates
+  as_of: 7.6 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F048
+  statement: 手動で有効にしたルールは、今も要るかを定期的に見直す
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 手動で有効にしたルール
+  origin: Cisco
+  verified: true
+- id: F049
+  statement: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F070
+  statement: Do Not Block の登録、EVE の例外、URL の例外、復号の除外は定期的に見直し、要らなくなった登録を消す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 5
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

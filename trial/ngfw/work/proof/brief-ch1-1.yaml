@@ -1,0 +1,302 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch1
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 対比するスライドは、左右の2つを同じ項目の行で比べ、同じ順に並べる
+  - 手順のスライドは、左から右に3段か4段で並べ、段ごとに、行うことと確かめることを書く
+  - 枝分かれのスライドは、問いを1つか2つに絞り、行き先に、行う操作を書く
+  - 推奨されるほうを1つの強調の色で示し、ほかの箇所に同じ色を使わない
+  - 版による違いは、図の中の近い場所に、版の番号とともに書く
+  slides:
+  - id: ch1-s1
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch1-s2
+    relation: contrast-before-after
+    real: false
+    reason: null
+  - id: ch1-s3
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch1-s4
+    relation: process
+    real: false
+    reason: null
+  - id: ch1-s5
+    relation: process
+    real: false
+    reason: null
+slides:
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  question: どの基本ポリシーを選べばよいか
+  title: 土台に選ぶ基本ポリシー
+  point: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+  qualifiers: []
+  not_copied:
+  - qualifier: 見込み
+    reason: 要点の範囲に関わらない。要点は選ぶポリシーを述べ、調整の量に触れない
+  - qualifier: 検知の範囲の試験と、パッシブの構成
+    reason: 要点の範囲に関わらない。Maximum Detection の限定で、要点はそのポリシーに触れない
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F001
+  - F002
+  - F003
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-1
+  question: 変数の HOME_NET には、何を設定するか
+  title: HOME_NET の設定値
+  point: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。誤検知が増えることの限定で、要点は設定する値だけを述べる
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F004
+  - F005
+- id: ch1-s3
+  chapter: ch1
+  section: ch1-1
+  question: EXTERNAL_NET も変えてよいか
+  title: EXTERNAL_NET の扱い
+  point: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+  qualifiers:
+  - 内部の機器で誤検知が多すぎる場合
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F006
+  - F007
+- id: ch1-s4
+  chapter: ch1
+  section: ch1-2
+  question: 推奨ルールは、いつ使えばよいか
+  title: 推奨ルールを使う時期
+  point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+  qualifiers:
+  - ネットワーク検出が代表的なホストの情報を集めた後
+  not_copied:
+  - qualifier: 境界の機器だけの構成
+    reason: 要点の範囲に関わらない。情報を得にくい構成の限定で、要点は実行の時期だけを述べる
+  - qualifier: おそれがある
+    reason: 要点の範囲に関わらない。情報を得にくい構成の限定で、要点は実行の時期だけを述べる
+  - qualifier: 既定
+    reason: 要点の範囲に関わらない。ネットワーク検出の既定のルールの限定で、要点はその設定に触れない
+  provenance: cited
+  from:
+  - Q1.3
+  evidence:
+  - F008
+  - F009
+  - F010
+  - F011
+- id: ch1-s5
+  chapter: ch1
+  section: ch1-2
+  question: 通信を止めずに、誤検知を見つけられるか
+  title: 誤検知の多いルールの洗い出し
+  point: 検知モードでは、防御モードを選ぶ前に、誤検知の多い Block のルールを通信を止めずに見つけられる
+  qualifiers:
+  - 検知モード
+  - 防御モードを選ぶ前
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.4
+  evidence:
+  - F012
+  - F013
+facts:
+- id: F001
+  statement: 有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込みである
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 見込み
+  origin: Cisco
+  verified: true
+- id: F002
+  statement: Balanced Security and Connectivity が、推奨される基本ポリシーである
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F003
+  statement: Maximum Detection は、検知の範囲の試験と、パッシブの構成でだけ推奨される
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 検知の範囲の試験と、パッシブの構成
+  origin: Cisco
+  verified: true
+- id: F004
+  statement: HOME_NET と EXTERNAL_NET の既定値は any で、誤検知が増える場合がある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F005
+  statement: HOME_NET に、ファイアウォールが守るネットワークを設定する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F006
+  statement: HOME_NET のほかの変数の値は、変えないことが推奨される
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F007
+  statement: 内部の機器で誤検知が多すぎる場合は、EXTERNAL_NET から HOME_NET を除くことを検討する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 内部の機器で誤検知が多すぎる場合
+  origin: Cisco
+  verified: true
+- id: F008
+  statement: 推奨ルールの機能は、ホストの情報を使い、どのルールが環境に当てはまるかを決める
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F009
+  statement: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - ネットワーク検出が代表的なホストの情報を集めた後
+  origin: Cisco
+  verified: true
+- id: F010
+  statement: 境界の機器だけの構成では、正確なホストの情報を得られるほど内部の通信が見えていないおそれがある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 境界の機器だけの構成
+  - おそれがある
+  origin: Cisco
+  verified: true
+- id: F011
+  statement: 既定のネットワーク検出のルールは、アプリケーションだけを検出し、ホストとユーザーは検出しない
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 既定
+  origin: Cisco
+  verified: true
+- id: F012
+  statement: 検知モードでは、Block のルールに一致してもアラートだけを出す
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - 検知モード
+  origin: Cisco
+  verified: true
+- id: F013
+  statement: 防御モードを選ぶ前に、Block のルールをアラートだけにして、誤検知の多いルールを見つける方法がある
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Create a custom snort 3 intrusion policy
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - 防御モードを選ぶ前
+  origin: Cisco
+  verified: true
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 5
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

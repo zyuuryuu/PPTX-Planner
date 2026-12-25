@@ -1,0 +1,84 @@
+slides:
+- id: ch3-s1
+  relation: contrast-options
+  real: false
+  show: 左に Fastpath、右に Trust を置き、同じ2行で比べる。1行目は設定する所で、左が「プレフィルタ」、右が「アクセス制御」。2行目は外れるもので、左が「以後の全ての検査と処理」、右が「侵入の検査とネットワーク検出だけ」。版は「7.7 版」と図の近くに書く
+  focus: 外れるものの行で、Fastpath は以後の全て、Trust は侵入の検査とネットワーク検出の2つだけと、範囲が違うこと
+  facts:
+  - F023
+  - F024
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch3-s2
+  relation: branching-flow
+  real: false
+  show: 左から問いを2つ並べる。1つ目は「信頼できる通信か」、2つ目は「セキュリティ機能の効果がない通信か」。両方が「はい」のときの行き先に「Fastpath を設定する」と書き、設定できる通信の例としてスキャナの通信を添える。どちらかが「いいえ」のときの行き先は「Fastpath を使わない」とする。版は「7.7 版」と行き先の近くに書く
+  focus: 信頼できるだけでは Fastpath に進まず、セキュリティ機能の効果がないことも満たして初めて進むこと
+  facts:
+  - F025
+  - F026
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch3-s3
+  relation: list
+  relation_reason: 3つの動作は互いに独立していて、2案の対比に収まらず、順序や上下の関係もないため
+  real: false
+  show: Alert、Disable、Pass の3つを上から並べ、それぞれに侵入イベントの有無と通信の扱いを書く。Alert は「イベントを残す」「パケットも接続も落とさない」。Disable は「イベントを残さない」「そのルールで照合しない」。Pass は「イベントを残さない」「以後の Snort のルールで評価せずに通す」とし、名前の横に「自作のルールだけ」と書く
+  focus: イベントの有無の欄で「残す」は Alert の1つだけで、Disable と、自作のルールで使う Pass は「残さない」こと
+  facts:
+  - F028
+  - F029
+  - F030
+  - F031
+  axis: 侵入イベントを残すかどうか
+  base: none
+  holds: []
+- id: ch3-s4
+  relation: contrast-options
+  real: false
+  show: '左にしきい値、右に抑制を置き、同じ2行で比べる。1行目は減らすもので、左右とも「侵入イベント」。2行目はイベントの出方で、左が「決まった件数までに限る。例: Snort 3 の全体のしきい値は、ルールと宛先の IP アドレスごとに60秒に1件まで(7.2 版の時点)」、右が「出なくなる」。右の列の下に「通信を落とすルールは働き続け、イベントが出ないまま通信が落ちる場合がある」と注記する'
+  focus: しきい値も抑制も減らすのは侵入イベントで、抑制してイベントが出なくなっても、通信を落とすルールは働き続けること
+  facts:
+  - F034
+  - F035
+  - F036
+  - F037
+  - F038
+  - F071
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch3-s5
+  relation: statement
+  relation_reason: 選び方の決まりを1つ述べ、根拠の事実に比べる項目がないため
+  real: false
+  show: 中央に「いちばん狭い変更を選ぶ」と大きく書く。すぐ下に、狭い変更の例として「ルールを、適切なアプリケーションかネットワークに限る」と書き、その下に、調整の目的として「検知の範囲を弱めずに、誤検知を減らす」と小さく添える
+  focus: 方法を選ぶ基準は変更の狭さで、ルールを適切なアプリケーションかネットワークに限ることがその例であること
+  facts:
+  - F039
+  - F041
+  axis: null
+  base: none
+  holds: []
+- id: ch3-s6
+  relation: contrast-options
+  real: false
+  show: 左に2014年の技術文書(2014-07-10)、右に新しい文書(10.1 版、2026-09)を置き、同じ2行で比べる。1行目は挙げる方法で、左が「信頼する通信を検査なしで通す」、右が「いちばん狭い変更を選ぶ」。2行目は具体的な設定で、左が「侵入ポリシーを付けない Trust か Allow」、右が「適切なアプリケーションかネットワークにルールを限る」。推奨の強調は右だけに付ける
+  focus: 挙げる方法が、2014年の文書では信頼する通信を検査なしで通すこと、新しい文書ではいちばん狭い変更を選ぶことと、違っていること
+  facts:
+  - F039
+  - F040
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+issues: []

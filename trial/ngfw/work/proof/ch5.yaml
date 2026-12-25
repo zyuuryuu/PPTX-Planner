@@ -1,0 +1,51 @@
+slides:
+- id: ch5-s1
+  relation: list
+  relation_reason: 比べる4つの項目は互いに独立していて、順序や上下の関係がないため
+  real: false
+  show: 表の行に、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用の4つを置く。列は左を「変更の前」、右を「変更の後」とし、4行とも左右を見比べる形にする。表の上に「大きな検査の変更」と書く
+  focus: 大きな検査の変更では、4つの項目のどれも、変更の前と後の両方を見て比べること
+  facts:
+  - F045
+  axis: 変更の前後で比べる項目
+  base: none
+  holds: []
+- id: ch5-s2
+  relation: causality
+  real: false
+  show: 左に原因の「ロールバックで設定を前の版に戻す」、右に結果の「既存の接続が全て切れる」を置き、左から右への矢印1本で結ぶ。左の箱の中に「戻せるのは、現在の版より前の直近10版まで」と添え、図の近くに「7.7 版」と書く
+  focus: ロールバックをすると、既存の接続が一部ではなく全て切れること
+  facts:
+  - F043
+  - F044
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch5-s3
+  relation: branching-flow
+  real: false
+  show: 起点に「独自に変えた設定は、ルールの更新で上書きされない(7.6 版)」を置く。問いは「残っている設定はどちらか」の1つとする。一方の枝は「手動で有効にしたルール」で、行き先に「今も要るかを定期的に見直す(7.3 版)」と書く。他方の枝は「例外の登録(Do Not Block の登録、EVE の例外、URL の例外、復号の除外)」で、行き先に「定期的に見直し、要らなくなった登録を消す(10.1 版)」と書く
+  focus: 手動で有効にしたルールと例外の登録の、どちらの枝も、定期的な見直しに行き着くこと
+  facts:
+  - F046
+  - F047
+  - F048
+  - F070
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch5-s4
+  relation: statement
+  relation_reason: 報告する先を1つ述べ、比べる相手や順序がないため
+  real: false
+  show: 「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」の1文を中央に大きく置き、「Cisco の技術サポート」だけを強調の色にする
+  focus: 害のない通信でアラートを出すルールの報告先が、Cisco の技術サポートであること
+  facts:
+  - F049
+  axis: null
+  base: none
+  holds: []
+issues: []

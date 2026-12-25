@@ -1,0 +1,527 @@
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+note: tools/proof_brief.py --skeleton が上流の成果物から抜き出した。直さない
+slides:
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  question: どの基本ポリシーを選べばよいか
+  title: 土台に選ぶ基本ポリシー
+  point: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+  evidence:
+  - F001
+  - F002
+  - F003
+  provenance: cited
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-1
+  question: 変数の HOME_NET には、何を設定するか
+  title: HOME_NET の設定値
+  point: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+  evidence:
+  - F004
+  - F005
+  provenance: cited
+- id: ch1-s3
+  chapter: ch1
+  section: ch1-1
+  question: EXTERNAL_NET も変えてよいか
+  title: EXTERNAL_NET の扱い
+  point: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+  evidence:
+  - F006
+  - F007
+  provenance: cited
+- id: ch1-s4
+  chapter: ch1
+  section: ch1-2
+  question: 推奨ルールは、いつ使えばよいか
+  title: 推奨ルールを使う時期
+  point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+  evidence:
+  - F008
+  - F009
+  - F010
+  - F011
+  provenance: cited
+- id: ch1-s5
+  chapter: ch1
+  section: ch1-2
+  question: 通信を止めずに、誤検知を見つけられるか
+  title: 誤検知の多いルールの洗い出し
+  point: 検知モードでは、防御モードを選ぶ前に、誤検知の多い Block のルールを通信を止めずに見つけられる
+  evidence:
+  - F012
+  - F013
+  provenance: cited
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルは、何を示すのか
+  title: 影響レベルの元になる情報
+  point: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  evidence:
+  - F014
+  - F015
+  provenance: cited
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルは、いつ信じられないのか
+  title: ホストの情報の不備による影響
+  point: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+  evidence:
+  - F016
+  - F021
+  - F022
+  provenance: cited
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルのほかに、何を見て確かめるか
+  title: パケットビューで見る情報
+  point: パケットビューは、パケットの転送を無効にした機器を除き、ルールに関わるパケットの情報を示す
+  evidence:
+  - F017
+  - F018
+  provenance: cited
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-2
+  question: 件数の多いイベントは、何が原因か
+  title: 件数の多いイベントの原因
+  point: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+  evidence:
+  - F019
+  provenance: cited
+- id: ch2-s5
+  chapter: ch2
+  section: ch2-2
+  question: 件数が多ければ、ルールを止めてよいか
+  title: イベントの件数とルールの扱い
+  point: 件数が多いという理由だけで、ルールを無効にしない
+  evidence:
+  - F020
+  provenance: cited
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: 通信を検査から外すと、何の検査が外れるか
+  title: Fastpath と Trust
+  point: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+  evidence:
+  - F023
+  - F024
+  provenance: cited
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: 信頼する通信なら、検査から外すほうが早いのではないか
+  title: 検査から外す通信の条件
+  point: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+  evidence:
+  - F025
+  - F026
+  provenance: cited
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-1
+  question: ルールの動作を変えると、検知はどうなるか
+  title: ルールの動作と侵入イベント
+  point: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+  evidence:
+  - F028
+  - F029
+  - F030
+  - F031
+  provenance: cited
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-1
+  question: 抑制としきい値は、何を減らすのか
+  title: しきい値と抑制の働き
+  point: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+  evidence:
+  - F034
+  - F035
+  - F036
+  - F037
+  - F038
+  - F071
+  provenance: cited
+- id: ch3-s5
+  chapter: ch3
+  section: ch3-2
+  question: 方法が複数あるとき、どれから選ぶか
+  title: 変更の範囲の絞り方
+  point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+  evidence:
+  - F039
+  - F041
+  provenance: cited
+- id: ch3-s6
+  chapter: ch3
+  section: ch3-2
+  question: 新旧の文書で、勧め方はどう違うか
+  title: 新旧の文書の勧め方
+  point: 2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲がいちばん狭い変更を挙げる
+  evidence:
+  - F039
+  - F040
+  provenance: cited
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: EVE は、どのモードで始めるか
+  title: EVE の初めのモード
+  point: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+  evidence:
+  - F050
+  - F051
+  provenance: cited
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: EVE の誤検知は、どう例外にするか
+  title: EVE の例外の範囲と理由
+  point: EVE の例外は、範囲を狭く保ち、理由を書く
+  evidence:
+  - F052
+  - F053
+  - F054
+  provenance: cited
+- id: ch4-s3
+  chapter: ch4
+  section: ch4-2
+  question: ポートスキャンの検出は、どの設定で始めるか
+  title: 検出モードと感度の初期設定
+  point: ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す
+  evidence:
+  - F055
+  - F060
+  provenance: cited
+- id: ch4-s4
+  chapter: ch4
+  section: ch4-2
+  question: 感度を下げれば、誤検知は減るか
+  title: 感度 Low の効果と見逃し
+  point: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+  evidence:
+  - F056
+  - F057
+  provenance: cited
+- id: ch4-s5
+  chapter: ch4
+  section: ch4-2
+  question: ポートスキャンの検出から、何を外してよいか
+  title: 検出から外す送信元
+  point: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+  evidence:
+  - F058
+  - F059
+  provenance: cited
+- id: ch4-s6
+  chapter: ch4
+  section: ch4-3
+  question: 独自のフィードは、すぐに遮断してよいか
+  title: 独自のフィードの始め方
+  point: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
+  evidence:
+  - F061
+  provenance: cited
+- id: ch4-s7
+  chapter: ch4
+  section: ch4-3
+  question: 誤って遮断した宛先を、どう外すか
+  title: Do Not Block に加える宛先
+  point: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+  evidence:
+  - F062
+  - F063
+  provenance: cited
+- id: ch4-s8
+  chapter: ch4
+  section: ch4-4
+  question: URL の評価は、どこまで遮断するか
+  title: URL の評価と遮断の範囲
+  point: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+  evidence:
+  - F064
+  - F065
+  provenance: cited
+- id: ch4-s9
+  chapter: ch4
+  section: ch4-4
+  question: URL の誤った遮断を、どう直すか
+  title: URL の誤った遮断の直し方
+  point: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+  evidence:
+  - F066
+  - F067
+  provenance: cited
+- id: ch4-s10
+  chapter: ch4
+  section: ch4-4
+  question: ファイルの誤った判定を、どう直すか
+  title: ファイルの判定の上書き
+  point: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+  evidence:
+  - F068
+  - F069
+  provenance: cited
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 変更の前後で、何を比べるか
+  title: 変更の前後で比べる項目
+  point: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+  evidence:
+  - F045
+  provenance: cited
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 変更の前に戻すと、何が起きるか
+  title: ロールバックが接続に与える影響
+  point: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+  evidence:
+  - F043
+  - F044
+  provenance: cited
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-2
+  question: 独自に変えた設定は、そのまま残してよいか
+  title: 残った設定と登録
+  point: 手動で有効にしたルールと例外の登録は、今も要るかを定期的に見直す
+  evidence:
+  - F046
+  - F047
+  - F048
+  - F070
+  provenance: cited
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 調整しても残る誤検知は、どうするか
+  title: 調整しても残る誤検知の扱い
+  point: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  evidence:
+  - F049
+  provenance: cited
+relations:
+- 区分: 数量
+  種類: 構成比
+  識別子: '`composition`'
+- 区分: 数量
+  種類: 項目の比較
+  識別子: '`item-comparison`'
+- 区分: 数量
+  種類: 推移
+  識別子: '`trend`'
+- 区分: 数量
+  種類: 分布
+  識別子: '`distribution`'
+- 区分: 数量
+  種類: 相関
+  識別子: '`correlation`'
+- 区分: 概念
+  種類: 手順
+  識別子: '`process`'
+- 区分: 概念
+  種類: 構造・階層
+  識別子: '`structure`'
+- 区分: 概念
+  種類: 2案の対比
+  識別子: '`contrast-options`'
+- 区分: 概念
+  種類: 前後の対比
+  識別子: '`contrast-before-after`'
+- 区分: 概念
+  種類: 因果
+  識別子: '`causality`'
+- 区分: 概念
+  種類: 位置づけ(2つの軸の上に対象を置く)
+  識別子: '`positioning`'
+- 区分: 概念
+  種類: 並列の列挙
+  識別子: '`list`'
+- 区分: 概念
+  種類: 言い切り(図表を使わず1文で述べる)
+  識別子: '`statement`'
+- 区分: 仕組みの記述
+  種類: 構成(部品と、そのつながりや配置)
+  識別子: '`architecture`'
+- 区分: 仕組みの記述
+  種類: 要素の関係(データや概念の間の関係)
+  識別子: '`entity-relation`'
+- 区分: 仕組みの記述
+  種類: やり取り(複数の主体の間のやり取りの順序)
+  識別子: '`interaction`'
+- 区分: 仕組みの記述
+  種類: 状態の遷移(取りうる状態と、移る条件)
+  識別子: '`state-transition`'
+- 区分: 仕組みの記述
+  種類: 分岐のある流れ(条件で分かれる処理の流れ)
+  識別子: '`branching-flow`'
+- 区分: 仕組みの記述
+  種類: 日程(作業の期間と前後関係)
+  識別子: '`schedule`'
+- 区分: 実物
+  種類: 実物の提示(画面、写真、文書の抜粋などを見せる)
+  識別子: '`exhibit`'
+facts:
+- id: F001
+  statement: 有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込みである
+- id: F002
+  statement: Balanced Security and Connectivity が、推奨される基本ポリシーである
+- id: F003
+  statement: Maximum Detection は、検知の範囲の試験と、パッシブの構成でだけ推奨される
+- id: F004
+  statement: HOME_NET と EXTERNAL_NET の既定値は any で、誤検知が増える場合がある
+- id: F005
+  statement: HOME_NET に、ファイアウォールが守るネットワークを設定する
+- id: F006
+  statement: HOME_NET のほかの変数の値は、変えないことが推奨される
+- id: F007
+  statement: 内部の機器で誤検知が多すぎる場合は、EXTERNAL_NET から HOME_NET を除くことを検討する
+- id: F008
+  statement: 推奨ルールの機能は、ホストの情報を使い、どのルールが環境に当てはまるかを決める
+- id: F009
+  statement: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+- id: F010
+  statement: 境界の機器だけの構成では、正確なホストの情報を得られるほど内部の通信が見えていないおそれがある
+- id: F011
+  statement: 既定のネットワーク検出のルールは、アプリケーションだけを検出し、ホストとユーザーは検出しない
+- id: F012
+  statement: 検知モードでは、Block のルールに一致してもアラートだけを出す
+- id: F013
+  statement: 防御モードを選ぶ前に、Block のルールをアラートだけにして、誤検知の多いルールを見つける方法がある
+- id: F014
+  statement: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+- id: F015
+  statement: 影響レベルが Vulnerable になる条件の1つは、送信元か宛先のホストがネットワークマップにあり、脆弱性がホストに対応付いていることである
+- id: F016
+  statement: 影響レベルが Unknown Target のとき、監視の対象のネットワークにあるホストが、ネットワークマップにない
+- id: F017
+  statement: パケットビューは、イベントを起こしたルールに関わるパケットの情報を示す
+- id: F018
+  statement: パケットの転送を無効にした機器のイベントでは、パケットビューにパケットの情報が入らない
+- id: F019
+  statement: 件数の多い侵入イベントでは、攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤りのどれが原因かを判断する
+- id: F020
+  statement: 件数が多いという理由だけで、ルールを無効にしない
+- id: F021
+  statement: NetFlow のデータから加えたホストには OS の情報がなく、影響レベルを Vulnerable にできない
+- id: F022
+  statement: 受動的な検出でホストの情報が不正確なときは、機器の置き場所を見直す
+- id: F023
+  statement: プレフィルタの Fastpath は、以後の全ての検査と処理を通さない
+- id: F024
+  statement: アクセス制御の Trust は、侵入の検査とネットワーク検出だけを免除する
+- id: F025
+  statement: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
+- id: F026
+  statement: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+- id: F028
+  statement: Alert は、イベントだけを生成し、パケットも接続も落とさない
+- id: F029
+  statement: Disable は、そのルールで通信を照合せず、イベントも生成しない
+- id: F030
+  statement: Pass は、自作のルールだけで使え、付属のルールでは使えない
+- id: F031
+  statement: Pass は、イベントを生成せず、以後の Snort のルールで評価せずにパケットを通す
+- id: F034
+  statement: 抑制するとイベントは出なくなるが、Snort は通信の処理を続けるため、性能の問題が起きる場合がある
+- id: F035
+  statement: 抑制しても、通信を落とすルールは働き続け、イベントが出ないまま通信が落ちる場合がある
+- id: F036
+  statement: Snort 3 では、抑制はルールごとの設定で、全てのポリシーに効く
+- id: F037
+  statement: Snort 3 では、しきい値はルールごとの設定で、全てのポリシーに効く
+- id: F038
+  statement: しきい値は、通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルールに向く
+- id: F039
+  statement: 変更は、適切なアプリケーションかネットワークにルールを限るなど、いちばん狭いものを選ぶ
+- id: F040
+  statement: 2014年の技術文書は、信頼する通信を検査なしで通す最善の方法として、侵入ポリシーを付けない Trust か Allow を挙げる
+- id: F041
+  statement: 調整は、検知の範囲を弱めずに誤検知を減らすものとする
+- id: F043
+  statement: ロールバックは、既存の接続を全て切り、ルーティングテーブルを初期化する
+- id: F044
+  statement: ロールバックで戻せるのは、現在の版より前の直近10版までである
+- id: F045
+  statement: 大きな検査の変更の前後で、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を比べる
+- id: F046
+  statement: LSP の更新の頻度は、毎週火曜日と木曜日である
+- id: F047
+  statement: ルールの更新は、独自に変えた設定を上書きしない
+- id: F048
+  statement: 手動で有効にしたルールは、今も要るかを定期的に見直す
+- id: F049
+  statement: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- id: F050
+  statement: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから、保護モードに移す
+- id: F051
+  statement: EVE の遮断のしきい値が Very High のとき、悪意があると検知し、脅威の信頼度が 99% 以上の通信を遮断する
+- id: F052
+  statement: EVE の例外は、範囲を狭く保ち、理由を書く
+- id: F053
+  statement: EVE の例外リストは、Threat Defense の 7.6.0 版以降で使える
+- id: F054
+  statement: Management Center 10.x では、EVE の例外リストは共通で、EVE を使う全てのアクセス制御ポリシーに効く
+- id: F055
+  statement: ポートスキャンの検出は、検出モードと既定の感度 Medium から始める
+- id: F056
+  statement: 感度 Medium では、NAT の機器やプロキシなど、とても活発なホストが誤検知を生む場合がある
+- id: F057
+  statement: 感度を Low にすると誤検知は抑えられるが、遅いスキャンなど、一部のポートスキャンを見逃す場合がある
+- id: F058
+  statement: Ignore Scanner には、確認済みの信頼できる送信元だけを、スキャンに似た通信が想定される場合に加える
+- id: F059
+  statement: Ignore Target は、選んだホストかネットワークでポートスキャンの検出を抑えるため、控えめに使う
+- id: F060
+  statement: ポートスキャンの防御モードには、イベントの件数が正確になり、誤検知に対処した後にだけ移す
+- id: F061
+  statement: Security Intelligence では、新しいか信頼度の低い独自のフィードを、監視だけの設定で始め、一致を見直してから遮断にする
+- id: F062
+  statement: Do Not Block の登録は、確認済みの例外にだけ使う
+- id: F063
+  statement: Do Not Block のリストは Block のリストによる遮断を免除するが、一致した通信を自動で信頼も Fastpath もしない
+- id: F064
+  statement: URL の評価が Questionable の通信の遮断は、誤検知を増やす場合があるため、厳しい方針の組織だけで使う
+- id: F065
+  statement: URL の評価では、Untrusted の URL を遮断することが勧められている
+- id: F066
+  statement: URL を手動で指定して例外を作るときは、例外のルールを、ほかに当たる一般のルールより上に置く
+- id: F067
+  statement: Talos が付けた URL の分類や評価に同意できないときは、異議を申し立てられる
+- id: F068
+  statement: AMP クラウドの判定が誤りだと分かっているファイルは、SHA-256 の値をファイルリストに加えて判定を上書きできる
+- id: F069
+  statement: ファイルをクリーンの判定として扱うには、クリーンリストに加える
+- id: F070
+  statement: Do Not Block の登録、EVE の例外、URL の例外、復号の除外は定期的に見直し、要らなくなった登録を消す
+- id: F071
+  statement: Snort 3 の全体のしきい値は、アラートをルールと宛先の IP アドレスごとに60秒に1件までに限る固定の値である
+model: null
+limits:
+  max_claims: 5
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+rules:
+- id: R001
+  rule: 情報を足さない飾りの形容を書かない
+- id: R002
+  rule: 資料を作る過程の内部の書き方を、資料に出さない
