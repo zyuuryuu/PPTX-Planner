@@ -1,0 +1,36 @@
+scenario: skeptic
+commit: unknown
+round: 1
+steps:
+  - slide: ch1-s5
+    understood: 検知モードにすれば誤検知の多いルールを洗い出せる。
+    stuck: その間は Block のルールも落とさないので攻撃が通る。稼働中の環境で行ってよいのか、期間はどれくらいかがない。
+  - slide: ch2-s5
+    understood: 件数だけでルールを止めないという点は、見逃しの懸念に答えている。
+  - slide: ch3-s2
+    understood: 「信頼する通信なら外すほうが早い」には、信頼に加えて検査の効果がないことも要るという条件で答えている。
+    stuck: 外すと何を見逃すのか、「効果がない」をどう確かめるのかがない。
+  - slide: ch3-s6
+    understood: 2014年の文書は信頼する通信を検査なしで通す設定を示す。
+    stuck: これは「外すほうが早い」を後押しするように読める。新しい文書の狭い変更を優先する理由がない。
+  - slide: ch3-summary
+    understood: 狭い方法を選ぶべきだという結論は言える。
+    stuck: なぜ狭いほうがよいかは ch3-s5 の「検知の範囲を弱めずに」の一言だけである。
+  - slide: ch4-s4
+    understood: 調整で見逃しが起こる例が具体的に示されている。
+  - slide: ch5-s1
+    understood: 前後で件数や性能を比べる。
+    stuck: 件数が減っても、誤検知が減ったのか攻撃の検知が減ったのかを区別できない。
+  - slide: ch5-s3
+    understood: 誤検知と遮断の漏れの両方を見直すとある。
+    stuck: 漏れをどう見つけるかがない。
+findings:
+  - slide: ch5-s1
+    kind: unanswered-question
+    note: 「調整すると攻撃を見逃すのでは」に対し、ch5-s1 の4項目は検知が保たれているかを確かめる項目でない。ch5-s3 の「遮断の漏れ」も見つけ方がない。重大度は高。
+  - slide: ch1-s5
+    kind: unanswered-question
+    note: 検知モードの間は Block のルールが接続を落とさない(図の下段)が、この間の見逃しや影響への注意がない。重大度は中。
+  - slide: ch3-s6
+    kind: unanswered-question
+    note: 「信頼する通信は外すほうが早い」に、ch3-s2 の条件はあるが、ch3-s6 の2014年の勧め(Trust か Allow)との優先関係と、外した場合に失う検知の説明がない。重大度は中。

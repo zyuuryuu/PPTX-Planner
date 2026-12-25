@@ -106,19 +106,21 @@
 
 ## ch3-s5(本編)
 
-- 版: 2bb140c0
+- 版: a7abefe6
 - 題: 変更の範囲の絞り方
 - 要点: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
 - 中身: いちばん狭い変更を選ぶ
 - 中身の見出し: 狭い変更の例
   - ルールを、適切なアプリケーションかネットワークに限る
+- 中身の見出し: アクセス制御で範囲を分ける仕組み
+  - Allow か Interactive Block のルールごとに、一つの侵入ポリシーを割り当てられる（7.7 版）
 - 中身の見出し: 調整の目的
   - 検知の範囲を弱めずに、誤検知を減らす
-- 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+- 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、Access Control Rules(Management Center Device Configuration Guide、7.7 版)
 
 ## ch3-s6(本編)
 
-- 版: bb065caa
+- 版: 0226c70d
 - 題: 新旧の文書の勧め方
 - 要点: 2014年の文書は信頼する通信を検査なしで通す場合の設定を、新しい文書は影響の範囲がいちばん狭い変更を勧める
 - 関係: 2つの案の対比
@@ -130,6 +132,8 @@
 - 中身の見出し: 新しい文書（10.1 版）
   - 勧める場面は、調整で変更を選ぶ場合
   - 勧める変更は、いちばん狭い変更。例は、適切なアプリケーションかネットワークにルールを限ること。
+- 中身の見出し: この資料が基本とする勧め
+  - 新しい文書の、いちばん狭い変更
 - 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)、Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
 
 ## ch3-summary(章のまとめ)

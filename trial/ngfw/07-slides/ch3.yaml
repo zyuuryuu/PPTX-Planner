@@ -116,19 +116,25 @@
   title: 変更の範囲の絞り方
   point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: Allow か Interactive Block のルール
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   body:
     type: text
     data:
-    - text: いちばん狭い変更を選ぶ
+    - label: ''
+      text: いちばん狭い変更を選ぶ
     - label: 狭い変更の例
       text: ルールを、適切なアプリケーションかネットワークに限る
+    - label: アクセス制御で範囲を分ける仕組み
+      text: Allow か Interactive Block のルールごとに、一つの侵入ポリシーを割り当てられる（7.7 版）
     - label: 調整の目的
       text: 検知の範囲を弱めずに、誤検知を減らす
   sources:
   - F039
   - F041
+  - F027
 - id: ch3-s6
   status: done
   title: 新旧の文書の勧め方
@@ -149,6 +155,8 @@
       text: 勧める場面は、調整で変更を選ぶ場合
     - label: 新しい文書（10.1 版）
       text: 勧める変更は、いちばん狭い変更。例は、適切なアプリケーションかネットワークにルールを限ること。
+    - label: この資料が基本とする勧め
+      text: 新しい文書の、いちばん狭い変更
   sources:
   - F039
   - F040

@@ -38,10 +38,12 @@ def s3(prs, d):
         ["案内", P("避ける", 22, True), P("条件付きで検討する", 22, True)],
         ["内容", "HOME_NET のほかの変数は、\v値を変えないことを推奨", "内部の機器で誤検知が多すぎる場合は、\vEXTERNAL_NET から HOME_NET を\v除くことを検討"],
     ], [.75, .7, 1.4])
-    y, h = 5.25, 1.3
+    y, h = 5.1, .85
     box(s, L, y, WIDTH, h, "", "plain")
-    text(s, L + .15, y, 4.0, h, [head("any のままにしたとき"), P("（7.3 版の文書）", 15)], anchor=MID)
-    text(s, L + 4.3, y, 7.4, h, [P("検知漏れはもっとも起こりにくい。", 20), P("誤検知は増える見込み。", 20, True, ORANGE, before=4)], anchor=MID)
+    text(s, L + .15, y, 4.0, h, [head("any のままにしたとき"), P("（7.3 版の文書）", 14)], anchor=MID)
+    text(s, L + 4.3, y, 7.4, h, [P("検知漏れはもっとも起こりにくい。", 17), P("誤検知は増える見込み。", 17, True, ORANGE, before=2)], anchor=MID)
+    text(s, L + .15, 6.05, 4.0, .5, head("この資料が基本とする案内"), anchor=MID)
+    text(s, L + 4.3, 6.05, 7.4, .5, P("新しい 10.1 版の文書", 18, True), anchor=MID)
 
 
 def s4(prs, d):
@@ -82,7 +84,7 @@ def s5(prs, d):
         if i:
             arrow(s, x - gap + .05, 3.2, x - .05, 3.2, width=3)
     table(s, 4.3, [LABEL, WIDTH - LABEL], [
-        ["検知モードの働き", P("Block のルールに一致しても、アラートだけを出す", 20)],
+        ["検知モードの働き", P("Block のルールに一致しても、アラートだけを出し、接続は残す", 20)],
         ["防御モードの働き", P("Block のルールに一致すると、アラートを出し、接続を落とす", 20)],
     ], [1.1, 1.1], header=False)
 
@@ -95,8 +97,8 @@ SLIDES = {
     "ch1-cover": ("d1e92e47", cover_),
     "ch1-s1": ("9958b63c", s1),
     "ch1-s2": ("6744f0e9", s2),
-    "ch1-s3": ("764f66fe", s3),
+    "ch1-s3": ("8bccb6fe", s3),
     "ch1-s4": ("9e57bc8e", s4),
-    "ch1-s5": ("e4c3887c", s5),
+    "ch1-s5": ("a301245e", s5),
     "ch1-summary": ("63c3e197", summary_),
 }

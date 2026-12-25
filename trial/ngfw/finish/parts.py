@@ -228,11 +228,22 @@ def _slide(prs, layout, title, second):
     return s
 
 
+def _foot(value, width):
+    """脚注を、出典の切れ目で改める。文書の名前や日付の途中では切らない。"""
+    limit, out, used = width * 72 * .95, "", 0
+    for part in re.findall(r"[^、(]*(?:\([^)]*\))?、?", value):
+        size = sum(FOOT if ord(c) > 0x2000 else FOOT * .5 for c in part)
+        if out and used + size > limit:
+            out, used = out + "\v", 0
+        out, used = out + part, used + size
+    return out
+
+
 def page(prs, d, *breaks):
     """本編と付録の枠。breaks は、要点の行を改める位置の直前の文。"""
     s = _slide(prs, 1, d["title"], broken(d["point"], *breaks))
     if d["foot"]:
-        text(s, L, 6.66, WIDTH - 1.0, .5, P(d["foot"], FOOT, color=GRAY), anchor=DOWN, spacing=1.05, name="脚注")
+        text(s, L, 6.66, WIDTH - 1.0, .5, P(_foot(d["foot"], WIDTH - 1.0), FOOT, color=GRAY), anchor=DOWN, spacing=1.05, name="脚注")
     return s
 
 
