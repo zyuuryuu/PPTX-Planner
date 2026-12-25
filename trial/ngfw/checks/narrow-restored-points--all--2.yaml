@@ -1,0 +1,129 @@
+# checks/narrow-restored-points--all--2.yaml
+task: narrow-restored-points
+target: work/answers/restore-point-from-proof.yaml
+commit: aeef0c3
+round: 2
+results:
+- check: K05-16
+  item: ch1-s1
+  verdict: pass
+  quote: '機械が一致とした: 元「基本ポリシーには、公式の文書が推奨する Balanced Security a…」/ 復元「推奨される基本ポリシーは Balanced Security and Conn…」'
+- check: K05-16
+  item: ch1-s2
+  verdict: pass
+  quote: '機械が一致とした: 元「HOME_NET の値は、既定の any から、ファイアウォールが守るネットワ…」/ 復元「HOME_NET の値は、既定の any から、ファイアウォールが守るネットワ…」'
+- check: K05-16
+  item: ch1-s3 検査セッションが比べる
+  verdict: pass
+  quote: '元にも設計にもない数値がある: [(Fraction(73, 10), ''''), (Fraction(101, 10), '''')]、否定や限定の語が違う。元「EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討…'
+- check: K05-16
+  item: ch1-s4 検査セッションが比べる
+  verdict: pass
+  quote: '元の語がない: [''ネットワーク検出'']。元「推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する」/ 復元「推奨ルールは、代表的なホストの情報を集めた後に実行する」'
+- check: K05-16
+  item: ch1-s5
+  verdict: pass
+  quote: '機械が一致とした: 元「検知モードでは、防御モードを選ぶ前に、誤検知の多い Block のルールを通信…」/ 復元「防御モードを選ぶ前に、アラートだけを出す検知モードで、誤検知の多い Block…」'
+- check: K05-16
+  item: ch2-s1
+  verdict: pass
+  quote: '機械が一致とした: 元「影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す」/ 復元「影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の3つを関連…」'
+- check: K05-16
+  item: ch2-s2
+  verdict: pass
+  quote: '機械が一致とした: 元「ホストの情報が足りないと、影響レベルは Vulnerable にならない場合が…」/ 復元「影響レベルが Vulnerable でない裏に、OS の情報がない、ネットワー…」'
+- check: K05-16
+  item: ch2-s3 検査セッションが比べる
+  verdict: pass
+  quote: '元の語がない: [''ルール'']。元「パケットビューは、パケットの転送を無効にした機器を除き、ルールに関わるパケットの情報を示す」/ 復元「パケットビューでパケットの情報を見られるかは、機器がパケットの転送を無効にしているかで分かれる」'
+- check: K05-16
+  item: ch2-s4
+  verdict: pass
+  quote: '機械が一致とした: 元「件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変…」/ 復元「件数の多い侵入イベントの原因は攻撃だけではなく、想定どおりのアプリケーションの…」'
+- check: K05-16
+  item: ch2-s5
+  verdict: pass
+  quote: '機械が一致とした: 元「件数が多いという理由だけで、ルールを無効にしない」/ 復元「件数が多いという理由だけで、ルールを無効にしない」'
+- check: K05-16
+  item: ch3-s1
+  verdict: pass
+  quote: '機械が一致とした: 元「Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワ…」/ 復元「Fastpath は以後の全ての検査と処理を外すが、Trust が外すのは侵入…」'
+- check: K05-16
+  item: ch3-s2
+  verdict: pass
+  quote: '機械が一致とした: 元「Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通…」/ 復元「Fastpath は、信頼でき、かつセキュリティ機能の効果がない通信にだけ設定…」'
+- check: K05-16
+  item: ch3-s3
+  verdict: pass
+  quote: '機械が一致とした: 元「Alert は侵入イベントを残し、Disable と、自作のルールで使う Pa…」/ 復元「侵入イベントを残すのは Alert だけで、Disable と自作のルールで使…」'
+- check: K05-16
+  item: ch3-s4 検査セッションが比べる
+  verdict: pass
+  quote: 否定や限定の語が違う。元「しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける」/ 復元「しきい値と抑制が減らすのは侵入イベントで、抑制でイベントが出なくなっても、通信を落とすルールは働き続ける」
+- check: K05-16
+  item: ch3-s5
+  verdict: pass
+  quote: '機械が一致とした: 元「方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、い…」/ 復元「調整の方法は、ルールを適切なアプリケーションかネットワークに限るなど、いちばん…」'
+- check: K05-16
+  item: ch3-s6
+  verdict: pass
+  quote: '機械が一致とした: 元「2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲が…」/ 復元「2014年の文書は信頼する通信を検査なしで通すことを挙げたが、新しい文書はいち…」'
+- check: K05-16
+  item: ch4-s1
+  verdict: pass
+  quote: '機械が一致とした: 元「EVE は監視モードで始め、誤検知を見直してから保護モードに移す」/ 復元「監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す」'
+- check: K05-16
+  item: ch4-s2
+  verdict: pass
+  quote: '機械が一致とした: 元「EVE の例外は、範囲を狭く保ち、理由を書く」/ 復元「例外を作るときは、範囲を狭く保ち、理由を書く」'
+- check: K05-16
+  item: ch4-s3 検査セッションが比べる
+  verdict: pass
+  quote: '元の語がない: [''感度'', ''検出モード'']。元「ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す」/ 復元「防御モードへ移すのは、イベントの件数が正確だと確かめ、誤検知に対処し…'
+- check: K05-16
+  item: ch4-s4
+  verdict: pass
+  quote: '機械が一致とした: 元「感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポー…」/ 復元「感度 Low は誤検知を抑えるが、遅いスキャンなど一部のポートスキャンを見逃す…」'
+- check: K05-16
+  item: ch4-s5 検査セッションが比べる
+  verdict: pass
+  quote: '元の語がない: [''Ignore Target'']。元「Ignore Scanner には確認済みの信頼できる送信元だけを加え、Ignore Target は控えめに使う」/ 復元「Ignore Scanner に加えるのは、スキャンに似…'
+- check: K05-16
+  item: ch4-s6 検査セッションが比べる
+  verdict: pass
+  quote: '元の語がない: [''Security Intelligence'']、否定や限定の語が違う。元「Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す」/ 復元「新しいか信頼度…'
+- check: K05-16
+  item: ch4-s7
+  verdict: pass
+  quote: '機械が一致とした: 元「誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて…」/ 復元「Do Not Block に加えて遮断から外すのは、確認済みの例外だけにする」'
+- check: K05-16
+  item: ch4-s8
+  verdict: pass
+  quote: '機械が一致とした: 元「遮断する URL の評価は Untrusted までとし、Questionab…」/ 復元「遮断が勧められるのは Untrusted で、Questionable の遮断…」'
+- check: K05-16
+  item: ch4-s9 検査セッションが比べる
+  verdict: pass
+  quote: 否定や限定の語が違う。元「URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す」/ 復元「自分で例外を作るならルールを一般のルールより上に置き、Talos の分類や評価に同意できないなら異議…
+- check: K05-16
+  item: ch4-s10 検査セッションが比べる
+  verdict: pass
+  quote: 否定や限定の語が違う。元「AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする」/ 復元「判定が誤りだと分かっているファイルは、SHA-256 の値をクリーンリストに加えると、クリーンの判…
+- check: K05-16
+  item: ch5-s1
+  verdict: pass
+  quote: '機械が一致とした: 元「大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット…」/ 復元「大きな検査の変更では、イベントの件数、アプリケーションの状態、スループット、S…」'
+- check: K05-16
+  item: ch5-s2
+  verdict: pass
+  quote: '機械が一致とした: 元「ロールバックで設定を前の版に戻すと、既存の接続が全て切れる」/ 復元「ロールバックで設定を前の版に戻すと、既存の接続が全て切れる」'
+- check: K05-16
+  item: ch5-s3
+  verdict: pass
+  quote: '機械が一致とした: 元「手動で有効にしたルールと例外の登録は、今も要るかを定期的に見直す」/ 復元「手動で有効にしたルールも例外の登録も、定期的に見直す」'
+- check: K05-16
+  item: ch5-s4
+  verdict: pass
+  quote: '機械が一致とした: 元「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」/ 復元「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」'
+- check: K05-16
+  verdict: pass
+  quote: 検査セッションが比べる組は9組

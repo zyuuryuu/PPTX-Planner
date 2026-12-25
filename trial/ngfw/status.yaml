@@ -21,55 +21,68 @@ artifacts:
     - checks/check-sources-machine--all--3.yaml
   01-sources.yaml:
     state: checked
-    commit: 408d3ea
-    rounds: 3
+    commit: aeef0c3
+    rounds: 4
     checks:
-    - checks/check-claims-machine--all--3.yaml
+    - checks/check-claims-machine--all--4.yaml
     - checks/check-sources-machine--all--3.yaml
   02-answers.yaml:
     state: checked
-    commit: 408d3ea
-    rounds: 3
+    commit: aeef0c3
+    rounds: 4
     checks:
-    - checks/check-claims-machine--all--3.yaml
+    - checks/check-claims-machine--all--4.yaml
   02-claims.yaml:
     state: draft
-    commit: 408d3ea
-    rounds: 3
+    commit: aeef0c3
+    rounds: 4
     checks:
-    - checks/check-claims-machine--all--3.yaml
+    - checks/check-claims-machine--all--4.yaml
     - checks/inspect-claims--all--1.yaml
   03-chapters.yaml:
     state: draft
-    commit: 408d3ea
-    rounds: 3
+    commit: aeef0c3
+    rounds: 4
     checks:
-    - checks/check-chapters-machine--all--3.yaml
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-chapters-machine--all--4.yaml
+    - checks/check-storyline-machine--all--4.yaml
     - checks/inspect-chapters--all--1.yaml
   04-chapter-states.yaml:
     state: checked
-    commit: 408d3ea
-    rounds: 3
+    commit: aeef0c3
+    rounds: 4
     checks:
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-storyline-machine--all--4.yaml
   04-scenarios.yaml:
     state: checked
-    commit: 408d3ea
-    rounds: 3
+    commit: aeef0c3
+    rounds: 4
     checks:
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-storyline-machine--all--4.yaml
   04-storyline.yaml:
     state: draft
-    commit: 408d3ea
-    rounds: 3
+    commit: aeef0c3
+    rounds: 4
     checks:
-    - checks/check-storyline-machine--all--3.yaml
+    - checks/check-storyline-machine--all--4.yaml
     - checks/inspect-storyline--all--1.yaml
   05-proof.yaml:
+    state: draft
+    commit: aeef0c3
+    rounds: 2
+    checks:
+    - checks/check-proof-machine--all--2.yaml
+    - checks/inspect-proof--all--1.yaml
+  style.yaml:
     state: checked
-    commit: 408d3ea
+    commit: aeef0c3
     rounds: 1
     checks:
-    - checks/check-proof-machine--all--1.yaml
+    - checks/check-patterns-machine--all--1.yaml
+  terms.yaml:
+    state: checked
+    commit: aeef0c3
+    rounds: 1
+    checks:
+    - checks/check-patterns-machine--all--1.yaml
 slides: {}
