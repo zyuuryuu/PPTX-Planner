@@ -1003,7 +1003,7 @@ def test_promises(t):
         t.expect(got == [want], "KX-26: " + what, str(out)[:300] if got != [want] else "")
     answer = {"file": "requests/A1-1.md", "write": "# 依頼者の答え\n探索の範囲は、これでよいです。\n"}
     for extra, want, what in [([], "fail", "行き先のない依頼者の答えを止める"),
-                              ([{"file": "promises.yaml", "old": "promises:\n", "new": "not_promised:\n  - {answer: requests/A1-1.md, reason: 探索の範囲の承認だけ}\npromises:\n"}],
+                              ([{"file": "promises.yaml", "old": "not_promised:\n", "new": "not_promised:\n  - {answer: requests/A1-1.md, reason: 探索の範囲の承認だけ}\n"}],
                                "pass", "約束にしない答えは、理由を付けて not_promised に書けば通す")]:
         deck = broken_copy([answer, *extra])
         _, out = check(deck, "--id", "KX-31")
@@ -1145,7 +1145,7 @@ def test_rework_packet(t):
     def git(*args):
         subprocess.run(["git", "-C", str(folder), "-c", "user.name=t", "-c", "user.email=t@example.com", *args], capture_output=True, check=True)
     git("init", "-q")
-    (deck / "requests").mkdir()
+    (deck / "requests").mkdir(exist_ok=True)
     (deck / "requests" / "Q5-1.md").write_text("問1 承認しますか。\n", encoding="utf-8")
     (deck / "requests" / "A5-1.md").write_text("承認します。ch1-s1 の「応答率」の見せ方だけ直してください。\n", encoding="utf-8")
     git("add", "-A")
@@ -1760,6 +1760,34 @@ def test_kit(t):
     shutil.rmtree(deck.parent)
 
 
+def test_sample(t):
+    """目次と一緒に見せる見本(tools/sample.py)と、承認がないまま執筆に進むと止まること。"""
+    deck = broken_copy([])
+    sample, answer = deck / C.SAMPLE, "requests/A4-1.md"
+    brief = ("chapter_brief.py", deck, "--chapter", "ch1")
+    _, text, _ = tool(*brief)
+    told = yaml.safe_load(text).get("sample") or {}
+    t.expect(told.get("slide") == "ch1-s3" and told.get("body") and "sample:" not in tool("chapter_brief.py", deck, "--chapter", "ch2")[1],
+             "承認された見本は、同じ考え方を使う章の作業票にだけ入る", str(told)[:200])
+    shutil.rmtree(deck / "07-slides")
+    t.expect(tool(*brief)[0] == 0, "見本の承認があれば、執筆の作業票を作れる")
+    kept = sample.read_text(encoding="utf-8")
+    sample.write_text(kept.replace("すぐにかけ直す", "後でかけ直す"), encoding="utf-8")
+    code, _, err = tool(*brief)
+    t.expect(code != 0 and "承認の後に" in err, "承認の後に見本の中身を変えると、執筆の作業票を作れない", err[-200:])
+    code, _, err = tool("sample.py", deck, "--approve", "requests/A4-9.md")
+    t.expect(code != 0 and "答えの記録" in err, "答えの記録がない承認は、書けない", err[-200:])
+    tool("sample.py", deck, "--approve", answer)
+    t.expect(tool(*brief)[0] == 0 and sample.read_text(encoding="utf-8").count("approved:") == 1, "承認を記録し直すと、執筆の作業票を作れる")
+    sample.write_text(re.sub(r"(?m)^approved:.*\n", "", kept), encoding="utf-8")
+    code, _, err = tool(*brief)
+    t.expect(code != 0 and "承認がない" in err, "見本の承認がないと、執筆の作業票を作れない", err[-200:])
+    sample.unlink()
+    code, _, err = tool(*brief)
+    t.expect(code != 0 and "見本" in err, "見本がないと、執筆の作業票を作れない", err[-200:])
+    shutil.rmtree(deck.parent)
+
+
 def test_findings(t):
     """指摘の採否の記録(tools/findings.py)と、合格基準の採点(tools/acceptance.py)。壊した版で確かめた検査のIDを返す。"""
     import findings
@@ -1859,6 +1887,7 @@ def main(argv=None):
     test_fixture(t)
     test_cases(t, breaks)
     test_format(t, breaks)
+    test_sample(t)
     rendered = set(test_render(t)) | set(test_built_text(t)) | set(test_annotations(t)) | set(test_branch(t)) | set(test_promise_history(t)) | set(test_manuscript(t)) | set(test_findings(t))
     uncovered = test_tables(t, breaks, rendered)
     test_status(t)

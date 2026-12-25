@@ -85,6 +85,7 @@ LLMによるスライド作成は、枚数が増えると次の問題を起こ�
 |---|---|
 | 目次と章扉の資料をビルドする(工程3) | `python3 tools/build.py <資料のディレクトリ> --level toc --pdf` |
 | 骨組みの資料をビルドする(工程4) | `python3 tools/build.py <資料のディレクトリ> --level skeleton --pdf` |
+| 目次と一緒に見せる見本のスライドを作る(工程4) | `python3 tools/sample.py <資料のディレクトリ>` |
 | 仮置きの資料をビルドする(工程5) | `python3 tools/build.py <資料のディレクトリ> --level placeholder --pdf` |
 | 型の見本をビルドする(工程6) | `python3 tools/render.py <資料のディレクトリ> --samples` |
 | 章を実物に差し替えてビルドする(工程7) | `python3 tools/render.py <資料のディレクトリ> --chapter <章のID>` |

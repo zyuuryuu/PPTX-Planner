@@ -20,6 +20,9 @@
   promises     約束のうち、果たす先にその章のスライドがあるもの、または資料の全体に当てるもの(must_not_in: deck)。
                中身、探す語、書かない語、位置だけを写し、果たす先はその章のスライドに限る
 
+  sample       目次と一緒にオーナーが承認した見本(04-sample.yaml)。その章に、見本のスライドか、同じ考え方か形を使うスライドがあるとき
+見本の承認がないまま、執筆を始めようとすると止まる。
+
 --split      --out のファイルに加えて、型の見本の中身(sample_specs)まで入れた作業票を、1回で読める大きさに分け、番号を付けて書く。
              小さなスキル(docs/environments/claude-code.md)が読む。見本のファイルを開く往復を省くためである。
 """
@@ -193,6 +196,10 @@ def build(root, chapter):
         "terms": terms,
         "promises": promises,
     }
+    shown, slide = C.sample_slide(C.Deck(root))
+    if slide and sids & {shown["slide"], *map(str, C.as_list(shown.get("used_in")))}:
+        out["sample"] = {**{k: shown.get(k) for k in ("slide", "novel", "used_in", "body")}, "title": slide.get("title"),
+                         "answer": (shown.get("approved") or {}).get("answer")}
     if manuscript:
         del out["patterns"]
         told = load(root, C.HANDOVER) or {}
@@ -222,6 +229,9 @@ def main():
     a = ap.parse_args()
     if a.split and not a.out:
         ap.error("--split には --out が要る")
+    stop = C.sample_unapproved(C.Deck(a.deck))
+    if stop:
+        raise SystemExit(f"執筆に進めない: {stop}(docs/stages/04-storyline.md の「16. 承認する」)")
     doc = build(a.deck, a.chapter)
     text = dump(doc)
     if a.out:

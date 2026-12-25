@@ -9,7 +9,7 @@
 ## 条件と覚え書き
 
 - ユーザーが成果物を承認するたびに行う
-- 承認を記録する命令は tools/status.py record-approval である
+- 承認を記録する命令は tools/status.py record-approval である。見本のスライドの承認は、tools/sample.py --approve で 04-sample.yaml に書く
 - next: 承認した工程の、次の作業に進む
 
 ## 入力
@@ -23,6 +23,7 @@
 - `05-proof.yaml`
 - `06-samples/`
 - `terms.yaml`
+- `04-sample.yaml`
 
 ## 読まないもの
 
@@ -37,6 +38,7 @@
 ## 成果物
 
 - `status.yaml`(書式は、このファイルの「状態の記録」に定める)
+- `04-sample.yaml`
 
 ### 状態の記録(`docs/rework.md`)
 

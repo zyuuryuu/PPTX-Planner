@@ -231,6 +231,7 @@ DECISIONS = "decisions.md"
 PROMISES = "promises.yaml"
 ACCEPT = "acceptance.yaml"
 RULINGS = "rulings.yaml"
+SAMPLE = "04-sample.yaml"
 HANDOVER = "07-notes.yaml"
 DECK_TYPE_FILE = "definitions/deck-type.yaml"
 PATTERN_DEFS_FILE = "definitions/patterns.yaml"
@@ -254,13 +255,13 @@ ARTIFACTS = {
     HYPS: (1, list), PLAN: (1, list), SOURCES: (1, list), MODEL: (1, dict), TERMS: (1, dict),
     ANSWERS: (2, list), CLAIMS: (2, dict),
     CHAPTERS: (3, dict),
-    STORY: (4, list), STATES: (4, list), SCENARIOS: (4, list),
+    STORY: (4, list), STATES: (4, list), SCENARIOS: (4, list), SAMPLE: (4, dict),
     PROOF: (5, list),
     PATTERNS: (6, list), SAMPLES: (6, None),
     SLIDES: (7, None), HANDOVER: (7, dict), RULINGS: (7, list),
 }
 # 書くものがある資料だけに置く成果物。なくても、書式の誤りにしない。
-OPTIONAL = {MODEL, PROMISES, ACCEPT, HANDOVER, RULINGS}
+OPTIONAL = {MODEL, PROMISES, ACCEPT, SAMPLE, HANDOVER, RULINGS}
 # スライドの作り方(資料の表現規約の production)。manuscript は文だけの原稿を書いて仕上げる、patterns は型のデータを書いて道具が描く。
 # 項目のない資料は、この項目ができる前(2026-12-24 より前)の資料とみなし、patterns とする。
 PRODUCTIONS = ("manuscript", "patterns")
@@ -2207,6 +2208,80 @@ def k04_34_fit(d, r):
         bad = [f"{render.FIT_NAMES[k]}が{e[k]}行(上限{limit}行)" for k, limit in render.FIT_LIMITS.items() if e[k] > limit]
         R.judge(not bad, e["id"], "、".join(f"{render.FIT_NAMES[k]} {e[k]}行" for k in render.FIT_LIMITS),
                 "、".join(bad) + "。限定を、要点の範囲に関わるものに絞るか、文を短くする")
+
+
+def sample_slide(d):
+    """目次と一緒に見せる見本と、そのスライド。(04-sample.yaml の中身, ストーリーラインのスライドか None)"""
+    doc = d.load(SAMPLE) if d.exists(SAMPLE) else None
+    doc = doc if isinstance(doc, dict) else {}
+    return doc, next((s for s in d.story if s.get("id") == doc.get("slide")), None)
+
+
+def sample_rev(d):
+    """見本の中身の印。題、要点、中身の文のどれかが変わると変わる。"""
+    doc, s = sample_slide(d)
+    said = [doc.get("slide"), (s or {}).get("title"), story_point(d, s)[0] if s else None, doc.get("body")]
+    return hashlib.sha1(json.dumps(said, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:8]
+
+
+def writing_started(d):
+    """執筆を始めた資料か。07-slides/ に、スライドのある原稿が1つでもあれば、始めている。"""
+    return any(p.read_text(encoding="utf-8").strip() not in ("", "[]") for p in (d.root / SLIDES).glob("*.yaml"))
+
+
+def sample_problems(d):
+    """見本(04-sample.yaml)の、足りない所と誤り。"""
+    if not d.exists(SAMPLE):
+        return [f"{SAMPLE} がない。要になるスライドを1枚選び、見本の中身を書く"]
+    doc, s = sample_slide(d)
+    if not doc:
+        return [f"{SAMPLE} を読めない"]
+    ids, out = {x.get("id") for x in d.story}, []
+    if s is None:
+        out.append(f"slide: {doc.get('slide')} が、ストーリーラインにない")
+    for key, what in (("novel", "読み手が初めて見る考え方か形(なければ「なし」)"), ("reason", "このスライドを選んだ理由")):
+        if not text_of(doc.get(key)).strip():
+            out.append(f"{key}: {what}がない")
+    used = doc.get("used_in")
+    if not isinstance(used, list):
+        out.append("used_in: 同じ考え方か形を使うほかのスライドの並びがない(なければ [])")
+    elif set(map(str, used)) - ids:
+        out.append(f"used_in: {'、'.join(sorted(set(map(str, used)) - ids))} が、ストーリーラインにない")
+    body = doc.get("body") if isinstance(doc.get("body"), dict) else {}
+    rows = body.get("data") if isinstance(body.get("data"), list) else []
+    if body.get("type") != "text" or not rows or not all(isinstance(x, dict) and text_of(x.get("text")).strip() for x in rows):
+        out.append("body: type: text と、text を持つ data の並びがない")
+    return out
+
+
+def sample_unapproved(d):
+    """執筆を始めてよいかを、見本の承認で見る。始められない理由を返す。始めてよければ None。
+    見本がないまま執筆を始めている資料は、この決まりができる前の資料とみなし、止めない。"""
+    if not d.exists(SAMPLE):
+        return None if writing_started(d) else f"目次と一緒に見せる見本({SAMPLE})がない"
+    ok = sample_slide(d)[0].get("approved")
+    if not isinstance(ok, dict) or not ok.get("answer") or not (d.root / str(ok["answer"])).is_file():
+        return "見本の承認がない。オーナーの答えを requests/A4-<番号>.md に残し、tools/sample.py --approve で記録する"
+    if not writing_started(d) and str(ok.get("rev")) != sample_rev(d):
+        return "承認の後に、見本の題、要点、中身のどれかが変わった。作り直してオーナーに見せる"
+    return None
+
+
+@check("K04-35", needs=[STORY, CHAPTERS],
+       partial="選んだスライドが要になるかは見ない。見本がないときは判定せず、執筆の前に K07-54 が止める")
+def k04_35_sample(d, r):
+    if d.exists(SAMPLE):
+        problems = sample_problems(d)
+        r.of("K04-35", SAMPLE).judge(not problems, None, f"slide: {sample_slide(d)[0].get('slide')}", "。".join(problems))
+
+
+@check("K07-54", needs=[STORY, CHAPTERS],
+       partial="答えの記録があることを見る。答えが承認かどうかは読まない。執筆を始めた後の、題や要点の直しは見ない。"
+               "執筆を始めている資料に見本がないときは、判定しない")
+def k07_54_sample_approved(d, r):
+    if d.exists(SAMPLE) or not writing_started(d):
+        problem = sample_unapproved(d)
+        r.of("K07-54", SAMPLE).judge(not problem, None, f"approved: {sample_slide(d)[0].get('approved')}", problem)
 
 
 @check("K06-22", needs=[TERMS, STORY, PROOF],
