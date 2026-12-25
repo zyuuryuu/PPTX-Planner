@@ -1,0 +1,127 @@
+# 作業票 2/2
+- id: T-c60
+  term: APT-C-60
+- id: T-fsb
+  term: FSB
+  kind: noun
+  definition: ロシアの情報機関の一つ
+  defined_in: ch4-s7
+  no_definition: null
+- id: T-binance
+  term: Binance
+- id: T-dmm
+  term: DMM Bitcoin
+- id: T-edr
+  term: EDR
+- id: T-vpn
+  term: VPN
+- id: T-ai
+  term: AI
+  kind: noun
+  definition: 人工知能
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-log
+  term: ログ
+- id: T-ciso
+  term: CISO
+- id: T-soc
+  term: SOC
+- id: T-ncsc
+  term: NCSC
+- id: T-eset
+  term: ESET
+- id: T-gtig
+  term: Google
+  kind: noun
+  definition: 米国のIT企業。脅威分析部門が攻撃者を調べている
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-mandiant
+  term: Mandiant
+  kind: noun
+  definition: 侵入の調査を行う、Google傘下の会社
+  defined_in: ch2-s5
+  no_definition: null
+- id: T-verizon
+  term: Verizon
+- id: T-enisa
+  term: ENISA
+  kind: noun
+  definition: EUのサイバーセキュリティ機関
+  defined_in: ch2-s5
+  no_definition: null
+- id: T-fbi
+  term: FBI
+  kind: noun
+  definition: 米国の連邦捜査局
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-ipa
+  term: IPA
+- id: T-jpcert
+  term: JPCERT/CC
+- id: T-anthropic
+  term: Anthropic
+- id: T-trm
+  term: TRM Labs
+- id: T-icd
+  term: ICD 203
+  kind: noun
+  definition: 米国の情報機関が使う、分析の文書の基準
+  defined_in: ch2-s2
+  no_definition: null
+- id: T-g20
+  term: G20
+- id: T-eu
+  term: EU
+  kind: noun
+  definition: 欧州連合
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-cra
+  term: サイバーレジリエンス法
+- id: T-law
+  term: サイバー対処能力強化法
+- id: T-apt31
+  term: APT31
+- id: T-lng
+  term: LNG
+- id: T-muddy
+  term: MuddyWater
+- id: T-proposal
+  term: 提案
+- id: T-baserate
+  term: 過去の頻度
+  kind: noun
+  definition: 予測する動きと同じ種類の出来事が、過去に起きた割合。推論の出発点に置く
+  defined_in: ch2-s1
+  no_definition: null
+- id: T-contrarian
+  term: 逆張り
+  kind: noun
+  definition: 通説と反対の見通しを述べること
+  defined_in: ch2-s4
+  no_definition: null
+- id: T-autonomous
+  term: 自律した攻撃
+- id: T-infra-op
+  term: 基幹インフラ事業者
+promises:
+- id: PM-02
+  what: 事実から予測を導く推論の立て方を示し、予測ごとに根拠、前提、確度、外れる条件を書く
+  look_for:
+  - 推論
+  - 確度
+  - 前提
+  fulfilled_by:
+  - ch2-s1
+notes_to_writer:
+- 8件の予測の中身は、この申し送りの語と数字のとおりに書く。予測の根拠の事実には、本文で出典の番号を付ける
+- 予測、推論の段階、前提、外れたと判断する条件、兆候は、この資料の判断である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、やや高い=約55〜75%、低い=約25〜35%、ごく低い=約20%以下
+- 略語と固有の名前は、初めて出る所で一言説明する
+- ch2-s1 の5段階は、1 過去の頻度を見る、2 変化の要因で上げ下げする、3 反対の証拠を確かめる、4 前提を確かめる、5 確度と、外れたと判断する条件を決める、である。例として予測1(脆弱性の悪用が入口の首位を保つ)を使い、1行ずつ当てはめる
+- ch2-s2 は、確度の値が計算でなく、分析者の判断であることを書く。四つの語と幅の対応を全て示す
+- ch2-s3 は、5件の予測ごとに、合う事実と、確かめられない部分を分ける。中国系の作戦量が他国を上回ることは、公表の事実だけでは確かめられない。ロシア系は、通信機器の悪用が続くが、優先順位の移りは確かめられない。判定はこの資料の判断である
+- ch2-s4 は、個人がAIで採点した、査読のない調査で、逆張りは38件であることを本文にも書く

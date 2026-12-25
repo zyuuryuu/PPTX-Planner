@@ -1,0 +1,595 @@
+# 章の作業票(tools/chapter_brief.py が作った。直さない)
+chapter_id: ch6
+note: tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す
+brief: '# ブリーフ
+
+
+  2027年に予想されるAPT(持続的標的型攻撃)の動向を予測し、備えの優先順位を示す資料。依頼者の言葉は `requests/` に置く。「推定」の項目は設計セッションが置いた前提で、依頼者に確かめていない。
+
+
+  ## 資料の型
+
+  - 状態: 推定
+
+
+  予測の調査報告(forecast-report)。付属の「調査報告」を基に、この資料用に定義した(`definitions/deck-type.yaml`)
+
+
+  ## 伝え方
+
+  - 状態: 推定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 推定
+
+
+  日本企業のセキュリティ責任者(CISO、SOCの統括)
+
+
+  ## 副次的な読み手
+
+  - 状態: 推定
+
+
+  SOCと脅威情報の担当者、予算を決める経営層
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 推定
+
+
+  ランサムウェア、脆弱性、多要素認証などの基本の用語。自社の対策の概要。攻撃者ごとの違いと、直近の事案の詳細は知らない。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 推定
+
+  - 立場: 中立
+
+  - 懸念: 予測は当たるのか。何を根拠にしているのか
+
+  - 懸念: 海外の話で、自社には関係がないのではないか
+
+  - 懸念: 結局、2027年度に何を優先すればよいのか
+
+
+  ## 目的
+
+  - 状態: 推定
+
+
+  読み手は、2027年のAPTの動きのうち、どれに先に備えるべきかを決められていない。読んだ後に、2027年度の対策の優先順位を決め、予測を見直すきっかけになる兆候の監視を始められる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 推定
+
+
+  2027年に、日本企業が優先して備えるべきAPTの動きはどれか
+
+
+  ## 扱わない範囲
+
+  - 状態: 推定
+
+
+  金銭だけを目的とする犯罪集団(国家との関係が公的機関に示されたものを除く)。攻撃の具体的な実行手順。個別の製品の比較。
+
+
+  ## 使われる場面
+
+  - 状態: 推定
+
+
+  2027年度の対策の計画を立てる会議の前に配り、会議で質疑する。
+
+
+  ## 書き手の立場
+
+  - 状態: 推定
+
+
+  読み手の組織の、脅威情報の担当者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 30
+
+  - 期限: なし
+
+  - 形式: PowerPoint
+
+  - 言語: 日本語
+
+  - 依頼者の要件: 予測と事実を分ける。推論の立て方を示す(`requests/A0-1.md`)
+
+
+  ## 外に出せない情報
+
+  - 状態: 推定
+
+
+  依頼者の氏名と連絡先。公開情報だけで作るため、ほかにない。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。公開されている報告書、政府の文書、法令を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 推定
+
+
+  調査の対象とする期間、地域、分野は何か: 事実は2024年から2026年12月まで。予測は2027年1月から12月まで。地域は世界を扱い、日本企業への影響で絞る。分野は限らない。
+
+  '
+chapter:
+  id: ch6
+  kind: closing
+  title: 2027年度の進め方
+  question: 何を、いつまでに始めるのか
+  point: セキュリティ責任者は、年度の上期に二つの入口を点検し、予測を四半期ごとに見直す
+  sections:
+  - id: ch6-1
+    title: 点検と見直しの計画
+    point_from: chapter
+  slides: 2
+  slides_reason: 行動と見直しの時期を短く示すため
+qualifiers_at: footnote
+slides:
+- id: ch6-s1
+  chapter: ch6
+  section: ch6-1
+  question: 予測が外れそうだと、何で気づくのか
+  title: 予測ごとの兆候、確認先と対応
+  point: null
+  role: reference
+  required: null
+  qualifiers:
+  - Mandiantが調べた事案
+  - 2026年12月7日まで
+  not_copied:
+  - qualifier: 中国の関与が疑われると評価
+    reason: 根拠を示すスライド(ch5-s1)に写す
+  - qualifier: 報道による
+    reason: 根拠を示すスライド(ch4-s4)に写す
+  provenance: proposal
+  from: []
+  evidence:
+  - F009
+  - F021
+  - F107
+  - F331
+  objection: null
+  contradiction: null
+  proof:
+    relation: item-comparison
+    real: false
+    show: 8件の予測を行に、兆候、確認先、兆候が出たときの対応を列に置いた表。予測1の行に「脆弱性の悪用が入口の32%を占めた」というMandiantの2025年の値を、予測6の行に2026年の窃取額74.1億ドルというTRM Labsの集計を、比べる元の値として添える。全ての列に、この資料の提案であることを示す
+    focus: 8件の全ての予測に、確かめる先と、兆候が出たときの対応が決まっていること
+    facts:
+    - F009
+    - F021
+    - F107
+    - F331
+    axis: 予測
+    base: none
+    holds:
+    - comparable
+- id: ch6-s2
+  chapter: ch6
+  section: ch6-1
+  question: 誰が、何を、いつまでに始めるのか
+  title: 2027年度の担当と期限
+  point_from: section
+  role: null
+  required: null
+  provenance: proposal
+  from: []
+  evidence:
+  - F116
+  objection: null
+  contradiction: null
+  proof:
+    relation: schedule
+    real: false
+    show: 2027年3月から2028年3月までの時間の軸に、担当ごとの行を置く。4月から9月までに、情報システム部門が境界の機器を、人事部門と開発部門が採用と開発者の決まりを点検する。四半期の終わりごとに、セキュリティ責任者が8件の予測を見直す印を置く。別の行に、対象の事業者だけの期限として、基幹インフラ事業者による機器の届出の2027年3月を置く
+    focus: 4月から9月までに二つの入口の点検を終え、四半期ごとに予測を見直すこと
+    facts:
+    - F116
+    axis: null
+    base: none
+    holds:
+    - ordered
+neighbors:
+- chapter: ch5
+  slides:
+  - id: ch5-s1
+    title: 国内の事案で名前が示された攻撃者
+    point: 日本では、MirrorFaceとTraderTraitorの攻撃に加え、北朝鮮のIT労働者による受注が確認された
+  - id: ch5-s2
+    title: 侵入の入口となった機器や組織
+    point: 日本での侵入の入口には、ネットワーク機器の脆弱性と、取引先の従業員への偽の採用があった
+  - id: ch5-s3
+    title: 確度と国内での確認による予測の分類
+    point: 日本企業は、日本で例のある二つの入口への備えを、ロシア系とイラン系への備えより先に進めるとよい
+  - id: ch5-s4
+    title: 境界の機器に関する公的機関の勧告
+    point: 公的機関は境界の機器について、把握と更新、主なシステムからの分離、接続の基準づくりとログの保存を勧めている
+  - id: ch5-s5
+    title: 採用と開発者に関する公的機関の勧告
+    point: 採用と開発者への対策は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりである
+facts:
+- id: F009
+  statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+  kind: fact
+  source: Korea JoongAng Daily
+  locator: https://www.koreajoongangdaily.com/korea/north-korea-drove-83-of-crypto-theft-in-2026-report-says/13025063
+  as_of: '2026-12-16'
+  quote: the amount stolen through North Korean hacking operations reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.
+  qualifiers:
+  - 2026年12月7日まで
+  - 報道による
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F021
+  statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: The authoring agencies assess a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States.
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F107
+  statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+  value: 32
+  unit: '%'
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  metric: T-m-vuln-mandiant
+  quote: Exploits remained the most common initial infection vector for the sixth consecutive year, accounting for 32% of intrusions.
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F116
+  statement: 基幹インフラ事業者は、導入済みの特定重要電子計算機について、製品名などを2027年3月までに所管の大臣に届け出る
+  kind: fact
+  source: 内閣官房ほか 説明資料
+  locator: https://www.cao.go.jp/cybersecurity/pdf/sekousetsumei.pdf スライド4
+  as_of: 2026-09
+  quote: 基幹インフラ事業者は、導入済の特定重要電子計算機の製品名等を来年３月までに事業所管大臣に届出
+  qualifiers: []
+  origin: 内閣官房・内閣府
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F331
+  statement: 警察庁などは、2023年に、MirrorFaceがネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf
+  as_of: '2025-01-08'
+  quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+  qualifiers:
+  - 中国の関与が疑われると評価
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+model: null
+states:
+  chapter: ch6
+  entry:
+    terms:
+    - 事実
+    - 予測
+    - 確度
+    accepted:
+    - C1
+    - C2
+    - C3
+    - C4
+    open_questions:
+    - いつまでに、誰が始めるのか
+  exit:
+    terms:
+    - 事実
+    - 予測
+    - 確度
+    accepted:
+    - C1
+    - C2
+    - C3
+    - C4
+    answered:
+    - いつまでに、誰が始めるのか
+    open_questions: []
+    concerns_answered: []
+style:
+  production: manuscript
+  limits:
+    max_claims: 6
+    summary_max_chars: 80
+    title_max_chars: 24
+    point_max_chars: 70
+    section_max_slides: 6
+    section_summary_min_slides: 7
+    max_commas: 3
+    max_kanji_run: 8
+    max_noun_run: 3
+    max_no_chain: 1
+    sentence_max_chars:
+      default: 60
+      summary: 80
+    max_same_word: 3
+  rules:
+  - id: R001
+    rule: 予測の文は、確度の語(可能性が高い、五分五分、可能性は低い)と期間を持つ
+    reason: 依頼者が、予測と事実を分けることと、推論の立て方を求めた
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R002
+    rule: 事実の文に、この資料の解釈を混ぜない。解釈は予測か判断と分かる文で書く
+    reason: 同上
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R003
+    rule: 資料を作る過程の内部の書き方を、資料に出さない
+    reason: 読み手は、資料を作った過程の言い方を知らない
+    check: mechanical
+    forbid:
+    - 依頼者
+    - 素材台帳
+    - ブリーフ
+    - 作業票
+    issue: null
+    exceptions: []
+terms:
+- id: T-m-vuln-mandiant
+  term: Mandiantの脆弱性の悪用の割合
+- id: T-m-vuln-verizon
+  term: Verizonの脆弱性の悪用の割合
+- id: T-m-vpn
+  term: VPN機器の割合
+- id: T-m-dmm
+  term: DMM Bitcoinの被害額
+- id: T-m-hit
+  term: 予測の的中率
+- id: T-m-selfdetect
+  term: 自ら気づいた割合
+- id: T-m-digital
+  term: 漏えいの件数
+- id: T-fact
+  term: 事実
+  kind: noun
+  definition: 公表された文書で確かめた事柄。ほかの機関が述べた評価と見通しを含む
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-forecast
+  term: 予測
+  kind: noun
+  definition: 2027年に起きることを、確度を付けて述べる文
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-likelihood
+  term: 確度
+  kind: noun
+  definition: 予測が当たる見込みの大きさ。この資料の判断で決めた、語と確率の幅で示す
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-premise
+  term: 前提
+- id: T-inference
+  term: 推論
+- id: T-apt
+  term: APT
+  kind: noun
+  definition: 高度な技術と豊富な資源を持ち、長い期間にわたり同じ目的を追う攻撃者。国家の支援を受けるものが多い
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-cn
+  term: 中国系
+- id: T-nk
+  term: 北朝鮮系
+- id: T-ru
+  term: ロシア系
+- id: T-ir
+  term: イラン系
+  kind: noun
+  definition: イランの政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-edge
+  term: 境界の機器
+  kind: noun
+  definition: VPN機器やルーターなど、社内の網と外の網の間に置く機器
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-partner
+  term: 取引先
+- id: T-dev
+  term: 開発者
+  kind: noun
+  definition: ソフトウェアの開発や運用を担う従業員
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-itw
+  term: IT労働者
+- id: T-vuln
+  term: 脆弱性
+  kind: noun
+  definition: ソフトウェアや機器の、攻撃に使われる欠陥
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-cover
+  term: 秘匿の通信網
+- id: T-dwell
+  term: 潜伏期間
+- id: T-spy
+  term: 諜報
+- id: T-plc
+  term: 産業用の制御装置
+  kind: noun
+  definition: 工場や水道などの設備を動かす装置
+  defined_in: ch4-s9
+  no_definition: null
+- id: T-sign
+  term: 兆候
+  kind: noun
+  definition: 予測が当たるか外れるかを示す、早めの変化
+  defined_in: ch6-s1
+  no_definition: null
+- id: T-llm
+  term: LLM
+- id: T-pqc
+  term: 耐量子暗号
+- id: T-tele
+  term: 通信情報
+- id: T-spec
+  term: 特定重要電子計算機
+  kind: noun
+  definition: 基幹インフラ事業者の重要な設備のうち、国が届出を求める計算機
+  defined_in: ch3-s5
+  no_definition: null
+- id: T-vt
+  term: Volt Typhoon
+- id: T-qtfy
+  term: QTFY
+- id: T-mf
+  term: MirrorFace
+  kind: noun
+  definition: 日本の組織や個人を狙う攻撃者の名前。警察庁は中国の関与が疑われると評価した
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-tt
+  term: TraderTraitor
+- id: T-c60
+  term: APT-C-60
+- id: T-fsb
+  term: FSB
+- id: T-binance
+  term: Binance
+- id: T-dmm
+  term: DMM Bitcoin
+- id: T-edr
+  term: EDR
+- id: T-vpn
+  term: VPN
+- id: T-ai
+  term: AI
+- id: T-log
+  term: ログ
+- id: T-ciso
+  term: CISO
+- id: T-soc
+  term: SOC
+- id: T-ncsc
+  term: NCSC
+- id: T-eset
+  term: ESET
+- id: T-gtig
+  term: Google
+- id: T-mandiant
+  term: Mandiant
+  kind: noun
+  definition: 侵入の調査を行う、Google傘下の会社
+  defined_in: ch2-s5
+  no_definition: null
+- id: T-verizon
+  term: Verizon
+- id: T-enisa
+  term: ENISA
+- id: T-fbi
+  term: FBI
+  kind: noun
+  definition: 米国の連邦捜査局
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-ipa
+  term: IPA
+- id: T-jpcert
+  term: JPCERT/CC
+- id: T-anthropic
+  term: Anthropic
+- id: T-trm
+  term: TRM Labs
+  kind: noun
+  definition: 暗号資産の流れを調べる米国の会社
+  defined_in: ch4-s4
+  no_definition: null
+- id: T-icd
+  term: ICD 203
+- id: T-g20
+  term: G20
+- id: T-eu
+  term: EU
+- id: T-cra
+  term: サイバーレジリエンス法
+- id: T-law
+  term: サイバー対処能力強化法
+- id: T-apt31
+  term: APT31
+- id: T-lng
+  term: LNG
+- id: T-muddy
+  term: MuddyWater
+- id: T-proposal
+  term: 提案
+  kind: noun
+  definition: 事実と予測を基に、この資料が読み手に勧める備え
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-baserate
+  term: 過去の頻度
+- id: T-contrarian
+  term: 逆張り
+- id: T-autonomous
+  term: 自律した攻撃
+- id: T-infra-op
+  term: 基幹インフラ事業者
+  kind: noun
+  definition: 電力や通信など、国が法律に基づいて指定した重要な役務の事業者
+  defined_in: ch3-s5
+  no_definition: null
+promises: []
+notes_to_writer:
+- 8件の予測の中身は、この申し送りの語と数字のとおりに書く。予測の根拠の事実には、本文で出典の番号を付ける
+- 予測、推論の段階、前提、外れたと判断する条件、兆候は、この資料の判断である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、やや高い=約55〜75%、低い=約25〜35%、ごく低い=約20%以下
+- 略語と固有の名前は、初めて出る所で一言説明する
+- ch6-s1 は、予測ごとに、兆候、確認先、兆候が出たときの対応を表にする。予測1と2は「M-Trends」とGoogleの報告、予測3と4は警察庁とJPCERT/CCの注意喚起、予測5は警察庁とFBIの注意喚起、予測6はTRM LabsとChainalysisの集計、予測7と8は米欧の共同勧告を確認先とする。全てこの資料の提案である
+- ch6-s1 の対応の例。予測2の兆候が出たら、検知と対応の自動化の計画を早める。予測4の兆候が出たら、停止を想定した訓練を前倒しする。予測7と8は、欧州の拠点と制御装置の露出を点検する
+- ch6-s2 は、2027年4月から9月までに、情報システム部門が境界の機器を、人事部門と開発部門が採用と開発者の決まりを点検し、セキュリティ責任者が四半期ごとに予測を見直す計画を示す。基幹インフラ事業者の届出の期限は2027年3月で、対象の事業者だけの別の期限である(F116)

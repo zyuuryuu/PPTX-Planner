@@ -146,7 +146,7 @@ THIRD=set("F102 F201 F202 F203 F204 F230 F205 F208 F209 F210 F212 F219 F307 F308
 import re
 fails={}
 for r in ("a","b"):
-    for x in yaml.safe_load(open(f"checks/inspect-sources--all--1{r}.yaml"))["results"]:
+    for x in yaml.safe_load(open(f"checks/inspect-sources--{r}--1.yaml"))["results"]:
         if x["verdict"]=="fail": fails.setdefault(x["item"],[]).append(x["check"])
 ans={}
 for q,l in A.items():
