@@ -5,12 +5,9 @@
   role: reference
   qualifiers:
   - Mandiantが調べた事案
-  - 2026年12月7日まで
   not_copied:
   - qualifier: 中国の関与が疑われると評価
     reason: 根拠を示すスライド(ch5-s1)に写す
-  - qualifier: 報道による
-    reason: 根拠を示すスライド(ch4-s4)に写す
   provenance: proposal
   body:
     type: text
@@ -20,11 +17,11 @@
     - label: 予測A / 予測
       text: 脆弱性の悪用が首位を保つ
     - label: 予測A / 兆候
-      text: 別の入口が、脆弱性の悪用に近づく（元の値は、2025年の32%）
+      text: 別の入口との差が、前の年より縮む（元の値は、2025年の32%）
     - label: 予測A / 確認先
-      text: Mandiantの「M-Trends」
+      text: 「M-Trends」、「DBIR」
     - label: 予測A / 見直し方
-      text: 確度をやや高いに下げる
+      text: やや高いに下げる
     - label: 予測B / 予測
       text: 自律した攻撃が主流になる
     - label: 予測B / 兆候
@@ -32,39 +29,39 @@
     - label: 予測B / 確認先
       text: GoogleとNCSCの報告
     - label: 予測B / 見直し方
-      text: 確度を低いに上げる
+      text: 低いに上げる
     - label: 予測C / 予測
       text: 中国系が境界の機器から侵入する
     - label: 予測C / 兆候
-      text: 境界の機器への侵入に、注意喚起が出る
+      text: 9月末まで、該当する侵入の公表がない
     - label: 予測C / 確認先
       text: 警察庁、JPCERT/CC
     - label: 予測C / 見直し方
-      text: 手口の違いを比べる
+      text: やや高いに下げる
     - label: 予測D / 予測
-      text: 重要インフラの破壊が公表される
+      text: 重要インフラを止める破壊が公表される
     - label: 予測D / 兆候
-      text: 重要インフラへの長い潜伏が公表される
+      text: 重要インフラへの長い潜伏が、日本で公表される
     - label: 予測D / 確認先
       text: 警察庁、JPCERT/CC
     - label: 予測D / 見直し方
-      text: 確度を低いに上げる
+      text: 低いに上げる
     - label: 予測E / 予測
       text: 北朝鮮系が採用と開発者から侵入する
     - label: 予測E / 兆候
-      text: 採用や受注を装う新しい手口が公表される
+      text: 9月末まで、該当する事案の公表がない
     - label: 予測E / 確認先
       text: 警察庁、FBI
     - label: 予測E / 見直し方
-      text: 入口の例に加える
+      text: やや高いに下げる
     - label: 予測F / 予測
       text: 窃取額が10億ドル以上になる
     - label: 予測F / 兆候
-      text: 大規模な窃取が出る（元の値は、74.1億ドル）
+      text: 6月末までの集計が、2025年の同じ時期を下回る
     - label: 予測F / 確認先
       text: TRM Labs、Chainalysis
     - label: 予測F / 見直し方
-      text: その1件を除いた額も見る
+      text: 低いに下げる
     - label: 予測G / 予測
       text: ロシア系がウクライナへの攻撃を続ける
     - label: 予測G / 兆候
@@ -80,12 +77,11 @@
     - label: 予測H / 確認先
       text: 米欧などの共同勧告
     - label: 予測H / 見直し方
-      text: 確度を高いに上げる
+      text: 高いに上げる
   verbatim: []
   sources:
-  - F107
-  - F009
   - F021
+  - F107
   - F331
 - id: ch6-s2
   status: done
@@ -106,6 +102,8 @@
       text: 予測Aは「M-Trends」で、予測FはTRM LabsとChainalysisの集計で採点する。予測Bは、複数の機関が出す報告で採点する。
     - label: 採点の使い方
       text: 当たり外れを確度ごとに数え、次の予測で過去の頻度として使う
+    - label: 採点の限界
+      text: 公表がないことは、侵入がなかったことを示さない。採点は、公表された範囲で行う。
   verbatim: []
   sources:
   - F009

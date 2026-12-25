@@ -1,0 +1,218 @@
+scenario: main-reader
+commit: c9079d0
+round: 1
+steps:
+- slide: cover
+  understood: 2027年のAPT動向を8件の予測と推論で示す資料。読み手は脅威インテリジェンス担当者。情報は2026年12月25日まで
+  carried:
+  - APT
+- slide: summary
+  understood: 結論は、日本に及ぶ確度が高いのは中国系の境界機器からの侵入と、北朝鮮系の採用と開発者からの侵入。6章の要点が並ぶ
+- slide: toc
+  understood: 結論、予測の立て方、変化の要因、攻撃者別、日本の例、見直しの順に進むと約束された
+- slide: ch1-cover
+  understood: 第1章は、日本に及ぶ確度が高い動きを示す
+- slide: ch1-s1
+  understood: 二つの入口の予測は、どちらも約80〜90%。それぞれ日本の公表例がある
+  carried:
+  - APT
+  - 中国系と北朝鮮系
+  - 境界の機器
+  - 開発者
+  - IT労働者
+  - 確度
+- slide: ch1-s2
+  understood: 事実、予測、判断、提案の四つの印がある。確度は予測が当たる見込みで、英語の確信度とは別の意味で使う
+  carried:
+  - ICD 203
+- slide: ch1-s3
+  understood: 予測AからHの8件と確度の一覧。外れの条件は後の章で示すと約束された。高い5件、やや高い1件、ごく低い2件
+  carried:
+  - 自律した攻撃
+  - 産業用の制御装置
+  stuck: 予測Aが、APTの侵入の話か、全ての攻撃者の侵入の話か、この時点では分からない
+- slide: ch1-summary
+  understood: 第1章の結論は二つの入口。各予測に確度と外れの条件がある
+- slide: ch2-cover
+  understood: 第2章は、予測がどこまで頼れるかを扱う
+- slide: ch2-s1
+  understood: 過去の頻度、変化の要因、反対の証拠、前提、確度と条件の5段階で推論する。例は予測A
+- slide: ch2-s2
+  understood: 確度の四つの語と幅。高いは約80〜90%。値は分析者の判断
+  carried:
+  - 英国政府の物差し
+- slide: ch2-s3
+  understood: Googleの2026年の予測5件のうち4件は、一部が公表事実と合う。合うのは各予測の一部だけ
+  carried:
+  - 諜報
+- slide: ch2-s4
+  understood: Chuvakinの調査では、通説に沿う予測の的中率が68.1%、逆張りが36.8%
+  carried:
+  - 通説
+  - 逆張り
+  stuck: 何を対象にした予測の調査か分からない。この資料の8件のどれが通説に当たるかも分からない
+- slide: ch2-s5
+  understood: 統計は見つかった事案だけを数える。長く潜む諜報は遅れて現れる
+  carried:
+  - 潜伏期間
+- slide: ch2-summary
+  understood: 予測は通説に沿う大まかな傾向なら、見通しの材料に使える。統計には限りがある
+- slide: ch3-cover
+  understood: 第3章は、入口と攻撃の方法が変わるかを扱う
+- slide: ch3-s1
+  understood: Googleは発見と悪用を全て自動で行う攻撃者を確認した。人が標的を決める事例も残る
+  carried:
+  - LLM
+  stuck: 「全て自動」は発見と悪用の範囲で、初めから終わりまでの「自律した攻撃」に当たるのかが分からない
+- slide: ch3-s2
+  understood: 自律した攻撃が2027年に主流になる可能性は低いとの見通しを根拠に、監視にとどめる
+  carried:
+  - NCSC
+  - ESET
+- slide: ch3-s3
+  understood: 悪用は平均して修正の公開より7日早く始まると推定されている
+- slide: ch3-s4
+  understood: 予測Aは高い、予測Bはごく低い。前提、反対の証拠、外れの条件、兆候が示された
+  stuck: 予測AはAPTの予測に見えるが、根拠のMandiantとVerizonの割合は、APTに限った値かが書かれていない
+- slide: ch3-s5
+  understood: 2027年は、日米欧の制度の開始と行事が続く
+  carried:
+  - 耐量子暗号
+  - 基幹インフラ事業者
+  stuck: どの制度や行事が、どの予測や攻撃者の動きを変えるのかが分からない
+- slide: ch3-s6
+  understood: 2027年は中国が台湾侵攻の能力を整える目標の年で、侵攻の期日ではない
+- slide: ch3-summary
+  understood: 入口は脆弱性の悪用が首位を保ち、自律は主流にならない。2027年は台湾の節目と日本の新制度が重なる
+  stuck: 節目と新制度が重なると、攻撃がどう変わるのかが述べられていない
+- slide: ch4-cover
+  understood: 第4章は、各国系の攻撃者の2027年の動きを扱う
+- slide: ch4-s1
+  understood: 中国政府系は通信事業者のルーターを重視し、乗っ取った機器の通信網を使うとみられる
+  carried:
+  - 秘匿の通信網
+  - QTFY
+- slide: ch4-s2
+  understood: Volt Typhoonは一部の環境に5年以上潜んだ形跡がある。Mandiantの122日は測り方が違う
+  carried:
+  - Volt Typhoon
+- slide: ch4-s3
+  understood: 予測Cは高い、予測Dはごく低い。外れかどうかは日本の公的機関の公表の有無でみる
+  stuck: 長く潜む諜報は公表が遅れるのに、2027年中の公表がなければ外れとする理由が分からない。過去の侵入の公表が当たりに入るのかも分からない
+- slide: ch4-s4
+  understood: 北朝鮮系の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた。主因はBinanceの1件
+  carried:
+  - TRM Labs
+- slide: ch4-s5
+  understood: 偽の採用で暗号資産企業の従業員を狙い、日本人になりすまして仕事を受注する
+  carried:
+  - TraderTraitor
+  - Ginco
+- slide: ch4-s6
+  understood: 予測EとFは高い。Eは日本の例、Fは2025年と2026年の超過が根拠
+  carried:
+  - Chainalysis
+  stuck: 仕事の受注が、発注した組織への「侵入」にどう当たるのかが分からない
+- slide: ch4-s7
+  understood: ロシア系は、情報機関が弱い通信機器を、軍の部隊がパスワード試行と標的型メールを使う
+  carried:
+  - FSB
+- slide: ch4-s8
+  understood: 予測Gは、戦争が続く間は高い。物流企業を通じて日本企業にも関わる
+- slide: ch4-s9
+  understood: 予測Hは、やや高い。米国との対立が続くか分からないため
+- slide: ch4-s10
+  understood: 4系統の標的、入口、狙いの比較表
+- slide: ch4-s11
+  understood: 予測CからHの確度の理由を、過去の例、他社の予測、下げうる材料で比べた。点数化はしていない
+  stuck: C、E、Gにも前提があるのに、Hだけを崩れやすいとする差が分かりにくい
+- slide: ch4-summary
+  understood: 中国系と北朝鮮系は日本に及び、ロシア系とイラン系の主な標的は日本の外
+- slide: ch5-cover
+  understood: 第5章は、日本の事案から予測の何が言えるかを扱う
+- slide: ch5-s1
+  understood: 日本ではMirrorFace、TraderTraitor、IT労働者、APT-C-60、名前のない攻撃が公表されている
+  carried:
+  - APT-C-60
+  - DMM Bitcoin
+  stuck: APT-C-60の入口が示されず、8件の予測のどれにも入らない理由が分からない
+- slide: ch5-s2
+  understood: 入口はネットワーク機器と、暗号資産ソフト企業の従業員への接触。二つに絞るのは資料の判断
+- slide: ch5-s3
+  understood: 日本の例がある予測CとEを重点として追い、残り6件は兆候を監視する
+- slide: ch5-summary
+  understood: 日本で例が公表された入口は二つ。CとEが重点
+  stuck: APT-C-60の入口は数えないのかが分からない
+- slide: ch6-cover
+  understood: 第6章は、予測の見直し方を扱う
+- slide: ch6-s1
+  understood: 予測ごとの兆候、確認先、見直し方の提案
+  stuck: 重点のCとEは、兆候が出たときに確度を上げるのか下げるのかが分からない
+- slide: ch6-s2
+  understood: 四半期ごとに確度を見直し、年末と2028年に採点して、次の過去の頻度に使う
+  stuck: 公表が遅れる事案を年末の採点でどう扱うかが分からない
+- slide: appendix-cover
+  understood: ここから付録
+- slide: ap-s1
+  understood: 攻撃者の特定は指標に基づく判断で、この資料は公表機関の判断に従う
+- slide: sources-1
+  understood: 出典の一覧の1枚目。出典とページの対応
+- slide: sources-2
+  understood: 出典の一覧の2枚目
+- slide: sources-3
+  understood: 出典の一覧の3枚目
+- slide: sources-4
+  understood: 出典の一覧の4枚目
+findings:
+- slide: ch4-s3
+  kind: contradiction
+  severity: 高
+  note: 予測C、Eは「日本の公的機関が2027年の末まで一度も公表しないこと」を外れとする(ch4-s6、ch6-s2も同じ扱い)。ch2-s5は、長く潜む諜報は遅れて現れると述べる。公表がないことで外れとすると、侵入がなかったと読み誤る。過去の侵入を2027年に公表した場合を当たりに含むかも書かれていない
+- slide: ch3-s4
+  kind: leap
+  severity: 高
+  note: 予測AはAPT動向予測の一つだが、根拠の32%と31%は、Mandiantが調べた侵入とVerizonが集めた侵害の値で、APTに限った値かが示されない。読み手はAPTの入口の首位と受け取るおそれがある。ch5-s2は、ランサムウェアの割合をAPTの割合ではないと断っている
+- slide: ch6-s1
+  kind: unclear-ask
+  severity: 中
+  note: 重点とする予測CとEの見直し方が「手口の違いを比べる」「入口の例に加える」で、何が起きたら確度を変えるのかが分からない。下げる方向の兆候もない。ch6-s2は確度を見直すと述べる
+- slide: ch2-s1
+  kind: abandoned-framework
+  severity: 中
+  note: 5段階(過去の頻度、変化の要因、反対の証拠、前提、確度と条件)を示すが、ch4-s3、ch4-s6、ch4-s9は「根拠の事実、他社の予測、推論」の形になる。予測C以降は、過去の頻度と変化の要因がどれか分からない。予測E、F、Hには反対の証拠もない
+- slide: ch2-s4
+  kind: unanswered-question
+  severity: 中
+  note: 的中率68.1%の調査が何の予測を対象にしたかがなく、この資料の8件のどれが通説に沿うかも示されない。「予測は当たるのか」という懸念に、この資料の予測としては答えが出ない
+- slide: ch3-s1
+  kind: meaning-shift
+  severity: 中
+  note: 「自律した攻撃」は初めから終わりまで人の介入なしと定義する。一方、「全て自動の事例」は脆弱性の発見と悪用の範囲である。ch3-s4はこれを反対の証拠に挙げるため、自律した攻撃がすでに起きたと読める
+- slide: ch3-s5
+  kind: stall
+  severity: 中
+  note: 制度と行事の日程が、どの予測にも攻撃者の動きにも結び付かない。章の問い「入口と攻撃の方法は変わるのか」にも答えない。ch3-summaryの「節目と制度が重なる」も、影響を述べない
+- slide: ch4-s6
+  kind: meaning-shift
+  severity: 中
+  note: 予測Eの「採用と開発者から日本の組織へ侵入する」に、仲介サイトでの仕事の受注を含めている。受注がどう侵入になるのか(何に入れるのか)が示されず、「開発者」(ch1-s1では従業員)との対応も分からない
+- slide: ch4-s6
+  kind: leap
+  severity: 中
+  note: 予測Fの根拠は「Binanceを除いた2026年の額も10億ドルを上回る」だが、除いた額(差し引きで10.5億ドル)が書かれていない。境目との差は小さく、80〜90%とする理由が読み取れない
+- slide: ch5-s1
+  kind: unanswered-question
+  severity: 中
+  note: APT-C-60が日本への攻撃を2026年も続けていると示すが、入口も予測との関係も述べない。ch5-summaryの「入口は二つ」と合わせると、この攻撃者を追わなくてよいのかが分からない
+- slide: ch4-s3
+  kind: meaning-shift
+  severity: 低
+  note: 米国政府の評価を「高い確信度」と書く。この資料の「確度が高い」(当たる見込み)との違いが説明されず、脅威インテリジェンスの担当者は混同しやすい
+- slide: ch1-s3
+  kind: unclear-focus
+  severity: 低
+  note: グラフの目盛りの線が、確度の文字(「高い(約80〜90%)」など)に重なって通り、数字が読みにくい(画像で確認)
+- slide: ch4-s11
+  kind: leap
+  severity: 低
+  note: 「前提が崩れやすいイラン系」とするが、ほかの予測の前提(台湾の衝突、制裁、戦争)との崩れやすさの違いは示されない

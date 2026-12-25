@@ -77,24 +77,21 @@ class K(K):
         """予測の一覧。ids は (予測, 確度, スライド) の番号の組。bands は、帯の (下, 上)。"""
         def draw(x, y, w, h, z):
             z = min(z, 14)
-            ws = [.85, 4.7, 3.0, w - 8.55]
-            xs = [x, x + ws[0], x + ws[0] + ws[1], x + sum(ws[:3])]
-            for t, a, b in zip(heads, (xs[1], xs[3]), (ws[1], ws[3])):
-                text(self.s, a, y, b, .3, P(t, 13, True, TEAL), anchor=MID)
+            ws = [.75, 3.75, 2.1, 2.35, w - 8.95]
+            xs = [x + sum(ws[:n]) for n in range(5)]
+            for t, a, b in zip(heads, (xs[1], xs[4]), (ws[1], ws[4])):
+                text(self.s, a + (.25 if a == xs[4] else 0), y, b, .3, P(t, 12, True, TEAL), anchor=MID)
             top, e = y + .34, (h - .34) / len(ids)
+            self._axis(xs[3] + .1, top, 2.1, h - .34)
             for n, ((p, q, r), (lo, hi)) in enumerate(zip(ids, bands)):
                 y0 = top + n * e
                 line(self.s, x, y0, x + w, y0, RULE, 1)
-            self._axis(xs[2] + .2, top, 2.4, h - .34)
-            for n, ((p, q, r), (lo, hi)) in enumerate(zip(ids, bands)):
-                y0 = top + n * e
-                kd = "strong"
-                bar = box(self.s, xs[2] + .2 + 2.4 * lo / 100, y0 + e * .62, 2.4 * (hi - lo) / 100, e * .24, "", kd)
+                bar = box(self.s, xs[3] + .1 + 2.1 * lo / 100, y0 + e * .28, 2.1 * (hi - lo) / 100, e * .44, "", "strong")
                 bar.fill.fore_color.theme_color = ORANGE if lo >= 50 else GRAY
-                text(self.s, xs[2] + .2, y0, 2.4, e * .6, P(self.items[q][1], 12, True, INK), align=CENTER, anchor=MID)
                 text(self.s, xs[0], y0, ws[0], e, P(self.kind(p), 13, True, TEAL), anchor=MID)
-                text(self.s, xs[1], y0, ws[1] - .1, e, paras(self.items[p][1], z - 1, ws[1] - .2), anchor=MID)
-                text(self.s, xs[3], y0, ws[3], e, paras(self.items[r][1], 12, ws[3]), anchor=MID)
+                text(self.s, xs[1], y0, ws[1] - .1, e, paras(self.items[p][1], 12, ws[1] - .1), anchor=MID)
+                text(self.s, xs[2], y0, ws[2], e, paras(self.items[q][1], 12, ws[2], True), anchor=MID)
+                text(self.s, xs[4] + .25, y0, ws[4] - .25, e, paras(self.items[r][1], 12, ws[4] - .25), anchor=MID)
         return self.fixed(.34 + .38 * len(ids), draw, 1.25)
 
     def scale(self, *rows):

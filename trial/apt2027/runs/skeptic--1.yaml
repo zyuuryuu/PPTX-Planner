@@ -1,0 +1,196 @@
+scenario: skeptic
+commit: c9079d0
+round: 1
+steps:
+  - slide: cover
+    understood: 2027年のAPTの予測が8件あり、事実から推論する過程を示す資料。情報は2026年12月25日まで。
+    carried: [APT]
+  - slide: summary
+    understood: 中国系の境界の機器と、北朝鮮系の採用と開発者が、日本に及ぶ確度の高い入口だという結論。
+    carried: [APT, 確度, 兆候]
+    stuck: 理由が「日本で例が公表されている」だけで、2027年も続く根拠が分からない。
+  - slide: toc
+    understood: 結論、予測の立て方、変化の要因、攻撃者ごと、日本の例、見直しの順に進む。
+  - slide: ch1-cover
+    understood: 日本に及ぶ確度が高い動きを扱う章。
+  - slide: ch1-s1
+    understood: 二つの入口は、MirrorFace、Ginco、IT労働者の例を根拠に、確度約80〜90%とする。
+    carried: [APT, 確度, 兆候, 中国系, 北朝鮮系, 開発者, IT労働者]
+    stuck: 北朝鮮系の例がいつのものかが分からない。仕事の受注が「侵入」に当たるのかも分からない。
+  - slide: ch1-s2
+    understood: 事実、予測、判断、提案を印で分ける。予測はこの資料の判断である。
+  - slide: ch1-s3
+    understood: 8件の予測。A・C・E・F・Gは高い、Hはやや高い、BとDはごく低い。期限は2027年末。
+    carried: [APT, 確度, 兆候, 中国系, 北朝鮮系, 開発者, IT労働者, 自律した攻撃, 産業用の制御装置]
+  - slide: ch1-summary
+    understood: 結論の繰り返し。確度と外れの条件が付くことを約束している。
+  - slide: ch2-cover
+    understood: 予測がどこまで頼れるかを扱う章。
+  - slide: ch2-s1
+    understood: 過去の頻度、変化の要因、反対の証拠、前提、確度と条件の5段階で推論する。
+  - slide: ch2-s2
+    understood: 四つの語と幅を定める。値は分析者の判断である。
+  - slide: ch2-s3
+    understood: Googleの2026年の予測5件のうち4件は「一部が合う」と判定されている。
+    stuck: 大半の要素が「確かめられない」のに、この照合から予測の頼れる度合いがどう分かるのかが分からない。
+  - slide: ch2-s4
+    understood: 査読のない個人の調査では、通説に沿う予測が68.1%、逆張りが36.8%当たった。
+    stuck: 通説に沿う予測の件数がなく、8件のどれが通説に沿うのかも分からない。
+  - slide: ch2-s5
+    understood: 潜伏の長い諜報は、統計に遅れて現れる。
+    carried: [APT, 確度, 兆候, 中国系, 北朝鮮系, 開発者, IT労働者, 自律した攻撃, 潜伏期間]
+  - slide: ch2-summary
+    understood: 通説に沿う大まかな傾向なら、予測を材料に使えるという結論。
+    stuck: この結論を支えるのは、査読のない調査1件である。
+  - slide: ch3-cover
+    understood: 入口と攻撃の方法が変わるかを扱う章。
+  - slide: ch3-s1
+    understood: 発見と悪用を全て自動で行う事例が確認されたが、人が標的を決める事例もある。
+  - slide: ch3-s2
+    understood: ESETとNCSCは自律の主流化に否定的で、Googleは自律に近づくとみる。
+  - slide: ch3-s3
+    understood: 悪用は、修正の公開より平均7日早く始まるという推定。
+  - slide: ch3-s4
+    understood: 予測Aは高い、予測Bはごく低い。前提、反対の証拠、外れの条件、兆候がそろっている。
+    stuck: 2位の入口の割合がない。「APTの攻撃の半分以上が自律」を誰が数えるのかも分からない。
+  - slide: ch3-s5
+    understood: 2027年は、米国、EU、日本の制度と行事の予定が続く。
+    stuck: この日程が、8件の予測の確度をどう動かすのかは書かれていない。
+  - slide: ch3-s6
+    understood: 2027年は能力の目標の年で、侵攻の期日ではない。
+  - slide: ch3-summary
+    understood: 脆弱性の悪用が主な入口であり続け、自律の主流化はごく起きにくい。
+  - slide: ch4-cover
+    understood: 攻撃者ごとの予測の章。
+  - slide: ch4-s1
+    understood: 中国系は通信事業者のルーターと秘匿の通信網を使う。
+    carried: [APT, 確度, 兆候, 中国系, 北朝鮮系, 開発者, IT労働者, 自律した攻撃, 潜伏期間, 秘匿の通信網]
+  - slide: ch4-s2
+    understood: Volt Typhoonは5年以上潜んだ形跡がある。Mandiantの122日とは測り方が違う。
+  - slide: ch4-s3
+    understood: 予測Cは高い、予測Dはごく低い。
+    stuck: 予測Cの反対の証拠がない。反対の材料とされるVolt Typhoonの件は、Cを否定する事実ではない。
+  - slide: ch4-s4
+    understood: 北朝鮮系の窃取額は、2026年に74.1億ドルで、うち63.6億ドルがBinanceの分。
+  - slide: ch4-s5
+    understood: 偽の採用と、日本人へのなりすましの二つの手口がある。
+  - slide: ch4-s6
+    understood: 予測EとFは高い。
+    stuck: Binanceの分を除くと10.5億ドルで、しきい値の10億ドルとほぼ同じである。
+  - slide: ch4-s7
+    understood: ロシア系は、弱い通信機器、パスワードの試行、標的型メールを使う。
+  - slide: ch4-s8
+    understood: 予測Gは高い。戦争が続くことが前提。
+  - slide: ch4-s9
+    understood: 予測Hはやや高い。米国との対立が続くことが前提。
+    stuck: どの国の公的機関の公表で外れを判定するのかが分からない。
+  - slide: ch4-s10
+    understood: 攻撃者ごとに標的、入口、狙いが違う。
+  - slide: ch4-s11
+    understood: 過去の例と前提の崩れやすさで確度を分けた。点数は計算していない。
+  - slide: ch4-summary
+    understood: 中国系と北朝鮮系は日本に及び、ロシア系とイラン系の主な標的は日本の外にある。
+  - slide: ch5-cover
+    understood: 日本の事案から言えることを扱う章。
+  - slide: ch5-s1
+    understood: MirrorFace、TraderTraitor、IT労働者、APT-C-60が日本で公表された。
+  - slide: ch5-s2
+    understood: 入口は機器の脆弱性と従業員への接触。二つに絞るのはこの資料の判断である。
+  - slide: ch5-s3
+    understood: CとEを重点にし、ほかは兆候を監視する。
+  - slide: ch5-summary
+    understood: 日本の例がある二つの予測を重点にする。
+  - slide: ch6-cover
+    understood: 見直しの時期と見るものを扱う章。
+  - slide: ch6-s1
+    understood: 8件の兆候、確認先、見直し方の表。
+    stuck: C、E、Fは、兆候が出たときに確度をどう変えるのかがない。
+  - slide: ch6-s2
+    understood: 四半期ごとに見直し、2027年末と2028年に採点する。
+  - slide: appendix-cover
+    understood: ここから付録。
+  - slide: ap-s1
+    understood: 攻撃者の特定は公表した機関の判断に従い、独自には特定していない。
+  - slide: sources
+    understood: 出典と、使ったページの一覧。
+findings:
+  - slide: ch4-s6
+    kind: leap
+    severity: 高
+    note: >-
+      予測Fの根拠は「Binanceの分を除いた額も10億ドルを上回る」である。差し引きは
+      74.1−63.6＝10.5億ドルで、しきい値との差は0.5億ドルしかない。この値は本文に出ない。
+      大口の1件がない年は下回りうるのに、確度は約80〜90%である。2025年の額の大口の
+      有無も示さず、ch4-s11の「確度を下げうる材料」とも釣り合わない。
+  - slide: ch4-s3
+    kind: leap
+    severity: 高
+    note: >-
+      予測CとEは「2027年に侵入する」だが、外れの条件は「日本の公的機関が該当する事案を
+      2027年に一度も公表しないこと」である(ch4-s6も同じ)。2027年の公表は過去の侵入の
+      こともあり、ch2-s5は諜報が遅れて現れると述べる。公表の有無では、2027年の侵入が
+      あったかを確かめられない。「該当する事案」が侵入の年を問うのかも書かれていない。
+  - slide: ch3-s4
+    kind: unanswered-question
+    severity: 高
+    note: >-
+      予測Bの外れの条件「複数の機関が、APTによる攻撃の半分以上を自律と報告すること」は、
+      その割合を数えて公表する機関が示されていない。ch6-s2の採点先も「複数の機関が出す
+      報告」だけである。条件が満たされる見込みがなければ、予測Bは確かめられない。
+  - slide: ch4-s3
+    kind: abandoned-framework
+    severity: 高
+    note: >-
+      ch2-s1は、反対の証拠を確かめて確度を決めると述べる。予測CとE(ch4-s6)には反対の
+      証拠の欄がない。予測Cで「反対の材料」とするVolt Typhoonの件は、破壊(予測D)に
+      関わる事実で、境界の機器から日本へ侵入することを否定しない。予測AとBにある
+      「反対の証拠」が、重点の予測にないため、検討していないように読める。
+  - slide: ch4-s6
+    kind: leap
+    severity: 高
+    note: >-
+      予測Eの根拠は、Gincoの従業員への接触1件(報道による)と、件数のないIT労働者の受注で、
+      どちらも時期が書かれていない。後者は仕事の受注で、組織への侵入を示していない。
+      「日本ですでに確認されている」から約80〜90%までの間に、続いていることや頻度を
+      示す事実がない。
+  - slide: ch2-summary
+    kind: conclusion-drift
+    severity: 中
+    note: >-
+      要点と要約は「通説に沿う傾向では当たりやすい」と言い切る。根拠はch2-s4の、査読の
+      ない個人がAIで採点した調査1件だけで、限定はch2-s4の脚注にとどまる。通説に沿う
+      予測の件数はなく、8件のどれが通説に沿うのかも示されない。
+  - slide: ch2-s3
+    kind: point-figure-mismatch
+    severity: 中
+    note: >-
+      「一部が合う」は、予測の一要素が似た事実と重なれば付いている。作戦量の増加やAIの
+      常態化など、中心の主張は「確かめられない」である。外れの判定基準もないため、
+      この表から他社の予測の当たりやすさは言えない。
+  - slide: ch3-s4
+    kind: leap
+    severity: 中
+    note: >-
+      予測Aの約80〜90%は、首位が32%であることと6年連続から置いている。2位の入口の
+      割合と差の推移がなく、首位がどれほど逆転されにくいかを確かめられない。ch6-s1の
+      兆候「別の入口が近づく」も、近づいたと判断する値がない。
+  - slide: ch4-s9
+    kind: unanswered-question
+    severity: 中
+    note: >-
+      予測Hの外れの条件「公的機関が、新しい事案を一度も公表しないこと」は、国も、
+      対象の攻撃者も、「新しい」の意味も定めていない。予測Gの「攻撃が消えること」と
+      合わせ、ほぼ外れようのない条件に読め、当たっても情報が少ない。
+  - slide: ch6-s1
+    kind: unkept-promise
+    severity: 中
+    note: >-
+      題は「兆候と確度の見直し方」だが、予測C、E、Fの見直し方は「手口の違いを比べる」
+      「入口の例に加える」「その1件を除いた額も見る」で、確度をどう変えるかがない。
+      三つとも確度が高い予測で、下げる兆候が一つも示されていない。
+  - slide: ch4-s3
+    kind: contradiction
+    severity: 低
+    note: >-
+      予測Dは「中国系などによる」破壊の公表だが、外れの条件は「国家の関与する破壊」で、
+      中国系に限らない。採点の対象が食い違う。
