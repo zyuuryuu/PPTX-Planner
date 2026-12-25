@@ -17,7 +17,7 @@ limits:
   max_same_word: 3
 rules:
   - id: R001
-    rule: 予測の文は、確度の語(確度は高い、やや高い、低い)と期間を持つ
+    rule: 予測の文は、確度の語(確度は高い、高い以上、やや高い、低い)と期間を持つ
     reason: 依頼者が、予測と事実を分けることと、推論の立て方を求めた
     check: inspection
     issue: null
