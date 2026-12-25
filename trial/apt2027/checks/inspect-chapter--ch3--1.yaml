@@ -1,0 +1,85 @@
+# checks/inspect-chapter--ch3--1.yaml
+# 合格の行は検査ごとにまとめた。K07-05 は contradiction を持つスライドがなく、K07-09 は型のデータの資料でないため、対象がない。
+task: inspect-chapter
+target: 07-slides/ch3.yaml
+commit: 1cee901
+round: 1
+model: claude-sonnet-5-6
+results:
+  - check: K07-13
+    item: ch3-s2
+    verdict: fail
+    quote: "主流になる可能性は低い / Google — 諜報を担う国家系の集団は、検知を避けるため、速く派手な自動化を使わないことが多いと述べている。"
+    reason: F207は速く派手な自動化を避ける傾向を述べるだけで、自律した攻撃が主流になる可能性には触れていない。本文の「予測ではなく、現在の傾向」という断りがあっても、見出しはGoogleを「可能性は低い」の側に置いている
+  - check: K07-13
+    item: ch3-s6
+    verdict: fail
+    quote: "侵攻の期日（当てはまらない） / 米国防総省 — 報告にある2027年末は、戦争に勝てる能力を持つ時期の見込みである"
+    reason: F114は、2027年末が侵攻の期日でないとは述べていない。見出しは、その判断を米国防総省のものとして示している。「期日ではない」を述べる事実はF316(米国議会の委員会)だけである
+  - check: K07-13
+    item: ch3-s1, ch3-s3, ch3-s4, ch3-s5
+    verdict: pass
+    quote: "窃取したデータの確認: 人 / 平均7日（Mandiantの推定） / 主流になることはさらに起きにくいと、この資料は判断した / 2027年12月11日から"
+    reason: 事実、申し送りの判断、語彙表の定義(社名と語の説明)で裏付けられる
+  - check: K07-14
+    item: ch3-s2
+    verdict: fail
+    quote: "自律した攻撃が主流になる可能性は低いとの見通しがある一方、完全な自律に近づくとの見方もある"
+    reason: 要点が、F203とF208の期間(2027年)とF203の対象(APT)を落としている。要点だけを読むと、時期を限らない見通しになる。qualifiersも空である
+  - check: K07-14
+    item: ch3-s1, ch3-s3, ch3-s4, ch3-s5, ch3-s6
+    verdict: pass
+    quote: "Anthropicが確認した事例 / Mandiantの推定 / Verizonが集めた事案 / 非常時は一時停止できる / 侵攻の期日ではない"
+  - check: K07-15
+    item: ch3-s1, ch3-s2, ch3-s3, ch3-s4, ch3-s5, ch3-s6
+    verdict: pass
+    quote: "work/answers/read-back-ch3.yaml"
+    reason: 読み戻しに、事実の条件の脱落と主体の違いはない。見出しによる帰属はK07-13、要点の期間はK07-14で扱う
+  - check: K07-25
+    item: ch3-s1
+    verdict: fail
+    quote: "脆弱性の発見と悪用を全て自動で行った攻撃者を、初めて確認した / 脆弱性の発見: 自動 / 脆弱性の悪用: 自動"
+    reason: 重複の検査。後の2行は、確認の内容の行と要点の「全て自動」を繰り返し、新しい情報がない
+  - check: K07-25
+    item: ch3-s3
+    verdict: fail
+    quote: "脆弱性の修正が公開される"
+    reason: 主体の検査。修正を公開する主体が書かれていない
+  - check: K07-25
+    item: ch3-s4
+    verdict: fail
+    quote: "予測A / 前提と反対の証拠 — 前提は、入口の割合が短い間に大きくは変わらないことである / 予測B / 前提と反対の証拠 — 反対の証拠は…"
+    reason: 削る検査。予測Aの行には反対の証拠がなく、予測Bの行には前提がない。見出しの「と反対の証拠」(A)、「前提と」(B)は、中身に対応せず、消せる。残すと、Aの前提を反対の証拠と読める
+  - check: K07-25
+    item: ch3-s6
+    verdict: fail
+    quote: "米国防総省 — 中国が2027年末までに台湾での戦争に勝てる能力を持つと見込んでいる / 米国防総省 — 報告にある2027年末は、戦争に勝てる能力を持つ時期の見込みである"
+    reason: 重複の検査。同じ機関の同じ内容を、2行で言い換えて繰り返している
+  - check: K07-25
+    item: ch3-s2, ch3-s5
+    verdict: pass
+    quote: "この説明は、2027年の予測ではなく、現在の傾向を述べている / 通信情報は、通信の相手や日時など、攻撃の検知に使う情報である"
+  - check: K07-26
+    item: ch3-s3
+    verdict: fail
+    quote: "悪用の開始 → 平均7日（Mandiantの推定） → 修正の公開"
+    reason: 言い直しの検査で挙げる。中身は題と要点の言い直しだけで、新しい情報がない。統合か残すかの判断は、今回の入力にはない(設計セッションが決める)
+  - check: K07-26
+    item: ch3-s1, ch3-s2, ch3-s4, ch3-s5, ch3-s6
+    verdict: pass
+    quote: "中身が、出どころ、条件、日付などを足している"
+  - check: K07-27
+    item: ch3-s1, ch3-s2, ch3-s3, ch3-s4, ch3-s5, ch3-s6
+    verdict: pass
+    quote: "LLMは、文章やプログラムを生成するAIの種類である / 耐量子暗号は…"
+    reason: ブリーフの「読み手が既に知っていること」にある用語の説明はない
+  - check: K07-28
+    item: ch3-s1, ch3-s2, ch3-s3, ch3-s4, ch3-s5, ch3-s6
+    verdict: pass
+    quote: "先の時点 / 後の時点、当てはまる / 当てはまらない、制度 / 行事"
+    reason: 立証設計のholdsと食い違う中身はない。ch3-s4の見出しと中身の不一致はK07-25で扱う
+  - check: K07-29
+    item: T-llm, T-autonomous, T-anthropic, T-ncsc, T-eset, T-verizon, T-pqc, T-tele, T-cra, T-law, T-infra-op
+    verdict: pass
+    quote: "自律した攻撃の意味: 初めから終わりまで、人の介入なしに自動で行う攻撃"
+    reason: defined_inのスライドが説明している。定義が要らない語(EU、G20、LNG、Googleなど)の理由も読み手の水準に合う

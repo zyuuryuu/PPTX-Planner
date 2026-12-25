@@ -1,0 +1,62 @@
+# checks/inspect-chapter--ch6--1.yaml
+# K07-05(contradiction を持つスライドなし)と K07-09(highlight を持つスライドなし)は対象がない
+task: inspect-chapter
+target: ch6
+commit: 1cee901
+round: 1
+model: claude-sonnet-5-6
+results:
+- check: K07-13
+  item: ch6-s1 予測D/予測
+  verdict: fail
+  quote: 日本の重要インフラを止める破壊が公表される
+  reason: 申し送りの予測Dとch1-s3の「中国系などによる」が落ち、主体を問わない予測に広がっている。
+- check: K07-13
+  item: ch6-s1 予測F/予測
+  verdict: fail
+  quote: 北朝鮮系の窃取額が10億ドル以上になる
+  reason: 申し送りの予測Fの「暗号資産の」が落ち、あらゆる窃取の額に広がっている。
+- check: K07-13
+  item: ch6-s2 基幹インフラ事業者
+  verdict: fail
+  quote: 法律で定める、導入済みの計算機について
+  reason: F116は届出が法律で定められていることを述べていない。
+- check: K07-13
+  item: ch6-s1、ch6-s2の上記以外の文(兆候、確認先、対応はこの資料の提案と示している)
+  verdict: pass
+  quote: 兆候、確認先、対応は、全てこの資料の提案である。
+- check: K07-14
+  item: ch6-s1 not_copied「報道による」
+  verdict: fail
+  quote: 元の値は、2026年の74.1億ドルである。
+  reason: このスライドがF009の数値を述べているのに、「根拠を示すスライド(ch4-s4)に写す」として限定を外している。理由は、別の言い方で述べているとも、文の範囲に関わらないとも言えない。
+- check: K07-14
+  item: ch6-s2 基幹インフラ事業者
+  verdict: fail
+  quote: 法律で定める、導入済みの計算機について、製品名などを所管の大臣に届け出る。
+  reason: F116の「特定重要電子計算機」を「法律で定める、導入済みの計算機」と言い換え、対象が弱まっている。「法律で定める」が何にかかるかも定まらず、導入済みの計算機全般と読める。
+- check: K07-14
+  item: ch6-s1の上記以外(Mandiantが調べた事案、2026年12月7日まではqualifiers)
+  verdict: pass
+  quote: 2026年12月7日まで
+- check: K07-15
+  item: ch6-s1 予測F/兆候
+  verdict: fail
+  quote: 元の値は、2026年の74.1億ドルである。
+  reason: F009の「TRM Labsの集計では」という数値の出し手が、読み戻しにない。確認先はTRM LabsとChainalysisを並べており、どちらの値か分からない。
+- check: K07-25
+  item: ch6-s1、ch6-s2
+  verdict: pass
+  quote: 点検と見直しの担当と時期は、この資料の提案である
+- check: K07-26
+  item: ch6-s1、ch6-s2(言い直しに挙げるスライドなし)
+  verdict: pass
+  quote: 全ての予測を見直す
+- check: K07-27
+  item: ch6-s1、ch6-s2
+  verdict: pass
+  quote: 兆候は、予測が当たるか外れるかを示す、早めの変化である。
+- check: K07-28
+  item: ch6-s1、ch6-s2
+  verdict: pass
+  quote: 情報システム部門 / 年度の上期

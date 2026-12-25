@@ -1,0 +1,81 @@
+# checks/inspect-chapter--ch5--1.yaml
+# 合格の行は検査ごとにまとめた。K07-05 は contradiction を持つスライドがなく、K07-09 は型のデータの資料でないため、対象がない。
+task: inspect-chapter
+target: 07-slides/ch5.yaml
+commit: 1cee901
+round: 1
+model: claude-sonnet-5-6
+results:
+  - check: K07-13
+    item: ch5-s1
+    verdict: fail
+    quote: "攻撃者は特定されておらず、国家の関与も示されていない。"
+    reason: F303と限定は「国家の関与は示されていない」までで、攻撃者が特定されていないとは述べていない。申し送りに「F303は攻撃者が特定されていない」とあるが、予測の判断ではなく事実の記述で、事実と引用に裏付けがない
+  - check: K07-13
+    item: ch5-s2
+    verdict: fail
+    quote: "日本での侵入の入口には、ネットワーク機器の脆弱性と、取引先の従業員への偽の採用があった"
+    reason: F332はGincoを取引先と述べていない。中身もGincoとDMM Bitcoinの取引関係を示していない。申し送りの記述は、予測の判断ではない
+  - check: K07-13
+    item: ch5-s3, ch5-s4, ch5-s5
+    verdict: pass
+    quote: "予測と優先順位は、公的機関の見解ではなく、この資料の判断である / 具体的な日数は示されていない"
+    reason: 事実、申し送りと立証設計の判断で裏付けられる
+  - check: K07-14
+    item: ch5-s3
+    verdict: fail
+    quote: "日本の例は、Gincoの従業員への接触と、IT労働者の受注である。"
+    reason: F332の限定「報道による」が、文にもqualifiersにもない。not_copiedの理由は要点についてのもので、中身でGincoの例を述べている
+  - check: K07-14
+    item: ch5-s5
+    verdict: fail
+    quote: "身分証明書の厳格な審査や対面での面接により、本人確認を強化する（各国共同の注意喚起）"
+    reason: F326の引用は「北朝鮮 IT 労働者の手口に対抗するため」の対策としている。この行は目的の条件を落とし、採用全般の勧告に読める(F326のstatementとqualifiersにも条件がない)
+  - check: K07-14
+    item: ch5-s1, ch5-s2, ch5-s4
+    verdict: pass
+    quote: "中国の関与が疑われると評価 / 件数は示されていない / 報道による / 被害組織へのアンケート / 具体的な日数は示されていない"
+  - check: K07-15
+    item: ch5-s3
+    verdict: fail
+    quote: "Gincoの従業員への接触 / 西側の物流企業とIT企業が狙われる危険も、2022年以降に高まった"
+    reason: 読み戻し(read-back-ch5のch5-s3)には、F332の「報道による」と、F017の狙う主体(ロシア軍の部隊)がない。どちらもこのスライドのqualifiersにない
+  - check: K07-15
+    item: ch5-s1, ch5-s2, ch5-s4, ch5-s5
+    verdict: pass
+    quote: "work/answers/read-back-ch5.yaml"
+    reason: 読み戻しに、事実の条件の脱落と主体の違いはない。要点の「取引先」はK07-13、採用時の条件はK07-14で扱う
+  - check: K07-25
+    item: ch5-s3
+    verdict: fail
+    quote: "米欧などの共同勧告は、西側の物流企業とIT企業が狙われる危険も、2022年以降に高まったと述べている。"
+    reason: 主体の検査。誰に狙われるかが書かれていない。F017の主体はロシア軍(GRU)の一部隊で、文脈からはロシア系全般と読める
+  - check: K07-25
+    item: ch5-s1, ch5-s2, ch5-s4, ch5-s5
+    verdict: pass
+    quote: "公的機関の勧告ではなく、この資料の提案である"
+  - check: K07-26
+    item: ch5-s1, ch5-s2, ch5-s3, ch5-s4, ch5-s5
+    verdict: pass
+    quote: "中身が、攻撃者、手口、出どころ、条件を足している"
+    reason: 言い直しだけのスライドはない
+  - check: K07-27
+    item: ch5-s1, ch5-s2, ch5-s3, ch5-s4, ch5-s5
+    verdict: pass
+    quote: "網の境界にある機器を洗い出し、把握する"
+    reason: ブリーフの「読み手が既に知っていること」にある用語の説明はない
+  - check: K07-28
+    item: ch5-s1, ch5-s2, ch5-s3, ch5-s4, ch5-s5
+    verdict: pass
+    quote: "自社が人を雇う場面 / 従業員が社外から求人を受ける場面"
+    reason: 立証設計のholdsと食い違う中身はない
+  - check: K07-29
+    item: T-partner
+    verdict: fail
+    quote: "IPAは、対策が不十分な子会社、取引先、海外拠点を初めの侵入先にする手口があると説明している。"
+    reason: defined_inはch5-s2だが、取引先が何かを説明していない。語彙表の定義は子会社と海外拠点を含むとするが、文は取引先と並べて別のものにしている
+  - check: K07-29
+    item: T-c60, T-dmm
+    verdict: pass
+    quote: "暗号資産を扱う日本の取引所DMM Bitcoin / APT-C-60 — 日本の組織への攻撃を、2026年も続けている"
+    reason: defined_inのスライドが、何の名前かを示している(APT-C-60の定義にある「標的型メール」は述べていない)。定義が要らない語の理由も読み手の水準に合う

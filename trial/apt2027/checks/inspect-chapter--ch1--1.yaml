@@ -1,0 +1,61 @@
+# checks/inspect-chapter--ch1--1.yaml
+# K07-05(contradiction を持つスライドなし)と K07-09(highlight を持つスライドなし)は対象がない
+task: inspect-chapter
+target: ch1
+commit: 1cee901
+round: 1
+model: claude-sonnet-5-6
+results:
+- check: K07-13
+  item: ch1-s1 用語/APT
+  verdict: fail
+  quote: 高度な技術と資源を持ち、特定の組織を長く狙い続ける攻撃者
+  reason: 裏付ける事実がない。語彙表の定義「長い期間にわたり同じ目的を追う攻撃者」とも違い、「特定の組織」を狙う攻撃者に限っている。
+- check: K07-13
+  item: ch1-s2 使った情報の範囲
+  verdict: fail
+  quote: 確かめた日は、表紙に示す。
+  reason: 章の作業票にも章のスライド仕様にも、表紙に日付があることの裏付けがない。申し送りの「2026年12月25日まで」も章内にない。表紙は入力の外で、未確認。
+- check: K07-13
+  item: ch1-s1の上記以外、ch1-s2の上記以外、ch1-s3の全ての文
+  verdict: pass
+  quote: 警察庁などは、MirrorFaceがネットワーク機器の脆弱性を悪用し、日本の組織に侵入したと公表した
+- check: K07-14
+  item: ch1-s1 not_copied「件数は示されていない」
+  verdict: fail
+  quote: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s1)に写す
+  reason: 理由が要点だけを見ている。このスライドは中身の文でF325の事実を述べており、中身の文に限定を写さない理由になっていない。
+- check: K07-14
+  item: ch1-s1の上記以外、ch1-s2、ch1-s3
+  verdict: pass
+  quote: この発表は、報道で確かめた。
+- check: K07-15
+  item: ch1-s1 公表された例(MirrorFace)
+  verdict: fail
+  quote: 警察庁などは、MirrorFaceがネットワーク機器の脆弱性を悪用し、日本の組織に侵入したと公表した。
+  reason: F331の「2023年頃から」という時期の範囲が、読み戻しにない。
+- check: K07-15
+  item: ch1-s2 事実/例
+  verdict: fail
+  quote: 警察庁などは、MirrorFaceがネットワーク機器の脆弱性を悪用し、日本の組織に侵入したと公表した
+  reason: F331の「2023年頃から」という時期の範囲が、読み戻しにない。
+- check: K07-25
+  item: ch1-s1、ch1-s2、ch1-s3
+  verdict: pass
+  quote: どの予測も、2027年の年末までを対象とする。
+- check: K07-26
+  item: ch1-s1、ch1-s2、ch1-s3(言い直しに挙げるスライドなし)
+  verdict: pass
+  quote: 予測の期間と位置づけ
+- check: K07-27
+  item: ch1-s1、ch1-s2、ch1-s3
+  verdict: pass
+  quote: 境界の機器は、VPN機器やルーターなど、社内の網と外部の間に置く機器である。
+- check: K07-28
+  item: ch1-s1、ch1-s2、ch1-s3
+  verdict: pass
+  quote: 高い（約80〜90%）／やや高い（約55〜75%）／ごく低い（約20%以下）の順
+- check: K07-29
+  item: 事実、予測、確度、提案、APT、中国系、北朝鮮系、ロシア系、イラン系、境界の機器、開発者、IT労働者、MirrorFace、脆弱性、FBI
+  verdict: pass
+  quote: これから起きることを、確度を付けて述べる文。
