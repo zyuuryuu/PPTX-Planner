@@ -1,7 +1,7 @@
 - id: ch8-s1
   status: done
-  title: EVE の働き
-  point: EVE は、暗号化通信の始めの、暗号化されていないハンドシェイクを調べ、通信元のアプリケーションを推定する
+  title: EVE の仕組み
+  point: EVE は、暗号化通信の開始時に平文で送られるハンドシェイクを分析し、送信元のアプリケーションを推定する
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -11,17 +11,17 @@
     - label: EVE（Encrypted Visibility Engine）
       text: 暗号化された通信を、復号せずに分析する機能である
     - label: 手順 / ハンドシェイクの確認
-      text: 暗号化通信の接続の初めに交わす、暗号化されていないデータを見る
+      text: 暗号化通信の開始時に交わされる、暗号化されていないデータを確認する
     - label: 調べる情報 / Client Hello
       text: クライアントが、最初にサーバへ送るデータである
     - label: 調べる情報 / 宛先の情報
-      text: Client Hello とともに、指紋の材料とする
-    - label: 手順 / 指紋の作成
-      text: Client Hello や宛先の情報などから、通信を見分けるための指紋を作る
-    - label: 手順 / 通信元の推定
-      text: Client Hello などを手がかりに、ホスト上のクライアントのプロセスを推定する
+      text: Client Hello とともに、フィンガープリントの作成に使う
+    - label: 手順 / フィンガープリントの作成
+      text: Client Hello や宛先の情報などから、通信を識別するためのフィンガープリントを作成する
+    - label: 手順 / 送信元の推定
+      text: Client Hello などを基に、ホスト上で動くクライアントのプロセスを推定する
     - label: 推定で分かること
-      text: アプリケーションと疑わしい接続を見分けられる
+      text: アプリケーションの種類と疑わしい接続を識別できる
   sources:
   - F080
   - F801
@@ -40,15 +40,15 @@
     type: text
     data:
     - label: 手順 / ライセンスの確認
-      text: EVE に必要な IPS（旧名は Threat）ライセンスがあることを確かめる
+      text: EVE に必要な IPS（旧称は Threat）ライセンスがあることを確認する
     - label: 手順 / ライセンスの確認
       text: ライセンスがない場合は、設定の適用（機器への反映）ができない
     - label: 手順 / 設定画面の表示
       text: アクセス制御ポリシーの More > Advanced Settings（詳細設定）を開く
     - label: 手順 / EVE の有効化
-      text: Encrypted Visibility Engine（EVE の画面での名前）を編集し、有効にする
+      text: Encrypted Visibility Engine（画面上の表記）を編集し、有効にする
     - label: 手順 / 機器への適用
-      text: 設定を機器に適用（Deploy）して、初めて効く（第1章「{ch1-s9}」）
+      text: 設定を機器に適用（Deploy）すると有効になる（第1章「{ch1-s9}」）
   sources:
   - F805
   - F804
@@ -56,8 +56,8 @@
   - F111
 - id: ch8-s3
   status: done
-  title: EVE の初めのモード
-  point: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
+  title: EVE の導入手順
+  point: EVE は監視モードで始め、プロセス名、脅威信頼度、誤検知を確認してから保護モードに移行する
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -65,19 +65,19 @@
     type: text
     data:
     - label: 設定の場所
-      text: アクセス制御ポリシーの Advanced Settings の Encrypted Visibility Engine
+      text: Advanced Settings（アクセス制御ポリシー内）の Encrypted Visibility Engine
     - label: 手順 / 監視モードでの開始
-      text: EVE だけを有効にして、結果を見る。遮断の設定 Block based on EVE threat confidence level は、無効のままとする。
-    - label: 手順 / 結果の見直し
-      text: 'プロセス名: EVE が推定した、通信元のプロセスの名前'
-    - label: 手順 / 結果の見直し
-      text: '脅威の信頼度: 悪意の可能性を 0% から 100% で示す値'
-    - label: 手順 / 結果の見直し
+      text: EVE だけを有効にして、結果を確認する。遮断の設定 Block based on EVE threat confidence level は、無効のままとする。
+    - label: 手順 / 結果の確認
+      text: 'プロセス名: EVE が推定した、送信元プロセスの名前'
+    - label: 手順 / 結果の確認
+      text: '脅威信頼度: 悪意がある可能性を 0% から 100% で示す値'
+    - label: 手順 / 結果の確認
       text: '誤検知: 害のない通信を、脅威として検知していないか'
     - label: 手順 / 保護モードへの移行
-      text: 見直しを終えてから、Block based on EVE threat confidence level を有効にする
+      text: 確認を終えてから、Block based on EVE threat confidence level を有効にする
     - label: 保護モードで遮断する通信
-      text: 名前が malware_ で始まり、脅威の信頼度がしきい値以上のプロセスの通信
+      text: 名前が malware_ で始まり、脅威信頼度がしきい値以上であるプロセスの通信
   sources:
   - F050
   - F803
@@ -86,8 +86,8 @@
   - F806
 - id: ch8-s4
   status: done
-  title: 脅威の信頼度と遮断のしきい値
-  point: 遮断を有効にすると、EVE は、脅威の信頼度がしきい値以上のマルウェアのプロセスを遮断する
+  title: 脅威信頼度と遮断しきい値
+  point: 遮断を有効にすると、EVE は、脅威信頼度がしきい値以上であるマルウェアのプロセスを遮断する
   qualifiers: []
   not_copied:
   - qualifier: 遮断のしきい値が Very High のとき
@@ -101,17 +101,17 @@
     - label: EVE が遮断する条件（全てを満たす場合）
       text: プロセスの名前が malware_ で始まる
     - label: EVE が遮断する条件（全てを満たす場合）
-      text: 脅威の信頼度がしきい値以上である
-    - label: 脅威の信頼度 / 0%
-      text: 無害の可能性が高い
-    - label: 脅威の信頼度 / 50%
+      text: 脅威信頼度がしきい値以上である
+    - label: 脅威信頼度 / 0%
+      text: 無害である可能性が高い
+    - label: 脅威信頼度 / 50%
       text: Cisco は、性能を保つため、しきい値をこれより低くしないことを推奨している
-    - label: 脅威の信頼度 / 99%
+    - label: 脅威信頼度 / 99%
       text: 既定のしきい値である。しきい値が Very High のときは、悪意があると検知し、信頼度が 99% 以上の通信を遮断する。
-    - label: 脅威の信頼度 / 100%
-      text: 悪意の可能性が高い
-    - label: しきい値の決め方
-      text: 初めは既定のままにする。Advanced Mode（詳細な指定の設定）を有効にすると、値を指定できる。
+    - label: 脅威信頼度 / 100%
+      text: 悪意のある可能性が高い
+    - label: しきい値の設定方法
+      text: 導入時は既定のままにする。Advanced Mode（詳細設定のモード）を有効にすると、値を指定できる。
   sources:
   - F803
   - F806
@@ -120,8 +120,8 @@
   - F1250
 - id: ch8-s5
   status: done
-  title: EVE の例外の作り方
-  point: EVE の誤った遮断は、プロセス名や IP アドレスで範囲を絞った例外を加え、理由を書いて直す
+  title: EVE 例外の登録手順
+  point: EVE の誤った遮断には、プロセス名や IP アドレスで範囲を限定した例外を登録し、理由を記入する
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -131,15 +131,15 @@
     - label: 手順 / 誤った遮断の特定
       text: Unified Events の Reason 列で、Encrypted Visibility Block を開く
     - label: 手順 / 例外の追加
-      text: Add EVE exception rule（EVE の例外ルールの追加）を選ぶ
+      text: Add EVE exception rule（EVE 例外ルールの追加）を選ぶ
     - label: 手順 / 範囲と理由の記入
-      text: プロセス名、送信元と宛先の IP アドレスや FQDN、動的オブジェクトで範囲を狭く絞る
+      text: プロセス名、送信元と宛先の IP アドレスや FQDN、動的オブジェクトで範囲を限定する
     - label: 手順 / 範囲と理由の記入
-      text: 例外を加える理由を書く
+      text: 例外を登録する理由を記入する
     - label: プロセス名の注意
       text: EVE が識別した名前だけを使える。大文字と小文字、空白の違いも区別される。
     - label: 手順 / 結果の確認
-      text: Reason 列の EVE Exempted は、接続が例外に一致し、遮断を免れたことを示す
+      text: Reason 列の EVE Exempted は、接続が例外に一致し、遮断の対象外になったことを示す
   sources:
   - F052
   - F811
@@ -148,8 +148,8 @@
   - F081
 - id: ch8-s6
   status: done
-  title: 検出の設定の場所
-  point: ポートスキャンの検出は、侵入ポリシーではなく、アクセス制御ポリシーの Threat Detection で設定する
+  title: ポートスキャン検出の設定場所
+  point: ポートスキャン検出は、侵入ポリシーではなく、アクセス制御ポリシーの Threat Detection で設定する
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -159,11 +159,11 @@
     - label: 手順 / 詳細設定の表示
       text: アクセス制御ポリシーの Advanced Settings を開く
     - label: 手順 / Threat Detection の選択
-      text: Threat Detection（脅威の検出）で、ポートスキャンの検出の設定を開く
+      text: Threat Detection（脅威の検出）で、ポートスキャン検出の設定を開く
     - label: 手順 / 監視する接続の選択
       text: Permitted（許可した接続。既定）、Denied（拒否した接続）、All（全て）から選ぶ。
     - label: 侵入ポリシーとの関係
-      text: GID 122 の侵入のルールの動作を変えても、ポートスキャンの検出と通知には影響しない
+      text: GID 122 の侵入ルールで動作を変えても、ポートスキャン検出と通知には影響しない
   sources:
   - F815
   - F816
@@ -171,10 +171,10 @@
 - id: ch8-s7
   status: done
   title: 検出モードと感度の初期設定
-  point: ポートスキャンの検出は検出モードと感度 Medium で始め、件数と誤検知を確かめてから防御モードへ移す
+  point: ポートスキャン検出は検出モードと感度 Medium で始め、件数と誤検知を確認してから防御モードへ移行する
   qualifiers: []
   not_copied:
-  - qualifier: イベントの件数が正確になり、誤検知に対処した後
+  - qualifier: イベント件数が正確になり、誤検知に対処した後
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   body:
@@ -187,11 +187,11 @@
     - label: Portscan mode の選択肢 / Prevention（防御モード）
       text: スキャンしたホストを遮断する
     - label: 手順 / 検出モードでの開始
-      text: 感度（ポートスキャンの見つけやすさの段階）は、既定の Medium にする
+      text: 感度（ポートスキャン検出しやすさの段階）は、既定の Medium にする
     - label: 手順 / 件数と誤検知の確認
-      text: イベントの件数が実際の状況に合い、誤検知に対処し終えたことを確かめる
+      text: イベント件数が実際の状況に合い、誤検知への対処が済んだことを確認する
     - label: 手順 / 防御モードへの移行
-      text: 二つの条件を満たした後にだけ移す。満たすまでは検出モードを続ける。
+      text: 二つの条件を満たした後にだけ移行する。満たすまでは検出モードを継続する。
   sources:
   - F055
   - F060
@@ -199,8 +199,8 @@
   - F1124
 - id: ch8-s8
   status: done
-  title: 感度の違い
-  point: 感度を下げると誤検知は抑えられるが、遅いスキャンなどを見逃す場合がある
+  title: 感度による違い
+  point: 感度を下げると誤検知は抑えられるが、低速のスキャンなどを見逃す場合がある
   qualifiers: []
   not_copied:
   - qualifier: 感度 Medium
@@ -212,19 +212,19 @@
     type: text
     data:
     - label: 感度 High / 判定の条件
-      text: 長い時間の枠と少ない件数で判定する
+      text: 長い時間枠と少ない件数で判定する
     - label: 感度 Low / 判定の条件
-      text: 失敗した接続の割合と、ポートやプロトコルの数の両方がしきい値を超えた場合だけ通知する
+      text: 失敗した接続の割合と、ポートやプロトコルの数が、ともにしきい値を超えた場合だけ通知する
     - label: 感度 High / 誤検知
       text: もっとも多くなる可能性がある
     - label: 感度 Low / 誤検知
       text: 抑えられる
     - label: 感度 High / 注意点
-      text: イベントの件数ももっとも多くなる可能性がある
+      text: イベント件数ももっとも多くなる可能性がある
     - label: 感度 Low / 注意点
-      text: 遅いスキャンなど、一部のポートスキャンを見逃す場合がある
-    - label: 既定の感度 Medium の注意点
-      text: NAT の機器やプロキシなど、とても活発なホストが誤検知を生む場合がある
+      text: 低速のスキャンなど、一部のポートスキャンを見逃す場合がある
+    - label: 感度 Medium（既定）の注意点
+      text: NAT の機器やプロキシなど、通信量の特に多いホストが、誤検知の原因になる場合がある
   sources:
   - F056
   - F057
@@ -233,8 +233,8 @@
   - F055
 - id: ch8-s9
   status: done
-  title: 検出から外すホスト
-  point: Ignore Scanner に加えるのは、スキャンに似た通信が想定される、確認済みの送信元だけにする
+  title: 検出の対象外とするホスト
+  point: Ignore Scanner への登録は、スキャンに似た通信が想定される、確認済みの送信元に限る
   qualifiers: []
   not_copied:
   - qualifier: スキャンに似た通信が想定される場合
@@ -243,25 +243,25 @@
   body:
     type: text
     data:
-    - label: Ignore Scanner / 働き
-      text: 登録したホストを、送信元としてポートスキャンの検出から外す
-    - label: Ignore Scanner / 加える相手
-      text: 認められたスキャナ、DNS サーバ、Web プロキシなど、確認済みの信頼できる送信元
+    - label: Ignore Scanner / 動作
+      text: 登録したホストを、送信元としてポートスキャン検出の対象外とする
+    - label: Ignore Scanner / 登録する対象
+      text: 承認済みのスキャナ、DNS サーバ、Web プロキシなど、確認済みの信頼できる送信元
     - label: Ignore Scanner / 使い方
-      text: スキャンに似た通信が想定される場合にだけ加える
-    - label: Ignore Target / 働き
-      text: 選んだホストかネットワークを宛先とする、ポートスキャンの検出を抑える
-    - label: Ignore Target / 加える相手
-      text: 検出を抑えてよいと確かめた、宛先のホストかネットワーク
+      text: スキャンに似た通信が想定される場合に限って登録する
+    - label: Ignore Target / 動作
+      text: 選んだホストかネットワークを宛先とする、ポートスキャン検出を抑止する
+    - label: Ignore Target / 登録する対象
+      text: 検出を抑止してよいと確認した、宛先のホストかネットワーク
     - label: Ignore Target / 使い方
-      text: 選んだ相手での検出を抑えるため、控えめに使う
+      text: 選んだ対象の検出を抑止するため、使用は必要最小限にする
   sources:
   - F058
   - F059
 - id: ch8-s10
   status: done
   title: 遮断の期間と解除
-  point: 防御モードの遮断は、設定した期間の後に自動で解け、期限の前でも手動で解ける
+  point: 防御モードの遮断は、設定した期間の後に自動で解除され、期限の前でも手動で解除できる
   qualifiers: []
   not_copied:
   - qualifier: Prevention mode
@@ -272,18 +272,18 @@
   body:
     type: text
     data:
-    - label: 手順 / 有効化の前の決定
+    - label: 手順 / 有効化前の決定
       text: 遮断の期間を 600～2592000秒の範囲で決める。既定の3600秒が推奨されている。
-    - label: 手順 / 有効化の前の決定
-      text: 手動で遮断を解く手順も決めておく
+    - label: 手順 / 有効化前の決定
+      text: 遮断を手動で解除する手順も決めておく
     - label: 手順 / ホストの遮断
       text: Prevention mode（防御モード）が、ポートスキャンをしたホストを、決めた期間だけ遮断する
     - label: 手順 / 遮断の解除
       text: 期間が終わると、自動で解除される
-    - label: 手動の解除
+    - label: 手動解除
       text: 遮断している機器の CLI で clear threat-detection portscan attacker を実行
-    - label: 手動の解除の注意
-      text: CLI での解除は一時的で、設定が変わらなければ、同じ IP アドレスは再び遮断されうる
+    - label: 手動解除の注意点
+      text: CLI での解除は一時的で、設定が変わらなければ、同じ IP アドレスは再び遮断される場合がある
   sources:
   - F082
   - F824
@@ -292,7 +292,7 @@
 - id: ch8-s11
   status: done
   title: フィードの更新
-  point: フィードは、既定で2時間ごとに Management Center で更新され、機器にも定期的に届く
+  point: フィードは、既定で2時間ごとに Management Center で更新され、機器にも定期的に配信される
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -300,19 +300,19 @@
     type: text
     data:
     - label: Security Intelligence
-      text: 悪意があると分かっている IP アドレス、URL、ドメインの接続を、深い検査の前に遮断するか監視する
+      text: 悪意があると判明している IP アドレス、URL、ドメインの接続を、詳細な検査の前に遮断するか監視する
     - label: 一覧の種類 / フィード
-      text: 一定の間隔で、自動に更新される一覧である
+      text: 一定の間隔で、自動で更新される一覧である
     - label: 一覧の種類 / リスト
-      text: 手で管理する固定の一覧である。独自のリストは、自分で差し替える。
+      text: 手動で管理する固定の一覧である。独自リストは、利用者が差し替える。
     - label: 一覧の種類 / Do Not Block
-      text: Block のリスト（遮断する相手の一覧）による遮断を免除する、例外の一覧である
+      text: Block リスト（遮断する通信相手の一覧）による遮断の対象外とする、例外の一覧である
     - label: 手順 / フィードの更新
       text: Management Center のフィードが、既定で2時間ごとに更新される
     - label: 手順 / 機器による確認
       text: 機器は30分ごとに更新を確認する。200 シリーズでは24時間ごとである。
     - label: 手順 / 接続の遮断か監視
-      text: Security Intelligence が、一覧の相手との接続を遮断するか監視する
+      text: Security Intelligence が、一覧にある相手との接続を遮断するか監視する
   sources:
   - F832
   - F083
@@ -321,32 +321,32 @@
   - F1135
 - id: ch8-s12
   status: done
-  title: 独自のフィードの始め方
-  point: 新しいか信頼度の低い独自のフィードは、監視だけで始め、一致を見直してから遮断にする
+  title: 独自フィードの導入手順
+  point: 新規のフィードや信頼度の低い独自フィードは、監視だけで始め、一致した接続を確認してから遮断に切り替える
   qualifiers: []
   not_copied: []
   provenance: cited
   body:
     type: text
     data:
-    - label: 独自のフィード
-      text: 利用する組織が、Security Intelligence に自分で加える一覧である
+    - label: 独自フィード
+      text: 利用する組織が、Security Intelligence に独自に追加する一覧である
     - label: 手順 / フィードの登録
-      text: Objects > Object Management > Security Intelligence を開く。種類を選んで追加し、名前、Type の Feed、Feed URL を入れて保存する。
-    - label: 手順 / Block のリストへの追加
+      text: Objects > Object Management > Security Intelligence を開く。種類を選んで追加し、名前、Type の Feed、Feed URL を入力して保存する。
+    - label: 手順 / Block リストへの追加
       text: アクセス制御ポリシーの Security Intelligence を開く。フィードを選び、Add to Block List を押す。
     - label: 手順 / ログの有効化
-      text: Block のリストの対象となる接続のログを、先に有効とする
+      text: Block リストの対象となる接続のログを、先に有効とする
     - label: 手順 / 監視だけの設定
-      text: Block のリストのフィードを右クリックし、Monitor-only（遮断せずに監視だけをする設定）にする
+      text: Block リストのフィードを右クリックし、Monitor-only（遮断せずに監視だけをする設定）にする
     - label: 手順の制限
       text: システム提供の Global リストは、Monitor-only に変えられない
-    - label: 手順 / 一致の見直し
-      text: 監視だけの設定を機器に適用（Deploy）した後に、フィードに一致した接続を見直す
-    - label: 手順 / 一致の見直し
-      text: 監視だけの設定も遮断への切り替えも、機器に適用（Deploy）して、初めて効く
+    - label: 手順 / 一致した接続の確認
+      text: 監視だけの設定を機器に適用（Deploy）した後に、フィードに一致した接続を確認する
+    - label: 手順 / 一致した接続の確認
+      text: 監視だけの設定も遮断への切り替えも、機器への適用（Deploy）が必要である
     - label: 手順 / 遮断への切り替え
-      text: 一致を見直した後に、監視だけの設定から遮断に切り替える
+      text: 一致した接続を確認した後に、監視だけの設定から遮断に切り替える
   sources:
   - F061
   - F829
@@ -358,8 +358,8 @@
   - F111
 - id: ch8-s13
   status: done
-  title: Do Not Block に加える例外
-  point: Block のリストによる誤った遮断は、確認済みの例外だけを Do Not Block に加えて直す
+  title: Do Not Block への例外の登録
+  point: Block リストによる誤った遮断には、確認済みの例外だけを Do Not Block に登録して対処する
   qualifiers: []
   not_copied:
   - qualifier: 場合がある
@@ -369,15 +369,15 @@
     type: text
     data:
     - label: 手順 / 例外の確認
-      text: Security Intelligence の Block のリストで遮断された相手が、本当に例外かを確かめる
+      text: Security Intelligence の Block リストで遮断された通信相手が、本当に例外かを確認する
     - label: 手順 / Do Not Block への登録
-      text: 確認済みの例外だけを加え、Block のリストによる遮断を免除する
-    - label: 手順 / 続く検査
-      text: 登録した相手の通信も、アクセス制御で評価される
-    - label: 手順 / 続く検査
+      text: 確認済みの例外だけを登録し、Block リストによる遮断の対象外とする
+    - label: 手順 / 登録後の検査
+      text: 登録した通信相手の通信も、アクセス制御で評価される
+    - label: 手順 / 登録後の検査
       text: ほかのセキュリティ機能に遮断される場合がある
-    - label: 免除の範囲
-      text: 一致した通信を、自動で信頼も Fastpath（以後の検査を省く扱い）もしない
+    - label: 対象外となる範囲
+      text: 一致した通信は、自動で信頼されることも、Fastpath（後続の検査を省略）の扱いになることもない
   sources:
   - F062
   - F063
@@ -385,7 +385,7 @@
 - id: ch8-s14
   status: done
   title: イベントからの登録
-  point: イベントの IP アドレスや URL を右クリックすると、Do Not Block のリストに加えられる
+  point: イベントの IP アドレスや URL を右クリックすると、Do Not Block リストに登録できる
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -393,15 +393,15 @@
     type: text
     data:
     - label: 手順 / 対象の右クリック
-      text: イベントに出た IP アドレスか URL を右クリックする
+      text: イベントに表示された IP アドレスか URL を右クリックする
     - label: 手順 / リストの選択
-      text: Do Not Block（Block のリストによる遮断を免除する一覧）を選ぶ
+      text: Do Not Block（Block リストによる遮断の対象外とする一覧）を選ぶ
     - label: 手順 / リストの選択
-      text: 同じ操作で、Block のリスト（遮断する相手の一覧）にも加えられる
+      text: 同じ操作で、Block リスト（遮断する通信相手の一覧）にも登録できる
     - label: 手順 / 登録の完了
       text: 選んだリストに、すぐ追加される
-    - label: '別の方法: 独自のリストの差し替え'
-      text: 独自の Block と Do Not Block のリストは、差し替えても設定の適用が要らない
+    - label: '別の方法: 独自リストの差し替え'
+      text: 独自の Block と Do Not Block リストは、差し替えても設定の適用が不要である
   sources:
   - F831
   - F828
@@ -409,7 +409,7 @@
 - id: ch8-s15
   status: done
   title: URL の評価と遮断の範囲
-  point: 評価が Untrusted の URL は遮断が勧められ、Questionable の遮断は厳しい方針の組織に限る
+  point: 評価が Untrusted の URL は遮断が推奨され、Questionable の遮断は厳格な方針の組織に限る
   qualifiers: []
   not_copied:
   - qualifier: 場合がある
@@ -418,16 +418,16 @@
   body:
     type: text
     data:
-    - label: URL の評価の段階
+    - label: URL 評価の段階
       text: Unknown（レベル 0）と、Untrusted（1）から Trusted（5）までで示される
     - label: Untrusted（レベル 1） / 評価の意味や注意
       text: 悪意のある、または望ましくない動作を示す評価である
     - label: Untrusted（レベル 1） / 遮断の扱い
-      text: 遮断することが勧められている
+      text: 遮断が推奨されている
     - label: Questionable / 評価の意味や注意
       text: 遮断すると、誤検知を増やす場合がある
     - label: Questionable / 遮断の扱い
-      text: 厳しい方針の組織だけで遮断する
+      text: 厳格な方針の組織だけで遮断する
   sources:
   - F834
   - F065
@@ -435,28 +435,28 @@
   - F085
 - id: ch8-s16
   status: done
-  title: URL の例外のルール
-  point: URL の例外のルールは、同じ通信に当たる一般のルールより上に置く
+  title: URL の例外ルール
+  point: URL の例外ルールは、同じ通信に一致する一般のルールより上位に置く
   qualifiers: []
   not_copied: []
   provenance: cited
   body:
     type: text
     data:
-    - label: 手順 / 例外の URL の指定
+    - label: 手順 / 例外とする URL の指定
       text: 例外にする URL を手動で指定する
-    - label: 手順 / 照合のされ方の確認
+    - label: 手順 / 照合方法の確認
       text: 「/」を含まない URL は、ホスト名だけで照合される
-    - label: 手順 / 照合のされ方の確認
+    - label: 手順 / 照合方法の確認
       text: 「/」を含む URL は、文字列全体の部分一致で照合される
     - label: 手順の注意
-      text: 「/」を含む手動の URL で個々のページを遮断や許可をすることは、推奨されていない
+      text: 「/」を含む手動 URL で、個々のページを遮断したり許可したりすることは、推奨されていない
     - label: 手順 / ルールの配置
-      text: 例外の URL を指定したルールを、一般のルールより上に置く
+      text: 例外の URL を指定したルールを、一般のルールより上位に置く
     - label: 一般のルール
-      text: 例外のルールがなければ、同じ通信に当たるルールである
+      text: 例外ルールがなければ、同じ通信に一致するルールである
     - label: 例外を許可するとき
-      text: 動作を Allow とし、侵入の検査を続けるため、侵入ポリシーも選ぶ（第2章「{ch2-s10}」）
+      text: 動作を Allow とし、侵入検査を続けるため、侵入ポリシーも選ぶ（第2章「{ch2-s10}」）
   sources:
   - F066
   - F839
@@ -464,8 +464,8 @@
   - F027
 - id: ch8-s17
   status: done
-  title: 分類と評価への異議
-  point: URL の分類や評価に同意できないときは、検索の結果の Dispute から異議を申し立てられる
+  title: 分類と評価への異議の申立て
+  point: URL の分類や評価に誤りがあるときは、検索結果の Dispute から異議を申し立てることができる
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -473,43 +473,43 @@
     type: text
     data:
     - label: 手順 / URL の検索
-      text: Analysis > Advanced > URL で、対象の URL の分類と評価を調べる
+      text: Analysis > Advanced > URL で、対象とする URL の分類と評価を調べる
     - label: 手順 / 結果の確認
-      text: Talos（URL に分類や評価を付ける Cisco の組織）の判断に同意できるかを確かめる
-    - label: 手順 / 異議の申し立て
-      text: 同意できないときは、検索結果のその URL の行で Dispute（異議）を選ぶ
+      text: Talos（URL を分類し、評価する Cisco の組織）の判断が妥当かを確認する
+    - label: 手順 / 異議の申立て
+      text: 妥当でないときは、検索結果で、その URL の行から Dispute（異議）を選ぶ
   sources:
   - F067
   - F836
   - F838
 - id: ch8-s18
   status: done
-  title: ファイルのルールの動作
-  point: ファイルのルールでは、記録して通す動作と、種類や判定で遮断する動作を選べる
+  title: ファイルルールの動作
+  point: ファイルルールでは、記録だけを行う動作と、種類や判定で遮断する動作を選べる
   qualifiers: []
   not_copied: []
   provenance: cited
   body:
     type: text
     data:
-    - label: Detect Files / 何を見るか
+    - label: Detect Files / 判定の対象
       text: 指定したファイルの種類
     - label: Detect Files / ファイルの扱い
-      text: 記録して通す
-    - label: Block Files / 何を見るか
+      text: 記録し、通過させる
+    - label: Block Files / 判定の対象
       text: 指定したファイルの種類
     - label: Block Files / ファイルの扱い
       text: 遮断する
-    - label: Malware Cloud Lookup / 何を見るか
-      text: ファイルの判定（マルウェアかどうかの結果）
+    - label: Malware Cloud Lookup / 判定の対象
+      text: ファイル判定（マルウェアかどうかの結果）
     - label: Malware Cloud Lookup / ファイルの扱い
-      text: 判定を取得して記録し、ファイルは通す
-    - label: Block Malware / 何を見るか
+      text: 判定を取得して記録し、ファイルは通過させる
+    - label: Block Malware / 判定の対象
       text: SHA-256 値（ファイルから計算する値）を AMP クラウド（判定の照会先）に照会した結果
     - label: Block Malware / ファイルの扱い
       text: 脅威のファイルを遮断する
     - label: 設定の場所
-      text: Policies > Access Control の Malware & File を開く。New File Policy を押し、Add Rule でルールを足して動作を選ぶ。
+      text: Policies > Access Control の Malware & File を開く。New File Policy を押し、Add Rule でルールを追加し、動作を選ぶ。
   sources:
   - F841
   - F842
@@ -518,7 +518,7 @@
   - F1223
 - id: ch8-s19
   status: done
-  title: マルウェアの判定の種類
+  title: マルウェア判定の種類
   point: AMP クラウドの判定は Malware、Clean、Unknown で、照会できないと Unavailable になる
   qualifiers: []
   not_copied:
@@ -545,8 +545,8 @@
   - F1126
 - id: ch8-s20
   status: done
-  title: ファイルの判定の上書き
-  point: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+  title: ファイル判定の上書き
+  point: AMP クラウドの判定が誤りだと判明しているファイルは、クリーンリストに登録して判定を上書きする
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -556,11 +556,11 @@
     - label: クリーンリスト（clean list）
       text: 登録したファイルを、クリーンの判定として扱う一覧である
     - label: 手順 / 誤判定の確認
-      text: 対象は、AMP クラウド（判定の照会先）の判定が誤りだと分かっているファイルに限る
+      text: 対象は、AMP クラウド（判定の照会先）の判定が誤りだと判明しているファイルに限る
     - label: 手順 / ファイルリストの表示
       text: Objects > Object Management の File List（ファイルリスト）を開く
     - label: 手順 / クリーンリストへの登録
-      text: ファイルの SHA-256 の値（ファイルから計算する値）を、clean list に加える
+      text: ファイルの SHA-256 値（ファイルから計算する値）を、clean list に登録する
     - label: 手順 / 設定の適用
       text: 変更を機器に反映する。その後、登録したファイルは AMP クラウドに照会されない。
   sources:

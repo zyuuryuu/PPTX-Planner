@@ -1,6 +1,6 @@
 - id: ch4-s1
   status: done
-  title: イベントの種類
+  title: イベント種別
   point: イベントには侵入、接続（Security Intelligence によるものを含む）、ファイルとマルウェアの種類がある
   qualifiers: []
   not_copied: []
@@ -10,14 +10,14 @@
     data:
     - label: 侵入イベント / 記録の内容
       text: 侵入の可能性を検知した日時、攻撃の種類、送信元と対象の情報
-    - label: 侵入イベント / 作られる時
-      text: 作られるのは、通信が侵入のルールに一致したとき
+    - label: 侵入イベント / 生成の時期
+      text: 通信が侵入ルールに一致すると生成
     - label: 接続イベント / 記録の内容
       text: 管理対象の機器が監視する接続のログ
-    - label: Security-Related の接続イベント / 作られる時
-      text: Security Intelligence（評価の悪い相手を早く遮断する機能）が、接続を遮断か監視するたびに作られる
-    - label: ファイルイベントとマルウェアイベント / 作られる時
-      text: ファイルポリシー（ファイルの検査の決まりをまとめた設定）と一致した通信があると作られる。記録は自動。
+    - label: Security-Related 接続イベント / 生成の時期
+      text: Security Intelligence（評価の低い相手を早期に遮断する機能）が、接続を遮断または監視するたびに生成
+    - label: ファイルイベントとマルウェアイベント / 生成の時期
+      text: ファイルポリシー（ファイル検査の内容を定めた設定）と一致した通信があると生成。記録は自動。
   sources:
   - F401
   - F402
@@ -25,30 +25,30 @@
   - F404
 - id: ch4-s2
   status: done
-  title: 侵入イベントに関わる接続の記録
-  point: 侵入イベントに関わる接続は、既定の動作で処理したものを除き、自動で記録される
+  title: 侵入イベントに関連する接続の記録
+  point: 侵入イベントに関連する接続は、既定動作で処理したものを除き、自動で記録される
   qualifiers: []
   not_copied:
-  - qualifier: 既定の動作で処理した接続は除かれる
+  - qualifier: 既定動作で処理した接続は除かれる
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   body:
     type: text
     data:
-    - label: 侵入イベントに関わる接続の範囲
-      text: 侵入のルールに一致した通信を運ぶ接続。記録の扱いは、次の二つに分かれる。
-    - label: 既定の動作で処理したものを除く接続
+    - label: 侵入イベントに関連する接続の範囲
+      text: 侵入ルールに一致した通信を含む接続。記録の扱いは、次の二つに分かれる。
+    - label: 既定動作で処理したものを除く接続
       text: 接続イベントとして自動で記録される
-    - label: 既定の動作で処理した接続
-      text: 自動の記録から除かれる
-    - label: 既定の動作（Default Action）の意味
-      text: どのアクセス制御のルールにも一致しない通信に適用する動作
+    - label: 既定動作で処理した接続
+      text: 自動記録の対象外
+    - label: 既定動作（Default Action）の意味
+      text: どのアクセス制御ルールにも一致しない通信に適用する動作
   sources:
   - F425
 - id: ch4-s3
   status: done
-  title: 接続を記録する時点
-  point: 遮断した接続は、記録する設定なら原則として始まりで、Monitor に一致した接続は終わりで記録される
+  title: 接続が記録される時点
+  point: 遮断した接続は、記録を有効にすると原則として開始時に、Monitor に一致した接続は終了時に記録される
   qualifiers: []
   not_copied:
   - qualifier: 復号関連以外
@@ -64,7 +64,7 @@
     - label: 遮断した接続 / 記録の条件
       text: 遮断の記録を有効にした場合
     - label: Monitor（監視の動作）に一致した接続 / 記録の条件
-      text: 既定の動作のログが無効の場合も含め、必ず記録
+      text: 既定動作のログが無効の場合も含め、必ず記録
     - label: 遮断した接続 / 注意
       text: 復号に関わる遮断は対象外で、接続の終了で記録
     - label: Monitor（監視の動作）に一致した接続 / 注意
@@ -75,7 +75,7 @@
 - id: ch4-s4
   status: done
   title: 保存できる件数
-  point: イベントの保存には件数の上限があり、上限は Management Center の機種で違う
+  point: イベントの保存には件数の上限があり、上限は Management Center の機種によって異なる
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -89,9 +89,9 @@
     - label: 侵入イベント、FMC 1600 など / 保存の上限
       text: 3,000 万件
     - label: 上限を 0 にするときの注意
-      text: 接続イベントの上限を 0 にすると、Security-Related 以外の接続イベントがすぐに消える
+      text: 接続イベントの上限を 0 にすると、Security-Related 以外の接続イベントが直ちに削除される
     - label: 上限に達したとき
-      text: もっとも古いイベントから順に消える
+      text: もっとも古いイベントから順に削除される
   sources:
   - F428
   - F429
@@ -100,25 +100,25 @@
 - id: ch4-s5
   status: done
   title: 画面の使い分け
-  point: 複数の種類をまとめて見るなら Unified Events を、侵入イベントだけなら Intrusions の画面を開く
+  point: 複数種類のイベントは Unified Events で、侵入イベントだけなら Intrusions 画面で確認する
   qualifiers: []
   not_copied: []
   provenance: cited
   body:
     type: text
     data:
-    - label: 複数の種類のイベント / 開く画面
+    - label: 複数種類のイベント / 開く画面
       text: Unified Events（Analysis > Unified Events）
-    - label: 複数の種類のイベント / 画面の特徴
+    - label: 複数種類のイベント / 画面の特徴
       text: 接続、侵入、ファイル、マルウェアなどのイベントを1画面に表示
     - label: 侵入イベントだけ / 開く画面
       text: Analysis > Intrusions > Events
     - label: 侵入イベントだけ / 画面の特徴
       text: 侵入イベントを表示
-    - label: グラフでの全体の様子 / 開く画面
+    - label: グラフによる全体状況 / 開く画面
       text: Context Explorer（通信の状況をグラフで示す画面）
-    - label: グラフでの全体の様子 / 画面の特徴
-      text: アプリケーション、接続、ホスト、セキュリティイベントなどの対話的なグラフ。更新は手動。
+    - label: グラフによる全体状況 / 画面の特徴
+      text: アプリケーション、接続、ホスト、セキュリティイベントなどを示すグラフ。画面上で操作できる。更新は手動。
     - label: 自動で更新される表示 / 開く画面
       text: ダッシュボード
     - label: 自動で更新される表示 / 画面の特徴
@@ -132,7 +132,7 @@
 - id: ch4-s6
   status: done
   title: Unified Events の使い方
-  point: Unified Events で Go Live を押すと、新しいイベントが、その場で表の先頭に加わる
+  point: Unified Events で Go Live を押すと、新しいイベントが、リアルタイムで表の先頭に追加される
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -142,15 +142,15 @@
     - label: 手順 / 画面の表示
       text: Analysis > Unified Events を開く
     - label: 手順 / 画面の表示
-      text: 接続、侵入、ファイルなど、直近1時間のイベントが一つの表に出る
+      text: 接続、侵入、ファイルなど、直近1時間のイベントが一つの表に表示される
     - label: 手順 / リアルタイムの表示
       text: Go Live（新しいイベントをリアルタイムで表示するボタン）を押す
     - label: 手順 / リアルタイムの表示
-      text: 以後に届くイベントは、表の先頭の行に出る
+      text: 以後のイベントは、表の先頭行に追加される
     - label: 手順 / 詳細の確認
-      text: 調べたいイベントの行の左端にある記号を押し、詳細を開く
+      text: 調べたいイベント行の左端にある記号を押し、詳細を開く
     - label: 手順 / 詳細の確認
-      text: Snort（侵入の検知エンジン）のルールや、検知のもとになった URL などを確かめる
+      text: Snort（侵入検知エンジン）のルールや、検知の対象になった URL などを確認する
   sources:
   - F405
   - F406
@@ -158,8 +158,8 @@
   - F607
 - id: ch4-s7
   status: done
-  title: 時間の範囲と検索
-  point: 最初の表示は直近1時間のため、古いイベントは時間の範囲を広げるか検索で探す
+  title: 時間範囲と検索
+  point: 最初の表示は直近1時間のため、古いイベントは時間範囲を広げるか検索で探す
   qualifiers: []
   not_copied:
   - qualifier: 右上
@@ -168,20 +168,20 @@
   body:
     type: text
     data:
-    - label: 手順 / 時間の範囲の確認
+    - label: 手順 / 時間範囲の確認
       text: Unified Events の表は、既定で直近1時間のイベントを示す
-    - label: 手順 / 時間の範囲の確認
-      text: ワークフロー（イベントを順に絞って見る画面）の範囲も、既定では直近1時間から始まる
-    - label: 手順 / 時間の範囲の確認
-      text: 1時間より前に起きたイベントは、最初の表示に含まれない
-    - label: 手順 / 時間の範囲の拡大
-      text: 見たいイベントの時刻が入るまで、範囲を広げる
-    - label: 手順 / 時間の範囲の拡大
-      text: Unified Events では、今の範囲を押す。Fixed Time Range（固定の範囲）か Sliding Time Range（動く範囲）を選ぶ。
-    - label: 手順 / 時間の範囲の拡大
-      text: ワークフローでは、画面の右上にある日付の範囲を変える
+    - label: 手順 / 時間範囲の確認
+      text: ワークフロー（イベントを段階的に絞り込む画面）の範囲も、既定では直近1時間から始まる
+    - label: 手順 / 時間範囲の確認
+      text: 1時間より前に発生したイベントは、最初の表示に含まれない
+    - label: 手順 / 時間範囲の拡大
+      text: 対象イベントの時刻を含むように、範囲を広げる
+    - label: 手順 / 時間範囲の拡大
+      text: Unified Events では、現在の範囲を押す。Fixed Time Range（固定の範囲）か Sliding Time Range（現在を基準に動く範囲）を選ぶ。
+    - label: 手順 / 時間範囲の拡大
+      text: ワークフローでは、画面の右上にある日付範囲を変える
     - label: 手順 / 検索
-      text: Analysis > Search（イベントの検索の画面）を開き、表の一覧から対象の種類を選ぶ
+      text: Analysis > Search（イベント検索画面）を開き、表の一覧から対象の種類を選ぶ
   sources:
   - F406
   - F412
@@ -191,7 +191,7 @@
 - id: ch4-s8
   status: done
   title: パケットビュー
-  point: パケットビューは、反応したルールと関わった通信とパケットの中身を、欄に分けて示す
+  point: パケットビューは、検知したルールと、関連する通信とパケット内容を、欄に分けて表示する
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -199,15 +199,15 @@
     type: text
     data:
     - label: パケットビューの役割
-      text: 侵入イベントを起こした侵入のルールに関わる、パケットの情報を示す画面
+      text: 侵入イベントの原因になったパケットの情報を表示する画面
     - label: 開き方
-      text: 侵入イベントの表の画面で、見るパケットを選んで開く
+      text: 侵入イベントを一覧する画面で、対象のパケットを選んで開く
     - label: Event Information（イベントの情報） / 分かること
-      text: イベントのメッセージと、末尾に付くルールの番号。番号の読み方は 第3章「{ch3-s8}」で示す。
+      text: イベントのメッセージと、末尾に付くルール番号。番号の読み方は 第3章「{ch3-s8}」で示す。
     - label: IP アドレス / できること
-      text: 押すと、Whois（登録者の検索）、ホストプロファイル（ホストの情報の画面）、Block リストへの追加を選べる
-    - label: Packet Bytes（パケットの中身） / 分かること
-      text: イベントのパケットのデータ。16 進数と ASCII で表示する。
+      text: 押すと、Whois（登録者の検索）、ホストプロファイル（ホスト情報画面）、Block リストへの追加を選べる
+    - label: Packet Bytes（パケット内容） / 分かること
+      text: イベントを発生させたパケットのデータ。16 進数と ASCII で表示する。
     - label: Download Packet（パケットの保存） / できること
       text: イベントのパケットを、libpcap 形式（パケットを保存する形式）で保存する
   verbatim:
@@ -223,10 +223,10 @@
 - id: ch4-s9
   status: done
   title: ホストプロファイル
-  point: ホストプロファイルは、イベントの画面から開け、ライセンスと構成に応じてホストの情報を示す
+  point: ホストプロファイルは、イベント画面から開き、ライセンスと構成に応じたホスト情報を表示する
   qualifiers: []
   not_copied:
-  - qualifier: 監視対象ネットワークのホスト
+  - qualifier: 監視対象ネットワークにあるホスト
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   - qualifier: ライセンスと構成により
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
@@ -236,13 +236,13 @@
     data:
     - label: ホストプロファイルの役割
       text: ホスト一台の情報をまとめた画面
-    - label: 開く元の画面
-      text: 監視対象ネットワークのホストの IP アドレスを含む、イベントの画面
+    - label: 開く方法
+      text: 監視対象ネットワークにあるホストの IP アドレスを含む、イベント画面から開く
     - label: 示す情報
       text: OS、サーバ、クライアントなど。示す範囲は、ライセンスと構成による。
-    - label: 情報の出どころ
-      text: ホストの情報は、ネットワーク検出が通信を監視して集めたものである。詳しくは 第5章「{ch5-s10}」で示す。
-    - label: 使い道
+    - label: 情報の取得元
+      text: ホスト情報は、ネットワーク検出が通信を監視して収集したものである。詳しくは 第5章「{ch5-s10}」で示す。
+    - label: 用途
       text: OS、サービス、脆弱性などの情報を、侵入イベントの分析に使える
   sources:
   - F415
@@ -250,8 +250,8 @@
   - F610
 - id: ch4-s10
   status: done
-  title: ホストへの影響を示す段階
-  point: 影響レベルは赤や橙などの色で分かれ、ネットワーク検出で集めたホストの情報との関係を示す
+  title: 影響レベルの種類
+  point: 影響レベルは色で区別され、ネットワーク検出で収集したホスト情報との関係を示す
   qualifiers: []
   not_copied:
   - qualifier: 条件の1つ
@@ -264,22 +264,22 @@
   body:
     type: text
     data:
-    - label: 赤 Vulnerable（影響レベル 1） / 付く条件
-      text: ホストがネットワークマップにあり、脆弱性が対応付く場合など。悪意のあるソフトで侵害された可能性がある場合にも付く。
-    - label: 橙 Potentially Vulnerable / 付く条件
-      text: 条件の一つは、送信元か宛先のホストがマップにあり、対象のポートでサーバが動いていること。ポートを使わない通信では、マップにあるホストがそのプロトコルを使う場合にも付く。
-    - label: 黄 Currently Not Vulnerable / 付く条件
+    - label: 赤 Vulnerable（影響レベル 1） / 該当する条件
+      text: ホストがネットワークマップにあり、脆弱性が対応付けられている場合など。マルウェアで侵害された可能性がある場合にも該当する。
+    - label: 橙 Potentially Vulnerable / 該当する条件
+      text: 条件の一つは、送信元か宛先のホストがマップにあり、対象ポートでサーバが稼働していること。ポートを使わない通信では、マップにあるホストがそのプロトコルを使う場合にも該当する。
+    - label: 黄 Currently Not Vulnerable / 該当する条件
       text: ホストがマップにあり、例えば TCP や UDP では、ポートが開いていない場合
-    - label: 青 Unknown Target / 付く条件
+    - label: 青 Unknown Target / 該当する条件
       text: 監視対象ネットワークのホストが、マップにない場合
-    - label: 灰 Unknown / 付く条件
-      text: 送信元も宛先も、ネットワーク検出の監視対象外の場合
+    - label: 灰 Unknown / 該当する条件
+      text: 送信元も宛先も、ネットワーク検出の監視対象でない場合
     - label: ネットワークマップの意味
-      text: ネットワーク検出が通信を監視して集めた、ホストの情報
+      text: ネットワーク検出が通信を監視して集めた、ホスト情報
     - label: Impact 欄（影響レベルの欄）の検索
-      text: 色の名前は指定せず、Impact 0 から Impact 5 までの値を指定する。赤のほかの色と番号の対応は、確かめた公式の文書に記載がない。
-    - label: 影響レベルを使う判断
-      text: 影響レベルを使った判断のしかたは、第6章「{ch6-s6}」と第6章「{ch6-s7}」で示す
+      text: 色の名前ではなく、Impact 0 から Impact 5 までの値を指定する。赤以外の色と番号の対応は、確認した公式文書に記載がない。
+    - label: 影響レベルによる判断
+      text: 判断の方法は、第6章「{ch6-s6}」と第6章「{ch6-s7}」で示す
   sources:
   - F1020
   - F418
@@ -292,7 +292,7 @@
 - id: ch4-s11
   status: done
   title: 優先度の意味
-  point: Talos のルールの Priority は、ルールの優先度か攻撃の分類を基に決まる、イベントの重さである
+  point: Talos のルールに付く Priority は、ルールの優先度か攻撃の分類を基に決まる、イベントの重大度である
   qualifiers: []
   not_copied:
   - qualifier: 既定の分類
@@ -304,15 +304,15 @@
     - label: Priority 欄（イベントの優先度）の値
       text: high、medium、low の三つ
     - label: Talos が決める優先度
-      text: 侵入のルールの priority（優先度の指定）か classtype（攻撃の分類）の値に対応する
+      text: 侵入ルールの priority（優先度の指定）か classtype（攻撃の分類）の値に対応する
     - label: classtype の優先度
-      text: Snort の既定の分類の優先度は 1〜4 で、1 がもっとも重大、4 がもっとも軽い
-    - label: priority の働き
-      text: priority を使うと、classtype が持つ優先度を上書きできる
-    - label: ほかの侵入イベントの優先度
-      text: デコーダ（通信を読み解く部分）か、プリプロセッサ（通信を検査の前に整える部分）が決める
+      text: Snort の既定では、分類の優先度は 1〜4 で、1 がもっとも重大、4 がもっとも軽い
+    - label: priority の動作
+      text: priority を使うと、classtype の優先度を上書きできる
+    - label: デコーダなどによる侵入イベントの優先度
+      text: デコーダ（通信を解析する機能）か、プリプロセッサ（検査前の処理をする部分）が決める
     - label: Talos の説明
-      text: Cisco の脅威インテリジェンスの調査組織
+      text: Cisco で脅威インテリジェンスを調査する組織
   sources:
   - F420
   - F318
@@ -321,7 +321,7 @@
 - id: ch4-s12
   status: done
   title: Inline Result の意味
-  point: 通信の処理は Inline Result で分かり、Would have dropped は落としていないことを示す
+  point: Inline Result の Would have dropped は、実際にはパケットを破棄していないことを示す
   qualifiers: []
   not_copied:
   - qualifier: Passive か Tap のインターフェイスや、Detection のモード
@@ -336,22 +336,22 @@
   body:
     type: text
     data:
-    - label: Inline Result 欄（通信の処理の結果） / 落としたことを示すアイコン
-      text: 侵入のルールに反応したパケットを、機器が落とした
-    - label: Inline Result 欄（通信の処理の結果） / 接続の遮断を示すアイコン
-      text: パケットは宛先に届いた可能性があるが、接続はすでに遮断してある
-    - label: Inline Result 欄（通信の処理の結果） / Would have dropped
-      text: 「落としたはず」という表示。パケットを実際には落としていない。
-    - label: Inline Result 欄（通信の処理の結果） / 空欄
-      text: 反応した侵入のルールは、Drop and Generate Events（落としてイベントを残す動作）に設定されていない
-    - label: Would have dropped が出る場合 / Passive か Tap のインターフェイス
-      text: 通信は落ちていない。Passive は、スイッチの SPAN かミラーポートで複製した通信を見るだけで、通信の流れに加わらない。
-    - label: Would have dropped が出る場合 / 検知モード（Detection）
-      text: 通信は落ちていない。検知モードは、Block のルールに一致してもアラートだけを出す。
-    - label: Would have dropped が出る場合 / Drop when Inline が無効
-      text: インラインの構成で、この設定を有効にしていれば落としたパケットなどに表示される
-    - label: インラインのインターフェイスの動作
-      text: 全ての通信を受け、明示的に落とさない限り、対のもう一方へ送り出す
+    - label: Inline Result 欄（通信の処理結果） / 破棄を示すアイコン
+      text: 侵入ルールに一致したパケットを、機器が破棄した
+    - label: Inline Result 欄（通信の処理結果） / 接続の遮断を示すアイコン
+      text: パケットは宛先に届いた可能性があるが、接続はすでに遮断されている
+    - label: Inline Result 欄（通信の処理結果） / Would have dropped
+      text: 「設定によっては破棄していた」という表示。実際には破棄していない。
+    - label: Inline Result 欄（通信の処理結果） / 空欄
+      text: 検知した侵入ルールの動作が、Drop and Generate Events（破棄してイベントを生成）ではない
+    - label: Would have dropped が表示される場合 / Passive か Tap のインターフェイス
+      text: 通信は遮断されていない。Passive は、スイッチの SPAN かミラーポートで複製した通信を監視するだけで、通信経路に入らない。
+    - label: Would have dropped が表示される場合 / 検知モード（Detection）
+      text: 通信は遮断されていない。検知モードは、Block ルールに一致してもアラートだけを出す。
+    - label: Would have dropped が表示される場合 / Drop when Inline が無効
+      text: インラインの構成で、この設定が有効なら破棄していたパケットなどに表示される
+    - label: インラインのインターフェイス
+      text: 全ての通信を受信し、明示的に破棄しない限り、対になるもう一方のインターフェイスへ転送する
   sources:
   - F422
   - F1103
@@ -363,25 +363,25 @@
 - id: ch4-s13
   status: done
   title: ルールとポリシーを示す欄
-  point: Message の末尾で侵入のルールの番号を、Access Control Rule で検査を呼び出したルールを見る
+  point: 侵入ルール番号は Message の末尾で、検査を適用したルールは Access Control Rule で確認する
   qualifiers: []
   not_copied: []
   provenance: cited
   body:
     type: text
     data:
-    - label: Message 欄（侵入のルール） / 表示の形
+    - label: Message 欄（侵入ルール） / 表示の形
       text: イベントの説明文 (GID:SID:Rev)
-    - label: Message 欄（侵入のルール） / 読み方
-      text: 末尾の番号が、検知した侵入のルールを示す。番号の意味は 第3章「{ch3-s8}」で示す。
-    - label: Access Control Rule 欄（アクセス制御のルール） / 読み方
-      text: イベントを起こした侵入ポリシーを呼び出した、アクセス制御のルールを示す
-    - label: Access Control Rule 欄（アクセス制御のルール） / Default Action の表示
-      text: 侵入ポリシーが、アクセス制御の既定の動作に設定されたことを示す
+    - label: Message 欄（侵入ルール） / 読み方
+      text: 末尾の番号が、検知した侵入ルールを示す。番号の意味は 第3章「{ch3-s8}」で示す。
+    - label: Access Control Rule 欄（アクセス制御ルール） / 読み方
+      text: イベントを生成した侵入ポリシーが指定されている、アクセス制御ルールを示す
+    - label: Access Control Rule 欄（アクセス制御ルール） / Default Action の表示
+      text: 侵入ポリシーが、アクセス制御の既定動作に設定されたことを示す
     - label: 侵入ポリシーの意味
-      text: 侵入の検査の決まりをまとめた設定
-    - label: 二つの欄の違い
-      text: 侵入のルールとアクセス制御のルールは、別のものである
+      text: 侵入検査の内容を定めた設定
+    - label: 二つの欄の区別
+      text: 侵入ルールとアクセス制御ルールは、異なる設定である
   verbatim:
   - path: body.data[0].text
     kind: example
@@ -391,24 +391,24 @@
   - F1109
 - id: ch4-s14
   status: done
-  title: 確認済みにする操作
-  point: Reviewed にしたイベントは、記録に残したまま、既定の侵入イベントの画面から外れる
+  title: イベントを確認済みにする操作
+  point: Reviewed にしたイベントは、記録に残したまま、既定の侵入イベント画面には表示されなくなる
   qualifiers: []
   not_copied: []
   provenance: cited
   body:
     type: text
     data:
-    - label: Reviewed（確認済み）にする前 / 既定の侵入イベントの画面
-      text: 出る
-    - label: Reviewed にした後 / 既定の侵入イベントの画面
-      text: 出ない
+    - label: Reviewed（確認済み）にする前 / 既定の侵入イベント画面
+      text: 表示される
+    - label: Reviewed にした後 / 既定の侵入イベント画面
+      text: 表示されない
     - label: Reviewed（確認済み）にする前 / データベース
-      text: 残る
+      text: 保存される
     - label: Reviewed にした後 / データベース
-      text: 残る
+      text: 保存される
     - label: 確認済みにする操作
-      text: 侵入イベントの画面で、イベントを選んで Review を押す
+      text: 侵入イベント画面で、イベントを選んで Review を押す
     - label: 全件を確認済みにする操作
       text: Review All を押すと、全件に確認済みの印が付く
     - label: 確認済みのイベントを見る画面

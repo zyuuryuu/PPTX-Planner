@@ -40,7 +40,7 @@ chapters:
   - id: ch1
     kind: intro              # intro(導入) / body(本論) / closing(結び)
     title: この提案の結論        # 題
-    question: 〇〇事業を続けるべきか   # この章で答える問い。章扉に載せる
+    question: 〇〇事業を続けるべきか   # 「この章で分かること」として、章扉に載せる
     point: 〇〇事業は、△△に絞って継続すべきである   # 要点
     sections:
       - id: ch1-1

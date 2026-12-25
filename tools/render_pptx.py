@@ -810,7 +810,7 @@ def auto(mk, deck, item):
             pg.place(NUM, [(f'第{deck.chapters.index(ch) + 1}章', 0, False)], y=y)
         pg.place(0, [(title, 0, False)], y=y + 40, h=n)
         if q:
-            pg.place(SUB, [('この章で答える問い', 1, False), (q, 0, False)], y=y + 40 + n + 52, h=qh)
+            pg.place(SUB, [('この章で分かること', 1, False), (q, 0, False)], y=y + 40 + n + 52, h=qh)
         return pg
     if kind in ('章のまとめ', '節のまとめ'):
         pg = mk('まとめ')

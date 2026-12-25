@@ -2338,12 +2338,12 @@ def render_cover(deck, i, ch, page, detail):
     ctx = auto_ctx(deck, sid)
     q = ch.get('question')
     if not q:
-        ctx.diag('unrendered', 'この章で答える問い(章構成の question)がない', 'error', 'question')
+        ctx.diag('unrendered', 'この章で分かること(章構成の question)がない', 'error', 'question')
     body = (f'<div class="cover"><div data-role="body" style="font-size:26px;color:{TEXT3}">第{i}章</div>'
             f'<div class="title" data-role="title">{E(ch.get("title") or "(題なし)")}</div>')
     tight = detail and len([s for s in ch.get('sections') or [] if isinstance(s, dict)]) > 3   # 節が4つ以上なら、脚注と重ならないように間を詰める
     if q:
-        body += (f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:{(18 if tight else 30) if detail else 52}px">この章で答える問い</div>'
+        body += (f'<div data-role="note" style="font-size:{KICKER_FS}px;color:{TEXT3};margin-top:{(18 if tight else 30) if detail else 52}px">この章で分かること</div>'
                  f'<div data-role="body" style="font-size:30px;line-height:1.45;margin-top:4px">{E(q)}</div>')
     foot = []
     if detail:

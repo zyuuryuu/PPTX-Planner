@@ -931,18 +931,18 @@ def test_false_alarms(t):
           {"file": "07-slides/ch2.yaml", "old": "  sources: [F013]\n",
            "new": "  sources: [F013]\n  text: 出典の文\n  verbatim:\n    - {path: text, kind: quote, fact: F013}\n"}]),
         ("KX-16", "記号そのもの(「,」「.」)を挙げて説明する",
-         [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である",
-           "new": "text: 前の年度の応答率は{F002}である。区切りに「,」や「.」は使わない"}]),
+         [{"file": "07-slides/ch1.yaml", "old": "text: 前年度の応答率は{F002}である",
+           "new": "text: 前年度の応答率は{F002}である。区切りに「,」や「.」は使わない"}]),
         ("KX-33", "言い方の求めに、機械で探せない理由を書く",
          [{"file": "promises.yaml", "old": "said: F013 は第2章で示す", "new": "said: 言い方をそろえる\n    must_not_none: 語が決まらない"}]),
         ("K07-45", "引用の中の「以下「〇〇」という。」を、この資料の略語の定義とみなさない",
-         [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である\n",
+         [{"file": "07-slides/ch1.yaml", "old": "text: 前年度の応答率は{F002}である\n",
            "new": "text: 窓口の番号(以下「甲番号」という。)\n  verbatim:\n    - {path: text, kind: example}\n"}]),
         ("K07-11", "章の番号(「第3章」)を書く",
-         [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である",
-           "new": "text: 前の年度の応答率は{F002}である。理由は第3章で扱う"}]),
+         [{"file": "07-slides/ch1.yaml", "old": "text: 前年度の応答率は{F002}である",
+           "new": "text: 前年度の応答率は{F002}である。理由は第3章で扱う"}]),
         ("K07-11", "値のない事実の文字の通りに、時期を書く",
-         [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": "text: 前の年度の応答率は{F002}である。システムは2025年4月に入れ替えた"},
+         [{"file": "07-slides/ch1.yaml", "old": "text: 前年度の応答率は{F002}である", "new": "text: 前年度の応答率は{F002}である。システムは2025年4月に入れ替えた"},
           {"file": "07-slides/ch1.yaml", "old": "  sources: [F002, F003]", "new": "  sources: [F002, F003, F012]"}]),
     ]
     for cid, how, edits in cases:
@@ -952,12 +952,12 @@ def test_false_alarms(t):
         t.expect(rows and all(r["verdict"] == "pass" for r in rows), f"{cid} が誤検出しない: {how}",
                  str([r for r in rows if r["verdict"] == "fail"])[:300])
         shutil.rmtree(deck.parent)
-    deck = broken_copy([{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": "text: 前の年度の応答率は{F002}である。システムは2025年5月に入れ替えた"},
+    deck = broken_copy([{"file": "07-slides/ch1.yaml", "old": "text: 前年度の応答率は{F002}である", "new": "text: 前年度の応答率は{F002}である。システムは2025年5月に入れ替えた"},
                         {"file": "07-slides/ch1.yaml", "old": "  sources: [F002, F003]", "new": "  sources: [F002, F003, F012]"}])
     code, _ = check(deck, "--id", "K07-11", "--stage", 7)
     t.expect(code == 1, "K07-11 は、値のない事実の文字と違う時期(4月を5月)を止める")
     shutil.rmtree(deck.parent)
-    deck = broken_copy([{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": "text: 前の年度の応答率は81%である"}])
+    deck = broken_copy([{"file": "07-slides/ch1.yaml", "old": "text: 前年度の応答率は{F002}である", "new": "text: 前年度の応答率は81%である"}])
     with open(deck / "style.yaml", "a", encoding="utf-8") as f:
         f.write("accepted:\n  - {check: K07-11, artifact: 07-slides/ch1.yaml, item: ch1-s1, by: user, reason: 見本の受け入れ}\n")
     code, out, _ = tool("check.py", deck, "--id", "K07-11")
@@ -1052,7 +1052,7 @@ def test_empty_terms(t):
 
 def test_brief(t):
     """--brief は、不合格の検査を全て出し、1件の検査の行を上限までに抑え、元の出力より短い。"""
-    edits = [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": "text: 前の年度の応答率は81%である"}]
+    edits = [{"file": "07-slides/ch1.yaml", "old": "text: 前年度の応答率は{F002}である", "new": "text: 前年度の応答率は81%である"}]
     deck = broken_copy(edits)
     args = ("--stage", 7, "--build", fixture_build())
     _, full, _ = tool("check.py", deck, *args)
@@ -1285,8 +1285,8 @@ def test_chapter_check(t):
     code, out, err = tool("chapter_check.py", MINI, "--chapter", "ch1")
     t.expect(code == 0 and "執筆が直す不合格はない" in out and "上流に戻す" not in out and not (MINI / "build").exists(),
              "chapter_check.py は、合格の章に指摘を出さず、資料のディレクトリに書かない", (out + err)[-300:])
-    long_text = "前の年度の応答率は{F002}である。" + "社員がかけ直すため、着信はさらに増える。" * 40
-    deck = broken_copy([{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": f"text: {long_text}"}])
+    long_text = "前年度の応答率は{F002}である。" + "社員がかけ直すため、着信はさらに増える。" * 40
+    deck = broken_copy([{"file": "07-slides/ch1.yaml", "old": "text: 前年度の応答率は{F002}である", "new": f"text: {long_text}"}])
     before = sorted(str(p) for p in deck.rglob("*"))
     code, out, err = tool("chapter_check.py", deck, "--chapter", "ch1")
     own = out.split("## 上流に戻す")[0]

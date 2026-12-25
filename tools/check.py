@@ -2399,7 +2399,7 @@ def k07_each(d, r):
 
 
 TEXT_KEYS = {"label", "text"}      # 文だけの原稿の、中身の1件の項目
-PLACE_RE = re.compile(r"[左右上下](?:側)?の(?:図|表|枠|欄|例|列|段)|矢印|(?:図|表|枠)の[左右上下]")
+PLACE_RE = re.compile(r"[左右上下](?:側)?の(?:図|表(?!記|示|題|現)|枠|欄|例|列|段)|矢印|(?:図|表|枠)の[左右上下]")
 
 
 @check("K07-48", needs=[STORY], partial="置き場所を指す語は、「右の図」「矢印」などの決まった形だけを見つける")
@@ -4319,7 +4319,10 @@ TEXTLINT_RULES = {
 }
 TEXTLINT_IDS = ("KX-03", "KX-05", "KX-06", "KX-07", "KX-08", "KX-12", "KX-20", "KX-21", "KX-22")
 PRH_ID_RE = re.compile(r"\[(KX-\d\d)\]")
-NO_CHAIN_RE = re.compile(rf"(?:[{KANJI}ァ-ヴーA-Za-z0-9]+の)+[{KANJI}ァ-ヴーA-Za-z0-9]+")
+# 「AのBのC」。英字の語との間の空白、語の後の括弧書き、「ほか」「うち」などの仮名の名詞も、続きとみなす。括弧の中と、見出しの「A / B」の切れ目は数えない
+_NO_WORD = rf"(?:[{KANJI}ァ-ヴーA-Za-z0-9$][{KANJI}ァ-ヴーA-Za-z0-9$+._ -]*|(?:[{KANJI}]+[いきしちみりえけせめれげ]){{1,2}}|[{KANJI}]*(?:ほか|うち|もの|こと|とおり|ごと|まま))(?:（[^（）]*）|「[^「」]*」)?"
+_NO_UNIT_RE = re.compile(rf"{_NO_WORD} ?の ?")
+NO_CHAIN_RE = re.compile(rf"(?:{_NO_WORD} ?の ?)+(?={_NO_WORD})")
 
 
 def textlint_messages(texts):
@@ -4427,8 +4430,9 @@ def kx_textlint(d, r, texts):
                     R.ng(t.where, t.value, "資料の表現規約に、「の」の連続の上限(limits.max_no_chain)がない")
                     continue
                 for run in NO_CHAIN_RE.findall(strip_refs(t.value)):
-                    if run.count("の") > chain:
-                        problems.append(f"「の」が{run.count('の')}回続く(「{run}」)。上限は{chain}回")
+                    n = len(_NO_UNIT_RE.findall(run))
+                    if n > chain:
+                        problems.append(f"「の」が{n}回続く(「{run.strip()}」)。上限は{chain}回")
             R.judge(not problems, t.where, t.value, "。".join(problems))
 
 

@@ -41,7 +41,7 @@ def cover_(prs, d):
 
 
 def summary_(prs, d):
-    s = page(prs, d, "誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。")
+    s = page(prs, d, "誤検知は、原因を確認し、影響範囲がもっとも狭い方法で調整し、変更前後を比較する。")
     for run in list(s.placeholders)[1].text_frame.paragraphs[0].runs:
         run.font.size = Pt(20)                          # 2文の要約を、2行に収める
     rows = []
@@ -90,13 +90,13 @@ def sources(prs, d):
 
 
 SLIDES = {
-    "cover": ("8ee087b4", cover_),
-    "summary": ("7c1b07c2", summary_),
-    "toc": ("263be0af", toc),
+    "cover": ("11607024", cover_),
+    "summary": ("47598a43", summary_),
+    "toc": ("1a83b7bb", toc),
     "sources-1": ("56722eeb", sources),
     "sources-2": ("5a9e7454", sources),
     "sources-3": ("62364d39", sources),
     "sources-4": ("0826d8bd", sources),
-    "sources-5": ("3cc5a22e", sources),
-    "sources-6": ("0c846e26", sources),
+    "sources-5": ("d586c503", sources),
+    "sources-6": ("62affe06", sources),
 }

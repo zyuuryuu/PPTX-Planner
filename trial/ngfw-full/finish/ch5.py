@@ -1,5 +1,5 @@
 """第5章の組み立て。work/gen/layout.txt から書いた。"""
-from blocks import *
+from figs import *
 
 
 def cover_(prs, d):
@@ -23,7 +23,7 @@ def s3(prs, d):
 
 def s4(prs, d):
     k = K(prs, d)
-    k.put(k.notes(0, 3), k.title("両方のポリシーで選ぶ組"), k.cards(3, 7, names=False), k.notes(7))
+    k.put(k.notes(0, 3), k.title("両方のポリシーで選ぶ組合せ"), k.cards(3, 7, names=False), k.notes(7))
 
 
 def s5(prs, d):
@@ -43,7 +43,7 @@ def s7(prs, d):
 
 def s8(prs, d):
     k = K(prs, d)
-    k.put(k.panels([0, 1, 2], [3, 4], kinds=["main", "plain"]))
+    k.put(k.side(k.zones("変更しない（原則）", True, [0, 1, 2], "main"), k.zones("変更を検討する（例外）", False, [3, 4], "plain")))
 
 
 def s9(prs, d):
@@ -83,7 +83,7 @@ def s15(prs, d):
 
 def s16(prs, d):
     k = K(prs, d)
-    k.put(k.grid(0, 4), k.notes([4, 5]))
+    k.put(k.wiring(), k.grid(0, 4), k.notes([4, 5]), gap=.15)
 
 
 def s17(prs, d):
@@ -101,24 +101,24 @@ def summary_(prs, d):
 
 
 SLIDES = {
-    "ch5-cover": ("2bad5faa", cover_),
-    "ch5-s1": ("62fa2a7e", s1),
-    "ch5-s2": ("d52fc8b8", s2),
-    "ch5-s3": ("8c521965", s3),
-    "ch5-s4": ("7b028d45", s4),
-    "ch5-s5": ("17e402e5", s5),
-    "ch5-s6": ("65094309", s6),
-    "ch5-s7": ("13abc208", s7),
-    "ch5-s8": ("901628a9", s8),
-    "ch5-s9": ("a43f7aba", s9),
-    "ch5-s10": ("bbb734ab", s10),
-    "ch5-s11": ("b5a5e5be", s11),
-    "ch5-s12": ("b1fa0914", s12),
-    "ch5-s13": ("228cec7f", s13),
-    "ch5-s14": ("e830d4e7", s14),
-    "ch5-s15": ("c71682fa", s15),
-    "ch5-s16": ("ed2db29c", s16),
-    "ch5-s17": ("272e54a7", s17),
-    "ch5-s18": ("8abeb2d9", s18),
-    "ch5-summary": ("9e8767c8", summary_),
+    "ch5-cover": ("138929ee", cover_),
+    "ch5-s1": ("b3f48bf9", s1),
+    "ch5-s2": ("5f816c6d", s2),
+    "ch5-s3": ("0192c24b", s3),
+    "ch5-s4": ("fdae867e", s4),
+    "ch5-s5": ("aae56ddd", s5),
+    "ch5-s6": ("d75e649b", s6),
+    "ch5-s7": ("74866aa4", s7),
+    "ch5-s8": ("40d519f7", s8),
+    "ch5-s9": ("c4022491", s9),
+    "ch5-s10": ("92d51769", s10),
+    "ch5-s11": ("dfdd6ee0", s11),
+    "ch5-s12": ("da0d11db", s12),
+    "ch5-s13": ("7c4755ed", s13),
+    "ch5-s14": ("e4c04306", s14),
+    "ch5-s15": ("2cd148b5", s15),
+    "ch5-s16": ("4b874f31", s16),
+    "ch5-s17": ("6446e15c", s17),
+    "ch5-s18": ("08fe311c", s18),
+    "ch5-summary": ("35827367", summary_),
 }

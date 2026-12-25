@@ -9,6 +9,7 @@ def url(n):
 _CAP=dict(snortml='SnortML',eve='EVE',mitre='MITRE',ttp='TTP',fmc='FMC')
 def srcname(src,title):
     if 'docs.snort.org' in src: return 'Snort 3 Rule Writing Guide(docs.snort.org、2026-12 閲覧)','2026-12 閲覧'
+    if 'github.com/snort3' in src: return 'Snort 3 のソースコード(github.com/snort3、2026-12 閲覧)','2026-12 閲覧'
     if src.startswith('http'):
         s=src.split('/')[-1].split('#')[0]; b=s[:-5]
         t=WWW[b]

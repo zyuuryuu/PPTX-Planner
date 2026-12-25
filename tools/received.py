@@ -447,7 +447,7 @@ class Checker:
         rest = n
         for q in sorted(self.fixed | self.quals, key=len, reverse=True):
             rest = rest.replace(q, "")
-        rest = re.sub(r"\([\d、,]+ページ\)|出典[::]?|限定[::]?|出どころ[::]?(?:案(?:\(こちらで決めたこと\))?|今の運用)?|第\d+章(?:のまとめ)?|この章で答える問い|目次|^[\d.]+", "", rest)
+        rest = re.sub(r"\([\d、,]+ページ\)|出典[::]?|限定[::]?|出どころ[::]?(?:案(?:\(こちらで決めたこと\))?|今の運用)?|第\d+章(?:のまとめ)?|この章で(?:答える問い|分かること)|目次|^[\d.]+", "", rest)
         return not feats(rest) and not re.search(r"\d", rest)
 
     def pieces(self, e, slide):

@@ -1,6 +1,6 @@
 - id: ch2-s1
   status: done
-  title: 検査の全体の流れ
+  title: 検査全体の流れ
   point: 通信は、プレフィルタ、Security Intelligence、アクセス制御の順に進む
   qualifiers: []
   not_copied: []
@@ -9,19 +9,19 @@
     type: text
     data:
     - label: '第一段階: プレフィルタ'
-      text: 負荷の高い検査へ渡す前に、外側のヘッダだけを見て接続を振り分ける
-    - label: 第一段階から第二段階への受け渡し
-      text: プレフィルタの動作 Analyze が、接続を次の段階に渡す
+      text: 負荷の高い検査の前に、外側のヘッダだけで接続を振り分ける
+    - label: 第二段階への移行
+      text: プレフィルタの動作が Analyze の接続は、次の段階に進む
     - label: '第二段階: Security Intelligence'
-      text: 通信の相手の評価をもとに、悪意があると分かっている接続を遮断するか監視する
+      text: 通信相手の評価を基に、悪意があると判明している接続を遮断または監視する
     - label: '第三段階: アクセス制御'
-      text: アクセス制御のルール（条件と動作の組）に照らして、接続を扱う
-    - label: 第三段階での検査の順
-      text: ファイルの検査を先に行い、侵入の検査を後に行う
+      text: アクセス制御ルール（条件と動作の組）に従って、接続を処理する
+    - label: 第三段階での検査順序
+      text: ファイル検査を先に行い、侵入検査を後に行う
     - label: Fastpath の注意
-      text: Fastpath は、以後の全ての検査を通さずに接続を通す、プレフィルタの動作である
+      text: Fastpath は、後続の検査を全て省略して接続を許可する、プレフィルタの動作である
     - label: Fastpath の注意
-      text: 第二段階より先に評価されるため、Fastpath した通信は、第二段階の Block のリストで遮断できない
+      text: 第二段階より先に評価されるため、第二段階の Block リストでは遮断できない
   sources:
   - F201
   - F207
@@ -34,25 +34,25 @@
 - id: ch2-s2
   status: done
   title: プレフィルタの振り分け
-  point: プレフィルタは、外側のヘッダの限られた条件だけで、接続を素早く振り分ける
+  point: プレフィルタは、外側のヘッダにある限られた条件だけで、接続を早い段階で振り分ける
   qualifiers: []
   not_copied: []
   provenance: cited
   body:
     type: text
     data:
-    - label: 振り分けの問い
-      text: 接続は、外側のヘッダの条件で、どの動作のプレフィルタのルールに一致するか
+    - label: 振り分けの基準
+      text: 接続は、外側のヘッダに基づく条件により、どのプレフィルタルールに一致するかで分かれる
     - label: Fastpath に一致した接続
-      text: 以後の全ての検査と処理を通さずに通す
+      text: 後続の検査と処理を全て省略して許可する
     - label: Fastpath に一致した接続
-      text: Security Intelligence、復号、深い検査などを通らず、Block のリストでも遮断できない
+      text: Security Intelligence、復号、詳細な検査などの対象にならず、Block リストでも遮断できない
     - label: Block に一致した接続
-      text: L3/L4 の条件（IP アドレスやポート）で分かる接続を、できるだけ早い段階で遮断する
+      text: L3/L4 の条件（IP アドレスやポート）で判別できる接続を、できるだけ早い段階で遮断する
     - label: Analyze に一致した接続
-      text: Security Intelligence やアクセス制御などの次の段階に渡す
+      text: 次の段階（Security Intelligence、アクセス制御など）に進める
     - label: 既定のプレフィルタポリシー
-      text: 全ての通信をアクセス制御ポリシーに渡す
+      text: 全ての通信をアクセス制御ポリシーの対象とする
   sources:
   - F205
   - F706
@@ -64,24 +64,24 @@
   - F1016
 - id: ch2-s3
   status: done
-  title: 評価による早い遮断
-  point: Security Intelligence は、悪意があると分かっている相手との接続を、アクセス制御の前に遮断か監視する
+  title: 評価情報による早期の遮断
+  point: Security Intelligence は、悪意が判明している相手との接続を、アクセス制御の前に遮断または監視する
   qualifiers: []
   not_copied: []
   provenance: cited
   body:
     type: text
     data:
-    - label: 手順 / 接続の受け取り
-      text: プレフィルタの動作 Analyze が渡した接続を受け取る
+    - label: 手順 / 対象接続
+      text: プレフィルタの動作が Analyze の接続を対象とする
     - label: 手順 / 評価の確認
-      text: 相手が、悪意があると分かっている IP アドレス、URL、ドメインかを確かめる
-    - label: '評価の結果: 悪意があると分かっている相手'
+      text: 通信相手が、悪意があると判明している IP アドレス、URL、ドメインかを確認する
+    - label: '評価の結果: 悪意があると判明している通信相手'
       text: 接続を、この段階で遮断するか監視する
-    - label: 手順 / アクセス制御ポリシーへの受け渡し
-      text: 遮断しなかった接続を、アクセス制御ポリシーに渡す
-    - label: 深い検査の時期
-      text: 通信の中身を調べる深い検査は、Security Intelligence の後に行う
+    - label: 手順 / アクセス制御ポリシーでの検査
+      text: 遮断しなかった接続を、アクセス制御ポリシーで検査する
+    - label: 詳細な検査の順序
+      text: 通信内容を調べる詳細な検査は、Security Intelligence の後に行う
   sources:
   - F083
   - F203
@@ -89,10 +89,10 @@
 - id: ch2-s4
   status: done
   title: 暗号化された通信の検査
-  point: 暗号化された通信の中身を侵入のルールで調べるには、通信の復号が要る
+  point: 暗号化された通信内容を侵入ルールで検査するには、通信の復号が必要である
   qualifiers: []
   not_copied:
-  - qualifier: 侵入の検査が要る
+  - qualifier: 侵入検査が要る
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   - qualifier: 設定した場合
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
@@ -101,24 +101,24 @@
     type: text
     data:
     - label: 復号の対象
-      text: ファイアウォールは見える通信しか検査できないため、侵入の検査が要る暗号化通信は復号する
-    - label: 復号しない / ファイアウォールから見た中身
+      text: 暗号化されたままの内容は検査できないため、侵入検査が必要な暗号化通信は復号する
+    - label: 復号しない / ファイアウォールから見た通信内容
       text: 見えない
-    - label: 復号する / ファイアウォールから見た中身
+    - label: 復号する / ファイアウォールから見た通信内容
       text: 見える
-    - label: 復号しない / 侵入のルールでの中身の検査
-      text: 調べられない
-    - label: 復号する / 侵入のルールでの中身の検査
-      text: 調べられる
-    - label: 復号ポリシーの評価の順
-      text: 復号ポリシー（通信の復号を決める設定）を設定した場合、侵入ポリシーやファイルポリシーより前に評価する
+    - label: 復号しない / 侵入ルールによる通信内容の検査
+      text: できない
+    - label: 復号する / 侵入ルールによる通信内容の検査
+      text: できる
+    - label: 復号ポリシーの評価順序
+      text: 復号ポリシー（復号の対象を定める設定）は、設定した場合、侵入ポリシーやファイルポリシーより前に評価される
   sources:
   - F232
   - F202
 - id: ch2-s5
   status: done
-  title: ルールを照らす順
-  point: ルールは上から順に照らし、原則として、最初に一致したルールの動作を適用する
+  title: ルールの照合順序
+  point: ルールは上から順に照合し、原則として、最初に一致したルールの動作を適用する
   qualifiers: []
   not_copied:
   - qualifier: Monitor のルールは例外
@@ -127,21 +127,21 @@
   body:
     type: text
     data:
-    - label: '問い一: このアクセス制御のルールに一致するか'
-      text: 「いいえ」なら次のルールに照らし、「はい」なら問い二へ進む
+    - label: '問い一: このアクセス制御ルールに一致するか'
+      text: 「いいえ」なら次のルールと照合し、「はい」なら問い二へ進む
     - label: '問い二: 一致したルールの動作は Monitor か'
       text: 「はい」なら、通信を記録し、後のルールとの照合を続ける
     - label: '問い二: 一致したルールの動作は Monitor か'
       text: 「いいえ」なら、その動作を適用し、後のルールは評価しない
-    - label: Monitor / 働き
+    - label: Monitor / 動作
       text: 通信を記録する。許可か拒否かは、後のルールとの照合で決まる。
-    - label: Allow / 働き
-      text: 通信を通す。侵入やファイルの検査を付けられる。
-    - label: Trust / 働き
-      text: 原則として、追加の検査なしで通信を通す
-    - label: Block / 働き
-      text: 追加の検査なしで通信を遮断する
-    - label: Interactive Block / 働き
+    - label: Allow / 動作
+      text: 通信を許可する。侵入検査やファイル検査を設定できる。
+    - label: Trust / 動作
+      text: 原則として、追加の検査をせずに通信を許可する
+    - label: Block / 動作
+      text: 追加の検査をせずに通信を遮断する
+    - label: Interactive Block / 動作
       text: 通信を遮断するが、利用者はその遮断を回避できる
   sources:
   - F210
@@ -152,28 +152,28 @@
   - F215
 - id: ch2-s6
   status: done
-  title: 中身の検査を続ける動作
-  point: Allow と Interactive Block のルールには、侵入とファイルの検査を付けられる
+  title: 検査を継続する動作
+  point: Allow と Interactive Block ルールには、侵入検査とファイル検査を設定できる
   qualifiers: []
   not_copied:
-  - qualifier: Allow か Interactive Block のルール
+  - qualifier: Allow か Interactive Block ルール
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   body:
     type: text
     data:
-    - label: Allow / 働き
-      text: アクセス制御のルールに一致した通信を許可する
-    - label: Allow / 付けられる検査
-      text: 侵入の検査だけ、ファイル検査だけ、追加の検査なし、のいずれにも設定できる
-    - label: Interactive Block / 働き
-      text: 通信を遮断し、通常は警告の文を表示する。利用者は遮断を回避できる。
-    - label: Interactive Block / 付けられる検査
+    - label: Allow / 動作
+      text: アクセス制御ルールに一致した通信を許可する
+    - label: Allow / 設定できる検査
+      text: 侵入検査だけ、ファイル検査だけ、追加の検査なし、のいずれにも設定できる
+    - label: Interactive Block / 動作
+      text: 通信を遮断し、通常は警告を表示する。利用者は遮断を回避できる。
+    - label: Interactive Block / 設定できる検査
       text: 侵入ポリシーによる検査と、ファイルポリシーによる検査
     - label: 侵入ポリシーの割り当て
-      text: Allow か Interactive Block のルールごとに、一つ割り当てられる
+      text: Allow か Interactive Block ルールごとに、一つ割り当てられる
     - label: ファイルポリシーの割り当て
-      text: 上の二つの動作のほか、接続をリセットする Interactive Block with reset にも付けられる
+      text: 上記の二つに加え、接続をリセットする Interactive Block with reset でも指定できる
   sources:
   - F215
   - F214
@@ -182,7 +182,7 @@
 - id: ch2-s7
   status: done
   title: Trust と Block
-  point: Trust は通信を通し、Block は止めるが、原則として、どちらも以後の中身の検査をしない
+  point: Trust は通信を許可し、Block は遮断するが、原則として、どちらも以後の詳細な検査をしない
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -190,7 +190,7 @@
     type: text
     data:
     - label: Trust / 一致した通信の扱い
-      text: 通す
+      text: 許可する
     - label: Block / 一致した通信の扱い
       text: 遮断する
     - label: Trust / 追加の検査
@@ -209,30 +209,30 @@
   - F1037
 - id: ch2-s8
   status: done
-  title: 既定の動作
-  point: どのルールにも一致しない通信は、ポリシーごとに決めた既定の動作で処理する
+  title: 既定動作
+  point: どのルールにも一致しない通信は、ポリシーごとに定めた既定動作で処理する
   qualifiers: []
   not_copied:
-  - qualifier: 独自のルールがなければ
+  - qualifier: 独自ルールがなければ
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   body:
     type: text
     data:
-    - label: 対象の通信
+    - label: 対象通信
       text: 前の段階（Security Intelligence や SSL の検査）で遮断されなかった通信である
-    - label: '問い: アクセス制御のルールのどれかに一致するか'
+    - label: '問い: アクセス制御ルールのどれかに一致するか'
       text: 「はい」なら、一致したルールの動作へ進む
-    - label: '問い: アクセス制御のルールのどれかに一致するか'
-      text: 「いいえ」なら、既定の動作へ進む
-    - label: 既定の動作の選択肢 / 遮断
-      text: 多くの導入では、全て遮断にしてログに残すのが推奨される
-    - label: 既定の動作の選択肢 / 検査なしの信頼
-      text: 追加の検査をせずに通信を通す
-    - label: 既定の動作の選択肢 / 侵入とネットワーク検出の分析
-      text: 侵入を検査し、ネットワーク検出でホストやアプリケーションの情報を集める
+    - label: '問い: アクセス制御ルールのどれかに一致するか'
+      text: 「いいえ」なら、既定動作へ進む
+    - label: 既定動作の選択肢 / 遮断
+      text: 多くの導入環境では、全て遮断し、ログに記録する設定が推奨される
+    - label: 既定動作の選択肢 / 信頼（検査なし）
+      text: 追加の検査をせずに通信を許可する
+    - label: 既定動作の選択肢 / 侵入検査とネットワーク検出
+      text: 侵入検査をし、ネットワーク検出でホストやアプリケーションの情報を集める
     - label: 新しいアクセス制御ポリシー
-      text: 独自のルールがなければ、全ての通信を既定の動作で処理する
+      text: 独自ルールがなければ、全ての通信を既定動作で処理する
   sources:
   - F216
   - F217
@@ -240,59 +240,59 @@
   - F219
 - id: ch2-s9
   status: done
-  title: ルールを並べる順
-  point: 一般に、条件が具体的なルールは上に、負荷の高い侵入やファイルの検査をするルールは下に置く
+  title: ルールの並べ方
+  point: 一般に、条件が具体的なルールは上位に、負荷の高い侵入検査やファイル検査をするルールは下位に置く
   qualifiers: []
   not_copied: []
   provenance: cited
   body:
     type: text
     data:
-    - label: 評価の順
-      text: アクセス制御のルールは、ポリシーの上の方から下の方へ、次の順に並べる
+    - label: 評価の順序
+      text: アクセス制御ルールは、ポリシーの上位から下位へ、次の順に並べる
     - label: 手順 / 具体的なルールの配置
-      text: 条件の具体的なルールと、よく一致するルールは、一般にポリシーの上の方に置く
-    - label: 手順 / URL やアプリケーションのルールの配置
-      text: URL やアプリケーションの条件を使うルールを、侵入やファイルの検査をするルールより先に置く
+      text: 条件が具体的なルールと、一致する通信が多いルールは、一般に上位とする
+    - label: 手順 / URL やアプリケーションを条件とするルールの配置
+      text: このルールを、侵入検査やファイル検査をするルールより上位に置く
     - label: 手順 / 検査をするルールの配置
-      text: 侵入やファイルの検査が要るルールは、負荷が高いため、後に置く
+      text: 侵入検査やファイル検査をするルールは、負荷が高いため、下位に置く
   sources:
   - F724
   - F725
   - F220
 - id: ch2-s10
   status: done
-  title: 侵入の検査の付け方
-  point: 侵入の検査を有効にする主な方法は、Allow のルールの Inspection タブで侵入ポリシーを選ぶことである
+  title: 侵入検査の設定方法
+  point: 侵入検査を有効にする主な方法は、Allow ルールの Inspection タブで侵入ポリシーを選ぶことである
   qualifiers: []
   not_copied:
   - qualifier: 主な方法
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
-  - qualifier: Allow か Interactive Block のルール
+  - qualifier: Allow か Interactive Block ルール
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   body:
     type: text
     data:
     - label: アクセス制御ポリシー
-      text: アクセス制御のルールを含む設定
-    - label: アクセス制御ポリシーの中のルール
+      text: アクセス制御ルールを含む設定
+    - label: アクセス制御ポリシー内のルール
       text: 動作が Allow のルールを使う
-    - label: Allow のルールの中の Inspection タブ
-      text: そのルールに付ける検査を指定する画面
+    - label: Allow ルールの Inspection タブ
+      text: そのルールで行う検査を指定する画面
     - label: Inspection タブの Intrusion Policy 欄
-      text: 侵入ポリシー（侵入の検査の決まりをまとめた設定）を指定すると、侵入の検査が有効になる
+      text: 侵入ポリシー（侵入検査の内容を定めた設定）を指定すると、侵入検査が有効になる
     - label: 指定の単位
-      text: 侵入ポリシーは、Allow か Interactive Block のルールごとに一つ割り当てられる
-    - label: この方法の位置付け
-      text: Allow のルールでの指定が、侵入の検査を有効にする主な方法である
+      text: 侵入ポリシーは、Allow か Interactive Block ルールごとに一つ割り当てられる
+    - label: ほかの方法との関係
+      text: Allow ルールでの指定が、侵入検査を有効にする主な方法である
   sources:
   - F221
   - F027
 - id: ch2-s11
   status: done
-  title: ファイルの検査の付け方
-  point: ファイルポリシーを付けたルールでは、一致した通信のファイルを、通す前に検査する
+  title: ファイル検査の設定方法
+  point: ファイルポリシーを指定したルールでは、一致した通信のファイルを、通過させる前に検査する
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -300,23 +300,23 @@
     type: text
     data:
     - label: 手順 / ルールとの一致
-      text: ファイルポリシーを付けたアクセス制御のルールに、通信が一致する
-    - label: 手順 / ファイルの検査
-      text: ファイルポリシー（ファイルの検査の決まりをまとめた設定）で、一致した通信のファイルを調べる
+      text: ファイルポリシーを指定したアクセス制御ルールに、通信が一致する
+    - label: 手順 / ファイル検査
+      text: ファイルポリシー（ファイル検査の内容を定めた設定）で、一致した通信のファイルを調べる
     - label: 手順 / ファイルの通過
-      text: ファイルを通すのは、検査の後である
-    - label: ファイルポリシーを付けられるルールの動作
+      text: 検査が済んだ後に、ファイルを通過させる
+    - label: ファイルポリシーを指定できるルールの動作
       text: Allow、Interactive Block、Interactive Block with reset
-    - label: ファイルポリシーを選べないところ
-      text: アクセス制御ポリシーの既定の動作（どのルールにも一致しない通信に適用する動作）
+    - label: ファイルポリシーを指定できない箇所
+      text: アクセス制御ポリシーの既定動作（どのルールにも一致しない通信に適用する動作）
   sources:
   - F223
   - F222
   - F224
 - id: ch2-s12
   status: done
-  title: ネットワーク分析ポリシーの働き
-  point: ネットワーク分析ポリシーは、通信をデコードし、検査しやすい形に正規化する
+  title: ネットワーク分析ポリシーの役割
+  point: ネットワーク分析ポリシーは、通信をデコードし、検査しやすい形式に正規化する
   qualifiers: []
   not_copied:
   - qualifier: インラインの構成では
@@ -330,17 +330,17 @@
     - label: 手順 / 通信の受け取り
       text: Security Intelligence と、任意で設定する復号の後に、通信を受け取る
     - label: 手順 / デコード
-      text: 通信を読み解き、検査で扱えるようにする
+      text: 通信を解析し、検査できる形式に変換する
     - label: 手順 / 正規化
-      text: 通信を決まった形にそろえる
+      text: 通信の形式を統一する
     - label: 手順 / 正規化
-      text: インラインの構成（機器が通信の経路に入る構成）では、攻撃者が検知を逃れる余地を減らすように整形し直す
-    - label: 手順 / 続く検査
+      text: インラインの構成（機器を通信経路に置く構成）では、攻撃者による検知の回避を防ぐため、通信を整形する
+    - label: 手順 / 後続の検査
       text: ファイルポリシーと侵入ポリシーの検査に進む
-    - label: デコードと正規化をする部品
+    - label: デコードと正規化を行う機能
       text: ネットワーク分析ポリシーの inspector が行う。Snort 2 では preprocessor と呼ぶ。
-    - label: inspector の働きの例
-      text: IP の断片化（パケットの分割）を悪用する攻撃の検知や、TCP と UDP のセッションの前処理を行う
+    - label: inspector による処理の例
+      text: IP の断片化（パケットの分割）を悪用する攻撃の検知や、TCP と UDP のセッションに対する前処理を行う
   sources:
   - F225
   - F512
@@ -349,26 +349,26 @@
   - F1130
 - id: ch2-s13
   status: done
-  title: アプリケーションが判明する前の検査
-  point: アプリケーションが判明する前のパケットを調べるには、詳細設定で侵入ポリシーを指定する
+  title: アプリケーション識別前の検査
+  point: アプリケーションの識別が済む前のパケットを検査するには、詳細設定で侵入ポリシーを指定する
   qualifiers: []
   not_copied: []
   provenance: cited
   body:
     type: text
     data:
-    - label: 手順 / 判別前のパケットの通過
-      text: アプリケーションや URL が判明する前に、パケットが通過する
-    - label: 手順 / ほかのルールの対象外
-      text: 通過したパケットは、アクセス制御ポリシーのほかのルールで評価されない
+    - label: 手順 / 識別前のパケット通過
+      text: アプリケーションや URL を識別する前に、パケットが通過する
+    - label: 手順 / ほかのルールは対象外
+      text: 通過したパケットは、アクセス制御ポリシー内にある、ほかのルールで評価されない
     - label: 手順 / 指定した侵入ポリシーでの検査
-      text: 判別中の通信を、アクセス制御ポリシーの詳細設定に指定した侵入ポリシーで調べる
+      text: 識別中の通信を、アクセス制御ポリシーの詳細設定に指定した侵入ポリシーで検査する
     - label: 詳細設定の項目名
       text: Intrusion Policy used before Access Control rule is determined
     - label: 項目名の意味
-      text: アクセス制御のルールが決まる前に使う侵入ポリシー
+      text: アクセス制御ルールが決まる前に使う侵入ポリシー
     - label: Cisco の案内
-      text: アプリケーションのルールを使う予定がなくても、この侵入ポリシーの選択を勧める
+      text: アプリケーションのルールを使う予定がなくても、この侵入ポリシーを選択することが推奨される
     - label: Snort 3 での扱い
       text: URL やアプリケーションの条件を使うとき、この指定は Snort 3 でより重要になる
   sources:
@@ -381,8 +381,8 @@
     kind: example
 - id: ch2-s14
   status: done
-  title: 大きなフローの扱い
-  point: 大きなフローは、条件を満たしたときに、Snort の検査なしで通すように設定できる
+  title: エレファントフローの扱い
+  point: エレファントフロー（特に大きな通信）は、条件を満たすと、Snort の検査を省略するように設定できる
   qualifiers: []
   not_copied:
   - qualifier: bypass の条件を満たすまで
@@ -392,21 +392,21 @@
     type: text
     data:
     - label: 検査中の接続
-      text: 接続を、Allow のルールに指定した侵入ポリシーで検査している
+      text: 接続を、Allow ルールに指定した侵入ポリシーで検査している
     - label: '問い一: 1GB 以上かつ10秒以上の接続か'
-      text: 「はい」なら、大きなフローとして検出し、問い二へ進む。この検出は既定で有効である。
+      text: 「はい」なら、エレファントフローとして検出し、問い二へ進む。この検出は既定で有効である。
     - label: '問い一: 1GB 以上かつ10秒以上の接続か'
-      text: 「いいえ」なら、大きなフローの対処の対象にならない
+      text: 「いいえ」なら、エレファントフローへの対処の対象にならない
     - label: '問い二: Snort の使用率と破棄率が、両方ともしきい値を超えたか'
-      text: 「はい」なら、bypass を設定した場合に限り、Snort の検査なしで通す
+      text: 「はい」なら、bypass を設定した場合に限り、Snort の検査をせずに通過させる
     - label: '問い二: Snort の使用率と破棄率が、両方ともしきい値を超えたか'
-      text: 「いいえ」なら、Allow のルールの侵入ポリシーで検査を続ける
+      text: 「いいえ」なら、Allow ルールの侵入ポリシーで検査を続ける
     - label: bypass の意味
-      text: 通信を Snort（侵入の検査をする部分）の検査なしで通すこと
+      text: 通信を、Snort（侵入検知エンジン）で検査せずに通過させること
     - label: しきい値の意味
-      text: 大きなフローの対処が働く境目の値を指す。既定は、CPU 使用率 40%、パケットの破棄 5%、時間枠 30秒である。
+      text: エレファントフローへの対処を始める基準の値。既定は、CPU 使用率 40%、パケットの破棄 5%、時間枠 30秒である。
     - label: 設定の場所
-      text: アクセス制御ポリシーの Advanced Settings にある、Elephant Flow Settings。検出は既定で有効だが、対処の動作は設定されていない。
+      text: Advanced Settings の Elephant Flow Settings。検出は既定で有効だが、対処の動作は未設定である。
   sources:
   - F712
   - F713

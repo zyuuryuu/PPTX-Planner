@@ -36,7 +36,7 @@
     H3: neutral
   verified: true
 - id: F003
-  statement: Maximum Detection は、検知の範囲の試験と、パッシブの構成でだけ推奨される
+  statement: Maximum Detection は、検知範囲の試験と、パッシブの構成でだけ推奨される
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -45,7 +45,7 @@
   quote: It is recommended only for coverage testing and in passive deployment scenarios.
   source_file: sources/bp.txt
   qualifiers:
-  - 検知の範囲の試験と、パッシブの構成
+  - 検知範囲の試験と、パッシブの構成
   origin: Cisco
   answers:
   - Q2.1
@@ -75,7 +75,7 @@
     H3: neutral
   verified: true
 - id: F005
-  statement: HOME_NET に、ファイアウォールが守るネットワークを設定する
+  statement: HOME_NET に、ファイアウォールが保護対象のネットワークを設定する
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -93,7 +93,7 @@
     H3: neutral
   verified: true
 - id: F006
-  statement: HOME_NET のほかの変数の値は、変えないことが推奨される
+  statement: HOME_NET のほかの変数値は、変えないことが推奨される
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -130,7 +130,7 @@
     H3: neutral
   verified: true
 - id: F008
-  statement: 推奨ルールの機能は、ホストの情報を使い、どのルールが環境に当てはまるかを決める
+  statement: 推奨ルールの機能は、ホスト情報を使い、どのルールが環境に当てはまるかを決める
   kind: fact
   source: Intrusion Policy(secure.cisco.com、7.3 版)
   locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
@@ -148,7 +148,7 @@
     H3: neutral
   verified: true
 - id: F009
-  statement: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+  statement: 推奨ルールは、ネットワーク検出が代表的なホスト情報を集めた後に実行し、変更の案を見直してから適用する
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -157,7 +157,7 @@
   quote: Run Cisco Recommendations after Network Discovery has collected representative host data. Review the proposed rule changes before applying them and refresh recommendations after major environment changes.
   source_file: sources/bp.txt
   qualifiers:
-  - ネットワーク検出が代表的なホストの情報を集めた後
+  - ネットワーク検出が代表的なホスト情報を集めた後
   origin: Cisco
   answers:
   - Q2.3
@@ -167,7 +167,7 @@
     H3: neutral
   verified: true
 - id: F010
-  statement: 境界の機器だけの構成では、内部の通信が十分に見えず、正確なホストの情報を得られないおそれがある
+  statement: 境界の機器だけの構成では、内部の通信が十分に見えず、正確なホスト情報を得られないおそれがある
   kind: fact
   source: Intrusion Policy(secure.cisco.com、7.3 版)
   locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
@@ -187,7 +187,7 @@
     H3: neutral
   verified: true
 - id: F011
-  statement: 既定のネットワーク検出のルールは、アプリケーションだけを検出し、ホストとユーザーは検出しない
+  statement: 既定のネットワーク検出ルールは、アプリケーションだけを検出し、ホストとユーザーは検出しない
   kind: fact
   source: Network Discovery Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/discovery-policy
@@ -206,7 +206,7 @@
     H3: neutral
   verified: true
 - id: F012
-  statement: 検知モードでは、Block のルールに一致してもアラートだけを出す
+  statement: 検知モードでは、Block ルールに一致してもアラートだけを出す
   kind: fact
   source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
@@ -225,7 +225,7 @@
     H3: neutral
   verified: true
 - id: F013
-  statement: 防御モードを選ぶ前に、Block のルールをアラートだけにして、誤検知の多いルールを見つける方法がある
+  statement: 防御モードを選ぶ前に、Block ルールをアラートだけにして、誤検知の多いルールを見つける方法がある
   kind: fact
   source: Create a Custom Snort 3 Intrusion Policy(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_creating_custom_snort3_intrusion_pol.html
@@ -243,7 +243,7 @@
     H3: neutral
   verified: true
 - id: F014
-  statement: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  statement: 影響レベルは、侵入データ、ネットワーク検出データ、脆弱性情報の関連を示す
   kind: fact
   source: Intrusion Events(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
@@ -278,7 +278,7 @@
     H3: neutral
   verified: true
 - id: F016
-  statement: 影響レベルが Unknown Target になるのは、監視の対象のネットワークにある送信元か宛先のホストが、ネットワークマップにないときである
+  statement: 影響レベルが Unknown Target になるのは、監視対象ネットワークにある送信元か宛先のホストが、ネットワークマップにないときである
   kind: fact
   source: Intrusion Events(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
@@ -286,7 +286,7 @@
   superseded_by: null
   quote: Either the source or destination host is on a monitored network, but there is no entry for the host in the network map.
   qualifiers:
-  - 監視の対象のネットワークにある
+  - 監視対象ネットワークにある
   origin: Cisco
   answers:
   - Q3.2
@@ -355,7 +355,7 @@
     H3: neutral
   verified: true
 - id: F020
-  statement: 件数が多いという理由だけで、ルールを無効にしない。先に、反応する理由と、ポリシーの範囲、変数、アプリケーションの検出、しきい値の直しが要るかを確かめる
+  statement: 件数が多いという理由だけで、ルールを無効にしない。先に、反応する理由と、ポリシーの範囲、変数、アプリケーション検出、しきい値の直しが要るかを確かめる
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -393,7 +393,7 @@
     H3: neutral
   verified: true
 - id: F022
-  statement: 受動的な検出でホストの情報が不正確なときは、機器の置き場所を見直す
+  statement: 受動的な検出でホスト情報が不正確なときは、機器設置場所を見直す
   kind: fact
   source: Network Discovery Overview(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/discovery-overview.html
@@ -401,7 +401,7 @@
   superseded_by: null
   quote: If passive detection inaccurately identifies your network assets, consider the placement of your managed devices.
   qualifiers:
-  - 受動的な検出でホストの情報が不正確なとき
+  - 受動的な検出でホスト情報が不正確なとき
   origin: Cisco
   answers:
   - Q3.2
@@ -431,7 +431,7 @@
     H3: neutral
   verified: true
 - id: F024
-  statement: アクセス制御の Trust は、侵入の検査とネットワーク検出だけを免除する
+  statement: アクセス制御の Trust は、侵入検査とネットワーク検出だけを免除する
   kind: fact
   source: Prefilter Policies(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
@@ -448,7 +448,7 @@
     H3: neutral
   verified: true
 - id: F025
-  statement: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
+  statement: スキャナ通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
   kind: fact
   source: Prefilter Policies(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
@@ -486,7 +486,7 @@
     H3: neutral
   verified: true
 - id: F027
-  statement: アクセス制御の Allow か Interactive Block のルールには、侵入ポリシーをルールごとに一つ割り当てられる
+  statement: アクセス制御 Allow か Interactive Block ルールには、侵入ポリシーをルールごとに一つ割り当てられる
   kind: fact
   source: Access Control Rules(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
@@ -494,7 +494,7 @@
   superseded_by: null
   quote: In an access control policy, you can associate one intrusion policy with each Allow and Interactive Block rule
   qualifiers:
-  - Allow か Interactive Block のルール
+  - Allow か Interactive Block ルール
   origin: Cisco
   answers:
   - Q1.4
@@ -508,7 +508,7 @@
     H3: neutral
   verified: true
 - id: F028
-  statement: Alert は、イベントだけを生成し、パケットも接続も落とさない
+  statement: Alert は、イベントだけを生成し、パケットも接続も遮断しない
   kind: fact
   source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
@@ -544,7 +544,7 @@
     H3: neutral
   verified: true
 - id: F030
-  statement: Pass は、自作のルールだけで使え、付属のルールでは使えない
+  statement: Pass は、自作ルールだけで使え、付属のルールでは使えない
   kind: fact
   source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
@@ -712,7 +712,7 @@
     H3: neutral
   verified: true
 - id: F039
-  statement: 変更は、適切なアプリケーションかネットワークにルールを限るなど、いちばん狭いものを選ぶ
+  statement: 変更は、適切なアプリケーションかネットワークにルールを限るなど、もっとも狭いものを選ぶ
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -750,7 +750,7 @@
     H3: neutral
   verified: true
 - id: F041
-  statement: 調整は、検知の範囲を弱めずに誤検知を減らすものとする
+  statement: 調整は、検知範囲を弱めずに誤検知を減らすものとする
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -822,7 +822,7 @@
     H3: neutral
   verified: true
 - id: F045
-  statement: 大きな検査の変更の前後で、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を比べる
+  statement: 大きな検査の変更前後で、イベント件数、アプリケーションの状態、スループット、Snort のリソースの使用状況を比べる
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -878,7 +878,7 @@
     H3: neutral
   verified: true
 - id: F048
-  statement: 手動で有効にしたルールは、今も要るかを定期的に見直す
+  statement: 手動で有効にしたルールは、引き続き必要かを定期的に見直す
   kind: fact
   source: Intrusion Policy(secure.cisco.com、7.3 版)
   locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
@@ -915,7 +915,7 @@
     H3: neutral
   verified: true
 - id: F050
-  statement: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから、保護モードに移す
+  statement: EVE は監視モードで始め、プロセス名、脅威信頼度、誤検知を見直してから、保護モードに移す
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -933,7 +933,7 @@
     H3: neutral
   verified: true
 - id: F051
-  statement: EVE の遮断のしきい値が Very High のとき、悪意があると検知し、脅威の信頼度が 99% 以上の通信を遮断する
+  statement: EVE の遮断のしきい値が Very High のとき、悪意があると検知し、脅威信頼度が 99% 以上の通信を遮断する
   kind: fact
   source: EVE Exception List(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/eve-exception-list
@@ -970,7 +970,7 @@
     H3: neutral
   verified: true
 - id: F055
-  statement: ポートスキャンの検出は、検出モードと既定の感度 Medium から始める
+  statement: ポートスキャン検出は、検出モードと既定の感度 Medium から始める
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -1044,7 +1044,7 @@
     H3: neutral
   verified: true
 - id: F059
-  statement: Ignore Target は、選んだホストかネットワークでポートスキャンの検出を抑えるため、控えめに使う
+  statement: Ignore Target は、選んだホストかネットワークでポートスキャン検出を抑えるため、控えめに使う
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -1062,7 +1062,7 @@
     H3: neutral
   verified: true
 - id: F060
-  statement: ポートスキャンの防御モードには、イベントの件数が正確になり、誤検知に対処した後にだけ移す
+  statement: ポートスキャンの防御モードには、イベント件数が正確になり、誤検知に対処した後にだけ移す
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -1071,7 +1071,7 @@
   quote: Move to Prevention mode only after the event rate is accurate and false positives have been addressed.
   source_file: sources/bp.txt
   qualifiers:
-  - イベントの件数が正確になり、誤検知に対処した後
+  - イベント件数が正確になり、誤検知に対処した後
   origin: Cisco
   answers:
   - Q5.2
@@ -1081,7 +1081,7 @@
     H3: neutral
   verified: true
 - id: F061
-  statement: Security Intelligence では、新しいか信頼度の低い独自のフィードを、監視だけの設定で始め、一致を見直してから遮断にする
+  statement: Security Intelligence では、新しいか信頼度の低い独自フィードを、監視だけの設定で始め、一致を見直してから遮断にする
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -1090,7 +1090,7 @@
   quote: Place new or lower-confidence custom feeds in monitor-only mode first, review the matches, and then enable blocking.
   source_file: sources/bp.txt
   qualifiers:
-  - 新しいか信頼度の低い独自のフィード
+  - 新しいか信頼度の低い独自フィード
   origin: Cisco
   answers:
   - Q5.3
@@ -1119,7 +1119,7 @@
     H3: neutral
   verified: true
 - id: F063
-  statement: Do Not Block のリストは Block のリストによる遮断を免除するが、一致した通信を自動で信頼も Fastpath もしない
+  statement: Do Not Block リストは Block リストによる遮断を免除するが、一致した通信を自動で信頼も Fastpath もしない
   kind: fact
   source: Security Intelligence(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
@@ -1173,7 +1173,7 @@
     H3: neutral
   verified: true
 - id: F066
-  statement: URL を手動で指定して例外を作るときは、例外のルールを、ほかに当たる一般のルールより上に置く
+  statement: URL を手動で指定して例外を作るときは、例外ルールを、ほかに当たる一般のルールより上に置く
   kind: fact
   source: URL Filtering(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
@@ -1243,7 +1243,7 @@
     H3: neutral
   verified: true
 - id: F070
-  statement: Do Not Block の登録、EVE の例外、URL の例外、復号の除外は定期的に見直し、要らなくなった登録を消す
+  statement: Do Not Block の登録、EVE の例外、URL の例外、復号の除外は定期的に見直し、不要になった登録を消す
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -1337,7 +1337,7 @@
     H3: neutral
   verified: true
 - id: F075
-  statement: 防御モードでは、Block のルールに一致すると、アラートを出し、接続を落とす
+  statement: 防御モードでは、Block ルールに一致すると、アラートを出し、接続を遮断する
   kind: fact
   source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
@@ -1356,7 +1356,7 @@
     H3: neutral
   verified: true
 - id: F076
-  statement: 検査のモードは、侵入ポリシーの編集画面の Mode で切り替える
+  statement: 検査モードは、侵入ポリシーの編集画面の Mode で切り替える
   kind: fact
   source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
@@ -1409,7 +1409,7 @@
     H3: neutral
   verified: true
 - id: F079
-  statement: しきい値は、侵入イベントの件数を減らすために使える
+  statement: しきい値は、侵入イベント件数を減らすために使える
   kind: fact
   source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
   locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
@@ -1481,7 +1481,7 @@
     H3: neutral
   verified: true
 - id: F083
-  statement: Security Intelligence は、悪意があると分かっている IP アドレス、URL、ドメインの接続を、評価をもとに、深い検査の前に遮断するか監視する
+  statement: Security Intelligence は、悪意があると分かっている IP アドレス、URL、ドメインの接続を、評価をもとに、詳細な検査の前に遮断するか監視する
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -1537,7 +1537,7 @@
     H3: neutral
   verified: true
 - id: F086
-  statement: ルールの動作は、Revert to default で、システムの既定の動作に戻る
+  statement: ルールの動作は、Revert to default で、システムの既定動作に戻る
   kind: fact
   source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
@@ -1701,7 +1701,7 @@
     H3: neutral
   verified: true
 - id: F109
-  statement: 1つのアクセス制御ポリシーは複数の機器に割り当てられるが、機器に適用できるのは一度に1つである
+  statement: 1つのアクセス制御ポリシーは複数機器に割り当てられるが、機器に適用できるのは一度に1つである
   kind: fact
   source: Access Control Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
@@ -1787,7 +1787,7 @@
     H3: neutral
   verified: true
 - id: F114
-  statement: アプリケーションの検出(application detection)に必要なライセンスは Essentials である
+  statement: アプリケーション検出(application detection)に必要なライセンスは Essentials である
   kind: fact
   source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-capabilities-of-cisco-secure-firewall
@@ -1823,7 +1823,7 @@
     H3: neutral
   verified: true
 - id: F117
-  statement: URL の分類と評価には URL ライセンスが必要で、手動の URL の指定には不要である
+  statement: URL の分類と評価には URL ライセンスが必要で、手動 URL の指定には不要である
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -1831,7 +1831,8 @@
   superseded_by: null
   quote: URL filtering controls browser-based HTTP and HTTPS access using URL category and reputation. URL license is required only for URL category and reputation feature, not for manual URL filtering.
   source_file: sources/threat-protection-best-practices.txt
-  qualifiers: []
+  qualifiers:
+  - 手動 URL の指定には不要
   origin: Cisco
   answers:
   - Q1.2
@@ -1859,7 +1860,7 @@
     H3: neutral
   verified: true
 - id: F119
-  statement: Snort 3 はフローを単位とする検知エンジンを使い、通信の流れの正規化がしやすい
+  statement: Snort 3 はフローを単位とする検知エンジンを使い、通信フローの正規化がしやすい
   kind: fact
   source: Snort 3 Adoption(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
@@ -2152,7 +2153,7 @@
     H3: neutral
   verified: true
 - id: F215
-  statement: Allow のルールは、ファイル検査だけ、侵入の検査だけ、追加の検査なし、のいずれにも設定できる
+  statement: Allow ルールは、ファイル検査だけ、侵入検査だけ、追加の検査なし、のいずれにも設定できる
   kind: fact
   source: Access Control Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
@@ -2170,7 +2171,7 @@
     H3: neutral
   verified: true
 - id: F216
-  statement: 新しいポリシーは、独自のルールがなければ、全ての通信を既定の動作で処理する
+  statement: 新しいポリシーは、独自ルールがなければ、全ての通信を既定動作で処理する
   kind: fact
   source: Access Control Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
@@ -2179,7 +2180,7 @@
   quote: A newly created policy (without any custom rules) directs managed devices targeted by that policy to handle all traffic using the default action.
   source_file: sources/access-control-policy.txt
   qualifiers:
-  - 独自のルールがなければ
+  - 独自ルールがなければ
   origin: Cisco
   answers:
   - Q1.4
@@ -2189,7 +2190,7 @@
     H3: neutral
   verified: true
 - id: F217
-  statement: 既定の動作は、SI や SSL の検査で遮断されず、どのルールにも一致しない通信に適用する
+  statement: 既定動作は、SI や SSL の検査で遮断されず、どのルールにも一致しない通信に適用する
   kind: fact
   source: Access Control Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
@@ -2207,7 +2208,7 @@
     H3: neutral
   verified: true
 - id: F218
-  statement: 既定の動作は、遮断、検査なしの信頼、侵入とネットワーク検出の分析のいずれかに設定できる
+  statement: 既定動作は、遮断、検査なしの信頼、侵入とネットワーク検出の分析のいずれかに設定できる
   kind: fact
   source: Access Control Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
@@ -2225,7 +2226,7 @@
     H3: neutral
   verified: true
 - id: F219
-  statement: 多くの導入では、既定の動作を全て遮断にしてログに残すのが推奨される
+  statement: 多くの導入では、既定動作を全て遮断にしてログに残すのが推奨される
   kind: fact
   source: Access Control Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
@@ -2243,7 +2244,7 @@
     H3: neutral
   verified: true
 - id: F220
-  statement: URL やアプリケーションのルールを先に置き、侵入やファイルの検査が要る負荷の高いルールは後に置く
+  statement: URL やアプリケーションのルールを先に置き、侵入やファイル検査が要る負荷の高いルールは後に置く
   kind: fact
   source: Access Control Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
@@ -2261,7 +2262,7 @@
     H3: neutral
   verified: true
 - id: F221
-  statement: 侵入の検査を有効にする主な方法は、アクセス制御の Allow のルールの Inspection タブで、侵入ポリシーを指定することである
+  statement: 侵入検査を有効にする主な方法は、アクセス制御 Allow ルールの Inspection タブで、侵入ポリシーを指定することである
   kind: fact
   source: Snort 3 Adoption(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
@@ -2282,7 +2283,7 @@
     H3: neutral
   verified: true
 - id: F222
-  statement: ファイルポリシーは、動作が Allow、Interactive Block、Interactive Block with reset のルールに付けられる
+  statement: ファイルポリシーは、動作が Allow、Interactive Block、Interactive Block with reset ルールに付けられる
   kind: fact
   source: Malware and File Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/malware-and-file-policy
@@ -2320,7 +2321,7 @@
     H3: neutral
   verified: true
 - id: F224
-  statement: ファイルポリシーは、アクセス制御ポリシーの既定の動作には選べない
+  statement: ファイルポリシーは、アクセス制御ポリシーの既定動作には選べない
   kind: fact
   source: Malware and File Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/malware-and-file-policy
@@ -2446,7 +2447,7 @@
     H3: neutral
   verified: true
 - id: F232
-  statement: ファイアウォールは見える通信しか検査できないため、侵入の検査が要る暗号化通信は復号する
+  statement: ファイアウォールは見える通信しか検査できないため、侵入検査が要る暗号化通信は復号する
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -2455,7 +2456,7 @@
   quote: Decrypt selected encrypted traffic when intrusion inspection is required; the firewall can inspect only traffic it can see.
   source_file: sources/threat-protection-best-practices.txt
   qualifiers:
-  - 侵入の検査が要る
+  - 侵入検査が要る
   origin: Cisco
   answers:
   - Q1.3
@@ -2772,7 +2773,7 @@
     H3: neutral
   verified: true
 - id: F320
-  statement: Prevention モードでは、一致した Block のルールは、イベント(アラート)を作り、接続を落とす
+  statement: Prevention モードでは、一致した Block ルールは、イベント(アラート)を作り、接続を遮断する
   kind: fact
   source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
@@ -2790,7 +2791,7 @@
     H3: neutral
   verified: true
 - id: F321
-  statement: Drop は、イベントを生成して一致したパケットを落とすが、その接続の後続の通信は遮断しない
+  statement: Drop は、イベントを生成して一致したパケットを破棄するが、その接続の後続の通信は遮断しない
   kind: fact
   source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
@@ -2825,7 +2826,7 @@
     H3: neutral
   verified: true
 - id: F323
-  statement: Rewrite は、イベントを生成し、replace オプションに従ってパケットの内容を書き換える
+  statement: Rewrite は、イベントを生成し、replace オプションに従ってパケット内容を書き換える
   kind: fact
   source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
@@ -3029,7 +3030,7 @@
     H3: neutral
   verified: true
 - id: F412
-  statement: ワークフローの時間の範囲は、既定で直近1時間から始まり、時間とともに広がる
+  statement: ワークフローの時間範囲は、既定で直近1時間から始まり、時間とともに広がる
   kind: fact
   source: Workflows(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/workflows-workflows.html
@@ -3063,7 +3064,7 @@
     H3: neutral
   verified: true
 - id: F415
-  statement: ホストプロファイルは、監視対象ネットワークのホストの IP アドレスを含むイベント画面から開ける
+  statement: ホストプロファイルは、監視対象ネットワークにあるホストの IP アドレスを含むイベント画面から開ける
   kind: fact
   source: Host Profiles(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-host-profiles.html
@@ -3071,7 +3072,7 @@
   superseded_by: null
   quote: navigate from any event view that includes the IP addresses of hosts on monitored networks. Host profiles provide basic information about detected hosts or devices, such as the host name or MAC addresses.
   qualifiers:
-  - 監視対象ネットワークのホスト
+  - 監視対象ネットワークにあるホスト
   origin: Cisco
   answers:
   - Q1.9
@@ -3102,7 +3103,7 @@
     H3: neutral
   verified: true
 - id: F418
-  statement: 影響レベル Potentially Vulnerable(橙)の条件の1つは、送信元か宛先のホストがネットワークマップにあり、対象のポートでサーバが動いていることである
+  statement: 影響レベル Potentially Vulnerable(橙)の条件の1つは、送信元か宛先のホストがネットワークマップにあり、対象ポートでサーバが動いていることである
   kind: fact
   source: Intrusion Events(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
@@ -3191,7 +3192,7 @@
     H3: neutral
   verified: true
 - id: F423
-  statement: Access Control Rule 欄の Default Action は、侵入ポリシーがアクセス制御の既定の動作に設定されたことを示す
+  statement: Access Control Rule 欄の Default Action は、侵入ポリシーがアクセス制御の既定動作に設定されたことを示す
   kind: fact
   source: Intrusion Events(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
@@ -3208,7 +3209,7 @@
     H3: neutral
   verified: true
 - id: F424
-  statement: Reviewed にしたイベントは、データベースに残るが、既定の侵入イベントの画面には出なくなる
+  statement: Reviewed にしたイベントは、データベースに残るが、既定の侵入イベント画面には出なくなる
   kind: fact
   source: Intrusion Events(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
@@ -3225,7 +3226,7 @@
     H3: neutral
   verified: true
 - id: F425
-  statement: 侵入イベントに関わる接続は自動で記録されるが、既定の動作で処理した接続は除かれる
+  statement: 侵入イベントに関わる接続は自動で記録されるが、既定動作で処理した接続は除かれる
   kind: fact
   source: Connection Logging(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-connect-logging.html
@@ -3233,7 +3234,7 @@
   superseded_by: null
   quote: 'Connections associated with intrusions: The system automatically logs connections associated with intrusion events, unless the connection is handled by the access control policy''s default action.'
   qualifiers:
-  - 既定の動作で処理した接続は除かれる
+  - 既定動作で処理した接続は除かれる
   origin: Cisco
   answers:
   - Q1.8
@@ -3262,7 +3263,7 @@
     H3: neutral
   verified: true
 - id: F427
-  statement: 監視(Monitor)した通信は、既定の動作のログが無効でも、接続の終了が必ず記録される
+  statement: 監視(Monitor)した通信は、既定動作のログが無効でも、接続の終了が必ず記録される
   kind: fact
   source: Connection Logging(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-connect-logging.html
@@ -3664,7 +3665,7 @@
     H3: neutral
   verified: true
 - id: F522
-  statement: 独自の変数セットを使う場合は、対象のアクセス制御ルールでそのセットが選ばれていることを確かめる
+  statement: 独自変数セットを使う場合は、対象のアクセス制御ルールでそのセットが選ばれていることを確かめる
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -3719,7 +3720,7 @@
     H3: neutral
   verified: true
 - id: F525
-  statement: ネットワーク検出のルールは、Policies > Network Discovery の Add Rule で追加する
+  statement: ネットワーク検出ルールは、Policies > Network Discovery の Add Rule で追加する
   kind: fact
   source: Network Discovery Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/discovery-policy
@@ -3773,7 +3774,7 @@
     H3: neutral
   verified: true
 - id: F528
-  statement: NAT の機器やロードバランサは、紛らわしいイベントを大量に生む場合があるため、検出から外す候補になる
+  statement: NAT の機器やロードバランサは、紛らわしいイベントを大量に発生させる場合があるため、検出から外す候補になる
   kind: fact
   source: Network Discovery Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/discovery-policy
@@ -3792,7 +3793,7 @@
     H3: neutral
   verified: true
 - id: F529
-  statement: 検出ポリシーを数日動かすと、ホストの OS、サーバ、アプリケーションと、存在する可能性のある脆弱性の情報が見られる
+  statement: 検出ポリシーを数日動かすと、ホストの OS、サーバ、アプリケーションと、存在する可能性のある脆弱性情報が見られる
   kind: fact
   source: Network Discovery Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/discovery-policy
@@ -4086,7 +4087,7 @@
     H3: neutral
   verified: true
 - id: F608
-  statement: 侵入ポリシーでは、ルールの既定の動作、CVE 番号、GID、SID、割り当てられたグループを確認できる
+  statement: 侵入ポリシーでは、ルールの既定動作、CVE 番号、GID、SID、割り当てられたグループを確認できる
   kind: fact
   source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-capabilities-of-cisco-secure-firewall
@@ -4105,7 +4106,7 @@
     H3: neutral
   verified: true
 - id: F610
-  statement: ホストの情報は、OS、アプリ、サービス、ユーザー、脆弱性を示し、侵入イベントの分析に使える
+  statement: ホスト情報は、OS、アプリ、サービス、ユーザー、脆弱性を示し、侵入イベントの分析に使える
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -4253,7 +4254,7 @@
     H3: neutral
   verified: true
 - id: F701
-  statement: 侵入ポリシーは、ルールグループ、検査のモード、変数セットで調整できる
+  statement: 侵入ポリシーは、ルールグループ、検査モード、変数セットで調整できる
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -4326,7 +4327,7 @@
     H3: neutral
   verified: true
 - id: F706
-  statement: プレフィルタのルールの動作は、Fastpath、Block、Analyze の3つである
+  statement: プレフィルタルールの動作は、Fastpath、Block、Analyze の3つである
   kind: fact
   source: Access Control Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
@@ -4344,7 +4345,7 @@
     H3: neutral
   verified: true
 - id: F712
-  statement: 大きなフローの検出は既定で有効で、1GB 以上かつ10秒以上の接続を対象とする
+  statement: エレファントフローの検出は既定で有効で、1GB 以上かつ10秒以上の接続を対象とする
   kind: fact
   source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/elephant-flow-throttling
@@ -4362,7 +4363,7 @@
     H3: neutral
   verified: true
 - id: F713
-  statement: 大きなフローの bypass は、通信を Snort の検査なしで通すことである
+  statement: エレファントフローの bypass は、通信を Snort の検査なしで通すことである
   kind: fact
   source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/elephant-flow-throttling
@@ -4380,7 +4381,7 @@
     H3: neutral
   verified: true
 - id: F714
-  statement: 大きなフローは、bypass の条件を満たすまで、Allow のルールの侵入ポリシーで検査される
+  statement: エレファントフローは、bypass の条件を満たすまで、Allow ルールの侵入ポリシーで検査される
   kind: fact
   source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/elephant-flow-throttling
@@ -4399,7 +4400,7 @@
     H3: neutral
   verified: true
 - id: F715
-  statement: 大きなフローの対処は、Snort の使用率と破棄率の両方がしきい値を超えると働く
+  statement: エレファントフローの対処は、Snort の使用率と破棄率の両方がしきい値を超えると働く
   kind: fact
   source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/elephant-flow-throttling
@@ -4417,7 +4418,7 @@
     H3: neutral
   verified: true
 - id: F721
-  statement: 通信ごとに違う侵入ポリシーが要るときは、アクセス制御のルールを分ける
+  statement: 通信ごとに違う侵入ポリシーが要るときは、アクセス制御ルールを分ける
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -4457,7 +4458,7 @@
     H3: neutral
   verified: true
 - id: F723
-  statement: 変数セットは Allow のルールごとに指定できるが、多くの顧客は機器の全ルールで1つを使う
+  statement: 変数セットは Allow ルールごとに指定できるが、多くの顧客は機器の全ルールで1つを使う
   kind: fact
   source: Intrusion Policy(secure.cisco.com、7.3 版)
   locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
@@ -4493,7 +4494,7 @@
     H3: neutral
   verified: true
 - id: F725
-  statement: URL やアプリケーションのルールの後に、侵入やファイルの検査をするルールを置くとよい
+  statement: URL やアプリケーションのルールの後に、侵入やファイル検査をするルールを置くとよい
   kind: fact
   source: Access Control Policy(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/access-control-policy
@@ -4804,7 +4805,7 @@
     H3: neutral
   verified: true
 - id: F748
-  statement: 自作のルールグループは複数作れ、システムのグループと同じようにポリシーに加えられる
+  statement: 自作ルールグループは複数作れ、システムのグループと同じようにポリシーに加えられる
   kind: fact
   source: Snort 3 Adoption(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
@@ -4896,7 +4897,7 @@
     H3: neutral
   verified: true
 - id: F758
-  statement: 資産台帳の完成を待たずに侵入防御を始め、後でホストの情報と実際のイベントで調整する
+  statement: 資産台帳の完成を待たずに侵入防御を始め、後でホスト情報と実際のイベントで調整する
   kind: fact
   source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
   locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
@@ -4950,7 +4951,7 @@
     H3: neutral
   verified: true
 - id: F801
-  statement: EVE は、暗号化されていないハンドシェイクを調べ、TLS の Client Hello や宛先の情報などから指紋を作る
+  statement: EVE は、暗号化されていないハンドシェイクを調べ、TLS の Client Hello や宛先の情報などからフィンガープリントを作る
   kind: fact
   source: Understanding EVE(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/understanding-eve
@@ -4985,7 +4986,7 @@
     H3: neutral
   verified: true
 - id: F803
-  statement: EVE の脅威の信頼度のスコアは、0%（無害の可能性が高い）から 100%（悪意の可能性が高い）である
+  statement: EVE の脅威信頼度のスコアは、0%（無害の可能性が高い）から 100%（悪意の可能性が高い）である
   kind: fact
   source: Understanding EVE(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/understanding-eve
@@ -5038,7 +5039,7 @@
     H3: neutral
   verified: true
 - id: F806
-  statement: 遮断を有効にすると、EVE は malware_ で始まるプロセスを脅威の信頼度に基づいて遮断し、既定のしきい値は 99% である
+  statement: 遮断を有効にすると、EVE は malware_ で始まるプロセスを脅威信頼度に基づいて遮断し、既定のしきい値は 99% である
   kind: fact
   source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
@@ -5124,7 +5125,7 @@
     H3: neutral
   verified: true
 - id: F815
-  statement: ポートスキャンの検出は、アクセス制御ポリシーの Advanced Settings の Threat Detection で設定する
+  statement: ポートスキャン検出は、アクセス制御ポリシーの Advanced Settings の Threat Detection で設定する
   kind: fact
   source: Threat Detection(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
@@ -5158,7 +5159,7 @@
     H3: neutral
   verified: true
 - id: F817
-  statement: 感度 Low は、失敗した接続の割合と、ポートやプロトコルの数の両方がしきい値を超えた場合だけ通知する
+  statement: 感度 Low は、失敗した接続の割合と、ポートやプロトコルの数が、ともにしきい値を超えた場合だけ通知する
   kind: fact
   source: Threat Detection(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
@@ -5193,7 +5194,7 @@
     H3: neutral
   verified: true
 - id: F823
-  statement: GID 122 の侵入ルールの動作を変えても、ポートスキャンの検出と通知には影響しない
+  statement: GID 122 の侵入ルールの動作を変えても、ポートスキャン検出と通知には影響しない
   kind: fact
   source: Port Scan Detection(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/port-scan-detection
@@ -5247,7 +5248,7 @@
     H3: neutral
   verified: true
 - id: F827
-  statement: Fastpath は Security Intelligence より先に評価され、Fastpath した通信は Block のリストで遮断できない
+  statement: Fastpath は Security Intelligence より先に評価され、Fastpath した通信は Block リストで遮断できない
   kind: fact
   source: Security Intelligence(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
@@ -5265,7 +5266,7 @@
     H3: neutral
   verified: true
 - id: F828
-  statement: 独自の Block と Do Not Block のリストは、差し替えても設定の適用が要らない
+  statement: 独自の Block と Do Not Block リストは、差し替えても設定の適用が不要な
   kind: fact
   source: Object Management(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
@@ -5299,7 +5300,7 @@
     H3: neutral
   verified: true
 - id: F830
-  statement: Block のリストの対象を Monitor-only にするには、先にその接続のログを有効にする
+  statement: Block リストの対象を Monitor-only にするには、先にその接続のログを有効にする
   kind: fact
   source: Security Intelligence(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
@@ -5316,7 +5317,7 @@
     H3: neutral
   verified: true
 - id: F831
-  statement: イベントの IP アドレスや URL を右クリックすると、Block か Do-Not-Block のリストにすぐ追加できる
+  statement: イベントの IP アドレスや URL を右クリックすると、Block か Do-Not-Block リストにすぐ追加できる
   kind: fact
   source: Object Management(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
@@ -5401,7 +5402,7 @@
     H3: neutral
   verified: true
 - id: F839
-  statement: 手動の URL は、/を含まなければホスト名だけで、含めば文字列全体の部分一致で照合される
+  statement: 手動 URL は、/を含まなければホスト名だけで、含めば文字列全体の部分一致で照合される
   kind: fact
   source: URL Filtering(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
@@ -5418,7 +5419,7 @@
     H3: neutral
   verified: true
 - id: F840
-  statement: Cisco は、/を含む手動の URL で個々のページを遮断や許可をすることを推奨していない
+  statement: Cisco は、/を含む手動 URL で個々のページを遮断や許可をすることを推奨していない
   kind: fact
   source: URL Filtering(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
@@ -5622,7 +5623,7 @@
     H3: neutral
   verified: true
 - id: F905
-  statement: 適用した新しいアクセス制御のルールは、既存の接続には適用されない
+  statement: 適用した新しいアクセス制御ルールは、既存の接続には適用されない
   kind: fact
   source: Access Control Rules(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
@@ -5950,7 +5951,7 @@
     H3: neutral
   verified: true
 - id: F1014
-  statement: プレフィルタのルールは自作のプレフィルタポリシーに作り、既定のポリシーには作れない
+  statement: プレフィルタルールは自作のプレフィルタポリシーに作り、既定のポリシーには作れない
   kind: fact
   source: Prefilter Policies(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
@@ -5967,7 +5968,7 @@
     H3: neutral
   verified: true
 - id: F1015
-  statement: プレフィルタのルールは、Policies > Access Control > Prefilter で Add Prefilter Rule を押して追加する
+  statement: プレフィルタルールは、Policies > Access Control > Prefilter で Add Prefilter Rule を押して追加する
   kind: fact
   source: Prefilter Policies(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
@@ -5984,7 +5985,7 @@
     H3: neutral
   verified: true
 - id: F1016
-  statement: Fastpath した通信は、Security Intelligence、復号、深い検査、検出、帯域制限などを通らない
+  statement: Fastpath した通信は、Security Intelligence、復号、詳細な検査、検出、帯域制限などを通らない
   kind: fact
   source: Prefilter Policies(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
@@ -6210,7 +6211,7 @@
     H3: neutral
   verified: true
 - id: F1034
-  statement: アクセス制御のルールで扱う接続は、ファイルの検査を侵入の検査より先に行う
+  statement: アクセス制御ルールで扱う接続は、ファイル検査を侵入検査より先に行う
   kind: fact
   source: Access Control Rules(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
@@ -6263,7 +6264,7 @@
     H3: neutral
   verified: true
 - id: F1040
-  statement: inline tap では、機器はパケットの複製を分析し、通信の流れは変えない
+  statement: inline tap では、機器はパケットの複製を分析し、通信フローは変えない
   kind: fact
   source: Inline Sets and Passive Interfaces(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
@@ -6280,7 +6281,7 @@
     H3: neutral
   verified: true
 - id: F1041
-  statement: Talos が作ったルールは変更を保存できないが、変更した複製は自作のルールとして保存できる
+  statement: Talos が作ったルールは変更を保存できないが、変更した複製は自作ルールとして保存できる
   kind: fact
   source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
@@ -6349,7 +6350,7 @@
     H3: neutral
   verified: true
 - id: F1045
-  statement: Cisco は、付属のポリシーを基に、自社のネットワークに合わせた独自のポリシーを作ることを強く勧める
+  statement: Cisco は、付属のポリシーを基に、自社のネットワークに合わせた独自ポリシーを作ることを強く勧める
   kind: fact
   source: Intrusion Overview(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/intrusion-overview.html
@@ -6527,7 +6528,7 @@
     H3: neutral
   verified: true
 - id: F1106
-  statement: 侵入イベントの画面でイベントを選んで Review を押すか、Review All で全件に、確認済みの印を付ける
+  statement: 侵入イベント画面でイベントを選んで Review を押すか、Review All で全件に、確認済みの印を付ける
   kind: fact
   source: Intrusion Events(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
@@ -6561,7 +6562,7 @@
     H3: neutral
   verified: true
 - id: F1108
-  statement: ワークフローの画面の右上にある日付の範囲が、表示するイベントの時間の範囲を決める
+  statement: ワークフローの画面の右上にある日付範囲が、表示するイベントの時間範囲を決める
   kind: fact
   source: Workflows(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/workflows-workflows.html
@@ -6579,7 +6580,7 @@
     H3: neutral
   verified: true
 - id: F1109
-  statement: Access Control Rule 欄は、イベントを起こした侵入ポリシーを呼び出したアクセス制御のルールを示す
+  statement: Access Control Rule 欄は、イベントを起こした侵入ポリシーを呼び出したアクセス制御ルールを示す
   kind: fact
   source: Intrusion Events(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
@@ -6596,7 +6597,7 @@
     H3: neutral
   verified: true
 - id: F1110
-  statement: 多くのルールで、$HOME_NET は守るネットワーク、$EXTERNAL_NET は保護していない外側のネットワークを指す
+  statement: 多くのルールで、$HOME_NET は保護対象のネットワーク、$EXTERNAL_NET は保護していない外側のネットワークを指す
   kind: fact
   source: Object Management(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
@@ -6632,7 +6633,7 @@
     H3: neutral
   verified: true
 - id: F1113
-  statement: passive のインターフェイスは、スイッチの SPAN かミラーポートで複製した通信を監視し、通信の流れに加わらない
+  statement: passive のインターフェイスは、スイッチの SPAN かミラーポートで複製した通信を監視し、通信フローに加わらない
   kind: fact
   source: Inline Sets and Passive Interfaces(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
@@ -6736,7 +6737,7 @@
     H3: neutral
   verified: true
 - id: F1119
-  statement: 自作のルールは、Objects > Intrusion Rules の Snort 3 All Rules で Local Rules を開き、選んで有効にする
+  statement: 自作ルールは、Objects > Intrusion Rules の Snort 3 All Rules で Local Rules を開き、選んで有効にする
   kind: fact
   source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
@@ -6753,7 +6754,7 @@
     H3: neutral
   verified: true
 - id: F1120
-  statement: 取り込んだ自作のルールは、侵入ポリシーに追加して有効にしないと、通信に適用されない
+  statement: 取り込んだ自作ルールは、侵入ポリシーに追加して有効にしないと、通信に適用されない
   kind: fact
   source: Tune Intrusion Policies Using Rules(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
@@ -6856,7 +6857,7 @@
     H3: neutral
   verified: true
 - id: F1126
-  statement: ファイルの判定 Unknown は、AMP クラウドに照会したが、ファイルがまだ分類されていないことを示す
+  statement: ファイル判定 Unknown は、AMP クラウドに照会したが、ファイルがまだ分類されていないことを示す
   kind: fact
   source: File/Malware Events(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-file-malware.html
@@ -7123,7 +7124,7 @@
     H3: neutral
   verified: true
 - id: F1142
-  statement: Unified Events では、今の時間の範囲を押し、固定の Fixed Time Range か、動く Sliding Time Range を選んで変える
+  statement: Unified Events では、今の時間範囲を押し、固定の Fixed Time Range か、動く Sliding Time Range を選んで変える
   kind: fact
   source: Unified Events(Administration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-unified-events.html
@@ -7157,7 +7158,7 @@
     H3: neutral
   verified: true
 - id: F1144
-  statement: hit count(ルールに一致した接続の回数)は、アクセス制御とプレフィルタのルールで見られる
+  statement: hit count(ルールに一致した接続の回数)は、アクセス制御とプレフィルタルールで見られる
   kind: fact
   source: Access Control Policies(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-policies.html
@@ -7191,7 +7192,7 @@
     H3: neutral
   verified: true
 - id: F1202
-  statement: 変数の値は、変数の Edit を押し、項目を Include か Exclude に入れるか、値を1つ入力して Add を押して変える
+  statement: 変数値は、変数の Edit を押し、項目を Include か Exclude に入れるか、値を1つ入力して Add を押して変える
   kind: fact
   source: Object Management(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
@@ -7381,7 +7382,7 @@
     H3: neutral
   verified: true
 - id: F1213
-  statement: プレフィルタのルールの Networks では、送信元は Add to Source、宛先は Add to Destination で指定し、空なら全てに一致する
+  statement: プレフィルタルールの Networks では、送信元は Add to Source、宛先は Add to Destination で指定し、空なら全てに一致する
   kind: fact
   source: Prefilter Policies(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
@@ -7470,7 +7471,7 @@
     H3: neutral
   verified: true
 - id: F1218
-  statement: 独自のフィードは Objects > Object Management > Security Intelligence で種類を選び、追加ボタンから登録する
+  statement: 独自フィードは Objects > Object Management > Security Intelligence で種類を選び、追加ボタンから登録する
   kind: fact
   source: Object Management(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/objects-object-mgmt.html
@@ -7555,7 +7556,7 @@
     H3: neutral
   verified: true
 - id: F1223
-  statement: ファイルのルールは Add Rule を押し、Application Protocol、Direction of Transfer、File Types を選んで足す
+  statement: ファイルルールは Add Rule を押し、Application Protocol、Direction of Transfer、File Types を選んで足す
   kind: fact
   source: File Policies(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
@@ -7693,7 +7694,7 @@
     H3: neutral
   verified: true
 - id: F1232
-  statement: 大きなフローの設定は、アクセス制御ポリシーの More の Advanced Settings で Elephant Flow Settings の Edit を押して開く
+  statement: エレファントフローの設定は、アクセス制御ポリシーの More の Advanced Settings で Elephant Flow Settings の Edit を押して開く
   kind: fact
   source: Elephant Flow Detection(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-elephant-flow.html
@@ -7710,7 +7711,7 @@
     H3: neutral
   verified: true
 - id: F1234
-  statement: 大きなフローの対処の既定の条件は、CPU 使用率 40%、固定の時間枠30秒、パケット破棄 5% である
+  statement: エレファントフローの対処の既定の条件は、CPU 使用率 40%、固定の時間枠30秒、パケット破棄 5% である
   kind: fact
   source: Elephant Flow Detection(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-elephant-flow.html
@@ -7870,7 +7871,7 @@
     H3: neutral
   verified: true
 - id: F1245
-  statement: イベントの種類ごとの保存の上限に達すると、FMC は最も古いイベントから削除する
+  statement: イベント種別ごとの保存の上限に達すると、FMC は最も古いイベントから削除する
   kind: fact
   source: Logging Best Practices(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/logging-best-practices
@@ -7939,7 +7940,7 @@
     H3: neutral
   verified: true
 - id: F1250
-  statement: EVE の遮断のしきい値は、Advanced Mode を有効にすると、脅威の信頼度の値を指定できる
+  statement: EVE の遮断のしきい値は、Advanced Mode を有効にすると、脅威信頼度の値を指定できる
   kind: fact
   source: Encrypted Visibility Engine(Device Configuration Guide 7.7)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
@@ -7956,7 +7957,7 @@
     H3: neutral
   verified: true
 - id: F1253
-  statement: Snort 3 の侵入ポリシーの編集は、変更がすぐに保存され、保存の操作は要らない
+  statement: Snort 3 の侵入ポリシーの編集は、変更がすぐに保存され、保存の操作は不要な
   kind: fact
   source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
   locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
@@ -7974,7 +7975,7 @@
     H3: neutral
   verified: true
 - id: F1254
-  statement: 大きなフローの設定は、既定では検出が有効だが、対処の動作は設定されていない
+  statement: エレファントフローの設定は、既定では検出が有効だが、対処の動作は設定されていない
   kind: fact
   source: Elephant Flow Throttling(secure.cisco.com、2026年8月)
   locator: https://secure.cisco.com/secure-firewall/docs/elephant-flow-throttling
@@ -8005,6 +8006,23 @@
   origin: Cisco
   answers:
   - Q6.5
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1256
+  statement: Snort 3 のしきい値は、Limit は時間内の最初の指定件数、Threshold は指定件数に達するたび、Both は指定件数に達した後に1回だけ記録する
+  kind: fact
+  source: Snort 3 のソースコード(github.com/snort3、2026-12 閲覧)
+  locator: https://github.com/snort3/snort3/blob/master/src/main/modules.cc
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: 1st count events | every count events | once after count events
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.4
   stance:
     H1: neutral
     H2: neutral

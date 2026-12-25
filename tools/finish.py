@@ -33,6 +33,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import yaml
+
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import check as C  # noqa: E402
@@ -119,7 +121,7 @@ def entries(root):
         elif it["kind"] == "章扉":
             i = next(i for i, c in enumerate(deck.chapters, 1) if c["id"] == it["chapter"])
             ch = deck.chapters[i - 1]
-            e.update(label=f"第{i}章", title=ch.get("title"), lines=[["この章で答える問い", ch.get("question")]])
+            e.update(label=f"第{i}章", title=ch.get("title"), lines=[["この章で分かること", ch.get("question")]])
         elif it["kind"] == "目次":
             e.update(title="目次", lines=[[f"{i} {ch.get('title')}", f"{i}.{j} {s.get('title')}"] for i, ch in enumerate(deck.chapters, 1)
                                           for j, s in enumerate(C.dicts(ch.get("sections")), 1)])
@@ -228,6 +230,13 @@ def build(root, out=None):
 
 # ---------------------------------------------------------------- 照合
 
+def figure_labels(root):
+    """図の札として、原稿の外で使ってよい短い語。資料の表現規約の figure_labels に、1つずつ書いて認めたものだけ。文字のまま一致する行だけを、照合から外す。"""
+    path = Path(root) / "style.yaml"
+    doc = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
+    return {received.norm(str(x)) for x in (doc or {}).get("figure_labels") or []}
+
+
 def compare(root, build_dir=None):
     """仕上がった資料と、今の原稿を比べる。({スライドのID: [(止める か 警告, 種類, 理由)]}, 比べられない理由) を返す。"""
     out = Path(build_dir) if build_dir else Path(root) / "build"
@@ -265,7 +274,8 @@ def _compare(root, out, stamp):
     base = received.base_of(root)
     base["slides"] = [s for s in base["slides"] if s["id"] in found]
     base["frame"] = [*base["frame"], *[e["foot"] for e in now.values() if e["foot"]]]      # 脚注は、上で文字のまま照合した
-    mine = [(i, {**s, "lines": [x for x in s["lines"] if received.norm(x) != received.norm(now[i]["foot"])]})
+    marks = figure_labels(root)
+    mine = [(i, {**s, "lines": [x for x in s["lines"] if received.norm(x) != received.norm(now[i]["foot"]) and received.norm(x) not in marks]})
             for i, s in zip(ids, deck) if now.get(i) and now[i]["source"]]
     if mine:
         for a in received.check(base, [{**s, "notes": f"[{i}]\n{s['notes']}\n{now[i]['foot']}"} for i, s in mine]):

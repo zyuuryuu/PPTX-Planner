@@ -1,5 +1,5 @@
 """第10章の組み立て。work/gen/layout.txt から書いた。"""
-from blocks import *
+from figs import *
 
 
 def cover_(prs, d):
@@ -45,7 +45,7 @@ def s6(prs, d):
 def s7(prs, d):
     k = K(prs, d)
     k.badge(0, "架空の例")
-    k.put(k.grid(1, 9, pick=1), k.notes(9, 13), gap=.15)
+    k.put(k.lanes([("業務通信", [1, 3, 5, 7], "strong"), ("ほかの通信", [2, 4, 6, 8], "plain")], ["アクセス制御ルール", "ルールの動作", "侵入ポリシー", "該当する侵入ルール（攻撃の特徴を定めたルール）"]), k.notes(9, 13), gap=.15)
 
 
 def s8(prs, d):
@@ -59,14 +59,14 @@ def summary_(prs, d):
 
 
 SLIDES = {
-    "ch10-cover": ("b51e4ac0", cover_),
-    "ch10-s1": ("8dcf6af6", s1),
-    "ch10-s2": ("186567a3", s2),
-    "ch10-s3": ("b5f9daa0", s3),
-    "ch10-s4": ("8588e1f9", s4),
-    "ch10-s5": ("ec3d3d49", s5),
-    "ch10-s6": ("bc9effa9", s6),
-    "ch10-s7": ("955908a0", s7),
-    "ch10-s8": ("2ba70896", s8),
-    "ch10-summary": ("a386e213", summary_),
+    "ch10-cover": ("e5ba6c1b", cover_),
+    "ch10-s1": ("1465cd9f", s1),
+    "ch10-s2": ("3112f781", s2),
+    "ch10-s3": ("64a2f535", s3),
+    "ch10-s4": ("df3cbbc8", s4),
+    "ch10-s5": ("a63aef98", s5),
+    "ch10-s6": ("7ec90d22", s6),
+    "ch10-s7": ("dcf2dcf0", s7),
+    "ch10-s8": ("d62b2aaf", s8),
+    "ch10-summary": ("d5c76a94", summary_),
 }

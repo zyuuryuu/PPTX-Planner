@@ -1,5 +1,5 @@
 """第3章の組み立て。work/gen/layout.txt から書いた。"""
-from blocks import *
+from figs import *
 
 
 def cover_(prs, d):
@@ -28,12 +28,12 @@ def s4(prs, d):
 
 def s5(prs, d):
     k = K(prs, d)
-    k.put(k.grid(0, 6, col=0))
+    k.put(k.rule(0, 3, [1, 2], [4, 5]))
 
 
 def s6(prs, d):
     k = K(prs, d)
-    k.put(k.banner(0), k.cards(1, 6, key=k.kind, ratio=[3.6, 2.8, 4.2, 2.4, 4]), k.notes([6, 7], label_w=2.3), gap=.15)
+    k.put(k.anatomy(1, 2, 3, 4, 5), k.notes(6, 8))
 
 
 def s7(prs, d):
@@ -61,16 +61,16 @@ def summary_(prs, d):
 
 
 SLIDES = {
-    "ch3-cover": ("316ec57a", cover_),
-    "ch3-s1": ("8757f06a", s1),
-    "ch3-s2": ("2b7ac7fc", s2),
-    "ch3-s3": ("c66e3a13", s3),
-    "ch3-s4": ("632e6d28", s4),
-    "ch3-s5": ("8677ead5", s5),
-    "ch3-s6": ("5bdcc7f3", s6),
-    "ch3-s7": ("852ffed9", s7),
-    "ch3-s8": ("fd930445", s8),
-    "ch3-s9": ("d6f10782", s9),
-    "ch3-s10": ("9a7a2cf4", s10),
-    "ch3-summary": ("711f878e", summary_),
+    "ch3-cover": ("0767392f", cover_),
+    "ch3-s1": ("403b8a30", s1),
+    "ch3-s2": ("60f44ea4", s2),
+    "ch3-s3": ("93e36cc8", s3),
+    "ch3-s4": ("36263249", s4),
+    "ch3-s5": ("f31d6746", s5),
+    "ch3-s6": ("54e67a47", s6),
+    "ch3-s7": ("c2079c9a", s7),
+    "ch3-s8": ("a0f5b8e4", s8),
+    "ch3-s9": ("bedb8e3f", s9),
+    "ch3-s10": ("72a9d55f", s10),
+    "ch3-summary": ("0ba156bc", summary_),
 }

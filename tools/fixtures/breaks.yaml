@@ -125,7 +125,7 @@ cases:
   - file: 01-hypotheses.yaml
     old: |
       - id: H2
-        statement: つながりにくい原因は、窓口の担当者の人数が減ったことである
+        statement: つながりにくい原因は、窓口の担当者数が減ったことである
         proposed_by: session
     new: ''
 - check: K01-18
@@ -178,7 +178,7 @@ cases:
   - file: 02-answers.yaml
     old: |
       - question: Q1.3
-        answer: 窓口の担当者の人数は、2024年度も2025年度も8人で変わっていない
+        answer: 窓口の担当者数は、2024年度も2025年度も8人で変わっていない
         evidence: [F007]
     new: ''
 - check: K02-02
@@ -779,8 +779,8 @@ cases:
   how: 説明に数値を直接書く
   edits:
   - file: 07-slides/ch1.yaml
-    old: 'text: 前の年度の応答率は{F002}である'
-    new: 'text: 前の年度の応答率は81%である'
+    old: 'text: 前年度の応答率は{F002}である'
+    new: 'text: 前年度の応答率は81%である'
 - check: K07-12
   how: 要点の数値を sources の事実と食い違わせる
   edits:
@@ -841,14 +841,14 @@ cases:
   how: 説明の文で、別の章を位置で指す
   edits:
   - file: 07-slides/ch1.yaml
-    old: "  text: 前の年度の応答率は{F002}である\n"
-    new: "  text: 前の年度の応答率は{F002}である。理由は次の章で述べる\n"
+    old: "  text: 前年度の応答率は{F002}である\n"
+    new: "  text: 前年度の応答率は{F002}である。理由は次の章で述べる\n"
 - check: K07-45
   how: 略語を定義して、後で使わない
   edits:
   - file: 07-slides/ch1.yaml
-    old: "  text: 前の年度の応答率は{F002}である\n"
-    new: "  text: 前の年度の応答率(以下「前年度率」という。)は{F002}である\n"
+    old: "  text: 前年度の応答率は{F002}である\n"
+    new: "  text: 前年度の応答率(以下「前年度率」という。)は{F002}である\n"
 - check: K07-46
   how: 同じ節で続く2枚を同じ形の表にし、列の名前を1つだけ変える
   edits:
@@ -940,8 +940,8 @@ cases:
   stage: 7
   edits:
   - file: 07-slides/ch1.yaml
-    old: 'text: 前の年度の応答率は{F002}である'
-    new: 'text: F002によると、前の年度の応答率は{F002}である'
+    old: 'text: 前年度の応答率は{F002}である'
+    new: 'text: F002によると、前年度の応答率は{F002}である'
 - check: KX-16
   how: 主張に全角の数字を書く
   stage: 2
@@ -961,8 +961,8 @@ cases:
   stage: 7
   edits:
   - file: 07-slides/ch1.yaml
-    old: 'text: 前の年度の応答率は{F002}である'
-    new: 'text: 依頼者によると、前の年度の応答率は{F002}である'
+    old: 'text: 前年度の応答率は{F002}である'
+    new: 'text: 依頼者によると、前年度の応答率は{F002}である'
 - check: KX-24
   how: 約束の果たす先に、資料にないスライドを書く
   stage: 4
@@ -1129,7 +1129,7 @@ cases:
   stage: 4
   edits:
   - file: 04-storyline.yaml
-    old: 'title: 窓口の担当者の人数'
+    old: 'title: 窓口の担当者数'
     new: 'title: ヘルプデスクの担当者の人数'
 - check: KX-18
   how: 登録した短い語(窓口)を含む、使わない語を題に使う
@@ -1139,7 +1139,7 @@ cases:
     old: "    use: [T-incoming-call]\n"
     new: "    use: [T-incoming-call]\n  - term: 窓口係\n    reason: 担当者と同じ対象を指しうる\n    use: [T-agent]\n"
   - file: 04-storyline.yaml
-    old: 'title: 窓口の担当者の人数'
+    old: 'title: 窓口の担当者数'
     new: 'title: 窓口係の人数'
 - check: KX-19
   how: 題の語の送り仮名を変える
@@ -1163,12 +1163,12 @@ cases:
     old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
     new: 'point: 応答率は、窓口の応答率と代表の応答率を合わせた応答率で、19ポイント下がった'
 - check: KX-03
-  how: 「名詞+の」を3回続ける
+  how: 「AのBのC」と、「の」を2回続ける
   stage: 4
   edits:
   - file: 04-storyline.yaml
     old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
-    new: 'point: 窓口の代表番号の着信の応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 窓口の着信の応答率は、2024年度の81%から19ポイント下がった'
 - check: KX-05
   how: 回りくどい言い方を足す
   stage: 4
