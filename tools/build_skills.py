@@ -16,6 +16,7 @@
 工程表の作業に direct があれば、その作業1件だけの小さなスキルも作る。上のスキルの手順は、変わらず残る。
   <direct の name>/SKILL.md   body の見出しの文面だけを持つ。専用のエージェントで動く
   .claude/agents/<名前>.md    専用のエージェント。工程表の agents から作る
+body の中の「[見出し](文書#見出し)を写す。」だけの行は、その見出しの文面に置き換える。同じ決まりを、作業ごとに書き写さないためである。
 body は要点の写しなので、もとの文面が変わったことに気付けるよう、もとの指紋を basis に書かせ、違えば誤りにする。
 
 守ることは、工程表の roles の rules が指す見出しの文面である。
@@ -67,6 +68,7 @@ DIRECT_KEYS = {"name", "description", "argument-hint", "context", "agent", "mode
 MAX_LINES = 500          # SKILL.md は、この行数より短くする
 HEAD_BYTES = 12000       # 先頭の約5,000トークンに当たる量の目安
 PER_STAGE = ("designer", "pm")   # 工程ごとにスキルを持つ担当。入力の制限がなく、報告を返さない
+INCLUDE = re.compile(r"^\[[^\]]+\]\(([^)\s]+)\)を写す。$")   # 小さなスキルの本文の中で、ほかの見出しの文面に置き換える行
 COMMENT = re.compile(r"^<!-- .* -->$")
 BACK = re.compile(r"^\[目次に戻る\]\([^)]*\)$")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
@@ -385,15 +387,30 @@ def direct_front(task):
     return front
 
 
+def inner(src, ref):
+    """小さなスキルに入れる文面。最初の段落は、正本を直す人への説明なので除く。"""
+    _, body = raw(src, ref)
+    return body[body.index("") + 1:] if "" in body else body
+
+
 def direct_skill(src, task):
     """小さなスキルの行の一覧と、誤りの一覧を返す。"""
     d = task["direct"]
     now = basis(src, task)
     errors = [] if d["basis"] == now else [
         f"{task['id']}: direct のもとの文面が変わった。{place(d['body'])}を見直してから、工程表の basis を {now} に直す"]
-    _, body = raw(src, d["body"])
-    # 最初の段落は、正本を直す人への説明なので、スキルに入れない
-    body = plain(body[body.index("") + 1:] if "" in body else body)
+    body = []
+    for text in inner(src, d["body"]):
+        m = INCLUDE.match(text)
+        if not m:
+            body.append(text)
+            continue
+        path, title = src.target(m.group(1), d["body"].partition("#")[0]) or (None, None)
+        if title:
+            body += inner(src, f"{path}#{title}")
+        else:
+            errors.append(f"{task['id']}: 写す先の見出しがない: {m.group(1)}")
+    body = plain(body)
     out = front_matter(direct_front(task)) + [f"# {task['name']}", ""] + body
     return out, errors
 

@@ -526,6 +526,7 @@ tasks:
   sections:
     - 'stages/01-exploration.md#素材台帳 `01-sources.yaml`'
     - 'stages/01-exploration.md#収集'
+    - 'writing.md#文の決まり'
   references:
     - 'stages/01-exploration.md#証言の確認'
     - 'organization.md#セッションの分離'
@@ -665,7 +666,7 @@ tasks:
     - 'checks.md#検査の実行'
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
-  checks: [K01-06, K01-07, K01-08, K01-09, K01-11, K01-12, K01-13, K01-31, K01-14, K01-16, K01-18, K01-19, K01-23, K01-24, K01-28, KX-24, KX-25, KX-26, KX-27, KX-29, KX-30, KX-31, KX-32, KX-33]
+  checks: [K01-06, K01-07, K01-08, K01-09, K01-11, K01-12, K01-13, K01-31, K01-14, K01-16, K01-18, K01-19, K01-23, K01-24, K01-28, K01-32, KX-03, KX-05, KX-08, KX-20, KX-24, KX-25, KX-26, KX-27, KX-29, KX-30, KX-31, KX-32, KX-33]
   next: [inspect-sources, inspect-images, inspect-model, extract-model-independently]
 
 - id: inspect-sources
@@ -881,6 +882,7 @@ tasks:
     - 'stages/02-claims.md#6. 主張の骨子を書く'
     - 'stages/02-claims.md#7. 要約の文を書く'
     - 'stages/02-claims.md#8. 否定する事実と反論を扱う'
+    - 'writing.md#文の決まり'
   references:
     - 'deck-types.md#定義の項目'
     - 'writing.md#削ってよいものと、削ってはいけないもの'
@@ -1106,6 +1108,7 @@ tasks:
     - 'stages/03-chapters.md#3. 節を決める'
     - 'stages/03-chapters.md#4. 枚数を配分する'
     - 'stages/03-chapters.md#5. 載せないものを決める'
+    - 'writing.md#文の決まり'
   references:
     - 'vocabulary.md#資料の構造'
     - 'vocabulary.md#要点のないスライド'
@@ -1279,7 +1282,7 @@ tasks:
     model: opus
     arguments: <資料のディレクトリ> <章のID>
     body: 'stages/04-storyline.md#章ごとのスキルの本文'
-    basis: 2f51c458370b
+    basis: d1b904242538
   inputs: ['「章のストーリーラインの作業票」']
   outputs: ['「章のストーリーライン」']
   sections:
@@ -1747,7 +1750,7 @@ tasks:
     - 'writing.md#表記'
     - 'writing.md#ノート'
     - 'writing.md#削ってよいものと、削ってはいけないもの'
-    - 'writing.md#技術的な内容の規則'
+    - 'writing.md#文の決まり'
     - 'writing.md#収まらないときの順序'
   checks: [K06-10, K06-11, K06-12, K06-13, K06-14, K06-15, K06-16]
   next: [build-samples]
@@ -2024,7 +2027,7 @@ tasks:
     model: opus
     arguments: <作業の置き場> <章のID> [直しの指摘のファイル]
     body: 'stages/07-slide-spec.md#章ごとのスキルの本文'
-    basis: 9536b3fe4465
+    basis: 0cd0162f5ed5
     secluded: true
   inputs: ['「章の作業票」', 06-samples/]
   restricted: true
@@ -2044,7 +2047,7 @@ tasks:
     - 'writing.md#表記'
     - 'writing.md#ノート'
     - 'writing.md#削ってよいものと、削ってはいけないもの'
-    - 'writing.md#技術的な内容の規則'
+    - 'writing.md#文の決まり'
     - 'writing.md#収まらないときの順序'
   references:
     - 'organization.md#セッションの分離'
@@ -2084,7 +2087,7 @@ tasks:
     model: opus
     arguments: <作業の置き場> <章のID> [直しの指摘のファイル]
     body: 'stages/07-slide-spec.md#文だけの原稿のスキルの本文'
-    basis: 0bdba3b779e3
+    basis: 89157f8b5be6
     secluded: true
   inputs: ['「章の作業票」']
   restricted: true
@@ -2105,7 +2108,7 @@ tasks:
     - 'writing.md#表記'
     - 'writing.md#ノート'
     - 'writing.md#削ってよいものと、削ってはいけないもの'
-    - 'writing.md#技術的な内容の規則'
+    - 'writing.md#文の決まり'
     - 'writing.md#収まらないときの順序'
   references:
     - 'organization.md#セッションの分離'

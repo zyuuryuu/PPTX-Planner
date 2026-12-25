@@ -827,7 +827,14 @@ def quote_found(part, whole):
 def stage_texts(deck, stage):
     """工程ごとの、読み手に見せる文。"""
     out = []
-    if stage == 2:
+    if stage == 1:
+        for f in deck.facts.values():
+            if isinstance(f.get("statement"), str):
+                out.append(Text(SOURCES, f["id"], "statement", "fact", f["statement"]))
+            for i, q in enumerate(as_list(f.get("qualifiers"))):
+                if isinstance(q, str):
+                    out.append(Text(SOURCES, f["id"], f"qualifiers[{i}]", "fact", q))
+    elif stage == 2:
         doc = deck.claims_doc
         if isinstance(doc.get("answer"), str):
             out.append(Text(CLAIMS, None, "answer", "claim", doc["answer"]))
@@ -1031,8 +1038,6 @@ TODO = {
     "K09-10": (R_VALUE, "話す速さの値が未確定。最終の出力のノートが要る"),
     "K09-11": (R_FORMAT, "検査の報告のうち、合格基準、残した指摘、完成の後の指摘のほかの項目を、道具がまだ書かない"),
     "K09-12": (R_FORMAT, "集計の記録 metrics.yaml の書式がない"),
-    "KX-09": (R_VALUE, "ぼかしを数える範囲と、上限の値が未確定"),
-    "KX-10": (R_VALUE, "割合を測る範囲と、上限の値が未確定"),
 }
 
 
@@ -4075,10 +4080,14 @@ def k09_17(d, r):
 # ---------------------------------------------------------------- 文の機械の検査と、語彙の検査
 
 @check("KX-02", "KX-04", partial={"KX-02": "上限は limits.max_commas に書くものとして見る(項目の名前は道具が決めた)",
-                                  "KX-04": "上限は limits.max_kanji_run に書くものとして見る(項目の名前は道具が決めた)"})
+                                  "KX-04": "上限は limits.max_kanji_run と limits.max_noun_run に書くものとして見る(項目の名前は道具が決めた)。名詞の連なりは kuromojin で切り分け、"
+                                           "接頭辞、接尾辞、数、「ため」「こと」のような形式名詞は数えない。語彙表の語と allowed の語は、一つと数える"})
 def kx_measure(d, r, texts):
-    commas, run = d.limit("max_commas"), d.limit("max_kanji_run")
-    for t in texts:
+    commas, run, nouns = d.limit("max_commas"), d.limit("max_kanji_run"), d.limit("max_noun_run")
+    tokens, error = tokenize_texts([strip_refs(t.value) for t in texts]) if texts else ([], None)
+    words = {w["term"] for w in d.terms if isinstance(w.get("term"), str)} | {w for w in as_list(d.terms_doc.get("allowed")) if isinstance(w, str)}
+    words = sorted((w for w in words if len(w) > 1), key=len, reverse=True)
+    for i, t in enumerate(texts):
         R2, R4 = r.of("KX-02", t.artifact), r.of("KX-04", t.artifact)
         plain = strip_refs(t.value)
         worst = max([s.count("、") for s in sentences(plain)] or [0])
@@ -4090,7 +4099,65 @@ def kx_measure(d, r, texts):
         if run is None:
             R4.ng(t.where, t.value, "資料の表現規約に、漢字の連なりの上限(limits.max_kanji_run)がない")
         else:
-            R4.judge(len(longest) <= run, t.where, t.value, f"漢字が{len(longest)}字連なり(「{longest}」)、上限の{run}字を超える")
+            problems = [] if len(longest) <= run else [f"漢字が{len(longest)}字連なり(「{longest}」)、上限の{run}字を超える"]
+            if error:
+                problems.append(error)
+            elif nouns is None:
+                problems.append("資料の表現規約に、名詞の連なりの上限(limits.max_noun_run)がない")
+            else:
+                problems += [f"名詞が{n}語連なり(「{run_text}」)、上限の{nouns}語を超える。助詞か動詞で関係を書く。一語として使う組なら、語彙表に登録する"
+                             for run_text, n in noun_runs(tokens[i], words) if n > nouns]
+            R4.judge(not problems, t.where, t.value, "。".join(problems))
+
+
+def noun_runs(tokens, words):
+    """続く名詞のまとまりごとに、(文字列, 語の数) を返す。words(語彙表の語。長い順)に当たる部分は、一つと数える。"""
+    out, run = [], []
+    for tok in list(tokens) + [["。", "記号", "", ""]]:
+        surface, pos, sub, _ = tok
+        if (pos == "接頭詞" or pos == "名詞" and sub not in ("非自立", "代名詞", "数", "副詞可能")) and re.match(rf"[{KANJI}ァ-ヴー]", surface):
+            run.append(tok)
+            continue
+        if run:
+            text = "".join(r[0] for r in run)
+            starts = [0]
+            for r in run:
+                starts.append(starts[-1] + len(r[0]))
+            i = n = 0
+            while i < len(run):
+                word = next((w for w in words if text.startswith(w, starts[i]) and starts[i] + len(w) in starts), None)
+                if word:
+                    i, n = starts.index(starts[i] + len(word)), n + 1
+                else:
+                    n += run[i][1] != "接頭詞" and run[i][2] != "接尾"
+                    i += 1
+            out.append((text, n))
+            run = []
+    return out
+
+
+# 「平等」「同等」のような語の一部の「等」は数えない
+HEDGE_RE = re.compile(r"など|といった|(?<![平同均対上中高初一優劣何])等(?=[、。）」]|[のをがはにでもとへ]|$)")
+
+
+@check("KX-09")
+def kx_hedge(d, r, texts):
+    for t in texts:
+        worst = max([len(HEDGE_RE.findall(x)) for x in sentences(strip_refs(t.value))] or [0])
+        r.of("KX-09", t.artifact).judge(worst <= 1, t.where, t.value, f"1文に、ぼかし(「など」「等」「といった」)が{worst}回ある")
+
+
+LABEL_RE = re.compile(r"(?:^|\.)label$")
+# 名詞で終わらないと言い切れる文末。NON_NOUN_ENDINGS のうち、名詞の終わりにもある形(「ため」「か」など)を除く
+LABEL_SENTENCE_RE = re.compile(r"(?:する|した|している|される|された|できる|なる|なった|である|です|ます|ました|れる|られる)$")
+
+
+@check("KX-10", partial="文で終わる見出しのうち、決まった文末(する、である、ますなど)だけを見つける。「A / B」の形の見出しは、区切りごとに見る")
+def kx_label(d, r, texts):
+    for t in texts:
+        if t.kind == "body" and LABEL_RE.search(t.field):
+            bad = [p.strip() for p in strip_refs(t.value).split(" / ") if LABEL_SENTENCE_RE.search(p.strip().rstrip("。"))]
+            r.of("KX-10", t.artifact).judge(not bad, t.where, t.value, "見出しが体言止めでない: " + "、".join(f"「{b}」" for b in bad))
 
 
 def sentence_limit(d, kind):
@@ -4500,9 +4567,9 @@ def kx_textlint(d, r, texts):
             R.judge(not problems, t.where, t.value, "。".join(problems))
 
 
-KX_FUNCTIONS = (kx_measure, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_term_drift, kx_textlint, kx_23, kx_32, kx_34)
-KX_STAGES = (2, 3, 4, 7)
-KX_NEEDS = {2: [CLAIMS], 3: [CHAPTERS], 4: [STORY], 7: [STORY]}
+KX_FUNCTIONS = (kx_measure, kx_hedge, kx_label, kx_sentence_length, kx_repeat, kx_title_point, kx_notation, kx_vocabulary, kx_term_drift, kx_textlint, kx_23, kx_32, kx_34)
+KX_STAGES = (1, 2, 3, 4, 7)
+KX_NEEDS = {1: [SOURCES], 2: [CLAIMS], 3: [CHAPTERS], 4: [STORY], 7: [STORY]}
 
 
 # ---------------------------------------------------------------- 書式(台帳にない確かめ)
