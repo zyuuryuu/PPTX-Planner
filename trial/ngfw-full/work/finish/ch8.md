@@ -236,13 +236,13 @@
 
 ## ch8-s12(本編)
 
-- 版: ada2314e
+- 版: d7634ed9
 - 題: 独自のフィードの始め方
 - 要点: 新しいか信頼度の低い独自のフィードは、監視だけで始め、一致を見直してから遮断にする
 - 中身の見出し: 独自のフィード
   - 利用する組織が、Security Intelligence に自分で加える一覧である
 - 中身の見出し: 手順 / フィードの登録
-  - Objects > Object Management > Security Intelligence を開き、種類を選んで追加する。名前、Type の Feed、Feed URL を入れて保存する。
+  - Objects > Object Management > Security Intelligence を開く。種類を選んで追加し、名前、Type の Feed、Feed URL を入れて保存する。
 - 中身の見出し: 手順 / Block のリストへの追加
   - アクセス制御ポリシーの Security Intelligence を開く。フィードを選び、Add to Block List を押す。
 - 中身の見出し: 手順 / ログの有効化

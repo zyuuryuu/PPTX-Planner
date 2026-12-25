@@ -485,6 +485,8 @@
   not_copied:
   - qualifier: 多くのルールで
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q1.7
@@ -493,6 +495,7 @@
   - F308
   - F755
   - F1110
+  - F004
 - id: ch3-s7
   chapter: ch3
   section: ch3-2
@@ -1417,7 +1420,6 @@
   evidence:
   - F315
   - F612
-  - F618
   - F314
 - id: ch6-s18
   chapter: ch6
@@ -1476,13 +1478,16 @@
   title: 変更の範囲の絞り方
   point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: 違う侵入ポリシーが要るときは
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q4.1
   evidence:
   - F039
   - F041
+  - F721
 - id: ch7-s3
   chapter: ch7
   section: ch7-1
@@ -1687,6 +1692,7 @@
   - F029
   - F1253
   - F111
+  - F086
 - id: ch7-s15
   chapter: ch7
   section: ch7-3
@@ -2203,7 +2209,9 @@
   title: URL の例外のルール
   point: URL の例外のルールは、同じ通信に当たる一般のルールより上に置く
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: Allow か Interactive Block のルール
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q5.4
@@ -2211,6 +2219,7 @@
   - F066
   - F839
   - F840
+  - F027
 - id: ch8-s17
   chapter: ch8
   section: ch8-4
@@ -2447,6 +2456,7 @@
   - F049
   - F919
   - F920
+  - F616
 - id: ch10-s1
   chapter: ch10
   section: ch10-1
@@ -2575,6 +2585,8 @@
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   - qualifier: Monitor のルールは例外
     reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Snort 3 の侵入ポリシー
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
   provenance: cited
   from:
   - Q6.5
@@ -2585,6 +2597,7 @@
   - F210
   - F508
   - F733
+  - F1255
 - id: ch10-s8
   chapter: ch10
   section: ch10-2

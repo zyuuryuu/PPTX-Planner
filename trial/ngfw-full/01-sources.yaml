@@ -67,6 +67,7 @@
   - 場合がある
   origin: Cisco
   answers:
+  - Q1.7
   - Q2.2
   stance:
     H1: neutral
@@ -499,6 +500,7 @@
   - Q1.4
   - Q1.5
   - Q4.2
+  - Q5.4
   - Q6.5
   stance:
     H1: neutral
@@ -1545,6 +1547,7 @@
   qualifiers: []
   origin: Cisco
   answers:
+  - Q4.3
   - Q6.2
   stance:
     H1: neutral
@@ -4188,6 +4191,7 @@
   origin: Cisco
   answers:
   - Q3.4
+  - Q6.3
   stance:
     H1: neutral
     H2: neutral
@@ -4425,6 +4429,7 @@
   - 違う侵入ポリシーが要るときは
   origin: Cisco
   answers:
+  - Q4.1
   - Q4.2
   - Q6.5
   stance:
@@ -7981,6 +7986,25 @@
   origin: Cisco
   answers:
   - Q1.5
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F1255
+  statement: Snort 3 の侵入ポリシーには、ポリシーを比べるレポートがない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Intrusion policy comparison reports are not available for Snort 3 policies.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - Snort 3 の侵入ポリシー
+  origin: Cisco
+  answers:
+  - Q6.5
   stance:
     H1: neutral
     H2: neutral

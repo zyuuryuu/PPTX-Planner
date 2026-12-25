@@ -63,7 +63,7 @@ def s11(prs, d):
 
 def s12(prs, d):
     k = K(prs, d)
-    k.put(k.grid(0, 4, col=0, widths=[3.6, None]), k.title("Would have dropped が出る場合"), k.notes(4, 8, label_w=3.6), gap=.05)
+    k.put(k.grid(0, 4, col=0, widths=[3.6, None]), k.notes([7], label_w=3.6), k.title("Would have dropped が出る場合"), k.notes(4, 7, label_w=3.6), gap=.04)
 
 
 def s13(prs, d):
@@ -82,7 +82,7 @@ def summary_(prs, d):
 
 SLIDES = {
     "ch4-cover": ("c297b750", cover_),
-    "ch4-s1": ("15b2aaff", s1),
+    "ch4-s1": ("0aca3348", s1),
     "ch4-s2": ("0fbb27fd", s2),
     "ch4-s3": ("ca72f950", s3),
     "ch4-s4": ("67418885", s4),
@@ -91,7 +91,7 @@ SLIDES = {
     "ch4-s7": ("77990832", s7),
     "ch4-s8": ("8c430f52", s8),
     "ch4-s9": ("7af0d780", s9),
-    "ch4-s10": ("789f6399", s10),
+    "ch4-s10": ("aa41739d", s10),
     "ch4-s11": ("7ef35d24", s11),
     "ch4-s12": ("d10c84b6", s12),
     "ch4-s13": ("f4ca7dee", s13),

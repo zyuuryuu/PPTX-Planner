@@ -33,7 +33,7 @@ def s5(prs, d):
 
 def s6(prs, d):
     k = K(prs, d)
-    k.put(k.banner(0), k.cards(1, 6, ratio=[3.6, 2.8, 4.2, 2.4, 4]), k.notes([6, 7], label_w=2.3), gap=.15)
+    k.put(k.banner(0), k.cards(1, 6, key=k.kind, ratio=[3.6, 2.8, 4.2, 2.4, 4]), k.notes([6, 7], label_w=2.3), gap=.15)
 
 
 def s7(prs, d):
@@ -67,9 +67,9 @@ SLIDES = {
     "ch3-s3": ("c66e3a13", s3),
     "ch3-s4": ("632e6d28", s4),
     "ch3-s5": ("8677ead5", s5),
-    "ch3-s6": ("19120549", s6),
+    "ch3-s6": ("5bdcc7f3", s6),
     "ch3-s7": ("852ffed9", s7),
-    "ch3-s8": ("386d74ac", s8),
+    "ch3-s8": ("fd930445", s8),
     "ch3-s9": ("d6f10782", s9),
     "ch3-s10": ("9a7a2cf4", s10),
     "ch3-summary": ("711f878e", summary_),

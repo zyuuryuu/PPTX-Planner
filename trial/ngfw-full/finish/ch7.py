@@ -8,12 +8,12 @@ def cover_(prs, d):
 
 def s1(prs, d):
     k = K(prs, d)
-    k.put(k.panels([0, 1], [2, 3], [4, 5]))
+    k.put(k.grid(0, 10, col=1, widths=[4.0, None, None]), k.notes(10))
 
 
 def s2(prs, d):
     k = K(prs, d)
-    k.put(k.flow(0, 5, ratio=[2.4, 2.4, 4, 2.4]))
+    k.put(k.flow(0, 5, ratio=[2.4, 2.8, 4, 2.4]), k.notes(5))
 
 
 def s3(prs, d):
@@ -73,7 +73,7 @@ def s13(prs, d):
 
 def s14(prs, d):
     k = K(prs, d)
-    k.put(k.steps(0, 5), k.notes([5, 6]))
+    k.put(k.steps(0, 5), k.notes(5, 8))
 
 
 def s15(prs, d):
@@ -147,20 +147,20 @@ def summary_(prs, d):
 
 SLIDES = {
     "ch7-cover": ("ebca277f", cover_),
-    "ch7-s1": ("480442fa", s1),
-    "ch7-s2": ("6fb09a6e", s2),
-    "ch7-s3": ("8d0ae6e4", s3),
+    "ch7-s1": ("fb038dfc", s1),
+    "ch7-s2": ("d7d55935", s2),
+    "ch7-s3": ("93fae3cc", s3),
     "ch7-s4": ("b0ddf25a", s4),
     "ch7-s5": ("4b96711b", s5),
     "ch7-s6": ("42ebb061", s6),
     "ch7-s7": ("5206fb4c", s7),
     "ch7-s8": ("7c03a615", s8),
-    "ch7-s9": ("dad6c2b9", s9),
+    "ch7-s9": ("18356208", s9),
     "ch7-s10": ("ff09cbbb", s10),
     "ch7-s11": ("f0ef3085", s11),
     "ch7-s12": ("95596fa7", s12),
     "ch7-s13": ("6009f612", s13),
-    "ch7-s14": ("1d58f1f1", s14),
+    "ch7-s14": ("d0bfcfe9", s14),
     "ch7-s15": ("049ec0cb", s15),
     "ch7-s16": ("59360c2b", s16),
     "ch7-s17": ("022782be", s17),

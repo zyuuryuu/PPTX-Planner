@@ -31,8 +31,9 @@ ADD={
 'ch10-s4':('F1131 F1132','Fastpath のルールは、今も使われているかを見直し、使われていないルールは無効にして削除する、と書く(アクセス制御のルールの一致回数は hit count で見られる)'),
 'ch10-s8':('F1131 F1132','分けたアクセス制御のルールは、hit count(一致した接続の回数)で使われているかを確かめ、使われていないルールは無効にして削除する、と書く'),
 }
-MORE={'ch1-s4':'F113','ch4-s7':'F1142','ch4-s8':'F1143','ch4-s12':'F1141','ch5-s7':'F523','ch6-s17':'F618','ch10-s4':'F1144','ch10-s7':'F210','ch2-s1':'F205 F023'}
+MORE={'ch1-s4':'F113','ch4-s7':'F1142','ch4-s8':'F1143','ch4-s12':'F1141','ch5-s7':'F523','ch10-s4':'F1144','ch10-s7':'F210','ch2-s1':'F205 F023'}
 from ed2 import parse
+for _s,_f in {'ch3-s6':'F004','ch7-s2':'F721','ch7-s14':'F086','ch8-s16':'F027','ch9-s10':'F616','ch10-s7':'F1255'}.items(): MORE[_s]=(MORE.get(_s,'')+' '+_f).strip()
 for _s,_o in parse('trial/ngfw-full/work/gen/edits-r2.txt').items():
     for _x in _o:
         if _x[0]=='src': MORE[_s]=(MORE.get(_s,'')+' '+' '.join(_x[3])).strip()

@@ -18,7 +18,7 @@ def s2(prs, d):
 
 def s3(prs, d):
     k = K(prs, d)
-    k.put(k.steps(0, 3, last="main"))
+    k.put(k.notes(0), k.steps(1, 3, last="main"))
 
 
 def s4(prs, d):
@@ -78,7 +78,7 @@ def s14(prs, d):
 
 def s15(prs, d):
     k = K(prs, d)
-    k.put(k.grid(0, 6, col=0, widths=[4.4, None], head="確かめること"), k.notes([6, 7]))
+    k.put(k.grid(0, 6, col=0, widths=[4.4, None], head="確かめること", corner="原因の候補"), k.notes([6, 7]))
 
 
 def s16(prs, d):
@@ -121,9 +121,9 @@ SLIDES = {
     "ch6-s12": ("bdcece3a", s12),
     "ch6-s13": ("672f2044", s13),
     "ch6-s14": ("33115551", s14),
-    "ch6-s15": ("fdd3a817", s15),
+    "ch6-s15": ("20d7b436", s15),
     "ch6-s16": ("353c89cf", s16),
-    "ch6-s17": ("7f682bab", s17),
+    "ch6-s17": ("e3387b09", s17),
     "ch6-s18": ("732790c8", s18),
     "ch6-s19": ("9668e6b1", s19),
     "ch6-summary": ("eef0b695", summary_),

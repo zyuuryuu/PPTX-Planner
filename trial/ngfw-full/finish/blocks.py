@@ -62,7 +62,7 @@ def _cuts(t):
             v = .5 if re.match(LAT, c) and re.match(LAT, b) else 0
         elif (re.match(KATA, a) and re.match(KAN, b)) or (re.match(KAN, a) and re.match(KATA, b)):
             v = .3
-        elif re.match(TAILS, t[i:]) and re.match(f"{KATA}|{KAN}", a):
+        elif re.match(TAILS, t[i:]) and t[i - 2:i] != "プロ" and re.match(f"{KATA}|{KAN}", a):
             v = .2
         if v is not None:
             out[i] = v - (1 if depth else 0)
@@ -388,8 +388,8 @@ class K:
         rows = self.pairs(*a)
         return self._row(rows, True, kinds or ["main"] * (len(rows) - 1) + [last], .5, CENTER, ratio)
 
-    def cards(self, *a, kinds="main", ratio=None, names=True):
-        rows = self.pairs(*a)
+    def cards(self, *a, kinds="main", ratio=None, names=True, key=None):
+        rows = self.pairs(*a, label=key)
         if not names:
             rows = [("", [t]) for _, ts in rows for t in ts]
         return self._row(rows, False, kinds, .3, CENTER, ratio)

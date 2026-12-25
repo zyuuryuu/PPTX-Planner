@@ -43,17 +43,17 @@ def s7(prs, d):
 
 def s8(prs, d):
     k = K(prs, d)
-    k.put(k.notes(0), k.decide((1, "はい", "一致したルールの動作へ進む", "いいえ"), end=2), k.cards(3, 6), k.notes(6))
+    k.put(k.notes(0), k.decide((1, "はい", "一致したルールの動作へ進む", "いいえ"), end=2), k.title("既定の動作の選択肢"), k.cards(3, 6), k.notes(6), gap=.2)
 
 
 def s9(prs, d):
     k = K(prs, d)
-    k.put(k.notes(0), k.steps(1, 4, last="main"))
+    k.put(k.notes(0), k.steps(1, 4, last="main", label_w=3.2))
 
 
 def s10(prs, d):
     k = K(prs, d)
-    k.put(k.steps(0, 4, label_w=4.2), k.notes([4, 5]))
+    k.put(k.rows(0, 4, widths=[4.2, None]), k.notes([4, 5]))
 
 
 def s11(prs, d):

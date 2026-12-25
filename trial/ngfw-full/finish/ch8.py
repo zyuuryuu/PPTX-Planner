@@ -83,7 +83,7 @@ def s15(prs, d):
 
 def s16(prs, d):
     k = K(prs, d)
-    k.put(k.steps(0, ("照合のされ方の確認", 1, 2), 4), k.notes([3, 5]))
+    k.put(k.steps(0, [1, 2], 4), k.notes([3, 5, 6]))
 
 
 def s17(prs, d):
@@ -103,7 +103,7 @@ def s19(prs, d):
 
 def s20(prs, d):
     k = K(prs, d)
-    k.put(k.notes(0), k.steps(1, 5))
+    k.put(k.notes(0), k.steps(1, 5, label_w=3.0))
 
 
 def summary_(prs, d):
@@ -127,7 +127,7 @@ SLIDES = {
     "ch8-s13": ("3c1c9a47", s13),
     "ch8-s14": ("eb8522f8", s14),
     "ch8-s15": ("c0c1c9e5", s15),
-    "ch8-s16": ("c385d461", s16),
+    "ch8-s16": ("1e516e27", s16),
     "ch8-s17": ("e10e8b62", s17),
     "ch8-s18": ("7e60c07b", s18),
     "ch8-s19": ("743bfabd", s19),

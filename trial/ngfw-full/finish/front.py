@@ -90,11 +90,11 @@ def sources(prs, d):
 
 
 SLIDES = {
-    "cover": ("a8f6be04", cover_),
-    "summary": ("0d9bc6c6", summary_),
+    "cover": ("8ee087b4", cover_),
+    "summary": ("7c1b07c2", summary_),
     "toc": ("263be0af", toc),
-    "sources-1": ("9054d519", sources),
-    "sources-2": ("d65e557d", sources),
+    "sources-1": ("56722eeb", sources),
+    "sources-2": ("5a9e7454", sources),
     "sources-3": ("62364d39", sources),
     "sources-4": ("0826d8bd", sources),
     "sources-5": ("3cc5a22e", sources),

@@ -45,7 +45,7 @@ def s6(prs, d):
 def s7(prs, d):
     k = K(prs, d)
     k.badge(0, "架空の例")
-    k.put(k.grid(1, 9, pick=1), k.notes(9, 14))
+    k.put(k.grid(1, 9, pick=1), k.notes(9, 13), gap=.15)
 
 
 def s8(prs, d):
@@ -61,12 +61,12 @@ def summary_(prs, d):
 SLIDES = {
     "ch10-cover": ("b51e4ac0", cover_),
     "ch10-s1": ("8dcf6af6", s1),
-    "ch10-s2": ("fa856df4", s2),
-    "ch10-s3": ("d9819833", s3),
-    "ch10-s4": ("eb2a171f", s4),
+    "ch10-s2": ("186567a3", s2),
+    "ch10-s3": ("b5f9daa0", s3),
+    "ch10-s4": ("8588e1f9", s4),
     "ch10-s5": ("ec3d3d49", s5),
     "ch10-s6": ("bc9effa9", s6),
-    "ch10-s7": ("c60dc117", s7),
-    "ch10-s8": ("b17b494f", s8),
+    "ch10-s7": ("955908a0", s7),
+    "ch10-s8": ("2ba70896", s8),
     "ch10-summary": ("a386e213", summary_),
 }
