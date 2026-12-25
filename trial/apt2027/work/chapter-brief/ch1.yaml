@@ -169,6 +169,7 @@ slides:
   - F331
   - F332
   - F325
+  - F321
   required: null
   objection: null
   contradiction: null
@@ -182,12 +183,13 @@ slides:
   proof:
     relation: contrast-options
     real: false
-    show: 左に「境界の機器から入る侵入」、右に「採用と開発者から入る侵入」を置き、入口と公表された例の2つの観点を同じ行でそろえて対比する。左の例は、MirrorFaceがネットワーク機器の脆弱性を悪用して日本の組織に侵入したという警察庁などの公表とする。右の例は、TraderTraitorが採用前の試験を装ってGincoの従業員に接触したと報じられた件と、北朝鮮のIT労働者が日本人になりすまして仲介サイトで仕事を受注した事例とする。両方の上に「先に備える」と示す
+    show: 左に「境界の機器から入る侵入」、右に「採用と開発者から入る侵入」を置き、入口と公表された例の2つの観点を同じ行でそろえて対比する。左の例は、MirrorFaceがネットワーク機器の脆弱性を悪用して日本の組織に侵入したという警察庁などの公表とする。右の例は、TraderTraitorが暗号資産企業で開発と運用を担う従業員に偽の求人を送っているというFBIの警告と、同じ集団が採用前の試験を装ってGincoの従業員に接触したと報じられた件と、北朝鮮のIT労働者が日本人になりすまして仲介サイトで仕事を受注した事例とする。両方の上に「先に備える」と示す
     focus: 先に備える侵入は二つあり、入口が機器の脆弱性と、採用や仕事の受注を装う人への接触とに分かれること
     facts:
     - F331
     - F332
     - F325
+    - F321
     axis: 侵入の入口
     base: none
     holds:
@@ -278,8 +280,21 @@ facts:
   superseded_by: null
   class:
   - T-fact
+- id: F321
+  statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員に、偽の求人を直接送っていると警告している
+  kind: fact
+  source: FBI PSA261217
+  locator: https://www.ic3.gov/PSA/2026/PSA261217
+  as_of: 2026-12-17
+  quote: malicious social engineering campaign conducted by North Korean TraderTraitor cyber actors … directly message DevOps employees at blockchain and cryptocurrency companies with fraudulent employment opportunities.
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
 - id: F331
-  statement: 警察庁などは、2023年に、MirrorFaceがネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+  statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
   kind: fact
   source: 警察庁ほか 注意喚起（MirrorFace）
   locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf
