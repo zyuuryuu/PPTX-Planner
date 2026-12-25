@@ -95,7 +95,7 @@
 
 ```yaml
 distribution: internal        # internal(社内) / external(社外)
-confidential: [〇〇銀行]      # ブリーフの「外に出せない情報」のうち、語で探せるもの
+confidential: [〇〇銀行]      # ブリーフの「外に出せない情報」のうち、語で探せるもの。なければ [] と書く
 confirmed:                    # 人の確認。工程9で書く
 - item: powerpoint            # powerpoint(PowerPoint での表示) / image-rights(図と画像を使ってよいこと)
   by: user
