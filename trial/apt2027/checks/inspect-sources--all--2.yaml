@@ -1,0 +1,132 @@
+task: inspect-sources
+target: 01-sources.yaml
+commit: "1f5c398"
+round: 2
+model: claude-sonnet-5-6
+results:
+  - {"check": "K01-10", "item": "F001", "verdict": "pass", "quote": "People's Republic of China (PRC) state-sponsored cyber threat actors are targeti"}
+  - {"check": "K01-10", "item": "F002", "verdict": "pass", "quote": "While these actors focus on large backbone routers of major telecommunications p"}
+  - {"check": "K01-10", "item": "F003", "verdict": "fail", "quote": "Exploitation of zero-day vulnerabilities has not been observed to date.", "reason": "statement は誰による悪用かを述べておらず、未公開の脆弱性の悪用全般を確認していないと読める。原文はこの勧告が扱う攻撃者の活動についての記述で、qualifiers にも対象の限定がない:「Exploitation of zero-day vulnerabilities has not been observed to date.」"}
+  - {"check": "K01-10", "item": "F004", "verdict": "pass", "quote": "the U.S. authoring agencies have recently observed indications of Volt Typhoon a"}
+  - {"check": "K01-10", "item": "F005", "verdict": "pass", "quote": "assess with high confidence"}
+  - {"check": "K01-10", "item": "F006", "verdict": "pass", "quote": "The NCSC believes that the majority of China-nexus threat actors are using these"}
+  - {"check": "K01-10", "item": "F007", "verdict": "pass", "quote": "QTFY actors exploit zero-day and N-day vulnerabilities to gain initial access to"}
+  - {"check": "K01-10", "item": "F008", "verdict": "pass", "quote": "accounted for 83 percent of the total value of cryptocurrency stolen through hac"}
+  - {"check": "K01-10", "item": "F009", "verdict": "pass", "quote": "the amount stolen through North Korean hacking operations reached a record $7.41"}
+  - {"check": "K01-10", "item": "F010", "verdict": "fail", "quote": "The sharp increase was largely due to the $6.36 billion theft from cryptocurrency exchange Binance in October.", "reason": "何が急増したのか(北朝鮮による窃取額)が statement にない。TRM Labs の分析を断定の事実として書いている。原文:「The sharp increase was largely due to the $6.36 billion theft ...」"}
+  - {"check": "K01-10", "item": "F011", "verdict": "pass", "quote": "North Korean hackers stole at least $2.02 billion in cryptocurrency"}
+  - {"check": "K01-10", "item": "F012", "verdict": "pass", "quote": "targeting development operations (DevOps) employees of blockchain and cryptocurr"}
+  - {"check": "K01-10", "item": "F013", "verdict": "pass", "quote": "operated a fictitious company, \"CITA Lab,\" to lure targets into fraudulent emplo"}
+  - {"check": "K01-10", "item": "F014", "verdict": "pass", "quote": "ITWs almost always exfiltrate data since most are mandated to record their scree"}
+  - {"check": "K01-10", "item": "F015", "verdict": "pass", "quote": "Russian Federal Security Service (FSB) Center 16 cyber actors continue to exploi"}
+  - {"check": "K01-10", "item": "F016", "verdict": "fail", "quote": "scan for Internet IP ranges with active Simple Network Management Protocol (SNMP) agents … common or default community strings for authentication", "reason": "原文は SNMP の認証文字列について「common or default community strings」と述べる。statement は「よくある文字列」と SNMP を落とし、初期設定のものに限っている。qualifiers にもない。"}
+  - {"check": "K01-10", "item": "F017", "verdict": "pass", "quote": "Since 2022, Western logistics entities and IT companies have faced an elevated r"}
+  - {"check": "K01-10", "item": "F018", "verdict": "fail", "quote": "this campaign using a mix of known tactics, techniques, and procedures (TTPs), including reconstituted password spraying capabilities, spearphishing, and modification of Microsoft Exchange mailbox permissions.", "reason": "「password spraying」(少数のパスワードを多数のアカウントに試す手口)を「総当たり」と訳している。また、特定の部隊の今回の作戦を「ロシア軍が使う手口」に広げている:「this campaign using a mix of known tactics ... including reconstituted password spraying capabilities」"}
+  - {"check": "K01-10", "item": "F019", "verdict": "fail", "quote": "From a sample available to the authoring agencies of over 10,000 cameras targeted via this effort.", "reason": "「支援物資の監視のため」という目的が quote にない:「From a sample available to the authoring agencies of over 10,000 cameras targeted via this effort.」"}
+  - {"check": "K01-10", "item": "F020", "verdict": "fail", "quote": "current and former U.S. and international government officials, military personnel, political figures, journalists, and key officials located in Ukraine", "reason": "「メッセージアプリで」という手段が quote にない。quote は標的の列挙だけである:「current and former U.S. and international government officials, ... journalists, ...」"}
+  - {"check": "K01-10", "item": "F021", "verdict": "pass", "quote": "The authoring agencies assess a group of Iranian-affiliated APT actors is conduc"}
+  - {"check": "K01-10", "item": "F022", "verdict": "pass", "quote": "leased, third-party hosted infrastructure and manufacturers' PLC programming sof"}
+  - {"check": "K01-10", "item": "F023", "verdict": "pass", "quote": "targeting more than 100 government entities"}
+  - {"check": "K01-10", "item": "F024", "verdict": "fail", "quote": "MuddyWater accessed the compromised mailbox through NordVPN(a legitimate service abused by the threat actor)", "reason": "statement の中心である「標的型メールを送った」が quote にない。quote は受信箱への接続だけを述べる:「MuddyWater accessed the compromised mailbox through NordVPN」"}
+  - {"check": "K01-10", "item": "F025", "verdict": "pass", "quote": "An adversary that possesses sophisticated levels of expertise and significant re"}
+  - {"check": "K01-10", "item": "F026", "verdict": "pass", "quote": "The advanced persistent threat: (i) pursues its objectives repeatedly over an ex"}
+  - {"check": "K01-10", "item": "F027", "verdict": "pass", "quote": "APT31 was almost certainly responsible for conducting online reconnaissance acti"}
+  - {"check": "K01-10", "item": "F028", "verdict": "fail", "quote": "tradecraft, infrastructure, malware, and intent, as well as indicators identified by outside sources such as private security companies", "reason": "原文の指標は、民間の警備会社などの外部の情報源が見つけた指標である。statement は「外部の情報源」そのものを指標にしている:「indicators identified by outside sources such as private security companies」"}
+  - {"check": "K01-10", "item": "F101", "verdict": "pass", "quote": "In the past quarter, GTIG identified threat actors using LLM frameworks to fully"}
+  - {"check": "K01-10", "item": "F102", "verdict": "pass", "quote": "Given the low barrier to entry, ease of integrating new exploits, and massive sc"}
+  - {"check": "K01-10", "item": "F103", "verdict": "fail", "quote": "The forensically noisy nature of many LLM tool processes can degrade OPSEC and compromise stealth, creating a detrimental impact on espionage campaigns.", "reason": "「many」は道具の処理にかかる(多くのLLMの道具の処理は痕跡が残りやすい)。statement はLLMの道具一般が多くの痕跡を残すと広げている:「The forensically noisy nature of many LLM tool processes can degrade OPSEC」"}
+  - {"check": "K01-10", "item": "F104", "verdict": "fail", "quote": "Humans remained in the loop by setting the targets of attacks and reviewing exfiltration.", "reason": "「複数のAIを使う攻撃の事例」という範囲が quote にも qualifiers の根拠にもない:「Humans remained in the loop by setting the targets of attacks and reviewing exfiltration.」"}
+  - {"check": "K01-10", "item": "F105", "verdict": "pass", "quote": "The capabilities described in this report should be assumed to be available to a"}
+  - {"check": "K01-10", "item": "F106", "verdict": "pass", "quote": "国家を背景とするサイバー攻撃グループがＡＩを利用し、人間の介入なしにサイバー攻撃を実施したとの民間企業の報告がある。"}
+  - {"check": "K01-10", "item": "F107", "verdict": "pass", "quote": "Exploits remained the most common initial infection vector for the sixth consecu"}
+  - {"check": "K01-10", "item": "F108", "verdict": "pass", "quote": "M-Trends 2026 reveals that the mean time to exploit vulnerabilities dropped to a"}
+  - {"check": "K01-10", "item": "F109", "verdict": "fail", "quote": "When looking specifically at the high quantity of cyber espionage and North Korean IT worker incidents, the median dwell time for both categories was 122 days.", "reason": "「North Korean」を落とし、北朝鮮のIT労働者の事案を、IT労働者の事案一般に広げている:「cyber espionage and North Korean IT worker incidents」"}
+  - {"check": "K01-10", "item": "F110", "verdict": "pass", "quote": "Nearly a third (31%) of all breaches start with vulnerability exploitation in an"}
+  - {"check": "K01-10", "item": "F111", "verdict": "pass", "quote": "被害組織へのアンケート結果によると、侵入経路は VPN 機器が約５割を占める状況である。"}
+  - {"check": "K01-10", "item": "F112", "verdict": "pass", "quote": "The G20 Leaders' Summit will take place on 27 and 28 November 2027."}
+  - {"check": "K01-10", "item": "F113", "verdict": "pass", "quote": "令和9（2027）年3月19日～9月26日"}
+  - {"check": "K01-10", "item": "F114", "verdict": "pass", "quote": "China expects to be able to fight and win a war on Taiwan by the end of 2027."}
+  - {"check": "K01-10", "item": "F115", "verdict": "pass", "quote": "令和9年11月までに施行"}
+  - {"check": "K01-10", "item": "F116", "verdict": "fail", "quote": "基幹インフラ事業者は、導入済の特定重要電子計算機の製品名等を来年３月までに事業所管大臣に届出", "reason": "制度上の用語「特定重要電子計算機」を「重要な電子計算機」とし、対象を広げている:「導入済の特定重要電子計算機の製品名等を来年３月までに事業所管大臣に届出」"}
+  - {"check": "K01-10", "item": "F117", "verdict": "pass", "quote": "The main obligations introduced by the Act will apply from 11 December 2027,"}
+  - {"check": "K01-10", "item": "F118", "verdict": "pass", "quote": "CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be re"}
+  - {"check": "K01-10", "item": "F119", "verdict": "pass", "quote": "「MirrorFace」と呼称されるサイバー攻撃グループが、令和元年頃から日本国内の組織、事業者及び個人に対して、"}
+  - {"check": "K01-10", "item": "F120", "verdict": "pass", "quote": "北朝鮮を背景とするサイバー攻撃グループ「TraderTraitor」（トレイダートレイター）が、暗号資産関連事業者「株式会社DMMBitcoin」から約482億"}
+  - {"check": "K01-10", "item": "F121", "verdict": "pass", "quote": "has continued to observe similar attack activity"}
+  - {"check": "K01-10", "item": "F122", "verdict": "pass", "quote": "令和８年４月、政府機関は、官公庁で利用する大容量ファイル転送サービスの専用サーバに対して、不正アクセスがあり、当該サーバに保存されていた個人情報が外部に漏えいし"}
+  - {"check": "K01-10", "item": "F201", "verdict": "pass", "quote": "China-aligned groups are expected to maintain their strategic focus on espionage"}
+  - {"check": "K01-10", "item": "F202", "verdict": "pass", "quote": "Russia-aligned groups will likely keep targeting Ukrainian organizations for sab"}
+  - {"check": "K01-10", "item": "F203", "verdict": "pass", "quote": "Fully autonomous campaigns by advanced persistent threat (APT) groups are unlike"}
+  - {"check": "K01-10", "item": "F204", "verdict": "pass", "quote": "North Korea-aligned actors, meanwhile, are likely to remain early adopters of to"}
+  - {"check": "K01-10", "item": "F205", "verdict": "pass", "quote": "By 2028, it is highly likely that Russia, China and other nation states will rou"}
+  - {"check": "K01-10", "item": "F206", "verdict": "pass", "quote": "China is the most active and persistent cyber threat to U.S. Government, private"}
+  - {"check": "K01-10", "item": "F207", "verdict": "pass", "quote": "While state-sponsored espionage actors often avoid loud, hyper-fast automated sc"}
+  - {"check": "K01-10", "item": "F208", "verdict": "pass", "quote": "The development of fully automated, end-to-end advanced cyber attacks is unlikel"}
+  - {"check": "K01-10", "item": "F209", "verdict": "fail", "quote": "It is highly likely AI will continue to be integrated into threat actors’ cyber operations, rather than autonomously conducting end-to-end attacks.", "reason": "「end-to-end」(初めから終わりまで)を落とし、AIが自律して攻撃すること全般の否定に強めている:「rather than autonomously conducting end-to-end attacks」"}
+  - {"check": "K01-10", "item": "F210", "verdict": "pass", "quote": "Concurrently, as capabilities evolve, we suspect these operations will continue "}
+  - {"check": "K01-10", "item": "F211", "verdict": "pass", "quote": "Whether attackers or defenders will benefit more from AI assistance remains unce"}
+  - {"check": "K01-10", "item": "F212", "verdict": "fail", "quote": "an automated cyber actor, using frontier AI, which is no longer under its operator's control", "reason": "「AIの普及が防御を大きく上回る場合」という条件が quote にない:「an automated cyber actor, using frontier AI, which is no longer under its operator's control」"}
+  - {"check": "K01-10", "item": "F213", "verdict": "pass", "quote": "≈80% - ≈90%: Highly Likely"}
+  - {"check": "K01-10", "item": "F214", "verdict": "pass", "quote": "01-05% 05-20% 20-45% 45-55% 55-80% 80-95% 95-99%"}
+  - {"check": "K01-10", "item": "F215", "verdict": "fail", "quote": "Analytic products should clearly distinguish statements that convey underlying intelligence information used in analysis", "reason": "何と何を区別するかの後半(分析者の仮定や判断)が quote にない。quote は途中で切れている:「...statements that convey underlying intelligence information used in analysis」"}
+  - {"check": "K01-10", "item": "F216", "verdict": "pass", "quote": "Better forecasts require identifying, training, teaming, and tracking forecaster"}
+  - {"check": "K01-10", "item": "F217", "verdict": "pass", "quote": "Superforecasters had the lowest Brier scores."}
+  - {"check": "K01-10", "item": "F218", "verdict": "pass", "quote": "Consensus calls win 68.1%; calls built on a contrarian thesis win 36.8% (n=38)."}
+  - {"check": "K01-10", "item": "F219", "verdict": "pass", "quote": "The Big Four: Russia, China, Iran, and North Korea will remain active, engaging "}
+  - {"check": "K01-10", "item": "F220", "verdict": "pass", "quote": "Global median dwell time rose to 14 days from 11 days."}
+  - {"check": "K01-10", "item": "F222", "verdict": "pass", "quote": "Across all 2025 investigations, 52% of the time organizations first detected evi"}
+  - {"check": "K01-10", "item": "F223", "verdict": "pass", "quote": "open sources and information shared voluntarily do not constitute a complete pic"}
+  - {"check": "K01-10", "item": "F224", "verdict": "pass", "quote": "It should also be noted that, to some extent, increased reporting of a specific "}
+  - {"check": "K01-10", "item": "F225", "verdict": "pass", "quote": "Map and understand network edge devices"}
+  - {"check": "K01-10", "item": "F226", "verdict": "pass", "quote": "Implement multi-factor authentication for remote connections."}
+  - {"check": "K01-10", "item": "F227", "verdict": "pass", "quote": "Baseline normal connections, especially to corporate virtual private networks (V"}
+  - {"check": "K01-10", "item": "F228", "verdict": "pass", "quote": "Apply the latest software and firmware updates to your organization's devices"}
+  - {"check": "K01-10", "item": "F229", "verdict": "pass", "quote": "Isolate critical systems from edge devices."}
+  - {"check": "K01-08", "item": "F301", "verdict": "pass", "quote": "セキュリティ対策が不十分な子会社や関連会社、取引先企業、海外拠点を初期侵入の標的にする手口（「アイランドホッピング攻撃※ 109」と呼ばれる）がある。"}
+  - {"check": "K01-10", "item": "F301", "verdict": "pass", "quote": "セキュリティ対策が不十分な子会社や関連会社、取引先企業、海外拠点を初期侵入の標的にする手口（「アイランドホッピング攻撃※ 109」と呼ばれる）がある。"}
+  - {"check": "K01-08", "item": "F302", "verdict": "fail", "quote": "日本のシンクタンク、政府、政治家、マスコミ等に関係する個人や組織を対象としたサイバー攻撃が確認されている", "reason": "quote の切り取りが、攻撃の主体と始まりの時期を落としている:「MirrorFace は、国家支援型 APT 攻撃グループと見られており、2019 年ごろから日本のシンクタンク、政府、政治家、マスコミ等に関係する個人や組織を対象としたサイバー攻撃が確認されている。」"}
+  - {"check": "K01-10", "item": "F302", "verdict": "fail", "quote": "日本のシンクタンク、政府、政治家、マスコミ等に関係する個人や組織を対象としたサイバー攻撃が確認されている", "reason": "原文は MirrorFace による2019年ごろからの攻撃の話である。statement と qualifiers に主体も時期もなく、攻撃全般に広がっている:「MirrorFace は、国家支援型 APT 攻撃グループと見られており、2019 年ごろから日本のシンクタンク、政府、政治家、マスコミ等に関係する個人や組織を対象としたサイバー攻撃が確認されている。」"}
+  - {"check": "K01-08", "item": "F303", "verdict": "pass", "quote": "令和８年上半期においては、政府機関や大手製造業者に対する情報窃取を目的としたとみられるサイバー攻撃のほか、研究機関等に対する不正アクセスが相次ぎ発生した。"}
+  - {"check": "K01-10", "item": "F303", "verdict": "pass", "quote": "令和８年上半期においては、政府機関や大手製造業者に対する情報窃取を目的としたとみられるサイバー攻撃のほか、研究機関等に対する不正アクセスが相次ぎ発生した。"}
+  - {"check": "K01-08", "item": "F304", "verdict": "pass", "quote": "7月9日、第三者がネットワーク接続機器（VPN）の脆弱性を利用してシステムに侵入し、不正アクセスを行っていたことが判明しました。"}
+  - {"check": "K01-10", "item": "F304", "verdict": "fail", "quote": "7月9日、第三者がネットワーク接続機器（VPN）の脆弱性を利用してシステムに侵入し、不正アクセスを行っていたことが判明しました。 … 漏えいした可能性がある個人情報は、約24.6万件となっております。", "reason": "漏えいした可能性がある情報の範囲が statement と qualifiers にない。原文は府省庁の職員等の情報約18.9万件と、業務に従事した事業者・個人の情報約5.7万件とし、「一般の方の個人情報は含まれていない」と述べる。"}
+  - {"check": "K01-08", "item": "F305", "verdict": "pass", "quote": "企業への不正アクセスにより個人情報漏えいが相次ぐ中、サイバー攻撃の一部に中国系の人工知能（ＡＩ）のソフトウエアが悪用された可能性があることが２０日分かった。"}
+  - {"check": "K01-10", "item": "F305", "verdict": "fail", "quote": "企業への不正アクセスにより個人情報漏えいが相次ぐ中、サイバー攻撃の一部に中国系の人工知能（ＡＩ）のソフトウエアが悪用された可能性があることが２０日分かった。 … 民間のセキュリティー会社が確認した。 … 金融や物流など国内の数十社が標的となり、政府は実態調査に乗り出した。", "reason": "原文は「サイバー攻撃の一部に中国系の人工知能（ＡＩ）のソフトウエアが悪用された可能性」と、別の文の「国内の数十社が標的」である。statement は「数十社への攻撃の一部で」と合わせ、「一部」の掛かる先を変えている。「民間のセキュリティー会社が確認した」も qualifiers にない。"}
+  - {"check": "K01-08", "item": "F306", "verdict": "fail", "quote": "we discussed attacks carried out by APT-C-60 against organizations in Japan … the spear-phishing email contained a Proton Drive link, which was used to lure the victim into downloading a RAR file", "reason": "日本の組織への言及は、過去の記事の紹介である。「In our previous two blog posts (Dec 2024, Nov 2025), we discussed attacks」を落とし、2026年の事例の Proton Drive の文とつないでいる。"}
+  - {"check": "K01-10", "item": "F306", "verdict": "fail", "quote": "we discussed attacks carried out by APT-C-60 against organizations in Japan … the spear-phishing email contained a Proton Drive link, which was used to lure the victim into downloading a RAR file", "reason": "2026年の標的型メールの事例について、原文は日本の組織が標的だとは明記していない。日本の組織は過去の記事の話で、今回は「JPCERT/CC has continued to observe similar attack activity.」と述べるにとどまる。"}
+  - {"check": "K01-08", "item": "F307", "verdict": "pass", "quote": "China: The volume of China-nexus cyber operations is expected to continue surpas"}
+  - {"check": "K01-10", "item": "F307", "verdict": "pass", "quote": "China: The volume of China-nexus cyber operations is expected to continue surpas"}
+  - {"check": "K01-08", "item": "F308", "verdict": "pass", "quote": "Russia: Cyber operations are expected to undergo a strategic shift, prioritizing"}
+  - {"check": "K01-10", "item": "F308", "verdict": "pass", "quote": "Russia: Cyber operations are expected to undergo a strategic shift, prioritizing"}
+  - {"check": "K01-08", "item": "F309", "verdict": "pass", "quote": "Iran: Driven by regional conflicts and the goal of regime stability, Iranian cyb"}
+  - {"check": "K01-10", "item": "F309", "verdict": "pass", "quote": "Iran: Driven by regional conflicts and the goal of regime stability, Iranian cyb"}
+  - {"check": "K01-08", "item": "F310", "verdict": "pass", "quote": "North Korea: They will continue to conduct financial operations to generate reve"}
+  - {"check": "K01-10", "item": "F310", "verdict": "pass", "quote": "North Korea: They will continue to conduct financial operations to generate reve"}
+  - {"check": "K01-08", "item": "F311", "verdict": "pass", "quote": "We anticipate threat actors will move decisively from using AI as an exception t"}
+  - {"check": "K01-10", "item": "F311", "verdict": "pass", "quote": "We anticipate threat actors will move decisively from using AI as an exception t"}
+  - {"check": "K01-08", "item": "F312", "verdict": "pass", "quote": "あわせて、国家支援の攻撃者が、正規の従業員を装った工作員を組織内部に送り込み、内部脅威を生み出す取り組みを強めると見込んでいます。"}
+  - {"check": "K01-10", "item": "F312", "verdict": "pass", "quote": "あわせて、国家支援の攻撃者が、正規の従業員を装った工作員を組織内部に送り込み、内部脅威を生み出す取り組みを強めると見込んでいます。"}
+  - {"check": "K01-08", "item": "F313", "verdict": "pass", "quote": "A full ban will take effect for LNG imports from the beginning of 2027 and for p"}
+  - {"check": "K01-10", "item": "F313", "verdict": "fail", "quote": "A full ban will take effect for LNG imports from the beginning of 2027 and for pipeline gas imports from autumn 2027.", "reason": "非常時の停止の条件が qualifiers にない:「the Commission may suspend the import ban for up to four weeks.」(緊急事態が宣言され、供給の安全が深刻に脅かされる場合)"}
+  - {"check": "K01-08", "item": "F314", "verdict": "pass", "quote": "Korea and the United States will announce a target year for the transfer of wart"}
+  - {"check": "K01-10", "item": "F314", "verdict": "pass", "quote": "Korea and the United States will announce a target year for the transfer of wart"}
+  - {"check": "K01-08", "item": "F315", "verdict": "pass", "quote": "the Security Council voted to bring to an end UNIFIL's mandate on December 31, 2"}
+  - {"check": "K01-10", "item": "F315", "verdict": "fail", "quote": "the Security Council voted to bring to an end UNIFIL's mandate on December 31, 2026. … before a phased withdrawal concludes at the end of 2027.", "reason": "as_of の 2025-08 が出典の日付と合わない。記事は「Saturday 19 Dec 2026」付で、撤収期間中も一部の任務を続けるという決定も伝えている:「the UN peacekeepers in Lebanon will be able to continue some of their work」"}
+  - {"check": "K01-08", "item": "F316", "verdict": "pass", "quote": "Between those elections falls 2027, the year by which General Secretary of the C"}
+  - {"check": "K01-10", "item": "F316", "verdict": "pass", "quote": "Between those elections falls 2027, the year by which General Secretary of the C"}
+  - {"check": "K01-08", "item": "F321", "verdict": "pass", "quote": "malicious social engineering campaign conducted by North Korean TraderTraitor cy"}
+  - {"check": "K01-10", "item": "F321", "verdict": "fail", "quote": "malicious social engineering campaign conducted by North Korean TraderTraitor cyber actors … directly message DevOps employees at blockchain and cryptocurrency companies with fraudulent employment opportunities.", "reason": "対象が暗号資産の企業に限られることが statement と qualifiers にない:「to directly message DevOps employees at blockchain and cryptocurrency companies with fraudulent employment opportunities.」"}
+  - {"check": "K01-08", "item": "F322", "verdict": "pass", "quote": "Require employees to verify the company's legitimacy through multiple independen"}
+  - {"check": "K01-10", "item": "F322", "verdict": "pass", "quote": "Require employees to verify the company's legitimacy through multiple independen"}
+  - {"check": "K01-08", "item": "F323", "verdict": "fail", "quote": "Establish and enforce protocols prohibiting the download and execution of code on company devices … Deploy endpoint detection and response (EDR) solutions on all devices that access the company network.", "reason": "quote が文の後半を切り、外部の採用過程に限る条件を落としている:「on company devices and personal devices (if permitted for company use) as part of external hiring processes.」"}
+  - {"check": "K01-10", "item": "F323", "verdict": "fail", "quote": "Establish and enforce protocols prohibiting the download and execution of code on company devices … Deploy endpoint detection and response (EDR) solutions on all devices that access the company network.", "reason": "禁止の対象は、外部の採用過程で行うコードの取得と実行に限られ、全てのコードではない。個人の端末(業務利用を認める場合)も含む:「on company devices and personal devices (if permitted for company use) as part of external hiring processes.」"}
+  - {"check": "K01-08", "item": "F324", "verdict": "pass", "quote": "'Identity in Depth' — layered detections, access controls, and continuous identi"}
+  - {"check": "K01-10", "item": "F324", "verdict": "pass", "quote": "'Identity in Depth' — layered detections, access controls, and continuous identi"}
+  - {"check": "K01-08", "item": "F325", "verdict": "pass", "quote": "我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、"}
+  - {"check": "K01-10", "item": "F325", "verdict": "pass", "quote": "我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、"}
+  - {"check": "K01-08", "item": "F326", "verdict": "pass", "quote": "各国の企業に対して北朝鮮 IT 労働者の手口に対抗するため、本人確認手続の強化（身分証明書の厳格な審査、対面面接の義務等）や"}
+  - {"check": "K01-10", "item": "F326", "verdict": "pass", "quote": "各国の企業に対して北朝鮮 IT 労働者の手口に対抗するため、本人確認手続の強化（身分証明書の厳格な審査、対面面接の義務等）や"}
+  - {"check": "K01-08", "item": "F327", "verdict": "pass", "quote": "The central server should maintain immutable logs with retention periods suffici"}
+  - {"check": "K01-10", "item": "F327", "verdict": "pass", "quote": "The central server should maintain immutable logs with retention periods suffici"}
+  - {"check": "K01-08", "item": "F328", "verdict": "fail", "quote": "Largest or most at-risk organisations … Active hunting – look for connections from IP addresses likely to be part of a covert network of compromised devices,", "reason": "quote が、見出しと「Active hunting」の間の条件の文を落としている:「If Advanced Persistent Threat (APT) tracking is part of an organisation’s in-house capability, / or if it is part of the service provided by a security vendor,」"}
+  - {"check": "K01-10", "item": "F328", "verdict": "fail", "quote": "Largest or most at-risk organisations … Active hunting – look for connections from IP addresses likely to be part of a covert network of compromised devices,", "reason": "原文の勧めは、APTの追跡を自組織で行うか、警備会社のサービスとして受けている場合が条件である。statement と qualifiers にこの条件がない:「If Advanced Persistent Threat (APT) tracking is part of an organisation’s in-house capability, / or if it is part of the service provided by a security vendor,」"}
