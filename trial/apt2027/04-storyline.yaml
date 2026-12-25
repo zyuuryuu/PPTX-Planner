@@ -47,7 +47,9 @@
   point_from: section
   provenance: proposal
   from: []
-  evidence: []
+  evidence:
+  - F213
+  - F203
   required: null
   objection: null
   contradiction: null
@@ -60,13 +62,20 @@
   point: この資料は、過去の頻度を変化の要因で上げ下げし、反対の証拠と前提を確かめて確度を決める
   qualifiers:
   - サイバー攻撃に限らない研究
-  not_copied: []
+  not_copied:
+  - qualifier: Mandiantが調べた事案
+    reason: 要点は推論の手順を述べ、この限定は例の数値に付く。中身の例の行に書く
+  - qualifier: Mandiantの推定
+    reason: 要点は推論の手順を述べ、この限定は例の数値に付く。中身の例の行に書く
   provenance: proposal
   from:
   - Q1.2
   evidence:
   - F215
   - F216
+  - F107
+  - F108
+  - F213
 - id: ch2-s2
   chapter: ch2
   section: ch2-1
@@ -218,6 +227,7 @@
   - F110
   - F203
   - F208
+  - F213
   objection:
     claim: C2
     index: 0
@@ -287,7 +297,7 @@
   chapter: ch4
   section: ch4-1
   question: 侵入した後、何をしているのか
-  title: 侵入後の潜伏と標的
+  title: 侵入した環境に潜む長さ
   point: 中国系のVolt Typhoonには、一部の環境に5年以上潜んでいた形跡があると、米国の政府機関は述べている
   qualifiers:
   - Mandiantが調べた事案
@@ -315,6 +325,7 @@
   - F201
   - F307
   - F005
+  - F213
   not_copied:
   - qualifier: 中国の関与が疑われると評価
     reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s1)に写す
@@ -370,6 +381,7 @@
   - F310
   - F325
   - F332
+  - F213
   not_copied:
   - qualifier: 報道による
     reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch4-s4)に写す
@@ -406,6 +418,7 @@
   - F017
   - F202
   - F308
+  - F213
   qualifiers:
   - 戦争が続く間
 - id: ch4-s9
@@ -423,6 +436,7 @@
   - F021
   - F022
   - F230
+  - F213
 - id: ch5-s1
   chapter: ch5
   section: ch5-1
@@ -433,6 +447,7 @@
   - 中国の関与が疑われると評価
   - 件数は示されていない
   - 国家の関与は示されていない
+  - 国とのつながりは示されていない
   not_copied: []
   provenance: cited
   from:
@@ -496,6 +511,7 @@
   - F325
   - F331
   - F332
+  - F213
   objection:
     claim: C4
     index: 0
@@ -522,7 +538,7 @@
   section: ch5-2
   question: 採用と開発者に、何をするのか
   title: 採用と開発者に関する公的機関の勧告
-  point: 採用と開発者への対策は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりである
+  point: 公的機関は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりを勧めている
   qualifiers: []
   not_copied: []
   provenance: cited

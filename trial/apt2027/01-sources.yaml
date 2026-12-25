@@ -668,13 +668,10 @@
   - T-fact
 - id: F107
   statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
-  value: 32
-  unit: '%'
   kind: fact
   source: Mandiant「M-Trends 2026」
   locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
   as_of: 2026-03
-  metric: T-m-vuln-mandiant
   quote: Exploits remained the most common initial infection vector for the sixth consecutive year, accounting for 32% of intrusions.
   qualifiers:
   - Mandiantが調べた事案
@@ -735,13 +732,10 @@
   - T-fact
 - id: F110
   statement: Verizonが2026年に公表した調査では、侵害の31%が脆弱性の悪用から始まった
-  value: 31
-  unit: '%'
   kind: fact
   source: Verizon「2026 DBIR」
   locator: https://www.verizon.com/about/news/breach-industry-wide-dbir-finds
   as_of: '2026-05-19'
-  metric: T-m-vuln-verizon
   quote: Nearly a third (31%) of all breaches start with vulnerability exploitation in an AI world
   qualifiers:
   - Verizonが集めた事案
@@ -759,13 +753,10 @@
   - T-fact
 - id: F111
   statement: 警察庁の調査では、ランサムウェアが侵入した経路の約5割をVPN機器が占めた
-  value: 5
-  unit: 割
   kind: fact
   source: 警察庁 令和8年上半期の脅威情勢
   locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf p.10
   as_of: 2026-09
-  metric: T-m-vpn
   quote: 被害組織へのアンケート結果によると、侵入経路は VPN 機器が約５割を占める状況である。
   qualifiers:
   - 被害組織へのアンケート
@@ -945,13 +936,10 @@
   - T-fact
 - id: F120
   statement: 警察庁などは、北朝鮮系のTraderTraitorが、DMM Bitcoinから約482億円の暗号資産を盗んだと特定した
-  value: 482
-  unit: 億円
   kind: fact
   source: 警察庁ほか 注意喚起
   locator: https://www.npa.go.jp/bureau/cyber/pdf/20241224_caution.pdf
   as_of: '2024-12-24'
-  metric: T-m-dmm
   quote: 北朝鮮を背景とするサイバー攻撃グループ「TraderTraitor」（トレイダートレイター）が、暗号資産関連事業者「株式会社DMMBitcoin」から約482億円相当の暗号資産を窃取したことを特定したと公表しました。
   qualifiers: []
   origin: 警察庁
@@ -973,7 +961,8 @@
   locator: https://blogs.jpcert.or.jp/en/2026/07/apt-c-60_2026.html
   as_of: '2026-07-13'
   quote: has continued to observe similar attack activity
-  qualifiers: []
+  qualifiers:
+  - 国とのつながりは示されていない
   origin: JPCERT/CC
   answers:
   - Q4.1
@@ -1249,7 +1238,7 @@
   class:
   - T-forecast
 - id: F213
-  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
   kind: fact
   source: 英国政府 確率の物差し
   locator: https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment PHIA Probability Yardstick
@@ -1352,13 +1341,10 @@
   - T-fact
 - id: F218
   statement: 個人がAIで採点した調査では、通説に沿う予測の的中率は68.1%で、逆張りの予測は36.8%だった
-  value: 68.1
-  unit: '%'
   kind: fact
   source: Anton Chuvakinの調査記事
   locator: https://securityboulevard.com/2026/12/i-built-an-ai-tool-to-audit-537-security-predictions-boring-beat-bold-by-31-points-part-1/ Results
   as_of: '2026-12-22'
-  metric: T-m-hit
   quote: Consensus calls win 68.1%; calls built on a contrarian thesis win 36.8% (n=38).
   qualifiers:
   - 個人がAIで採点した、査読のない調査
@@ -1418,13 +1404,10 @@
   - T-fact
 - id: F222
   statement: Mandiantが2025年に調べた事案では、組織が自ら先に気づいた割合は52%だった
-  value: 52
-  unit: '%'
   kind: fact
   source: Mandiant「M-Trends 2026」
   locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026 Detection by Source
   as_of: '2026-03-23'
-  metric: T-m-selfdetect
   quote: Across all 2025 investigations, 52% of the time organizations first detected evidence of malicious activity internally, an increase from 43% in 2024.
   qualifiers:
   - Mandiantが調べた事案
@@ -1676,7 +1659,6 @@
   answers:
   - Q4.1
   verified: true
-  metric: T-m-digital
   superseded_by: null
   stance:
     H1: supports
@@ -2037,7 +2019,7 @@
   - T-fact
   verified: true
 - id: F332
-  statement: FBIと警察庁などは、TraderTraitorが、暗号資産の管理ソフトを扱うGincoの従業員に、採用前の試験を装って接触したと発表した
+  statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
   kind: fact
   source: Infosecurity Magazine（FBIほかの発表）
   locator: https://www.infosecurity-magazine.com/news/us-japan-north-korea-crypto-heist
