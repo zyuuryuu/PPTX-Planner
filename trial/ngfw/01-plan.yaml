@@ -1,7 +1,7 @@
 - id: Q0
   question: 検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
   parent: null
-  axis: 調整の前の準備、原因の確認、調整の方法、調整の後
+  axis: 侵入防御の準備、原因の確認、調整の方法、侵入防御のほかの機能、調整の後
 - id: Q1
   question: 調整を始める前に、何を整えるか
   parent: Q0
@@ -62,7 +62,7 @@
 - id: Q3
   question: 原因ごとに、どの調整の方法を選ぶか
   parent: Q0
-  axis: 検査の対象から外す、ルールの動作を変える、通知を減らす
+  axis: 検査の対象から外す、ルールの動作を変える、イベントを減らす
 - id: Q3.1
   question: 検査の前に通信を外す方法(プレフィルタ、アクセス制御の Trust と Allow など)は、それぞれ何の検査を外すか
   parent: Q3
@@ -92,26 +92,65 @@
   perspective: 対立する見解
   result: disputed
 - id: Q4
-  question: 調整の後に、何を確かめ、どう保つか
+  question: 侵入防御のほかの機能の誤検知を、どう減らすか
   parent: Q0
-  axis: 反映と戻し、見直し
+  axis: EVE、ポートスキャン、Security Intelligence、URL フィルタリング、マルウェア防御
 - id: Q4.1
-  question: 変更を反映し、変更前に戻すために、どの機能が使えるか
-  parent: Q4
-  evidence_type: 公式の設定ガイド
-  priority: low
-  perspective: null
-  result: answered
-- id: Q4.2
-  question: ルールの更新は、どの頻度で行われ、調整の内容にどう影響するか
+  question: EVE の誤検知を、どう見つけ、どう例外にするか
   parent: Q4
   evidence_type: 公式の設定ガイド
   priority: high
   perspective: null
   result: answered
-- id: Q4.3
-  question: 解消しない誤検知を、Cisco にどう報告するか
+- id: Q4.2
+  question: ポートスキャンの検出の誤検知を、どの設定で減らし、何を見逃すおそれがあるか
   parent: Q4
+  evidence_type: 公式の設定ガイド
+  priority: high
+  perspective: データの限界
+  result: answered
+- id: Q4.3
+  question: Security Intelligence の誤った遮断を、どう防ぎ、どう外すか
+  parent: Q4
+  evidence_type: 公式の設定ガイド
+  priority: high
+  perspective: null
+  result: answered
+- id: Q4.4
+  question: URL フィルタリングの誤った遮断を、どう防ぎ、どう直すか
+  parent: Q4
+  evidence_type: 公式の設定ガイド
+  priority: high
+  perspective: null
+  result: answered
+- id: Q4.5
+  question: マルウェア防御の誤った判定を、どう直すか
+  parent: Q4
+  evidence_type: 公式の設定ガイド
+  priority: high
+  perspective: null
+  result: answered
+- id: Q5
+  question: 調整の後に、何を確かめ、どう保つか
+  parent: Q0
+  axis: 反映と戻し、見直し
+- id: Q5.1
+  question: 変更を反映し、変更前に戻すために、どの機能が使えるか
+  parent: Q5
+  evidence_type: 公式の設定ガイド
+  priority: low
+  perspective: null
+  result: answered
+- id: Q5.2
+  question: ルールの更新は、どの頻度で行われ、調整の内容にどう影響するか
+  parent: Q5
+  evidence_type: 公式の設定ガイド
+  priority: high
+  perspective: null
+  result: answered
+- id: Q5.3
+  question: 解消しない誤検知を、Cisco にどう報告するか
+  parent: Q5
   evidence_type: 公式の技術文書
   priority: low
   perspective: null

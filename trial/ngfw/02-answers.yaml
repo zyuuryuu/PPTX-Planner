@@ -83,7 +83,7 @@
   - F032
   - F033
 - question: Q3.3
-  answer: しきい値と抑制は通知を減らす設定で、抑制しても通信を落とすルールは働き続ける
+  answer: しきい値と抑制はイベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
   qualifiers:
   - 場合がある
   - Snort 3
@@ -102,6 +102,54 @@
   - F040
   - F041
 - question: Q4.1
+  answer: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+  qualifiers:
+  - 遮断のしきい値が Very High のとき
+  - 7.6.0 版以降
+  - Management Center 10.x
+  evidence:
+  - F050
+  - F051
+  - F052
+  - F053
+  - F054
+- question: Q4.2
+  answer: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+  qualifiers:
+  - 場合がある
+  - スキャンに似た通信が想定される場合
+  - 誤検知に対処した後
+  evidence:
+  - F055
+  - F056
+  - F057
+  - F058
+  - F059
+  - F060
+- question: Q4.3
+  answer: 新しいか信頼度の低い独自のフィードは監視だけで始め、Do Not Block は確認済みの例外にだけ使う
+  qualifiers:
+  - 新しいか信頼度の低い独自のフィード
+  evidence:
+  - F061
+  - F062
+  - F063
+- question: Q4.4
+  answer: URL の例外のルールは一般のルールより上に置き、分類や評価の誤りには異議を申し立てる
+  qualifiers:
+  - 場合がある
+  - 分類や評価に同意できないとき
+  evidence:
+  - F064
+  - F065
+  - F066
+  - F067
+- question: Q4.5
+  answer: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+  evidence:
+  - F068
+  - F069
+- question: Q5.1
   answer: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
   qualifiers:
   - Snort 3
@@ -112,7 +160,7 @@
   - F043
   - F044
   - F045
-- question: Q4.2
+- question: Q5.2
   answer: LSP は毎週火曜日と木曜日に更新され、独自に変えた設定は上書きされずに残る
   qualifiers:
   - 手動で有効にしたルール
@@ -120,7 +168,7 @@
   - F046
   - F047
   - F048
-- question: Q4.3
+- question: Q5.3
   answer: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
   evidence:
   - F049
@@ -199,29 +247,66 @@
   - Q3.4
   assumes: []
 - question: Q4
-  answer: 変更の前後を比べ、残した設定を定期的に見直す
+  answer: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+  qualifiers:
+  - EVE、ポートスキャン、Security Intelligence の場合
   not_copied:
-  - qualifier: Snort 3
+  - qualifier: 遮断のしきい値が Very High のとき
     reason: Q4.1 の答えの限定で、この答えはその細部を述べない
-  - qualifier: 現在の版より前
+  - qualifier: 7.6.0 版以降
     reason: Q4.1 の答えの限定で、この答えはその細部を述べない
-  - qualifier: 大きな検査の変更
+  - qualifier: Management Center 10.x
     reason: Q4.1 の答えの限定で、この答えはその細部を述べない
-  - qualifier: 手動で有効にしたルール
+  - qualifier: 場合がある
+    reason: Q4.4 の答えの限定で、この答えはその細部を述べない
+  - qualifier: スキャンに似た通信が想定される場合
     reason: Q4.2 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 誤検知に対処した後
+    reason: Q4.2 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 感度 Medium
+    reason: Q4.2 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 新しいか信頼度の低い独自のフィード
+    reason: Q4.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 確認済みの例外
+    reason: Q4.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 分類や評価に同意できないとき
+    reason: Q4.4 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 判定が誤りだと分かっているファイル
+    reason: Q4.5 の答えの限定で、この答えはその細部を述べない
   from:
   - Q4.1
   - Q4.2
   - Q4.3
+  - Q4.4
+  - Q4.5
+  assumes: []
+- question: Q5
+  answer: 変更の前後を比べ、残した設定を定期的に見直す
+  not_copied:
+  - qualifier: Snort 3
+    reason: Q5.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 現在の版より前
+    reason: Q5.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 大きな検査の変更
+    reason: Q5.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 手動で有効にしたルール
+    reason: Q5.2 の答えの限定で、この答えはその細部を述べない
+  from:
+  - Q5.1
+  - Q5.2
+  - Q5.3
   assumes: []
 - question: Q0
   answer: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる
   not_copied:
   - qualifier: 検知モード
     reason: Q1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: EVE、ポートスキャン、Security Intelligence の場合
+    reason: Q4 の答えの限定で、この答えはその細部を述べない
   from:
   - Q1
   - Q2
   - Q3
   - Q4
+  - Q5
   assumes: []

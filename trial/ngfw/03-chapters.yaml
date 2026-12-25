@@ -4,7 +4,7 @@ order:
 chapters:
 - id: ch1
   kind: body
-  title: 調整の前の準備
+  title: 調整の前に整える土台
   question: 誤検知を調べる前に、何を整えればよいか
   point: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
   not_copied:
@@ -56,7 +56,7 @@ chapters:
   slides_reason: 土台の誤りは誤検知の原因になるため、設定ごとに1枚を充てる
 - id: ch2
   kind: body
-  title: 誤検知かどうかの確かめ方
+  title: 侵入イベントの誤検知の確かめ方
   question: アラートが誤検知かどうかを、どう確かめるか
   point: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
   not_copied:
@@ -101,7 +101,7 @@ chapters:
   slides_reason: 読み手は原因を確かめずにルールを止めているため、多く充てる
 - id: ch3
   kind: body
-  title: 原因に合う調整の選び方
+  title: 侵入防御の調整の選び方
   question: 原因ごとに、どの方法を選べばよいか
   point: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
   not_copied:
@@ -124,7 +124,7 @@ chapters:
   sections:
   - id: ch3-1
     title: 方法ごとの影響の違い
-    point: 方法によって、検査、通信、通知のどれに影響するかが違う
+    point: 方法によって、検査、通信、イベントのどれに影響するかが違う
     qualifiers:
     - 場合がある
     - Allow か Interactive Block のルール
@@ -144,8 +144,72 @@ chapters:
     from:
     - Q3.4
   slides: 6
-  slides_reason: 読み手の懸念(検知漏れと、ほかの方法)に答える章のため、最も多く充てる
+  slides_reason: 読み手の懸念(検知漏れと、ほかの方法)に答える章のため、多く充てる
 - id: ch4
+  kind: body
+  title: 侵入防御のほかの誤検知の減らし方
+  question: 侵入防御のほかの機能の誤検知を、どう減らすか
+  point: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+  not_copied:
+  - qualifier: スキャンに似た通信が想定される場合
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 判定が誤りだと分かっているファイル
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 場合がある
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 新しいか信頼度の低い独自のフィード
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 確認済みの例外
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  claims:
+  - C4
+  sections:
+  - id: ch4-1
+    title: EVE
+    point: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+    not_copied:
+    - qualifier: 遮断のしきい値が Very High のとき
+      reason: 個々の設定の細部の限定で、節の要点はその設定に触れない。スライドが述べる
+    - qualifier: 7.6.0 版以降
+      reason: 個々の設定の細部の限定で、節の要点はその設定に触れない。スライドが述べる
+    - qualifier: Management Center 10.x
+      reason: 個々の設定の細部の限定で、節の要点はその設定に触れない。スライドが述べる
+    from:
+    - Q4.1
+  - id: ch4-2
+    title: ポートスキャンの検出
+    point: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+    qualifiers:
+    - 場合がある
+    - スキャンに似た通信が想定される場合
+    not_copied:
+    - qualifier: 誤検知に対処した後
+      reason: 個々の設定の細部の限定で、節の要点はその設定に触れない。スライドが述べる
+    from:
+    - Q4.2
+  - id: ch4-3
+    title: 評価の悪い宛先の遮断
+    point: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+    qualifiers:
+    - 新しいか信頼度の低い独自のフィード
+    - 確認済みの例外
+    from:
+    - Q4.3
+  - id: ch4-4
+    title: URL とファイル
+    point: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+    qualifiers:
+    - 場合がある
+    - 判定が誤りだと分かっているファイル
+    not_copied:
+    - qualifier: 分類や評価に同意できないとき
+      reason: 個々の設定の細部の限定で、節の要点はその設定に触れない。スライドが述べる
+    from:
+    - Q4.4
+    - Q4.5
+  slides: 10
+  slides_reason: 機能が5つあり、機能ごとに始め方と例外の作り方が違うため、最も多く充てる
+- id: ch5
   kind: body
   title: 調整の後の確認と見直し
   question: 調整した後に、何を確かめ、どう保つか
@@ -160,9 +224,9 @@ chapters:
   - qualifier: 現在の版より前
     reason: 節の要点の限定で、章の要点はその細部を述べない
   claims:
-  - C4
+  - C5
   sections:
-  - id: ch4-1
+  - id: ch5-1
     title: 変更の確認と戻し方
     point: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
     qualifiers:
@@ -170,15 +234,15 @@ chapters:
     - 現在の版より前
     - 大きな検査の変更
     from:
-    - Q4.1
-  - id: ch4-2
+    - Q5.1
+  - id: ch5-2
     title: 更新と見直し
     point: ルールの更新の後も独自の設定は残るため、定期的に見直す
     qualifiers:
     - 手動で有効にしたルール
     from:
-    - Q4.2
-    - Q4.3
+    - Q5.2
+    - Q5.3
   slides: 4
   slides_reason: 手順が中心で、反論が少ないため、少なく充てる
 omitted: []

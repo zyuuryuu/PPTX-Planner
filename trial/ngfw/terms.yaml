@@ -2,13 +2,13 @@ terms:
 - id: T-false-positive
   term: 誤検知
   kind: noun
-  definition: 害のない通信に、侵入防御のルールが一致してイベントが出ること
+  definition: 害のない通信やファイルを、脅威として検知するか遮断すること
   defined_in: null
   no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う
 - id: T-miss
   term: 検知漏れ
   kind: noun
-  definition: 攻撃の通信に、イベントが出ないこと
+  definition: 攻撃の通信やファイルを、検知できないこと
   defined_in: null
   no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う
 - id: T-tuning
@@ -98,7 +98,49 @@ terms:
 - id: T-suppression
   term: 抑制
   kind: noun
-  definition: ルールか、送信元か宛先ごとに、イベントの通知を出さない設定
+  definition: ルールか、送信元か宛先ごとに、イベントを出さない設定
+  defined_in: null
+  no_definition: null
+- id: T-eve
+  term: EVE
+  kind: noun
+  definition: 暗号化された通信を復号せずに見て、送信元のアプリケーションや脅威を推定する機能
+  defined_in: null
+  no_definition: null
+- id: T-port-scan
+  term: ポートスキャン
+  kind: noun
+  definition: 開いているポートやホストを探すために、多くの宛先に接続を試みること
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-ignore-scanner
+  term: Ignore Scanner
+  kind: noun
+  definition: ポートスキャンの検出で、送信元として無視するホストのリスト
+  defined_in: null
+  no_definition: null
+- id: T-ignore-target
+  term: Ignore Target
+  kind: noun
+  definition: ポートスキャンの検出で、宛先として無視するホストのリスト
+  defined_in: null
+  no_definition: null
+- id: T-si
+  term: Security Intelligence
+  kind: noun
+  definition: 評価の悪い IP アドレス、URL、ドメインの通信を、早い段階で遮断する機能
+  defined_in: null
+  no_definition: null
+- id: T-do-not-block
+  term: Do Not Block
+  kind: noun
+  definition: Security Intelligence の遮断から外す、IP アドレスや URL のリスト
+  defined_in: null
+  no_definition: null
+- id: T-clean-list
+  term: クリーンリスト
+  kind: noun
+  definition: SHA-256 の値を登録したファイルを、クリーンの判定として扱うリスト
   defined_in: null
   no_definition: null
 - id: T-rollback
@@ -115,30 +157,45 @@ terms:
   no_definition: null
 allowed:
 - HOME
+- Medium
 - NET
+- URL
 - イベント
 - ネットワーク
 - パケット
+- ファイル
+- フィード
+- モード
 - 一致
 - 件数
 - 使
+- 例外
+- 侵入防御
+- 保
+- 保護
 - 全
 - 出
 - 切
+- 判定
 - 判断
 - 前
 - 前後
+- 加
 - 動作
 - 原因
 - 合
 - 土台
 - 変更
 - 多
+- 始
 - 守
 - 定期的
+- 宛先
 - 影響
 - 後
+- 悪
 - 想定
+- 感度
 - 戻
 - 手
 - 接続
@@ -149,33 +206,44 @@ allowed:
 - 方法
 - 既存
 - 更新
+- 書
+- 検出
 - 検査
+- 検知
 - 残
 - 段階
 - 比
 - 決
 - 洗
-- 準備
+- 減
 - 無効
 - 独自
 - 狭
 - 理由
+- 申
+- 異議
+- 監視
 - 直
 - 確
 - 確認
+- 確認済
+- 移
 - 種類
+- 立
 - 範囲
 - 見
 - 見分
 - 見直
 - 設定
+- 評価
 - 誤
 - 起
 - 踏
+- 送信元
 - 通信
-- 通知
 - 違
 - 適用
+- 遮断
 - 選
 - 集
 - 項目
