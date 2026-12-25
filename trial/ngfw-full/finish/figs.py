@@ -1,8 +1,14 @@
-"""図の部品。言葉だけでは分かりにくい所を、PowerPoint の図形で描く。写真や画面の画像は使わない。
+"""図の部品。言葉だけでは分かりにくい所を、PowerPoint の図形で描く。
+
+画面の画像は、build/shots/ に shots.yaml と画像があるときだけ、該当のスライドに置く。Cisco の著作物なので、
+公開リポジトリには入れない。ないときは、画像なしの配置で作る。
 
 使い方は blocks.py と同じ。k.put(k.pipeline(), k.notes(0, 7)) のように、ほかの部品と積む。
 図の中の語は、原稿の見出しか、公式文書の名前だけを使う。例として描いた件数には「例」と書く。
 """
+from pathlib import Path
+
+import yaml
 from lxml import etree
 from pptx.oxml.ns import qn
 
@@ -13,6 +19,8 @@ from parts import *
 
 STAGES = ["プレフィルタ", "Security Intelligence", "アクセス制御", "ファイル検査", "侵入検査"]
 DASH = "dash"
+SHOTS = Path(__file__).resolve().parents[1] / "build" / "shots"
+SHOT = yaml.safe_load((SHOTS / "shots.yaml").read_text()) if (SHOTS / "shots.yaml").exists() else {}
 
 
 def dot(s, x, y, r, on=True, color=None):
@@ -40,6 +48,39 @@ class K(_K):
     def fixed(self, h, draw, grow=1.25):
         """高さが、文の量で変わらない図。"""
         return Block(lambda w, z: h, draw, grow)
+
+    def put(self, *a, top=TOP, bottom=BOTTOM, **kw):
+        """画面の画像があれば、右か上に置き、残りに中身を積む。"""
+        shot = SHOT.get(self.d["id"])
+        if not shot:
+            return super().put(*a, top=top, bottom=bottom, **kw)
+        pic = self.s.shapes.add_picture(str(SHOTS / f"{self.d['id']}.png"), 0, 0)
+        ratio, size, cap = pic.height / pic.width, shot["size"], .66
+        if shot["place"] == "top":
+            h = size - .3
+            w = min(WIDTH, h / ratio)
+            h, x, y, cw, cap = w * ratio, L, top, WIDTH, .26
+            top += size + .1
+        else:
+            w = size
+            h = w * ratio
+            if h > bottom - top - cap:
+                h = bottom - top - cap
+                w = h / ratio
+            x, y, cw = R - w, top, w
+        pic.left, pic.top, pic.width, pic.height = (Inches(v) for v in (x, y, w, h))
+        pic.line.color.theme_color, pic.line.width = GRAY, 9525
+        pic.name = "画面の画像"
+        pic._element.nvPicPr.cNvPr.set("descr", f"Cisco「{shot['doc']}」の画面例")
+        t = (" " if shot["place"] == "top" else "\n").join(["画面例(版によって異なる)", f"© Cisco「{shot['doc']}」", shot["url"]])
+        label(self.s, x, y + h + .04, cw, cap - .04, t, 8, GRAY, False, LEFT, TOP_)
+        if shot["place"] == "top":
+            return super().put(*a, top=top, bottom=bottom, **kw)
+        full, blocks.WIDTH = blocks.WIDTH, WIDTH - w - .35
+        try:
+            return super().put(*a, top=top, bottom=bottom, **kw)
+        finally:
+            blocks.WIDTH = full
 
     def map(self, *now):
         """右上の案内。検査の段階のうち、このスライドが扱うものを塗る。"""
@@ -466,6 +507,7 @@ class K(_K):
 
 EM_ = blocks.EM
 RIGHT = PP_ALIGN.RIGHT
+TOP_ = MSO_ANCHOR.TOP
 from blocks import cover, shut  # noqa: E402
 
 __all__ = ["K", "cover", "shut", "ORANGE", "GRAY"]
