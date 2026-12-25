@@ -85,13 +85,13 @@ class K(K):
             for n, ((p, q, r), (lo, hi)) in enumerate(zip(ids, bands)):
                 y0 = top + n * e
                 line(self.s, x, y0, x + w, y0, RULE, 1)
-            self._axis(xs[2] + .2, top, 2.6, h - .34)
+            self._axis(xs[2] + .2, top, 2.4, h - .34)
             for n, ((p, q, r), (lo, hi)) in enumerate(zip(ids, bands)):
                 y0 = top + n * e
                 kd = "strong"
-                bar = box(self.s, xs[2] + .2 + 2.6 * lo / 100, y0 + e * .62, 2.6 * (hi - lo) / 100, e * .24, "", kd)
+                bar = box(self.s, xs[2] + .2 + 2.4 * lo / 100, y0 + e * .62, 2.4 * (hi - lo) / 100, e * .24, "", kd)
                 bar.fill.fore_color.theme_color = ORANGE if lo >= 50 else GRAY
-                text(self.s, xs[2] + .2, y0, 2.6, e * .6, P(self.items[q][1], 12, True, INK), align=CENTER, anchor=MID)
+                text(self.s, xs[2] + .2, y0, 2.4, e * .6, P(self.items[q][1], 12, True, INK), align=CENTER, anchor=MID)
                 text(self.s, xs[0], y0, ws[0], e, P(self.kind(p), 13, True, TEAL), anchor=MID)
                 text(self.s, xs[1], y0, ws[1] - .1, e, paras(self.items[p][1], z - 1, ws[1] - .2), anchor=MID)
                 text(self.s, xs[3], y0, ws[3], e, paras(self.items[r][1], 12, ws[3]), anchor=MID)
@@ -148,7 +148,7 @@ class K(K):
             for n in range(months):
                 k = (first + n - 1) % 12 + 1
                 if n % 3 == 0:
-                    label(self.s, x0 + n * m - .1, y, m + .2, .28, f"{k}月", 11, GRAY, False)
+                    label(self.s, x0 + n * m - .1, y, .5, .28, f"{k}月", 11, GRAY, False)
             y, h = y + .3, h - .3
             for n in range(0, months + 1, 3):
                 line(self.s, x0 + n * m, y, x0 + n * m, y + h, RULE, 1)

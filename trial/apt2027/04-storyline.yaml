@@ -2,8 +2,8 @@
 - id: ch1-s1
   chapter: ch1
   section: ch1-1
-  question: 先に備えるべき動きはどれか
-  title: 2027年度に優先する二つの侵入
+  question: 日本に及ぶ確度が高い動きはどれか
+  title: 日本に及ぶ確度が高い二つの侵入
   form: point_from
   point_from: section
   provenance: proposal
@@ -13,6 +13,7 @@
   - F332
   - F325
   - F321
+  - F213
   required: null
   objection: null
   contradiction: null
@@ -392,9 +393,9 @@
 - id: ch4-s7
   chapter: ch4
   section: ch4-3
-  question: ロシア系は誰を狙ってきたのか
-  title: 狙われる機器と業種
-  point: ロシア系は設定の弱い通信機器を悪用し、2022年以降は西側の物流企業とIT企業が狙われる危険も高まった
+  question: ロシア系は誰を、どう狙ってきたのか
+  title: ロシア系の標的と手口
+  point: ロシア系は、情報機関が設定の弱い通信機器を悪用し、軍の部隊がパスワードの試行と標的型メールを使う
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -402,7 +403,9 @@
   - Q3.3.1
   evidence:
   - F015
+  - F016
   - F017
+  - F018
 - id: ch4-s8
   chapter: ch4
   section: ch4-3
@@ -436,6 +439,72 @@
   - F021
   - F022
   - F230
+  - F213
+- id: ch4-s10
+  chapter: ch4
+  section: ch4-5
+  question: 攻撃者の狙いと入口は、どう違うのか
+  title: 攻撃者ごとの標的と入口の比較
+  point: 中国系は機器の脆弱性、北朝鮮系は人への接触、ロシア系は弱い設定、イラン系は制御装置から入った例がある
+  qualifiers: []
+  not_copied:
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch5-s1)
+  - qualifier: 報道による
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch5-s2)
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch5-s1)
+  - qualifier: 戦争が続く間
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch4-s8)
+  provenance: cited
+  from:
+  - Q3.1
+  - Q3.2
+  - Q3.3
+  - Q3.4
+  evidence:
+  - F001
+  - F331
+  - F321
+  - F325
+  - F015
+  - F018
+  - F021
+  - F201
+  - F202
+- id: ch4-s11
+  chapter: ch4
+  section: ch4-5
+  question: なぜ、予測ごとに確度が違うのか
+  title: 予測ごとに確度を分けた理由
+  point: 過去の例がある予測を高いとし、前提が崩れやすいイラン系をやや高い、例がない破壊をごく低いとした
+  qualifiers: []
+  not_copied:
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch5-s1)
+  - qualifier: 報道による
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch4-s4)
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch5-s1)
+  - qualifier: 戦争が続く間
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch4-s8)
+  - qualifier: 2026年12月7日まで
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch4-s4)
+  provenance: proposal
+  from:
+  - Q3.1
+  - Q3.2
+  - Q3.3
+  - Q3.4
+  evidence:
+  - F331
+  - F325
+  - F009
+  - F202
+  - F308
+  - F021
+  - F230
+  - F201
   - F213
 - id: ch5-s1
   chapter: ch5
@@ -489,23 +558,22 @@
 - id: ch5-s3
   chapter: ch5
   section: ch5-2
-  question: どの予測に先に備えるのか
-  title: 確度と国内での確認による予測の分類
-  point: 日本企業は、日本で例のある二つの入口への備えを、ロシア系とイラン系への備えより先に進めるとよい
-  qualifiers:
-  - 中国の関与が疑われると評価
-  - 戦争が続く間
+  question: どの予測を重点として追うのか
+  title: 日本の例と確度による予測の分類
+  qualifiers: []
   not_copied:
   - qualifier: 件数は示されていない
     reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s1)に写す
   - qualifier: 報道による
     reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s2)に写す
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測の分類を述べ、この限定は本文の該当する行に書いた
+  - qualifier: 戦争が続く間
+    reason: 要点は予測の分類を述べ、この限定は本文の該当する行に書いた
   provenance: proposal
   from:
   - Q4.1
-  - Q4.2
   evidence:
-  - F017
   - F021
   - F202
   - F325
@@ -515,45 +583,12 @@
   objection:
     claim: C4
     index: 0
-- id: ch5-s4
-  chapter: ch5
-  section: ch5-2
-  question: 境界の機器には、何をすればよいのか
-  title: 境界の機器に関する公的機関の勧告
-  point: 公的機関は境界の機器について、把握と更新、システムの分離、接続の監視とログの保存を勧めている
-  qualifiers:
-  - 具体的な日数は示されていない
-  not_copied: []
-  provenance: cited
-  from:
-  - Q4.2
-  evidence:
-  - F225
-  - F227
-  - F228
-  - F229
-  - F327
-- id: ch5-s5
-  chapter: ch5
-  section: ch5-2
-  question: 採用と開発者に、何をするのか
-  title: 採用と開発者に関する公的機関の勧告
-  point: 公的機関は北朝鮮系への対策として、本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりを勧めている
-  qualifiers: []
-  not_copied: []
-  provenance: cited
-  from:
-  - Q4.2
-  evidence:
-  - F322
-  - F323
-  - F324
-  - F326
+  point_from: section
 - id: ch6-s1
   chapter: ch6
   section: ch6-1
-  question: 予測が外れそうだと、何で気づくのか
-  title: 予測ごとの兆候、確認先と対応
+  question: 予測の外れに、何で気づくのか
+  title: 予測ごとの兆候と確度の見直し方
   point: null
   role: reference
   required: null
@@ -577,17 +612,25 @@
 - id: ch6-s2
   chapter: ch6
   section: ch6-1
-  question: 誰が、何を、いつまでに始めるのか
-  title: 2027年度の担当と期限
+  question: いつ、何を見直すのか
+  title: 予測の見直しと採点の日程
   point_from: section
   role: null
   required: null
   provenance: proposal
   from: []
   evidence:
-  - F116
+  - F009
+  - F107
   objection: null
   contradiction: null
+  not_copied:
+  - qualifier: 2026年12月7日まで
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch4-s4)
+  - qualifier: 報道による
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch4-s4)
+  - qualifier: Mandiantが調べた事案
+    reason: 要点は予測か判断を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドに写す(ch3-s4)
 - id: ap-s1
   chapter: appendix
   appendix_of: ch2-s5
