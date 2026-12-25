@@ -2,65 +2,74 @@
 artifacts:
   00-brief.md:
     state: checked
-    commit: 22d3d80
-    rounds: 2
+    commit: 408d3ea
+    rounds: 3
     checks:
-    - checks/check-brief-machine--all--2.yaml
+    - checks/check-brief-machine--all--3.yaml
   01-hypotheses.yaml:
     state: checked
-    commit: 22d3d80
-    rounds: 2
+    commit: 408d3ea
+    rounds: 3
     checks:
-    - checks/check-plan-machine--all--2.yaml
+    - checks/check-plan-machine--all--3.yaml
   01-plan.yaml:
     state: checked
-    commit: 22d3d80
-    rounds: 2
+    commit: 408d3ea
+    rounds: 3
     checks:
-    - checks/check-plan-machine--all--2.yaml
-    - checks/check-sources-machine--all--2.yaml
+    - checks/check-plan-machine--all--3.yaml
+    - checks/check-sources-machine--all--3.yaml
   01-sources.yaml:
     state: checked
-    commit: 22d3d80
-    rounds: 2
+    commit: 408d3ea
+    rounds: 3
     checks:
-    - checks/check-claims-machine--all--2.yaml
-    - checks/check-sources-machine--all--2.yaml
+    - checks/check-claims-machine--all--3.yaml
+    - checks/check-sources-machine--all--3.yaml
   02-answers.yaml:
     state: checked
-    commit: 22d3d80
-    rounds: 2
+    commit: 408d3ea
+    rounds: 3
     checks:
-    - checks/check-claims-machine--all--2.yaml
+    - checks/check-claims-machine--all--3.yaml
   02-claims.yaml:
-    state: checked
-    commit: 22d3d80
-    rounds: 2
+    state: draft
+    commit: 408d3ea
+    rounds: 3
     checks:
-    - checks/check-claims-machine--all--2.yaml
+    - checks/check-claims-machine--all--3.yaml
+    - checks/inspect-claims--all--1.yaml
   03-chapters.yaml:
-    state: checked
-    commit: 22d3d80
-    rounds: 2
+    state: draft
+    commit: 408d3ea
+    rounds: 3
     checks:
-    - checks/check-chapters-machine--all--2.yaml
-    - checks/check-storyline-machine--all--2.yaml
+    - checks/check-chapters-machine--all--3.yaml
+    - checks/check-storyline-machine--all--3.yaml
+    - checks/inspect-chapters--all--1.yaml
   04-chapter-states.yaml:
     state: checked
-    commit: 22d3d80
-    rounds: 2
+    commit: 408d3ea
+    rounds: 3
     checks:
-    - checks/check-storyline-machine--all--2.yaml
+    - checks/check-storyline-machine--all--3.yaml
   04-scenarios.yaml:
     state: checked
-    commit: 22d3d80
-    rounds: 2
+    commit: 408d3ea
+    rounds: 3
     checks:
-    - checks/check-storyline-machine--all--2.yaml
+    - checks/check-storyline-machine--all--3.yaml
   04-storyline.yaml:
-    state: checked
-    commit: 22d3d80
-    rounds: 2
+    state: draft
+    commit: 408d3ea
+    rounds: 3
     checks:
-    - checks/check-storyline-machine--all--2.yaml
+    - checks/check-storyline-machine--all--3.yaml
+    - checks/inspect-storyline--all--1.yaml
+  05-proof.yaml:
+    state: checked
+    commit: 408d3ea
+    rounds: 1
+    checks:
+    - checks/check-proof-machine--all--1.yaml
 slides: {}
