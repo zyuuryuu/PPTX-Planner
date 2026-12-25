@@ -1,5 +1,5 @@
 """第9章の組み立て。work/gen/layout.txt から書いた。"""
-from blocks import *
+from figs import *
 
 
 def cover_(prs, d):
@@ -18,7 +18,7 @@ def s2(prs, d):
 
 def s3(prs, d):
     k = K(prs, d)
-    k.put(k.grid(0, 4), k.notes(4, 7))
+    k.put(k.timeline("新しいルールの適用（Deploy）", [("適用前に確立した接続", .08, .92, "plain", "元のルールのまま"), ("適用後に始まる接続", .5, .92, "strong", "新しいルール")]), k.grid(0, 4), k.notes(4, 7), gap=.15)
 
 
 def s4(prs, d):
@@ -61,16 +61,16 @@ def summary_(prs, d):
 
 
 SLIDES = {
-    "ch9-cover": ("7e526e39", cover_),
-    "ch9-s1": ("164aa0c6", s1),
-    "ch9-s2": ("05f9fac5", s2),
-    "ch9-s3": ("445afc8b", s3),
-    "ch9-s4": ("40135f55", s4),
-    "ch9-s5": ("02915c8c", s5),
-    "ch9-s6": ("4612b2e0", s6),
-    "ch9-s7": ("d7bcd9c0", s7),
-    "ch9-s8": ("6607665e", s8),
-    "ch9-s9": ("b1bcb03c", s9),
-    "ch9-s10": ("ddb3d993", s10),
-    "ch9-summary": ("50a28ad7", summary_),
+    "ch9-cover": ("06cb9507", cover_),
+    "ch9-s1": ("bc64d5fa", s1),
+    "ch9-s2": ("c845274a", s2),
+    "ch9-s3": ("e98b6e0c", s3),
+    "ch9-s4": ("0822c012", s4),
+    "ch9-s5": ("acf9bdbf", s5),
+    "ch9-s6": ("31bee7d3", s6),
+    "ch9-s7": ("baf3eab2", s7),
+    "ch9-s8": ("81e940d7", s8),
+    "ch9-s9": ("855936b7", s9),
+    "ch9-s10": ("166fc1b8", s10),
+    "ch9-summary": ("efa9b574", summary_),
 }

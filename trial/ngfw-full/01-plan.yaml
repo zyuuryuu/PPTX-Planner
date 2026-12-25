@@ -14,7 +14,7 @@
   perspective: 範囲の定義
   result: answered
 - id: Q1.2
-  question: 作った設定は、どのように機器に届くか
+  question: 作った設定は、どのように機器に反映されるか
   parent: Q1
   evidence_type: 公式の設定ガイド
   priority: high
@@ -28,14 +28,14 @@
   perspective: null
   result: answered
 - id: Q1.4
-  question: アクセス制御のルールは、どう働くか
+  question: アクセス制御ルールは、どのように動作するか
   parent: Q1
   evidence_type: 公式の設定ガイド
   priority: high
   perspective: null
   result: answered
 - id: Q1.5
-  question: 許可した通信の中身は、何で調べるか
+  question: 許可した通信内容は、何で検査するか
   parent: Q1
   evidence_type: 公式の設定ガイド
   priority: high
@@ -49,7 +49,7 @@
   perspective: null
   result: answered
 - id: Q1.7
-  question: 反応したルールは、どう読めばよいか
+  question: 検知したルールは、どう読めばよいか
   parent: Q1
   evidence_type: 公式の設定ガイド
   priority: high
@@ -77,11 +77,11 @@
   perspective: null
   result: answered
 - id: Q2
-  question: 調整を始める前に、何を整えるか
+  question: 調整を始める前に、何を準備するか
   parent: Q0
-  axis: 基本ポリシー、変数、ホストの情報、モード
+  axis: 基本ポリシー、変数、ホスト情報、モード
 - id: Q2.1
-  question: 侵入ポリシーは、どれを土台に作るか
+  question: 侵入ポリシーは、どの基本ポリシーを元に作るか
   parent: Q2
   evidence_type: 公式の設定ガイド
   priority: high
@@ -95,7 +95,7 @@
   perspective: null
   result: disputed
 - id: Q2.3
-  question: ホストの情報は、どう集め、何に使うか
+  question: ホスト情報は、どう集め、何に使うか
   parent: Q2
   evidence_type: 公式の設定ガイド
   priority: high
@@ -109,7 +109,7 @@
   perspective: null
   result: answered
 - id: Q3
-  question: アラートが誤検知かどうかを、どう確かめるか
+  question: アラートが誤検知かどうかを、どう確認するか
   parent: Q0
   axis: 調べる順、影響レベル、パケットとルール、原因
 - id: Q3.1
@@ -127,14 +127,14 @@
   perspective: データの限界
   result: answered
 - id: Q3.3
-  question: 一致した通信とルールは、どう確かめるか
+  question: 一致した通信とルールは、どう確認するか
   parent: Q3
   evidence_type: 公式の設定ガイド
   priority: high
   perspective: null
   result: answered
 - id: Q3.4
-  question: 反応した原因は、何が考えられるか
+  question: 検知した原因は、何が考えられるか
   parent: Q3
   evidence_type: 公式の設定ガイド
   priority: high
@@ -143,7 +143,7 @@
 - id: Q4
   question: 侵入防御の誤検知を減らす方法を、どう選び、どう設定するか
   parent: Q0
-  axis: 選び方、対象の通信、ルールの動作、件数、自作のルール
+  axis: 選び方、対象通信、ルールの動作、件数、自作ルール
 - id: Q4.1
   question: 調整の方法には何があり、どれから考えるか
   parent: Q4
@@ -166,32 +166,32 @@
   perspective: null
   result: answered
 - id: Q4.4
-  question: イベントの件数だけを減らすには、どうするか
+  question: イベント件数だけを減らすには、どうするか
   parent: Q4
   evidence_type: 公式の設定ガイド
   priority: high
   perspective: null
   result: answered
 - id: Q4.5
-  question: 自作のルールは、どう扱えばよいか
+  question: 自作ルールは、どう扱えばよいか
   parent: Q4
   evidence_type: 公式の設定ガイド
   priority: high
   perspective: null
   result: answered
 - id: Q5
-  question: 侵入防御のほかの機能の誤検知を、どう減らすか
+  question: 侵入防御以外の機能で起きる誤検知を、どう減らすか
   parent: Q0
   axis: 機能の種類
 - id: Q5.1
-  question: EVE は、どう始め、誤検知をどう直すか
+  question: EVE は、どう始め、誤検知をどう対処するか
   parent: Q5
   evidence_type: 公式の設定ガイド
   priority: high
   perspective: null
   result: answered
 - id: Q5.2
-  question: ポートスキャンの検出は、どう始め、どう直すか
+  question: ポートスキャン検出は、どう始め、どう対処するか
   parent: Q5
   evidence_type: 公式の設定ガイド
   priority: high
@@ -212,18 +212,18 @@
   perspective: null
   result: answered
 - id: Q5.5
-  question: ファイルの誤った判定は、どう直すか
+  question: ファイルの誤った判定は、どう対処するか
   parent: Q5
   evidence_type: 公式の設定ガイド
   priority: high
   perspective: null
   result: answered
 - id: Q6
-  question: 調整した後に、何を確かめ、どう保つか
+  question: 調整した後に、何を確認し、どう維持するか
   parent: Q0
   axis: 適用、戻し方、見直し、例
 - id: Q6.1
-  question: 変更を、どう適用し、何を確かめるか
+  question: 変更を、どう適用し、何を確認するか
   parent: Q6
   evidence_type: 公式の設定ガイド
   priority: high
@@ -251,7 +251,7 @@
   perspective: null
   result: answered
 - id: Q6.5
-  question: 業務の通信でイベントが出たら、どう調整するか
+  question: 業務通信でイベントが出たら、どう調整するか
   parent: Q6
   evidence_type: 公式の設定ガイド
   priority: high

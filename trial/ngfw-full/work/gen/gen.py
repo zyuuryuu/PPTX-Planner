@@ -32,6 +32,7 @@ for c in CH:
 # --- 事実
 SRC={}
 exec(open(R+'work/gen/srcnames.py').read())
+_w={'__name__':'wording'}; exec(open(R+'work/gen/wording.py').read(),_w); WORD=_w['fix']
 old=L(O+'01-sources.yaml');new=[]
 fix={r['id']:r for k in '123' for r in L(f'trial/ngfw-full/work/gen/res{k}.yaml')} if __import__('os').path.exists('trial/ngfw-full/work/gen/res1.yaml') else {}
 exec(open(R+'work/gen/factfix.py').read())
@@ -53,13 +54,14 @@ for f in old:
 S=[]
 for f in sorted(new,key=lambda f:int(f['id'][1:])):
     if f['id'] in OLDFIX: f.update(OLDFIX[f['id']])
+    f['statement']=WORD(f['statement']); f['qualifiers']=[WORD(x) for x in f.get('qualifiers') or []]
     if f['id'] not in use: continue
     f['answers']=sorted(set(use[f['id']]),key=use[f['id']].index); f['stance']={'H1':'supports' if f['id'] in('F039','F020','F041') else 'neutral','H2':'contradicts' if f['id']=='F020' else 'neutral','H3':'neutral'}; f['verified']=True; S.append(f)
 W('01-sources.yaml',S); F={f['id']:f for f in S}
 miss=[e for e in use if e not in F]; assert not miss,miss
 # --- 問い
-QT={'1':'Firepower と呼ばれる製品は、通信をどう検査し、結果をどこに記録するか','2':'調整を始める前に、何を整えるか','3':'アラートが誤検知かどうかを、どう確かめるか','4':'侵入防御の誤検知を減らす方法を、どう選び、どう設定するか','5':'侵入防御のほかの機能の誤検知を、どう減らすか','6':'調整した後に、何を確かめ、どう保つか'}
-AX={'1':'製品、検査の順、ルール、画面','2':'基本ポリシー、変数、ホストの情報、モード','3':'調べる順、影響レベル、パケットとルール、原因','4':'選び方、対象の通信、ルールの動作、件数、自作のルール','5':'機能の種類','6':'適用、戻し方、見直し、例'}
+QT={'1':'Firepower と呼ばれる製品は、通信をどう検査し、結果をどこに記録するか','2':'調整を始める前に、何を準備するか','3':'アラートが誤検知かどうかを、どう確認するか','4':'侵入防御の誤検知を減らす方法を、どう選び、どう設定するか','5':'侵入防御以外の機能で起きる誤検知を、どう減らすか','6':'調整した後に、何を確認し、どう維持するか'}
+AX={'1':'製品、検査の順、ルール、画面','2':'基本ポリシー、変数、ホスト情報、モード','3':'調べる順、影響レベル、パケットとルール、原因','4':'選び方、対象通信、ルールの動作、件数、自作ルール','5':'機能の種類','6':'適用、戻し方、見直し、例'}
 P=[dict(id='Q0',question='検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか',parent=None,axis='仕組みの理解、準備、原因の確認、調整の方法、侵入防御のほかの機能、調整の後')]
 for q in '123456':
     P.append(dict(id='Q'+q,question=QT[q],parent='Q0',axis=AX[q]))
@@ -67,12 +69,12 @@ for q in '123456':
         for s in c['secs']:
             if s['q'].split('.')[0]=='Q'+q: P.append(dict(id=s['q'],question=s['question'],parent='Q'+q,evidence_type='公式の設定ガイド',priority='high',perspective=PERSP.get(s['q']),result='answered' if s['q'] not in DISP else 'disputed'))
 W('01-plan.yaml',P)
-CLAIM={'C1':'通信は決まった順に検査され、侵入のルールに一致した通信は、侵入イベントとして残る',
-'C2':'推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる',
-'C3':'誤検知かどうかは件数や影響レベルだけで決めず、一致した理由とパケットから原因を見分ける',
-'C4':'方法ごとの影響を比べ、影響の範囲がいちばん狭いものを選ぶ',
-'C5':'EVE、ポートスキャン、独自のフィードは監視か検出だけで始め、誤った遮断と判定は例外の登録で直す',
-'C6':'大きな検査の変更の前後を比べ、戻す手順を備え、残した設定と例外の登録を定期的に見直す'}
+CLAIM={'C1':'通信は決まった順に検査され、侵入ルールに一致した通信は、侵入イベントとして残る',
+'C2':'推奨の基本ポリシー、保護対象のネットワーク、ホスト情報を設定し、検知モードで確認する',
+'C3':'誤検知かどうかは件数や影響レベルだけで決めず、一致した理由とパケットから原因を判断する',
+'C4':'調整方法ごとの影響を比較し、影響範囲がもっとも狭いものを選ぶ',
+'C5':'EVE、ポートスキャン、独自フィードは監視か検出だけで始め、誤った遮断と判定には例外の登録で対処する',
+'C6':'検査を大きく変更するときは前後を比較し、戻す手順を用意し、残した設定と例外の登録を定期的に見直す'}
 CEV={'C1':['F210','F203','F401','F608'],'C2':['F002','F005','F009','F013'],'C3':['F078','F017','F019','F020','F021'],'C4':['F039','F023','F029','F035','F041'],'C5':['F050','F055','F061','F062'],'C6':['F045','F043','F048','F070']}
 def nc(ids,a,why):
     r=[];s=set()
@@ -94,15 +96,15 @@ for q in '123456':
     if m: d['not_copied']=list({y['qualifier']:y for y in m}.values())
     d['from']=ks; d['assumes']=[]; A.append(d)
     carried['Q'+q]=sorted({x for k in ks for x in carried[k] if x in a})
-ANS='検査の仕組みと土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視か検出だけで始めて例外の登録で直す'
+ANS='検査の仕組みを理解して準備を整え、原因を確認し、影響範囲がもっとも狭い方法で調整し、変更前後を比較する。侵入防御以外の機能は、監視か検出だけで始めて例外の登録で対処する'
 d=dict(question='Q0',answer=ANS); m=[{'qualifier':x,'reason':f'Q{q} の答えの限定で、この答えはその細部を述べない'} for q in '123456' for x in carried['Q'+q] if x not in ANS]
 if m:d['not_copied']=m
 d['from']=['Q'+q for q in '123456'];d['assumes']=[];A.append(d);W('02-answers.yaml',A)
 C=[]
 for k,v in CLAIM.items():
     C.append(dict(id=k,statement=v,not_copied=nc(CEV[k],v,'事実 {f} の限定で、この文はその細部を述べない。章のスライドが述べる'),question='Q'+k[1:],evidence=CEV[k],assumes=[],objections=[]))
-C[3]['objections']=[dict(objection='信頼する通信なら、検査から外すほうが早いのではないか',response='Fastpath は、以後の全ての検査と処理を通さない。信頼でき、効果がない通信に限って使う',evidence=['F023','F026']),dict(objection='しきい値や抑制は全てのポリシーに効くため、狭い変更のつもりでも、攻撃のイベントを見落とすのではないか',response='抑制としきい値は、Snort 3 では全てのポリシーに効き、イベントが出ないまま通信が落ちる場合もある。使う前に、減らすものを確かめる',evidence=['F035','F036','F037'])]
-SUM='誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE（暗号化通信の分析）などの機能は、監視か検出だけで始める'
+C[3]['objections']=[dict(objection='信頼する通信なら、検査から外すほうが早いのではないか',response='Fastpath は、後続の検査と処理を全て省略する。信頼でき、効果がない通信に限って使う',evidence=['F023','F026']),dict(objection='しきい値や抑制は全てのポリシーに適用されるため、狭い変更のつもりでも、攻撃のイベントを見落とすのではないか',response='抑制としきい値は、Snort 3 では全てのポリシーに効き、イベントが出ないまま通信が落ちる場合もある。使う前に、減らすものを確認する',evidence=['F035','F036','F037'])]
+SUM='誤検知は、原因を確認し、影響範囲がもっとも狭い方法で調整し、変更前後を比較する。EVE（暗号化通信の分析）などの機能は、監視か検出だけで始める'
 snc=[{'qualifier':x,'reason':'主張の細部の限定で、要約は手順の順だけを述べる。章のスライドが述べる'} for x in sorted({x for c in C for e in c['evidence'] for x in F[e]['qualifiers'] if x in c['statement'] and x not in SUM})]
 W('02-claims.yaml',dict(answer=ANS,summary=SUM,summary_not_copied=snc,hypothesis='H1',axis='読み手の作業の段階(仕組みの理解、準備、原因の確認、侵入防御の調整、ほかの機能の調整、調整の後)',why=[],claims=C,contradictions=[]))
 # --- 章
@@ -121,7 +123,7 @@ for c in CH:
 W('03-chapters.yaml',dict(order=dict(conclusion='first',basis='time'),chapters=chs,omitted=[],contradictions=[],objections=[dict(claim='C4',index=0,to='body'),dict(claim='C4',index=1,to='body')]))
 # --- ストーリーライン
 SL=[];sid={x['title']:x['id'] for c in CH for s in c['secs'] for x in s['slides']}
-OBJ={sid['Fastpath を使う条件']:0,sid['抑制に残る影響']:1}
+OBJ={sid['Fastpath を使う条件']:0,sid['抑制後も残る影響']:1}
 for c in CH:
     for s in c['secs']:
         for x in s['slides']:
@@ -151,6 +153,8 @@ for x,y in BR: assert b.count(x)==1,x; b=b.replace(x,y)
 open(R+'00-brief.md','w').write(b)
 sty=open(O+'style.yaml').read()
 for x,y in ST: assert sty.count(x)==1,x; sty=sty.replace(x,y)
+sty=sty.replace('max_no_chain: 2 ','max_no_chain: 1 ')   # 「AのBのC」を止める(2026-12-25 オーナーの指摘)
+sty+=open(R+'work/gen/figure_labels.yaml').read()
 open(R+'style.yaml','w').write(sty)
 # --- 工程5の骨組み
 REL=dict(S='structure',C='contrast-options',B='contrast-before-after',P='process',F='branching-flow',K='causality',L='list',T='statement')

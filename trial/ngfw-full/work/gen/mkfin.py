@@ -9,7 +9,7 @@ for l in open(D+'work/gen/layout.txt'):
     m=re.match(r'(ch(\d+)-s(\d+)) (.+)',l.rstrip('\n'))
     if m: S.setdefault(int(m[2]),{})[int(m[3])]=m[4]
 for n in map(int,sys.argv[1:] or S):
-    o=[f'"""第{n}章の組み立て。work/gen/layout.txt から書いた。"""','from blocks import *','']
+    o=[f'"""第{n}章の組み立て。work/gen/layout.txt から書いた。"""','from figs import *','']
     ids=[i for i in rev if re.match(rf'ch{n}-',i)]
     for i in ids:
         f=i.split('-')[1]
