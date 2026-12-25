@@ -1,0 +1,395 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch2
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測を示すスライド(ch3-s4、ch4-s3、ch4-s6、ch4-s8、ch4-s9)は、左に根拠の事実、中央に予測と確度と確率の幅、右に外れたと判断する条件を置く並びにそろえる
+  - 事実と予測を同じスライドに置くときは、欄を分け、印と色で見分けられるようにする。色だけで区別しない
+  - 資料の予測は次の8件である。1 脆弱性の悪用が入口の首位を保つ(高い)、2 自律した攻撃が主流になる(ごく低い)、3 中国系が境界の機器から日本の組織へ侵入する(高い)、4 中国系などが日本の重要インフラを止める破壊が公表される(ごく低い)
+  - 続き。5 北朝鮮系が採用と開発者から日本の組織へ侵入する(高い)、6 北朝鮮系の窃取額が10億ドル以上になる(高い)、7 ロシア系がウクライナの組織への攻撃を続ける(高い)、8 イラン系が産業用の制御装置への攻撃を続ける(やや高い)。1と2は ch3-s4、3と4は ch4-s3、5と6は ch4-s6、7は ch4-s8、8は ch4-s9 で示す
+  - 公表された例の件数は、割合や傾向として見せない
+  slides:
+  - id: ch2-s1
+    relation: process
+    real: false
+    reason: null
+  - id: ch2-s2
+    relation: distribution
+    real: false
+    reason: null
+  - id: ch2-s3
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch2-s4
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch2-s5
+    relation: item-comparison
+    real: false
+    reason: null
+slides:
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 事実からどう予測を導くのか
+  form: point
+  title: 事実から予測を導く推論の5段階
+  point: この資料は、過去の頻度を変化の要因で上げ下げし、反対の証拠と前提を確かめて確度を決める
+  qualifiers:
+  - サイバー攻撃に限らない研究
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.2
+  evidence:
+  - F215
+  - F216
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: 「確度が高い」とは何%か
+  form: point
+  title: 確度を表す四つの語と確率の幅
+  point: この資料の「確度は高い」は、英国政府の物差しの「highly likely」に当たる約80〜90%を指す
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.2
+  evidence:
+  - F213
+  - F214
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-2
+  question: 去年の予測は当たったのか
+  form: point
+  title: 2026年を対象とした予測の検証
+  point: Googleが2026年について出した予測は、ロシア系を除き、少なくとも一部が公表された事実と合う
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.1
+  evidence:
+  - F307
+  - F308
+  - F309
+  - F310
+  - F311
+  - F007
+  - F015
+  - F021
+  - F101
+  - F321
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-2
+  question: どの種類の予測が当たりやすいか
+  form: point
+  title: 通説に沿う予測と逆張りの的中率
+  point: 通説に沿う予測の的中率は68.1%で、逆張りの36.8%を上回った
+  qualifiers:
+  - 個人がAIで採点した、査読のない調査
+  - 逆張りは38件
+  not_copied:
+  - qualifier: サイバー攻撃に限らない研究
+    reason: 要点の範囲に関わらない。要点は的中率の調査の結果だけを述べ、この限定は、予測の改善の条件を扱う別の研究に付くため
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F218
+  - F216
+- id: ch2-s5
+  chapter: ch2
+  section: ch2-2
+  question: 公表された事案だけで見誤らないか
+  form: point
+  title: 公表された事案の偏り
+  point: 公表された統計は見つかった事案だけを数えるため、長く潜む諜報の動きは遅れて現れる
+  qualifiers:
+  - Mandiantが調べた事案
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.3
+  evidence:
+  - F109
+  - F220
+  - F223
+  - F224
+facts:
+- id: F007
+  statement: 米国の共同勧告は、中国系の集団QTFYが、未公開と公開済みの脆弱性で侵入すると述べている
+  kind: fact
+  source: FBIほか共同勧告 QTFY
+  as_of: '2026-08-26'
+  qualifiers: []
+  origin: FBI、NSA、CNMF
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F015
+  statement: 米欧などの共同勧告は、ロシアの情報機関FSBが、設定の弱い通信機器を世界で悪用し続けていると述べている
+  kind: fact
+  source: 米欧の共同勧告 FSB
+  as_of: 2026-07
+  qualifiers: []
+  origin: 米欧などの共同勧告（FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F021
+  statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F101
+  statement: Googleの脅威分析部門は、LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を初めて確認した
+  kind: fact
+  source: Google GTIG
+  as_of: '2026-11-16'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F109
+  statement: Mandiantが2025年に調べた事案のうち、諜報と北朝鮮のIT労働者による事案では、潜伏期間の中央値は122日だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  as_of: '2025-03-24'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F214
+  statement: 米国の情報機関が使う基準ICD 203は、可能性を表す語を、7段階に分けた確率の幅に対応させている
+  kind: fact
+  source: 米国 ICD 203 Analytic Standards
+  as_of: '2015-01-02'
+  qualifiers: []
+  origin: 米国国家情報長官室
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F215
+  statement: ICD 203は、分析の文書に、根拠の情報と、分析者の仮定や判断を区別するよう求めている
+  kind: fact
+  source: 米国 ICD 203 Analytic Standards
+  as_of: '2015-01-02'
+  qualifiers: []
+  origin: 米国国家情報長官室
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F216
+  statement: 地政学を扱う予測の研究は、予測の改善に、予測者の選抜、訓練、チーム化、成績の追跡、予測の統合が必要だとしている
+  kind: fact
+  source: Mellersほかの研究
+  as_of: '2019'
+  qualifiers:
+  - サイバー攻撃に限らない研究
+  origin: Mellersほか
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F218
+  statement: 個人がAIで採点した調査では、通説に沿う予測の的中率は68.1%で、逆張りの予測は36.8%だった
+  value: 68.1
+  unit: '%'
+  kind: fact
+  source: Anton Chuvakinの調査記事
+  as_of: '2026-12-22'
+  metric: T-m-hit
+  qualifiers:
+  - 個人がAIで採点した、査読のない調査
+  - 逆張りは38件
+  origin: Anton Chuvakin
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F220
+  statement: Mandiantが2025年に調べた事案では、潜伏期間の中央値は14日だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: '2026-03-23'
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F223
+  statement: EUのENISAは、公開の情報と任意の共有だけでは、脅威の全体像にならないと述べている
+  kind: fact
+  source: ENISA「Threat Landscape 2026」
+  as_of: 2026-09
+  qualifiers: []
+  origin: ENISA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F224
+  statement: ENISAは、報告の増加が、ある程度は、活動の増加を示すとは限らないと注意している
+  kind: fact
+  source: ENISA「Threat Landscape 2026」
+  as_of: 2026-09
+  qualifiers: []
+  origin: ENISA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F307
+  statement: Googleは2025年に、中国系の作戦量が2026年も他国を上回り、境界の機器と未公開の脆弱性を狙うと予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F308
+  statement: Googleは2025年に、ロシア系がウクライナでの戦術の支援より、長期の世界的な目標を優先すると予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F309
+  statement: Googleは2025年に、イラン系が諜報、破壊、政治的な主張を装う攻撃の境を曖昧にすると予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F310
+  statement: Googleは2025年に、北朝鮮系が資金の獲得と諜報を続け、IT労働者による活動の拡大を図ると予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F311
+  statement: Googleは2025年に、攻撃者によるAIの利用が、2026年に例外から常態に変わると予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F321
+  statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員に、偽の求人を直接送っていると警告している
+  kind: fact
+  source: FBI PSA261217
+  as_of: 2026-12-17
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

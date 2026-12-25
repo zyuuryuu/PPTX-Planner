@@ -1,0 +1,107 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: appendix
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測を示すスライド(ch3-s4、ch4-s3、ch4-s6、ch4-s8、ch4-s9)は、左に根拠の事実、中央に予測と確度と確率の幅、右に外れたと判断する条件を置く並びにそろえる
+  - 事実と予測を同じスライドに置くときは、欄を分け、印と色で見分けられるようにする。色だけで区別しない
+  - 資料の予測は次の8件である。1 脆弱性の悪用が入口の首位を保つ(高い)、2 自律した攻撃が主流になる(ごく低い)、3 中国系が境界の機器から日本の組織へ侵入する(高い)、4 中国系などが日本の重要インフラを止める破壊が公表される(ごく低い)
+  - 続き。5 北朝鮮系が採用と開発者から日本の組織へ侵入する(高い)、6 北朝鮮系の窃取額が10億ドル以上になる(高い)、7 ロシア系がウクライナの組織への攻撃を続ける(高い)、8 イラン系が産業用の制御装置への攻撃を続ける(やや高い)。1と2は ch3-s4、3と4は ch4-s3、5と6は ch4-s6、7は ch4-s8、8は ch4-s9 で示す
+  - 公表された例の件数は、割合や傾向として見せない
+  slides:
+  - id: ap-s1
+    relation: structure
+    real: false
+    reason: null
+slides:
+- id: ap-s1
+  chapter: appendix
+  appendix_of: ch2-s5
+  question: 「中国系」という判断はどこまで確かか
+  title: 攻撃者を特定する判断の確かさ
+  point: 攻撃者の特定は、手口や基盤などの指標に基づく判断であり、確度を付けて公表された例がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.4
+  evidence:
+  - F027
+  - F028
+facts:
+- id: F027
+  statement: 英国のNCSCは、2021年に議員のメールを偵察したのは、ほぼ確実にAPT31だと評価した
+  kind: fact
+  source: 英NCSC（発表）
+  as_of: '2024-03-25'
+  qualifiers: []
+  origin: 英NCSC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F028
+  statement: 米国の情報機関は、攻撃者を特定する指標に、手口、基盤、マルウェア、意図、外部の組織が見つけた指標を挙げている
+  kind: fact
+  source: ODNI「A Guide to Cyber Attribution」
+  as_of: '2018'
+  qualifiers: []
+  origin: 米国家情報長官室（ODNI）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

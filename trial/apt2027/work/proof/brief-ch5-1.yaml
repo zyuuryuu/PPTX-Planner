@@ -1,0 +1,429 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch5
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測を示すスライド(ch3-s4、ch4-s3、ch4-s6、ch4-s8、ch4-s9)は、左に根拠の事実、中央に予測と確度と確率の幅、右に外れたと判断する条件を置く並びにそろえる
+  - 事実と予測を同じスライドに置くときは、欄を分け、印と色で見分けられるようにする。色だけで区別しない
+  - 資料の予測は次の8件である。1 脆弱性の悪用が入口の首位を保つ(高い)、2 自律した攻撃が主流になる(ごく低い)、3 中国系が境界の機器から日本の組織へ侵入する(高い)、4 中国系などが日本の重要インフラを止める破壊が公表される(ごく低い)
+  - 続き。5 北朝鮮系が採用と開発者から日本の組織へ侵入する(高い)、6 北朝鮮系の窃取額が10億ドル以上になる(高い)、7 ロシア系がウクライナの組織への攻撃を続ける(高い)、8 イラン系が産業用の制御装置への攻撃を続ける(やや高い)。1と2は ch3-s4、3と4は ch4-s3、5と6は ch4-s6、7は ch4-s8、8は ch4-s9 で示す
+  - 公表された例の件数は、割合や傾向として見せない
+  slides:
+  - id: ch5-s1
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch5-s2
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch5-s3
+    relation: positioning
+    real: false
+    reason: null
+  - id: ch5-s4
+    relation: structure
+    real: false
+    reason: null
+  - id: ch5-s5
+    relation: structure
+    real: false
+    reason: null
+slides:
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 日本はどの攻撃者に狙われたのか
+  title: 国内の事案で名前が示された攻撃者
+  point: 日本では、MirrorFaceとTraderTraitorの攻撃に加え、北朝鮮のIT労働者による受注が確認された
+  qualifiers:
+  - 中国の関与が疑われると評価
+  - 件数は示されていない
+  - 国家の関与は示されていない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F331
+  - F120
+  - F121
+  - F325
+  - F303
+  objection:
+    claim: C3
+    index: 0
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 日本で、攻撃者はどこから入ったのか
+  title: 侵入の入口となった機器や組織
+  point: 日本での侵入の入口には、ネットワーク機器の脆弱性と、取引先の従業員への偽の採用があった
+  qualifiers:
+  - 中国の関与が疑われると評価
+  - 報道による
+  not_copied:
+  - qualifier: 被害組織へのアンケート
+    reason: 要点は公表された2件の例を述べ、この限定は補足の調査に付く。中身の、その調査の行に書く
+  - qualifier: 件数は示されていない
+    reason: 要点は公表された2件の例を述べ、この限定は補足の調査に付く。中身の、その調査の行に書く
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F331
+  - F332
+  - F111
+  - F301
+  objection:
+    claim: C4
+    index: 1
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-2
+  question: どの予測に先に備えるのか
+  title: 確度と国内での確認による予測の分類
+  point: 日本企業は、日本で例のある二つの入口への備えを、ロシア系とイラン系への備えより先に進めるとよい
+  qualifiers:
+  - 中国の関与が疑われると評価
+  - 戦争が続く間
+  not_copied:
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s1)に写す
+  - qualifier: 報道による
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s2)に写す
+  provenance: proposal
+  from:
+  - Q4.1
+  - Q4.2
+  evidence:
+  - F017
+  - F021
+  - F202
+  - F325
+  - F331
+  - F332
+  objection:
+    claim: C4
+    index: 0
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 境界の機器には、何をすればよいのか
+  title: 境界の機器に関する公的機関の勧告
+  point: 公的機関は境界の機器について、把握と更新、主なシステムからの分離、接続の基準づくりとログの保存を勧めている
+  qualifiers:
+  - 具体的な日数は示されていない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F225
+  - F227
+  - F228
+  - F229
+  - F327
+- id: ch5-s5
+  chapter: ch5
+  section: ch5-2
+  question: 採用と開発者に、何をするのか
+  title: 採用と開発者に関する公的機関の勧告
+  point: 採用と開発者への対策は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりである
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F322
+  - F323
+  - F324
+  - F326
+facts:
+- id: F017
+  statement: 米欧などの共同勧告は、2022年以降、西側の物流企業とIT企業がロシア軍の部隊に狙われる危険が高まったと述べている
+  kind: fact
+  source: 米欧の共同勧告 GRU
+  as_of: 2025-05
+  qualifiers: []
+  origin: 米欧などの共同勧告（NSA、CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F021
+  statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F111
+  statement: 警察庁の調査では、ランサムウェアが侵入した経路の約5割をVPN機器が占めた
+  value: 5
+  unit: 割
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  metric: T-m-vpn
+  qualifiers:
+  - 被害組織へのアンケート
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F120
+  statement: 警察庁などは、北朝鮮系のTraderTraitorが、DMM Bitcoinから約482億円の暗号資産を盗んだと特定した
+  value: 482
+  unit: 億円
+  kind: fact
+  source: 警察庁ほか 注意喚起
+  as_of: '2024-12-24'
+  metric: T-m-dmm
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F121
+  statement: JPCERT/CCは、APT-C-60による日本の組織への攻撃を、2026年も続けて確認している
+  kind: fact
+  source: JPCERT/CC Eyes
+  as_of: '2026-07-13'
+  qualifiers: []
+  origin: JPCERT/CC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F202
+  statement: ESETは、2027年も、ロシア系の集団がウクライナの組織への破壊と諜報を続ける見込み(likely)だと予測している
+  kind: fact
+  source: ESET 2027年予測
+  as_of: '2026-12-10'
+  qualifiers:
+  - 戦争が続く間
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F225
+  statement: NCSCなどは、網の境界にある機器を洗い出し、把握するよう勧めている
+  kind: fact
+  source: 英NCSCほか共同勧告 CSA260423
+  as_of: '2026-04-23'
+  qualifiers: []
+  origin: NCSC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F227
+  statement: NCSCなどは、VPNなどの接続について、通常の状況を比較の基準として定めるよう勧めている
+  kind: fact
+  source: 英NCSCほか共同勧告 CSA260423
+  as_of: '2026-04-23'
+  qualifiers: []
+  origin: NCSC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F228
+  statement: FBIなどは、機器のソフトウェアとファームウェアを最新にするよう勧めている
+  kind: fact
+  source: FBIほか共同勧告 QTFY
+  as_of: '2026-08-26'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F229
+  statement: FBIなどは、重要なシステムを境界の機器から分離するよう勧めている
+  kind: fact
+  source: FBIほか共同勧告 QTFY
+  as_of: '2026-08-26'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F301
+  statement: IPAは、対策が不十分な子会社、取引先、海外拠点を初めの侵入先にする手口があると説明している
+  kind: fact
+  source: IPA「情報セキュリティ白書2026」
+  as_of: 2026-10
+  qualifiers:
+  - 件数は示されていない
+  origin: IPA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F303
+  statement: 警察庁は、2026年上半期に、情報の窃取を狙うとみられる攻撃が政府機関や大手の製造業者に相次いだと述べている
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers:
+  - 国家の関与は示されていない
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F322
+  statement: FBIは、求人を持ちかけた会社の実在を、独立した複数の経路で従業員に確認させるよう勧めている
+  kind: fact
+  source: FBI PSA261217
+  as_of: 2026-12-17
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F323
+  statement: FBIは、社外の採用選考に関わるコードを、会社の端末で取得も実行もしないと定めるよう勧めている
+  kind: fact
+  source: FBI PSA261217
+  as_of: 2026-12-17
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F324
+  statement: FBIは、北朝鮮のIT労働者への対策に、多層の検知、アクセス制御、雇用中も続く本人確認を挙げている
+  kind: fact
+  source: FBI PSA261013
+  as_of: 2026-10-13
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F331
+  statement: 警察庁などは、2023年に、MirrorFaceがネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  as_of: '2025-01-08'
+  qualifiers:
+  - 中国の関与が疑われると評価
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F332
+  statement: FBIと警察庁などは、TraderTraitorが、暗号資産の管理ソフトを扱うGincoの従業員に、採用前の試験を装って接触したと発表した
+  kind: fact
+  source: Infosecurity Magazine（FBIほかの発表）
+  as_of: '2024-12-24'
+  qualifiers:
+  - 報道による
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F325
+  statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers:
+  - 件数は示されていない
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F326
+  statement: 各国が共同で出した注意喚起は、企業に、身分証明書の厳格な審査や対面での面接による本人確認の強化を求めている
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F327
+  statement: 米欧などの共同勧告は、改ざんできないログを、調査に足る期間、集約して保存するよう勧めている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  as_of: 2025-08-27
+  qualifiers:
+  - 具体的な日数は示されていない
+  origin: FBIなどの共同勧告
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

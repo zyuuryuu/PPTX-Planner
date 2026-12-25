@@ -1,0 +1,130 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch6
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測を示すスライド(ch3-s4、ch4-s3、ch4-s6、ch4-s8、ch4-s9)は、左に根拠の事実、中央に予測と確度と確率の幅、右に外れたと判断する条件を置く並びにそろえる
+  - 事実と予測を同じスライドに置くときは、欄を分け、印と色で見分けられるようにする。色だけで区別しない
+  - 資料の予測は次の8件である。1 脆弱性の悪用が入口の首位を保つ(高い)、2 自律した攻撃が主流になる(ごく低い)、3 中国系が境界の機器から日本の組織へ侵入する(高い)、4 中国系などが日本の重要インフラを止める破壊が公表される(ごく低い)
+  - 続き。5 北朝鮮系が採用と開発者から日本の組織へ侵入する(高い)、6 北朝鮮系の窃取額が10億ドル以上になる(高い)、7 ロシア系がウクライナの組織への攻撃を続ける(高い)、8 イラン系が産業用の制御装置への攻撃を続ける(やや高い)。1と2は ch3-s4、3と4は ch4-s3、5と6は ch4-s6、7は ch4-s8、8は ch4-s9 で示す
+  - 公表された例の件数は、割合や傾向として見せない
+  slides:
+  - id: ch6-s1
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch6-s2
+    relation: schedule
+    real: false
+    reason: null
+slides:
+- id: ch6-s1
+  chapter: ch6
+  section: ch6-1
+  question: 予測が外れそうだと、何で気づくのか
+  title: 予測ごとの兆候、確認先と対応
+  point: null
+  role: reference
+  required: null
+  qualifiers:
+  - Mandiantの推定
+  not_copied: []
+  provenance: proposal
+  from: []
+  evidence:
+  - F108
+  objection: null
+  contradiction: null
+- id: ch6-s2
+  chapter: ch6
+  section: ch6-1
+  question: 誰が、何を、いつまでに始めるのか
+  title: 2027年度の担当と期限
+  point_from: section
+  role: null
+  required: null
+  provenance: proposal
+  from: []
+  evidence:
+  - F116
+  objection: null
+  contradiction: null
+  section_point: null
+facts:
+- id: F108
+  statement: Mandiantの推定では、脆弱性の悪用は、平均して修正の公開より7日早く始まる
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantの推定
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F116
+  statement: 基幹インフラ事業者は、導入済みの特定重要電子計算機について、製品名などを2027年3月までに所管の大臣に届け出る
+  kind: fact
+  source: 内閣官房ほか 説明資料
+  as_of: 2026-09
+  qualifiers: []
+  origin: 内閣官房・内閣府
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
