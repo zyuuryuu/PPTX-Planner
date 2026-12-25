@@ -1,0 +1,78 @@
+slides:
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 事実からどう予測を導くのか
+  form: point
+  title: 事実から予測を導く推論の5段階
+  point: 予測の確度は、過去の頻度を変化の要因で上げ下げし、反対の証拠を確かめて決める
+  qualifiers:
+  - サイバー攻撃に限らない研究
+  not_copied: []
+  provenance: proposal
+  from: [Q1.2]
+  evidence: [F215, F216]
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: "「確度が高い」とは何%か"
+  form: point
+  title: 確度を表す4つの語と確率の幅
+  point: "「確度は高い」は、英国政府が使う確率の物差しの「highly likely」に当たる約80〜90%を指す"
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from: [Q1.2]
+  evidence: [F213, F214]
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-2
+  question: 去年の予測は当たったのか
+  form: point
+  title: 2026年を対象とした予測の検証
+  point: Googleが2026年について出した予測5件のうち、4件は、公表された事実と方向が合う
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from: [Q1.1]
+  evidence: [F307, F308, F309, F310, F311, F007, F015, F021, F101, F321]
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-2
+  question: どの種類の予測が当たりやすいか
+  form: point
+  title: 通説に沿う予測と逆張りの的中率
+  point: 通説に沿う予測の的中率は68.1%で、逆張りの予測の36.8%を上回った
+  qualifiers:
+  - 査読のない調査
+  - 逆張りは38件
+  not_copied:
+  - qualifier: サイバー攻撃に限らない研究
+    reason: 要点の範囲に関わらない。要点は的中率の調査の結果だけを述べ、この限定は、予測の改善の条件を扱う別の研究に付くため
+  provenance: cited
+  from: [Q1.1]
+  evidence: [F218, F216]
+- id: ch2-s5
+  chapter: ch2
+  section: ch2-2
+  question: 公表された事案だけで見誤らないか
+  form: point
+  title: 公表された事案の偏り
+  point: 2025年は、諜報と北朝鮮のIT労働者による事案が、潜伏期間の中央値122日で、全体の14日より遅く見つかった
+  qualifiers:
+  - 同社が調べた事案
+  not_copied: []
+  provenance: cited
+  from: [Q1.3]
+  evidence: [F109, F220, F223, F224]
+new_terms:
+- term: 過去の頻度
+  definition: 予測する動きと同じ種類の出来事が、過去に起きた割合。推論の出発点に置く
+- term: 逆張り
+  definition: 通説と反対の見通しを述べること
+issues:
+- "ch2-s1: 5段階の手順を直接裏づける事実がない。F215は情報と判断の区別、F216は予測者の選抜や訓練などを述べるだけで、過去の頻度と反対の証拠に触れていない。手順はこの資料の提案として書いた"
+- "ch2-s2: provenanceはcitedだが、「確度は高い」と「highly likely」の対応づけは、この資料の判断である。また、「確度は低い」と「確度はごく低い」の幅は、F213とF214の文に数値がなく、作業票では裏づけを確かめられない"
+- "ch2-s3: 4件の「方向が合う」は、骨組みの判断に従った。根拠の事実は、予測の一部だけに対応する。F007は中国系の作戦量が他国を上回ることを、F021は諜報や政治的な主張との境の曖昧化を、F101はAIの利用の常態化を、F321はIT労働者による活動の拡大を示していない。中身に、合う部分と確かめられない部分を分けて書く必要がある"
+- "ch2-s4: F218の「個人がAIで採点した調査」という条件が、qualifiersに登録されていない。脚注に加える必要がある"
+- "ch2-s5: F109の122日は、諜報だけの値ではなく、北朝鮮のIT労働者による事案を含む。骨組みのgistは諜報の事案とだけ述べているため、要点では両方を書いた"

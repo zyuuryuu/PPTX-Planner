@@ -1,0 +1,84 @@
+task: inspect-sources
+target: 01-sources.yaml
+commit: 79631f3
+round: 1
+model: claude-sonnet-5-6
+results:
+  - {check: K01-08, item: F113, verdict: pass, quote: 令和9（2027）年3月19日～9月26日 / 旧上瀬谷通信施設の一部（横浜市）}
+  - {check: K01-10, item: F113, verdict: pass, quote: 令和9（2027）年3月19日～9月26日 / 旧上瀬谷通信施設の一部（横浜市）}
+  - {check: K01-08, item: F114, verdict: pass, quote: China expects to be able to fight and win a war on Taiwan by the end of 2027.}
+  - {check: K01-10, item: F114, verdict: pass, quote: China expects to be able to fight and win a war on Taiwan by the end of 2027.}
+  - {check: K01-08, item: F115, verdict: pass, quote: 令和9年11月までに施行 / 通信情報の利用については一部を除き２年６月を超えない範囲内において政令で定める日（スライド24） / 同月23日に公布（スライド6）}
+  - {check: K01-10, item: F115, verdict: pass, quote: 令和9年11月までに施行 / 通信情報の利用については一部を除き２年６月を超えない範囲内において政令で定める日（スライド24） / 同月23日に公布（スライド6）}
+  - {check: K01-08, item: F116, verdict: pass, quote: 導入済の特定重要電子計算機の製品名等を来年３月までに事業所管大臣に届出}
+  - {check: K01-10, item: F116, verdict: pass, quote: 導入済の特定重要電子計算機の製品名等を来年３月までに事業所管大臣に届出}
+  - {check: K01-08, item: F117, verdict: pass, quote: The main obligations introduced by the Act will apply from 11 December 2027}
+  - {check: K01-10, item: F117, verdict: pass, quote: The main obligations introduced by the Act will apply from 11 December 2027}
+  - {check: K01-08, item: F118, verdict: fail, quote: 'CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be required to be CNSA 2.0 compliant', reason: 引用が文末の例外条件を落としている。原文は続けて "unless otherwise noted." と述べる。}
+  - {check: K01-10, item: F118, verdict: fail, quote: unless otherwise noted., reason: 'statement と qualifiers に例外条件がない。原文: "unless otherwise noted."'}
+  - {check: K01-08, item: F119, verdict: fail, quote: 令和元年頃から日本国内の組織、事業者及び個人に対して、情報窃取を目的としたサイバー攻撃を行っていたことを確認し, reason: 引用が述語の前で切れ、確認した内容の範囲を落としている。原文は続けて「情報窃取を目的としたサイバー攻撃を行っていたことを確認し」と述べる。}
+  - {check: K01-10, item: F119, verdict: fail, quote: 情報窃取を目的としたサイバー攻撃を行っていたことを確認し, reason: statement は「情報を窃取したと確認した」とする。原文が確認したのは「情報窃取を目的としたサイバー攻撃を行っていたこと」で、窃取の成立ではない。}
+  - {check: K01-08, item: F120, verdict: pass, quote: 約 482 億円相当の暗号資産を窃取したことを特定したと公表しました。}
+  - {check: K01-10, item: F120, verdict: fail, quote: 約 482 億円相当の暗号資産を窃取したことを特定したと公表しました。, reason: qualifiers の「窃取は2024年5月」が出典にない。本文の日付は「本日（令和６年 12 月 24 日）」などの公表や過去の注意喚起の日付で、窃取の時期の記述は見つからない。}
+  - {check: K01-08, item: F121, verdict: pass, quote: JPCERT/CC has continued to observe similar attack activity}
+  - {check: K01-10, item: F121, verdict: pass, quote: JPCERT/CC has continued to observe similar attack activity}
+  - {check: K01-08, item: F122, verdict: pass, quote: 不正アクセスがあり、当該サーバに保存されていた個人情報が外部に漏えいした可能性がある}
+  - {check: K01-10, item: F122, verdict: pass, quote: 不正アクセスがあり、当該サーバに保存されていた個人情報が外部に漏えいした可能性がある}
+  - {check: K01-08, item: F201, verdict: pass, quote: China-aligned groups are expected to maintain their strategic focus on espionage}
+  - {check: K01-10, item: F201, verdict: pass, quote: China-aligned groups are expected to maintain their strategic focus on espionage}
+  - {check: K01-08, item: F202, verdict: pass, quote: Russia-aligned groups will likely keep targeting Ukrainian organizations}
+  - {check: K01-10, item: F202, verdict: pass, quote: Russia-aligned groups will likely keep targeting Ukrainian organizations}
+  - {check: K01-08, item: F203, verdict: pass, quote: Fully autonomous campaigns by advanced persistent threat (APT) groups are unlikely to become the norm in 2027}
+  - {check: K01-10, item: F203, verdict: pass, quote: Fully autonomous campaigns by advanced persistent threat (APT) groups are unlikely to become the norm in 2027}
+  - {check: K01-08, item: F204, verdict: pass, quote: 'likely to remain early adopters of tools / operations, including automated penetration-testing frameworks such as ARTEX'}
+  - {check: K01-10, item: F204, verdict: pass, quote: 'likely to remain early adopters of tools / operations, including automated penetration-testing frameworks such as ARTEX'}
+  - {check: K01-08, item: F205, verdict: pass, quote: 'By 2028, it is highly likely that Russia, China and other nation states will routinely use AI-cyber'}
+  - {check: K01-10, item: F205, verdict: fail, quote: 'By 2028, it is highly likely that Russia, China and other nation states will routinely use AI-cyber', reason: 原文は "it is highly likely" だが、statement は「可能性が高い」と述べ、確度を1段弱めている（qualifiers の「非常に可能性が高い」とも食い違う）。}
+  - {check: K01-08, item: F206, verdict: pass, quote: China is the most active and persistent cyber threat}
+  - {check: K01-10, item: F206, verdict: pass, quote: China is the most active and persistent cyber threat}
+  - {check: K01-08, item: F207, verdict: pass, quote: 'state-sponsored espionage actors often avoid loud, hyper-fast automated scripts'}
+  - {check: K01-10, item: F207, verdict: pass, quote: 'state-sponsored espionage actors often avoid loud, hyper-fast automated scripts'}
+  - {check: K01-08, item: F208, verdict: pass, quote: 'The development of fully automated, end-to-end advanced cyber attacks is unlikely to 2027.'}
+  - {check: K01-10, item: F208, verdict: pass, quote: 'The development of fully automated, end-to-end advanced cyber attacks is unlikely to 2027.'}
+  - {check: K01-08, item: F209, verdict: fail, quote: rather than autonomously conducting end-to-end attacks., reason: '引用が主体と確度を落としている。原文の文頭は "It is highly likely AI will continue to be integrated into threat actors’ cyber operations,"。'}
+  - {check: K01-10, item: F209, verdict: pass, quote: 'It is highly likely AI will continue to be integrated into threat actors’ cyber operations,'}
+  - {check: K01-08, item: F210, verdict: pass, quote: 'as capabilities evolve, we suspect these operations will continue to move further along the autonomous scale'}
+  - {check: K01-10, item: F210, verdict: fail, quote: 'as capabilities evolve, we suspect these operations will continue to move further along the autonomous scale', reason: qualifiers に条件と対象の範囲がない。原文は "as capabilities evolve" を条件とし、対象を "these operations"（直前で述べた枠組みを使う作戦）とする。}
+  - {check: K01-08, item: F211, verdict: pass, quote: Whether attackers or defenders will benefit more from AI assistance remains uncertain.}
+  - {check: K01-10, item: F211, verdict: fail, quote: Whether attackers or defenders will benefit more from AI assistance remains uncertain., reason: 'statement と qualifiers にサイバー攻撃の分野という範囲がない。原文の文は "Cyberattacks:" の項にある。'}
+  - {check: K01-08, item: F212, verdict: pass, quote: 'an automated cyber actor, using frontier AI, which is no longer under its operator''s control'}
+  - {check: K01-10, item: F212, verdict: fail, quote: 'A new threat has emerged in the form of an automated cyber actor, using frontier AI', reason: 'qualifiers にシナリオの前提がない。原文の見出しは "Pessimistic scenario: AI-cyber capability proliferation far outstrips the UK''s defensive ability"。'}
+  - {check: K01-08, item: F213, verdict: pass, quote: '≈80% - ≈90%: Highly Likely'}
+  - {check: K01-10, item: F213, verdict: pass, quote: '≈80% - ≈90%: Highly Likely'}
+  - {check: K01-08, item: F214, verdict: pass, quote: 01-05% 05-20% 20-45% 45-55% 55-80% 80-95% 95-99%}
+  - {check: K01-10, item: F214, verdict: pass, quote: 01-05% 05-20% 20-45% 45-55% 55-80% 80-95% 95-99%}
+  - {check: K01-08, item: F215, verdict: pass, quote: Analytic products should clearly distinguish statements … / from statements that convey assumptions / or judgments.}
+  - {check: K01-10, item: F215, verdict: pass, quote: Analytic products should clearly distinguish statements … / from statements that convey assumptions / or judgments.}
+  - {check: K01-08, item: F216, verdict: pass, quote: 'Better forecasts require identifying, training, teaming, and tracking forecasters, and optimally aggregating their forecasts.'}
+  - {check: K01-10, item: F216, verdict: fail, quote: 'Better forecasts require identifying, training, teaming, and tracking forecasters, and optimally aggregating their forecasts.', reason: 'statement は訓練とチーム化だけを必要とし、qualifiers も他の要素を挙げない。原文は "identifying, training, teaming, and tracking forecasters, and optimally aggregating their forecasts" を必要とする。'}
+  - {check: K01-08, item: F217, verdict: pass, quote: Superforecasters had the lowest Brier scores}
+  - {check: K01-10, item: F217, verdict: pass, quote: Superforecasters had the lowest Brier scores}
+  - {check: K01-08, item: F218, verdict: pass, quote: Consensus calls win 68.1%; calls built on a contrarian thesis win 36.8% (n=38).}
+  - {check: K01-10, item: F218, verdict: pass, quote: Consensus calls win 68.1%; calls built on a contrarian thesis win 36.8% (n=38).}
+  - {check: K01-08, item: F219, verdict: pass, quote: 'Russia, China, Iran, and North Korea will remain active'}
+  - {check: K01-10, item: F219, verdict: pass, quote: 'Russia, China, Iran, and North Korea will remain active'}
+  - {check: K01-08, item: F220, verdict: pass, quote: Global median dwell time rose to 14 days from 11 days.}
+  - {check: K01-10, item: F220, verdict: pass, quote: Global median dwell time rose to 14 days from 11 days.}
+  - {check: K01-08, item: F221, verdict: pass, quote: the median dwell time for both categories was 122 days.}
+  - {check: K01-10, item: F221, verdict: pass, quote: the median dwell time for both categories was 122 days.}
+  - {check: K01-08, item: F222, verdict: pass, quote: 52% of the time organizations first detected evidence of malicious activity internally}
+  - {check: K01-10, item: F222, verdict: pass, quote: 52% of the time organizations first detected evidence of malicious activity internally}
+  - {check: K01-08, item: F223, verdict: pass, quote: open sources and information shared voluntarily do not constitute a complete picture}
+  - {check: K01-10, item: F223, verdict: pass, quote: open sources and information shared voluntarily do not constitute a complete picture}
+  - {check: K01-08, item: F224, verdict: fail, quote: increased reporting of a specific threat does not necessarily reflect an increased tempo of activity, reason: '引用が程度の限定を落としている。原文は "It should also be noted that, to some extent, increased reporting of a specific threat"。'}
+  - {check: K01-10, item: F224, verdict: fail, quote: 'to some extent, increased reporting of a specific threat', reason: 'qualifiers に程度の限定と理由がない。原文: "to some extent" / "but rather speaks to the audience''s interest, particularly linked to a specific geopolitical context."'}
+  - {check: K01-08, item: F225, verdict: pass, quote: Map and understand network edge devices}
+  - {check: K01-10, item: F225, verdict: pass, quote: Map and understand network edge devices}
+  - {check: K01-08, item: F226, verdict: pass, quote: Implement multi-factor authentication for remote connections.}
+  - {check: K01-10, item: F226, verdict: pass, quote: Implement multi-factor authentication for remote connections.}
+  - {check: K01-08, item: F227, verdict: pass, quote: 'Baseline normal connections, especially to corporate virtual private networks (VPNs)'}
+  - {check: K01-10, item: F227, verdict: pass, quote: 'Baseline normal connections, especially to corporate virtual private networks (VPNs)'}
+  - {check: K01-08, item: F228, verdict: pass, quote: Apply the latest software and firmware updates to your organization's devices}
+  - {check: K01-10, item: F228, verdict: pass, quote: Apply the latest software and firmware updates to your organization's devices}
+  - {check: K01-08, item: F229, verdict: pass, quote: Isolate critical systems from edge devices.}
+  - {check: K01-10, item: F229, verdict: pass, quote: Isolate critical systems from edge devices.}

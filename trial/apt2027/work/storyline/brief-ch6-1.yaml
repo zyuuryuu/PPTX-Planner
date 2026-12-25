@@ -1,0 +1,505 @@
+# 作業票 1/1
+# 工程4の作業票(tools/storyline_brief.py が作った。直さない)
+chapter_id: ch6
+states:
+  chapter: ch6
+  entry:
+    terms:
+    - 事実
+    - 予測
+    - 確度
+    accepted:
+    - C1
+    - C2
+    - C3
+    - C4
+    open_questions:
+    - いつまでに、誰が始めるのか
+  exit:
+    terms:
+    - 事実
+    - 予測
+    - 確度
+    accepted:
+    - C1
+    - C2
+    - C3
+    - C4
+    answered:
+    - いつまでに、誰が始めるのか
+    open_questions: []
+    concerns_answered: []
+note: tools/storyline_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+brief: '# ブリーフ
+
+
+  2027年に予想されるAPT(持続的標的型攻撃)の動向を予測し、備えの優先順位を示す資料。依頼者の言葉は `requests/` に置く。「推定」の項目は設計セッションが置いた前提で、依頼者に確かめていない。
+
+
+  ## 資料の型
+
+  - 状態: 推定
+
+
+  予測の調査報告(forecast-report)。付属の「調査報告」を基に、この資料用に定義した(`definitions/deck-type.yaml`)
+
+
+  ## 伝え方
+
+  - 状態: 推定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 推定
+
+
+  日本企業のセキュリティ責任者(CISO、SOCの統括)
+
+
+  ## 副次的な読み手
+
+  - 状態: 推定
+
+
+  SOCと脅威情報の担当者、予算を決める経営層
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 推定
+
+
+  ランサムウェア、脆弱性、多要素認証などの基本の用語。自社の対策の概要。攻撃者ごとの違いと、直近の事案の詳細は知らない。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 推定
+
+  - 立場: 中立
+
+  - 懸念: 予測は当たるのか。何を根拠にしているのか
+
+  - 懸念: 海外の話で、自社には関係がないのではないか
+
+  - 懸念: 結局、2027年度に何を優先すればよいのか
+
+
+  ## 目的
+
+  - 状態: 推定
+
+
+  読み手は、2027年のAPTの動きのうち、どれに先に備えるべきかを決められていない。読んだ後に、2027年度の対策の優先順位を決め、予測を見直すきっかけになる兆候の監視を始められる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 推定
+
+
+  2027年に、日本企業が優先して備えるべきAPTの動きはどれか
+
+
+  ## 扱わない範囲
+
+  - 状態: 推定
+
+
+  金銭だけを目的とする犯罪集団(国家との関係が公的機関に示されたものを除く)。攻撃の具体的な実行手順。個別の製品の比較。
+
+
+  ## 使われる場面
+
+  - 状態: 推定
+
+
+  2027年度の対策の計画を立てる会議の前に配り、会議で質疑する。
+
+
+  ## 書き手の立場
+
+  - 状態: 推定
+
+
+  読み手の組織の、脅威情報の担当者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 30
+
+  - 期限: なし
+
+  - 形式: PowerPoint
+
+  - 言語: 日本語
+
+  - 依頼者の要件: 予測と事実を分ける。推論の立て方を示す(`requests/A0-1.md`)
+
+
+  ## 外に出せない情報
+
+  - 状態: 推定
+
+
+  依頼者の氏名と連絡先。公開情報だけで作るため、ほかにない。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。公開されている報告書、政府の文書、法令を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 推定
+
+
+  調査の対象とする期間、地域、分野は何か: 事実は2024年から2026年12月まで。予測は2027年1月から12月まで。地域は世界を扱い、日本企業への影響で絞る。分野は限らない。
+
+  '
+deck_type:
+  id: forecast-report
+  name: 予測の調査報告
+  required_slides: []
+  annotation:
+    qualifiers: footnote
+    provenance: mark
+  limits: null
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+skeleton:
+  rules:
+  - 確度の語は、次の4つだけを使う。「確度は高い」=約80〜90%、「確度はやや高い」=約55〜75%、「確度は低い」=約25〜35%、「確度はごく低い」=約20%以下。「非常に」「極めて」は使わない
+  - 出典のある事実は「〜と述べている」「〜と評価している」「〜した」の形で書き、予測と提案は「〜する確度は高い」「〜する」の形で書く。1文に両方を混ぜない
+  - 境界の機器(VPN機器やルーターなど、社内の網と外の間に置く機器)、取引先、採用、開発者の語をそろえる。言い換えない
+  - 攻撃者は「中国系」「北朝鮮系」「ロシア系」「イラン系」と書く。国の名前だけで攻撃者を指さない
+  - 要点の数値は、根拠の事実にある数値だけを使う。予測の確率の幅は、要点に書かず、中身に書く
+  slides:
+  - id: ch6-s1
+    chapter: ch6
+    section: ch6-1
+    question: 予測が外れそうだと、何で気づくのか
+    form: role
+    role: reference
+    required: null
+    from: []
+    evidence:
+    - F108
+    provenance: proposal
+    objection: null
+    contradiction: null
+    gist: 予測ごとに、見る兆候、見る先、変わったときの対応
+  - id: ch6-s2
+    chapter: ch6
+    section: ch6-1
+    question: 誰が、何を、いつまでに始めるのか
+    form: point_from
+    role: null
+    required: null
+    from: []
+    evidence:
+    - F116
+    provenance: proposal
+    objection: null
+    contradiction: null
+    gist: 来年度の上期までの行動と、四半期ごとの見直し
+  other_chapters:
+  - id: ch1-s1
+    chapter: ch1
+    question: 先に備えるべき動きはどれか
+  - id: ch1-s2
+    chapter: ch1
+    question: どこまでが事実で、どこからが予測か
+  - id: ch1-s3
+    chapter: ch1
+    question: 2027年の予測は全部で何か
+  - id: ch2-s1
+    chapter: ch2
+    question: 事実からどう予測を導くのか
+  - id: ch2-s2
+    chapter: ch2
+    question: 「確度が高い」とは何%か
+  - id: ch2-s3
+    chapter: ch2
+    question: 去年の予測は当たったのか
+  - id: ch2-s4
+    chapter: ch2
+    question: どの種類の予測が当たりやすいか
+  - id: ch2-s5
+    chapter: ch2
+    question: 公表された事案だけで見誤らないか
+  - id: ch3-s1
+    chapter: ch3
+    question: AIによる攻撃は、もう起きているのか
+  - id: ch3-s2
+    chapter: ch3
+    question: AIはAPTの攻撃をどこまで変えるのか
+  - id: ch3-s3
+    chapter: ch3
+    question: 脆弱性はどれだけ早く悪用されるのか
+  - id: ch3-s4
+    chapter: ch3
+    question: 2027年に、AIと脆弱性はどう動くか
+  - id: ch3-s5
+    chapter: ch3
+    question: 2027年には何が予定されているのか
+  - id: ch3-s6
+    chapter: ch3
+    question: 2027年に台湾で衝突が起きるという意味か
+  - id: ch4-s1
+    chapter: ch4
+    question: 中国系は何を足場に侵入しているのか
+  - id: ch4-s2
+    chapter: ch4
+    question: 侵入した後、何をしているのか
+  - id: ch4-s3
+    chapter: ch4
+    question: 2027年に、中国系は日本へどう動くか
+  - id: ch4-s4
+    chapter: ch4
+    question: 北朝鮮系はどれだけ盗んでいるのか
+  - id: ch4-s5
+    chapter: ch4
+    question: 北朝鮮系はどこから会社に入るのか
+  - id: ch4-s6
+    chapter: ch4
+    question: 2027年に、北朝鮮系は日本へどう動くか
+  - id: ch4-s7
+    chapter: ch4
+    question: ロシア系は誰を狙ってきたのか
+  - id: ch4-s8
+    chapter: ch4
+    question: 2027年に、ロシア系はどう動くか
+  - id: ch4-s9
+    chapter: ch4
+    question: イラン系はどう動くか
+  - id: ch5-s1
+    chapter: ch5
+    question: 日本はどの攻撃者に狙われたのか
+  - id: ch5-s2
+    chapter: ch5
+    question: 国内では、どこが入口になったのか
+  - id: ch5-s3
+    chapter: ch5
+    question: どの予測に先に備えるのか
+  - id: ch5-s4
+    chapter: ch5
+    question: 境界の機器と取引先に、何をするのか
+  - id: ch5-s5
+    chapter: ch5
+    question: 採用と開発者に、何をするのか
+  - id: ap-s1
+    chapter: appendix
+    question: 「中国系」という判断はどこまで確かか
+chapter:
+  id: ch6
+  kind: closing
+  title: 2027年度の進め方
+  question: 何を、いつまでに始めるのか
+  point: セキュリティ責任者は、来年度の上期に二つの入口を点検し、予測を四半期ごとに見直す
+  sections:
+  - id: ch6-1
+    title: 点検と見直しの計画
+    point_from: chapter
+  slides: 2
+  slides_reason: 行動と見直しの時期を短く示すため
+answers: []
+facts:
+- id: F108
+  statement: Mandiantの推定では、脆弱性の悪用は、平均して修正の公開より7日早く始まる
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - 同社の推定
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F116
+  statement: 基幹インフラ事業者は、導入済みの特定重要電子計算機について、製品名などを2027年3月までに所管の大臣に届け出る
+  kind: fact
+  source: 内閣官房・内閣府「サイバー対処能力強化法等の施行について」
+  as_of: 2026-09
+  qualifiers: []
+  origin: 内閣官房・内閣府
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+terms:
+- id: T-m-vuln-mandiant
+  term: Mandiantの脆弱性の悪用の割合
+- id: T-m-vuln-verizon
+  term: Verizonの脆弱性の悪用の割合
+- id: T-m-vpn
+  term: VPN機器の割合
+- id: T-m-dmm
+  term: DMM Bitcoinの被害額
+- id: T-m-hit
+  term: 予測の的中率
+- id: T-m-selfdetect
+  term: 自ら気づいた割合
+- id: T-m-digital
+  term: 漏えいの件数
+- id: T-fact
+  term: 事実
+- id: T-forecast
+  term: 予測
+  kind: noun
+  definition: 2027年に起きることを、確度を付けて述べる文
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-likelihood
+  term: 確度
+- id: T-premise
+  term: 前提
+- id: T-inference
+  term: 推論
+- id: T-apt
+  term: APT
+- id: T-cn
+  term: 中国系
+- id: T-nk
+  term: 北朝鮮系
+- id: T-ru
+  term: ロシア系
+- id: T-ir
+  term: イラン系
+- id: T-edge
+  term: 境界の機器
+- id: T-partner
+  term: 取引先
+- id: T-dev
+  term: 開発者
+- id: T-itw
+  term: IT労働者
+- id: T-vuln
+  term: 脆弱性
+- id: T-cover
+  term: 秘匿の通信網
+- id: T-dwell
+  term: 潜伏期間
+- id: T-spy
+  term: 諜報
+- id: T-plc
+  term: 産業用の制御装置
+- id: T-sign
+  term: 兆候
+  kind: noun
+  definition: 予測が当たるか外れるかを示す、早めの変化
+  defined_in: ch6-s1
+  no_definition: null
+- id: T-llm
+  term: LLM
+- id: T-pqc
+  term: 耐量子暗号
+- id: T-tele
+  term: 通信情報
+- id: T-spec
+  term: 特定重要電子計算機
+- id: T-vt
+  term: Volt Typhoon
+- id: T-qtfy
+  term: QTFY
+- id: T-mf
+  term: MirrorFace
+- id: T-tt
+  term: TraderTraitor
+- id: T-c60
+  term: APT-C-60
+- id: T-fsb
+  term: FSB
+- id: T-binance
+  term: Binance
+- id: T-dmm
+  term: DMM Bitcoin
+- id: T-edr
+  term: EDR
+- id: T-vpn
+  term: VPN
+- id: T-ai
+  term: AI
+- id: T-log
+  term: ログ
+- id: T-ciso
+  term: CISO
+- id: T-soc
+  term: SOC
+- id: T-ncsc
+  term: NCSC
+- id: T-eset
+  term: ESET
+- id: T-gtig
+  term: Google
+- id: T-mandiant
+  term: Mandiant
+- id: T-verizon
+  term: Verizon
+- id: T-enisa
+  term: ENISA
+- id: T-fbi
+  term: FBI
+- id: T-ipa
+  term: IPA
+- id: T-jpcert
+  term: JPCERT/CC
+- id: T-anthropic
+  term: Anthropic
+- id: T-trm
+  term: TRM Labs
+- id: T-icd
+  term: ICD 203
+- id: T-g20
+  term: G20
+- id: T-eu
+  term: EU
+- id: T-cra
+  term: サイバーレジリエンス法
+- id: T-law
+  term: サイバー対処能力強化法
+- id: T-apt31
+  term: APT31
+- id: T-lng
+  term: LNG
+- id: T-muddy
+  term: MuddyWater
+banned:
+- term: サプライヤー
+  reason: 取引先と同じ対象を指す
+  use:
+  - T-partner
+- term: エッジ機器
+  reason: 境界の機器と同じ対象を指す
+  use:
+  - T-edge
+- term: 委託先
+  reason: 取引先に含める
+  use:
+  - T-partner
+promises: []

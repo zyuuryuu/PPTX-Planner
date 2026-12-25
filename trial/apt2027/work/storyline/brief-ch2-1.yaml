@@ -1,0 +1,840 @@
+# 作業票 1/1
+# 工程4の作業票(tools/storyline_brief.py が作った。直さない)
+chapter_id: ch2
+states:
+  chapter: ch2
+  entry:
+    terms:
+    - 事実
+    - 予測
+    - 確度
+    accepted: []
+    open_questions:
+    - 予測はどう立てたのか
+    - 結局、何をすればよいのか
+  exit:
+    terms:
+    - 事実
+    - 予測
+    - 確度
+    accepted:
+    - C1
+    answered:
+    - 2027年の予測は、どこまで頼れるのか
+    - 予測はどう立てたのか
+    open_questions:
+    - 結局、何をすればよいのか
+    - 何が動きを変えるのか
+    concerns_answered:
+    - 予測は当たるのか。何を根拠にしているのか
+note: tools/storyline_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+brief: '# ブリーフ
+
+
+  2027年に予想されるAPT(持続的標的型攻撃)の動向を予測し、備えの優先順位を示す資料。依頼者の言葉は `requests/` に置く。「推定」の項目は設計セッションが置いた前提で、依頼者に確かめていない。
+
+
+  ## 資料の型
+
+  - 状態: 推定
+
+
+  予測の調査報告(forecast-report)。付属の「調査報告」を基に、この資料用に定義した(`definitions/deck-type.yaml`)
+
+
+  ## 伝え方
+
+  - 状態: 推定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 推定
+
+
+  日本企業のセキュリティ責任者(CISO、SOCの統括)
+
+
+  ## 副次的な読み手
+
+  - 状態: 推定
+
+
+  SOCと脅威情報の担当者、予算を決める経営層
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 推定
+
+
+  ランサムウェア、脆弱性、多要素認証などの基本の用語。自社の対策の概要。攻撃者ごとの違いと、直近の事案の詳細は知らない。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 推定
+
+  - 立場: 中立
+
+  - 懸念: 予測は当たるのか。何を根拠にしているのか
+
+  - 懸念: 海外の話で、自社には関係がないのではないか
+
+  - 懸念: 結局、2027年度に何を優先すればよいのか
+
+
+  ## 目的
+
+  - 状態: 推定
+
+
+  読み手は、2027年のAPTの動きのうち、どれに先に備えるべきかを決められていない。読んだ後に、2027年度の対策の優先順位を決め、予測を見直すきっかけになる兆候の監視を始められる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 推定
+
+
+  2027年に、日本企業が優先して備えるべきAPTの動きはどれか
+
+
+  ## 扱わない範囲
+
+  - 状態: 推定
+
+
+  金銭だけを目的とする犯罪集団(国家との関係が公的機関に示されたものを除く)。攻撃の具体的な実行手順。個別の製品の比較。
+
+
+  ## 使われる場面
+
+  - 状態: 推定
+
+
+  2027年度の対策の計画を立てる会議の前に配り、会議で質疑する。
+
+
+  ## 書き手の立場
+
+  - 状態: 推定
+
+
+  読み手の組織の、脅威情報の担当者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 30
+
+  - 期限: なし
+
+  - 形式: PowerPoint
+
+  - 言語: 日本語
+
+  - 依頼者の要件: 予測と事実を分ける。推論の立て方を示す(`requests/A0-1.md`)
+
+
+  ## 外に出せない情報
+
+  - 状態: 推定
+
+
+  依頼者の氏名と連絡先。公開情報だけで作るため、ほかにない。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。公開されている報告書、政府の文書、法令を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 推定
+
+
+  調査の対象とする期間、地域、分野は何か: 事実は2024年から2026年12月まで。予測は2027年1月から12月まで。地域は世界を扱い、日本企業への影響で絞る。分野は限らない。
+
+  '
+deck_type:
+  id: forecast-report
+  name: 予測の調査報告
+  required_slides: []
+  annotation:
+    qualifiers: footnote
+    provenance: mark
+  limits: null
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+skeleton:
+  rules:
+  - 確度の語は、次の4つだけを使う。「確度は高い」=約80〜90%、「確度はやや高い」=約55〜75%、「確度は低い」=約25〜35%、「確度はごく低い」=約20%以下。「非常に」「極めて」は使わない
+  - 出典のある事実は「〜と述べている」「〜と評価している」「〜した」の形で書き、予測と提案は「〜する確度は高い」「〜する」の形で書く。1文に両方を混ぜない
+  - 境界の機器(VPN機器やルーターなど、社内の網と外の間に置く機器)、取引先、採用、開発者の語をそろえる。言い換えない
+  - 攻撃者は「中国系」「北朝鮮系」「ロシア系」「イラン系」と書く。国の名前だけで攻撃者を指さない
+  - 要点の数値は、根拠の事実にある数値だけを使う。予測の確率の幅は、要点に書かず、中身に書く
+  slides:
+  - id: ch2-s1
+    chapter: ch2
+    section: ch2-1
+    question: 事実からどう予測を導くのか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q1.2
+    evidence:
+    - F215
+    - F216
+    provenance: proposal
+    objection: null
+    contradiction: null
+    gist: '推論の5段階: 過去の頻度を置く、変化の要因で上げ下げする、反対の証拠を探す、確度を決める、外れたとする条件を書く'
+  - id: ch2-s2
+    chapter: ch2
+    section: ch2-1
+    question: 「確度が高い」とは何%か
+    form: point
+    role: null
+    required: null
+    from:
+    - Q1.2
+    evidence:
+    - F213
+    - F214
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 英国の物差しの語と幅を使い、この資料の4段階の語に対応させる。ごく低いは、物差しの下の2段階をまとめたもの
+  - id: ch2-s3
+    chapter: ch2
+    section: ch2-2
+    question: 去年の予測は当たったのか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q1.1
+    evidence:
+    - F307
+    - F308
+    - F309
+    - F310
+    - F311
+    - F007
+    - F015
+    - F021
+    - F101
+    - F321
+    provenance: proposal
+    objection: null
+    contradiction: null
+    gist: Googleの2026年の予測5件を、2026年の公表と並べる。4件は方向が合い、ロシア系の1件は公表された事実だけでは判断できない
+  - id: ch2-s4
+    chapter: ch2
+    section: ch2-2
+    question: どの種類の予測が当たりやすいか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q1.1
+    evidence:
+    - F218
+    - F216
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 通説に沿う予測68.1%、逆張り36.8%。査読のない調査という弱さ
+  - id: ch2-s5
+    chapter: ch2
+    section: ch2-2
+    question: 公表された事案だけで見誤らないか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q1.3
+    evidence:
+    - F109
+    - F220
+    - F223
+    - F224
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 長く潜む諜報の事案は、中央値122日で、全体の14日より遅れて見つかる
+  other_chapters:
+  - id: ch1-s1
+    chapter: ch1
+    question: 先に備えるべき動きはどれか
+  - id: ch1-s2
+    chapter: ch1
+    question: どこまでが事実で、どこからが予測か
+  - id: ch1-s3
+    chapter: ch1
+    question: 2027年の予測は全部で何か
+  - id: ch3-s1
+    chapter: ch3
+    question: AIによる攻撃は、もう起きているのか
+  - id: ch3-s2
+    chapter: ch3
+    question: AIはAPTの攻撃をどこまで変えるのか
+  - id: ch3-s3
+    chapter: ch3
+    question: 脆弱性はどれだけ早く悪用されるのか
+  - id: ch3-s4
+    chapter: ch3
+    question: 2027年に、AIと脆弱性はどう動くか
+  - id: ch3-s5
+    chapter: ch3
+    question: 2027年には何が予定されているのか
+  - id: ch3-s6
+    chapter: ch3
+    question: 2027年に台湾で衝突が起きるという意味か
+  - id: ch4-s1
+    chapter: ch4
+    question: 中国系は何を足場に侵入しているのか
+  - id: ch4-s2
+    chapter: ch4
+    question: 侵入した後、何をしているのか
+  - id: ch4-s3
+    chapter: ch4
+    question: 2027年に、中国系は日本へどう動くか
+  - id: ch4-s4
+    chapter: ch4
+    question: 北朝鮮系はどれだけ盗んでいるのか
+  - id: ch4-s5
+    chapter: ch4
+    question: 北朝鮮系はどこから会社に入るのか
+  - id: ch4-s6
+    chapter: ch4
+    question: 2027年に、北朝鮮系は日本へどう動くか
+  - id: ch4-s7
+    chapter: ch4
+    question: ロシア系は誰を狙ってきたのか
+  - id: ch4-s8
+    chapter: ch4
+    question: 2027年に、ロシア系はどう動くか
+  - id: ch4-s9
+    chapter: ch4
+    question: イラン系はどう動くか
+  - id: ch5-s1
+    chapter: ch5
+    question: 日本はどの攻撃者に狙われたのか
+  - id: ch5-s2
+    chapter: ch5
+    question: 国内では、どこが入口になったのか
+  - id: ch5-s3
+    chapter: ch5
+    question: どの予測に先に備えるのか
+  - id: ch5-s4
+    chapter: ch5
+    question: 境界の機器と取引先に、何をするのか
+  - id: ch5-s5
+    chapter: ch5
+    question: 採用と開発者に、何をするのか
+  - id: ch6-s1
+    chapter: ch6
+    question: 予測が外れそうだと、何で気づくのか
+  - id: ch6-s2
+    chapter: ch6
+    question: 誰が、何を、いつまでに始めるのか
+  - id: ap-s1
+    chapter: appendix
+    question: 「中国系」という判断はどこまで確かか
+chapter:
+  id: ch2
+  kind: body
+  title: 予測の立て方と限界
+  question: 2027年の予測は、どこまで頼れるのか
+  point: 予測は、国ごとの大まかな傾向なら、確度を付けて備えの順番を決める材料に使える
+  not_copied: []
+  claims:
+  - C1
+  sections:
+  - id: ch2-1
+    title: 予測の立て方
+    point: 予測は、事実から変化の要因と反対の証拠を経て導き、確度を語と確率の幅で示す
+    qualifiers: []
+    not_copied: []
+    from:
+    - Q1.2
+  - id: ch2-2
+    title: 予測の限界
+    point: 予測は、大まかな傾向では当たりやすいが、公表されない事案を見落とす
+    qualifiers: []
+    not_copied:
+    - qualifier: サイバー攻撃に限らない研究
+      reason: 要点は予測を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注に写す
+    - qualifier: 査読のない調査
+      reason: 要点は予測を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注に写す
+    - qualifier: 逆張りは38件
+      reason: 要点は予測を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注に写す
+    - qualifier: 同社が調べた事案
+      reason: 要点は予測を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注に写す
+    from:
+    - Q1.1
+    - Q1.3
+  slides: 5
+  slides_reason: 予測の根拠は、読み手が最も疑う点であるため
+answers:
+- question: Q1.2
+  answer: 予測の確度は、語と確率の幅の対応を決め、根拠の情報と分析者の判断を分けて示す
+  qualifiers: []
+  not_copied: []
+  evidence:
+  - F213
+  - F214
+  - F215
+- question: Q1.1
+  answer: 過去の予測は、国ごとの大まかな傾向では当たりやすく、逆張りの予測では外れやすい
+  qualifiers:
+  - サイバー攻撃に限らない研究
+  - 査読のない調査
+  - 逆張りは38件
+  not_copied: []
+  evidence:
+  - F216
+  - F218
+  - F219
+  - F307
+  - F308
+  - F309
+  - F310
+  - F311
+- question: Q1.3
+  answer: 公表された統計は、調べた事案と報告された事案だけを数え、長く潜む攻撃は遅れて現れる
+  qualifiers:
+  - 同社が調べた事案
+  not_copied: []
+  evidence:
+  - F109
+  - F220
+  - F223
+  - F224
+facts:
+- id: F007
+  statement: 米国の共同勧告は、中国系の集団QTFYが、未公開と公開済みの脆弱性で侵入すると述べている
+  kind: fact
+  source: FBI、NSA、CNMFの共同勧告 JCSA-20260826-01
+  as_of: '2026-08-26'
+  qualifiers: []
+  origin: FBI、NSA、CNMF
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F015
+  statement: 米欧などの共同勧告は、ロシアの情報機関FSBが、設定の弱い通信機器を世界で悪用し続けていると述べている
+  kind: fact
+  source: 米欧などの共同勧告（FSB Center 16）
+  as_of: 2026-07
+  qualifiers: []
+  origin: 米欧などの共同勧告（FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F021
+  statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+  kind: fact
+  source: 米政府機関の共同勧告（イラン系によるPLCの悪用）
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F101
+  statement: Googleの脅威分析部門は、LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を初めて確認した
+  kind: fact
+  source: Google Threat Intelligence Group のブログ記事
+  as_of: '2026-11-16'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F109
+  statement: Mandiantが2025年に調べた事案のうち、諜報と北朝鮮のIT労働者による事案では、潜伏期間の中央値は122日だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - 同社が調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府「Explaining uncertainty in UK intelligence assessment」
+  as_of: '2025-03-24'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F214
+  statement: 米国の情報機関が使う基準ICD 203は、可能性を表す語を、7段階に分けた確率の幅に対応させている
+  kind: fact
+  source: 米国 ICD 203 Analytic Standards
+  as_of: '2015-01-02'
+  qualifiers: []
+  origin: 米国国家情報長官室
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F215
+  statement: ICD 203は、分析の文書に、根拠の情報と、分析者の仮定や判断を区別するよう求めている
+  kind: fact
+  source: 米国 ICD 203 Analytic Standards
+  as_of: '2015-01-02'
+  qualifiers: []
+  origin: 米国国家情報長官室
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F216
+  statement: 地政学を扱う予測の研究は、予測の改善に、予測者の選抜、訓練、チーム化、成績の追跡、予測の統合が必要だとしている
+  kind: fact
+  source: Mellersほか「Improving the Accuracy of Geopolitical Risk Assessments」
+  as_of: '2019'
+  qualifiers:
+  - サイバー攻撃に限らない研究
+  origin: Mellersほか
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F218
+  statement: 個人がAIで採点した調査では、通説に沿う予測の的中率は68.1%で、逆張りの予測は36.8%だった
+  value: 68.1
+  unit: '%'
+  kind: fact
+  source: Anton Chuvakin「537 security predictions」監査記事(Security Boulevard)
+  as_of: '2026-12-22'
+  metric: T-m-hit
+  qualifiers:
+  - 査読のない調査
+  - 逆張りは38件
+  origin: Anton Chuvakin
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F219
+  statement: Googleは2024年に、2025年もロシア、中国、イラン、北朝鮮の活動が続くと予測していた
+  kind: fact
+  source: Google Cloud「Cybersecurity Forecast 2025」解説
+  as_of: '2024-11-13'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F220
+  statement: Mandiantが2025年に調べた事案では、潜伏期間の中央値は14日だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」解説
+  as_of: '2026-03-23'
+  qualifiers:
+  - 同社が調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F223
+  statement: EUのENISAは、公開の情報と任意の共有だけでは、脅威の全体像にならないと述べている
+  kind: fact
+  source: ENISA「Threat Landscape 2026」
+  as_of: 2026-09
+  qualifiers: []
+  origin: ENISA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F224
+  statement: ENISAは、報告の増加が、ある程度は、活動の増加を示すとは限らないと注意している
+  kind: fact
+  source: ENISA「Threat Landscape 2026」
+  as_of: 2026-09
+  qualifiers: []
+  origin: ENISA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F307
+  statement: Googleは2025年に、中国系の作戦量が2026年も他国を上回り、境界の機器と未公開の脆弱性を狙うと予測した
+  kind: fact
+  source: Google Cloud「Cybersecurity Forecast 2026」の紹介記事
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F308
+  statement: Googleは2025年に、ロシア系がウクライナでの戦術の支援より、長期の世界的な目標を優先すると予測した
+  kind: fact
+  source: Google Cloud「Cybersecurity Forecast 2026」の紹介記事
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F309
+  statement: Googleは2025年に、イラン系が諜報、破壊、政治的な主張を装う攻撃の境を曖昧にすると予測した
+  kind: fact
+  source: Google Cloud「Cybersecurity Forecast 2026」の紹介記事
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F310
+  statement: Googleは2025年に、北朝鮮系が資金の獲得と諜報を続け、IT労働者による活動の拡大を図ると予測した
+  kind: fact
+  source: Google Cloud「Cybersecurity Forecast 2026」の紹介記事
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F311
+  statement: Googleは2025年に、攻撃者によるAIの利用が、2026年に例外から常態に変わると予測した
+  kind: fact
+  source: Google Cloud「Cybersecurity Forecast 2026」の紹介記事
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F321
+  statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員に、偽の求人を直接送っていると警告している
+  kind: fact
+  source: FBI PSA I-121726-PSA（IC3掲載のPSA261217）
+  as_of: 2026-12-17
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+terms:
+- id: T-m-vuln-mandiant
+  term: Mandiantの脆弱性の悪用の割合
+- id: T-m-vuln-verizon
+  term: Verizonの脆弱性の悪用の割合
+- id: T-m-vpn
+  term: VPN機器の割合
+- id: T-m-dmm
+  term: DMM Bitcoinの被害額
+- id: T-m-hit
+  term: 予測の的中率
+- id: T-m-selfdetect
+  term: 自ら気づいた割合
+- id: T-m-digital
+  term: 漏えいの件数
+- id: T-fact
+  term: 事実
+  kind: noun
+  definition: 公表された文書で確かめた事柄。ほかの機関が述べた評価と見通しを含む
+  defined_in: ch1-s2
+  no_definition: null
+  excludes:
+  - T-forecast
+- id: T-forecast
+  term: 予測
+  kind: noun
+  definition: 2027年に起きることを、確度を付けて述べる文
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-likelihood
+  term: 確度
+  kind: noun
+  definition: 予測が当たる見込みの大きさ。この資料の判断で決めた、語と確率の幅で示す
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-premise
+  term: 前提
+- id: T-inference
+  term: 推論
+  kind: noun
+  definition: 事実から予測を導く手順
+  defined_in: ch2-s1
+  no_definition: null
+- id: T-apt
+  term: APT
+- id: T-cn
+  term: 中国系
+- id: T-nk
+  term: 北朝鮮系
+- id: T-ru
+  term: ロシア系
+  kind: noun
+  definition: ロシアの政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-ir
+  term: イラン系
+- id: T-edge
+  term: 境界の機器
+- id: T-partner
+  term: 取引先
+- id: T-dev
+  term: 開発者
+- id: T-itw
+  term: IT労働者
+- id: T-vuln
+  term: 脆弱性
+- id: T-cover
+  term: 秘匿の通信網
+- id: T-dwell
+  term: 潜伏期間
+- id: T-spy
+  term: 諜報
+  kind: noun
+  definition: 国家の利益のために、情報をひそかに集める活動
+  defined_in: ch4-s1
+  no_definition: null
+- id: T-plc
+  term: 産業用の制御装置
+- id: T-sign
+  term: 兆候
+- id: T-llm
+  term: LLM
+- id: T-pqc
+  term: 耐量子暗号
+- id: T-tele
+  term: 通信情報
+- id: T-spec
+  term: 特定重要電子計算機
+- id: T-vt
+  term: Volt Typhoon
+- id: T-qtfy
+  term: QTFY
+- id: T-mf
+  term: MirrorFace
+- id: T-tt
+  term: TraderTraitor
+- id: T-c60
+  term: APT-C-60
+- id: T-fsb
+  term: FSB
+- id: T-binance
+  term: Binance
+- id: T-dmm
+  term: DMM Bitcoin
+- id: T-edr
+  term: EDR
+- id: T-vpn
+  term: VPN
+- id: T-ai
+  term: AI
+- id: T-log
+  term: ログ
+- id: T-ciso
+  term: CISO
+- id: T-soc
+  term: SOC
+- id: T-ncsc
+  term: NCSC
+- id: T-eset
+  term: ESET
+- id: T-gtig
+  term: Google
+  kind: noun
+  definition: 米国のIT企業。脅威分析部門が攻撃者を調べている
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-mandiant
+  term: Mandiant
+- id: T-verizon
+  term: Verizon
+- id: T-enisa
+  term: ENISA
+- id: T-fbi
+  term: FBI
+- id: T-ipa
+  term: IPA
+- id: T-jpcert
+  term: JPCERT/CC
+- id: T-anthropic
+  term: Anthropic
+- id: T-trm
+  term: TRM Labs
+- id: T-icd
+  term: ICD 203
+- id: T-g20
+  term: G20
+- id: T-eu
+  term: EU
+- id: T-cra
+  term: サイバーレジリエンス法
+- id: T-law
+  term: サイバー対処能力強化法
+- id: T-apt31
+  term: APT31
+- id: T-lng
+  term: LNG
+- id: T-muddy
+  term: MuddyWater
+banned:
+- term: サプライヤー
+  reason: 取引先と同じ対象を指す
+  use:
+  - T-partner
+- term: エッジ機器
+  reason: 境界の機器と同じ対象を指す
+  use:
+  - T-edge
+- term: 委託先
+  reason: 取引先に含める
+  use:
+  - T-partner
+promises: []

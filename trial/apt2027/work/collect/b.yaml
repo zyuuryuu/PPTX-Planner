@@ -1,0 +1,349 @@
+- id: F101
+  statement: GTIGは、人を介さず脆弱性の発見と悪用を行う例を初めて確認した。
+  kind: fact
+  source: Google Threat Intelligence Group のブログ記事
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold
+  as_of: '2026-11-16'
+  quote: In the past quarter, GTIG identified threat actors using LLM frameworks to fully automate vulnerability discovery and exploitation without a human in the loop for the first time.
+  qualifiers:
+  - 直近の四半期（2026年第3四半期）
+  - GTIGの観測範囲
+  - 攻撃者の種類はこの文では限定していない
+  origin: Google
+  answers:
+  - Q2.1
+  verified: false
+- id: F102
+  statement: GTIGは、攻撃者が自律型の枠組みを使い続ける可能性が高いと予測している。
+  kind: fact
+  source: Google Threat Intelligence Group のブログ記事
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold
+  as_of: '2026-11-16'
+  quote: Given the low barrier to entry, ease of integrating new exploits, and massive scaling potential, we believe it is highly likely that threat actors will continue to use these frameworks in campaigns targeting organizations globally.
+  qualifiers:
+  - 非常に可能性が高い
+  - 世界の組織を狙う活動
+  - 時期の指定はない
+  origin: Google
+  answers:
+  - Q2.1
+  verified: false
+- id: F103
+  statement: GTIGは、LLMツールの痕跡の多さが諜報活動に不利だと評価している。
+  kind: fact
+  source: Google Threat Intelligence Group のブログ記事
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold
+  as_of: '2026-11-16'
+  quote: The forensically noisy nature of many LLM tool processes can degrade OPSEC and compromise stealth, creating a detrimental impact on espionage campaigns.
+  qualifiers:
+  - 損なう可能性がある
+  - 多くのLLMツール
+  - 諜報活動への影響
+  origin: Google
+  answers:
+  - Q2.1
+  verified: false
+- id: F104
+  statement: Anthropicは、確認した事例で人が標的の設定と窃取データの確認をしたと述べた。
+  kind: fact
+  source: 'Anthropic「Detecting and countering misuse of AI: September 2026」'
+  locator: https://www.anthropic.com/threat-intelligence-report-september-2026
+  as_of: 2026-09
+  quote: Humans remained in the loop by setting the targets of attacks and reviewing exfiltration.
+  qualifiers:
+  - 報告の対象期間は2025年12月〜2026年8月
+  - Claudeの悪用事例の範囲
+  - どの事例を指すかは原文の節で要確認
+  origin: Anthropic
+  answers:
+  - Q2.1
+  verified: false
+- id: F105
+  statement: Anthropicは、報告の能力は意欲ある者なら使える前提にすべきだと述べている。
+  kind: fact
+  source: 'Anthropic「Detecting and countering misuse of AI: September 2026」'
+  locator: https://www.anthropic.com/threat-intelligence-report-september-2026
+  as_of: 2026-09
+  quote: The capabilities described in this report should be assumed to be available to any actors who are motivated to use them.
+  qualifiers:
+  - 想定すべきという見解
+  - 能力は報告に記載のもの
+  origin: Anthropic
+  answers:
+  - Q2.1
+  verified: false
+- id: F106
+  statement: 警察庁は、国家背景の集団がAIで人を介さず攻撃したとの民間報告に触れている。
+  kind: fact
+  source: 警察庁「令和8年上半期におけるサイバー空間をめぐる脅威の情勢等について」
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf p.27
+  as_of: 2026-09
+  quote: 国家を背景とするサイバー攻撃グループがＡＩを利用し、人間の介入なしにサイバー攻撃を実施したとの民間企業の報告がある。
+  qualifiers:
+  - 民間企業の報告の紹介
+  - 警察庁自身の確認ではない
+  origin: 警察庁
+  answers:
+  - Q2.1
+  verified: false
+- id: F107
+  statement: Mandiantによると、2025年の侵入の32%は脆弱性の悪用から始まった。
+  value: 32
+  unit: '%'
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  metric: 脆弱性悪用が初期侵入に占める割合
+  quote: Exploits remained the most common initial infection vector for the sixth consecutive year, accounting for 32% of intrusions.
+  qualifiers:
+  - 2025年の調査対象
+  - Mandiantが対応した事案
+  - 6年連続で最多
+  origin: Mandiant
+  answers:
+  - Q2.2
+  verified: false
+- id: F108
+  statement: Mandiantは、脆弱性悪用までの平均日数がマイナス7日と推定している。
+  value: -7
+  unit: days
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  metric: 脆弱性悪用までの平均日数
+  quote: M-Trends 2026 reveals that the mean time to exploit vulnerabilities dropped to an estimated -7 days, meaning exploitation is routinely occurring before a patch is even released.
+  qualifiers:
+  - 推定値
+  - 平均値
+  - 負の値は修正公開前の悪用を示す
+  origin: Mandiant
+  answers:
+  - Q2.2
+  verified: false
+- id: F109
+  statement: Mandiantによると、諜報事案などの潜伏期間の中央値は122日だった。
+  value: 122
+  unit: 日
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  metric: 諜報事案の潜伏期間の中央値
+  quote: When looking specifically at the high quantity of cyber espionage and North Korean IT worker incidents, the median dwell time for both categories was 122 days.
+  qualifiers:
+  - 中央値
+  - サイバー諜報と北朝鮮IT労働者の事案
+  - 全体の中央値は14日
+  origin: Mandiant
+  answers:
+  - Q2.2
+  verified: false
+- id: F110
+  statement: Verizonによると、侵害の31%は脆弱性の悪用が入口だった。
+  value: 31
+  unit: '%'
+  kind: fact
+  source: Verizon 2026 DBIR 発表
+  locator: https://www.verizon.com/about/news/breach-industry-wide-dbir-finds
+  as_of: '2026-05-19'
+  metric: 脆弱性悪用が侵害の入口に占める割合
+  quote: Nearly a third (31%) of all breaches start with vulnerability exploitation in an AI world
+  qualifiers:
+  - 2026年版DBIRの対象事案
+  - 全侵害に占める割合
+  origin: Verizon
+  answers:
+  - Q2.2
+  verified: false
+- id: F111
+  statement: 警察庁の調査では、ランサムウェアの侵入経路はVPN機器が約5割だった。
+  value: 5
+  unit: 割
+  kind: fact
+  source: 警察庁「令和8年上半期におけるサイバー空間をめぐる脅威の情勢等について」
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf p.10
+  as_of: 2026-09
+  metric: 侵入経路に占めるVPN機器の割合
+  quote: 被害組織へのアンケート結果によると、侵入経路は VPN 機器が約５割を占める状況である。
+  qualifiers:
+  - 約5割
+  - 被害組織へのアンケート
+  - ランサムウェア被害（節の文脈、要確認）
+  - 令和8年上半期の資料
+  origin: 警察庁
+  answers:
+  - Q2.2
+  verified: false
+- id: F112
+  statement: 英政府は、2027年11月27日と28日にG20首脳会議を開くと発表した。
+  kind: fact
+  source: 英国政府の発表
+  locator: https://www.gov.uk/government/news/manchester-to-host-world-leaders-at-the-2027-g20-summit
+  as_of: '2026-09-23'
+  quote: The G20 Leaders' Summit will take place on 27 and 28 November 2027.
+  qualifiers:
+  - 開催地はマンチェスター
+  - 予定
+  origin: 英国政府
+  answers:
+  - Q2.3
+  verified: false
+- id: F113
+  statement: 横浜市で2027年3月19日から9月26日まで国際園芸博覧会が開かれる。
+  kind: fact
+  source: 農林水産省「2027年国際園芸博覧会」
+  locator: https://www.maff.go.jp/j/seisan/kaki/flower/expo2027.html
+  as_of: 2026-12
+  quote: 令和9（2027）年3月19日～9月26日
+  qualifiers:
+  - 予定
+  - 場所は旧上瀬谷通信施設の一部
+  - ページの公開日は明記がなく as_of は推定
+  origin: 農林水産省
+  answers:
+  - Q2.3
+  verified: false
+- id: F114
+  statement: 米国防総省は、中国が2027年末までに台湾での戦勝能力を見込むと評価している。
+  kind: fact
+  source: 米国防総省 中国の軍事力に関する年次報告（2025年）
+  locator: https://media.defense.gov/2025/Dec/23/2003849070/-1/-1/1/annual-report-to-congress-military-and-security-developments-involving-the-peoples-republic-of-china-2025.pdf p.6
+  as_of: '2025-12-23'
+  quote: China expects to be able to fight and win a war on Taiwan by the end of 2027.
+  qualifiers:
+  - 米国防総省の評価
+  - 中国側の見込み（expects）
+  - 開戦の予測ではない
+  origin: 米国防総省
+  answers:
+  - Q2.3
+  verified: false
+- id: F115
+  statement: 日本政府は、通信情報の利用に関する規定を2027年11月までに施行する。
+  kind: fact
+  source: 内閣官房国家サイバー統括室ほかの説明資料（令和8年10月）
+  locator: https://www.cas.go.jp/jp/seisaku/cyber_anzen_hosyo_torikumi/pdf/setsumei_r810.pdf p.6、p.24
+  as_of: 2026-10
+  quote: 令和9年11月までに施行
+  qualifiers:
+  - サイバー対処能力強化法
+  - 一部を除き公布から2年6月以内
+  - 具体的な施行日は政令で定める
+  - 図中の表示
+  origin: 内閣官房国家サイバー統括室
+  answers:
+  - Q2.4
+  verified: false
+- id: F116
+  statement: 基幹インフラ事業者は、2027年3月までに重要な電子計算機の製品名等を届け出る。
+  kind: fact
+  source: 内閣官房・内閣府「サイバー対処能力強化法等の施行について」
+  locator: https://www.cao.go.jp/cybersecurity/pdf/sekousetsumei.pdf スライド4
+  as_of: 2026-09
+  quote: 基幹インフラ事業者は、導入済の特定重要電子計算機の製品名等を来年３月までに事業所管大臣に届出
+  qualifiers:
+  - 導入済の特定重要電子計算機
+  - 届出先は事業所管大臣
+  - 「来年3月」は2027年3月
+  origin: 内閣官房・内閣府
+  answers:
+  - Q2.4
+  verified: false
+- id: F117
+  statement: EUのサイバーレジリエンス法は、主な義務を2027年12月11日から適用する。
+  kind: fact
+  source: 欧州委員会「Cyber Resilience Act」
+  locator: https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act
+  as_of: '2026-11-23'
+  quote: The main obligations introduced by the Act will apply from 11 December 2027,
+  qualifiers:
+  - 主な義務
+  - 報告義務は2026年9月11日から適用済み
+  origin: 欧州委員会
+  answers:
+  - Q2.4
+  verified: false
+- id: F118
+  statement: 米国は国家安全保障システムの新規調達に、2027年から耐量子暗号への準拠を求める。
+  kind: fact
+  source: NSA「CNSA 2.0 FAQ」Ver. 2.1
+  locator: https://www.nsa.gov/Portals/75/documents/CNSA%20Suite%20documents%2009-2026/CSI_CNSA_2.0_FAQ_.pdf p.12
+  as_of: 2024-12
+  quote: CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be required to be CNSA 2.0 compliant
+  qualifiers:
+  - 2027年1月1日まで
+  - 国家安全保障システム（NSS）の新規調達
+  - CNSA 2.0 は耐量子暗号を含む暗号の基準
+  - 2024年12月の版
+  origin: NSA
+  answers:
+  - Q2.4
+  verified: false
+- id: F119
+  statement: 警察庁は、MirrorFaceが2019年頃から日本を狙い情報を窃取したと確認した。
+  kind: fact
+  source: 警察庁「令和8年上半期におけるサイバー空間をめぐる脅威の情勢等について」
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf p.50
+  as_of: 2026-09
+  quote: 「MirrorFace」と呼称されるサイバー攻撃グループが、令和元年頃から日本国内の組織、事業者及び個人に対して
+  qualifiers:
+  - 2025年1月の注意喚起
+  - 2019年頃から
+  - 中国の関与が疑われると評価
+  - 対象は組織、事業者、個人
+  origin: 警察庁
+  answers:
+  - Q4.1
+  verified: false
+- id: F120
+  statement: 警察庁は、北朝鮮系集団がDMM Bitcoinから約482億円を窃取したと特定した。
+  value: 482
+  unit: 億円
+  kind: fact
+  source: 警察庁ほか 注意喚起（令和6年12月24日）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20241224_caution.pdf
+  as_of: '2024-12-24'
+  metric: 暗号資産の窃取被害額
+  quote: 北朝鮮を背景とするサイバー攻撃グループ「TraderTraitor」（トレイダートレイター）が、暗号資産関連事業者「株式会社 DMM Bitcoin」から約 482 億円相当の暗号資産を窃取したことを特定したと公表しました。
+  qualifiers:
+  - 約482億円相当
+  - 窃取は2024年5月
+  - 米FBI、DC3と連名
+  - Lazarus Groupの一部とされる
+  origin: 警察庁
+  answers:
+  - Q4.1
+  verified: false
+- id: F121
+  statement: JPCERT/CCは、APT-C-60による日本の組織への攻撃を継続して確認している。
+  kind: fact
+  source: JPCERT/CC Eyes「Update on Attacks by Threat Group APT-C-60 in 2026」
+  locator: https://blogs.jpcert.or.jp/en/2026/07/apt-c-60_2026.html
+  as_of: '2026-07-13'
+  quote: has continued to observe similar attack activity
+  qualifiers:
+  - 2026年の観測
+  - 対象は日本の組織
+  - 標的型メールを使う
+  - 被害の規模は示されていない
+  origin: JPCERT/CC
+  answers:
+  - Q4.1
+  verified: false
+- id: F122
+  statement: 2026年4月、政府機関がファイル転送サーバへの不正アクセスを発表した。
+  kind: fact
+  source: 警察庁「令和8年上半期におけるサイバー空間をめぐる脅威の情勢等について」
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf p.97
+  as_of: 2026-09
+  quote: 令和８年４月、政府機関は、官公庁で利用する大容量ファイル転送サービスの専用サーバに対して、不正アクセスがあり、当該サーバに保存されていた個人情報が外部に漏えいした可能性があると発表した。
+  qualifiers:
+  - 漏えいの可能性
+  - 攻撃主体の記述はない
+  - APTによる被害とは確定していない
+  origin: 警察庁
+  answers:
+  - Q4.1
+  verified: false

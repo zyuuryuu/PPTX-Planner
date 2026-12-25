@@ -1,0 +1,61 @@
+# 題と要点と、根拠の事実(tools/points_brief.py が作った。直さない)
+slides:
+- id: ch1-s1
+  題: 2027年度に優先する二つの侵入
+  要点: 先に備えるのは、境界の機器、採用と開発者から入る二つの侵入である
+  出どころ: proposal
+  事実:
+  - id: F331
+    statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+    quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+    qualifiers: &id001
+    - 中国の関与が疑われると評価
+  - id: F332
+    statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+    quote: contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company … under the guise of a pre-employment test located on a GitHub page.
+    qualifiers:
+    - 報道による
+  - id: F325
+    statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+    quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+    qualifiers:
+    - 件数は示されていない
+  - id: F321
+    statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員に、偽の求人を直接送っていると警告している
+    quote: malicious social engineering campaign conducted by North Korean TraderTraitor cyber actors … directly message DevOps employees at blockchain and cryptocurrency companies with fraudulent employment opportunities.
+- id: ch1-s2
+  題: 事実、予測、提案の意味と印
+  要点: null
+  出どころ: proposal
+  事実:
+  - id: F215
+    statement: ICD 203は、分析の文書に、根拠の情報と、分析者の仮定や判断を区別するよう求めている
+    quote: Analytic products should clearly distinguish statements that convey underlying intelligence information used in analysis
+  - id: F331
+    statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+    quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+    qualifiers: *id001
+- id: ch1-s3
+  題: 8件の予測と確度
+  要点: それぞれの予測に、確度と、外れたと判断する条件を付けている
+  出どころ: proposal
+  事実:
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  - id: F203
+    statement: ESETは、完全に自律したAPTの攻撃が2027年に主流となる可能性は低いと予測している
+    quote: Fully autonomous campaigns by advanced persistent threat (APT) groups are unlikely to become the norm in 2027,
+terms:
+- 語: 事実
+  定義: 公表された文書で確かめた事柄。ほかの機関が述べた評価と見通しを含む
+- 語: 予測
+  定義: 2027年に起きることを、確度を付けて述べる文
+- 語: 確度
+  定義: 予測が当たる見込みの大きさ。この資料の判断で決めた、語と確率の幅で示す
+- 語: 境界の機器
+  定義: VPN機器やルーターなど、社内の網と外の網の間に置く機器
+- 語: 開発者
+  定義: ソフトウェアの開発や運用を担う従業員
+- 語: 提案
+  定義: 事実と予測を基に、この資料が読み手に勧める備え

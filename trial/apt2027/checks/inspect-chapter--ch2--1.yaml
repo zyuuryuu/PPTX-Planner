@@ -1,0 +1,65 @@
+# checks/inspect-chapter--ch2--1.yaml
+# K07-05(contradiction を持つスライドなし)と K07-09(highlight を持つスライドなし)は対象がない
+task: inspect-chapter
+target: ch2
+commit: 1cee901
+round: 1
+model: claude-sonnet-5-6
+results:
+- check: K07-13
+  item: ch2-s1 段階の三
+  verdict: fail
+  quote: 確度を最上位の区分には置かない。
+  reason: この資料の確度の区分は四つ(ch2-s2)で、「高い」が最上位である。同じ予測Aを「高い」とする段階の五と食い違う。
+- check: K07-13
+  item: ch2-s3 要点
+  verdict: fail
+  quote: Googleが2026年について出した予測は、ロシア系を除き、少なくとも一部が公表された事実と合う
+  reason: 根拠は五つの予測の比較だけである。選んだ五つに限ることを示さず、Googleの予測全体の話にしている。
+- check: K07-13
+  item: ch2-s3 イラン系/合い方
+  verdict: fail
+  quote: 混乱を狙う活動は、予測が挙げた破壊と合う。
+  reason: F309の予測は、諜報、破壊、政治的な主張を装う攻撃の「境を曖昧にする」ことである。破壊を行うという予測ではなく、F021の混乱の狙いは予測の中身を裏付けない。
+- check: K07-13
+  item: ch2-s5 中央値の対象
+  verdict: fail
+  quote: Mandiantは、侵入を調査する、Google傘下の会社である。
+  reason: 「Google傘下」を述べる事実が、章の作業票にも語彙表にもない。
+- check: K07-13
+  item: ch2-s1、ch2-s3、ch2-s5の上記以外、ch2-s2、ch2-s4の全ての文
+  verdict: pass
+  quote: 米国の情報機関が使う基準ICD 203は、分析の文書に、根拠の情報と、分析者の仮定や判断を区別するよう求めている
+- check: K07-14
+  item: ch2-s1、ch2-s2、ch2-s3、ch2-s4、ch2-s5
+  verdict: pass
+  quote: 的中率は、個人がAIで採点した、査読のない調査の結果である
+- check: K07-15
+  item: ch2-s1 段階の一、段階の三
+  verdict: fail
+  quote: Mandiantが調べた侵入では、脆弱性の悪用が6年続けて入口の首位だった。
+  reason: F107の「2025年に調べた」という時期が読み戻しにない。6年の終わりの年と、32%の年が分からない。
+- check: K07-15
+  item: ch2-s4、ch2-s5(ch2-s2、ch2-s3は限定を持つ事実がなく対象外)
+  verdict: pass
+  quote: 二つの中央値は、Mandiantが2025年に調べた事案の値である。
+- check: K07-25
+  item: ch2-s1、ch2-s2、ch2-s3、ch2-s4、ch2-s5
+  verdict: pass
+  quote: 合い方は、予測と公表された事実を比べた、この資料の判断である
+- check: K07-26
+  item: ch2-s1、ch2-s2、ch2-s3、ch2-s4、ch2-s5(言い直しに挙げるスライドなし)
+  verdict: pass
+  quote: 逆張りは、通説と反対の見通しを述べることである
+- check: K07-27
+  item: ch2-s1、ch2-s2、ch2-s3、ch2-s4、ch2-s5
+  verdict: pass
+  quote: 潜伏期間は、侵入から、組織が気づくまでの日数である
+- check: K07-28
+  item: ch2-s1、ch2-s2、ch2-s3、ch2-s4、ch2-s5
+  verdict: pass
+  quote: 全体のうち、諜報と北朝鮮のIT労働者による事案 / 潜伏期間の中央値
+- check: K07-29
+  item: ICD 203(ch2-s2)
+  verdict: pass
+  quote: ICD 203は、米国の情報機関が、分析の文書に使う基準である。

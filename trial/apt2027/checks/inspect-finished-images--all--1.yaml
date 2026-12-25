@@ -1,0 +1,223 @@
+# 仕上げの原稿は入力になく、画像どうしの整合だけで判定した。commit は同じ版の通読の指定値。severity は依頼に合わせて足した。
+task: inspect-finished-images
+target: all
+commit: c9079d0
+round: 1
+model: claude-sonnet-5-6
+results:
+- check: K07-51
+  item: cover
+  verdict: pass
+  quote: 2027 年の APT 動向予測
+- check: K07-51
+  item: summary
+  verdict: pass
+  quote: 2027年も日本の組織に及ぶ確度が高いのは、境界の機器から入る中国系の侵入と
+- check: K07-51
+  item: toc
+  verdict: pass
+  quote: 1 結論と資料の読み方 … 付録 出典の一覧
+- check: K07-51
+  item: ch1-cover
+  verdict: pass
+  quote: 2027年に、日本の組織へ及ぶ確度が高い動きは何か
+- check: K07-51
+  item: ch1-s1
+  verdict: pass
+  quote: 日本に及ぶ確度が高い侵入の入口は、境界の機器と、採用と開発者である
+- check: K07-51
+  item: ch1-s2
+  verdict: pass
+  quote: 印の形と文字は、四つの種類で異なる
+- check: K07-51
+  item: ch1-s3
+  verdict: fail
+  severity: 中
+  quote: 高い（約 80〜90%）／ごく低い（約 20% 以下）の文字と 25%・75% の目盛り線
+  reason: 文字の重なり。確度の欄の目盛りの縦線が、確度の語と数値を横切り、8件の一覧の肝心な値が読みにくい。帯の位置と長さは軸と合う。
+- check: K07-51
+  item: ch1-summary
+  verdict: pass
+  quote: 日本の組織に及ぶ確度が高いのは、境界の機器から入る中国系の侵入と
+- check: K07-51
+  item: ch2-cover
+  verdict: pass
+  quote: 2027年の予測は、どこまで頼れるのか
+- check: K07-51
+  item: ch2-s1
+  verdict: pass
+  quote: 過去の頻度 → 変化の要因 → 反対の証拠 → 前提 → 確度と条件
+- check: K07-51
+  item: ch2-s2
+  verdict: pass
+  quote: 確度は高い／やや高い／低い／ごく低い の帯と 0〜100% の軸
+- check: K07-51
+  item: ch2-s3
+  verdict: pass
+  quote: ロシア系を除き、少なくとも一部が公表された事実と合う
+- check: K07-51
+  item: ch2-s4
+  verdict: fail
+  severity: 中
+  quote: 件数　38 件（脚注は「逆張りは38件」）
+  reason: 短くして対象が落ちている。本文の「件数 38件」は、両方の予測の総数とも読める。逆張りに限ることは小さな脚注にしかない。
+- check: K07-51
+  item: ch2-s5
+  verdict: pass
+  quote: 調べた事案の全体 14日／諜報と北朝鮮のIT労働者による事案 122日
+- check: K07-51
+  item: ch2-summary
+  verdict: pass
+  quote: 予測は、通説に沿う大まかな傾向なら、確度を付けて見通しを立てる材料に使える
+- check: K07-51
+  item: ch3-cover
+  verdict: pass
+  quote: 2027年に、侵入の入口と攻撃の方法は変わるのか
+- check: K07-51
+  item: ch3-s1
+  verdict: pass
+  quote: 全て自動の事例／人が関わる事例
+- check: K07-51
+  item: ch3-s2
+  verdict: fail
+  severity: 低
+  quote: 主流になる可能性は低い：英国のNCSC「…現れる可能性は低いと評価した」
+  reason: まとまりの見出しと中身が合わない。NCSCの評価は「現れる」可能性で、「主流になる」可能性ではない。
+- check: K07-51
+  item: ch3-s3
+  verdict: pass
+  quote: 悪用の開始 → 平均7日（Mandiantの推定） → 修正の公開
+- check: K07-51
+  item: ch3-s4
+  verdict: fail
+  severity: 中
+  quote: 判断　兆候／判断　反対の証拠（予測Aは空欄）
+  reason: 印の付け間違い。ch1-s2の定義では監視の勧めは「提案」で、ch6-s1も兆候を提案とするが、ここでは「判断」の印である。また予測Aの反対の証拠が空欄で、ch2-s1が予測Aの例として示す反対の証拠（32%で首位が替わる余地）と合わず、反対の証拠がないように見える。
+- check: K07-51
+  item: ch3-s5
+  verdict: fail
+  severity: 中
+  quote: 制度（日本） 2027年3月まで／2027年11月まで の帯が1月から始まる
+  reason: 原稿にない期間を示す図になっている。「まで」は期限だが、帯は1月から続く期間に見える。また2027年12月11日の帯と薄い色の帯は、ほとんど見えない。
+- check: K07-51
+  item: ch3-s6
+  verdict: pass
+  quote: 能力を整える目標の年（当てはまる）／侵攻の期日（当てはまらない）
+- check: K07-51
+  item: ch3-summary
+  verdict: pass
+  quote: 2027年は、台湾をめぐる節目と、日本で始まる新しい制度が重なる
+- check: K07-51
+  item: ch4-cover
+  verdict: pass
+  quote: 2027年に、各国系の攻撃者はどう動くのか
+- check: K07-51
+  item: ch4-s1
+  verdict: pass
+  quote: 基幹ルーター — 境界ルーター ⇢ 他の網
+- check: K07-51
+  item: ch4-s2
+  verdict: pass
+  quote: 二つの数値は測り方が違うため、長さを直接比べられない
+- check: K07-51
+  item: ch4-s3
+  verdict: fail
+  severity: 低
+  quote: この資料の予測：…ごく低い（約20%以下）。影響は大きいため、兆候を監視する。
+  reason: 印の付け間違い。監視の勧め（定義上は「提案」）が「予測」の欄に入っている。
+- check: K07-51
+  item: ch4-s4
+  verdict: pass
+  quote: 18.2億ドル／74.1億ドル、うち Binance 63.6億ドル
+- check: K07-51
+  item: ch4-s5
+  verdict: pass
+  quote: 採用する側を装う場合／仕事を受ける側を装う場合
+- check: K07-51
+  item: ch4-s6
+  verdict: pass
+  quote: 予測E／予測F の根拠から外れた条件までの表
+- check: K07-51
+  item: ch4-s7
+  verdict: pass
+  quote: 情報機関FSB／ロシア軍の部隊
+- check: K07-51
+  item: ch4-s8
+  verdict: pass
+  quote: 戦争が続く間は、2027年も、ロシア系がウクライナの組織への攻撃を続ける確度は高い
+- check: K07-51
+  item: ch4-s9
+  verdict: pass
+  quote: 確度は、やや高い（約55〜75%）
+- check: K07-51
+  item: ch4-s10
+  verdict: pass
+  quote: 主な標的／入口の例／みられる狙い
+- check: K07-51
+  item: ch4-s11
+  verdict: fail
+  severity: 低
+  quote: 予測D　他社の予測：逆の向き（ESET）
+  reason: 他の行の「同じ向き」は予測を支える意味に読めるが、ch4-s3ではESETの予測は予測D（ごく低い）を支えている。「逆の向き」は反対の材料に見え、関係が逆に伝わる。
+- check: K07-51
+  item: ch4-summary
+  verdict: pass
+  quote: 攻撃者ごとに狙いと入口が異なり、確度は、過去に例があるかと、前提の崩れやすさで分かれた
+- check: K07-51
+  item: ch5-cover
+  verdict: pass
+  quote: 日本の事案から、予測の何が言えるのか
+- check: K07-51
+  item: ch5-s1
+  verdict: pass
+  quote: MirrorFace／TraderTraitor／北朝鮮のIT労働者／APT-C-60 の表
+- check: K07-51
+  item: ch5-s2
+  verdict: pass
+  quote: 公的機関の見解ではなく、この資料の判断である
+- check: K07-51
+  item: ch5-s3
+  verdict: fail
+  severity: 中
+  quote: 確度は高い × 日本以外の例にとどまる：予測Gだけ
+  reason: 表が示す分類が欠けている。確度が高い予測のうちAとFがどの欄にもなく、高い予測で日本の例がないのはGだけに見える。下の「兆候を監視する」にはA・Fがある。
+- check: K07-51
+  item: ch5-summary
+  verdict: pass
+  quote: 日本で例が公表された入口は、境界の機器と、採用と開発者の二つである
+- check: K07-51
+  item: ch6-cover
+  verdict: pass
+  quote: 予測を、いつ、何を見て見直すのか
+- check: K07-51
+  item: ch6-s1
+  verdict: pass
+  quote: 兆候、確認先、見直し方は、この資料の提案である
+- check: K07-51
+  item: ch6-s2
+  verdict: pass
+  quote: 四半期の終わりごと／2027年の年末／集計の公表後（2028年）
+- check: K07-51
+  item: appendix-cover
+  verdict: pass
+  quote: 付録
+- check: K07-51
+  item: ap-s1
+  verdict: pass
+  quote: 攻撃者の特定は、手口や基盤などの指標に基づく判断であり
+- check: K07-51
+  item: sources-1
+  verdict: pass
+  quote: 出典の一覧 (1/4)
+- check: K07-51
+  item: sources-2
+  verdict: pass
+  quote: 出典の一覧 (2/4)
+- check: K07-51
+  item: sources-3
+  verdict: pass
+  quote: 出典の一覧 (3/4)
+- check: K07-51
+  item: sources-4
+  verdict: pass
+  quote: 出典の一覧 (4/4)

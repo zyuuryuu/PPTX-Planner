@@ -1,0 +1,522 @@
+# 作業票 2/2
+- id: F308
+  statement: Googleは2025年に、ロシア系がウクライナでの戦術の支援より、長期の世界的な目標を優先すると予測した
+  kind: fact
+  source: Google 2026年予測
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/cybersecurity-forecast-2026
+  as_of: '2025-11-04'
+  quote: 'Russia: Cyber operations are expected to undergo a strategic shift, prioritizing long-term global strategic goals and the development of advanced cyber capabilities over just tactical support for the conflict in Ukraine.'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F310
+  statement: Googleは2025年に、北朝鮮系が資金の獲得と諜報を続け、IT労働者による活動の拡大を図ると予測した
+  kind: fact
+  source: Google 2026年予測
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/cybersecurity-forecast-2026
+  as_of: '2025-11-04'
+  quote: 'North Korea: They will continue to conduct financial operations to generate revenue for the regime, cyber espionage against perceived adversaries, and seek to expand IT worker operations.'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F321
+  statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員に、偽の求人を直接送っていると警告している
+  kind: fact
+  source: FBI PSA261217
+  locator: https://www.ic3.gov/PSA/2026/PSA261217
+  as_of: 2026-12-17
+  quote: malicious social engineering campaign conducted by North Korean TraderTraitor cyber actors … directly message DevOps employees at blockchain and cryptocurrency companies with fraudulent employment opportunities.
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F331
+  statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf
+  as_of: '2025-01-08'
+  quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+  qualifiers:
+  - 中国の関与が疑われると評価
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F332
+  statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+  kind: fact
+  source: Infosecurity Magazine（FBIほかの発表）
+  locator: https://www.infosecurity-magazine.com/news/us-japan-north-korea-crypto-heist
+  as_of: '2024-12-24'
+  quote: contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company … under the guise of a pre-employment test located on a GitHub page.
+  qualifiers:
+  - 報道による
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F333
+  statement: 米欧などの共同勧告は、中国政府系の攻撃者が、信頼された接続を使って他の網へ移ると述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf
+  as_of: '2025-08-27'
+  quote: leverage compromised devices and trusted connections to pivot into other networks
+  qualifiers: []
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F325
+  statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf （p.51 コラム）
+  as_of: 2026-09
+  quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+  qualifiers:
+  - 件数は示されていない
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+states:
+  chapter: ch4
+  entry:
+    terms:
+    - 事実
+    - 予測
+    - 確度
+    accepted:
+    - C1
+    - C2
+    open_questions:
+    - 結局、何をすればよいのか
+    - 各国系の攻撃者はどう動くのか
+  exit:
+    terms:
+    - 事実
+    - 予測
+    - 確度
+    accepted:
+    - C1
+    - C2
+    - C3
+    answered:
+    - 各国系の攻撃者はどう動くのか
+    open_questions:
+    - 結局、何をすればよいのか
+    - 日本企業には関係があるのか
+    concerns_answered: []
+style:
+  production: manuscript
+  limits:
+    max_claims: 6
+    summary_max_chars: 80
+    title_max_chars: 24
+    point_max_chars: 70
+    section_max_slides: 6
+    section_summary_min_slides: 7
+    max_commas: 3
+    max_kanji_run: 8
+    max_noun_run: 3
+    max_no_chain: 1
+    sentence_max_chars:
+      default: 60
+      summary: 80
+    max_same_word: 3
+  rules:
+  - id: R001
+    rule: 予測の文は、確度の語(確度は高い、やや高い、低い、ごく低い)と期間を持つ
+    reason: 依頼者が、予測と事実を分けることと、推論の立て方を求めた
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R002
+    rule: 事実の文に、この資料の解釈を混ぜない。解釈は予測か判断と分かる文で書く
+    reason: 同上
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R003
+    rule: 資料を作る過程の内部の書き方を、資料に出さない
+    reason: 読み手は、資料を作った過程の言い方を知らない
+    check: mechanical
+    forbid:
+    - 依頼者
+    - 素材台帳
+    - ブリーフ
+    - 作業票
+    issue: null
+    exceptions: []
+  accepted:
+  - check: K07-11
+    artifact: 07-slides/ch3.yaml
+    item: ch3-s5
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s4
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s6
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた。10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s1
+    reason: 10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s2
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch5.yaml
+    item: ch5-s1
+    reason: 攻撃者の名前 APT-C-60 の中の数字を、道具が数値として読む
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch1.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch2.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch3.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch4.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch5.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch6.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/appendix.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+terms:
+- id: T-m-vuln-mandiant
+  term: Mandiantの脆弱性の悪用の割合
+- id: T-m-vuln-verizon
+  term: Verizonの脆弱性の悪用の割合
+- id: T-m-vpn
+  term: VPN機器の割合
+- id: T-m-dmm
+  term: DMM Bitcoinの被害額
+- id: T-m-hit
+  term: 予測の的中率
+- id: T-m-selfdetect
+  term: 自ら気づいた割合
+- id: T-m-digital
+  term: 漏えいの件数
+- id: T-fact
+  term: 事実
+  kind: noun
+  definition: 公表された文書で確かめた事柄。ほかの機関が述べた評価と見通しを含む
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-forecast
+  term: 予測
+  kind: noun
+  definition: 2027年に起きることを、確度を付けて述べる文
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-likelihood
+  term: 確度
+  kind: noun
+  definition: 予測が当たる見込みの大きさ。この資料の判断で決めた、語と確率の幅で示す
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-premise
+  term: 前提
+  kind: noun
+  definition: 予測が成り立つために、続くと置いた状況
+  defined_in: ch2-s1
+  no_definition: null
+- id: T-inference
+  term: 推論
+- id: T-apt
+  term: APT
+  kind: noun
+  definition: 高度な技術と豊富な資源を持ち、長い期間にわたり同じ目的を追う攻撃者。国家の支援を受けるものが多い
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-cn
+  term: 中国系
+  kind: noun
+  definition: 中国の政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-nk
+  term: 北朝鮮系
+  kind: noun
+  definition: 北朝鮮の政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-ru
+  term: ロシア系
+  kind: noun
+  definition: ロシアの政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-ir
+  term: イラン系
+  kind: noun
+  definition: イランの政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-edge
+  term: 境界の機器
+  kind: noun
+  definition: VPN機器やルーターなど、社内の網と外の網の間に置く機器
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-partner
+  term: 取引先
+- id: T-dev
+  term: 開発者
+  kind: noun
+  definition: ソフトウェアの開発や運用を担う従業員
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-itw
+  term: IT労働者
+  kind: noun
+  definition: 身分を偽って外国の企業の仕事を受ける、北朝鮮の技術者
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-vuln
+  term: 脆弱性
+  kind: noun
+  definition: ソフトウェアや機器の、攻撃に使われる欠陥
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-cover
+  term: 秘匿の通信網
+  kind: noun
+  definition: 攻撃者が、乗っ取った多数の機器をつないでつくる、発信元を隠すための通信網
+  defined_in: ch4-s1
+  no_definition: null
+- id: T-dwell
+  term: 潜伏期間
+  kind: noun
+  definition: 侵入から、組織が気づくまでの日数
+  defined_in: ch2-s5
+  no_definition: null
+- id: T-spy
+  term: 諜報
+  kind: noun
+  definition: 国家の利益のために、情報をひそかに集める活動
+  defined_in: ch2-s3
+  no_definition: null
+- id: T-plc
+  term: 産業用の制御装置
+  kind: noun
+  definition: 工場や水道などの設備を動かす装置
+  defined_in: ch4-s9
+  no_definition: null
+- id: T-sign
+  term: 兆候
+  kind: noun
+  definition: 予測が当たるか外れるかを示す、早めの変化
+  defined_in: ch6-s1
+  no_definition: null
+- id: T-llm
+  term: LLM
+- id: T-pqc
+  term: 耐量子暗号
+- id: T-tele
+  term: 通信情報
+- id: T-vt
+  term: Volt Typhoon
+  kind: noun
+  definition: 米国の重要インフラに潜んだとされる、中国系の攻撃者の名前
+  defined_in: ch4-s2
+  no_definition: null
+- id: T-qtfy
+  term: QTFY
+  kind: noun
+  definition: 米国の共同勧告が2026年に示した、中国系の攻撃者の名前
+  defined_in: ch4-s1
+  no_definition: null
+- id: T-mf
+  term: MirrorFace
+  kind: noun
+  definition: 日本の組織や個人を狙う攻撃者の名前。警察庁は中国の関与が疑われると評価した
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-tt
+  term: TraderTraitor
+  kind: noun
+  definition: 暗号資産を狙う、北朝鮮系の攻撃者の名前
+  defined_in: ch4-s5
+  no_definition: null
+- id: T-c60
+  term: APT-C-60
+- id: T-fsb
+  term: FSB
+  kind: noun
+  definition: ロシアの情報機関の一つ
+  defined_in: ch4-s7
+  no_definition: null
+- id: T-binance
+  term: Binance
+  kind: noun
+  definition: 暗号資産の取引所の名前
+  defined_in: ch4-s4
+  no_definition: null
+- id: T-dmm
+  term: DMM Bitcoin
+  kind: noun
+  definition: 日本の暗号資産の取引所の名前
+  defined_in: ch5-s1
+  no_definition: null
+- id: T-edr
+  term: EDR
+- id: T-vpn
+  term: VPN
+- id: T-ai
+  term: AI
+- id: T-log
+  term: ログ
+- id: T-ciso
+  term: CISO
+- id: T-soc
+  term: SOC
+- id: T-ncsc
+  term: NCSC
+  kind: noun
+  definition: 英国の国家サイバーセキュリティセンター
+  defined_in: ch3-s2
+  no_definition: null
+- id: T-eset
+  term: ESET
+  kind: noun
+  definition: スロバキアのセキュリティ会社
+  defined_in: ch3-s2
+  no_definition: null
+- id: T-gtig
+  term: Google
+  kind: noun
+  definition: 米国のIT企業。脅威分析部門が攻撃者を調べている
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-mandiant
+  term: Mandiant
+  kind: noun
+  definition: 侵入の調査を行う、Google傘下の会社
+  defined_in: ch2-s5
+  no_definition: null
+- id: T-verizon
+  term: Verizon
+- id: T-enisa
+  term: ENISA
+- id: T-fbi
+  term: FBI
+  kind: noun
+  definition: 米国の連邦捜査局
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-ipa
+  term: IPA
+- id: T-jpcert
+  term: JPCERT/CC
+- id: T-anthropic
+  term: Anthropic
+- id: T-trm
+  term: TRM Labs
+  kind: noun
+  definition: 暗号資産の流れを調べる米国の会社
+  defined_in: ch4-s4
+  no_definition: null
+- id: T-icd
+  term: ICD 203
+- id: T-g20
+  term: G20
+- id: T-eu
+  term: EU
+- id: T-cra
+  term: サイバーレジリエンス法
+- id: T-law
+  term: サイバー対処能力強化法
+- id: T-apt31
+  term: APT31
+- id: T-lng
+  term: LNG
+- id: T-muddy
+  term: MuddyWater
+- id: T-proposal
+  term: 提案
+  kind: noun
+  definition: 事実と予測を基に、この資料が読み手に勧める備え
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-baserate
+  term: 過去の頻度
+- id: T-contrarian
+  term: 逆張り
+- id: T-autonomous
+  term: 自律した攻撃
+- id: T-infra-op
+  term: 基幹インフラ事業者
+- id: T-chainalysis
+  term: Chainalysis
+promises: []
+notes_to_writer:
+- 8件の予測の中身は、この申し送りの語と数字のとおりに書く。予測の根拠の事実には、本文で出典の番号を付ける
+- 予測、推論の段階、前提、外れたと判断する条件、兆候は、この資料の判断である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、やや高い=約55〜75%、低い=約25〜35%、ごく低い=約20%以下
+- 略語と固有の名前は、初めて出る所で一言説明する
+- ch4-s3 の予測C「中国系が境界の機器から日本の組織へ侵入する」の確度は高い。根拠はF331、F307、F201。前提は、中国の情報収集の目的が変わらず、台湾をめぐる武力の衝突が起きないこと。外れたと判断する条件は、2027年の1年間に、日本の公的機関が、中国の関与が疑われる集団による境界の機器からの侵入を1件も公表しないこと
+- ch4-s3 の予測D「中国系などによる、日本の重要インフラを止める破壊が公表される」の確度はごく低い。根拠はF201(破壊より諜報を重視するとの予測)。反対の証拠はF005。外れたと判断する条件は、公的機関が国家の関与する破壊による停止を公表すること。起きた場合の影響は大きいため、兆候を監視する
+- ch4-s3 は、反論「中国系を先とする根拠は、海外の評価に偏っていないか」に、警察庁などが日本の組織への侵入を公表していること(F331)で答える
+- ch4-s6 の予測E「北朝鮮系が採用と開発者から日本の組織へ侵入する」の確度は高い。根拠はF332、F325、F310。前提は、制裁が続き外貨を必要とし続けること。外れたと判断する条件は、2027年の1年間に、日本の公的機関が該当する事案を1件も公表しないこと
+- ch4-s6 の予測F「北朝鮮系による暗号資産の窃取額が2027年に10億ドル以上になる」の確度は高い。根拠はF009とF010。2025年は18.2億ドルで、2026年は74.1億ドルのうち63.6億ドルが1件の窃取だった。外れたと判断する条件は、TRM LabsかChainalysisの2027年の集計が、どちらも10億ドルを下回ること
+- ch4-s8 の予測G「戦争が続く間は、ロシア系がウクライナの組織への攻撃を続ける」の確度は高い。根拠はF202、反対の見方はF308。前提は、ウクライナでの戦争が続くこと。外れたと判断する条件は、戦争が続くのに、公的機関や企業の報告から、ウクライナへの攻撃が消えること。日本企業は、西側の物流企業が狙われる危険(F017)を通じて関わる
+- ch4-s9 の予測H「イラン系が産業用の制御装置への攻撃を続ける」の確度はやや高い(約55〜75%)。根拠はF021とF230。前提は、米国とイランの対立が続くこと。外れたと判断する条件は、2027年の1年間に、公的機関が新しい事案を1件も公表しないこと
+- 予測のスライドでは、ほかの機関の予測(ESET、Google)と、この資料の予測を分けて書く

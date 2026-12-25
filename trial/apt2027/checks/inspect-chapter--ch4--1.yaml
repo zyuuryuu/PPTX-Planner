@@ -1,0 +1,97 @@
+task: inspect-chapter
+target: ch4
+commit: 1cee901
+round: 1
+model: claude-sonnet-5-6
+results:
+  - check: K07-13
+    item: ch4-s1 point
+    verdict: fail
+    quote: "中国系は大手通信事業者のルーターを重視し、大半が乗っ取った機器の通信網を使うとみられている"
+    reason: F002とF333は、1つの共同勧告が扱う中国政府系の攻撃者についての記述である。要点は中国系の全体に広げ、前半に誰の見方かも示していない
+  - check: K07-13
+    item: ch4-s3 body 予測D / 推論
+    verdict: fail
+    quote: "この資料が集めた事実には、国家の関与する破壊による、日本での重要インフラの停止は含まれない。"
+    reason: 事実にも notes_to_writer にも裏付けがない(予測Dの根拠はF201)。収集した事実の全体についての言明は、この検査の入力では確かめられない
+  - check: K07-13
+    item: ch4-s3 body 予測C / 外れたと判断する条件
+    verdict: fail
+    quote: "境界の機器からの侵入を、2027年の末まで公表しないこと"
+    reason: notes_to_writer の条件は「2027年の1年間に…1件も公表しないこと」である。始まりがないため、公表済みの事案(F331は2025年の公表)まで数える条件に読める
+  - check: K07-13
+    item: ch4-s3 body 予測D / 外れたと判断する条件
+    verdict: fail
+    quote: "公的機関が、国家の関与する破壊による重要インフラの停止を、2027年に公表すること"
+    reason: 予測Dは日本の重要インフラについての予測である。条件に「日本の」がなく、他国の停止でも外れたと読める
+  - check: K07-13
+    item: ch4-s6 body 予測E / 外れたと判断する条件
+    verdict: fail
+    quote: "日本の公的機関が、該当する事案を、2027年の末まで公表しないこと"
+    reason: notes_to_writer の条件は「2027年の1年間に…1件も公表しないこと」である。始まりがないため、公表済みの事案(F332、F325)まで数える条件に読める
+  - check: K07-13
+    item: ch4-s6 body 予測F / 外れたと判断する条件
+    verdict: fail
+    quote: "Chainalysisは、暗号資産の流れを調べる米国の会社である。"
+    reason: この章の事実にも語彙の定義にも裏付けがない(語彙 T-chainalysis に definition がない)
+  - check: K07-13
+    item: ch4-s9 body 予測H / 推論
+    verdict: fail
+    quote: "前提とする対立の行方は変わりやすいため、確度をやや高いにとどめた。"
+    reason: 「対立の行方は変わりやすい」は、事実にも notes_to_writer にもない一般化である
+  - check: K07-13
+    item: ch4-s9 body 予測H / 外れたと判断する条件
+    verdict: fail
+    quote: "公的機関が、新しい事案を、2027年の末まで公表しないこと"
+    reason: notes_to_writer の条件は「2027年の1年間に、公的機関が新しい事案を1件も公表しないこと」である。始まりがなく、どの事案を新しいとするかが定まらない
+  - check: K07-13
+    item: ch4-s1 から ch4-s9 の、上の不合格を除く文
+    verdict: pass
+    quote: "中国系が2027年に境界の機器から日本の組織へ侵入する確度は、高い（約80〜90%）"
+    reason: 事実、語彙の定義、notes_to_writer の判断のいずれかで裏付けられる(ch4-s7 の題は K07-14 で判定)
+  - check: K07-14
+    item: ch4-s7 title
+    verdict: fail
+    quote: "標的となった機器と業種"
+    reason: 業種の根拠F017は「狙われる危険が高まった」である。「標的となった」は、危険を実際の標的化に強めている
+  - check: K07-14
+    item: ch4-s1, s2, s3, s4, s5, s6, s8, s9
+    verdict: pass
+    quote: "戦争が続く間、ロシア系が2027年もウクライナの組織への攻撃を続ける確度は、高い（約80〜90%）"
+    reason: 事実の限定は文か qualifiers にある。ch4-s3 と ch4-s6 の not_copied の限定は、同じスライドの本文にもある
+  - check: K07-15
+    item: ch4-s5
+    verdict: fail
+    quote: "架空の企業が、偽の採用面接と技術試験をする / 北朝鮮系の攻撃者TraderTraitorが、偽の求人を直接送る"
+    reason: F013とF321はFBIが述べ、警告した内容である。スライドのどこにもFBIがなく、読み戻しでは書き手が確かめた事実と読める
+  - check: K07-15
+    item: ch4-s1, s2, s3, s4, s6, s8
+    verdict: pass
+    quote: "2025年に調べた事案のうち、諜報（国家の利益のために情報をひそかに集める活動）と北朝鮮のIT労働者による事案"
+    reason: 読み戻しで、条件、範囲、幅、主体の脱落がない(ch4-s7とs9は qualifiers を持つ事実がなく対象外)
+  - check: K07-25
+    item: ch4-s8 body 予測G / 前提
+    verdict: fail
+    quote: "予測Gの確度は、この前提の上に成り立つ。"
+    reason: 削る検査。見出しの「前提」と「戦争が続く間」で同じ意味が示されており、この文を消しても意味が変わらない
+  - check: K07-25
+    item: ch4-s1 から ch4-s9 の、上の不合格を除く箇所
+    verdict: pass
+    quote: "TRM Labsは、2026年に急増した主因を、暗号資産の取引所Binanceからの窃取とみている"
+  - check: K07-26
+    verdict: pass
+    quote: "潜伏期間の中央値で122日"
+    reason: 中身が題と要点の言い直しだけのスライドはない
+  - check: K07-27
+    verdict: pass
+    quote: "工場や水道などの設備を動かす装置"
+    reason: ブリーフが「読み手が既に知っている」とする語の説明はない
+  - check: K07-28
+    verdict: pass
+    quote: "10月に起きたBinanceからの窃取が、63.6億ドルを占める"
+    reason: 立証設計の holds と食い違う中身はない
+  - check: K07-29
+    verdict: pass
+    quote: "攻撃者が乗っ取った多数の機器をつないでつくる、発信元を隠すための通信網"
+    reason: defined_in が ch4 の語(秘匿の通信網、QTFY、Volt Typhoon、TraderTraitor、産業用の制御装置、FSB、Binance、TRM Labs)は、そのスライドで説明している
+# K07-05 は、作業票に contradiction を持つスライドがないため対象外。K07-09 は、型のデータの資料でないため対象外。

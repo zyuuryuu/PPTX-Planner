@@ -1,0 +1,765 @@
+# 作業票 1/2
+# 章の作業票(tools/chapter_brief.py が作った。直さない)
+chapter_id: ch4
+note: tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す
+brief: '# ブリーフ
+
+
+  2027年に予想されるAPT(持続的標的型攻撃)の動向を予測し、備えの優先順位を示す資料。依頼者の言葉は `requests/` に置く。「推定」の項目は設計セッションが置いた前提で、依頼者に確かめていない。
+
+
+  ## 資料の型
+
+  - 状態: 推定
+
+
+  予測の調査報告(forecast-report)。付属の「調査報告」を基に、この資料用に定義した(`definitions/deck-type.yaml`)
+
+
+  ## 伝え方
+
+  - 状態: 推定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 推定
+
+
+  日本企業のセキュリティ責任者(CISO、SOCの統括)
+
+
+  ## 副次的な読み手
+
+  - 状態: 推定
+
+
+  SOCと脅威情報の担当者、予算を決める経営層
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 推定
+
+
+  ランサムウェア、脆弱性、多要素認証などの基本の用語。自社の対策の概要。攻撃者ごとの違いと、直近の事案の詳細は知らない。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 推定
+
+  - 立場: 中立
+
+  - 懸念: 予測は当たるのか。何を根拠にしているのか
+
+  - 懸念: 海外の話で、自社には関係がないのではないか
+
+  - 懸念: 結局、2027年度に何を優先すればよいのか
+
+
+  ## 目的
+
+  - 状態: 推定
+
+
+  読み手は、2027年のAPTの動きのうち、どれに先に備えるべきかを決められていない。読んだ後に、2027年度の対策の優先順位を決め、予測を見直すきっかけになる兆候の監視を始められる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 推定
+
+
+  2027年に、日本企業が優先して備えるべきAPTの動きはどれか
+
+
+  ## 扱わない範囲
+
+  - 状態: 推定
+
+
+  金銭だけを目的とする犯罪集団(国家との関係が公的機関に示されたものを除く)。攻撃の具体的な実行手順。個別の製品の比較。
+
+
+  ## 使われる場面
+
+  - 状態: 推定
+
+
+  2027年度の対策の計画を立てる会議の前に配り、会議で質疑する。
+
+
+  ## 書き手の立場
+
+  - 状態: 推定
+
+
+  読み手の組織の、脅威情報の担当者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 30
+
+  - 期限: なし
+
+  - 形式: PowerPoint
+
+  - 言語: 日本語
+
+  - 依頼者の要件: 予測と事実を分ける。推論の立て方を示す(`requests/A0-1.md`)
+
+
+  ## 外に出せない情報
+
+  - 状態: 推定
+
+
+  依頼者の氏名と連絡先。公開情報だけで作るため、ほかにない。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。公開されている報告書、政府の文書、法令を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 推定
+
+
+  調査の対象とする期間、地域、分野は何か: 事実は2024年から2026年12月まで。予測は2027年1月から12月まで。地域は世界を扱い、日本企業への影響で絞る。分野は限らない。
+
+  '
+chapter:
+  id: ch4
+  kind: body
+  title: 攻撃者ごとの予測
+  question: 2027年に、各国系の攻撃者はどう動くのか
+  point: 2027年も、中国系と北朝鮮系の侵入が日本の組織に及ぶ確度は高く、ロシア系とイラン系の主な標的は日本の外にある
+  claims:
+  - C3
+  sections:
+  - id: ch4-1
+    title: 中国系の動き
+    point: 2027年も、中国系が境界の機器を通じて日本の組織へ侵入する確度は高い
+    qualifiers: []
+    from:
+    - Q3.1
+  - id: ch4-2
+    title: 北朝鮮系の動き
+    point: 2027年も、北朝鮮系が採用や開発者を通じて日本の組織へ侵入する確度は高い
+    qualifiers: []
+    from:
+    - Q3.2
+  - id: ch4-3
+    title: ロシア系の動き
+    point: 戦争が続く間は、2027年も、ロシア系がウクライナの組織への攻撃を続ける確度は高い
+    qualifiers: []
+    from:
+    - Q3.3
+  - id: ch4-4
+    title: イラン系の動き
+    point: 2027年も、イラン系が産業用の制御装置への攻撃を続ける確度は、やや高い
+    qualifiers: []
+    from:
+    - Q3.4
+  slides: 9
+  slides_reason: 資料の中心であり、事実、見通し、予測を国ごとに分けて示すため
+qualifiers_at: footnote
+slides:
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: 中国系は何を足場に侵入しているのか
+  title: 中国系による侵入の足場
+  point: 中国系は大手通信事業者のルーターを重視し、大半が乗っ取った機器の通信網を使うとみられている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.1
+  evidence:
+  - F002
+  - F006
+  - F007
+  - F333
+  proof:
+    relation: structure
+    real: false
+    show: 左に、攻撃者が使う秘匿の通信網を、乗っ取った機器のつながりとして描き、英NCSCが中国系攻撃者の大半が使うとみていることを添える。右に、大手通信事業者の網を描き、基幹ルーターと、顧客との境界ルーターの2か所に印を付ける。境界ルーターから、信頼された接続を通って他の網へ移る線を引く。左と右は別の勧告の内容なので、線で結ばず欄を分ける。実際の構成でなく、考え方を示す図とする
+    focus: 足場は、乗っ取った機器の通信網と、大手通信事業者の基幹と境界のルーターという、どちらも通信の機器であること
+    facts:
+    - F002
+    - F006
+    - F007
+    - F333
+    axis: 足場の種類
+    base: none
+    holds:
+    - connected
+    - grouped
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: 侵入した後、何をしているのか
+  title: 侵入した環境に潜む長さ
+  point: 中国系のVolt Typhoonには、一部の環境に5年以上潜んでいた形跡があると、米国の政府機関は述べている
+  qualifiers:
+  - Mandiantが調べた事案
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.1
+  evidence:
+  - F004
+  - F109
+  proof:
+    relation: item-comparison
+    real: false
+    show: 左に、Volt Typhoonの欄を大きく置き、一部の環境に5年以上潜んでいた兆候を書く。右に、比較の目安として、Mandiantが2025年に調べた事案のうち、諜報と北朝鮮のIT労働者による事案での潜伏期間の中央値122日を小さく置く。測り方が違うので、棒の長さでは比べず、それぞれの数値に対象と出どころを付ける
+    focus: Volt Typhoonには、一部の環境で5年以上という、年の単位で潜んでいた兆候があること
+    facts:
+    - F004
+    - F109
+    axis: 潜伏の長さを示した調査の対象
+    base: none
+    holds:
+    - distinct-kinds
+    - emphasized
+- id: ch4-s3
+  chapter: ch4
+  section: ch4-1
+  question: 2027年に、中国系は日本へどう動くか
+  title: 中国系に関する予測
+  point_from: section
+  provenance: proposal
+  from:
+  - Q3.1
+  - Q3.1.1
+  - Q3.1.2
+  evidence:
+  - F007
+  - F331
+  - F201
+  - F307
+  - F005
+  - F213
+  not_copied:
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s1)に写す
+  proof:
+    relation: item-comparison
+    real: false
+    show: 予測Cと予測Dを上下の2段に置き、各段を左から根拠、予測、外れたと判断する条件の順に並べる。上段の根拠は、中国の関与が疑われるMirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入した事実、QTFYが未公開と公開済みの脆弱性で侵入する事実、境界の機器が狙われるというGoogleの2026年の予測とし、中央に、境界の機器から日本の組織へ侵入する確度は高いと書く。下段の根拠は、2027年も破壊より諜報を重視するというESETの予測と、反対の材料として、Volt Typhoonの標的が通常の諜報と合わないという評価とし、中央に、日本の重要インフラを止める破壊が公表される確度はごく低いと書く。事実と予測は、欄と印と色で分ける
+    focus: 境界の機器から日本の組織への侵入は確度が高く、重要インフラを止める破壊の公表はごく低いという差
+    facts:
+    - F007
+    - F331
+    - F201
+    - F307
+    - F005
+    - F213
+    axis: 予測の対象
+    base: none
+    holds:
+    - connected
+    - distinct-kinds
+- id: ch4-s4
+  chapter: ch4
+  section: ch4-2
+  question: 北朝鮮系はどれだけ盗んでいるのか
+  title: 年ごとに見た被害額
+  point: TRM Labsの集計では、北朝鮮系の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+  qualifiers:
+  - 2026年12月7日まで
+  - 報道による
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2.1
+  evidence:
+  - F009
+  - F010
+  proof:
+    relation: trend
+    real: false
+    show: 北朝鮮の窃取額を、2025年の18.2億ドルと2026年の74.1億ドルの2本の縦棒で並べる。2026年の棒は、10月に起きたBinanceからの63.6億ドルの窃取を塗り分け、増加の主因とみられていることを添える。2026年は12月7日までの額であることと、TRM Labsの集計を伝える報道によることを、図の中に書く
+    focus: 2026年の74.1億ドルは2025年の18.2億ドルを大きく上回り、その多くをBinanceからの63.6億ドルが占めること
+    facts:
+    - F009
+    - F010
+    axis: null
+    base: none
+    holds:
+    - proportional
+    - ordered
+    - contained
+- id: ch4-s5
+  chapter: ch4
+  section: ch4-2
+  question: 北朝鮮系はどこから会社に入るのか
+  title: 企業に近づく手口
+  point: 北朝鮮系は、偽の採用で従業員を狙い、日本人へのなりすましで仕事も受注した
+  qualifiers:
+  - 件数は示されていない
+  - 報道による
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2.1
+  evidence:
+  - F013
+  - F321
+  - F325
+  - F332
+  proof:
+    relation: item-comparison
+    real: false
+    show: 左右の2欄で、装う立場、近づく相手、手口、例を同じ行にそろえて比べる。左は採用する側を装う手口で、架空の企業による偽の採用面接と技術試験、暗号資産企業の開発と運用を担う従業員への偽の求人を書き、例に、TraderTraitorが採用前の試験を装ってGincoの従業員に接触した件を、報道によると付けて置く。右は仕事を受ける側を装う手口で、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を、件数は示されていないと付けて置く
+    focus: 採用する側と仕事を受ける側の、どちらの立場も装って会社に近づいていること
+    facts:
+    - F013
+    - F321
+    - F325
+    - F332
+    axis: 北朝鮮系が装う立場(採用する側か、仕事を受ける側か)
+    base: none
+    holds:
+    - comparable
+    - opposed
+- id: ch4-s6
+  chapter: ch4
+  section: ch4-2
+  question: 2027年に、北朝鮮系は日本へどう動くか
+  title: 北朝鮮系に関する予測
+  point_from: section
+  provenance: proposal
+  from:
+  - Q3.2
+  - Q3.2.1
+  - Q3.2.2
+  evidence:
+  - F009
+  - F010
+  - F204
+  - F310
+  - F325
+  - F332
+  - F213
+  not_copied:
+  - qualifier: 報道による
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch4-s4)に写す
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s1)に写す
+  - qualifier: 2026年12月7日まで
+    reason: 根拠を示すスライド(ch4-s4)に写す
+  proof:
+    relation: item-comparison
+    real: false
+    show: 予測Eと予測Fを上下の2段に置き、各段を左から根拠、予測、外れたと判断する条件の順に並べる。上段の根拠は、TraderTraitorが採用前の試験を装ってGincoの従業員に接触した件(報道による)、IT労働者が日本人になりすまして仕事を受注した事例(件数は示されていない)、IT労働者による活動の拡大を図るというGoogleの2026年の予測とし、中央に、採用と開発者から日本の組織へ侵入する確度は高いと書く。下段の根拠は、2026年10月のBinanceからの63.6億ドルの窃取(報道による)と、金銭目的の活動を支える道具を使い続ける見込みだというESETの2027年の予測とし、中央に、窃取額が10億ドル以上になる確度は高いと書く。事実と予測は、欄と印と色で分ける
+    focus: 採用の試験と仕事の受注を装う手口が日本ですでに確認されており、それが日本の組織への侵入の確度を高いとする根拠であること
+    facts:
+    - F009
+    - F010
+    - F204
+    - F310
+    - F325
+    - F332
+    - F213
+    axis: 予測の対象
+    base: none
+    holds:
+    - connected
+    - distinct-kinds
+- id: ch4-s7
+  chapter: ch4
+  section: ch4-3
+  question: ロシア系は誰を狙ってきたのか
+  title: 標的となった機器と業種
+  point: ロシア系は設定の弱い通信機器を悪用し、西側の物流企業とIT企業が狙われる危険も高まった
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.3.1
+  evidence:
+  - F015
+  - F017
+  proof:
+    relation: item-comparison
+    real: false
+    show: 狙われた対象を、機器と業種の2欄に分け、誰が、何を、どうしたかを同じ順に書く。機器の欄には、情報機関FSBが設定の弱い通信機器を世界で悪用し続けていることを置く。業種の欄には、2022年以降、西側の物流企業とIT企業がロシア軍の部隊に狙われる危険が高まったことを置く
+    focus: 設定の弱い通信機器の悪用に加え、西側の物流企業とIT企業にも狙われる危険が及んでいること
+    facts:
+    - F015
+    - F017
+    axis: 狙われた対象の種類(機器か業種か)
+    base: none
+    holds:
+    - comparable
+    - distinct-kinds
+- id: ch4-s8
+  chapter: ch4
+  section: ch4-3
+  question: 2027年に、ロシア系はどう動くか
+  title: ロシア系に関する予測
+  point_from: section
+  provenance: proposal
+  from:
+  - Q3.3
+  - Q3.3.1
+  - Q3.3.2
+  evidence:
+  - F017
+  - F202
+  - F308
+  - F213
+  qualifiers:
+  - 戦争が続く間
+  proof:
+    relation: item-comparison
+    real: false
+    show: 予測Gを、左から根拠、予測、外れたと判断する条件の順に並べる。左の根拠は、2022年以降、西側の物流企業とIT企業がロシア軍の部隊に狙われる危険が高まった事実と、戦争が続く間はウクライナの組織への破壊と諜報を続ける見込みだというESETの2027年の予測とする。反対の材料として、ウクライナでの戦術の支援より長期の世界的な目標を優先するというGoogleの2026年の予測を分けて置く。中央に、戦争が続く間という前提を付けて、ウクライナの組織への攻撃を続ける確度は高いと書く。事実と予測は、欄と印と色で分ける
+    focus: 確度が高いという予測は、戦争が続く間という前提の上に成り立つこと
+    facts:
+    - F017
+    - F202
+    - F308
+    - F213
+    axis: 根拠、予測、外れたと判断する条件の別
+    base: none
+    holds:
+    - connected
+    - distinct-kinds
+- id: ch4-s9
+  chapter: ch4
+  section: ch4-4
+  question: イラン系はどう動くか
+  title: イラン系に関する事実と予測
+  point_from: section
+  provenance: proposal
+  from:
+  - Q3.4
+  - Q3.4.1
+  - Q3.4.2
+  evidence:
+  - F021
+  - F022
+  - F230
+  - F213
+  proof:
+    relation: item-comparison
+    real: false
+    show: 予測Hを、左から根拠、予測、外れたと判断する条件の順に並べる。左の根拠は、イラン系APTの一群が産業用の制御装置を悪用して米国内の混乱を狙っているという米国の政府機関の評価と、攻撃者が借りた基盤と正規の開発ソフトで制御装置に接続した事実とする。その下に、露出した制御装置などへの攻撃を欧州で増やす見込みだというESETの2027年の予測を、他社の予測として分けて置く。中央に、産業用の制御装置への攻撃を続ける確度はやや高いと書く。事実と予測は、欄と印と色で分ける
+    focus: 制御装置の悪用がすでに米国で確認され、2027年の増加も見込まれることが、攻撃が続く確度をやや高いとする根拠であること
+    facts:
+    - F021
+    - F022
+    - F230
+    - F213
+    axis: 根拠、予測、外れたと判断する条件の別
+    base: none
+    holds:
+    - connected
+    - distinct-kinds
+neighbors:
+- chapter: ch3
+  slides:
+  - id: ch3-s1
+    title: 自動化された攻撃の現状
+    point: 脆弱性の発見と悪用を全て自動で行った攻撃者が確認された一方、人が標的を決める事例も残る
+  - id: ch3-s2
+    title: 自律した攻撃の見通し
+    point: 自律した攻撃が主流になる可能性は低いとの見通しがある一方、完全な自律に近づくとの見方もある
+  - id: ch3-s3
+    title: 修正の公開と悪用の時期
+    point: 脆弱性の悪用は、平均して修正の公開より7日早く始まると推定されている
+  - id: ch3-s4
+    title: 入口と自律に関する予測
+    point: null
+  - id: ch3-s5
+    title: 2027年の主な日程
+    point: 通信情報の利用と基幹インフラ事業者による機器の届出をはじめ、制度と行事の予定が2027年1月から12月まで続く
+  - id: ch3-s6
+    title: 台湾をめぐる中国の目標
+    point: 2027年は、中国が台湾に侵攻できる能力を整える目標の年とされ、侵攻の期日ではない
+- chapter: ch5
+  slides:
+  - id: ch5-s1
+    title: 国内の事案で名前が示された攻撃者
+    point: 日本では、MirrorFaceとTraderTraitorの攻撃に加え、北朝鮮のIT労働者による受注が確認された
+  - id: ch5-s2
+    title: 侵入の入口となった機器や組織
+    point: 日本での侵入の入口には、ネットワーク機器の脆弱性と、取引先の従業員への偽の採用があった
+  - id: ch5-s3
+    title: 確度と国内での確認による予測の分類
+    point: 日本企業は、日本で例のある二つの入口への備えを、ロシア系とイラン系への備えより先に進めるとよい
+  - id: ch5-s4
+    title: 境界の機器に関する公的機関の勧告
+    point: 公的機関は境界の機器について、把握と更新、主なシステムからの分離、接続の基準づくりとログの保存を勧めている
+  - id: ch5-s5
+    title: 採用と開発者に関する公的機関の勧告
+    point: 公的機関は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりを勧めている
+facts:
+- id: F002
+  statement: 同じ勧告は、攻撃者が大手通信事業者の基幹ルーターと、事業者と顧客の境界ルーターを重視すると述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf、Executive summary
+  as_of: '2025-08-27'
+  quote: While these actors focus on large backbone routers of major telecommunications providers, as well as provider edge (PE) and customer edge (CE) routers, they also leverage compromised devices and trusted connections
+  qualifiers: []
+  origin: CISA、NSA、FBIなどの共同勧告
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F004
+  statement: 米国の政府機関は、Volt Typhoonが一部の環境に5年以上潜んでいた兆候を確認したと述べている
+  kind: fact
+  source: 米政府の共同勧告 AA24-038A
+  locator: https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure
+  as_of: '2024-02-07'
+  quote: the U.S. authoring agencies have recently observed indications of Volt Typhoon actors maintaining access and footholds within some victim IT environments for at least five years
+  qualifiers: []
+  origin: 米政府機関（CISA、NSA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F005
+  statement: 米国の政府機関は、Volt Typhoonが選ぶ標的は通常の諜報と合わないと、高い確信度で評価している
+  kind: fact
+  source: 米政府の共同勧告 AA24-038A
+  locator: https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure
+  as_of: '2024-02-07'
+  quote: assess with high confidence … Volt Typhoon's choice of targets and pattern of behavior is not consistent with traditional cyber espionage or intelligence gathering operations
+  qualifiers: []
+  origin: 米政府機関（CISA、NSA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F006
+  statement: 英国のNCSCは、中国系攻撃者の大半が、乗っ取った機器でつくる秘匿の通信網を使うとみている
+  kind: fact
+  source: 英NCSCほか共同勧告 CSA260423
+  locator: https://www.ic3.gov/CSA/2026/260423.pdf、Introduction
+  as_of: '2026-04-23'
+  quote: The NCSC believes that the majority of China-nexus threat actors are using these networks.
+  qualifiers: []
+  origin: 英NCSC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F007
+  statement: 米国の共同勧告は、中国系の集団QTFYが、未公開と公開済みの脆弱性で侵入すると述べている
+  kind: fact
+  source: FBIほか共同勧告 QTFY
+  locator: https://www.ic3.gov/CSA/2026/260826.pdf
+  as_of: '2026-08-26'
+  quote: QTFY actors exploit zero-day and N-day vulnerabilities to gain initial access to victim networks.
+  qualifiers: []
+  origin: FBI、NSA、CNMF
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F009
+  statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+  kind: fact
+  source: Korea JoongAng Daily
+  locator: https://www.koreajoongangdaily.com/korea/north-korea-drove-83-of-crypto-theft-in-2026-report-says/13025063
+  as_of: '2026-12-16'
+  quote: the amount stolen through North Korean hacking operations reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.
+  qualifiers:
+  - 2026年12月7日まで
+  - 報道による
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F010
+  statement: TRM Labsは、北朝鮮の窃取額が2026年に急増した主因を、10月に起きたBinanceからの63.6億ドルの窃取とみている
+  kind: fact
+  source: Korea JoongAng Daily
+  locator: https://www.koreajoongangdaily.com/korea/north-korea-drove-83-of-crypto-theft-in-2026-report-says/13025063
+  as_of: '2026-12-16'
+  quote: The sharp increase was largely due to the $6.36 billion theft from cryptocurrency exchange Binance in October.
+  qualifiers:
+  - 報道による
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F013
+  statement: FBIは、架空の企業による偽の採用面接と技術試験が、標的を誘い込むために使われたと述べている
+  kind: fact
+  source: FBI PSA261217
+  locator: https://www.ic3.gov/PSA/2026/PSA261217
+  as_of: '2026-12-17'
+  quote: operated a fictitious company, "CITA Lab," to lure targets into fraudulent employment interviews and "code review tests".
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F015
+  statement: 米欧などの共同勧告は、ロシアの情報機関FSBが、設定の弱い通信機器を世界で悪用し続けていると述べている
+  kind: fact
+  source: 米欧の共同勧告 FSB
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf、Executive summary
+  as_of: 2026-07
+  quote: Russian Federal Security Service (FSB) Center 16 cyber actors continue to exploit poorly configured and vulnerable networking devices worldwide
+  qualifiers: []
+  origin: 米欧などの共同勧告（FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F017
+  statement: 米欧などの共同勧告は、2022年以降、西側の物流企業とIT企業がロシア軍の部隊に狙われる危険が高まったと述べている
+  kind: fact
+  source: 米欧の共同勧告 GRU
+  locator: https://www.ic3.gov/CSA/2025/250521.pdf
+  as_of: 2025-05
+  quote: Since 2022, Western logistics entities and IT companies have faced an elevated risk of targeting by the Russian General Staff Main Intelligence Directorate (GRU) 85th Main Special Service Center (85th GTsSS)
+  qualifiers: []
+  origin: 米欧などの共同勧告（NSA、CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F021
+  statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: The authoring agencies assess a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States.
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F022
+  statement: 同じ勧告は、攻撃者が借りた基盤と正規の開発ソフトで制御装置に接続したと述べている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: leased, third-party hosted infrastructure and manufacturers' PLC programming software
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F109
+  statement: Mandiantが2025年に調べた事案のうち、諜報と北朝鮮のIT労働者による事案では、潜伏期間の中央値は122日だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  quote: When looking specifically at the high quantity of cyber espionage and North Korean IT worker incidents, the median dwell time for both categories was 122 days.
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F201
+  statement: ESETは、中国系の集団が、2027年も破壊より諜報を重視すると予測している
+  kind: fact
+  source: ESET 2027年予測
+  locator: https://eset.com/blog/en/research/predictions-2027/
+  as_of: '2026-12-10'
+  quote: China-aligned groups are expected to maintain their strategic focus on espionage rather than disruptive operations.
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F202
+  statement: ESETは、2027年も、ロシア系の集団がウクライナの組織への破壊と諜報を続ける見込み(likely)だと予測している
+  kind: fact
+  source: ESET 2027年予測
+  locator: https://eset.com/blog/en/research/predictions-2027/
+  as_of: '2026-12-10'
+  quote: Russia-aligned groups will likely keep targeting Ukrainian organizations for sabotage and espionage
+  qualifiers:
+  - 戦争が続く間
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F204
+  statement: ESETは、2027年も、北朝鮮系の集団が金銭目的の活動を支える道具を早期に使い続ける見込み(likely)だと予測している
+  kind: fact
+  source: ESET 2027年予測
+  locator: https://eset.com/blog/en/research/predictions-2027/
+  as_of: '2026-12-10'
+  quote: North Korea-aligned actors, meanwhile, are likely to remain early adopters of tools that support financially motivated
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  locator: https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment PHIA Probability Yardstick
+  as_of: '2025-03-24'
+  quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F230
+  statement: ESETは、2027年に、イラン系の集団が、インターネットに露出した制御装置などへの攻撃を欧州で増やす見込み(likely)だと予測している
+  kind: fact
+  source: ESET 2027年予測
+  locator: https://eset.com/blog/en/research/predictions-2027/
+  as_of: '2026-12-10'
+  quote: Iran-aligned activity in Europe is also likely to increase, particularly against internet-exposed IT and operational technology (OT) systems, including programmable logic controllers (PLCs).
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F307
+  statement: Googleは2025年に、中国系の作戦量が2026年も他国を上回り、境界の機器と未公開の脆弱性を狙うと予測した
+  kind: fact
+  source: Google 2026年予測
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/cybersecurity-forecast-2026
+  as_of: '2025-11-04'
+  quote: 'China: The volume of China-nexus cyber operations is expected to continue surpassing that of other nations. They will prioritize stealthy operations, aggressively targeting edge devices and exploiting zero-day vulnerabilities.'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast

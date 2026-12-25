@@ -1,0 +1,45 @@
+task: recheck-facts
+target: all
+round: 1
+commit: 704de19
+inspector: claude-sonnet
+model: sonnet
+results:
+  - {check: 事実の照合, item: ch1-s1, verdict: fail, severity: 中, quote: 'この資料の予測: 日本の組織に及び続ける確度は、高い（約80〜90%）', reason: 二つの欄とも、予測C・Eと文が違う。主体（中国系、北朝鮮系）と期間（2027年）がなく、対象が広い。ch4-s3の予測Cとch4-s6の予測Eの文にそろえる。}
+  - {check: 事実の照合, item: ch1-s1, verdict: fail, severity: 低, quote: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業の従業員に偽の求人を直接送っていると警告している, reason: F321の対象は、開発と運用を担う従業員（DevOps employees）である。対象を補う。}
+  - {check: 事実の照合, item: ch1-s2, verdict: pass}
+  - {check: 事実の照合, item: ch1-s3, verdict: fail, severity: 中, quote: '予測D: 日本の重要インフラの破壊が公表される／予測B: 自律した攻撃が主流になる／予測E: 北朝鮮系が採用と開発者から侵入する', reason: 本文の予測より対象が広い。Dは「国家の関与する」と「止める」、Bは「APTの」、Eは「日本の組織へ」が落ちている。ch3-s4、ch4-s3、ch4-s6の文にそろえる。}
+  - {check: 事実の照合, item: ch1-s3, verdict: fail, severity: 低, quote: '予測G: ロシア系がウクライナへの攻撃を続ける', reason: 予測Gの条件「戦争が続く間」（ch4-s8、F202の限定）がない。条件を補う。}
+  - {check: 事実の照合, item: ch2-s1, verdict: fail, severity: 低, quote: 脆弱性の悪用が、2025年の調査まで6年続けて入口の首位だった, reason: F107の限定「Mandiantが調べた事案」がなく、全体の統計に読める。「Mandiantの調査では」を補う。}
+  - {check: 事実の照合, item: ch2-s2, verdict: pass}
+  - {check: 事実の照合, item: ch2-s3, verdict: fail, severity: 中, quote: 脆弱性の発見と悪用を全て自動で行った攻撃者を、初めて確認した（Google）, reason: F101は「LLMの枠組みで」自動化したと述べる。AIの語が落ちたため、「AIを利用した点が合う」の根拠が文から読めない。「LLMの枠組みで」を補う。}
+  - {check: 事実の照合, item: ch2-s4, verdict: fail, severity: 低, quote: 通説に沿う予測の的中率は68.1%で、逆張りの36.8%を上回った, reason: 要点が一般の法則のように読める。F218の限定（個人がAIで採点した、査読のない調査）はデータ欄にしかない。要点に「ある個人の調査では」を補う。}
+  - {check: 事実の照合, item: ch2-s5, verdict: pass}
+  - {check: 事実の照合, item: ch3-s1, verdict: pass}
+  - {check: 事実の照合, item: ch3-s2, verdict: fail, severity: 低, quote: 自律を妨げる事情 / Google, reason: F207は、諜報を担う集団が速く派手な自動化を避けると述べるだけで、自律を妨げる事情とは述べていない。見出しの解釈が事実に混ざっている。見出しを「諜報の集団の傾向」などに直す。}
+  - {check: 事実の照合, item: ch3-s3, verdict: pass}
+  - {check: 事実の照合, item: ch3-s4, verdict: fail, severity: 高, quote: 英国のNCSCは、自動の高度な攻撃が2027年までに現れる可能性は低いと評価した, reason: 'F208は「初めから終わりまで自動の」高度な攻撃（fully automated, end-to-end）である。限定が落ちて大幅に広い主張になり、ch3-s1の全て自動の事例とも衝突して読める。ch3-s2と同じ文にする。'}
+  - {check: 事実の照合, item: ch3-s4, verdict: fail, severity: 中, quote: APTに限った割合は、公表されていない。, reason: 台帳に、公表されていないことを示す事実はない。「集めた事実には、APTに限った割合がない」に直す。}
+  - {check: 事実の照合, item: ch3-s5, verdict: fail, severity: 低, quote: 届出の対象となる導入済みの計算機を、所管の大臣に届け出る, reason: F116で届け出るのは、計算機そのものではなく製品名などである。「導入済みの計算機の製品名などを」に直す。}
+  - {check: 事実の照合, item: ch3-s6, verdict: pass}
+  - {check: 事実の照合, item: ch4-s1, verdict: pass}
+  - {check: 事実の照合, item: ch4-s2, verdict: fail, severity: 低, quote: 'Volt Typhoon: 米国の重要インフラに潜んだとされる、中国系の攻撃者', reason: 台帳のF004、F005には「中国系」「重要インフラ」の記載がない。勧告AA24-038Aの該当箇所を台帳に足す。}
+  - {check: 事実の照合, item: ch4-s3, verdict: fail, severity: 中, quote: 入口が公表された日本の例は、MirrorFaceに限られる, reason: 限定がなく、TraderTraitorの例（F332、ch5-s2）と食い違う。「集めた事実では、中国の関与が疑われる例はMirrorFaceに限られる」に直す。}
+  - {check: 事実の照合, item: ch4-s3, verdict: fail, severity: 中, quote: '予測D / 推論: …ESETの予測も踏まえ、確度をごく低いとした。', reason: 予測Dは国家全般の破壊が対象だが、F201は中国系だけの予測である。根拠が対象より狭い。「中国系についてはESETの予測も踏まえ」とし、他国分の根拠を示す。}
+  - {check: 事実の照合, item: ch4-s4, verdict: pass}
+  - {check: 事実の照合, item: ch4-s5, verdict: pass}
+  - {check: 事実の照合, item: ch4-s6, verdict: fail, severity: 低, quote: ESETは、北朝鮮系の集団が、金銭目的の活動を支える道具を2027年も早期に使い続けると予測している, reason: F204は「見込み（likely）」である。確度の語が落ちて強い言い切りになっている。「使い続ける見込みだと」に直す。}
+  - {check: 事実の照合, item: ch4-s7, verdict: fail, severity: 低, quote: 初期設定と同じ認証文字列を受け付ける通信機器を探す, reason: F016は「よく使われるか初期設定と同じ」認証文字列である。「よく使われる」を補う。}
+  - {check: 事実の照合, item: ch4-s8, verdict: fail, severity: 高, quote: FBIなどは、ロシアの情報機関に連なる攻撃者が、ウクライナにいる要人をメッセージアプリで狙ったと述べている, reason: F020の対象は、米国や各国の政府関係者、軍人、政治家、記者と、ウクライナにいる要人である。ウクライナだけに絞ると予測Gの根拠が実際より強く見える。対象を省かずに書く。ウクライナの組織への攻撃の直接の例でない点も見直す。}
+  - {check: 事実の照合, item: ch4-s9, verdict: pass}
+  - {check: 事実の照合, item: ch4-s10, verdict: fail, severity: 中, quote: '中国系 / 主な標的: 通信、政府、運輸などの網。日本の組織も含む。', reason: 日本の例はF331のMirrorFaceで、「中国の関与が疑われる」という評価である。限定がなく断定になっている。限定を補う。}
+  - {check: 事実の照合, item: ch4-s10, verdict: fail, severity: 低, quote: 'イラン系 / 主な標的: 産業用の制御装置', reason: F021はイラン系APTの一群の活動である。イラン系全体の主な標的とは述べていない。「一群の標的の例」に直す。}
+  - {check: 事実の照合, item: ch4-s11, verdict: fail, severity: 中, quote: '他社の予測: 支える（Google）', reason: 予測C・Eを支えるGoogleの予測（予測Gの対立側も同じ）は、2026年を対象とする（F307、F308、F310の出典）。2027年の予測を支えるように読める。「Googleの2026年予測」と書く。}
+  - {check: 事実の照合, item: ch4-s11, verdict: fail, severity: 中, quote: '予測D / 他社の予測: 支える（ESET）', reason: F201は中国系だけの予測で、国家全般を対象とする予測Dは支えきれない。「中国系について支える」に直す。}
+  - {check: 事実の照合, item: ch5-s1, verdict: fail, severity: 中, quote: APT-C-60 / 標的型メールなどによる攻撃を、2026年も続けている, reason: F121のstatementにもquoteにも「標的型メール」はない。手口を台帳に足すか、「日本の組織への攻撃」に直す。}
+  - {check: 事実の照合, item: ch5-s2, verdict: pass}
+  - {check: 事実の照合, item: ch5-s3, verdict: fail, severity: 中, quote: '日本以外の例にとどまる: 予測F: 北朝鮮系による暗号資産の窃取', reason: DMM Bitcoinの窃取という日本の例（F120、F332、ch5-s1）と食い違う。分類を直すか、「額の根拠は世界全体の集計で、日本の例はDMM Bitcoin」と書く。}
+  - {check: 事実の照合, item: ch6-s1, verdict: fail, severity: 中, quote: '予測D: 重要インフラを止める破壊が公表される／予測C: 中国系が境界の機器から侵入する／予測E: 北朝鮮系が採用と開発者から侵入する', reason: 三つとも「日本の」対象が落ち、Dは「国家の関与する」もない。本文の予測と当たり外れが変わる。ch4-s3、ch4-s6の文にそろえる。}
+  - {check: 事実の照合, item: ch6-s1, verdict: fail, severity: 中, quote: 別の入口との差が、前の年より縮む（元の値は、2025年の32%）, reason: 32%は脆弱性の悪用が占める割合で、別の入口との差ではない（F107）。「悪用の割合は2025年に32%」とし、差の基準値は別に示す。}
+  - {check: 事実の照合, item: ch6-s1, verdict: fail, severity: 低, quote: '予測H / 兆候: 制御装置の悪用が、米国の外で公表される', reason: 主体の「イラン系による」がない。他の攻撃者の悪用でも確度を上げることになる。主体を補う。}
+  - {check: 事実の照合, item: ch6-s2, verdict: pass}

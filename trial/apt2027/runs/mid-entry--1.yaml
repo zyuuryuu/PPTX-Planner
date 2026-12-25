@@ -1,0 +1,115 @@
+# runs/mid-entry--1.yaml
+scenario: mid-entry
+commit: c9079d0
+round: 1
+steps:
+  - slide: ch3-summary
+    understood: "入口の場面として読んだ。2027年も脆弱性の悪用が侵入の主な入口で、自律した攻撃は主流にならない。台湾の節目と日本の新制度が重なる"
+    carried: [確度]
+    stuck: "第3章を読んでいないので、「自律した攻撃」「台湾をめぐる節目」「新しい制度」の中身は分からない"
+  - slide: ch4-cover
+    understood: "第4章は、各国系の攻撃者が2027年にどう動くかを扱う"
+  - slide: ch4-s1
+    understood: "中国系は通信事業者のルーターを重視し、乗っ取った機器の通信網で発信元を隠す。QTFYは脆弱性で侵入する"
+    carried: [確度, 秘匿の通信網, QTFY]
+    stuck: "「乗っ取った機器の通信網」と「秘匿の通信網」が同じものか、定義の行まで読まないと分からない"
+  - slide: ch4-s2
+    understood: "Volt Typhoonは一部の環境に5年以上潜んでいた形跡がある。Mandiantの中央値122日とは測り方が違う"
+    carried: [確度, 秘匿の通信網, QTFY, Volt Typhoon, 諜報]
+    stuck: "比べられないと言う数値をなぜ並べるのか、122日から何を読めばよいのかが分からない"
+  - slide: ch4-s3
+    understood: "予測は2つある。境界の機器から日本への侵入は高い(約80〜90%)。重要インフラを止める破壊の公表はごく低い(約20%以下)"
+    stuck: "予測CとDのどちらがどれか、外れの条件がどちらのものかが示されていない。日本の事実と境界の機器の結び付きが分からない"
+  - slide: ch4-s4
+    understood: "TRM Labsの集計で、北朝鮮系の窃取額は2025年18.2億ドル、2026年74.1億ドル。増加の主因はBinanceの1件"
+    carried: [確度, 秘匿の通信網, QTFY, Volt Typhoon, 諜報, TRM Labs]
+  - slide: ch4-s5
+    understood: "北朝鮮系は偽の採用で暗号資産企業の従業員を狙い、日本人になりすまして仕事も受注する"
+    carried: [確度, 秘匿の通信網, QTFY, Volt Typhoon, 諜報, TRM Labs, TraderTraitor, IT労働者]
+    stuck: "Gincoが日本の企業か、いつの事例かが書かれていない"
+  - slide: ch4-s6
+    understood: "予測は2つある。採用や開発者を通じた日本への侵入と、10億ドル以上の窃取が、どちらも高い"
+    stuck: "仕事の受注がなぜ侵入の根拠になるのかが分からない。Binance分を除いた額は自分で引き算する必要がある"
+  - slide: ch4-s7
+    understood: "FSBは設定の弱い通信機器を狙い、軍の部隊はパスワードの試行と標的型メールで西側の物流企業とIT企業を狙う"
+  - slide: ch4-s8
+    understood: "戦争が続く間、ロシア系がウクライナの組織を攻撃し続ける確度は高い。日本企業も関わると判断している"
+    stuck: "根拠の事実は西側の企業の話で、ウクライナへの攻撃の事実がない。日本企業が関わる理由の事実もない"
+  - slide: ch4-s9
+    understood: "イラン系が産業用の制御装置への攻撃を続ける確度は、やや高い(約55〜75%)"
+    carried: [確度, 秘匿の通信網, QTFY, Volt Typhoon, 諜報, TRM Labs, TraderTraitor, IT労働者, 産業用の制御装置, 露出]
+    stuck: "「借りた基盤」が何かが分かりにくい。日本の制御装置に当てはまるかが分からない"
+  - slide: ch4-s10
+    understood: "攻撃者ごとに標的と入口が違う。中国系は機器、北朝鮮系は人、ロシア系は弱い設定、イラン系は制御装置"
+    stuck: "中国系の標的の「政府、運輸」は、この章のここまでに出ていない"
+  - slide: ch4-s11
+    understood: "過去の例、他社の予測、下げうる材料を並べて確度を分けた。点数は計算していない"
+    stuck: "予測Dの「逆の向き」と、「確度を下げうる材料」の列の読み方が分からない"
+  - slide: ch4-summary
+    understood: "中国系と北朝鮮系の侵入は日本に及ぶ確度が高く、ロシア系とイラン系の主な標的は日本の外にある"
+    stuck: "破壊と窃取額の予測がまとめにない。自分がどれを重点に追うかは分からない"
+findings:
+  - slide: ch4-s3
+    kind: leap
+    severity: 高
+    note: "予測Cは「境界の機器を通じて日本の組織へ侵入する」だが、日本の事実(MirrorFace)に境界の機器の記述がない。境界と脆弱性の事実(QTFY)に日本がない。ch4-s11は過去の例を「境界の機器から日本への侵入」が「日本で公表」としており、本文より強い"
+  - slide: ch4-s8
+    kind: leap
+    severity: 高
+    note: "予測Gはウクライナの組織への攻撃の継続だが、根拠の事実は西側の物流企業とIT企業が狙われる話である。ウクライナへの攻撃を示す事実がないまま「高い(約80〜90%)」としている。ch4-s11の「米欧などが公表」も本文で確かめられない"
+  - slide: ch4-s6
+    kind: leap
+    severity: 高
+    note: "IT労働者の受注を「日本の組織へ侵入」の根拠にしている。受注が侵入に当たる理由が示されていない。侵入の事例はGincoへの接触だけで、それも「接触した」までである(ch4-s5)"
+  - slide: ch4-s6
+    kind: leap
+    severity: 中
+    note: "予測Fの根拠は2年分の額だけである。2026年のBinance分を除くと約10.5億ドルで、しきい値10億ドルとの差が小さい。約80〜90%とする理由が足りない。差し引いた額もスライドにない"
+  - slide: ch4-s3
+    kind: unreadable-sentence
+    severity: 中
+    note: "予測C・Dのラベルが、どの判断の文と外れの条件に対応するかが示されていない。ch4-s6の予測E・Fも同じである"
+  - slide: ch4-s3
+    kind: form-content-mismatch
+    severity: 中
+    note: "予測Cは「侵入する」という事象だが、外れの条件は「公表しないこと」である。「該当する事案」が境界の機器からの侵入に限るのかも分からず、当たり外れを判定しにくい。予測E(ch4-s6)も同じである"
+  - slide: ch4-s2
+    kind: point-figure-mismatch
+    severity: 中
+    note: "要点はVolt Typhoonの5年以上だが、表は測り方も対象も違うMandiantの値との比較である。注記は「直接比べられない」と「比較の目安」を並べ、読み手が何を読むかが定まらない。Mandiantの対象は中国系に限らない"
+  - slide: ch4-s5
+    kind: premature-premise
+    severity: 中
+    note: "Gincoが日本の企業であることと事例の時期が書かれていない。ch4-s6は「日本ですでに確認されている」、ch4-s11は「日本で公表」を前提にしている"
+  - slide: ch4-s8
+    kind: leap
+    severity: 中
+    note: "「西側の物流企業が狙われる危険を通じて、日本企業も関わる」の、日本が含まれる根拠がない。予測にも外れの条件にも入らない。読み手の懸念「日本には当てはまらないのでは」に答えきれていない"
+  - slide: ch4-s10
+    kind: premature-premise
+    severity: 中
+    note: "中国系の標的の「通信、政府、運輸など」のうち、政府と運輸は第4章の前のスライドに出ていない"
+  - slide: ch4-s11
+    kind: unreadable-sentence
+    severity: 中
+    note: "予測DのESETが「逆の向き」とされるが、ch4-s3ではESETの予測が「ごく低い」を支えている。事象と逆なのか、判断と逆なのかが分からない。「確度を下げうる材料」も、予測Cの「武力の衝突」がなぜ侵入を減らすのかが分からない"
+  - slide: ch4-summary
+    kind: exit-mismatch
+    severity: 中
+    note: "予測D(破壊はごく低い)と予測F(窃取10億ドル以上)がまとめにない。結びの「過去に例があるか」で分かれた例は、落とした予測Dである(ch4-s11の要点)"
+  - slide: ch4-summary
+    kind: unanswered-question
+    severity: 中
+    note: "章を読み終えても、日本の担当者がどの動きを重点に追うかが示されていない。ch4-s3の「兆候を監視する」も兆候の中身がない。後の章で答えるなら、その案内がない(第5章以降は未読)"
+  - slide: ch3-summary
+    kind: repetition
+    severity: 低
+    note: "要点と直下の1行目が、ほぼ同じ文である"
+  - slide: ch4-s1
+    kind: synonym
+    severity: 低
+    note: "「乗っ取った機器の通信網」と「秘匿の通信網」が並び、別のものに読める。ch4-s3以降の「境界の機器」とch4-s10の「ネットワーク機器」も呼び方がそろっていない"
+  - slide: ch4-s8
+    kind: stall
+    severity: 低
+    note: "「戦争が続く間は攻撃が続く」は自明に近い。外れの条件「攻撃が消える」には期間も量の目安もない"

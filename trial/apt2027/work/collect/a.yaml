@@ -1,0 +1,425 @@
+- id: F001
+  statement: 共同勧告は、中国政府系の攻撃者が通信や政府などの網を狙うと述べた
+  kind: fact
+  source: 米欧などの共同勧告（NSA、CISA、FBIほか）
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf、p.1
+  as_of: '2025-08-27'
+  quote: telecommunications, government, transportation, lodging, and military infrastructure networks.
+  qualifiers:
+  - 対象は世界各地
+  - 通信、政府、運輸、宿泊、軍事の網
+  - 2025年8月時点
+  origin: CISA、NSA、FBIなどの共同勧告
+  answers:
+  - Q1.1
+  verified: false
+- id: F002
+  statement: 共同勧告は、攻撃者が大手通信事業者の基幹ルーターを重視すると述べた
+  kind: fact
+  source: 米欧などの共同勧告（NSA、CISA、FBIほか）
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf、Executive summary
+  as_of: '2025-08-27'
+  quote: While these actors focus on large backbone routers of major telecommunications providers,
+  qualifiers:
+  - 引用は文の前半のみ
+  - 続く部分は事業者や顧客の境界ルーターと、他の網への展開に触れる
+  origin: CISA、NSA、FBIなどの共同勧告
+  answers:
+  - Q1.1
+  verified: false
+- id: F003
+  statement: 共同勧告の時点で、ゼロデイ脆弱性の悪用は確認されていない
+  kind: fact
+  source: 米欧などの共同勧告（NSA、CISA、FBIほか）
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf、Initial access（p.6付近）
+  as_of: '2025-08-27'
+  quote: Exploitation of zero-day vulnerabilities has not been observed to date.
+  qualifiers:
+  - 2025年8月時点
+  - 侵入には公表済みの脆弱性（CVE）を悪用
+  origin: CISA、NSA、FBIなどの共同勧告
+  answers:
+  - Q1.1
+  verified: false
+- id: F004
+  statement: 米政府機関は、Volt Typhoonが一部の環境に5年以上潜んだと述べた
+  value: 5
+  unit: 年以上
+  kind: fact
+  source: 米政府機関などの共同勧告 AA24-038A（豪ACSC掲載版）
+  locator: https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure
+  as_of: '2024-02-07'
+  metric: 潜伏の継続期間
+  quote: maintaining access and footholds within some victim IT environments for at least five years
+  qualifiers:
+  - 一部の被害環境
+  - 少なくとも5年
+  - 兆候を確認したという記述
+  origin: 米政府機関（CISA、NSA、FBIなど）
+  answers:
+  - Q1.1
+  verified: false
+- id: F005
+  statement: 米政府機関は、Volt Typhoonの標的選びが通常の諜報と合わないと評価している
+  kind: fact
+  source: 米政府機関などの共同勧告 AA24-038A（豪ACSC掲載版）
+  locator: https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure
+  as_of: '2024-02-07'
+  quote: is not consistent with traditional cyber espionage or intelligence gathering operations
+  qualifiers:
+  - 米政府機関の評価
+  - 有事の破壊活動に備えた事前配置を懸念
+  origin: 米政府機関（CISA、NSA、FBIなど）
+  answers:
+  - Q1.1
+  verified: false
+- id: F006
+  statement: 英NCSCは、中国系の大半が侵害機器の秘匿網を使うとみている
+  kind: fact
+  source: 英NCSCほかの共同勧告（中国系の秘匿ネットワーク）
+  locator: https://www.ic3.gov/CSA/2026/260423.pdf、Introduction
+  as_of: '2026-04-23'
+  quote: The NCSC believes that the majority of China-nexus threat actors are using these networks.
+  qualifiers:
+  - NCSCの見解（believes）
+  - 複数の網があり、複数の攻撃者が共用しうる
+  - 主な機器は小規模事業所や家庭向けのルーター
+  origin: 英NCSC
+  answers:
+  - Q1.1
+  verified: false
+- id: F007
+  statement: 共同勧告は、中国系のQTFYがゼロデイと既知の脆弱性で侵入すると述べた
+  kind: fact
+  source: FBI、NSA、CNMFの共同勧告 JCSA-20260826-01
+  locator: https://www.ic3.gov/CSA/2026/260826.pdf
+  as_of: '2026-08-26'
+  quote: QTFY actors exploit zero-day and N-day vulnerabilities to gain initial access to victim networks.
+  qualifiers:
+  - 標的は防衛産業、通信、地方政府、高等教育
+  - 最終更新は2026-09-02
+  origin: FBI、NSA、CNMF
+  answers:
+  - Q1.1
+  verified: false
+- id: F008
+  statement: TRM Labsは、北朝鮮が2026年の暗号資産窃取額の83%を占めたと集計した
+  value: 83
+  unit: '%'
+  kind: fact
+  source: Korea JoongAng Daily（TRM Labsの報告を報じた記事）
+  locator: https://www.koreajoongangdaily.com/korea/north-korea-drove-83-of-crypto-theft-in-2026-report-says/13025063
+  as_of: '2026-12-16'
+  metric: 北朝鮮が占める窃取額の割合
+  quote: accounted for 83 percent of the total value of cryptocurrency stolen
+  qualifiers:
+  - 報道経由（TRM Labsの原報告は未確認）
+  - データは2026-12-07時点
+  - 世界全体の被害額に占める割合
+  origin: TRM Labs
+  answers:
+  - Q1.2
+  verified: false
+- id: F009
+  statement: TRM Labsの集計で、北朝鮮の2026年の窃取額は74.1億ドルである
+  value: 74.1
+  unit: 億ドル
+  kind: fact
+  source: Korea JoongAng Daily（TRM Labsの報告を報じた記事）
+  locator: https://www.koreajoongangdaily.com/korea/north-korea-drove-83-of-crypto-theft-in-2026-report-says/13025063
+  as_of: '2026-12-16'
+  metric: 北朝鮮の暗号資産窃取額
+  quote: reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.
+  qualifiers:
+  - 報道経由（TRM Labsの原報告は未確認）
+  - データは2026-12-07時点
+  - 2025年は18.2億ドル（Chainalysisの20.2億ドル以上とは集計が異なる）
+  - 前年比307%増
+  origin: TRM Labs
+  answers:
+  - Q1.2
+  verified: false
+- id: F010
+  statement: 2026年10月のBinanceからの63.6億ドルの窃取が、急増の主因とされる
+  value: 63.6
+  unit: 億ドル
+  kind: fact
+  source: Korea JoongAng Daily（TRM Labsの報告を報じた記事）
+  locator: https://www.koreajoongangdaily.com/korea/north-korea-drove-83-of-crypto-theft-in-2026-report-says/13025063
+  as_of: '2026-12-16'
+  metric: Binanceからの窃取額
+  quote: The sharp increase was largely due to the $6.36 billion theft from cryptocurrency exchange Binance in October.
+  qualifiers:
+  - 報道経由（TRM Labsの原報告は未確認）
+  - データは2026-12-07時点
+  - Binanceを除く北朝鮮の窃取額は約10.5億ドル
+  origin: TRM Labs
+  answers:
+  - Q1.2
+  verified: false
+- id: F011
+  statement: Chainalysisは、北朝鮮が2025年に20.2億ドル以上を盗んだと集計した
+  value: 20.2
+  unit: 億ドル以上
+  kind: fact
+  source: Chainalysis（ブログ）
+  locator: https://www.chainalysis.com/blog/crypto-hacking-stolen-funds-2026/
+  as_of: '2025-12-18'
+  metric: 北朝鮮の暗号資産窃取額
+  quote: North Korean hackers stole at least $2.02 billion in cryptocurrency
+  qualifiers:
+  - 2025年
+  - 少なくとも
+  - 前年比51%増、累計67.5億ドル
+  - 手口はIT労働者の潜入や幹部を狙うなりすまし
+  origin: Chainalysis
+  answers:
+  - Q1.2
+  verified: false
+- id: F012
+  statement: FBIによると、TraderTraitorは暗号資産企業の開発運用担当者を狙った
+  kind: fact
+  source: FBI公共広報 I-121726-PSA
+  locator: https://www.ic3.gov/PSA/2026/PSA261217
+  as_of: '2026-12-17'
+  quote: targeting development operations (DevOps) employees of blockchain and cryptocurrency companies
+  qualifiers:
+  - 少なくとも2026年7月下旬から
+  - 基盤は2026年10月に停止
+  origin: FBI
+  answers:
+  - Q1.2
+  verified: false
+- id: F013
+  statement: FBIによると、架空企業の偽の採用面接と技術試験が侵入に使われた
+  kind: fact
+  source: FBI公共広報 I-121726-PSA
+  locator: https://www.ic3.gov/PSA/2026/PSA261217
+  as_of: '2026-12-17'
+  quote: operated a fictitious company, "CITA Lab," to lure targets into fraudulent employment interviews and "code review tests".
+  qualifiers:
+  - 架空企業はCITA Lab
+  - マルウェア入りのリポジトリを複製させた
+  origin: FBI
+  answers:
+  - Q1.2
+  verified: false
+- id: F014
+  statement: FBIは、北朝鮮のIT労働者がほぼ常にデータを持ち出すと述べている
+  kind: fact
+  source: FBI公共広報 I-101326-PSA（米病院協会AHAの掲載版）
+  locator: https://www.aha.org/system/files/media/file/2026/10/fbi-public-service-announcement-north-korean-it-workers-expanding-use-of-facilitators-broadening-recruitment-alert-i-101326-psa-10-13-2026.pdf
+  as_of: '2026-10-13'
+  quote: ITWs almost always exfiltrate data since most are mandated to record their screens
+  qualifiers:
+  - ほぼ常に（almost always）
+  - 米国内の協力者を使って雇用を得る
+  - 持ち出したデータで脅す例がある
+  origin: FBI
+  answers:
+  - Q1.2
+  verified: false
+- id: F015
+  statement: 共同勧告は、FSB Center 16が弱い設定のネットワーク機器を悪用すると述べた
+  kind: fact
+  source: 米欧などの共同勧告（FSB Center 16）
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf、Executive summary
+  as_of: 2026-07
+  quote: Russian Federal Security Service (FSB) Center 16 cyber actors continue to exploit
+  qualifiers:
+  - 引用は文の一部
+  - 対象は世界の脆弱な機器
+  - 通信、防衛産業、エネルギー、金融、政府、医療の各分野
+  origin: 米欧などの共同勧告（FBIなど）
+  answers:
+  - Q1.3
+  verified: false
+- id: F016
+  statement: 共同勧告によると、攻撃者は既定の認証文字列を受け付ける機器を探索する
+  kind: fact
+  source: 米欧などの共同勧告（FSB Center 16）
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf、Technical details
+  as_of: 2026-07
+  quote: scan for Internet IP ranges with active Simple Network Management Protocol (SNMP) agents
+  qualifiers:
+  - SNMPの共通または既定のコミュニティ文字列
+  - 主な手口。CVEの悪用は比較的少ない
+  origin: 米欧などの共同勧告（FBIなど）
+  answers:
+  - Q1.3
+  verified: false
+- id: F017
+  statement: 共同勧告は、2022年以降、西側の物流企業とIT企業の危険が高まったと述べた
+  kind: fact
+  source: 米欧などの共同勧告（GRU 26165部隊）
+  locator: https://www.ic3.gov/CSA/2025/250521.pdf
+  as_of: 2025-05
+  quote: Since 2022, Western logistics entities and IT companies have faced an elevated risk of targeting.
+  qualifiers:
+  - GRU 26165部隊の作戦
+  - 2026年4月に一部のドメインを訂正
+  origin: 米欧などの共同勧告（NSA、CISA、FBIなど）
+  answers:
+  - Q1.3
+  verified: false
+- id: F018
+  statement: 共同勧告は、侵入手段にパスワードスプレーや標的型メールを挙げた
+  kind: fact
+  source: 米欧などの共同勧告（GRU 26165部隊）
+  locator: https://www.ic3.gov/CSA/2025/250521.pdf、初期侵入
+  as_of: 2025-05
+  quote: reconstituted password spraying capabilities, spearphishing, and modification of Microsoft Exchange mailbox permissions.
+  qualifiers:
+  - Outlook、Roundcube、WinRARの脆弱性の悪用も記載
+  origin: 米欧などの共同勧告（NSA、CISA、FBIなど）
+  answers:
+  - Q1.3
+  verified: false
+- id: F019
+  statement: 同部隊は、1万台を超えるIPカメラを狙った
+  value: 10000
+  unit: 台超
+  kind: fact
+  source: 米欧などの共同勧告（GRU 26165部隊）
+  locator: https://www.ic3.gov/CSA/2025/250521.pdf、IPカメラ
+  as_of: 2025-05
+  metric: 狙われたIPカメラの数
+  quote: From a sample available to the authoring agencies of over 10,000 cameras targeted via this effort.
+  qualifiers:
+  - 勧告の作成機関が入手した標本の範囲
+  - 試行の81.0%はウクライナ内
+  origin: 米欧などの共同勧告（NSA、CISA、FBIなど）
+  answers:
+  - Q1.3
+  verified: false
+- id: F020
+  statement: FBIなどによると、ロシア情報機関系は政府関係者や記者を狙った
+  kind: fact
+  source: FBIとCISAの公共広報 I-062626-PSA
+  locator: https://www.ic3.gov/PSA/2026/PSA260626
+  as_of: '2026-06-26'
+  quote: current and former U.S. and international government officials, military personnel, political figures, journalists
+  qualifiers:
+  - 対象はメッセージアプリの利用者
+  - 自動サポートを装い認証コードや暗証番号を聞き出す
+  - 暗号化やアプリ自体は破られていない
+  origin: FBI、CISA
+  answers:
+  - Q1.3
+  verified: false
+- id: F021
+  statement: 米政府機関は、イラン系APTが米国内の混乱を狙うと評価している
+  kind: fact
+  source: 米政府機関の共同勧告（イラン系によるPLCの悪用）
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States.
+  qualifiers:
+  - 当局の評価（assess）
+  - 初版は2026-04-07、最終更新は2026-07-22
+  - 対象は政府施設、上下水道、エネルギー
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  answers:
+  - Q1.4
+  verified: false
+- id: F022
+  statement: 共同勧告によると、攻撃者は借りた基盤と正規の開発ソフトで接続した
+  kind: fact
+  source: 米政府機関の共同勧告（イラン系によるPLCの悪用）
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: leased, third-party hosted infrastructure and manufacturers' PLC programming software
+  qualifiers:
+  - 接続先は設定に不備のあるPLC
+  - 一部で操業の停止と金銭的損失
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  answers:
+  - Q1.4
+  verified: false
+- id: F023
+  statement: Group-IBは、MuddyWaterが100超の政府機関を狙ったと報告した
+  value: 100
+  unit: 超
+  kind: fact
+  source: Group-IB（調査ブログ）
+  locator: https://www.group-ib.com/blog/muddywater-espionage/
+  as_of: '2025-10-22'
+  metric: 狙われた政府機関の数
+  quote: targeting more than 100 government entities
+  qualifiers:
+  - 中東と北アフリカが中心
+  - 国際機関も対象
+  origin: Group-IB
+  answers:
+  - Q1.4
+  verified: false
+- id: F024
+  statement: 同社によると、侵害済みメールボックスから標的型メールが送られた
+  kind: fact
+  source: Group-IB（調査ブログ）
+  locator: https://www.group-ib.com/blog/muddywater-espionage/
+  as_of: '2025-10-22'
+  quote: MuddyWater accessed the compromised mailbox through NordVPN(a legitimate service abused by the threat actor)
+  qualifiers:
+  - NordVPN経由で接続
+  - Phoenixバックドア第4版を展開
+  origin: Group-IB
+  answers:
+  - Q1.4
+  verified: false
+- id: F025
+  statement: NISTは、APTを高度な専門性と豊富な資源を持つ敵対者と定義している
+  kind: fact
+  source: NIST CSRC用語集（NIST SP 800-39の定義）
+  locator: https://csrc.nist.gov/glossary/term/advanced_persistent_threat、Advanced Persistent Threat
+  as_of: 2011-03
+  quote: An adversary that possesses sophisticated levels of expertise and significant resources
+  qualifiers:
+  - as_ofは原典SP 800-39の発行月（用語集の画面では未確認）
+  - 複数の攻撃経路で目的を追う
+  origin: NIST
+  answers:
+  - Q1.5
+  verified: false
+- id: F026
+  statement: NISTの定義では、APTは長期間にわたり目的を繰り返し追う
+  kind: fact
+  source: NIST CSRC用語集（NIST SP 800-39の定義）
+  locator: https://csrc.nist.gov/glossary/term/advanced_persistent_threat、Advanced Persistent Threat
+  as_of: 2011-03
+  quote: 'The advanced persistent threat: (i) pursues its objectives repeatedly over an extended period of time'
+  qualifiers:
+  - as_ofは原典SP 800-39の発行月（用語集の画面では未確認）
+  - 防御側の対応に適応することも要素
+  origin: NIST
+  answers:
+  - Q1.5
+  verified: false
+- id: F027
+  statement: 英NCSCは、2021年の偵察活動をほぼ確実にAPT31の仕業と評価している
+  kind: fact
+  source: 英NCSC（発表）
+  locator: https://www.ncsc.gov.uk/news/china-state-affiliated-actors-target-uk-democratic-institutions-parliamentarians
+  as_of: '2024-03-25'
+  quote: APT31 was almost certainly responsible for conducting online reconnaissance activity in 2021
+  qualifiers:
+  - ほぼ確実（almost certainly）
+  - 帰属を確度の語で示す例
+  origin: 英NCSC
+  answers:
+  - Q1.5
+  verified: false
+- id: F028
+  statement: ODNIの手引きは、帰属の主な指標に手口や基盤、意図などを挙げる
+  kind: fact
+  source: MIT CyberIR掲載のODNI「A Guide to Cyber Attribution」紹介ページ
+  locator: https://cyberir.mit.edu/site/guide-cyber-attribution/、Abstract
+  as_of: '2018'
+  quote: tradecraft, infrastructure, malware, and intent.
+  qualifiers:
+  - 紹介ページ経由（手引きの本文は未確認）
+  - 確度を付す方法も扱う
+  origin: 米国家情報長官室（ODNI）
+  answers:
+  - Q1.5
+  verified: false

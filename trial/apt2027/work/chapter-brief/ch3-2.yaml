@@ -1,0 +1,362 @@
+# 作業票 2/2
+style:
+  production: manuscript
+  limits:
+    max_claims: 6
+    summary_max_chars: 80
+    title_max_chars: 24
+    point_max_chars: 70
+    section_max_slides: 6
+    section_summary_min_slides: 7
+    max_commas: 3
+    max_kanji_run: 8
+    max_noun_run: 3
+    max_no_chain: 1
+    sentence_max_chars:
+      default: 60
+      summary: 80
+    max_same_word: 3
+  rules:
+  - id: R001
+    rule: 予測の文は、確度の語(確度は高い、やや高い、低い、ごく低い)と期間を持つ
+    reason: 依頼者が、予測と事実を分けることと、推論の立て方を求めた
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R002
+    rule: 事実の文に、この資料の解釈を混ぜない。解釈は予測か判断と分かる文で書く
+    reason: 同上
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R003
+    rule: 資料を作る過程の内部の書き方を、資料に出さない
+    reason: 読み手は、資料を作った過程の言い方を知らない
+    check: mechanical
+    forbid:
+    - 依頼者
+    - 素材台帳
+    - ブリーフ
+    - 作業票
+    issue: null
+    exceptions: []
+  accepted:
+  - check: K07-11
+    artifact: 07-slides/ch3.yaml
+    item: ch3-s5
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s4
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s6
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた。10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s1
+    reason: 10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s2
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch5.yaml
+    item: ch5-s1
+    reason: 攻撃者の名前 APT-C-60 の中の数字を、道具が数値として読む
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch1.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch2.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch3.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch4.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch5.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch6.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/appendix.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+terms:
+- id: T-m-vuln-mandiant
+  term: Mandiantの脆弱性の悪用の割合
+- id: T-m-vuln-verizon
+  term: Verizonの脆弱性の悪用の割合
+- id: T-m-vpn
+  term: VPN機器の割合
+- id: T-m-dmm
+  term: DMM Bitcoinの被害額
+- id: T-m-hit
+  term: 予測の的中率
+- id: T-m-selfdetect
+  term: 自ら気づいた割合
+- id: T-m-digital
+  term: 漏えいの件数
+- id: T-fact
+  term: 事実
+  kind: noun
+  definition: 公表された文書で確かめた事柄。ほかの機関が述べた評価と見通しを含む
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-forecast
+  term: 予測
+  kind: noun
+  definition: 2027年に起きることを、確度を付けて述べる文
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-likelihood
+  term: 確度
+  kind: noun
+  definition: 予測が当たる見込みの大きさ。この資料の判断で決めた、語と確率の幅で示す
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-premise
+  term: 前提
+- id: T-inference
+  term: 推論
+- id: T-apt
+  term: APT
+  kind: noun
+  definition: 高度な技術と豊富な資源を持ち、長い期間にわたり同じ目的を追う攻撃者。国家の支援を受けるものが多い
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-cn
+  term: 中国系
+- id: T-nk
+  term: 北朝鮮系
+- id: T-ru
+  term: ロシア系
+- id: T-ir
+  term: イラン系
+- id: T-edge
+  term: 境界の機器
+- id: T-partner
+  term: 取引先
+- id: T-dev
+  term: 開発者
+- id: T-itw
+  term: IT労働者
+- id: T-vuln
+  term: 脆弱性
+  kind: noun
+  definition: ソフトウェアや機器の、攻撃に使われる欠陥
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-cover
+  term: 秘匿の通信網
+- id: T-dwell
+  term: 潜伏期間
+- id: T-spy
+  term: 諜報
+  kind: noun
+  definition: 国家の利益のために、情報をひそかに集める活動
+  defined_in: ch2-s3
+  no_definition: null
+- id: T-plc
+  term: 産業用の制御装置
+- id: T-sign
+  term: 兆候
+- id: T-llm
+  term: LLM
+  kind: noun
+  definition: 文章やプログラムを生成するAIの種類
+  defined_in: ch3-s1
+  no_definition: null
+- id: T-pqc
+  term: 耐量子暗号
+  kind: noun
+  definition: 量子計算機でも解読しにくい暗号
+  defined_in: ch3-s5
+  no_definition: null
+- id: T-tele
+  term: 通信情報
+  kind: noun
+  definition: 通信の相手や日時など、攻撃の検知に使う情報
+  defined_in: ch3-s5
+  no_definition: null
+- id: T-vt
+  term: Volt Typhoon
+- id: T-qtfy
+  term: QTFY
+- id: T-mf
+  term: MirrorFace
+- id: T-tt
+  term: TraderTraitor
+- id: T-c60
+  term: APT-C-60
+- id: T-fsb
+  term: FSB
+- id: T-binance
+  term: Binance
+- id: T-dmm
+  term: DMM Bitcoin
+- id: T-edr
+  term: EDR
+- id: T-vpn
+  term: VPN
+- id: T-ai
+  term: AI
+  kind: noun
+  definition: 人工知能
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-log
+  term: ログ
+- id: T-ciso
+  term: CISO
+- id: T-soc
+  term: SOC
+- id: T-ncsc
+  term: NCSC
+  kind: noun
+  definition: 英国の国家サイバーセキュリティセンター
+  defined_in: ch3-s2
+  no_definition: null
+- id: T-eset
+  term: ESET
+  kind: noun
+  definition: スロバキアのセキュリティ会社
+  defined_in: ch3-s2
+  no_definition: null
+- id: T-gtig
+  term: Google
+  kind: noun
+  definition: 米国のIT企業。脅威分析部門が攻撃者を調べている
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-mandiant
+  term: Mandiant
+  kind: noun
+  definition: 侵入の調査を行う、Google傘下の会社
+  defined_in: ch2-s5
+  no_definition: null
+- id: T-verizon
+  term: Verizon
+  kind: noun
+  definition: 米国の通信会社。侵害の統計を毎年公表している
+  defined_in: ch3-s4
+  no_definition: null
+- id: T-enisa
+  term: ENISA
+- id: T-fbi
+  term: FBI
+- id: T-ipa
+  term: IPA
+- id: T-jpcert
+  term: JPCERT/CC
+- id: T-anthropic
+  term: Anthropic
+  kind: noun
+  definition: 米国のAI会社
+  defined_in: ch3-s1
+  no_definition: null
+- id: T-trm
+  term: TRM Labs
+- id: T-icd
+  term: ICD 203
+- id: T-g20
+  term: G20
+  kind: noun
+  definition: 主要な20の国と地域の会議
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-eu
+  term: EU
+  kind: noun
+  definition: 欧州連合
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-cra
+  term: サイバーレジリエンス法
+  kind: noun
+  definition: デジタル製品の安全を製造者に求めるEUの法律
+  defined_in: ch3-s5
+  no_definition: null
+- id: T-law
+  term: サイバー対処能力強化法
+  kind: noun
+  definition: 日本が2025年に公布した、攻撃を未然に防ぐための法律
+  defined_in: ch3-s5
+  no_definition: null
+- id: T-apt31
+  term: APT31
+- id: T-lng
+  term: LNG
+  kind: noun
+  definition: 液化天然ガス
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-muddy
+  term: MuddyWater
+- id: T-proposal
+  term: 提案
+- id: T-baserate
+  term: 過去の頻度
+- id: T-contrarian
+  term: 逆張り
+- id: T-autonomous
+  term: 自律した攻撃
+  kind: noun
+  definition: 初めから終わりまで、人の介入なしに自動で行う攻撃
+  defined_in: ch3-s1
+  no_definition: null
+- id: T-infra-op
+  term: 基幹インフラ事業者
+  kind: noun
+  definition: 電力や通信など、国が法律に基づいて指定した重要な役務の事業者
+  defined_in: ch3-s5
+  no_definition: null
+- id: T-chainalysis
+  term: Chainalysis
+promises: []
+notes_to_writer:
+- 8件の予測の中身は、この申し送りの語と数字のとおりに書く。予測の根拠の事実には、本文で出典の番号を付ける
+- 予測、推論の段階、前提、外れたと判断する条件、兆候は、この資料の判断である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、やや高い=約55〜75%、低い=約25〜35%、ごく低い=約20%以下
+- 略語と固有の名前は、初めて出る所で一言説明する
+- ch3-s4 の予測A「2027年も、脆弱性の悪用が侵入の入口の首位を保つ」の確度は高い。根拠はF107とF110。前提は、入口の割合が1年で大きくは変わらないこと。外れたと判断する条件は、2028年に公表される「M-Trends」の2027年分の統計で首位が別の入口になること。兆候は、認証情報の悪用など、別の入口の割合が近づくこと
+- ch3-s4 の予測B「2027年に、全工程を自律した攻撃がAPTの主流になる」の確度はごく低い。根拠はF203とF208。反対の証拠はF101とF210(ch3-s1、ch3-s2で示す)。外れたと判断する条件は、複数の機関が、APTの攻撃の半分以上を自律した攻撃と報告すること。兆候は、人の介入のない攻撃の報告が複数の機関に広がること。出典の「可能性は低い」は現れることについての評価を含み、主流になることはさらに起きにくいと、この資料は判断した
+- ch3-s2 は、反論「AIによる自律した攻撃こそ、先に備えるべきではないか」に答える。主流になる可能性は低いとの見通しを根拠に、兆候の監視にとどめる
+- ch3-s2 で、F207は諜報の集団の現在の傾向を述べていることを書く。賛成と反対の件数を数えて示さない

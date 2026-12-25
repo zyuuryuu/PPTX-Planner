@@ -1,0 +1,606 @@
+# checks/inspect-proof--all--1.yaml
+# point_from のスライドの要点は、03-chapters.yaml の節と章の要点だけを参照した。01-model.yaml はない。
+task: inspect-proof
+target: 05-proof.yaml
+commit: 9a02322
+round: 1
+model: claude-sonnet-5-6
+results:
+- check: K05-05
+  item: ch1-s1
+  verdict: pass
+  quote: 'real: false / 左に「境界の機器から入る侵入」、右に「採用と開発者から入る侵入」を置き、入口と公表された例の2つの観点を同じ行でそろえて対比する'
+- check: K05-05
+  item: ch1-s2
+  verdict: pass
+  quote: 'real: false / 事実、予測、提案の3行を、印、意味、例の3列で比べる表'
+- check: K05-05
+  item: ch1-s3
+  verdict: pass
+  quote: 'real: false / 8件の予測を行に置き、確度の高い順にまとめ、予測、確度、外れたと判断する条件を示すスライドの3列で比べる表'
+- check: K05-05
+  item: ch2-s1
+  verdict: pass
+  quote: 'real: false / 左から右へ5つの段階を並べる'
+- check: K05-05
+  item: ch2-s2
+  verdict: pass
+  quote: 'real: false / 0〜100%の横の目盛りに、英国政府の物差しの2つの語を帯で置く'
+- check: K05-05
+  item: ch2-s3
+  verdict: pass
+  quote: 'real: false / 5行の表'
+- check: K05-05
+  item: ch2-s4
+  verdict: pass
+  quote: 'real: false / 同じ0〜100%の目盛りに、2本の横棒を上下に並べる'
+- check: K05-05
+  item: ch2-s5
+  verdict: pass
+  quote: 'real: false / Mandiantが2025年に調べた事案の潜伏期間の中央値を、同じ日数の目盛りの2本の横棒で比べる'
+- check: K05-05
+  item: ch3-s1
+  verdict: pass
+  quote: 'real: false / 左に全て自動の事例、右に人が関わる事例を置いて対比する'
+- check: K05-05
+  item: ch3-s2
+  verdict: pass
+  quote: 'real: false / 左に「主流になる可能性は低い」、右に「完全な自律に近づく」の2つの見方を置いて対比する'
+- check: K05-05
+  item: ch3-s3
+  verdict: pass
+  quote: 'real: false / 横の時間軸に、「悪用の開始」と「修正の公開」の2つの時点をこの順に置き、間に「平均7日」と記す'
+- check: K05-05
+  item: ch3-s4
+  verdict: pass
+  quote: 'real: false / 2つの予測を上下の2行に置き、左に根拠の事実、中央に予測と確度と確率の幅、右に外れたと判断する条件を並べる'
+- check: K05-05
+  item: ch3-s5
+  verdict: pass
+  quote: 'real: false / 2027年1月から12月までの横の時間軸に、制度と行事の2段で予定を置く'
+- check: K05-05
+  item: ch3-s6
+  verdict: pass
+  quote: 'real: false / 左に「能力を整える目標の年」、右に「侵攻の期日」を置いて対比し、左に当てはまる印、右に当てはまらない印を付ける'
+- check: K05-05
+  item: ch4-s1
+  verdict: fail
+  quote: 左に、攻撃者が使う秘匿の通信網を、乗っ取った機器のつながりとして描き、英NCSCが中国系攻撃者の大半が使うとみていることを添える。右に、大手通信事業者の網を描き、基幹ルーターと、顧客との境界ルーターの2か所に印を付ける
+  reason: 実在の仕組み(中国系が使う秘匿の通信網と、大手通信事業者の網の基幹・境界ルーター)を部品とつながりで描くのに、real が false である
+- check: K05-05
+  item: ch4-s2
+  verdict: pass
+  quote: 'real: false / 左に、Volt Typhoonの欄を大きく置き、一部の環境に5年以上潜んでいた兆候と、選ぶ標的が通常の諜報と合わないという米国の政府機関の評価を並べる'
+- check: K05-05
+  item: ch4-s3
+  verdict: pass
+  quote: 'real: false / 予測3と予測4を上下の2段に置き、各段を左から根拠、予測、外れたと判断する条件の順に並べる'
+- check: K05-05
+  item: ch4-s4
+  verdict: pass
+  quote: 'real: false / 北朝鮮の窃取額を、2025年の18.2億ドルと2026年の74.1億ドルの2本の縦棒で並べる'
+- check: K05-05
+  item: ch4-s5
+  verdict: pass
+  quote: 'real: false / 左右の2欄で、装う立場、近づく相手、手口、例を同じ行にそろえて比べる'
+- check: K05-05
+  item: ch4-s6
+  verdict: pass
+  quote: 'real: false / 予測5と予測6を上下の2段に置き、各段を左から根拠、予測、外れたと判断する条件の順に並べる'
+- check: K05-05
+  item: ch4-s7
+  verdict: pass
+  quote: 'real: false / 狙われた対象を、機器と業種の2欄に分け、誰が、何を、どうしたかを同じ順に書く'
+- check: K05-05
+  item: ch4-s8
+  verdict: pass
+  quote: 'real: false / 予測7を、左から根拠、予測、外れたと判断する条件の順に並べる'
+- check: K05-05
+  item: ch4-s9
+  verdict: pass
+  quote: 'real: false / 予測8を、左から根拠、予測、外れたと判断する条件の順に並べる'
+- check: K05-05
+  item: ch5-s1
+  verdict: pass
+  quote: 'real: false / 攻撃者を行、国内で確認された行為と公表元を列とする表'
+- check: K05-05
+  item: ch5-s2
+  verdict: pass
+  quote: 'real: false / 公表された2件の例を列に並べ、攻撃者、入口、手口を行でそろえた表'
+- check: K05-05
+  item: ch5-s3
+  verdict: pass
+  quote: 'real: false / 横の軸を、根拠の事実に日本の例があるか、縦の軸を予測の確度とした図に、4つの予測を置く'
+- check: K05-05
+  item: ch5-s4
+  verdict: pass
+  quote: 'real: false / 「境界の機器への備え」を頂点に、3つの枝へ勧告を分けた図'
+- check: K05-05
+  item: ch5-s5
+  verdict: pass
+  quote: 'real: false / 「採用と開発者への備え」を頂点に、2つの枝へ勧告を分けた図'
+- check: K05-05
+  item: ch6-s1
+  verdict: pass
+  quote: 'real: false / 8件の予測を行に、兆候、確認先、兆候が出たときの対応を列に置いた表'
+- check: K05-05
+  item: ch6-s2
+  verdict: pass
+  quote: 'real: false / 2027年3月から2028年3月までの時間の軸に、担当ごとの行を置く'
+- check: K05-05
+  item: ap-s1
+  verdict: pass
+  quote: 'real: false / 左に、米国の情報機関が挙げる5つの指標(手口、基盤、マルウェア、意図、外部の組織が見つけた指標)を1つの枠にまとめ、中央の「攻撃者を特定する判断」へつなぐ'
+- check: K05-12
+  item: ch1-s1
+  verdict: pass
+  quote: 'holds: [''comparable'', ''distinct-kinds''] / 左に「境界の機器から入る侵入」、右に「採用と開発者から入る侵入」を置き、入口と公表された例の2つの観点を同じ行でそろえて対比する'
+- check: K05-12
+  item: ch1-s2
+  verdict: pass
+  quote: 'holds: [''comparable'', ''distinct-kinds''] / 事実、予測、提案の3行を、印、意味、例の3列で比べる表'
+- check: K05-12
+  item: ch1-s3
+  verdict: pass
+  quote: 'holds: [''comparable'', ''partition'', ''ordered''] / 8件の予測を行に置き、確度の高い順にまとめ、予測、確度、外れたと判断する条件を示すスライドの3列で比べる表'
+- check: K05-12
+  item: ch2-s1
+  verdict: pass
+  quote: 'holds: [''ordered''] / 左から右へ5つの段階を並べる'
+- check: K05-12
+  item: ch2-s2
+  verdict: pass
+  quote: 'holds: [''proportional'', ''ordered'', ''emphasized''] / 0〜100%の横の目盛りに、英国政府の物差しの2つの語を帯で置く'
+- check: K05-12
+  item: ch2-s3
+  verdict: pass
+  quote: 'holds: [''comparable'', ''emphasized''] / 5行の表'
+- check: K05-12
+  item: ch2-s4
+  verdict: pass
+  quote: 'holds: [''comparable'', ''proportional'', ''opposed''] / 同じ0〜100%の目盛りに、2本の横棒を上下に並べる'
+- check: K05-12
+  item: ch2-s5
+  verdict: pass
+  quote: 'holds: [''comparable'', ''proportional'', ''contained''] / Mandiantが2025年に調べた事案の潜伏期間の中央値を、同じ日数の目盛りの2本の横棒で比べる'
+- check: K05-12
+  item: ch3-s1
+  verdict: fail
+  quote: 左は脆弱性の発見と悪用がどちらも自動であるのに対し、右のAnthropicが確認した事例では、標的の設定を人が行っていること
+  reason: comparable と opposed が成り立つと言えない。左は脆弱性の発見と悪用の自動、右は標的の設定とデータ確認の人手で、同じ工程を同じ観点で比べていない
+- check: K05-12
+  item: ch3-s2
+  verdict: fail
+  quote: 右には、AIの能力が上がるにつれ完全な自律に近づき続けるとするGoogleの脅威分析部門の推測と、国家が2028年までにAIを使う攻撃の道具を常用する確度をhighly likelyとした英NCSCの2026年11月の評価を置く
+  reason: opposed と comparable が成り立たない。右の「自律に近づき続ける」は左の「2027年に主流となる可能性は低い」と両立する。F205は道具の常用で、自律の度合いを述べていない
+- check: K05-12
+  item: ch3-s3
+  verdict: pass
+  quote: 'holds: [''ordered''] / 横の時間軸に、「悪用の開始」と「修正の公開」の2つの時点をこの順に置き、間に「平均7日」と記す'
+- check: K05-12
+  item: ch3-s4
+  verdict: pass
+  quote: 'holds: [''comparable'', ''distinct-kinds''] / 2つの予測を上下の2行に置き、左に根拠の事実、中央に予測と確度と確率の幅、右に外れたと判断する条件を並べる'
+- check: K05-12
+  item: ch3-s5
+  verdict: pass
+  quote: 'holds: [''ordered'', ''grouped'', ''emphasized''] / 2027年1月から12月までの横の時間軸に、制度と行事の2段で予定を置く'
+- check: K05-12
+  item: ch3-s6
+  verdict: pass
+  quote: 'holds: [''opposed''] / 左に「能力を整える目標の年」、右に「侵攻の期日」を置いて対比し、左に当てはまる印、右に当てはまらない印を付ける'
+- check: K05-12
+  item: ch4-s1
+  verdict: pass
+  quote: 'holds: [''connected'', ''grouped''] / 左に、攻撃者が使う秘匿の通信網を、乗っ取った機器のつながりとして描き、英NCSCが中国系攻撃者の大半が使うとみていることを添える'
+- check: K05-12
+  item: ch4-s2
+  verdict: pass
+  quote: 'holds: [''distinct-kinds'', ''emphasized''] / 左に、Volt Typhoonの欄を大きく置き、一部の環境に5年以上潜んでいた兆候と、選ぶ標的が通常の諜報と合わないという米国の政府機関の評価を並べる'
+- check: K05-12
+  item: ch4-s3
+  verdict: fail
+  quote: emphasized
+  reason: emphasized が成り立つと言えない。show も focus も2つの予測の確度の差を示すだけで、どの項目がほかより重要かを示していない
+- check: K05-12
+  item: ch4-s4
+  verdict: pass
+  quote: 'holds: [''proportional'', ''ordered'', ''contained''] / 北朝鮮の窃取額を、2025年の18.2億ドルと2026年の74.1億ドルの2本の縦棒で並べる'
+- check: K05-12
+  item: ch4-s5
+  verdict: pass
+  quote: 'holds: [''comparable'', ''opposed''] / 左右の2欄で、装う立場、近づく相手、手口、例を同じ行にそろえて比べる'
+- check: K05-12
+  item: ch4-s6
+  verdict: pass
+  quote: 'holds: [''connected'', ''distinct-kinds''] / 予測5と予測6を上下の2段に置き、各段を左から根拠、予測、外れたと判断する条件の順に並べる'
+- check: K05-12
+  item: ch4-s7
+  verdict: pass
+  quote: 'holds: [''comparable'', ''distinct-kinds''] / 狙われた対象を、機器と業種の2欄に分け、誰が、何を、どうしたかを同じ順に書く'
+- check: K05-12
+  item: ch4-s8
+  verdict: pass
+  quote: 'holds: [''connected'', ''distinct-kinds''] / 予測7を、左から根拠、予測、外れたと判断する条件の順に並べる'
+- check: K05-12
+  item: ch4-s9
+  verdict: pass
+  quote: 'holds: [''connected'', ''distinct-kinds''] / 予測8を、左から根拠、予測、外れたと判断する条件の順に並べる'
+- check: K05-12
+  item: ch5-s1
+  verdict: pass
+  quote: 'holds: [''comparable'', ''distinct-kinds''] / 攻撃者を行、国内で確認された行為と公表元を列とする表'
+- check: K05-12
+  item: ch5-s2
+  verdict: pass
+  quote: 'holds: [''comparable'', ''distinct-kinds''] / 公表された2件の例を列に並べ、攻撃者、入口、手口を行でそろえた表'
+- check: K05-12
+  item: ch5-s3
+  verdict: pass
+  quote: 'holds: [''independent-axes'', ''emphasized''] / 横の軸を、根拠の事実に日本の例があるか、縦の軸を予測の確度とした図に、4つの予測を置く'
+- check: K05-12
+  item: ch5-s4
+  verdict: pass
+  quote: 'holds: [''grouped'', ''hierarchical''] / 「境界の機器への備え」を頂点に、3つの枝へ勧告を分けた図'
+- check: K05-12
+  item: ch5-s5
+  verdict: pass
+  quote: 'holds: [''grouped'', ''hierarchical''] / 「採用と開発者への備え」を頂点に、2つの枝へ勧告を分けた図'
+- check: K05-12
+  item: ch6-s1
+  verdict: pass
+  quote: 'holds: [''comparable''] / 8件の予測を行に、兆候、確認先、兆候が出たときの対応を列に置いた表'
+- check: K05-12
+  item: ch6-s2
+  verdict: pass
+  quote: 'holds: [''ordered''] / 2027年3月から2028年3月までの時間の軸に、担当ごとの行を置く'
+- check: K05-12
+  item: ap-s1
+  verdict: pass
+  quote: 'holds: [''connected'', ''grouped''] / 左に、米国の情報機関が挙げる5つの指標(手口、基盤、マルウェア、意図、外部の組織が見つけた指標)を1つの枠にまとめ、中央の「攻撃者を特定する判断」へつなぐ'
+- check: K05-13
+  item: ch1-s1
+  verdict: pass
+  quote: 'relation: contrast-options / 先に備える侵入は二つあり、入口が機器の脆弱性と、採用や仕事の受注を装う人への接触とに分かれること'
+- check: K05-13
+  item: ch1-s2
+  verdict: pass
+  quote: 'relation: item-comparison / 同じ話題でも、公表された事実と、この資料の判断である予測と提案とは、印で見分けられること'
+- check: K05-13
+  item: ch1-s3
+  verdict: pass
+  quote: 'relation: item-comparison / 確度は「高い」から「ごく低い」まで予測ごとに違い、8件のどれにも、外れたと判断する条件を示すスライドがあること'
+- check: K05-13
+  item: ch2-s1
+  verdict: pass
+  quote: 'relation: process / 確度は最初に決めず、過去の頻度を上げ下げし、反対の証拠と前提を確かめた後の、最後の段階で決めること'
+- check: K05-13
+  item: ch2-s2
+  verdict: fail
+  quote: 'relation: distribution / 要点: この資料の「確度は高い」は…約80〜90%を指す'
+  reason: 要点は語と確率の幅の対応(定義)を述べ、値の分布を述べていない
+- check: K05-13
+  item: ch2-s3
+  verdict: pass
+  quote: 'relation: item-comparison / 合い方の列で、ロシア系の行だけが、ほかの4行と違う判定であること'
+- check: K05-13
+  item: ch2-s4
+  verdict: pass
+  quote: 'relation: item-comparison / この調査では、通説に沿う予測の棒が68.1%まで伸び、逆張りの36.8%を上回ったこと'
+- check: K05-13
+  item: ch2-s5
+  verdict: fail
+  quote: 'relation: item-comparison / 要点: 公表された統計は見つかった事案だけを数えるため、長く潜む諜報の動きは遅れて現れる'
+  reason: 要点は原因と結果(〜ため遅れて現れる)を述べ、項目の大小や比較を述べていない
+- check: K05-13
+  item: ch3-s1
+  verdict: pass
+  quote: 'relation: contrast-options / 左は脆弱性の発見と悪用がどちらも自動であるのに対し、右のAnthropicが確認した事例では、標的の設定を人が行っていること'
+- check: K05-13
+  item: ch3-s2
+  verdict: pass
+  quote: 'relation: contrast-options / 左は2027年に主流となる可能性を低いと見る一方、右は完全な自律に近づき続けると見ていること'
+- check: K05-13
+  item: ch3-s3
+  verdict: pass
+  quote: 'relation: process / Mandiantの推定では、悪用の開始が、平均して修正の公開の7日前に来ること'
+- check: K05-13
+  item: ch3-s4
+  verdict: pass
+  quote: 'relation: item-comparison / 脆弱性の悪用が首位を保つ確度は「高い」、自律した攻撃が主流になる確度は「ごく低い」と、2つの予測の確度が大きく離れていること'
+- check: K05-13
+  item: ch3-s5
+  verdict: pass
+  quote: 'relation: schedule / 3月までの機器の届出と11月までの通信情報の利用の施行を含め、予定が1月から12月まで続いていること'
+- check: K05-13
+  item: ch3-s6
+  verdict: pass
+  quote: 'relation: contrast-options / 2つの資料が2027年について述べているのは、どちらも能力の目標や見込みであり、侵攻の期日ではないこと'
+- check: K05-13
+  item: ch4-s1
+  verdict: pass
+  quote: 'relation: architecture / 足場は、乗っ取った機器の通信網と、大手通信事業者の基幹と境界のルーターという、どちらも通信の機器であること'
+- check: K05-13
+  item: ch4-s2
+  verdict: fail
+  quote: 'relation: item-comparison / 要点: Volt Typhoonには、一部の環境に5年以上潜んでいた形跡があると…'
+  reason: 要点は1つの対象の事実を述べ、比較を述べていない。show も「棒の長さでは比べず」としている
+- check: K05-13
+  item: ch4-s3
+  verdict: fail
+  quote: 'relation: causality / 要点: 2027年も、中国系が境界の機器を通じて日本の組織へ侵入する確度は高い'
+  reason: 要点は予測の確度を述べ、原因と結果の関係を述べていない。show の根拠から予測への並びは推論の根拠で、因果ではない
+- check: K05-13
+  item: ch4-s4
+  verdict: pass
+  quote: 'relation: trend / 2026年の74.1億ドルは2025年の18.2億ドルを大きく上回り、その多くをBinanceからの63.6億ドルが占めること'
+- check: K05-13
+  item: ch4-s5
+  verdict: pass
+  quote: 'relation: item-comparison / 採用する側と仕事を受ける側の、どちらの立場も装って会社に近づいていること'
+- check: K05-13
+  item: ch4-s6
+  verdict: fail
+  quote: 'relation: causality / 要点: 2027年も、北朝鮮系が採用や開発者を通じて日本の組織へ侵入する確度は高い'
+  reason: 要点は予測の確度を述べ、原因と結果の関係を述べていない。show の根拠から予測への並びは推論の根拠で、因果ではない
+- check: K05-13
+  item: ch4-s7
+  verdict: pass
+  quote: 'relation: item-comparison / 設定の弱い通信機器の悪用に加え、西側の物流企業とIT企業にも狙われる危険が及んでいること'
+- check: K05-13
+  item: ch4-s8
+  verdict: fail
+  quote: 'relation: causality / 要点: 戦争が続く間は、2027年も、ロシア系がウクライナの組織への攻撃を続ける確度は高い'
+  reason: 要点は予測の確度を述べ、原因と結果の関係を述べていない。show の根拠から予測への並びは推論の根拠で、因果ではない
+- check: K05-13
+  item: ch4-s9
+  verdict: fail
+  quote: 'relation: causality / 要点: 2027年も、イラン系が産業用の制御装置への攻撃を続ける確度は、やや高い'
+  reason: 要点は予測の確度を述べ、原因と結果の関係を述べていない。show の根拠から予測への並びは推論の根拠で、因果ではない
+- check: K05-13
+  item: ch5-s1
+  verdict: pass
+  quote: 'relation: item-comparison / 名前が示された攻撃者の行為が、MirrorFaceの侵入、TraderTraitorの窃取、北朝鮮のIT労働者の受注と、それぞれ違うこと'
+- check: K05-13
+  item: ch5-s2
+  verdict: pass
+  quote: 'relation: item-comparison / 入口の行で、一方は機器の脆弱性、もう一方は従業員という人であり、種類が違うこと'
+- check: K05-13
+  item: ch5-s3
+  verdict: pass
+  quote: 'relation: positioning / 確度が高く、日本の例もある位置に、境界の機器と、採用と開発者の2つの入口だけが入ること'
+- check: K05-13
+  item: ch5-s4
+  verdict: pass
+  quote: 'relation: structure / 勧告が機器の更新だけで終わらず、重要なシステムとの分離と、接続の基準やログにも及ぶこと'
+- check: K05-13
+  item: ch5-s5
+  verdict: pass
+  quote: 'relation: structure / 雇う場面では相手の本人確認を雇用中も続け、求人を受ける場面では求人元の確認と会社の端末の決まりで備えること'
+- check: K05-13
+  item: ch6-s1
+  verdict: pass
+  quote: 'relation: item-comparison / 8件の全ての予測に、確かめる先と、兆候が出たときの対応が決まっていること'
+- check: K05-13
+  item: ch6-s2
+  verdict: pass
+  quote: 'relation: schedule / 4月から9月までに二つの入口の点検を終え、四半期ごとに予測を見直すこと'
+- check: K05-13
+  item: ap-s1
+  verdict: pass
+  quote: 'relation: structure / 攻撃者の名前が、指標に基づく判断として「ほぼ確実に」という確度とともに公表されていること'
+- check: K05-14
+  item: ch1-s1
+  verdict: pass
+  quote: 先に備える侵入は二つあり、入口が機器の脆弱性と、採用や仕事の受注を装う人への接触とに分かれること
+- check: K05-14
+  item: ch1-s2
+  verdict: pass
+  quote: 同じ話題でも、公表された事実と、この資料の判断である予測と提案とは、印で見分けられること
+- check: K05-14
+  item: ch1-s3
+  verdict: pass
+  quote: 確度は「高い」から「ごく低い」まで予測ごとに違い、8件のどれにも、外れたと判断する条件を示すスライドがあること
+- check: K05-14
+  item: ch2-s1
+  verdict: fail
+  quote: 段階の列の下に、根拠の情報と、分析者の仮定や判断を区別するという、ICD 203の求めを添える。その隣に、地政学の予測の研究が成績の追跡などを改善に必要としたことを、サイバー攻撃に限らない研究と明記して添える
+  reason: ICD 203の求めと地政学の予測の研究の注記は、focus(確度を最後の段階で決める順序)に関係しない
+- check: K05-14
+  item: ch2-s2
+  verdict: fail
+  quote: 目盛りの下に、英国の物差しも米国のICD 203も、可能性を表す語を7段階に分けていることを短く添える
+  reason: 7段階に分けるという注記は、focus(約80〜90%の帯がlikelyより上)に関係しない
+- check: K05-14
+  item: ch2-s3
+  verdict: pass
+  quote: 合い方の列で、ロシア系の行だけが、ほかの4行と違う判定であること
+- check: K05-14
+  item: ch2-s4
+  verdict: pass
+  quote: この調査では、通説に沿う予測の棒が68.1%まで伸び、逆張りの36.8%を上回ったこと
+- check: K05-14
+  item: ch2-s5
+  verdict: fail
+  quote: 公開の情報と任意の共有だけでは脅威の全体像にならないことと、報告の増加が活動の増加を示すとは限らないことである。後者には「ある程度は」の限定を残す
+  reason: 特に「報告の増加が活動の増加を示すとは限らない」は、focus(長い潜伏の分だけ統計に現れるのが遅れる)に関係しない
+- check: K05-14
+  item: ch3-s1
+  verdict: pass
+  quote: 左は脆弱性の発見と悪用がどちらも自動であるのに対し、右のAnthropicが確認した事例では、標的の設定を人が行っていること
+- check: K05-14
+  item: ch3-s2
+  verdict: fail
+  quote: 国家が2028年までにAIを使う攻撃の道具を常用する確度をhighly likelyとした英NCSCの2026年11月の評価を置く
+  reason: AIを使う道具の常用の評価は、focus(2027年の主流化と完全な自律への接近の対比)に関係しない
+- check: K05-14
+  item: ch3-s3
+  verdict: pass
+  quote: Mandiantの推定では、悪用の開始が、平均して修正の公開の7日前に来ること
+- check: K05-14
+  item: ch3-s4
+  verdict: pass
+  quote: 脆弱性の悪用が首位を保つ確度は「高い」、自律した攻撃が主流になる確度は「ごく低い」と、2つの予測の確度が大きく離れていること
+- check: K05-14
+  item: ch3-s5
+  verdict: pass
+  quote: 3月までの機器の届出と11月までの通信情報の利用の施行を含め、予定が1月から12月まで続いていること
+- check: K05-14
+  item: ch3-s6
+  verdict: pass
+  quote: 2つの資料が2027年について述べているのは、どちらも能力の目標や見込みであり、侵攻の期日ではないこと
+- check: K05-14
+  item: ch4-s1
+  verdict: pass
+  quote: 足場は、乗っ取った機器の通信網と、大手通信事業者の基幹と境界のルーターという、どちらも通信の機器であること
+- check: K05-14
+  item: ch4-s2
+  verdict: fail
+  quote: 選ぶ標的が通常の諜報と合わないという米国の政府機関の評価を並べる
+  reason: 標的の評価と右の122日の欄は、focus(5年以上という年単位の潜伏)に関係しない
+- check: K05-14
+  item: ch4-s3
+  verdict: pass
+  quote: 境界の機器から日本の組織への侵入は確度が高く、重要インフラを止める破壊の公表はごく低いという差
+- check: K05-14
+  item: ch4-s4
+  verdict: pass
+  quote: 2026年の74.1億ドルは2025年の18.2億ドルを大きく上回り、その多くをBinanceからの63.6億ドルが占めること
+- check: K05-14
+  item: ch4-s5
+  verdict: pass
+  quote: 採用する側と仕事を受ける側の、どちらの立場も装って会社に近づいていること
+- check: K05-14
+  item: ch4-s6
+  verdict: fail
+  quote: 下段の根拠は、2026年10月のBinanceからの63.6億ドルの窃取(報道による)と、金銭目的の活動を支える道具を使い続ける見込みだというESETの2027年の予測とし、中央に、窃取額が10億ドル以上になる確度は高いと書く
+  reason: 予測6(窃取額10億ドル以上)の段は、focus(採用の試験と受注を装う手口が日本への侵入の確度の根拠)に関係しない
+- check: K05-14
+  item: ch4-s7
+  verdict: fail
+  quote: ロシア軍の部隊が1万台を超えるIPカメラを狙ったこと(勧告の作成機関が入手した標本による)を置く
+  reason: IPカメラの標的は、focus(通信機器の悪用と物流・IT企業への危険)に関係しない
+- check: K05-14
+  item: ch4-s8
+  verdict: fail
+  quote: 左の根拠は、2022年以降、西側の物流企業とIT企業がロシア軍の部隊に狙われる危険が高まった事実と
+  reason: 西側の物流企業とIT企業の危険は、ウクライナへの攻撃の予測にも focus(戦争が続く間という前提)にも関係しない
+- check: K05-14
+  item: ch4-s9
+  verdict: fail
+  quote: 諜報、破壊、政治的な主張を装う攻撃の境を曖昧にするというGoogleの2026年の予測を
+  reason: 攻撃の境を曖昧にするという予測は、focus(制御装置の悪用の確認と増加の見込み)に関係しない
+- check: K05-14
+  item: ch5-s1
+  verdict: fail
+  quote: 表の下に欄を分け、攻撃者の名前がない例として、2026年上半期に政府機関や大手の製造業者に相次いだ、情報の窃取を狙うとみられる攻撃を置く
+  reason: 攻撃者の名前がない例は、focus(名前が示された攻撃者の行為の違い)に関係しない
+- check: K05-14
+  item: ch5-s2
+  verdict: fail
+  quote: 表の下に補足の欄を分け、2行を置く。1行目は、ランサムウェアが侵入した経路の約5割をVPN機器が占めたという警察庁の調査(被害組織へのアンケート)。2行目は、対策が不十分な子会社、取引先、海外拠点を初めの侵入先にする手口があるというIPAの説明(件数は示されていない)
+  reason: 補足の2行は、focus(公表された2件の入口の種類の違い)に関係しない
+- check: K05-14
+  item: ch5-s3
+  verdict: pass
+  quote: 確度が高く、日本の例もある位置に、境界の機器と、採用と開発者の2つの入口だけが入ること
+- check: K05-14
+  item: ch5-s4
+  verdict: pass
+  quote: 勧告が機器の更新だけで終わらず、重要なシステムとの分離と、接続の基準やログにも及ぶこと
+- check: K05-14
+  item: ch5-s5
+  verdict: fail
+  quote: 後者には、FBIが同じ対策に挙げる多層の検知とアクセス制御を添える
+  reason: 多層の検知とアクセス制御は、focus(本人確認の継続、求人元の確認、端末の決まり)に関係しない
+- check: K05-14
+  item: ch6-s1
+  verdict: fail
+  quote: 予測1の行に「脆弱性の悪用が入口の32%を占めた」というMandiantの2025年の値を、予測6の行に2026年の窃取額74.1億ドルというTRM Labsの集計を、比べる元の値として添える
+  reason: 予測1と6だけの元の値は、focus(8件すべてに確認先と対応がある)に関係しない
+- check: K05-14
+  item: ch6-s2
+  verdict: fail
+  quote: 別の行に、対象の事業者だけの期限として、基幹インフラ事業者による機器の届出の2027年3月を置く
+  reason: 基幹インフラ事業者の届出の期限は、focus(二つの入口の点検と四半期の見直し)に関係しない
+- check: K05-14
+  item: ap-s1
+  verdict: pass
+  quote: 攻撃者の名前が、指標に基づく判断として「ほぼ確実に」という確度とともに公表されていること
+- check: K05-15
+  item: ch1-s1
+  verdict: pass
+  quote: 侵入の入口
+- check: K05-15
+  item: ch1-s2
+  verdict: pass
+  quote: 記述の種類(事実、予測、提案)
+- check: K05-15
+  item: ch1-s3
+  verdict: pass
+  quote: 予測の確度
+- check: K05-15
+  item: ch2-s3
+  verdict: fail
+  quote: 予測の対象 / 中国系、北朝鮮系、イラン系、AI、ロシア系
+  reason: 項目が同じ水準でない。AIは国の系統ではなく手段で、中国系などの行と重なりうる
+- check: K05-15
+  item: ch2-s4
+  verdict: pass
+  quote: 予測が通説に沿うか、逆張りか
+- check: K05-15
+  item: ch2-s5
+  verdict: fail
+  quote: 上は調べた事案の14日、下はそのうちの諜報と北朝鮮のIT労働者による事案の122日とする
+  reason: 項目が同じ水準でない。全体と、その一部を2つの項目に分けており、一部の事案は両方に入る
+- check: K05-15
+  item: ch3-s1
+  verdict: pass
+  quote: 左に全て自動の事例、右に人が関わる事例を置いて対比する
+- check: K05-15
+  item: ch3-s2
+  verdict: fail
+  quote: 左に「主流になる可能性は低い」、右に「完全な自律に近づく」
+  reason: 分けた基準を一言で言えない。「主流になる可能性は低い」と「自律に近づく」は別の観点で、1つの見方が両方に入りうる
+- check: K05-15
+  item: ch3-s4
+  verdict: pass
+  quote: 予測の対象
+- check: K05-15
+  item: ch3-s5
+  verdict: pass
+  quote: 予定の種類(制度、行事)
+- check: K05-15
+  item: ch4-s2
+  verdict: fail
+  quote: 潜伏の長さを示した調査の対象
+  reason: 軸が項目と合わない。左の欄の標的の評価は、潜伏の長さを示す項目ではない
+- check: K05-15
+  item: ch4-s5
+  verdict: pass
+  quote: 北朝鮮系が装う立場(採用する側か、仕事を受ける側か)
+- check: K05-15
+  item: ch4-s7
+  verdict: pass
+  quote: 狙われた対象の種類(機器か業種か)
+- check: K05-15
+  item: ch5-s3
+  verdict: pass
+  quote: 根拠の事実に日本の例があるか
+- check: K05-15
+  item: ch5-s4
+  verdict: fail
+  quote: 「機器そのもの」「機器と社内の間」「接続と記録」
+  reason: 3つの枝が1つの軸から決まらない。「接続と記録」は別の対象をまとめ、VPNの接続は機器そのものとも重なる
+- check: K05-15
+  item: ch5-s5
+  verdict: pass
+  quote: 採用に関わる場面
+- check: K05-15
+  item: ch6-s1
+  verdict: pass
+  quote: 予測
+- check: K05-15
+  item: ap-s1
+  verdict: pass
+  quote: 左に、米国の情報機関が挙げる5つの指標(手口、基盤、マルウェア、意図、外部の組織が見つけた指標)を1つの枠にまとめ、中央の「攻撃者を特定する判断」へつなぐ

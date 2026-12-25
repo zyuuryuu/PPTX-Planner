@@ -1,0 +1,702 @@
+terms:
+- id: T-m-vuln-mandiant
+  term: Mandiantの脆弱性の悪用の割合
+  kind: noun
+  definition: 数値を持つ事実の指標
+  defined_in: null
+  no_definition: 指標の名前で、画面に出さない
+- id: T-m-vuln-verizon
+  term: Verizonの脆弱性の悪用の割合
+  kind: noun
+  definition: 数値を持つ事実の指標
+  defined_in: null
+  no_definition: 指標の名前で、画面に出さない
+- id: T-m-vpn
+  term: VPN機器の割合
+  kind: noun
+  definition: 数値を持つ事実の指標
+  defined_in: null
+  no_definition: 指標の名前で、画面に出さない
+- id: T-m-dmm
+  term: DMM Bitcoinの被害額
+  kind: noun
+  definition: 数値を持つ事実の指標
+  defined_in: null
+  no_definition: 指標の名前で、画面に出さない
+- id: T-m-hit
+  term: 予測の的中率
+  kind: noun
+  definition: 数値を持つ事実の指標
+  defined_in: null
+  no_definition: 指標の名前で、画面に出さない
+- id: T-m-selfdetect
+  term: 自ら気づいた割合
+  kind: noun
+  definition: 数値を持つ事実の指標
+  defined_in: null
+  no_definition: 指標の名前で、画面に出さない
+- id: T-m-digital
+  term: 漏えいの件数
+  kind: noun
+  definition: 数値を持つ事実の指標
+  defined_in: null
+  no_definition: 指標の名前で、画面に出さない
+- id: T-fact
+  term: 事実
+  kind: noun
+  definition: 公表された文書で確かめた事柄。ほかの機関が述べた評価と見通しを含む
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-forecast
+  term: 予測
+  kind: noun
+  definition: これから起きることを、当たる見込みとともに述べる文
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-likelihood
+  term: 確度
+  kind: noun
+  definition: 予測が当たる見込みの大きさ。この資料の判断で決めた、語と確率の幅で示す
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-premise
+  term: 前提
+  kind: noun
+  definition: 予測が成り立つために、続くと置いた状況
+  defined_in: ch2-s1
+  no_definition: null
+- id: T-inference
+  term: 推論
+  kind: noun
+  definition: 事実から予測を導く手順
+  defined_in: ch2-s1
+  no_definition: null
+- id: T-apt
+  term: APT
+  kind: noun
+  definition: 高度な専門性と豊富な資源を持ち、長い期間、同じ目的を追う攻撃者
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-cn
+  term: 中国系
+  kind: noun
+  definition: 中国の政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-nk
+  term: 北朝鮮系
+  kind: noun
+  definition: 北朝鮮の政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-ru
+  term: ロシア系
+  kind: noun
+  definition: ロシアの政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-ir
+  term: イラン系
+  kind: noun
+  definition: イランの政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-edge
+  term: 境界の機器
+  kind: noun
+  definition: VPN機器やルーターなど、社内の網と外の網の間に置く機器
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-partner
+  term: 取引先
+  kind: noun
+  definition: 業務を頼む会社や部品の供給元など、仕事か網の接続で関わる会社
+  defined_in: ch5-s2
+  no_definition: null
+- id: T-dev
+  term: 開発者
+  kind: noun
+  definition: ソフトウェアの開発や運用を担う従業員
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-itw
+  term: IT労働者
+  kind: noun
+  definition: 身分を偽って外国の企業の仕事を受ける、北朝鮮の技術者
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-vuln
+  term: 脆弱性
+  kind: noun
+  definition: ソフトウェアや機器の、攻撃に使われる欠陥
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-cover
+  term: 秘匿の通信網
+  kind: noun
+  definition: 攻撃者が、乗っ取った多数の機器をつないでつくる、発信元を隠すための通信網
+  defined_in: ch4-s1
+  no_definition: null
+- id: T-dwell
+  term: 潜伏期間
+  kind: noun
+  definition: 侵入から、組織が気づくまでの日数
+  defined_in: ch2-s5
+  no_definition: null
+- id: T-spy
+  term: 諜報
+  kind: noun
+  definition: 国家の利益のために、情報をひそかに集める活動
+  defined_in: ch2-s3
+  no_definition: null
+- id: T-plc
+  term: 産業用の制御装置
+  kind: noun
+  definition: 工場や水道などの設備を動かす装置
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-sign
+  term: 兆候
+  kind: noun
+  definition: 予測が当たるか外れるかを示す、早めの変化
+  defined_in: ch3-s2
+  no_definition: null
+- id: T-llm
+  term: LLM
+  kind: noun
+  definition: 文章やプログラムを生成するAIの種類
+  defined_in: ch3-s1
+  no_definition: null
+- id: T-pqc
+  term: 耐量子暗号
+  kind: noun
+  definition: 量子計算機でも解読しにくい暗号
+  defined_in: ch3-s5
+  no_definition: null
+- id: T-tele
+  term: 通信情報
+  kind: noun
+  definition: 通信の相手や日時など、攻撃の検知に使う情報
+  defined_in: ch3-s5
+  no_definition: null
+- id: T-vt
+  term: Volt Typhoon
+  kind: noun
+  definition: 米国の重要インフラに潜んだとされる、中国系の攻撃者の名前
+  defined_in: ch4-s2
+  no_definition: null
+- id: T-qtfy
+  term: QTFY
+  kind: noun
+  definition: 米国の共同勧告が2026年に示した、中国系の攻撃者の名前
+  defined_in: ch2-s3
+  no_definition: null
+- id: T-mf
+  term: MirrorFace
+  kind: noun
+  definition: 日本の組織や個人を狙う攻撃者の名前。警察庁は中国の関与が疑われると評価した
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-tt
+  term: TraderTraitor
+  kind: noun
+  definition: 暗号資産を狙う、北朝鮮系の攻撃者の名前
+  defined_in: ch1-s1
+  no_definition: null
+- id: T-c60
+  term: APT-C-60
+  kind: noun
+  definition: 標的型メールで日本の組織を狙う攻撃者の名前
+  defined_in: ch5-s1
+  no_definition: null
+- id: T-fsb
+  term: FSB
+  kind: noun
+  definition: ロシアの情報機関の一つ
+  defined_in: ch2-s3
+  no_definition: null
+- id: T-binance
+  term: Binance
+  kind: noun
+  definition: 暗号資産の取引所の名前
+  defined_in: ch4-s4
+  no_definition: null
+- id: T-dmm
+  term: DMM Bitcoin
+  kind: noun
+  definition: 日本の暗号資産の取引所の名前
+  defined_in: ch5-s1
+  no_definition: null
+- id: T-edr
+  term: EDR
+  kind: noun
+  definition: 端末の動きを記録し、攻撃を見つける製品
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-vpn
+  term: VPN
+  kind: noun
+  definition: 外から社内の網に安全につなぐ仕組み
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-ai
+  term: AI
+  kind: noun
+  definition: 人工知能
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-log
+  term: ログ
+  kind: noun
+  definition: 機器やソフトウェアの動きの記録
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-ciso
+  term: CISO
+  kind: noun
+  definition: 組織のセキュリティの責任者
+  defined_in: null
+  no_definition: 読み手の役職である
+- id: T-soc
+  term: SOC
+  kind: noun
+  definition: 攻撃を監視する組織
+  defined_in: null
+  no_definition: 読み手の組織である
+- id: T-ncsc
+  term: NCSC
+  kind: noun
+  definition: 英国の国家サイバーセキュリティセンター
+  defined_in: ch3-s2
+  no_definition: null
+- id: T-eset
+  term: ESET
+  kind: noun
+  definition: スロバキアのセキュリティ会社
+  defined_in: ch3-s2
+  no_definition: null
+- id: T-gtig
+  term: Google
+  kind: noun
+  definition: 米国のIT企業。脅威分析部門が攻撃者を調べている
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-mandiant
+  term: Mandiant
+  kind: noun
+  definition: 侵入の調査を行う、Google傘下の会社
+  defined_in: ch2-s5
+  no_definition: null
+- id: T-verizon
+  term: Verizon
+  kind: noun
+  definition: 米国の通信会社。侵害の統計を毎年公表している
+  defined_in: ch3-s4
+  no_definition: null
+- id: T-enisa
+  term: ENISA
+  kind: noun
+  definition: EUのサイバーセキュリティ機関
+  defined_in: ch2-s5
+  no_definition: null
+- id: T-fbi
+  term: FBI
+  kind: noun
+  definition: 米国の連邦捜査局
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-ipa
+  term: IPA
+  kind: noun
+  definition: 日本の情報処理推進機構
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-jpcert
+  term: JPCERT/CC
+  kind: noun
+  definition: 日本で事案の対応を調整する団体
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-anthropic
+  term: Anthropic
+  kind: noun
+  definition: 米国のAI会社
+  defined_in: ch3-s1
+  no_definition: null
+- id: T-trm
+  term: TRM Labs
+  kind: noun
+  definition: 暗号資産の流れを調べる米国の会社
+  defined_in: ch4-s4
+  no_definition: null
+- id: T-icd
+  term: ICD 203
+  kind: noun
+  definition: 米国の情報機関が使う、分析の文書の基準
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-g20
+  term: G20
+  kind: noun
+  definition: 主要な20の国と地域の会議
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-eu
+  term: EU
+  kind: noun
+  definition: 欧州連合
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-cra
+  term: サイバーレジリエンス法
+  kind: noun
+  definition: デジタル製品の安全を製造者に求めるEUの法律
+  defined_in: ch3-s5
+  no_definition: null
+- id: T-law
+  term: サイバー対処能力強化法
+  kind: noun
+  definition: 日本が2025年に公布した、攻撃を未然に防ぐための法律
+  defined_in: ch3-s5
+  no_definition: null
+- id: T-apt31
+  term: APT31
+  kind: noun
+  definition: 中国系の攻撃者の名前
+  defined_in: ap-s1
+  no_definition: null
+- id: T-lng
+  term: LNG
+  kind: noun
+  definition: 液化天然ガス
+  defined_in: null
+  no_definition: 読み手が既に知っている
+- id: T-muddy
+  term: MuddyWater
+  kind: noun
+  definition: イラン系の攻撃者の名前
+  defined_in: null
+  no_definition: この資料の画面に出さない
+- id: T-proposal
+  term: 提案
+  kind: noun
+  definition: 事実と予測を基に、この資料が読み手に勧める監視と見直し
+  defined_in: ch1-s2
+  no_definition: null
+- id: T-baserate
+  term: 過去の頻度
+  kind: noun
+  definition: 予測する動きと同じ種類の出来事が、過去に起きた割合。推論の出発点に置く
+  defined_in: ch2-s1
+  no_definition: null
+- id: T-contrarian
+  term: 逆張り
+  kind: noun
+  definition: 通説と反対の見通しを述べること
+  defined_in: ch2-s4
+  no_definition: null
+- id: T-autonomous
+  term: 自律した攻撃
+  kind: noun
+  definition: 初めから終わりまで、人の介入なしに自動で行う攻撃
+  defined_in: ch1-s3
+  no_definition: null
+- id: T-infra-op
+  term: 基幹インフラ事業者
+  kind: noun
+  definition: 電力や通信など、国が法律に基づいて指定した重要な役務の事業者
+  defined_in: ch3-s5
+  no_definition: null
+- id: T-chainalysis
+  term: Chainalysis
+  kind: noun
+  definition: 暗号資産の流れを調べる米国の会社
+  defined_in: ch4-s6
+  no_definition: null
+banned:
+- term: サプライヤー
+  reason: 取引先と同じ対象を指す
+  use:
+  - T-partner
+- term: エッジ機器
+  reason: 境界の機器と同じ対象を指す
+  use:
+  - T-edge
+- term: 委託先
+  reason: 取引先に含める
+  use:
+  - T-partner
+allowed:
+- IT
+- highly
+- likely
+- ウクライナ
+- コード
+- システム
+- セキュリティ
+- ルーター
+- 一方
+- 一部
+- 上
+- 上回
+- 上期
+- 下
+- 不十分
+- 中国
+- 中央値
+- 主
+- 主流
+- 乗
+- 予定
+- 事例
+- 事案
+- 二
+- 人
+- 付
+- 以上潜
+- 企業
+- 会社
+- 低
+- 使
+- 侵入
+- 侵入後
+- 侵入経路
+- 侵攻
+- 保
+- 保存
+- 修正
+- 偏
+- 偽
+- 備
+- 傾向
+- 優先
+- 優先順位
+- 先
+- 入
+- 入口
+- 全
+- 全体
+- 公的機関
+- 公表
+- 公開
+- 出
+- 分
+- 分離
+- 分類
+- 判断
+- 利用
+- 制度
+- 制御装置
+- 加
+- 動
+- 勧告
+- 北朝鮮
+- 印
+- 及
+- 反対
+- 取
+- 受注
+- 台湾
+- 合
+- 名前
+- 四
+- 四半期
+- 国
+- 国内
+- 国際情勢
+- 基
+- 基準
+- 基盤
+- 増
+- 変
+- 変化
+- 外
+- 多
+- 大
+- 始
+- 完全
+- 対応
+- 対策
+- 対象
+- 導
+- 少
+- 届出
+- 幅
+- 平均
+- 年
+- 年度
+- 弱
+- 当
+- 形跡
+- 影響
+- 従業員
+- 悪用
+- 意味
+- 手口
+- 扱
+- 把握
+- 担当
+- 指
+- 指標
+- 採用
+- 採用時
+- 接続
+- 推定
+- 支援国
+- 攻撃
+- 攻撃者
+- 整
+- 新
+- 方
+- 日本
+- 日本企業
+- 日程
+- 早
+- 時期
+- 暗号資産
+- 更新
+- 期日
+- 期限
+- 本人確認
+- 材料
+- 条件
+- 検証
+- 業種
+- 標的
+- 機器
+- 残
+- 求人元
+- 決
+- 沿
+- 潜伏
+- 点検
+- 物差
+- 物流企業
+- 特定
+- 狙
+- 現状
+- 環境
+- 疑
+- 発見
+- 的中率
+- 監視
+- 目標
+- 破壊
+- 確
+- 確率
+- 確認
+- 確認先
+- 示
+- 社外
+- 窃取額
+- 立
+- 端末
+- 節目
+- 約
+- 組織
+- 経
+- 結論
+- 継続
+- 続
+- 能力
+- 自動
+- 自動化
+- 自律
+- 英国政府
+- 行
+- 行事
+- 表
+- 被害額
+- 西側
+- 要因
+- 見
+- 見方
+- 見直
+- 見落
+- 見通
+- 計画
+- 設定
+- 証拠
+- 語
+- 読
+- 責任者
+- 資料
+- 資金目的
+- 足場
+- 近
+- 通
+- 通信事業者
+- 通信機器
+- 通説
+- 進
+- 遅
+- 選考用
+- 重
+- 関
+- 関与
+- 限界
+- 除
+- 階
+- 集団
+- 雇用中
+- 順番
+- 首位
+- 高
+- ネットワーク
+- 仕事
+- 例
+- 信網
+- 勧
+- 半
+- 危険
+- 可能性
+- 戦争
+- 手
+- 政府機
+- 数
+- 根拠
+- 潜
+- 現
+- 米
+- 統計
+- 視
+- 述
+- 長
+- 間
+- 限
+- 集計
+- ソフト
+- 五
+- 以降
+- 接触
+- 政府系
+- 管理
+- パスワード
+- メール
+- 型
+- 崩
+- 情報機
+- 採点
+- 期
+- 比較
+- 点
+- 理由
+- 異
+- 終
+- 試
+- 軍
+- 追
+- 過去
+- 部隊
+- 他社
+- 口
+- 同
+- 向
+- 対
+- 左右
+- 窃
+- 調査
+- 前回
+- 挙
+- 込
+- 査

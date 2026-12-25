@@ -1,0 +1,117 @@
+# 資料の表現規約。limits は、付属の型に値がないため、見本(tools/fixtures/mini)の値を出発点に決めた。
+production: manuscript
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7    # 節のまとめを作らない(1節は6枚以下)
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+rules:
+  - id: R001
+    rule: 予測の文は、確度の語(確度は高い、やや高い、低い、ごく低い)と期間を持つ
+    reason: 依頼者が、予測と事実を分けることと、推論の立て方を求めた
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R002
+    rule: 事実の文に、この資料の解釈を混ぜない。解釈は予測か判断と分かる文で書く
+    reason: 同上
+    check: inspection
+    issue: null
+    exceptions: []
+  - id: R003
+    rule: 資料を作る過程の内部の書き方を、資料に出さない
+    reason: 読み手は、資料を作った過程の言い方を知らない
+    check: mechanical
+    forbid: [依頼者, 素材台帳, ブリーフ, 作業票]
+    issue: null
+    exceptions: []
+accepted:
+- check: K07-11
+  artifact: 07-slides/ch3.yaml
+  item: ch3-s5
+  reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-11
+  artifact: 07-slides/ch4.yaml
+  item: ch4-s4
+  reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-11
+  artifact: 07-slides/ch4.yaml
+  item: ch4-s6
+  reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた。10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-11
+  artifact: 07-slides/ch6.yaml
+  item: ch6-s1
+  reason: 10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-11
+  artifact: 07-slides/ch6.yaml
+  item: ch6-s2
+  reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-11
+  artifact: 07-slides/ch5.yaml
+  item: ch5-s1
+  reason: 攻撃者の名前 APT-C-60 の中の数字を、道具が数値として読む
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-10
+  artifact: 07-slides/ch1.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-10
+  artifact: 07-slides/ch2.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-10
+  artifact: 07-slides/ch3.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-10
+  artifact: 07-slides/ch4.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-10
+  artifact: 07-slides/ch5.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-10
+  artifact: 07-slides/ch6.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+- check: K07-10
+  artifact: 07-slides/appendix.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D007
+figure_labels: ['事実', '予測', '判断', '提案', '0%', '25%', '50%', '75%', '100%', '1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月', '基幹ルーター', '境界ルーター', '他の網']   # 図の札、軸の目盛り、出どころの印

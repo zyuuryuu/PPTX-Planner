@@ -1,0 +1,100 @@
+scenario: titles-and-points
+commit: 704de19
+round: 1
+steps:
+  - slide: ch1-s1
+    understood: "結論は、中国系が境界の機器から、北朝鮮系が採用と開発者から入る二つの侵入が、日本に及ぶ確度が高いこと"
+    carried: [境界の機器, 確度]
+  - slide: ch1-s2
+    understood: "要点はなく、題から事実と予測を印で見分ける説明だと分かる"
+  - slide: ch1-s3
+    understood: "予測は8件あり、それぞれに確度と、外れたと判断する条件が付く"
+  - slide: ch2-s1
+    understood: "過去の頻度を変化の要因で上げ下げし、反対の証拠と前提を確かめて確度を決める"
+  - slide: ch2-s2
+    understood: "「確度は高い」は約80〜90%を指す"
+  - slide: ch2-s3
+    understood: "Googleの2026年向け予測は、ロシア系を除き、少なくとも一部が事実と合った"
+  - slide: ch2-s4
+    understood: "通説に沿う予測は逆張りより当たりやすい(68.1%と36.8%)"
+  - slide: ch2-s5
+    understood: "公表の統計は見つかった事案だけなので、諜報の動きは遅れて見える"
+  - slide: ch3-s1
+    understood: "全て自動の攻撃者も確認されたが、人が標的を決める事例も残る"
+  - slide: ch3-s2
+    understood: "自律したAPTが主流になるかは見方が分かれる"
+  - slide: ch3-s3
+    understood: "悪用は平均して修正の公開より7日早く始まると推定されている"
+  - slide: ch3-s4
+    understood: "脆弱性の悪用が首位を保つ確度は高く、自律した攻撃が主流になる確度はごく低い"
+    carried: [境界の機器, 確度, 自律した攻撃]
+  - slide: ch3-s5
+    understood: "2027年は制度と行事の予定が一年を通して続く"
+  - slide: ch3-s6
+    understood: "2027年は中国の能力整備の目標年で、侵攻の期日ではない"
+  - slide: ch4-s1
+    understood: "中国系は通信事業者のルーターと、乗っ取った機器の通信網を使う"
+  - slide: ch4-s2
+    understood: "Volt Typhoonは一部の環境に5年以上潜んだ形跡がある"
+  - slide: ch4-s3
+    understood: "中国系が境界の機器から日本の組織へ入る確度は高い"
+  - slide: ch4-s4
+    understood: "北朝鮮系の窃取額は2025年から2026年に大きく増えた"
+  - slide: ch4-s5
+    understood: "偽の採用と、日本人へのなりすましによる受注が手口"
+  - slide: ch4-s6
+    understood: "北朝鮮系が採用や開発者を通じて日本の組織へ入る確度は高い"
+  - slide: ch4-s7
+    understood: "ロシア系は設定の弱い機器、パスワードの試行、標的型メールを使う"
+  - slide: ch4-s8
+    understood: "戦争が続く間は、ウクライナの組織への攻撃が続く確度が高い"
+  - slide: ch4-s9
+    understood: "イラン系の制御装置への攻撃が続く確度はやや高い"
+  - slide: ch4-s10
+    understood: "攻撃者ごとに入口が違う"
+  - slide: ch4-s11
+    understood: "例の有無と前提の崩れやすさで確度を分けた"
+    stuck: "「大口の窃取」と「破壊」の予測が、ここまでの要点に出ていない"
+  - slide: ch5-s1
+    understood: "日本でMirrorFace、TraderTraitor、北朝鮮のIT労働者の例がある"
+  - slide: ch5-s2
+    understood: "日本の入口は、ネットワーク機器の脆弱性と、企業の従業員への接触"
+  - slide: ch5-s3
+    understood: "日本の例がある二つを重点に追い、残りは兆候を監視する"
+  - slide: ch6-s1
+    understood: "要点はなく、題から予測ごとの兆候と見直し方だと分かる"
+  - slide: ch6-s2
+    understood: "四半期ごとに確度を見直し、期間の終わりに採点する"
+findings:
+  - slide: summary
+    kind: conclusion-drift
+    severity: 中
+    note: "要約の「他社も同じ向きの予測を出している」を支える要点が、本編の章、節、スライドにない"
+  - slide: ch4-cover
+    kind: exit-mismatch
+    severity: 中
+    note: "章の要点は「ロシア系とイラン系の主な標的は日本の外」と述べる。ch4-4とch4-s9の要点は標的の地域に触れず、イラン系について導けない"
+  - slide: ch3-cover
+    kind: exit-mismatch
+    severity: 中
+    note: "章の要点は脆弱性と自律の話だけで、節ch3-2(台湾の節目と新しい制度)が章の要点にどう効くか分からない"
+  - slide: ch4-s3
+    kind: leap
+    severity: 中
+    note: "節ch4-1は「日本の組織へ侵入する」と述べるが、先のch4-s1とch4-s2の要点は日本に触れず、米国の例とルーターの話からは導けない"
+  - slide: ch4-s11
+    kind: premature-premise
+    severity: 中
+    note: "「大口の窃取」と「例がない破壊」の予測が、ch4の題と要点のどこにも示されないまま、確度の理由に出る"
+  - slide: ch5-s2
+    kind: synonym
+    severity: 低
+    note: "入口が「ネットワーク機器」と「企業の従業員への接触」と書かれ、章の要点の「境界の機器」「採用と開発者」と同じものか迷う。開発者は要点に出ない"
+  - slide: ch2-s3
+    kind: exit-mismatch
+    severity: 低
+    note: "Googleの予測の検証が、節ch2-2の要点(通説に沿えば当たりやすい、統計は見つかった事案に限る)のどちらを支えるか分からない"
+  - slide: ch3-s5
+    kind: unreadable-sentence
+    severity: 低
+    note: "「通信情報の利用」は、誰が何の通信情報を使うのか分からない。期間が続くと言うだけで、攻撃の動きとの関係も要点にない"

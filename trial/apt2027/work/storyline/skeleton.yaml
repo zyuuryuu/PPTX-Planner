@@ -1,0 +1,573 @@
+rules:
+- 確度の語は、次の4つだけを使う。「確度は高い」=約80〜90%、「確度はやや高い」=約55〜75%、「確度は低い」=約25〜35%、「確度はごく低い」=約20%以下。「非常に」「極めて」は使わない
+- 出典のある事実は「〜と述べている」「〜と評価している」「〜した」の形で書き、予測と提案は「〜する確度は高い」「〜する」の形で書く。1文に両方を混ぜない
+- 境界の機器(VPN機器やルーターなど、社内の網と外の間に置く機器)、取引先、採用、開発者の語をそろえる。言い換えない
+- 攻撃者は「中国系」「北朝鮮系」「ロシア系」「イラン系」と書く。国の名前だけで攻撃者を指さない
+- 要点の数値は、根拠の事実にある数値だけを使う。予測の確率の幅は、要点に書かず、中身に書く
+slides:
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  question: 先に備えるべき動きはどれか
+  form: point_from
+  role: null
+  required: null
+  from: []
+  evidence:
+  - F119
+  - F120
+  - F325
+  provenance: proposal
+  objection: null
+  contradiction: null
+  gist: 二つの動きと、それぞれの入口、先に備える理由
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-2
+  question: どこまでが事実で、どこからが予測か
+  form: role
+  role: detail
+  required: null
+  from: []
+  evidence:
+  - F215
+  provenance: proposal
+  objection: null
+  contradiction: null
+  gist: この資料での事実、予測、提案の意味と、画面の印。予測には確度、前提、外れたとする条件を付ける
+- id: ch1-s3
+  chapter: ch1
+  section: ch1-2
+  question: 2027年の予測は全部で何か
+  form: point_from
+  role: null
+  required: null
+  from: []
+  evidence: []
+  provenance: proposal
+  objection: null
+  contradiction: null
+  gist: 8件の予測の一覧(題材、確度の語と幅、詳しく述べる章)
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 事実からどう予測を導くのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q1.2
+  evidence:
+  - F215
+  - F216
+  provenance: proposal
+  objection: null
+  contradiction: null
+  gist: '推論の5段階: 過去の頻度を置く、変化の要因で上げ下げする、反対の証拠を探す、確度を決める、外れたとする条件を書く'
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: 「確度が高い」とは何%か
+  form: point
+  role: null
+  required: null
+  from:
+  - Q1.2
+  evidence:
+  - F213
+  - F214
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 英国の物差しの語と幅を使い、この資料の4段階の語に対応させる。ごく低いは、物差しの下の2段階をまとめたもの
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-2
+  question: 去年の予測は当たったのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q1.1
+  evidence:
+  - F307
+  - F308
+  - F309
+  - F310
+  - F311
+  - F007
+  - F015
+  - F021
+  - F101
+  - F321
+  provenance: proposal
+  objection: null
+  contradiction: null
+  gist: Googleの2026年の予測5件を、2026年の公表と並べる。4件は方向が合い、ロシア系の1件は公表された事実だけでは判断できない
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-2
+  question: どの種類の予測が当たりやすいか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q1.1
+  evidence:
+  - F218
+  - F216
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 通説に沿う予測68.1%、逆張り36.8%。査読のない調査という弱さ
+- id: ch2-s5
+  chapter: ch2
+  section: ch2-2
+  question: 公表された事案だけで見誤らないか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q1.3
+  evidence:
+  - F109
+  - F220
+  - F223
+  - F224
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 長く潜む諜報の事案は、中央値122日で、全体の14日より遅れて見つかる
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: AIによる攻撃は、もう起きているのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q2.1
+  evidence:
+  - F101
+  - F104
+  - F106
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 全自動の例が確認された。一方、人が標的を決める事例も残る
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: AIはAPTの攻撃をどこまで変えるのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q2.2
+  evidence:
+  - F203
+  - F205
+  - F207
+  - F208
+  - F210
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 見通しは割れている。主流にならない側3件と、自律に近づく側2件
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-1
+  question: 脆弱性はどれだけ早く悪用されるのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q2.3
+  evidence:
+  - F107
+  - F108
+  - F110
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 平均して修正の公開より7日早い。入口の31%から32%
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-1
+  question: 2027年に、AIと脆弱性はどう動くか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q2.1
+  - Q2.2
+  - Q2.3
+  evidence:
+  - F101
+  - F107
+  - F108
+  - F203
+  - F208
+  provenance: proposal
+  objection:
+    claim: C2
+    index: 0
+  contradiction: null
+  gist: 予測2件。脆弱性の悪用が侵入の入口の首位を保つ(確度は高い、約80〜90%)。全工程を自律したAPTの攻撃が主流になる(確度はごく低い、約20%以下)。反論C2-0に答える。要点は1件目を述べる
+- id: ch3-s5
+  chapter: ch3
+  section: ch3-2
+  question: 2027年には何が予定されているのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q2.4
+  - Q2.5
+  evidence:
+  - F112
+  - F113
+  - F115
+  - F116
+  - F117
+  - F118
+  - F313
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 1月から12月の日程。日本の届出は3月まで、通信情報の利用は11月まで
+- id: ch3-s6
+  chapter: ch3
+  section: ch3-2
+  question: 2027年に台湾で衝突が起きるという意味か
+  form: point
+  role: null
+  required: null
+  from:
+  - Q2.4
+  evidence:
+  - F114
+  - F316
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 2027年は能力を整える目標の年であり、侵攻の期日ではない
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: 中国系は何を足場に侵入しているのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q3.1.1
+  evidence:
+  - F001
+  - F002
+  - F006
+  - F007
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 通信機器と、乗っ取った機器でつくる秘匿の通信網を足場にする
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: 侵入した後、何をしているのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q3.1.1
+  evidence:
+  - F004
+  - F005
+  - F109
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 一部の環境に5年以上潜んだ兆候。標的は通常の諜報と合わない
+- id: ch4-s3
+  chapter: ch4
+  section: ch4-1
+  question: 2027年に、中国系は日本へどう動くか
+  form: point_from
+  role: null
+  required: null
+  from:
+  - Q3.1
+  - Q3.1.1
+  - Q3.1.2
+  evidence:
+  - F006
+  - F007
+  - F119
+  - F201
+  - F307
+  - F005
+  provenance: proposal
+  objection: null
+  contradiction: null
+  gist: 予測2件。侵入の継続(確度は高い、約80〜90%)、日本の重要インフラを止める破壊の公表(確度はごく低い、約20%以下)。根拠、前提、外れたとする条件
+- id: ch4-s4
+  chapter: ch4
+  section: ch4-2
+  question: 北朝鮮系はどれだけ盗んでいるのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q3.2.1
+  evidence:
+  - F009
+  - F010
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 2025年18.2億ドルから2026年74.1億ドル。増えた分の多くは1件(63.6億ドル)
+- id: ch4-s5
+  chapter: ch4
+  section: ch4-2
+  question: 北朝鮮系はどこから会社に入るのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q3.2.1
+  evidence:
+  - F013
+  - F014
+  - F321
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 偽の採用面接と、従業員へのなりすまし。IT労働者はデータを持ち出す
+- id: ch4-s6
+  chapter: ch4
+  section: ch4-2
+  question: 2027年に、北朝鮮系は日本へどう動くか
+  form: point_from
+  role: null
+  required: null
+  from:
+  - Q3.2
+  - Q3.2.1
+  - Q3.2.2
+  evidence:
+  - F010
+  - F204
+  - F310
+  - F321
+  - F325
+  provenance: proposal
+  objection: null
+  contradiction: null
+  gist: 予測2件。採用や開発者を通じた侵入の継続(確度は高い、約80〜90%)、暗号資産の窃取額が10億ドル以上になる(確度は高い、約80〜90%。最大の1件を除いても2026年は約10.5億ドル)
+- id: ch4-s7
+  chapter: ch4
+  section: ch4-3
+  question: ロシア系は誰を狙ってきたのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q3.3.1
+  evidence:
+  - F015
+  - F017
+  - F019
+  - F020
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 設定の弱い通信機器と、支援に関わる物流とITの企業
+- id: ch4-s8
+  chapter: ch4
+  section: ch4-3
+  question: 2027年に、ロシア系はどう動くか
+  form: point_from
+  role: null
+  required: null
+  from:
+  - Q3.3
+  - Q3.3.1
+  - Q3.3.2
+  evidence:
+  - F017
+  - F202
+  - F308
+  provenance: proposal
+  objection: null
+  contradiction: null
+  gist: 予測1件(確度は高い、約80〜90%)。日本企業は、欧州の拠点と支援物資の物流に関わる場合に標的に近づく
+- id: ch4-s9
+  chapter: ch4
+  section: ch4-4
+  question: イラン系はどう動くか
+  form: point_from
+  role: null
+  required: null
+  from:
+  - Q3.4
+  - Q3.4.1
+  - Q3.4.2
+  evidence:
+  - F021
+  - F022
+  - F230
+  - F309
+  provenance: proposal
+  objection: null
+  contradiction: null
+  gist: 事実と予測を左右に分ける。制御装置への攻撃の継続(確度はやや高い、約55〜75%)
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 日本はどの攻撃者に狙われたのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.1
+  evidence:
+  - F119
+  - F120
+  - F121
+  - F325
+  - F303
+  - F304
+  provenance: cited
+  objection:
+    claim: C3
+    index: 0
+  contradiction: null
+  gist: 'MirrorFace、TraderTraitor、APT-C-60、IT労働者。反論C3-0に答える: 国内の大規模な漏えいでは攻撃者が示されておらず、攻撃者が分かる事案は一部である'
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 国内では、どこが入口になったのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.1
+  evidence:
+  - F111
+  - F301
+  - F304
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: VPN機器、子会社や取引先や海外拠点
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-2
+  question: どの予測に先に備えるのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.1
+  - Q4.2
+  evidence:
+  - F017
+  - F021
+  - F119
+  - F120
+  - F202
+  - F301
+  - F325
+  provenance: proposal
+  objection:
+    claim: C4
+    index: 0
+  contradiction: null
+  gist: 確度と、日本での確認の有無の2つの軸で8件を分ける。ロシア系とイラン系は監視。反論C4-0に答える
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 境界の機器と取引先に、何をするのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.2
+  evidence:
+  - F225
+  - F227
+  - F228
+  - F229
+  - F327
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 公的機関の勧告5件。取引先に同じ確認を広げるのはこの資料の提案
+- id: ch5-s5
+  chapter: ch5
+  section: ch5-2
+  question: 採用と開発者に、何をするのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.2
+  evidence:
+  - F322
+  - F323
+  - F324
+  - F326
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 公的機関の勧告4件
+- id: ch6-s1
+  chapter: ch6
+  section: ch6-1
+  question: 予測が外れそうだと、何で気づくのか
+  form: role
+  role: reference
+  required: null
+  from: []
+  evidence:
+  - F108
+  provenance: proposal
+  objection: null
+  contradiction: null
+  gist: 予測ごとに、見る兆候、見る先、変わったときの対応
+- id: ch6-s2
+  chapter: ch6
+  section: ch6-1
+  question: 誰が、何を、いつまでに始めるのか
+  form: point_from
+  role: null
+  required: null
+  from: []
+  evidence:
+  - F116
+  provenance: proposal
+  objection: null
+  contradiction: null
+  gist: 来年度の上期までの行動と、四半期ごとの見直し
+- id: ap-s1
+  chapter: appendix
+  appendix_of: ch2-s5
+  question: 「中国系」という判断はどこまで確かか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q1.4
+  evidence:
+  - F027
+  - F028
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 特定は指標に基づく判断で、確度を付けて示される
+promises:
+- id: PM-01
+  fulfilled_by:
+  - ch1-s2
+- id: PM-02
+  fulfilled_by:
+  - ch2-s1

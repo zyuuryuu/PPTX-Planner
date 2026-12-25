@@ -1,0 +1,149 @@
+# 題と要点と、根拠の事実(tools/points_brief.py が作った。直さない)
+slides:
+- id: ch5-s1
+  題: 国内の事案で名前が示された攻撃者
+  要点: 日本では、MirrorFaceとTraderTraitorの攻撃に加え、北朝鮮のIT労働者による受注が確認された
+  出どころ: cited
+  事実:
+  - id: F331
+    statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+    quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+    qualifiers: &id001
+    - 中国の関与が疑われると評価
+  - id: F120
+    statement: 警察庁などは、北朝鮮系のTraderTraitorが、DMM Bitcoinから約482億円の暗号資産を盗んだと特定した
+    quote: 北朝鮮を背景とするサイバー攻撃グループ「TraderTraitor」（トレイダートレイター）が、暗号資産関連事業者「株式会社DMMBitcoin」から約482億円相当の暗号資産を窃取したことを特定したと公表しました。
+  - id: F121
+    statement: JPCERT/CCは、APT-C-60による日本の組織への攻撃を、2026年も続けて確認している
+    quote: has continued to observe similar attack activity
+    qualifiers:
+    - 国とのつながりは示されていない
+  - id: F325
+    statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+    quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+    qualifiers: &id002
+    - 件数は示されていない
+  - id: F303
+    statement: 警察庁は、2026年上半期に、情報の窃取を狙うとみられる攻撃が政府機関や大手の製造業者に相次いだと述べている
+    quote: 令和８年上半期においては、政府機関や大手製造業者に対する情報窃取を目的としたとみられるサイバー攻撃のほか、研究機関等に対する不正アクセスが相次ぎ発生した。
+    qualifiers:
+    - 国家の関与は示されていない
+- id: ch5-s2
+  題: 侵入の入口となった機器や組織
+  要点: 日本での侵入の入口には、ネットワーク機器の脆弱性と、取引先の従業員への偽の採用があった
+  出どころ: cited
+  事実:
+  - id: F331
+    statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+    quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+    qualifiers: *id001
+  - id: F332
+    statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+    quote: contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company … under the guise of a pre-employment test located on a GitHub page.
+    qualifiers: &id003
+    - 報道による
+  - id: F111
+    statement: 警察庁の調査では、ランサムウェアが侵入した経路の約5割をVPN機器が占めた
+    quote: 被害組織へのアンケート結果によると、侵入経路は VPN 機器が約５割を占める状況である。
+    qualifiers:
+    - 被害組織へのアンケート
+  - id: F301
+    statement: IPAは、対策が不十分な子会社、取引先、海外拠点を初めの侵入先にする手口があると説明している
+    quote: セキュリティ対策が不十分な子会社や関連会社、取引先企業、海外拠点を初期侵入の標的にする手口（「アイランドホッピング攻撃※ 109」と呼ばれる）がある。
+    qualifiers:
+    - 件数は示されていない
+- id: ch5-s3
+  題: 確度と国内での確認による予測の分類
+  要点: 日本企業は、日本で例のある二つの入口への備えを、ロシア系とイラン系への備えより先に進めるとよい
+  出どころ: proposal
+  事実:
+  - id: F017
+    statement: 米欧などの共同勧告は、2022年以降、西側の物流企業とIT企業がロシア軍の部隊に狙われる危険が高まったと述べている
+    quote: Since 2022, Western logistics entities and IT companies have faced an elevated risk of targeting by the Russian General Staff Main Intelligence Directorate (GRU) 85th Main Special Service Center (85th GTsSS)
+  - id: F021
+    statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+    quote: The authoring agencies assess a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States.
+  - id: F202
+    statement: ESETは、2027年も、ロシア系の集団がウクライナの組織への破壊と諜報を続ける見込み(likely)だと予測している
+    quote: Russia-aligned groups will likely keep targeting Ukrainian organizations for sabotage and espionage
+    qualifiers:
+    - 戦争が続く間
+  - id: F325
+    statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+    quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+    qualifiers: *id002
+  - id: F331
+    statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+    quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+    qualifiers: *id001
+  - id: F332
+    statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+    quote: contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company … under the guise of a pre-employment test located on a GitHub page.
+    qualifiers: *id003
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+- id: ch5-s4
+  題: 境界の機器に関する公的機関の勧告
+  要点: 公的機関は境界の機器について、把握と更新、主なシステムからの分離、接続の基準づくりとログの保存を勧めている
+  出どころ: cited
+  事実:
+  - id: F225
+    statement: NCSCなどは、網の境界にある機器を洗い出し、把握するよう勧めている
+    quote: Map and understand network edge devices
+  - id: F227
+    statement: NCSCなどは、VPNなどの接続について、通常の状況を比較の基準として定めるよう勧めている
+    quote: Baseline normal connections, especially to corporate virtual private networks (VPNs) or other similar services.
+  - id: F228
+    statement: FBIなどは、機器のソフトウェアとファームウェアを最新にするよう勧めている
+    quote: Apply the latest software and firmware updates to your organization's devices
+  - id: F229
+    statement: FBIなどは、重要なシステムを境界の機器から分離するよう勧めている
+    quote: Isolate critical systems from edge devices.
+  - id: F327
+    statement: 米欧などの共同勧告は、改ざんできないログを、調査に足る期間、集約して保存するよう勧めている
+    quote: The central server should maintain immutable logs with retention periods sufficient to support … cybersecurity incident response investigations and comply with applicable retention policies.
+    qualifiers:
+    - 具体的な日数は示されていない
+- id: ch5-s5
+  題: 採用と開発者に関する公的機関の勧告
+  要点: 公的機関は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりを勧めている
+  出どころ: cited
+  事実:
+  - id: F322
+    statement: FBIは、求人を持ちかけた会社の実在を、独立した複数の経路で従業員に確認させるよう勧めている
+    quote: Require employees to verify the company's legitimacy through multiple independent channels … Contact the company using independently obtained information.
+  - id: F323
+    statement: FBIは、社外の採用選考に関わるコードを、会社の端末で取得も実行もしないと定めるよう勧めている
+    quote: Establish and enforce protocols prohibiting the download and execution of code on company devices and personal devices (if permitted for company use) as part of external hiring processes.
+  - id: F324
+    statement: FBIは、北朝鮮のIT労働者への対策に、多層の検知、アクセス制御、雇用中も続く本人確認を挙げている
+    quote: '''Identity in Depth'' — layered detections, access controls, and continuous identity verification throughout employment'
+  - id: F326
+    statement: 各国が共同で出した注意喚起は、企業に、身分証明書の厳格な審査や対面での面接による本人確認の強化を求めている
+    quote: 各国の企業に対して北朝鮮 IT 労働者の手口に対抗するため、本人確認手続の強化（身分証明書の厳格な審査、対面面接の義務等）や … 不審なアカウントの探知（異常な情報の登録が通知されるシステムの導入等）といった対策を引き続き強化するように求めるとともに、
+terms:
+- 語: 予測
+  定義: 2027年に起きることを、確度を付けて述べる文
+- 語: 確度
+  定義: 予測が当たる見込みの大きさ。この資料の判断で決めた、語と確率の幅で示す
+- 語: ロシア系
+  定義: ロシアの政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+- 語: イラン系
+  定義: イランの政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+- 語: 境界の機器
+  定義: VPN機器やルーターなど、社内の網と外の網の間に置く機器
+- 語: 取引先
+  定義: 業務を委託する会社、子会社、海外拠点を含む、自社とつながる組織
+- 語: 開発者
+  定義: ソフトウェアの開発や運用を担う従業員
+- 語: IT労働者
+  定義: 身分を偽って外国の企業の仕事を受ける、北朝鮮の技術者
+- 語: 脆弱性
+  定義: ソフトウェアや機器の、攻撃に使われる欠陥
+- 語: MirrorFace
+  定義: 日本の組織や個人を狙う攻撃者の名前。警察庁は中国の関与が疑われると評価した
+- 語: TraderTraitor
+  定義: 暗号資産を狙う、北朝鮮系の攻撃者の名前
+- 語: ログ
+  定義: 機器やソフトウェアの動きの記録

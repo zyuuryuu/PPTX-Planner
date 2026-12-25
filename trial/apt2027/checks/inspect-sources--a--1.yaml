@@ -1,0 +1,86 @@
+task: inspect-sources
+target: 01-sources.yaml
+commit: "79631f3"
+round: 1
+model: claude-sonnet-5-6
+results:
+  - {check: K01-08, item: F001, verdict: fail, quote: 'telecommunications, government, transportation, lodging, and military infrastructure networks.', reason: '範囲の限定がないことを示す語と主体を落としている。原文は "People''s Republic of China (PRC) state-sponsored cyber threat actors are targeting networks globally," "including, but not limited to," で、引用だけでは対象が列挙の分野に限られるように読める。'}
+  - {check: K01-10, item: F001, verdict: pass, quote: 'telecommunications, government, transportation, lodging, and military infrastructure networks.'}
+  - {check: K01-08, item: F002, verdict: fail, quote: 'While these actors focus on large backbone routers of major telecommunications providers,', reason: '範囲を広げる後半を落としている。原文は "as well as provider edge (PE) and customer edge (CE) routers, they also leverage compromised devices and trusted connections"。'}
+  - {check: K01-10, item: F002, verdict: pass, quote: 'While these actors focus on large backbone routers of major telecommunications providers,'}
+  - {check: K01-08, item: F003, verdict: pass, quote: Exploitation of zero-day vulnerabilities has not been observed to date.}
+  - {check: K01-10, item: F003, verdict: pass, quote: Exploitation of zero-day vulnerabilities has not been observed to date.}
+  - {check: K01-08, item: F004, verdict: fail, quote: and footholds within some victim IT environments for at least five years., reason: '不確かさと主体を落としている。原文は "In fact, the U.S. authoring agencies have recently observed indications of Volt Typhoon actors maintaining access"。'}
+  - {check: K01-10, item: F004, verdict: fail, quote: and footholds within some victim IT environments for at least five years., reason: 出典が述べたのは潜伏の兆候の確認で、statement は潜伏を断定している。原文は "have recently observed indications of Volt Typhoon actors maintaining access"。}
+  - {check: K01-08, item: F005, verdict: fail, quote: is not consistent with traditional cyber, reason: 判断の対象を落としている。原文は "Volt Typhoon's choice of targets and pattern of behavior is not consistent with traditional cyber"。}
+  - {check: K01-10, item: F005, verdict: fail, quote: is not consistent with traditional cyber, reason: 当局の確度と、行動様式という対象が漏れている。原文は "choice of targets and pattern of behavior"、"the U.S. authoring agencies assess with high confidence" "that Volt Typhoon actors are pre-positioning themselves on IT networks"。}
+  - {check: K01-08, item: F006, verdict: pass, quote: believes that the majority of China-nexus threat actors are using these networks}
+  - {check: K01-10, item: F006, verdict: pass, quote: believes that the majority of China-nexus threat actors are using these networks}
+  - {check: K01-08, item: F007, verdict: pass, quote: QTFY actors exploit zero-day and N-day vulnerabilities to gain initial access to victim networks.}
+  - {check: K01-10, item: F007, verdict: pass, quote: QTFY actors exploit zero-day and N-day vulnerabilities to gain initial access to victim networks.}
+  - {check: K01-08, item: F008, verdict: fail, quote: accounted for 83 percent of the total value of cryptocurrency stolen, reason: 範囲を落としている。原文は "cryptocurrency stolen through hacking worldwide so far this year"。}
+  - {check: K01-10, item: F008, verdict: fail, quote: accounted for 83 percent of the total value of cryptocurrency stolen, reason: ハッキングによる窃取に限ることが statement にも qualifiers にもない。原文は "cryptocurrency stolen through hacking worldwide so far this year"。}
+  - {check: K01-08, item: F009, verdict: fail, quote: reached a record $7.41 billion, reason: 範囲と主体を落としている。原文は "the amount stolen through North Korean hacking operations reached a record $7.41 billion"。}
+  - {check: K01-10, item: F009, verdict: fail, quote: reached a record $7.41 billion, reason: ハッキングによる額であることと、一部が回収されたことが漏れている。原文は "the amount stolen through North Korean hacking operations"、"Nearly $3 billion of the funds stolen from Binance had been recovered as of November"。}
+  - {check: K01-08, item: F010, verdict: pass, quote: $6.36 billion theft}
+  - {check: K01-10, item: F010, verdict: fail, quote: $6.36 billion theft, reason: 回収額が qualifiers にない。原文は "Nearly $3 billion of the funds stolen from Binance had been recovered as of November"。}
+  - {check: K01-08, item: F011, verdict: pass, quote: North Korean hackers stole at least $2.02 billion in cryptocurrency}
+  - {check: K01-10, item: F011, verdict: pass, quote: North Korean hackers stole at least $2.02 billion in cryptocurrency}
+  - {check: K01-08, item: F012, verdict: pass, quote: targeting development operations (DevOps) employees of blockchain and cryptocurrency companies}
+  - {check: K01-10, item: F012, verdict: pass, quote: targeting development operations (DevOps) employees of blockchain and cryptocurrency companies}
+  - {check: K01-08, item: F013, verdict: pass, quote: 'operated a fictitious company, "CITA Lab," to lure targets into fraudulent employment interviews'}
+  - {check: K01-10, item: F013, verdict: pass, quote: 'operated a fictitious company, "CITA Lab," to lure targets into fraudulent employment interviews'}
+  - {check: K01-08, item: F014, verdict: pass, quote: ITWs almost always exfiltrate data since most are mandated to record their screens}
+  - {check: K01-10, item: F014, verdict: pass, quote: ITWs almost always exfiltrate data since most are mandated to record their screens}
+  - {check: K01-08, item: F015, verdict: fail, quote: Russian Federal Security Service (FSB) Center 16 cyber actors continue to exploit, reason: 悪用の対象を落としている。原文は "continue to exploit poorly configured and vulnerable networking devices worldwide"。}
+  - {check: K01-10, item: F015, verdict: pass, quote: Russian Federal Security Service (FSB) Center 16 cyber actors continue to exploit}
+  - {check: K01-08, item: F016, verdict: fail, quote: scan for Internet IP ranges with, reason: 条件を落としている。原文は SNMP エージェントのうち "common or default community strings for authentication" を受け付けるものを述べる。}
+  - {check: K01-10, item: F016, verdict: pass, quote: scan for Internet IP ranges with}
+  - {check: K01-08, item: F017, verdict: fail, quote: 'Since 2022, Western logistics entities and IT companies have faced an elevated risk of targeting', reason: 文の途中で切って句点を打ち、誰による標的化かを落としている。原文は "by the Russian General Staff Main Intelligence Directorate (GRU) 85th Main Special Service Center (85th GTsSS)"。}
+  - {check: K01-10, item: F017, verdict: pass, quote: 'Since 2022, Western logistics entities and IT companies have faced an elevated risk of targeting'}
+  - {check: K01-08, item: F018, verdict: fail, quote: 'password spraying capabilities, spearphishing, and modification of Microsoft Exchange mailbox permissions.', reason: '列挙が一部であることを示す語を落としている。原文は "this campaign using a mix of known tactics, techniques, and procedures (TTPs), including reconstituted"。'}
+  - {check: K01-10, item: F018, verdict: pass, quote: 'password spraying capabilities, spearphishing, and modification of Microsoft Exchange mailbox permissions.'}
+  - {check: K01-08, item: F019, verdict: pass, quote: 'From a sample available to the authoring agencies of over 10,000 cameras targeted via this effort'}
+  - {check: K01-10, item: F019, verdict: pass, quote: 'From a sample available to the authoring agencies of over 10,000 cameras targeted via this effort'}
+  - {check: K01-08, item: F020, verdict: fail, quote: 'current and former U.S. and international government officials, military personnel', reason: '対象の範囲を落としている。原文は続けて "political figures, journalists, and key officials located in Ukraine"。'}
+  - {check: K01-10, item: F020, verdict: fail, quote: 'current and former U.S. and international government officials, military personnel', reason: '対象の範囲（軍人、政治関係者、ウクライナにいる要人）が qualifiers にない。原文は "military personnel," "political figures, journalists, and key officials located in Ukraine"。'}
+  - {check: K01-08, item: F021, verdict: fail, quote: a group of Iranian-affiliated APT actors is conducting this activity, reason: 判断の主体と不確かさを落としている。原文は "The authoring agencies assess" に続けて "a group of Iranian-affiliated APT actors"。}
+  - {check: K01-10, item: F021, verdict: fail, quote: a group of Iranian-affiliated APT actors is conducting this activity, reason: 当局の判断は一群の攻撃者の今回の活動（PLCの悪用）についてで、statement はイラン系APT一般に広げている。原文は "a group of Iranian-affiliated APT actors is conducting this activity"。}
+  - {check: K01-08, item: F022, verdict: pass, quote: 'leased, third-party hosted infrastructure'}
+  - {check: K01-10, item: F022, verdict: pass, quote: 'leased, third-party hosted infrastructure'}
+  - {check: K01-08, item: F023, verdict: pass, quote: targeting more than 100 government entities}
+  - {check: K01-10, item: F023, verdict: fail, quote: targeting more than 100 government entities, reason: 帰属の確度が qualifiers にない。原文は "attributes this campaign to the Iran-linked threat actor MuddyWater with high confidence"。}
+  - {check: K01-08, item: F024, verdict: pass, quote: accessed the compromised mailbox through NordVPN}
+  - {check: K01-10, item: F024, verdict: pass, quote: accessed the compromised mailbox through NordVPN}
+  - {check: K01-08, item: F025, verdict: pass, quote: An adversary that possesses sophisticated levels of expertise and significant resources}
+  - {check: K01-10, item: F025, verdict: pass, quote: An adversary that possesses sophisticated levels of expertise and significant resources}
+  - {check: K01-08, item: F026, verdict: pass, quote: pursues its objectives repeatedly over an extended period of time}
+  - {check: K01-10, item: F026, verdict: pass, quote: pursues its objectives repeatedly over an extended period of time}
+  - {check: K01-08, item: F027, verdict: fail, quote: online reconnaissance activity in 2021, reason: 偵察の対象を落としている。原文は "online reconnaissance activity in 2021 against the email accounts of UK parliamentarians"。}
+  - {check: K01-10, item: F027, verdict: fail, quote: online reconnaissance activity in 2021, reason: 偵察の対象が statement にも qualifiers にもない。原文は "against the email accounts of UK parliamentarians"。}
+  - {check: K01-08, item: F028, verdict: fail, quote: 'tradecraft, infrastructure, malware, and intent', reason: 指標の列挙を途中で切って句点を打っている。原文は続けて "as well as indicators identified by outside sources such as private security companies"。}
+  - {check: K01-10, item: F028, verdict: pass, quote: 'tradecraft, infrastructure, malware, and intent'}
+  - {check: K01-08, item: F101, verdict: pass, quote: to fully automate vulnerability discovery and exploitation without a human in the loop}
+  - {check: K01-10, item: F101, verdict: pass, quote: to fully automate vulnerability discovery and exploitation without a human in the loop}
+  - {check: K01-08, item: F102, verdict: pass, quote: we believe it is highly likely that threat actors will continue to use these frameworks}
+  - {check: K01-10, item: F102, verdict: pass, quote: we believe it is highly likely that threat actors will continue to use these frameworks}
+  - {check: K01-08, item: F103, verdict: pass, quote: can degrade OPSEC and compromise stealth}
+  - {check: K01-10, item: F103, verdict: pass, quote: can degrade OPSEC and compromise stealth}
+  - {check: K01-08, item: F104, verdict: pass, quote: Humans remained in the loop by setting the targets of attacks and reviewing exfiltration.}
+  - {check: K01-10, item: F104, verdict: fail, quote: Humans remained in the loop by setting the targets of attacks and reviewing exfiltration., reason: '人が関与したという記述の範囲が qualifiers になく、要確認のまま。直前の原文は "The use of AI went beyond simple questions and responses from a chatbot but rather involved the use of multi-agent" "frameworks executing reconnaissance, exploitation, and data exfiltration."。'}
+  - {check: K01-08, item: F105, verdict: pass, quote: should be assumed to be available to any actors who are motivated to use them}
+  - {check: K01-10, item: F105, verdict: pass, quote: should be assumed to be available to any actors who are motivated to use them}
+  - {check: K01-08, item: F106, verdict: pass, quote: 人間の介入なしにサイバー攻撃を実施したとの民間企業の報告がある。}
+  - {check: K01-10, item: F106, verdict: pass, quote: 人間の介入なしにサイバー攻撃を実施したとの民間企業の報告がある。}
+  - {check: K01-08, item: F107, verdict: pass, quote: accounting for 32% of intrusions}
+  - {check: K01-10, item: F107, verdict: pass, quote: accounting for 32% of intrusions}
+  - {check: K01-08, item: F108, verdict: pass, quote: mean time to exploit vulnerabilities dropped to an estimated -7 days}
+  - {check: K01-10, item: F108, verdict: pass, quote: mean time to exploit vulnerabilities dropped to an estimated -7 days}
+  - {check: K01-08, item: F109, verdict: pass, quote: the median dwell time for both categories was 122 days}
+  - {check: K01-10, item: F109, verdict: pass, quote: the median dwell time for both categories was 122 days}
+  - {check: K01-08, item: F110, verdict: pass, quote: Nearly a third (31%) of all breaches start with vulnerability exploitation}
+  - {check: K01-10, item: F110, verdict: pass, quote: Nearly a third (31%) of all breaches start with vulnerability exploitation}
+  - {check: K01-08, item: F111, verdict: pass, quote: 侵入経路は VPN 機器が約５割を占める状況である。}
+  - {check: K01-10, item: F111, verdict: pass, quote: 侵入経路は VPN 機器が約５割を占める状況である。}
+  - {check: K01-08, item: F112, verdict: pass, quote: The G20 Leaders' Summit will take place on 27 and 28 November 2027.}
+  - {check: K01-10, item: F112, verdict: pass, quote: The G20 Leaders' Summit will take place on 27 and 28 November 2027.}

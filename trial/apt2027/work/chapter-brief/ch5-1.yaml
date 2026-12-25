@@ -1,0 +1,711 @@
+# 作業票 1/2
+# 章の作業票(tools/chapter_brief.py が作った。直さない)
+chapter_id: ch5
+note: tools/chapter_brief.py が上流の成果物から抜き出した。直さない。上流を直すときは元の成果物を直して作り直す
+brief: '# ブリーフ
+
+
+  2027年に予想されるAPT(持続的標的型攻撃)の動向を予測し、備えの優先順位を示す資料。依頼者の言葉は `requests/` に置く。「推定」の項目は設計セッションが置いた前提で、依頼者に確かめていない。
+
+
+  ## 資料の型
+
+  - 状態: 推定
+
+
+  予測の調査報告(forecast-report)。付属の「調査報告」を基に、この資料用に定義した(`definitions/deck-type.yaml`)
+
+
+  ## 伝え方
+
+  - 状態: 推定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 推定
+
+
+  日本企業のセキュリティ責任者(CISO、SOCの統括)
+
+
+  ## 副次的な読み手
+
+  - 状態: 推定
+
+
+  SOCと脅威情報の担当者、予算を決める経営層
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 推定
+
+
+  ランサムウェア、脆弱性、多要素認証などの基本の用語。自社の対策の概要。攻撃者ごとの違いと、直近の事案の詳細は知らない。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 推定
+
+  - 立場: 中立
+
+  - 懸念: 予測は当たるのか。何を根拠にしているのか
+
+  - 懸念: 海外の話で、自社には関係がないのではないか
+
+  - 懸念: 結局、2027年度に何を優先すればよいのか
+
+
+  ## 目的
+
+  - 状態: 推定
+
+
+  読み手は、2027年のAPTの動きのうち、どれに先に備えるべきかを決められていない。読んだ後に、2027年度の対策の優先順位を決め、予測を見直すきっかけになる兆候の監視を始められる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 推定
+
+
+  2027年に、日本企業が優先して備えるべきAPTの動きはどれか
+
+
+  ## 扱わない範囲
+
+  - 状態: 推定
+
+
+  金銭だけを目的とする犯罪集団(国家との関係が公的機関に示されたものを除く)。攻撃の具体的な実行手順。個別の製品の比較。
+
+
+  ## 使われる場面
+
+  - 状態: 推定
+
+
+  2027年度の対策の計画を立てる会議の前に配り、会議で質疑する。
+
+
+  ## 書き手の立場
+
+  - 状態: 推定
+
+
+  読み手の組織の、脅威情報の担当者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 30
+
+  - 期限: なし
+
+  - 形式: PowerPoint
+
+  - 言語: 日本語
+
+  - 依頼者の要件: 予測と事実を分ける。推論の立て方を示す(`requests/A0-1.md`)
+
+
+  ## 外に出せない情報
+
+  - 状態: 推定
+
+
+  依頼者の氏名と連絡先。公開情報だけで作るため、ほかにない。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。公開されている報告書、政府の文書、法令を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 推定
+
+
+  調査の対象とする期間、地域、分野は何か: 事実は2024年から2026年12月まで。予測は2027年1月から12月まで。地域は世界を扱い、日本企業への影響で絞る。分野は限らない。
+
+  '
+chapter:
+  id: ch5
+  kind: body
+  title: 日本企業への影響と備え
+  question: 日本企業は、何から備えればよいのか
+  point: 日本企業は、境界の機器、採用と開発者の二つの入口から先に備えるとよい
+  claims:
+  - C4
+  sections:
+  - id: ch5-1
+    title: 日本で確認された攻撃
+    point: 日本では、中国の関与が疑われる集団と、北朝鮮系の集団による攻撃が公表されている
+    qualifiers: []
+    from:
+    - Q4.1
+  - id: ch5-2
+    title: 優先順位と対策
+    point: 日本で例のある二つの入口への対策を先に進め、残りの予測は兆候を監視する
+    qualifiers: []
+    from:
+    - Q4.1
+    - Q4.2
+  slides: 5
+  slides_reason: 読み手の懸念である自社との関係と、優先順位に答えるため
+qualifiers_at: footnote
+slides:
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 日本はどの攻撃者に狙われたのか
+  title: 国内の事案で名前が示された攻撃者
+  point: 日本では、MirrorFaceとTraderTraitorの攻撃に加え、北朝鮮のIT労働者による受注が確認された
+  qualifiers:
+  - 中国の関与が疑われると評価
+  - 件数は示されていない
+  - 国家の関与は示されていない
+  - 国とのつながりは示されていない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F331
+  - F120
+  - F121
+  - F325
+  - F303
+  objection:
+    claim: C3
+    index: 0
+  proof:
+    relation: item-comparison
+    real: false
+    show: 攻撃者を行、国内で確認された行為と公表元を列とする表。行は次の4つ。MirrorFace(中国の関与が疑われると評価)は、2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入した(警察庁など)。北朝鮮系のTraderTraitorは、DMM Bitcoinから約482億円の暗号資産を盗んだ(警察庁など)。北朝鮮のIT労働者は、日本人になりすまし、日本企業の仲介サイトで仕事を受注した(警察庁、件数は示されていない)。APT-C-60は、日本の組織への攻撃が2026年も続けて確認されている(JPCERT/CC)。表の下に欄を分け、攻撃者の名前がない例として、2026年上半期に政府機関や大手の製造業者に相次いだ、情報の窃取を狙うとみられる攻撃を置く(警察庁、国家の関与は示されていない)
+    focus: 名前が示された攻撃者の行為が、MirrorFaceの侵入、TraderTraitorの窃取、北朝鮮のIT労働者の受注と、それぞれ違うこと
+    facts:
+    - F331
+    - F120
+    - F121
+    - F325
+    - F303
+    axis: null
+    base: none
+    holds:
+    - comparable
+    - distinct-kinds
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 日本で、攻撃者はどこから入ったのか
+  title: 侵入の入口となった機器や組織
+  point: 日本での侵入の入口には、ネットワーク機器の脆弱性と、取引先の従業員への偽の採用があった
+  qualifiers:
+  - 中国の関与が疑われると評価
+  - 報道による
+  not_copied:
+  - qualifier: 被害組織へのアンケート
+    reason: 要点は公表された2件の例を述べ、この限定は補足の調査に付く。中身の、その調査の行に書く
+  - qualifier: 件数は示されていない
+    reason: 要点は公表された2件の例を述べ、この限定は補足の調査に付く。中身の、その調査の行に書く
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F331
+  - F332
+  - F111
+  - F301
+  objection:
+    claim: C4
+    index: 1
+  proof:
+    relation: item-comparison
+    real: false
+    show: 公表された2件の例を列に並べ、攻撃者、入口、手口を行でそろえた表。左の列はMirrorFace(中国の関与が疑われると評価)で、入口はネットワーク機器、手口は脆弱性の悪用。右の列はTraderTraitorで、入口は暗号資産の管理ソフトを扱うGincoの従業員、手口は採用前の試験を装った接触(報道による)。表の下に補足の欄を分け、2行を置く。1行目は、ランサムウェアが侵入した経路の約5割をVPN機器が占めたという警察庁の調査(被害組織へのアンケート)。2行目は、対策が不十分な子会社、取引先、海外拠点を初めの侵入先にする手口があるというIPAの説明(件数は示されていない)
+    focus: 入口の行で、一方は機器の脆弱性、もう一方は従業員という人であり、種類が違うこと
+    facts:
+    - F331
+    - F332
+    - F111
+    - F301
+    axis: null
+    base: none
+    holds:
+    - comparable
+    - distinct-kinds
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-2
+  question: どの予測に先に備えるのか
+  title: 確度と国内での確認による予測の分類
+  point: 日本企業は、日本で例のある二つの入口への備えを、ロシア系とイラン系への備えより先に進めるとよい
+  qualifiers:
+  - 中国の関与が疑われると評価
+  - 戦争が続く間
+  not_copied:
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s1)に写す
+  - qualifier: 報道による
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s2)に写す
+  provenance: proposal
+  from:
+  - Q4.1
+  - Q4.2
+  evidence:
+  - F017
+  - F021
+  - F202
+  - F325
+  - F331
+  - F332
+  - F213
+  objection:
+    claim: C4
+    index: 0
+  proof:
+    relation: positioning
+    real: false
+    show: 横の軸を、根拠の事実に日本の例があるか、縦の軸を予測の確度とした図に、4つの予測を置く。日本の例がある側の「高い」には、中国系による境界の機器からの侵入と、北朝鮮系による採用と開発者からの侵入を置く。前者にはMirrorFaceの例(中国の関与が疑われると評価)を、後者にはGincoの従業員への接触とIT労働者の受注の例を添える。日本以外の例にとどまる側には、「高い」にロシア系によるウクライナの組織への攻撃(戦争が続く間)、「やや高い」にイラン系による産業用の制御装置への攻撃を置く。ロシア系には西側の物流企業とIT企業が狙われる危険を、イラン系には米国内の混乱を狙うという評価を添える。日本の例がある側の2つを枠で囲み、「先に備える(提案)」と記す
+    focus: 確度が高く、日本の例もある位置に、境界の機器と、採用と開発者の2つの入口だけが入ること
+    facts:
+    - F017
+    - F021
+    - F202
+    - F325
+    - F331
+    - F332
+    - F213
+    axis: 根拠の事実に日本の例があるか
+    base: none
+    holds:
+    - independent-axes
+    - emphasized
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 境界の機器には、何をすればよいのか
+  title: 境界の機器に関する公的機関の勧告
+  point: 公的機関は境界の機器について、把握と更新、主なシステムからの分離、接続の基準づくりとログの保存を勧めている
+  qualifiers:
+  - 具体的な日数は示されていない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F225
+  - F227
+  - F228
+  - F229
+  - F327
+  proof:
+    relation: structure
+    real: false
+    show: 「境界の機器への備え」を頂点に、3つの枝へ勧告を分けた図。「機器そのもの」の枝には、境界にある機器の洗い出しと把握(NCSCなど)と、ソフトウェアとファームウェアの更新(FBIなど)を置く。「機器と社内の間」の枝には、重要なシステムを境界の機器から分離すること(FBIなど)を置く。「接続と記録」の枝には、VPNなどの接続の通常の状況を比較の基準として定めること(NCSCなど)と、改ざんできないログを調査に足る期間、集約して保存すること(米欧などの共同勧告、具体的な日数は示されていない)を置く
+    focus: 勧告が機器の更新だけで終わらず、重要なシステムとの分離と、接続の基準やログにも及ぶこと
+    facts:
+    - F225
+    - F227
+    - F228
+    - F229
+    - F327
+    axis: 勧告が求める作業の場所(機器、機器と社内の間、接続の記録)
+    base: none
+    holds:
+    - grouped
+    - hierarchical
+- id: ch5-s5
+  chapter: ch5
+  section: ch5-2
+  question: 採用と開発者に、何をするのか
+  title: 採用と開発者に関する公的機関の勧告
+  point: 公的機関は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりを勧めている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F322
+  - F323
+  - F324
+  - F326
+  proof:
+    relation: structure
+    real: false
+    show: 「採用と開発者への備え」を頂点に、2つの枝へ勧告を分けた図。「自社が人を雇う場面」の枝には、採用時の、身分証明書の厳格な審査や対面での面接による本人確認(各国共同の注意喚起)と、雇用中も続く本人確認(FBI)を置く。後者には、FBIが同じ対策に挙げる多層の検知とアクセス制御を添える。「従業員が社外から求人を受ける場面」の枝には、求人を持ちかけた会社の実在を独立した複数の経路で確認させること(FBI)と、社外の採用選考に関わるコードを会社の端末で取得も実行もしないと定めること(FBI)を置く
+    focus: 雇う場面では相手の本人確認を雇用中も続け、求人を受ける場面では求人元の確認と会社の端末の決まりで備えること
+    facts:
+    - F322
+    - F323
+    - F324
+    - F326
+    axis: 採用に関わる場面
+    base: none
+    holds:
+    - grouped
+    - hierarchical
+neighbors:
+- chapter: ch4
+  slides:
+  - id: ch4-s1
+    title: 中国系による侵入の足場
+    point: 中国系は大手通信事業者のルーターを重視し、大半が乗っ取った機器の通信網を使うとみられている
+  - id: ch4-s2
+    title: 侵入した環境に潜む長さ
+    point: 中国系のVolt Typhoonには、一部の環境に5年以上潜んでいた形跡があると、米国の政府機関は述べている
+  - id: ch4-s3
+    title: 中国系に関する予測
+    point: null
+  - id: ch4-s4
+    title: 年ごとに見た被害額
+    point: TRM Labsの集計では、北朝鮮系の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+  - id: ch4-s5
+    title: 企業に近づく手口
+    point: 北朝鮮系は、偽の採用で従業員を狙い、日本人へのなりすましで仕事も受注した
+  - id: ch4-s6
+    title: 北朝鮮系に関する予測
+    point: null
+  - id: ch4-s7
+    title: 標的となった機器と業種
+    point: ロシア系は設定の弱い通信機器を悪用し、西側の物流企業とIT企業が狙われる危険も高まった
+  - id: ch4-s8
+    title: ロシア系に関する予測
+    point: null
+  - id: ch4-s9
+    title: イラン系に関する事実と予測
+    point: null
+- chapter: ch6
+  slides:
+  - id: ch6-s1
+    title: 予測ごとの兆候、確認先と対応
+    point: null
+  - id: ch6-s2
+    title: 2027年度の担当と期限
+    point: null
+facts:
+- id: F017
+  statement: 米欧などの共同勧告は、2022年以降、西側の物流企業とIT企業がロシア軍の部隊に狙われる危険が高まったと述べている
+  kind: fact
+  source: 米欧の共同勧告 GRU
+  locator: https://www.ic3.gov/CSA/2025/250521.pdf
+  as_of: 2025-05
+  quote: Since 2022, Western logistics entities and IT companies have faced an elevated risk of targeting by the Russian General Staff Main Intelligence Directorate (GRU) 85th Main Special Service Center (85th GTsSS)
+  qualifiers: []
+  origin: 米欧などの共同勧告（NSA、CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F021
+  statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: The authoring agencies assess a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States.
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F111
+  statement: 警察庁の調査では、ランサムウェアが侵入した経路の約5割をVPN機器が占めた
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf p.10
+  as_of: 2026-09
+  quote: 被害組織へのアンケート結果によると、侵入経路は VPN 機器が約５割を占める状況である。
+  qualifiers:
+  - 被害組織へのアンケート
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F120
+  statement: 警察庁などは、北朝鮮系のTraderTraitorが、DMM Bitcoinから約482億円の暗号資産を盗んだと特定した
+  kind: fact
+  source: 警察庁ほか 注意喚起
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20241224_caution.pdf
+  as_of: '2024-12-24'
+  quote: 北朝鮮を背景とするサイバー攻撃グループ「TraderTraitor」（トレイダートレイター）が、暗号資産関連事業者「株式会社DMMBitcoin」から約482億円相当の暗号資産を窃取したことを特定したと公表しました。
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F121
+  statement: JPCERT/CCは、APT-C-60による日本の組織への攻撃を、2026年も続けて確認している
+  kind: fact
+  source: JPCERT/CC Eyes
+  locator: https://blogs.jpcert.or.jp/en/2026/07/apt-c-60_2026.html
+  as_of: '2026-07-13'
+  quote: has continued to observe similar attack activity
+  qualifiers:
+  - 国とのつながりは示されていない
+  origin: JPCERT/CC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F202
+  statement: ESETは、2027年も、ロシア系の集団がウクライナの組織への破壊と諜報を続ける見込み(likely)だと予測している
+  kind: fact
+  source: ESET 2027年予測
+  locator: https://eset.com/blog/en/research/predictions-2027/
+  as_of: '2026-12-10'
+  quote: Russia-aligned groups will likely keep targeting Ukrainian organizations for sabotage and espionage
+  qualifiers:
+  - 戦争が続く間
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  locator: https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment PHIA Probability Yardstick
+  as_of: '2025-03-24'
+  quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F225
+  statement: NCSCなどは、網の境界にある機器を洗い出し、把握するよう勧めている
+  kind: fact
+  source: 英NCSCほか共同勧告 CSA260423
+  locator: https://www.ic3.gov/CSA/2026/260423.pdf Recommended actions
+  as_of: '2026-04-23'
+  quote: Map and understand network edge devices
+  qualifiers: []
+  origin: NCSC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F227
+  statement: NCSCなどは、VPNなどの接続について、通常の状況を比較の基準として定めるよう勧めている
+  kind: fact
+  source: 英NCSCほか共同勧告 CSA260423
+  locator: https://www.ic3.gov/CSA/2026/260423.pdf Recommended actions
+  as_of: '2026-04-23'
+  quote: Baseline normal connections, especially to corporate virtual private networks (VPNs) or other similar services.
+  qualifiers: []
+  origin: NCSC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F228
+  statement: FBIなどは、機器のソフトウェアとファームウェアを最新にするよう勧めている
+  kind: fact
+  source: FBIほか共同勧告 QTFY
+  locator: https://www.ic3.gov/CSA/2026/260826.pdf Key Actions
+  as_of: '2026-08-26'
+  quote: Apply the latest software and firmware updates to your organization's devices
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F229
+  statement: FBIなどは、重要なシステムを境界の機器から分離するよう勧めている
+  kind: fact
+  source: FBIほか共同勧告 QTFY
+  locator: https://www.ic3.gov/CSA/2026/260826.pdf Key Actions
+  as_of: '2026-08-26'
+  quote: Isolate critical systems from edge devices.
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F301
+  statement: IPAは、対策が不十分な子会社、取引先、海外拠点を初めの侵入先にする手口があると説明している
+  kind: fact
+  source: IPA「情報セキュリティ白書2026」
+  locator: https://www.ipa.go.jp/publish/wp-security/rqr7mi0000003j68-att/ISWP2026_Chap1_1019.pdf （第1章）
+  as_of: 2026-10
+  quote: セキュリティ対策が不十分な子会社や関連会社、取引先企業、海外拠点を初期侵入の標的にする手口（「アイランドホッピング攻撃※ 109」と呼ばれる）がある。
+  qualifiers:
+  - 件数は示されていない
+  origin: IPA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F303
+  statement: 警察庁は、2026年上半期に、情報の窃取を狙うとみられる攻撃が政府機関や大手の製造業者に相次いだと述べている
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf （はじめに）
+  as_of: 2026-09
+  quote: 令和８年上半期においては、政府機関や大手製造業者に対する情報窃取を目的としたとみられるサイバー攻撃のほか、研究機関等に対する不正アクセスが相次ぎ発生した。
+  qualifiers:
+  - 国家の関与は示されていない
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F322
+  statement: FBIは、求人を持ちかけた会社の実在を、独立した複数の経路で従業員に確認させるよう勧めている
+  kind: fact
+  source: FBI PSA261217
+  locator: https://www.ic3.gov/PSA/2026/PSA261217 （雇う側への勧告）
+  as_of: 2026-12-17
+  quote: Require employees to verify the company's legitimacy through multiple independent channels … Contact the company using independently obtained information.
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F323
+  statement: FBIは、社外の採用選考に関わるコードを、会社の端末で取得も実行もしないと定めるよう勧めている
+  kind: fact
+  source: FBI PSA261217
+  locator: https://www.ic3.gov/PSA/2026/PSA261217 （雇う側への勧告）
+  as_of: 2026-12-17
+  quote: Establish and enforce protocols prohibiting the download and execution of code on company devices and personal devices (if permitted for company use) as part of external hiring processes.
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F324
+  statement: FBIは、北朝鮮のIT労働者への対策に、多層の検知、アクセス制御、雇用中も続く本人確認を挙げている
+  kind: fact
+  source: FBI PSA261013
+  locator: https://www.aha.org/system/files/media/file/2026/10/fbi-public-service-announcement-north-korean-it-workers-expanding-use-of-facilitators-broadening-recruitment-alert-i-101326-psa-10-13-2026.pdf （Tips to Protect Your Business）
+  as_of: 2026-10-13
+  quote: '''Identity in Depth'' — layered detections, access controls, and continuous identity verification throughout employment'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F331
+  statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf
+  as_of: '2025-01-08'
+  quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+  qualifiers:
+  - 中国の関与が疑われると評価
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F332
+  statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+  kind: fact
+  source: Infosecurity Magazine（FBIほかの発表）
+  locator: https://www.infosecurity-magazine.com/news/us-japan-north-korea-crypto-heist
+  as_of: '2024-12-24'
+  quote: contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company … under the guise of a pre-employment test located on a GitHub page.
+  qualifiers:
+  - 報道による
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F325
+  statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf （p.51 コラム）
+  as_of: 2026-09
+  quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+  qualifiers:
+  - 件数は示されていない
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F326
+  statement: 各国が共同で出した注意喚起は、企業に、身分証明書の厳格な審査や対面での面接による本人確認の強化を求めている
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf （p.51 コラム）
+  as_of: 2026-09
+  quote: 各国の企業に対して北朝鮮 IT 労働者の手口に対抗するため、本人確認手続の強化（身分証明書の厳格な審査、対面面接の義務等）や … 不審なアカウントの探知（異常な情報の登録が通知されるシステムの導入等）といった対策を引き続き強化するように求めるとともに、
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F327
+  statement: 米欧などの共同勧告は、改ざんできないログを、調査に足る期間、集約して保存するよう勧めている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf （p.26）
+  as_of: 2025-08-27
+  quote: The central server should maintain immutable logs with retention periods sufficient to support … cybersecurity incident response investigations and comply with applicable retention policies.
+  qualifiers:
+  - 具体的な日数は示されていない
+  origin: FBIなどの共同勧告
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+states:
+  chapter: ch5
+  entry:
+    terms:
+    - 事実
+    - 予測
+    - 確度
+    accepted:
+    - C1
+    - C2
+    - C3
+    open_questions:
+    - 結局、何をすればよいのか
+    - 日本企業には関係があるのか
+  exit:
+    terms:
+    - 事実
+    - 予測
+    - 確度
+    accepted:
+    - C1
+    - C2
+    - C3
+    - C4
+    answered:
+    - 日本企業には関係があるのか
+    - 結局、何をすればよいのか
+    open_questions:
+    - いつまでに、誰が始めるのか
+    concerns_answered:
+    - 海外の話で、自社には関係がないのではないか

@@ -1,0 +1,129 @@
+# 題と要点と、根拠の事実(tools/points_brief.py が作った。直さない)
+slides:
+- id: ch3-s1
+  題: 自動化された攻撃の現状
+  要点: 脆弱性の発見と悪用を全て自動で行った攻撃者が確認された一方、人が標的を決める事例も残る
+  出どころ: cited
+  事実:
+  - id: F101
+    statement: Googleの脅威分析部門は、LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を初めて確認した
+    quote: In the past quarter, GTIG identified threat actors using LLM frameworks to fully automate vulnerability discovery and exploitation without a human in the loop for the first time.
+  - id: F104
+    statement: Anthropicは、複数のAIを使う攻撃の事例でも、標的の設定と窃取したデータの確認は人が行ったと述べている
+    quote: Humans remained in the loop by setting the targets of attacks and reviewing exfiltration.
+    qualifiers:
+    - Anthropicが確認した事例
+  - id: F106
+    statement: 警察庁は、国家を背景とする集団がAIで人の介入なしに攻撃したとする民間の報告を紹介している
+    quote: 国家を背景とするサイバー攻撃グループがＡＩを利用し、人間の介入なしにサイバー攻撃を実施したとの民間企業の報告がある。
+- id: ch3-s2
+  題: 自律した攻撃の見通し
+  要点: 自律した攻撃が主流になる可能性は低いとの見通しがある一方、完全な自律に近づくとの見方もある
+  出どころ: cited
+  事実:
+  - id: F203
+    statement: ESETは、完全に自律したAPTの攻撃が2027年に主流となる可能性は低いと予測している
+    quote: Fully autonomous campaigns by advanced persistent threat (APT) groups are unlikely to become the norm in 2027,
+  - id: F207
+    statement: Googleは、諜報を担う国家系の集団は、検知を避けるため、速く派手な自動化を使わないことが多いと述べている
+    quote: While state-sponsored espionage actors often avoid loud, hyper-fast automated scripts that risk triggering alarms and blowing their long-term stealth, cybercriminals tend to go all-in on autonomous velocity.
+  - id: F208
+    statement: 英国のNCSCは、初めから終わりまで自動の高度な攻撃が2027年までに現れる可能性は低いと評価した
+    quote: The development of fully automated, end-to-end advanced cyber attacks is unlikely to 2027.
+  - id: F210
+    statement: Googleの脅威分析部門は、AIの能力が上がるにつれ、攻撃が完全な自律に近づき続けると推測している
+    quote: Concurrently, as capabilities evolve, we suspect these operations will continue to move further along the autonomous scale, approaching fully agentic intrusions.
+- id: ch3-s3
+  題: 修正の公開と悪用の時期
+  要点: 脆弱性の悪用は、平均して修正の公開より7日早く始まると推定されている
+  出どころ: cited
+  事実:
+  - id: F108
+    statement: Mandiantの推定では、脆弱性の悪用は、平均して修正の公開より7日早く始まる
+    quote: M-Trends 2026 reveals that the mean time to exploit vulnerabilities dropped to an estimated -7 days, meaning exploitation is routinely occurring before a patch is even released.
+    qualifiers:
+    - Mandiantの推定
+  - id: F107
+    statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+    quote: Exploits remained the most common initial infection vector for the sixth consecutive year, accounting for 32% of intrusions.
+    qualifiers: &id001
+    - Mandiantが調べた事案
+- id: ch3-s4
+  題: 入口と自律に関する予測
+  要点: 脆弱性の悪用が入口の首位を保つ確度は高く、自律した攻撃が主流になる確度はごく低い
+  出どころ: proposal
+  事実:
+  - id: F107
+    statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+    quote: Exploits remained the most common initial infection vector for the sixth consecutive year, accounting for 32% of intrusions.
+    qualifiers: *id001
+  - id: F110
+    statement: Verizonが2026年に公表した調査では、侵害の31%が脆弱性の悪用から始まった
+    quote: Nearly a third (31%) of all breaches start with vulnerability exploitation in an AI world
+    qualifiers:
+    - Verizonが集めた事案
+  - id: F203
+    statement: ESETは、完全に自律したAPTの攻撃が2027年に主流となる可能性は低いと予測している
+    quote: Fully autonomous campaigns by advanced persistent threat (APT) groups are unlikely to become the norm in 2027,
+  - id: F208
+    statement: 英国のNCSCは、初めから終わりまで自動の高度な攻撃が2027年までに現れる可能性は低いと評価した
+    quote: The development of fully automated, end-to-end advanced cyber attacks is unlikely to 2027.
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+- id: ch3-s5
+  題: 2027年の主な日程
+  要点: 通信情報の利用と基幹インフラ事業者による機器の届出をはじめ、制度と行事の予定が2027年1月から12月まで続く
+  出どころ: cited
+  事実:
+  - id: F112
+    statement: 2027年11月27日と28日に、英国でG20の首脳会議が開かれる予定である
+    quote: The G20 Leaders' Summit will take place on 27 and 28 November 2027.
+  - id: F113
+    statement: 2027年3月19日から9月26日まで、横浜市で国際園芸博覧会が開かれる予定である
+    quote: 令和9（2027）年3月19日～9月26日
+  - id: F115
+    statement: 日本政府は、通信情報の利用を定めるサイバー対処能力強化法の規定を、2027年11月までに施行する予定である
+    quote: 令和9年11月までに施行
+  - id: F116
+    statement: 基幹インフラ事業者は、導入済みの特定重要電子計算機について、製品名などを2027年3月までに所管の大臣に届け出る
+    quote: 基幹インフラ事業者は、導入済の特定重要電子計算機の製品名等を来年３月までに事業所管大臣に届出
+  - id: F117
+    statement: EUのサイバーレジリエンス法は、主な義務を2027年12月11日から適用する予定である
+    quote: The main obligations introduced by the Act will apply from 11 December 2027,
+  - id: F118
+    statement: 米国は、国家安全保障システムの新規調達に、2027年1月1日から耐量子暗号を含む基準への準拠を求める
+    quote: CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be required to be CNSA 2.0 compliant unless otherwise noted.
+    qualifiers:
+    - 別に定める例外を除く
+  - id: F313
+    statement: EUは、ロシア産LNGの輸入を2027年初めから、パイプラインによるガスの輸入を2027年秋から全面的に禁止する予定である
+    quote: A full ban will take effect for LNG imports from the beginning of 2027 and for pipeline gas imports from autumn 2027.
+    qualifiers:
+    - 非常時は一時停止できる
+- id: ch3-s6
+  題: 台湾をめぐる中国の目標
+  要点: 2027年は、中国が台湾に侵攻できる能力を整える目標の年とされ、侵攻の期日ではない
+  出どころ: cited
+  事実:
+  - id: F114
+    statement: 米国防総省は、中国が2027年末までに台湾での戦争に勝てる能力を持つと見込んでいる、と報告した
+    quote: China expects to be able to fight and win a war on Taiwan by the end of 2027.
+  - id: F316
+    statement: 米国議会の委員会は、習近平氏が台湾に侵攻できる能力を2027年までに整えるよう指示したと伝えられる、と記している
+    quote: Between those elections falls 2027, the year by which General Secretary of the CCP Xi Jinping … has reportedly directed the PLA to be capable of conducting a successful invasion of Taiwan. … While the benchmark is about having developed the capability, not a date for an invasion
+    qualifiers:
+    - 能力の目標であり、侵攻の期日ではない
+terms:
+- 語: 予測
+  定義: 2027年に起きることを、確度を付けて述べる文
+- 語: 確度
+  定義: 予測が当たる見込みの大きさ。この資料の判断で決めた、語と確率の幅で示す
+- 語: 脆弱性
+  定義: ソフトウェアや機器の、攻撃に使われる欠陥
+- 語: 通信情報
+  定義: 通信の相手や日時など、攻撃の検知に使う情報
+- 語: 自律した攻撃
+  定義: 初めから終わりまで、人の介入なしに自動で行う攻撃
+- 語: 基幹インフラ事業者
+  定義: 電力や通信など、国が法律に基づいて指定した重要な役務の事業者
