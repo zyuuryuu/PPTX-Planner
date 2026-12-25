@@ -1,0 +1,260 @@
+- id: F301
+  statement: IPAは、子会社や海外拠点を侵入の足場にする手口があると説明している。
+  kind: fact
+  source: IPA「情報セキュリティ白書2026」第1章
+  locator: https://www.ipa.go.jp/publish/wp-security/rqr7mi0000003j68-att/ISWP2026_Chap1_1019.pdf （第1章）
+  as_of: 2026-10
+  quote: セキュリティ対策が不十分な子会社や関連会社、取引先企業、海外拠点を初期侵入の標的にする手口（「アイランドホッピング攻撃※ 109」と呼ばれる）がある。
+  qualifiers:
+  - 標的は子会社、関連会社、取引先、海外拠点
+  - 件数の記載は確認できない
+  - 公開月はファイル名と閲覧日からの推定
+  origin: IPA
+  answers:
+  - Q4.1
+  verified: false
+- id: F302
+  statement: IPAは、シンクタンクや政府の関係者を狙う攻撃が確認されたと述べている。
+  kind: fact
+  source: IPA「情報セキュリティ白書2026」第1章
+  locator: https://www.ipa.go.jp/publish/wp-security/rqr7mi0000003j68-att/ISWP2026_Chap1_1019.pdf （第1章、MirrorFaceの記述）
+  as_of: 2026-10
+  quote: 日本のシンクタンク、政府、政治家、マスコミ等に関係する個人や組織を対象としたサイバー攻撃が確認されている
+  qualifiers:
+  - 対象は個人と組織
+  - MirrorFaceに関する記述の中の文（抜き出し文に名称はない）
+  - 件数の記載はない
+  - 公開月はファイル名と閲覧日からの推定
+  origin: IPA
+  answers:
+  - Q4.1
+  verified: false
+- id: F303
+  statement: 警察庁は、2026年上半期に政府機関や大手製造業者への攻撃が相次いだとしている。
+  kind: fact
+  source: 警察庁「令和8年上半期におけるサイバー空間をめぐる脅威の情勢等について」
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf （はじめに）
+  as_of: 2026-09
+  quote: 令和８年上半期においては、政府機関や大手製造業者に対する情報窃取を目的としたとみられるサイバー攻撃のほか、研究機関等に対する不正アクセスが相次ぎ発生した。
+  qualifiers:
+  - 2026年上半期
+  - 情報窃取が目的とみられる
+  - 研究機関への不正アクセスも含む
+  - 国家の関与やAPT名は示していない
+  - 件数の記載はない
+  origin: 警察庁
+  answers:
+  - Q4.1
+  verified: false
+- id: F304
+  statement: デジタル庁は、VPN機器の脆弱性を突かれ、約24.6万件が漏えいした可能性があると発表した。
+  kind: fact
+  source: デジタル庁の公表資料
+  locator: https://www.digital.go.jp/news/2026-0911-01 （1、2節）
+  as_of: '2026-09-11'
+  quote: 7月9日、第三者がネットワーク接続機器（VPN）の脆弱性を利用してシステムに侵入し、不正アクセスを行っていたことが判明しました。 … 漏えいした可能性がある個人情報は、約24.6万件となっております。
+  qualifiers:
+  - 2026年7月9日に判明
+  - 漏えいの可能性
+  - 約24.6万件
+  - 攻撃者は「第三者」とだけ記載。APTとは特定していない
+  origin: デジタル庁
+  answers:
+  - Q4.1
+  verified: false
+- id: F305
+  statement: 共同通信は、中国系AIソフトが攻撃の一部に悪用された可能性を報じた。
+  kind: fact
+  source: 熊本日日新聞（共同通信配信）の記事
+  locator: https://kumanichi.com/articles/2048468
+  as_of: '2026-10-20'
+  quote: 企業への不正アクセスにより個人情報漏えいが相次ぐ中、サイバー攻撃の一部に中国系の人工知能（ＡＩ）のソフトウエアが悪用された可能性があることが２０日分かった。 … 民間のセキュリティー会社が確認した。 … 金融や物流など国内の数十社が標的となり、政府は実態調査に乗り出した。
+  qualifiers:
+  - 悪用された可能性
+  - 国内の数十社
+  - 金融、物流など
+  - 民間会社の確認を伝える報道
+  - 攻撃者が国家系かは抜き出し文にない
+  origin: 共同通信
+  answers:
+  - Q4.1
+  verified: false
+- id: F306
+  statement: JPCERT/CCは、APT-C-60が標的型メールで日本の組織を攻撃した事例を報告している。
+  kind: fact
+  source: JPCERT/CC Eyes「Update on Attacks by Threat Group APT-C-60 in 2026」
+  locator: https://blogs.jpcert.or.jp/en/2026/07/apt-c-60_2026.html
+  as_of: '2026-07-13'
+  quote: we discussed attacks carried out by APT-C-60 against organizations in Japan … the spear-phishing email contained a Proton Drive link, which was used to lure the victim into downloading a RAR file
+  qualifiers:
+  - 日本の組織
+  - 入口は標的型メール内のリンク
+  - 業種と件数の記載は確認できない
+  - 1つ目の断片は過去の報告への言及
+  origin: JPCERT/CC
+  answers:
+  - Q4.1
+  verified: false
+- id: F307
+  statement: Googleは、中国系の作戦量が2026年も他国を上回り続けると予測している。
+  kind: fact
+  source: Google Cloud「Cybersecurity Forecast 2026」の紹介記事
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/cybersecurity-forecast-2026
+  as_of: 2025-11
+  quote: 'China: The volume of China-nexus cyber operations is expected to continue surpassing that of other nations. They will prioritize stealthy operations, aggressively targeting edge devices and exploiting zero-day vulnerabilities.'
+  qualifiers:
+  - 2026年の予測
+  - 予想される（expected）
+  - 隠密性を重視
+  - 境界機器とゼロデイ脆弱性を積極的に狙う
+  - 公開月は取得したページで未確認
+  origin: Google
+  answers:
+  - Q3.3
+  verified: false
+- id: F308
+  statement: Googleは、ロシア系が長期の世界的な目標を優先する方向へ転じると予測している。
+  kind: fact
+  source: Google Cloud「Cybersecurity Forecast 2026」の紹介記事
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/cybersecurity-forecast-2026
+  as_of: 2025-11
+  quote: 'Russia: Cyber operations are expected to undergo a strategic shift, prioritizing long-term global strategic goals and the development of advanced cyber capabilities over just tactical support for the conflict in Ukraine.'
+  qualifiers:
+  - 2026年の予測
+  - 予想される（expected）
+  - ウクライナでの戦術支援だけでなく長期目標と高度な能力を優先
+  - 公開月は取得したページで未確認
+  origin: Google
+  answers:
+  - Q3.3
+  verified: false
+- id: F309
+  statement: Googleは、イラン系が諜報と破壊とハクティビズムの境を曖昧にすると予測している。
+  kind: fact
+  source: Google Cloud「Cybersecurity Forecast 2026」の紹介記事
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/cybersecurity-forecast-2026
+  as_of: 2025-11
+  quote: 'Iran: Driven by regional conflicts and the goal of regime stability, Iranian cyber activity will remain resilient, multifaceted, and semi-deniable, deliberately blurring the lines between espionage, disruption, and hacktivism.'
+  qualifiers:
+  - 2026年の予測
+  - 背景は地域紛争と体制の安定
+  - 強靱で多面的、関与を半ば否定できる活動が続く
+  - 公開月は取得したページで未確認
+  origin: Google
+  answers:
+  - Q3.3
+  verified: false
+- id: F310
+  statement: Googleは、北朝鮮系が資金獲得と諜報を続け、IT労働者の活動も広げると予測している。
+  kind: fact
+  source: Google Cloud「Cybersecurity Forecast 2026」の紹介記事
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/cybersecurity-forecast-2026
+  as_of: 2025-11
+  quote: 'North Korea: They will continue to conduct financial operations to generate revenue for the regime, cyber espionage against perceived adversaries, and seek to expand IT worker operations.'
+  qualifiers:
+  - 2026年の予測
+  - 体制の資金を得る活動
+  - 敵とみなす相手への諜報
+  - IT労働者の活動は拡大を図る
+  - 公開月は取得したページで未確認
+  origin: Google
+  answers:
+  - Q3.3
+  verified: false
+- id: F311
+  statement: Googleは、2026年に攻撃者のAI利用が常態になると予測している。
+  kind: fact
+  source: Google Cloud「Cybersecurity Forecast 2026」の紹介記事
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/cybersecurity-forecast-2026
+  as_of: 2025-11
+  quote: We anticipate threat actors will move decisively from using AI as an exception to using it as the norm. They will leverage AI to enhance the speed, scope, and effectiveness of operations, streamlining and scaling attacks across the entire lifecycle.
+  qualifiers:
+  - 2026年の予測
+  - 予想する（anticipate）
+  - 速度、範囲、効果を高める
+  - 攻撃の全工程
+  - 公開月は取得したページで未確認
+  origin: Google
+  answers:
+  - Q3.3
+  verified: false
+- id: F312
+  statement: トレンドマイクロは、国家支援型が偽の従業員を送り込む動きを強めると予測している。
+  kind: fact
+  source: トレンドマイクロのプレスリリース「法人セキュリティ脅威予測2026」
+  locator: https://www.trendmicro.com/ja_jp/about/newsroom/press-releases/2025/pr-20251210-01.html
+  as_of: '2025-12-10'
+  quote: あわせて、国家支援の攻撃者が、正規の従業員を装った工作員を組織内部に送り込み、内部脅威を生み出す取り組みを強めると見込んでいます。
+  qualifiers:
+  - 2026年の予測
+  - 見込んでいる
+  - 国を特定していない
+  - 内部脅威
+  origin: トレンドマイクロ
+  answers:
+  - Q3.3
+  verified: false
+- id: F313
+  statement: EUは、ロシア産のLNGを2027年初め、パイプラインガスを同年秋から全面禁止する。
+  kind: fact
+  source: EU理事会のプレスリリース（2026年1月26日）
+  locator: https://www.consilium.europa.eu/en/press/press-releases/2026/01/26/russian-gas-imports-council-gives-final-greenlight-to-a-stepwise-ban/
+  as_of: '2026-01-26'
+  quote: A full ban will take effect for LNG imports from the beginning of 2027 and for pipeline gas imports from autumn 2027.
+  qualifiers:
+  - LNGは2027年初めから
+  - パイプラインガスは2027年秋から
+  - EUの輸入が対象
+  - ウクライナ情勢に関連する期限（関連付けは調査側の判断）
+  origin: EU理事会
+  answers:
+  - Q2.3
+  verified: false
+- id: F314
+  statement: 米韓は、戦時作戦統制権の移管目標年を2027年初めの協議で公表する予定である。
+  kind: fact
+  source: The Korea Times（韓国国防省当局者の発言）
+  locator: https://www.koreatimes.co.kr/southkorea/defense/20261222/korea-us-to-announce-opcon-transfer-target-year-in-early-2027
+  as_of: '2026-12-22'
+  quote: Korea and the United States will announce a target year for the transfer of wartime operational control … (OPCON) from Washington to Seoul at their annual Security Consultative Meeting (SCM) in the U.S. early next year,
+  qualifiers:
+  - 2027年初め（記事の「来年初め」）
+  - 米韓安保協議会議で公表
+  - 公表するのは目標年で、移管の実施ではない
+  - 韓国国防省当局者の説明
+  origin: 韓国国防省
+  answers:
+  - Q2.3
+  verified: false
+- id: F315
+  statement: 国連安保理は、UNIFILの任務を2026年末で終え、2027年末までに撤収させると決めた。
+  kind: fact
+  source: Ahram Onlineの記事
+  locator: https://english.ahram.org.eg/News/586229.aspx
+  as_of: 2025-08
+  quote: the Security Council voted to bring to an end UNIFIL's mandate on December 31, 2026. … before a phased withdrawal concludes at the end of 2027.
+  qualifiers:
+  - レバノン南部の国連部隊
+  - 任務終了は2026年12月31日
+  - 段階的な撤収は2027年末に完了
+  - 一次資料の決議文は未確認
+  - 公開月は取得したページで未確認
+  origin: 国連安全保障理事会
+  answers:
+  - Q2.3
+  verified: false
+- id: F316
+  statement: 米議会の委員会は、習氏が2027年までに台湾侵攻能力を整えるよう指示したと伝えられると記している。
+  kind: fact
+  source: 米中経済安全保障調査委員会（USCC）2026年年次報告 第9章
+  locator: https://www.uscc.gov/sites/default/files/2026-11/Chapter_9--Taiwan_A_Crucial_Window_for_a_Critical_Partner.pdf （p.541）
+  as_of: 2026-11
+  quote: Between those elections falls 2027, the year by which General Secretary of the CCP Xi Jinping … has reportedly directed the PLA to be capable of conducting a successful invasion of Taiwan. … While the benchmark is about having developed the capability, not a date for an invasion
+  qualifiers:
+  - 2027年は能力整備の目標年
+  - 侵攻の期日ではない
+  - 伝えられるところでは（reportedly）
+  origin: 米中経済安全保障調査委員会
+  answers:
+  - Q2.3
+  verified: false

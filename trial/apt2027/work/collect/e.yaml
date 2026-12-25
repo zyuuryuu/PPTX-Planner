@@ -1,0 +1,116 @@
+- id: F321
+  statement: FBIは、北朝鮮の攻撃者が偽の求人で開発者を狙っていると警告している。
+  kind: fact
+  source: FBI PSA I-121726-PSA（IC3掲載のPSA261217）
+  locator: https://www.ic3.gov/PSA/2026/PSA261217
+  as_of: 2026-12-17
+  quote: malicious social engineering campaign conducted by North Korean TraderTraitor cyber actors … directly message DevOps employees at blockchain and cryptocurrency companies with fraudulent employment opportunities.
+  qualifiers:
+  - 攻撃者はTraderTraitor
+  - 対象はブロックチェーンと暗号資産の企業のDevOps担当者
+  origin: FBI
+  answers:
+  - Q4.2
+  verified: false
+- id: F322
+  statement: FBIは、求人元の実在を複数の独立した経路で従業員に確認させるよう勧めている。
+  kind: fact
+  source: FBI PSA I-121726-PSA（IC3掲載のPSA261217）
+  locator: https://www.ic3.gov/PSA/2026/PSA261217 （雇う側への勧告）
+  as_of: 2026-12-17
+  quote: Require employees to verify the company's legitimacy through multiple independent channels … Contact the company using independently obtained information.
+  qualifiers:
+  - 対象は偽の採用を持ちかけられる側の企業
+  - 連絡先は勧誘者が示したものに頼らない
+  origin: FBI
+  answers:
+  - Q4.2
+  verified: false
+- id: F323
+  statement: FBIは、会社の端末でのコードの取得と実行を禁じ、EDRを導入するよう勧めている。
+  kind: fact
+  source: FBI PSA I-121726-PSA（IC3掲載のPSA261217）
+  locator: https://www.ic3.gov/PSA/2026/PSA261217 （雇う側への勧告）
+  as_of: 2026-12-17
+  quote: Establish and enforce protocols prohibiting the download and execution of code on company devices … Deploy endpoint detection and response (EDR) solutions on all devices that access the company network.
+  qualifiers:
+  - EDRの対象は社内ネットワークに接続する全端末
+  - 偽の採用を使う攻撃への対策
+  origin: FBI
+  answers:
+  - Q4.2
+  verified: false
+- id: F324
+  statement: FBIは、多層の検知とアクセス制御に加え、雇用中も本人確認を続けるよう勧めている。
+  kind: fact
+  source: FBI PSA I-101326-PSA（AHA掲載の写し）
+  locator: https://www.aha.org/system/files/media/file/2026/10/fbi-public-service-announcement-north-korean-it-workers-expanding-use-of-facilitators-broadening-recruitment-alert-i-101326-psa-10-13-2026.pdf （Tips to Protect Your Business）
+  as_of: 2026-10-13
+  quote: "'Identity in Depth' — layered detections, access controls, and continuous identity verification throughout employment"
+  qualifiers:
+  - 対象は北朝鮮のIT労働者への対策
+  - 単一の指標では確実に見分けられないという前提
+  origin: FBI
+  answers:
+  - Q4.2
+  verified: false
+- id: F325
+  statement: 警察庁は、北朝鮮IT労働者が日本人になりすまし、仕事を受注した事例を確認している。
+  kind: fact
+  source: 警察庁「令和8年上半期におけるサイバー空間をめぐる脅威の情勢等について」
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf （p.51 コラム）
+  as_of: 2026-09
+  quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+  qualifiers:
+  - 受注の経路は日本企業等のオンラインプラットフォーム
+  - 件数の記載は確認していない
+  - 公開月は報道の掲載日からの推定
+  origin: 警察庁
+  answers:
+  - Q4.1
+  verified: false
+- id: F326
+  statement: 警察庁などは各国の企業に、対面面接の義務化など本人確認の強化を求めている。
+  kind: fact
+  source: 警察庁「令和8年上半期におけるサイバー空間をめぐる脅威の情勢等について」
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf （p.51 コラム）
+  as_of: 2026-09
+  quote: 各国の企業に対して北朝鮮 IT 労働者の手口に対抗するため、本人確認手続の強化（身分証明書の厳格な審査、対面面接の義務等）や … 不審なアカウントの探知（異常な情報の登録が通知されるシステムの導入等）といった対策を引き続き強化するように求めるとともに、
+  qualifiers:
+  - 2026年7月の各国共同の注意喚起の内容
+  - 身分証明書の審査と不審なアカウントの探知も含む
+  - 公開月は報道の掲載日からの推定
+  origin: 警察庁
+  answers:
+  - Q4.2
+  verified: false
+- id: F327
+  statement: 中国系への共同勧告は、改ざんできないログを調査に足る期間保存するよう勧めている。
+  kind: fact
+  source: 中国系の攻撃者に関する共同勧告（IC3 CSA 250827）
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf （p.26）
+  as_of: 2025-08-27
+  quote: The central server should maintain immutable logs with retention periods sufficient to support … cybersecurity incident response investigations and comply with applicable retention policies.
+  qualifiers:
+  - 保存先は集約用のサーバー
+  - 適用される保存の規定にも従う
+  - 具体的な日数は抜き出し文にない
+  origin: FBIなどの共同勧告
+  answers:
+  - Q4.2
+  verified: false
+- id: F328
+  statement: NCSCなどの勧告は、高リスク組織などに能動的な脅威の探索を勧めている。
+  kind: fact
+  source: 中国系の秘匿ネットワークに関する共同勧告（IC3 CSA 260423）
+  locator: https://www.ic3.gov/CSA/2026/260423.pdf （Largest or most at-risk organisations）
+  as_of: 2026-04-23
+  quote: Largest or most at-risk organisations … Active hunting – look for connections from IP addresses likely to be part of a covert network of compromised devices,
+  qualifiers:
+  - 対象は最大級か最もリスクの高い組織
+  - 探すのは侵害機器の秘匿ネットワークと思われるIPアドレスからの接続
+  - ログの保存期間の記載は確認できない
+  origin: NCSCなどの共同勧告
+  answers:
+  - Q4.2
+  verified: false

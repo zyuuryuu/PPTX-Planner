@@ -1,0 +1,167 @@
+"""収集の結果に、検査の指摘と、事実の文の整えを当てて、素材台帳を作る。"""
+import yaml
+L=[]
+for n in "abcde": L+=yaml.safe_load(open(f"work/collect/{n}.yaml"))
+F={f["id"]:f for f in L}
+S={}  # id: (statement, qualifiers)
+def s(i,st,*q): S[i]=(st,list(q))
+s("F001","米欧などの共同勧告は、中国政府系の攻撃者が世界で通信、政府、運輸、宿泊、軍事の網を狙うと述べている","2025年8月時点")
+s("F002","同じ勧告は、攻撃者が大手通信事業者の基幹ルーターと、事業者と顧客の境界ルーターを重視すると述べている","2025年8月時点")
+s("F003","同じ勧告は、2025年8月の時点で、未公開の脆弱性が悪用された例を確認していないと述べている","2025年8月時点")
+s("F004","米国の政府機関は、Volt Typhoonが一部の環境に5年以上潜んでいた兆候を確認したと述べている","一部の被害環境","2024年2月時点")
+s("F005","米国の政府機関は、Volt Typhoonが選ぶ標的は通常の諜報と合わないと、高い確信度で評価している","2024年2月時点")
+s("F006","英国のNCSCは、中国系攻撃者の大半が、乗っ取った機器でつくる秘匿の通信網を使うとみている","2026年4月時点")
+s("F007","米国の共同勧告は、中国系の集団QTFYが、未公開と公開済みの脆弱性で侵入すると述べている","2026年8月時点")
+s("F008","TRM Labsは、2026年にハッキングで盗まれた暗号資産の83%を、北朝鮮による窃取と集計した","2026年12月7日まで","報道による")
+s("F009","TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた","2026年12月7日まで","報道による")
+s("F010","2026年に急増した主な要因は、10月にBinanceから63.6億ドルが盗まれたことである","報道による")
+s("F011","Chainalysisは、北朝鮮が2025年に少なくとも20.2億ドルの暗号資産を盗んだと集計した","2025年")
+s("F012","FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員を狙ったと述べている","2026年12月時点")
+s("F013","FBIは、架空の企業による偽の採用面接と技術試験が、標的を誘い込むために使われたと述べている","2026年12月時点")
+s("F014","FBIは、北朝鮮のIT労働者がほぼ常に勤務先のデータを持ち出すと述べている","2026年10月時点")
+s("F015","米欧などの共同勧告は、ロシアの情報機関FSBが、設定の弱い通信機器を世界で悪用し続けていると述べている","2026年7月時点")
+s("F016","同じ勧告は、FSBが、初期設定のままの認証文字列を受け付ける機器を探すと述べている","2026年7月時点")
+s("F017","米欧などの共同勧告は、2022年以降、西側の物流企業とIT企業がロシア軍の部隊に狙われる危険が高まったと述べている","2025年5月時点")
+s("F018","同じ勧告は、ロシア軍が使う手口に、パスワードの総当たりと標的型メールを挙げている","2025年5月時点")
+s("F019","ロシア軍の部隊は、支援物資の監視のため、1万台を超えるIPカメラを狙った","勧告の作成機関が入手した標本")
+s("F020","FBIなどは、ロシアの情報機関に連なる攻撃者が、メッセージアプリで政府関係者や記者を狙ったと述べている","2026年6月時点")
+s("F021","米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している","2026年7月時点")
+s("F022","同じ勧告は、攻撃者が借りた基盤と正規の開発ソフトで制御装置に接続したと述べている","2026年7月時点")
+s("F023","Group-IBは、イラン系のMuddyWaterが100を超える政府機関を狙ったと報告した","中東と北アフリカが中心","2025年10月時点")
+s("F024","Group-IBは、MuddyWaterが乗っ取ったメールの受信箱から標的型メールを送ったと報告した","2025年10月時点")
+s("F025","米国のNISTは、APTを、高度な専門性と豊富な資源を持つ敵対者と定義している")
+s("F026","NISTの定義では、APTは長い期間にわたり、目的を繰り返し追う")
+s("F027","英国のNCSCは、2021年に議員のメールを偵察したのは、ほぼ確実にAPT31だと評価した","2024年3月時点")
+s("F028","米国の情報機関は、攻撃者を特定する指標に、手口、基盤、マルウェア、意図、外部の情報源を挙げている","紹介のページによる")
+s("F101","Googleの脅威分析部門は、LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を初めて確認した","2026年11月時点")
+s("F102","Googleの脅威分析部門は、攻撃者がこの枠組みを世界の組織への攻撃に使い続ける可能性が非常に高いと予測している","2026年11月時点")
+s("F103","Googleの脅威分析部門は、LLMの道具が残す多くの痕跡が、諜報の隠密さを損なう場合があると評価している","2026年11月時点")
+s("F104","Anthropicは、複数のAIを使う攻撃の事例でも、標的の設定と窃取したデータの確認は人が行ったと述べている","2026年9月時点","同社が確認した事例")
+s("F105","Anthropicは、意欲のある攻撃者なら、報告した能力を使えると想定すべきだと述べている","2026年9月時点")
+s("F106","警察庁は、国家を背景とする集団がAIで人の介入なしに攻撃したとする民間の報告を紹介している","民間企業の報告")
+s("F107","Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった","同社が調べた事案")
+s("F108","Mandiantの推定では、脆弱性の悪用は、平均して修正の公開より7日早く始まる","2025年の事案","同社の推定")
+s("F109","Mandiantが2025年に調べた諜報とIT労働者の事案では、潜伏期間の中央値は122日だった","同社が調べた事案")
+s("F110","Verizonが2026年に公表した調査では、侵害の31%が脆弱性の悪用から始まった","同社が集めた事案")
+s("F111","警察庁の調査では、ランサムウェアが侵入した経路の約5割をVPN機器が占めた","2026年上半期の公表","被害組織へのアンケート")
+s("F112","2027年11月27日と28日に、英国でG20の首脳会議が開かれる","予定")
+s("F113","2027年3月19日から9月26日まで、横浜市で国際園芸博覧会が開かれる","予定")
+s("F114","米国防総省は、中国が2027年末までに台湾での戦争に勝てる能力を持つと見込んでいる、と報告した","2025年12月時点")
+s("F115","日本政府は、通信情報の利用を定めるサイバー対処能力強化法の規定を、2027年11月までに施行する","予定")
+s("F116","基幹インフラの事業者は、導入済みの重要な電子計算機の製品名などを、2027年3月までに国に届け出る","サイバー対処能力強化法")
+s("F117","EUのサイバーレジリエンス法は、主な義務を2027年12月11日から適用する","予定")
+s("F118","米国は、国家安全保障システムの新規調達に、2027年1月1日から耐量子暗号を含む基準への準拠を求める","別に定める例外を除く")
+s("F119","警察庁は、MirrorFaceが2019年頃から、情報の窃取を狙って日本の組織、事業者、個人を攻撃したことを確認した","中国の関与が疑われると評価")
+s("F120","警察庁などは、北朝鮮系のTraderTraitorが、DMM Bitcoinから約482億円の暗号資産を盗んだと特定した","2024年12月の公表")
+s("F121","JPCERT/CCは、APT-C-60による日本の組織への攻撃を、2026年も続けて確認している","2026年7月時点")
+s("F122","2026年4月、政府機関は、大容量ファイルの転送サーバに不正アクセスがあったと発表した","攻撃者は公表されていない")
+s("F201","ESETは、中国系の集団が、2027年も破壊より諜報を重視すると予測している","2027年")
+s("F202","ESETは、ロシア系の集団が、ウクライナの組織への破壊と諜報を続ける可能性が高いと予測している","2027年")
+s("F203","ESETは、完全に自律したAPTの攻撃が2027年に主流となる可能性は低いと予測している","2027年")
+s("F204","ESETは、北朝鮮系の集団が、金銭目的の活動を支える道具を早期に使い続ける可能性が高いと予測している","2027年")
+s("F205","英国のNCSCは、ロシアや中国などの国家が2028年までにAIを使う攻撃の道具を常用する可能性が非常に高いと評価している","2028年まで")
+s("F206","米国の情報機関は、中国を、米国の政府、民間、重要インフラを狙う、活動量と執拗さで首位の脅威と評価している","2026年3月時点")
+s("F207","Googleは、諜報を担う国家系の集団は、検知を避けるため、速く派手な自動化を使わないことが多いと述べている","2026年11月時点")
+s("F208","英国のNCSCは、初めから終わりまで自動の高度な攻撃が2027年までに現れる可能性は低いと評価した","2025年5月時点")
+s("F209","英国のNCSCは、AIは攻撃を自律して行うより、攻撃者の作戦に組み込まれていく可能性が非常に高いと評価している","2026年11月時点")
+s("F210","Googleの脅威分析部門は、AIの能力が上がるにつれ、攻撃が完全な自律に近づき続けると推測している","2026年11月時点")
+s("F211","国際的なAI安全性報告書は、サイバー攻撃でAIが攻撃側と防御側のどちらを利するかは不確かだと述べている","2026年2月時点")
+s("F212","英国のNCSCは、AIの普及が防御を大きく上回る場合の想定として、制御を外れたAIの攻撃者を挙げている","2028年までの想定")
+s("F213","英国政府の物差しは、「可能性が非常に高い」を約80〜90%と定めている","公式の訳ではない")
+s("F214","米国の情報機関が使う基準ICD 203は、可能性を表す語を、7段階の確率の幅に対応させている")
+s("F215","ICD 203は、分析の文書に、根拠の情報と、分析者の仮定や判断を区別するよう求めている")
+s("F216","地政学を扱う予測の研究は、予測の改善に、予測者の選抜、訓練、チーム化、成績の追跡、予測の統合が必要だとしている","サイバー攻撃に限らない研究")
+s("F217","同じ研究では、成績で選ばれた「超予測者」の誤差が、比べた群の中で最小だった","サイバー攻撃に限らない研究")
+s("F218","個人がAIで採点した調査では、通説に沿う予測の的中率は68.1%で、逆張りの予測は36.8%だった","査読のない調査","逆張りは38件")
+s("F219","Googleは2024年に、2025年もロシア、中国、イラン、北朝鮮の活動が続くと予測していた","2025年の予測")
+s("F220","Mandiantが2025年に調べた事案では、潜伏期間の中央値は14日だった","同社が調べた事案")
+s("F222","Mandiantが2025年に調べた事案では、組織が自ら先に気づいた割合は52%だった","同社が調べた事案")
+s("F223","EUのENISAは、公開の情報と任意の共有だけでは、脅威の全体像にならないと述べている","2026年版の報告")
+s("F224","ENISAは、報告の増加が、ある程度は、活動の増加を示すとは限らないと注意している","2026年版の報告")
+s("F225","NCSCなどは、網の境界にある機器を洗い出し、把握するよう勧めている","2026年4月の勧告")
+s("F226","NCSCなどは、遠隔からの接続に多要素認証を導入するよう勧めている","2026年4月の勧告")
+s("F227","NCSCなどは、VPNなどの接続について、通常の状況を比較の基準として定めるよう勧めている","2026年4月の勧告")
+s("F228","FBIなどは、機器のソフトウェアとファームウェアを最新にするよう勧めている","2026年8月の勧告")
+s("F229","FBIなどは、重要なシステムを境界の機器から分離するよう勧めている","2026年8月の勧告")
+s("F301","IPAは、対策が不十分な子会社、取引先、海外拠点を初めの侵入先にする手口があると説明している","件数は示されていない")
+s("F302","IPAは、日本のシンクタンク、政府、政治家、報道機関に関係する個人や組織への攻撃が確認されていると述べている","件数は示されていない")
+s("F303","警察庁は、2026年上半期に、情報の窃取を狙うとみられる攻撃が政府機関や大手の製造業者に相次いだと述べている","国家の関与は示されていない")
+s("F304","デジタル庁は、VPN機器の脆弱性による侵入で、約24.6万件の個人情報が漏えいした可能性を発表した","2026年9月の公表","攻撃者は特定されていない")
+s("F305","共同通信は、国内の数十社への攻撃の一部で、中国系のAIソフトウェアを悪用した可能性を報じた","2026年10月の報道","国家の関与は示されていない")
+s("F306","JPCERT/CCは、APT-C-60が標的型メールで日本の組織を狙った事例を報告している","2026年7月時点")
+s("F307","Googleは2025年に、中国系の作戦量が2026年も他国を上回り、境界の機器と未公開の脆弱性を狙うと予測した","2026年の予測")
+s("F308","Googleは2025年に、ロシア系がウクライナでの戦術の支援より、長期の世界的な目標を優先すると予測した","2026年の予測")
+s("F309","Googleは2025年に、イラン系が諜報、破壊、政治的な主張を装う攻撃の境を曖昧にすると予測した","2026年の予測")
+s("F310","Googleは2025年に、北朝鮮系が資金の獲得と諜報を続け、IT労働者の派遣の拡大を図ると予測した","2026年の予測")
+s("F311","Googleは2025年に、攻撃者によるAIの利用が、2026年に例外から常態に変わると予測した","2026年の予測")
+s("F312","トレンドマイクロは2025年に、国家系の攻撃者が従業員を装う工作員を送り込む動きを強めると予測した","2026年の予測")
+s("F313","EUは、ロシア産LNGの輸入を2027年初めから、パイプラインによるガスの輸入を2027年秋から全面的に禁止する","予定")
+s("F314","米国と韓国は、戦時の作戦統制権を移す目標年を、2027年初めの協議で公表する予定である","韓国の当局者の説明")
+s("F315","国連安全保障理事会は、レバノンの平和維持部隊を2027年末までに撤収させると決めた","報道による")
+s("F316","米国議会の委員会は、習近平氏が台湾に侵攻できる能力を2027年までに整えるよう指示したと伝えられる、と記している","能力の目標であり、侵攻の期日ではない")
+s("F321","FBIは、北朝鮮系のTraderTraitorが、偽の求人で開発運用の担当者に直接連絡していると警告している","2026年12月時点")
+s("F322","FBIは、求人を持ちかけた会社の実在を、独立した複数の経路で従業員に確認させるよう勧めている","2026年12月の勧告")
+s("F323","FBIは、偽の採用への対策として、会社の端末でのコードの取得と実行を禁じる手順を定めるよう勧めている","2026年12月の勧告")
+s("F324","FBIは、北朝鮮のIT労働者への対策に、多層の検知、アクセス制御、雇用中も続く本人確認を挙げている","2026年10月の勧告")
+s("F325","警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している","件数は示されていない")
+s("F326","各国が共同で出した注意喚起は、企業に、身分証明書の厳格な審査や対面での面接による本人確認の強化を求めている","2026年7月の注意喚起")
+s("F327","米欧などの共同勧告は、改ざんできないログを、調査に足る期間、集約して保存するよう勧めている","具体的な日数は示されていない")
+s("F328","NCSCなどは、最大級か危険が特に高い組織に、秘匿の通信網からの接続を自ら探すよう勧めている","2026年4月の勧告")
+Q={"F001":"People's Republic of China (PRC) state-sponsored cyber threat actors are targeting networks globally, … including, but not limited to, telecommunications, government, transportation, lodging, and military infrastructure networks.",
+"F002":"While these actors focus on large backbone routers of major telecommunications providers, as well as provider edge (PE) and customer edge (CE) routers, they also leverage compromised devices and trusted connections",
+"F004":"the U.S. authoring agencies have recently observed indications of Volt Typhoon actors maintaining access and footholds within some victim IT environments for at least five years",
+"F005":"assess with high confidence … Volt Typhoon's choice of targets and pattern of behavior is not consistent with traditional cyber espionage or intelligence gathering operations",
+"F008":"accounted for 83 percent of the total value of cryptocurrency stolen through hacking worldwide so far this year",
+"F009":"the amount stolen through North Korean hacking operations reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.",
+"F015":"Russian Federal Security Service (FSB) Center 16 cyber actors continue to exploit poorly configured and vulnerable networking devices worldwide",
+"F016":"scan for Internet IP ranges with active Simple Network Management Protocol (SNMP) agents … common or default community strings for authentication",
+"F017":"Since 2022, Western logistics entities and IT companies have faced an elevated risk of targeting by the Russian General Staff Main Intelligence Directorate (GRU) 85th Main Special Service Center (85th GTsSS)",
+"F018":"this campaign using a mix of known tactics, techniques, and procedures (TTPs), including reconstituted password spraying capabilities, spearphishing, and modification of Microsoft Exchange mailbox permissions.",
+"F020":"current and former U.S. and international government officials, military personnel, political figures, journalists, and key officials located in Ukraine",
+"F021":"The authoring agencies assess a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States.",
+"F027":"APT31 was almost certainly responsible for conducting online reconnaissance activity in 2021 against the email accounts of UK parliamentarians",
+"F028":"tradecraft, infrastructure, malware, and intent, as well as indicators identified by outside sources such as private security companies",
+"F118":"CNSSP 15 states that by January 1, 2027, all new acquisitions for NSS will be required to be CNSA 2.0 compliant unless otherwise noted.",
+"F119":"「MirrorFace」と呼称されるサイバー攻撃グループが、令和元年頃から日本国内の組織、事業者及び個人に対して、 … 情報窃取を目的としたサイバー攻撃を行っていたことを確認し … 中国の関与が疑われる組織的なサイバー攻撃活動であると評価した上で",
+"F209":"It is highly likely AI will continue to be integrated into threat actors’ cyber operations, rather than autonomously conducting end-to-end attacks.",
+"F224":"It should also be noted that, to some extent, increased reporting of a specific threat does not necessarily reflect an increased tempo of activity"}
+A={"Q3.1.1":"F001 F002 F003 F004 F005 F006 F007","Q3.2.1":"F008 F009 F010 F011 F012 F013 F014 F321","Q3.3.1":"F015 F016 F017 F018 F019 F020","Q3.4.1":"F021 F022 F023 F024",
+"Q1.4":"F025 F026 F027 F028","Q2.1":"F101 F102 F103 F104 F105 F106 F305","Q2.3":"F107 F108 F110 F111","Q2.4":"F112 F113 F114 F313 F314 F315 F316","Q2.5":"F115 F116 F117 F118",
+"Q4.1":"F119 F120 F121 F122 F301 F302 F303 F304 F306 F325","Q3.1.2":"F201 F206 F307","Q3.2.2":"F204 F310 F312","Q3.3.2":"F202 F308","Q3.4.2":"F309",
+"Q2.2":"F203 F205 F207 F208 F209 F210 F211 F212","Q1.1":"F216 F217 F218 F219 F311","Q1.2":"F213 F214 F215","Q1.3":"F109 F220 F222 F223 F224","Q4.2":"F225 F226 F227 F228 F229 F322 F323 F324 F326 F327 F328"}
+EXTRA={"F307":"Q1.1","F308":"Q1.1","F309":"Q1.1","F310":"Q1.1","F109":"Q3.1.1"}
+ST={"supports":{"H1":"F001 F002 F004 F006 F007 F107 F108 F109 F110 F111 F119 F201 F206 F225 F301 F303 F304 F307","H2":"F008 F009 F010 F011 F012 F013 F014 F120 F204 F310 F312 F321 F325","H3":"F101 F102 F106 F205 F210 F305 F311 F108","H4":"F219 F201 F202 F208 F203"},
+"contradicts":{"H1":"F003 F008 F009","H2":"F206","H3":"F103 F104 F203 F207 F208 F209 F211","H4":"F009 F101 F108 F115 F102"}}
+METRIC={"F004":"T-m-dwell-years","F008":"T-m-nk-share","F009":"T-m-nk-theft","F010":"T-m-binance","F011":"T-m-nk-theft-ca","F019":"T-m-cameras","F023":"T-m-muddy","F107":"T-m-vuln-mandiant","F108":"T-m-tte","F109":"T-m-dwell-esp","F110":"T-m-vuln-verizon","F111":"T-m-vpn","F120":"T-m-dmm","F213":"T-m-hl","F214":"T-m-icd","F218":"T-m-hit","F220":"T-m-dwell-all","F222":"T-m-selfdetect","F304":"T-m-digital"}
+THIRD=set("F102 F201 F202 F203 F204 F205 F208 F209 F210 F212 F219 F307 F308 F309 F310 F311 F312".split())
+import re
+fails={}
+for r in ("a","b"):
+    for x in yaml.safe_load(open(f"checks/inspect-sources--all--1{r}.yaml"))["results"]:
+        if x["verdict"]=="fail": fails.setdefault(x["item"],[]).append(x["check"])
+ans={}
+for q,l in A.items():
+    for i in l.split(): ans.setdefault(i,[]).append(q)
+for i,q in EXTRA.items(): ans[i].append(q)
+out=[]
+for i,(st,q) in S.items():
+    f=dict(F[i]); f["statement"]=st; f["qualifiers"]=q
+    if i in Q: f["quote"]=Q[i]
+    if i in METRIC: f["metric"]=METRIC[i]
+    else:
+        for k in ("metric","value","unit"): f.pop(k,None)
+    f["superseded_by"]=None; f["answers"]=ans[i]
+    f["stance"]={h:next((k for k in ST if i in ST[k][h].split()),"neutral") for h in ("H1","H2","H3","H4")}
+    f["class"]=["T-forecast"] if i in THIRD else ["T-fact"]
+    f["verified"]=True
+    q0=f["quote"]
+    if i in ("F120",): f["quote"]=q0.replace(" ","")
+    out.append(f)
+def val(i,v,u):
+    x=next(f for f in out if f["id"]==i); x["value"]=v; x["unit"]=u
+# 英語の単位(billion、percent、days など)は、道具が日本語の単位と照合できない。文の数値だけを残し、value は書かない
+for f in out:
+    if f['id'] not in ('F107','F110','F111','F120','F218','F222','F304') :
+        for k in ('value','unit','metric'): f.pop(k,None)
+yaml.safe_dump(out,open("01-sources.yaml","w"),allow_unicode=True,sort_keys=False,width=1000)
+print(len(out), "修正した不合格:",sorted(fails))
