@@ -88,7 +88,7 @@
     - label: アクセス制御ポリシーの画面 / 使う場所の指定
       text: 動作が Allow のアクセス制御のルールの Intrusion Policy で、作った侵入ポリシーを選び、保存する
     - label: 機器への適用
-      text: 設定を機器に適用（Deploy）して、初めて効く（{ch1-s9}）
+      text: 設定を機器に適用（Deploy）して、初めて効く（第1章「{ch1-s9}」）
   sources:
   - F508
   - F509
@@ -198,7 +198,7 @@
     - label: 設定後 / 補足
       text: 多くの利用者は、プライベートアドレスをまとめた付属のオブジェクトを入れる。公開アドレスをネットワークで使わない場合に適する。
     - label: 変え方
-      text: Default-Set は編集せず、独自の変数セットを作って HOME_NET だけを変える（{ch5-s9}）
+      text: Default-Set は編集せず、独自の変数セットを作って HOME_NET だけを変える（第5章「{ch5-s9}」）
     - label: 文書による案内の違い
       text: 初心者には、変数セットを変更せずに使うことを勧める文書もある
   sources:
@@ -250,7 +250,7 @@
     - label: 手順 / 変数セットの作成
       text: Objects > Object Management > Variable Set を開く。Add Variable Set を押し、名前を入れる。
     - label: 手順 / HOME_NET の変更
-      text: HOME_NET の Edit を押し、守るネットワークを Include（含める項目）に入れて、Save を押す
+      text: HOME_NET の Edit を押し、守るネットワークを Include（含める項目）に入れて Save を押す。変数セットも Save で保存する。
     - label: 手順 / 侵入ポリシーの選択
       text: アクセス制御のルールで侵入ポリシーを選ぶ。変数セットは、既定で Default-Set になる。
     - label: 手順 / 変数セットの選び直し
@@ -314,7 +314,7 @@
     - label: 手順 / 検出する種類の指定
       text: ホストとともに、Applications（アプリケーション）の検出も指定する。ホストを検出するルールには、この指定が必要である。
     - label: 手順 / 機器への適用
-      text: 設定を機器に適用（Deploy）して、初めて効く（{ch1-s9}）
+      text: 設定を機器に適用（Deploy）して、初めて効く（第1章「{ch1-s9}」）
   sources:
   - F011
   - F525
@@ -340,7 +340,7 @@
     - label: 二つに共通の理由
       text: 紛らわしいイベントを大量に生む場合がある
     - label: 除外の設定
-      text: Policies > Network Discovery の Add Rule で、対象の機器を外すルールを足す
+      text: Policies > Network Discovery で Add Rule を押す。Action を除外とし、対象の機器を指定する。
     - label: 除外した後の記録
       text: 接続は記録されるが、その機器の検出イベントは作られない
     - label: ホストの数の上限
@@ -357,7 +357,7 @@
   qualifiers: []
   not_copied:
   - qualifier: ネットワーク検出が代表的なホストの情報を集めた後
-    reason: 実行する時期は {ch5-s14} が述べ、このスライドは働きだけを述べる
+    reason: 実行する時期は 第5章「{ch5-s14}」が述べ、このスライドは働きだけを述べる
   provenance: cited
   body:
     type: text
@@ -371,7 +371,7 @@
     - label: 結果 / ルールの追加
       text: Snort 3 では、追加されるルールの動作は、Talos のポリシーでの状態を引き継ぐ
     - label: 結果 / ルールの無効化
-      text: 無効化を受け入れる設定を有効にした場合だけ、ネットワークにない脆弱性向けの侵入のルールを無効にする（{ch5-s15}）
+      text: 無効化を受け入れる設定を有効にした場合だけ、ネットワークにない脆弱性向けの侵入のルールを無効にする（第5章「{ch5-s15}」）
   sources:
   - F008
   - F009
@@ -397,9 +397,9 @@
     - label: 手順 / ホストの情報の収集
       text: 境界の機器だけの構成では、内部の通信が十分に見えず、正確なホストの情報を得られないおそれがある
     - label: 手順 / 推奨ルールの実行
-      text: 収集を終えてから、侵入ポリシーの Snort 3 Version を開く。Recommendations の Not in use を押して設定する。
+      text: 収集を終えてから、侵入ポリシーの Snort 3 Version を開く。Recommendations の Not in use を押して設定する。10.x では、次の手順とする。
     - label: 手順 / 推奨ルールの実行
-      text: 10.x 向けの手順では、View Effective Policy の Recommendations タブを開く。Start、Generate、Accept の順に押す。
+      text: 10.x 向けの手順では、View Effective Policy の Recommendations タブを開く。Start と Generate を押し、出たルールを見直してから Accept を押す。
     - label: 手順 / 見直しと適用
       text: 変更の案を見直してから適用する
     - label: 手順 / 定期の更新
@@ -426,7 +426,7 @@
     - label: 判断の問い
       text: アラートが多すぎるか、性能の改善が要るか
     - label: 「いいえ」の場合
-      text: この設定を有効にしない。初めて使うときは、こちらを選ぶ。
+      text: この設定を有効にしない
     - label: 「はい」の場合
       text: この設定を有効にすることを検討する
     - label: 「はい」の場合の注意
@@ -480,15 +480,15 @@
     type: text
     data:
     - label: 通信を止めない期間 / 検知モードでの運用
-      text: 侵入ポリシーの編集画面の Mode で Detection を選ぶ。Block の侵入のルールに一致しても、アラートだけを出す。
+      text: 侵入ポリシーの編集画面の Mode で Detection を選び、機器に適用（Deploy）する。Block の侵入のルールに一致しても、アラートだけを出す。
     - label: 通信を止めない期間 / 誤検知の洗い出し
       text: 出たアラートから、誤検知の多い侵入のルールを見つける
     - label: 接続を落とし始める時点 / 防御モードの選択
-      text: Mode で Prevention を選ぶ。Block の侵入のルールに一致すると、接続を落とす。
+      text: Mode で Prevention を選び、機器に適用（Deploy）する。Block の侵入のルールに一致すると、接続を落とす。
     - label: 別の操作との違い / Mode の変更
       text: 侵入ポリシーの検査のモードを切り替える
     - label: 別の操作との違い / 個別のルールの変更
-      text: 侵入ポリシーの画面で、侵入のルールごとに Rule Action（ルールの動作）を選ぶ（{ch7-s14}）
+      text: 侵入ポリシーの画面で、侵入のルールごとに Rule Action（ルールの動作）を選ぶ（第7章「{ch7-s14}」）
   sources:
   - F012
   - F013
@@ -515,9 +515,9 @@
     - label: 手順 / 設定の場所
       text: 7.0 以降では、アクセス制御ポリシーを開き、右端の More から Logging を選ぶ
     - label: 手順 / 送信の設定
-      text: Send syslog messages for intrusion events を有効にする。侵入イベントを syslog で送る設定である。
+      text: 既定の送り先に、登録した送り先を選ぶ。Send syslog messages for intrusion events（侵入イベントの送信）を有効にする。
     - label: 手順 / 機器への適用
-      text: 保存した設定を機器に適用（Deploy）して、初めて効く（{ch1-s9}）
+      text: 保存した設定を機器に適用（Deploy）して、初めて効く（第1章「{ch1-s9}」）
   sources:
   - F545
   - F546

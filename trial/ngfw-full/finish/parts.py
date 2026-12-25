@@ -268,7 +268,7 @@ def summary(prs, d, *breaks, cuts=()):
     h = (BOTTOM - TOP - gap * (len(items) - 1)) / len(items)
     for i, t in enumerate(items):
         cut = cuts[i] if i < len(cuts) else ()
-        box(s, L, TOP + i * (h + gap), WIDTH, h, P(broken(t, *cut), 22 if len(items) < 3 else 18), "main", align=LEFT, spacing=1.4, pad=.45)
+        box(s, L, TOP + i * (h + gap), WIDTH, h, P(broken(t, *cut), 22 if len(items) < 3 else 18 if len(items) < 4 else 17), "main", align=LEFT, spacing=1.4 if len(items) < 4 else 1.15, pad=.45)
     if d["foot"]:
         text(s, L, 6.66, WIDTH - 1.0, .5, P(d["foot"], FOOT, color=GRAY), anchor=DOWN, name="脚注")
     return s

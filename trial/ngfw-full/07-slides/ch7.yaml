@@ -5,7 +5,7 @@
   qualifiers: []
   not_copied:
   - qualifier: 違う侵入ポリシーが要るときは
-    reason: このスライドは方法の種類を並べる。使う条件は {ch7-s9} が述べる
+    reason: このスライドは方法の種類を並べる。使う条件は 第7章「{ch7-s9}」が述べる
   provenance: cited
   body:
     type: text
@@ -75,7 +75,7 @@
     - label: 具体の形 / 新しい文書（Threat Protection Best Practices、10.1 版）
       text: 侵入のルールを、適切なアプリケーションかネットワークに限る
     - label: Trust の意味
-      text: アクセス制御のルールの動作で、侵入の検査とネットワーク検出を免除する
+      text: アクセス制御のルールの動作で、侵入の検査とネットワーク検出だけを免除する
   sources:
   - F039
   - F040
@@ -262,7 +262,7 @@
     - label: 手順 / アクセス制御ポリシーへの関連付け
       text: アクセス制御ポリシーの More > Advanced Settings で、プレフィルタの欄の Edit を押して選ぶ
     - label: 手順 / 機器への適用
-      text: 保存した設定を機器に適用（Deploy）して、初めて効く（{ch1-s9}）
+      text: 保存した設定を機器に適用（Deploy）して、初めて効く（第1章「{ch1-s9}」）
     - label: 設定できる通信の例
       text: 内部の信頼する端末間の SQL、スキャナ、音声と映像、バックアップの通信
   sources:
@@ -344,7 +344,7 @@
     - label: 手順 / ルールの一覧の表示
       text: Summary（概要）タブの View Effective Policy（有効なポリシーの表示）を開く
     - label: 手順 / 侵入のルールの絞り込み
-      text: Filter 欄に、GID（ルールに付く番号の一つ）を指定する
+      text: Filter 欄に条件を入れる。GID（ルールに付く番号の一つ）などで絞り込める。
     - label: もう一つの探し方
       text: Snort 3 の検索欄に、侵入のルールのキーワードを指定する
   sources:
@@ -363,7 +363,7 @@
     type: text
     data:
     - label: 手順 / 侵入ポリシーの表示
-      text: 対象のポリシーの Snort 3 Version を開く（{ch7-s13}）
+      text: 対象のポリシーの Snort 3 Version を開く（第7章「{ch7-s13}」）
     - label: 手順 / 対象のルールの表示
       text: Summary タブの View Effective Policy を開き、Filter 欄で絞り込む
     - label: 手順 / 動作の変更
@@ -432,7 +432,7 @@
     - label: レベルを変えた後のルールの更新
       text: Snort 3 では、Talos（付属のルールを作る Cisco の組織）の更新を引き続き生かせる
     - label: レベルを変えた後の適用
-      text: 機器に適用（Deploy）して、初めて効く（{ch1-s9}）
+      text: 機器に適用（Deploy）して、初めて効く（第1章「{ch1-s9}」）
   sources:
   - F703
   - F742
@@ -460,11 +460,11 @@
     - label: 操作 / レベルを下げる方法
       text: グループを選び、Security Level の横の Edit を押して下げる
     - label: 操作 / ポリシーから外す方法
-      text: グループを選び、Exclude を押す。戻すときは Add を押し、対象を選んで Save を押す。
+      text: グループを選んで Exclude を押し、確認の画面でも押す。戻すときは Add を押し、対象を選んで Save を押す。
     - label: グループの扱い / レベルを下げる方法
       text: 侵入ポリシーに残る。有効な侵入のルールが減る。
     - label: グループの扱い / ポリシーから外す方法
-      text: 侵入ポリシーに残らない
+      text: 侵入ポリシーから外れる
   sources:
   - F743
   - F744
@@ -536,7 +536,7 @@
     type: text
     data:
     - label: 抑制でなくなるもの
-      text: 抑制を設定した侵入のルールのイベントは、出なくなる
+      text: 抑制の条件に当たるイベントは、出なくなる
     - label: 残る影響 / 通信の処理
       text: Snort（検知エンジン）は処理を続ける。このため、性能に問題の起きる場合がある。
     - label: 残る影響 / 通信を落とす動作
@@ -626,19 +626,19 @@
     - label: 手順 / ルールの一覧の表示
       text: Objects > Intrusion Rules の Snort 3 All Rules タブを開く
     - label: 手順 / 設定画面の表示
-      text: 対象の侵入のルールの Alert Configuration（アラートの設定）列で、None を押す
+      text: 対象のルールの Alert Configuration（アラートの設定）列で、None を押し、続けて Edit を押す
     - label: 設定 / しきい値
       text: Threshold タブで Type（種類）と Track By（数える単位）を選ぶ。Count（件数）と Seconds（秒数）を入れて Save を押す。
     - label: 設定 / しきい値の上書き
       text: 一つの侵入のルールに一つだけ設定できる。追加すると、既存のしきい値を上書きする。
     - label: 設定 / 抑制
-      text: Suppressions タブで、送信元か宛先の Networks（Source、Destination）を加え、保存する
+      text: Suppressions タブで、送信元か宛先の Networks を加えて保存する
     - label: 不要になった設定の解除 / しきい値
       text: Alert Configuration 列のリンクから編集を開く。Threshold タブで Reset を押し、保存する。
     - label: 不要になった設定の解除 / 抑制
       text: Suppressions タブで対象の Clear を押して保存する
     - label: 機器への適用
-      text: 設定した後も解除した後も、機器に適用（Deploy）して、初めて効く（{ch1-s9}）
+      text: 設定した後も解除した後も、機器に適用（Deploy）して、初めて効く（第1章「{ch1-s9}」）
   sources:
   - F1006
   - F1007
@@ -672,7 +672,7 @@
     - label: 手順 / 侵入ポリシーへの追加
       text: 侵入ポリシーで Add を押し、自作のルールグループを選んで Save を押す。加えないと、通信には適用されない。
     - label: 手順 / 機器への適用
-      text: 設定を機器に適用（Deploy）して、初めて効く（{ch1-s9}）
+      text: 設定を機器に適用（Deploy）して、初めて効く（第1章「{ch1-s9}」）
     - label: 補足 / GID（ルールに付く番号の一つ）
       text: 自動で付き、Global ドメインの標準テキストルールでは 2000 になる
     - label: 補足 / 自作のルールグループ
