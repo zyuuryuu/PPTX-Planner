@@ -1,0 +1,489 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch9
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 対比するスライドは、左右の2つを同じ項目の行で比べ、同じ順に並べる
+  - 手順のスライドは、左から右に3段か4段で並べる。段の名前は体言止めにし、行う操作と画面の場所を書く
+  - 枝分かれのスライドは、問いを1つか2つに絞り、行き先に、行う操作か結果を書く
+  - 推奨されるほうを1つの強調の色で示し、ほかの箇所に同じ色を使わない
+  - 版による違いは、図の中の近い場所に、版の番号とともに書く
+  - 略語と製品に固有の語が初めて出るスライドでは、図の中に短い説明を添える
+  - 例のスライドは、架空の例であることを示し、事実にない件数、名前、IP アドレスを作らない
+  slides:
+  - id: ch9-s1
+    relation: process
+    real: false
+    reason: null
+  - id: ch9-s2
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch9-s3
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch9-s4
+    relation: process
+    real: false
+    reason: null
+  - id: ch9-s5
+    relation: process
+    real: false
+    reason: null
+  - id: ch9-s6
+    relation: causality
+    real: false
+    reason: null
+  - id: ch9-s7
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch9-s8
+    relation: structure
+    real: false
+    reason: null
+  - id: ch9-s9
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch9-s10
+    relation: process
+    real: false
+    reason: null
+slides:
+- id: ch9-s1
+  chapter: ch9
+  section: ch9-1
+  question: 適用の前に、変更の中身を見られるか
+  title: 適用の前の確認
+  point: 適用の前に、プレビューで変更を見比べ、検証のエラーを直す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.1
+  evidence:
+  - F901
+  - F902
+- id: ch9-s2
+  chapter: ch9
+  section: ch9-1
+  question: 設定は、いつ適用すればよいか
+  title: 適用する時間帯
+  point: 適用は、保守の時間帯か、中断の影響がいちばん小さい時間に行う
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.1
+  evidence:
+  - F903
+  - F904
+  - F1027
+  - F1028
+- id: ch9-s3
+  chapter: ch9
+  section: ch9-1
+  question: 適用すると、つながったままの通信にも効くか
+  title: 既存の接続への効き方
+  point: 適用した新しいアクセス制御のルールは、適用の前からある接続には効かない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.1
+  evidence:
+  - F905
+- id: ch9-s4
+  chapter: ch9
+  section: ch9-1
+  question: 調整の結果は、どう確かめるか
+  title: 変更の前後で比べる項目
+  point: 大きな検査の変更の前後で、イベントの件数や性能などを比べる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.1
+  evidence:
+  - F045
+  - F906
+- id: ch9-s5
+  chapter: ch9
+  section: ch9-2
+  question: 変えたルールを、1つだけ元に戻せるか
+  title: ルールの動作の戻し方
+  point: 変えたルールの動作は、Revert to default で、システムの既定の動作に戻る
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.2
+  evidence:
+  - F086
+- id: ch9-s6
+  chapter: ch9
+  section: ch9-2
+  question: 設定の全体を戻すと、通信に影響はあるか
+  title: ロールバックの影響
+  point: ロールバックは、選んだ機器の設定を前の版に戻すが、既存の接続を全て切る
+  qualifiers: []
+  not_copied:
+  - qualifier: 現在の版より前
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Management Center をアップグレードすると
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q6.2
+  evidence:
+  - F043
+  - F044
+  - F909
+  - F910
+- id: ch9-s7
+  chapter: ch9
+  section: ch9-2
+  question: 変更の前に、何を用意しておくか
+  title: 戻すための備え
+  point: 本番の変更の前に、確認済みのポリシーのバックアップと、ロールバックの手順書を用意する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.2
+  evidence:
+  - F087
+  - F911
+- id: ch9-s8
+  chapter: ch9
+  section: ch9-3
+  question: ルールが更新されると、調整は消えるか
+  title: ルールの更新と独自の設定
+  point: ルールの更新は毎週届くが、独自に変えた設定は上書きしない
+  qualifiers: []
+  not_copied:
+  - qualifier: ルール更新の影響を受けた
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q6.3
+  evidence:
+  - F046
+  - F047
+  - F1026
+- id: ch9-s9
+  chapter: ch9
+  section: ch9-3
+  question: どの設定を、定期的に見直すか
+  title: 残った設定と登録
+  point: 手動で有効にしたルール、例外の登録、復号の除外は、今も要るかを定期的に見直す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.3
+  evidence:
+  - F048
+  - F070
+  - F088
+- id: ch9-s10
+  chapter: ch9
+  section: ch9-3
+  question: ルールそのものに問題があるときは、どうするか
+  title: 害のない通信で反応するルールの報告
+  point: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.3
+  evidence:
+  - F049
+  - F919
+  - F920
+facts:
+- id: F043
+  statement: ロールバックは、既存の接続を全て切り、ルーティングテーブルを初期化する
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F044
+  statement: ロールバックで戻せるのは、現在の版より前の直近10版までである
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 現在の版より前
+  origin: Cisco
+  verified: true
+- id: F045
+  statement: 大きな検査の変更の前後で、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を比べる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 大きな検査の変更
+  origin: Cisco
+  verified: true
+- id: F046
+  statement: LSP の更新の頻度は、毎週火曜日と木曜日である
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F047
+  statement: ルールの更新は、独自に変えた設定を上書きしない
+  kind: fact
+  source: Updates(Management Center Administration Guide、7.6 版)
+  as_of: 7.6 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F048
+  statement: 手動で有効にしたルールは、今も要るかを定期的に見直す
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 手動で有効にしたルール
+  origin: Cisco
+  verified: true
+- id: F049
+  statement: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F070
+  statement: Do Not Block の登録、EVE の例外、URL の例外、復号の除外は定期的に見直し、要らなくなった登録を消す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F086
+  statement: ルールの動作は、Revert to default で、システムの既定の動作に戻る
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F087
+  statement: 本番の変更に備え、確かめたポリシーのバックアップと、文書にしたロールバックの手順を用意しておく
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F088
+  statement: 侵入、マルウェア、EVE、DNS、URL、ポートスキャンのイベントを、誤検知と遮断の漏れの両方について見直す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F901
+  statement: 適用前のプレビューの Comparison View は、前回の適用以降の機器の設定変更を左右に並べて示す
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F902
+  statement: 適用の検証で、警告は無視して続けられるが、エラーがあると適用できない
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F903
+  statement: Cisco は、保守時間帯か、中断の影響が最も小さい時間の適用を強く推奨している
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F904
+  statement: 一部の設定の適用は Snort を再起動し、通信の検査が中断する
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F905
+  statement: 適用した新しいアクセス制御のルールは、既存の接続には適用されない
+  kind: fact
+  source: Access Control Rules(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F906
+  statement: Unified Events の Go Live で、イベントを実時間で表示できる
+  kind: fact
+  source: Unified Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F909
+  statement: ロールバックは、Deploy > Deployment History の Rollback から、選んだ機器だけに行う
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F910
+  statement: Management Center をアップグレードすると、前のソフトウェアの版で作られたロールバック用の設定の版は使えなくなる
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - Management Center をアップグレードすると
+  origin: Cisco
+  verified: true
+- id: F911
+  statement: Import/Export は FMC 間で設定を複製する機能で、バックアップの手段ではない
+  kind: fact
+  source: Import/Export(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F919
+  statement: 問題を直す変更の前に、元の状態を残すトラブルシューティングファイルを生成する
+  kind: fact
+  source: Troubleshooting(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F920
+  statement: トラブルシューティングファイルは、System > Health > Monitor で機器を選んで生成する
+  kind: fact
+  source: Health(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1026
+  statement: ルール更新の影響を受けたポリシーは古いと表示され、再び適用するまで変更が効かない
+  kind: fact
+  source: Intrusion Overview(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - ルール更新の影響を受けた
+  origin: Cisco
+  verified: true
+- id: F1027
+  statement: 一部の設定の適用で Snort が再起動する間、通信が落ちるか検査なしで通るかは、機器の扱いで決まる
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1028
+  statement: inline の構成では、Snort の再起動中、Fail Open の Down が無効なら落ち、有効なら検査なしで通る
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

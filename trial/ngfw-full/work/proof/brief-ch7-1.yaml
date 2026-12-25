@@ -1,0 +1,931 @@
+# 作業票 1/2
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch7
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 対比するスライドは、左右の2つを同じ項目の行で比べ、同じ順に並べる
+  - 手順のスライドは、左から右に3段か4段で並べる。段の名前は体言止めにし、行う操作と画面の場所を書く
+  - 枝分かれのスライドは、問いを1つか2つに絞り、行き先に、行う操作か結果を書く
+  - 推奨されるほうを1つの強調の色で示し、ほかの箇所に同じ色を使わない
+  - 版による違いは、図の中の近い場所に、版の番号とともに書く
+  - 略語と製品に固有の語が初めて出るスライドでは、図の中に短い説明を添える
+  - 例のスライドは、架空の例であることを示し、事実にない件数、名前、IP アドレスを作らない
+  slides:
+  - id: ch7-s1
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch7-s2
+    relation: causality
+    real: false
+    reason: null
+  - id: ch7-s3
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch7-s4
+    relation: process
+    real: false
+    reason: null
+  - id: ch7-s5
+    relation: structure
+    real: false
+    reason: null
+  - id: ch7-s6
+    relation: branching-flow
+    real: false
+    reason: null
+  - id: ch7-s7
+    relation: causality
+    real: false
+    reason: null
+  - id: ch7-s8
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch7-s9
+    relation: process
+    real: false
+    reason: null
+  - id: ch7-s10
+    relation: process
+    real: false
+    reason: null
+  - id: ch7-s11
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch7-s12
+    relation: structure
+    real: false
+    reason: null
+  - id: ch7-s13
+    relation: process
+    real: false
+    reason: null
+  - id: ch7-s14
+    relation: process
+    real: false
+    reason: null
+  - id: ch7-s15
+    relation: causality
+    real: false
+    reason: null
+  - id: ch7-s16
+    relation: causality
+    real: false
+    reason: null
+  - id: ch7-s17
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch7-s18
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch7-s19
+    relation: structure
+    real: false
+    reason: null
+  - id: ch7-s20
+    relation: causality
+    real: false
+    reason: null
+  - id: ch7-s21
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch7-s22
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+  - id: ch7-s23
+    relation: process
+    real: false
+    reason: null
+  - id: ch7-s24
+    relation: process
+    real: false
+    reason: null
+  - id: ch7-s25
+    relation: structure
+    real: false
+    reason: null
+  - id: ch7-s26
+    relation: contrast-before-after
+    real: false
+    reason: null
+  - id: ch7-s27
+    relation: causality
+    real: false
+    reason: null
+slides:
+- id: ch7-s1
+  chapter: ch7
+  section: ch7-1
+  question: 誤検知を減らす方法には、何があるか
+  title: 調整の方法の種類
+  point: 方法によって、調べる通信、反応するルール、記録するイベントのどれを減らすかが違う
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F023
+  - F029
+  - F079
+  - F034
+- id: ch7-s2
+  chapter: ch7
+  section: ch7-1
+  question: 方法が複数あるときは、どれを選ぶか
+  title: 変更の範囲の絞り方
+  point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、狭い変更を選ぶ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F039
+  - F041
+- id: ch7-s3
+  chapter: ch7
+  section: ch7-1
+  question: 新旧の文書で、勧め方はどう違うか
+  title: 新旧の文書の勧め方
+  point: 2014年の文書は信頼する通信の侵入の検査を外す方法を、新しい文書はいちばん狭い変更を勧める
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F039
+  - F040
+  - F024
+- id: ch7-s4
+  chapter: ch7
+  section: ch7-1
+  question: 資産の一覧がそろうまで、待つべきか
+  title: 調整を始める時期
+  point: 資産の台帳がそろうのを待たずに侵入防御を始め、実際のイベントを見ながら調整する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F758
+  - F757
+- id: ch7-s5
+  chapter: ch7
+  section: ch7-1
+  question: 誰が何を変えたかは、残るか
+  title: 変更の記録
+  point: Snort 3 の侵入ポリシーの変更は、変更者とルールが分かる形で監査ログに残る
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F760
+  - F761
+  - F738
+- id: ch7-s6
+  chapter: ch7
+  section: ch7-2
+  question: 検査から外してよいのは、どのような通信か
+  title: Fastpath を使う条件
+  point: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F026
+  - F023
+  - F025
+  objection:
+    claim: C4
+    index: 0
+- id: ch7-s7
+  chapter: ch7
+  section: ch7-2
+  question: Fastpath した通信を、後から遮断できるか
+  title: Fastpath の後に働かない機能
+  point: Fastpath した通信は、Security Intelligence の Block のリストでも遮断できない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F827
+  - F1016
+- id: ch7-s8
+  chapter: ch7
+  section: ch7-2
+  question: Trust は、Fastpath と何が違うか
+  title: Trust の働き
+  point: Trust は原則として中身の検査なしで通すが、Fastpath と違い、認証の要求と帯域の制限は受ける
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F212
+  - F1016
+  - F1037
+- id: ch7-s9
+  chapter: ch7
+  section: ch7-2
+  question: 特定の通信だけ、別の侵入ポリシーで調べられるか
+  title: 侵入ポリシーを分ける方法
+  point: 通信ごとに違う侵入ポリシーが要るときは、アクセス制御のルールを分けて指定する
+  qualifiers: []
+  not_copied:
+  - qualifier: Allow か Interactive Block のルール
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F721
+  - F027
+- id: ch7-s10
+  chapter: ch7
+  section: ch7-2
+  question: Fastpath のルールは、どこで作るか
+  title: Fastpath のルールの作り方
+  point: Fastpath のルールは、自作のプレフィルタポリシーに、対象の通信を絞って加える
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F1014
+  - F1015
+  - F1017
+- id: ch7-s11
+  chapter: ch7
+  section: ch7-2
+  question: 侵入ポリシーは、いくつまで分けるか
+  title: 侵入ポリシーの数の抑え方
+  point: 運用を簡素にするなら、環境の全体で侵入ポリシーを一つにしてもよい
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F722
+  - F701
+  - F1047
+  - F723
+- id: ch7-s12
+  chapter: ch7
+  section: ch7-3
+  question: 設定が重なったときは、どれが効くか
+  title: 設定の層と優先の順
+  point: ルールの状態は最大4層の設定で決まり、個別の上書きが、ほかの全ての層に優先する
+  qualifiers: []
+  not_copied:
+  - qualifier: 推奨ルールを適用した後も
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F728
+  - F729
+  - F730
+- id: ch7-s13
+  chapter: ch7
+  section: ch7-3
+  question: イベントのルールを、ポリシーの中でどう探すか
+  title: 対象のルールの探し方
+  point: ルールは、View Effective Policy の絞り込みや、検索の欄のキーワードで探す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F731
+  - F732
+  - F737
+- id: ch7-s14
+  chapter: ch7
+  section: ch7-3
+  question: ルールの動作は、どこで変えるか
+  title: ルールの動作の変え方
+  point: ルールの動作は、対象のルールの Rule Action の一覧から選んで変える
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F733
+  - F734
+  - F028
+  - F029
+- id: ch7-s15
+  chapter: ch7
+  section: ch7-3
+  question: 一度変えたルールは、その後どうなるか
+  title: 個別の上書きの影響
+  point: 個別に上書きしたルールの状態は、ポリシーに残り続ける
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F033
+  - F702
+- id: ch7-s16
+  chapter: ch7
+  section: ch7-3
+  question: 製品に関わるルールを、まとめて調整できるか
+  title: グループのレベルの調整
+  point: 使わない製品のルールは、ルールグループのレベルを下げると、有効な数を減らせる
+  qualifiers: []
+  not_copied:
+  - qualifier: Snort 3
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F703
+  - F742
+  - F032
+- id: ch7-s17
+  chapter: ch7
+  section: ch7-3
+  question: 全く使わない製品のルールは、外せるか
+  title: グループを外す調整
+  point: 要らない製品のルールグループは、レベルを下げるほか、ポリシーから外すこともできる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F743
+  - F744
+- id: ch7-s18
+  chapter: ch7
+  section: ch7-4
+  question: しきい値と抑制は、何が違うか
+  title: しきい値と抑制の違い
+  point: しきい値は侵入イベントの件数を減らし、抑制は侵入イベントを出さないようにする
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F079
+  - F034
+  - F1010
+- id: ch7-s19
+  chapter: ch7
+  section: ch7-4
+  question: 設定は、1つのポリシーだけに効くか
+  title: しきい値と抑制が効く範囲
+  point: Snort 3 のしきい値と抑制は、ルールごとの設定で、全てのポリシーに効く
+  qualifiers: []
+  not_copied:
+  - qualifier: 7.2 版の時点
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F036
+  - F037
+- id: ch7-s20
+  chapter: ch7
+  section: ch7-4
+  question: 抑制すれば、通信への影響もなくなるか
+  title: 抑制に残る影響
+  point: 抑制しても Snort は通信を処理し続け、2014年の文書では、通信を落とすルールも働き続ける
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F034
+  - F035
+  objection:
+    claim: C4
+    index: 1
+- id: ch7-s21
+  chapter: ch7
+  section: ch7-4
+  question: しきい値は、どのようなルールに使うか
+  title: しきい値に向くルール
+  point: しきい値は、通常の通信でも少数のイベントが出て、急増すると問題を示しうるルールに向く
+  qualifiers: []
+  not_copied:
+  - qualifier: 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Snort 3
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 7.2 版の時点
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F038
+  - F071
+- id: ch7-s22
+  chapter: ch7
+  section: ch7-4
+  question: しきい値は、どのように件数を減らすか
+  title: しきい値の種類
+  point: しきい値は Limit、Threshold、Both の種類で、記録するイベントの件数を絞る
+  qualifiers: []
+  not_copied:
+  - qualifier: 指定の時間内
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 指定の件数に達した後
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F1001
+  - F1002
+  - F1003
+  - F1004
+  - F1005
+- id: ch7-s23
+  chapter: ch7
+  section: ch7-4
+  question: しきい値と抑制は、どの画面で設定するか
+  title: しきい値と抑制の設定の手順
+  point: しきい値と抑制は、Objects > Intrusion Rules で、ルールごとに設定する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F1006
+  - F1007
+  - F1009
+  - F1011
+  - F1012
+- id: ch7-s24
+  chapter: ch7
+  section: ch7-5
+  question: 自作のルールは、どう加えるか
+  title: 自作のルールの取り込み
+  point: Snort 3 の自作のルールは、ファイルから取り込んだ後、有効にして初めて働く
+  qualifiers: []
+  not_copied:
+  - qualifier: Global ドメイン
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.5
+  evidence:
+  - F1043
+  - F1044
+  - F1042
+  - F1041
+  - F748
+- id: ch7-s25
+  chapter: ch7
+  section: ch7-5
+  question: 特定の通信だけを、ルールの対象から外せるか
+  title: Pass の動作
+  point: Pass は、自作のルールだけで使え、一致したパケットを、以後のルールで調べずに通す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.5
+  evidence:
+  - F030
+  - F031
+- id: ch7-s26
+  chapter: ch7
+  section: ch7-5
+  question: Snort 2 の調整は、そのまま引き継げるか
+  title: Snort 2 からの移行
+  point: Snort 2 のしきい値と抑制は引き継がれず、変換した自作のルールは、検知が変わりうる
+  qualifiers: []
+  not_copied:
+  - qualifier: とは限らない
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: ことがある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.5
+  evidence:
+  - F745
+  - F747
+  - F750
+  - F752
+- id: ch7-s27
+  chapter: ch7
+  section: ch7-5
+  question: 編集の途中で、変更を取り消せるか
+  title: 編集の画面の注意
+  point: Snort 3 のポリシーの編集は、変更がすぐに保存され、直前の変更を簡単には取り消せない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.5
+  evidence:
+  - F042
+  - F736
+  - F740
+facts:
+- id: F023
+  statement: プレフィルタの Fastpath は、以後の全ての検査と処理を通さない
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F024
+  statement: アクセス制御の Trust は、侵入の検査とネットワーク検出だけを免除する
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F025
+  statement: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F026
+  statement: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F027
+  statement: アクセス制御の Allow か Interactive Block のルールには、侵入ポリシーをルールごとに一つ割り当てられる
+  kind: fact
+  source: Access Control Rules(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - Allow か Interactive Block のルール
+  origin: Cisco
+  verified: true
+- id: F028
+  statement: Alert は、イベントだけを生成し、パケットも接続も落とさない
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F029
+  statement: Disable は、そのルールで通信を照合せず、イベントも生成しない
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F030
+  statement: Pass は、自作のルールだけで使え、付属のルールでは使えない
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F031
+  statement: Pass は、イベントを生成せず、以後の Snort のルールで評価せずにパケットを通す
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F032
+  statement: ルールグループのセキュリティレベルを変えると、保護を調整しながら、Talos のルールの更新を引き続き生かせる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - Snort 3
+  origin: Cisco
+  verified: true
+- id: F033
+  statement: 個別のルールの状態を上書きすると、その状態はポリシーに残り続ける
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F034
+  statement: 抑制するとイベントは出なくなるが、Snort は通信の処理を続けるため、性能の問題が起きる場合がある
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F035
+  statement: 2014年の技術文書によると、抑制しても、通信を落とすルールは働き続け、イベントが出ないまま通信が落ちる場合がある
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers:
+  - 2014年
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F036
+  statement: Snort 3 では、抑制はルールごとの設定で、全てのポリシーに効く
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  verified: true
+- id: F037
+  statement: Snort 3 では、しきい値はルールごとの設定で、全てのポリシーに効く
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  verified: true
+- id: F038
+  statement: しきい値は、通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルールに向く
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers:
+  - 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+  origin: Cisco
+  verified: true
+- id: F039
+  statement: 変更は、適切なアプリケーションかネットワークにルールを限るなど、いちばん狭いものを選ぶ
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F040
+  statement: 2014年の技術文書は、信頼する通信を検査なしで通す最善の方法として、侵入ポリシーを付けない Trust か Allow を挙げる
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers:
+  - 2014年
+  - 信頼する通信
+  origin: Cisco
+  verified: true
+- id: F041
+  statement: 調整は、検知の範囲を弱めずに誤検知を減らすものとする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F042
+  statement: Snort 3 のポリシーの編集では、変更がすぐに保存される
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - Snort 3
+  origin: Cisco
+  verified: true
+- id: F071
+  statement: Snort 3 の全体のしきい値は、アラートをルールと宛先の IP アドレスごとに60秒に1件までに限る固定の値である
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  verified: true
+- id: F079
+  statement: しきい値は、侵入イベントの件数を減らすために使える
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F212
+  statement: Trust に一致した通信は追加の検査なしで通るが、認証の要求と帯域制限は適用される
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F701
+  statement: 侵入ポリシーは、ルールグループ、検査のモード、変数セットで調整できる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F702
+  statement: 誤検知が多く環境に当てはまらないルールは、状態を個別に上書きして対処できる場合がある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F703
+  statement: 使わない製品のルールは、そのルールグループのレベルを下げると有効な数が減る
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F721
+  statement: 通信ごとに違う侵入ポリシーが要るときは、アクセス制御のルールを分ける
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 違う侵入ポリシーが要るときは
+  origin: Cisco
+  verified: true
+- id: F722
+  statement: 簡素にするなら、環境全体で侵入ポリシーとファイルポリシーを1つにしてもよい
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 簡素にするなら
+  origin: Cisco
+  verified: true
+- id: F723
+  statement: 変数セットは Allow のルールごとに指定できるが、多くの顧客は機器の全ルールで1つを使う
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F728
+  statement: 侵入ポリシーのルールの状態は、最大4層の設定で決まる
+  kind: fact
+  source: Tenable Connector(secure.cisco.com、2026年12月)
+  as_of: 2026-12
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F729
+  statement: 層は Base Policy、Group Overrides、Recommendations、Rule Overrides の順に後が優先する
+  kind: fact
+  source: Tenable Connector(secure.cisco.com、2026年12月)
+  as_of: 2026-12
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F730
+  statement: 推奨ルールを適用した後も、Rule Overrides の明示の設定が全ての層に優先する
+  kind: fact
+  source: Tenable Connector(secure.cisco.com、2026年12月)
+  as_of: 2026-12
+  superseded_by: null
+  qualifiers:
+  - 推奨ルールを適用した後も
+  origin: Cisco
+  verified: true
+- id: F731
+  statement: ルールの編集は、Policies > Intrusion で対象のポリシーの Snort 3 Version を開いて始める
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F732
+  statement: Summary タブの View Effective Policy を開くと、Filter 欄で GID を指定してルールを絞り込める
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F733
+  statement: ルールの動作は、Rule Action のドロップダウンで変える(例は Disabled から Block)
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F734
+  statement: ルールの動作を変えた後、Summary で Overridden のルール数が増えたことを確認できる
+  kind: fact
+  source: SnortML(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F736
+  statement: Snort 3 のポリシー編集には Save や Commit がなく、直前の変更を簡単には取り消せない
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F737
+  statement: Snort 3 の検索欄では、ルールのキーワードを指定して探せる
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true

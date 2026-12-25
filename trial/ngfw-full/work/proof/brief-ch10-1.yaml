@@ -1,0 +1,386 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch10
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 対比するスライドは、左右の2つを同じ項目の行で比べ、同じ順に並べる
+  - 手順のスライドは、左から右に3段か4段で並べる。段の名前は体言止めにし、行う操作と画面の場所を書く
+  - 枝分かれのスライドは、問いを1つか2つに絞り、行き先に、行う操作か結果を書く
+  - 推奨されるほうを1つの強調の色で示し、ほかの箇所に同じ色を使わない
+  - 版による違いは、図の中の近い場所に、版の番号とともに書く
+  - 略語と製品に固有の語が初めて出るスライドでは、図の中に短い説明を添える
+  - 例のスライドは、架空の例であることを示し、事実にない件数、名前、IP アドレスを作らない
+  slides:
+  - id: ch10-s1
+    relation: causality
+    real: false
+    reason: null
+  - id: ch10-s2
+    relation: process
+    real: false
+    reason: null
+  - id: ch10-s3
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch10-s4
+    relation: process
+    real: false
+    reason: null
+  - id: ch10-s5
+    relation: causality
+    real: false
+    reason: null
+  - id: ch10-s6
+    relation: process
+    real: false
+    reason: null
+  - id: ch10-s7
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch10-s8
+    relation: process
+    real: false
+    reason: null
+slides:
+- id: ch10-s1
+  chapter: ch10
+  section: ch10-1
+  question: この例では、何が問題になったか
+  title: スキャナの例の問題
+  point: 架空の例では、社内の脆弱性スキャナの通信から、多数の侵入イベントが出る
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 件数の多い侵入イベント
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q6.4
+  evidence:
+  - F025
+  - F019
+- id: ch10-s2
+  chapter: ch10
+  section: ch10-1
+  question: この例では、何を確かめたか
+  title: スキャナの例で確かめる原因
+  point: この例では、ルールに一致した理由と送信元のホストを見て、正規のスキャナだと確かめる
+  qualifiers: []
+  not_copied:
+  - qualifier: 監視対象ネットワークのホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q6.4
+  evidence:
+  - F078
+  - F415
+- id: ch10-s3
+  chapter: ch10
+  section: ch10-1
+  question: この例では、どの方法を選ぶか
+  title: スキャナの例で選ぶ方法
+  point: この例では、Cisco が Fastpath の例に挙げるスキャナの通信に限って、全ての検査を外す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q6.4
+  evidence:
+  - F023
+  - F1017
+  - F026
+- id: ch10-s4
+  chapter: ch10
+  section: ch10-1
+  question: この例では、変更の後に何を見るか
+  title: スキャナの例で変更後に見る項目
+  point: この例では、イベントの件数を前後で比べ、スキャナが使われているかを定期的に見直す
+  qualifiers: []
+  not_copied:
+  - qualifier: 大きな検査の変更
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q6.4
+  evidence:
+  - F045
+  - F070
+- id: ch10-s5
+  chapter: ch10
+  section: ch10-2
+  question: この例では、何が問題になったか
+  title: 業務の例の問題
+  point: 架空の例では、業務アプリケーションの想定どおりの動作に、同じルールが何度も反応する
+  qualifiers: []
+  not_copied:
+  - qualifier: 件数の多い侵入イベント
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 件数が多いという理由だけ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q6.5
+  evidence:
+  - F019
+  - F020
+- id: ch10-s6
+  chapter: ch10
+  section: ch10-2
+  question: この例では、何を確かめたか
+  title: 業務の例で確かめる原因
+  point: この例では、パケットとルールの情報を照らし、攻撃ではなく想定どおりの動作だと確かめる
+  qualifiers: []
+  not_copied:
+  - qualifier: 件数が多いという理由だけ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q6.5
+  evidence:
+  - F017
+  - F608
+  - F020
+- id: ch10-s7
+  chapter: ch10
+  section: ch10-2
+  question: この例では、どの方法を選ぶか
+  title: 業務の例で選ぶ方法
+  point: この例では、業務の通信用にアクセス制御のルールを分け、該当の侵入のルールを止めたポリシーを付ける
+  qualifiers: []
+  not_copied:
+  - qualifier: 違う侵入ポリシーが要るときは
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: Allow か Interactive Block のルール
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q6.5
+  evidence:
+  - F721
+  - F027
+  - F039
+- id: ch10-s8
+  chapter: ch10
+  section: ch10-2
+  question: この例では、変更の後に何を見るか
+  title: 業務の例で変更後に見る項目
+  point: この例では、残した検査のイベントを前後で比べ、分けたポリシーを定期的に見直す
+  qualifiers: []
+  not_copied:
+  - qualifier: 大きな検査の変更
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q6.5
+  evidence:
+  - F045
+  - F033
+facts:
+- id: F017
+  statement: パケットビューは、イベントを起こしたルールに関わるパケットの情報を示す
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F019
+  statement: 件数の多い侵入イベントでは、攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤りのどれが原因かを判断する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 件数の多い侵入イベント
+  origin: Cisco
+  verified: true
+- id: F020
+  statement: 件数が多いという理由だけで、ルールを無効にしない。先に、反応する理由と、ポリシーの範囲、変数、アプリケーションの検出、しきい値の直しが要るかを確かめる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 件数が多いという理由だけ
+  origin: Cisco
+  verified: true
+- id: F023
+  statement: プレフィルタの Fastpath は、以後の全ての検査と処理を通さない
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F025
+  statement: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F026
+  statement: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F027
+  statement: アクセス制御の Allow か Interactive Block のルールには、侵入ポリシーをルールごとに一つ割り当てられる
+  kind: fact
+  source: Access Control Rules(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - Allow か Interactive Block のルール
+  origin: Cisco
+  verified: true
+- id: F033
+  statement: 個別のルールの状態を上書きすると、その状態はポリシーに残り続ける
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F039
+  statement: 変更は、適切なアプリケーションかネットワークにルールを限るなど、いちばん狭いものを選ぶ
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F045
+  statement: 大きな検査の変更の前後で、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を比べる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 大きな検査の変更
+  origin: Cisco
+  verified: true
+- id: F070
+  statement: Do Not Block の登録、EVE の例外、URL の例外、復号の除外は定期的に見直し、要らなくなった登録を消す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F078
+  statement: ポリシーを変える前に、Unified Event Viewer の詳細で、ルールに一致した理由を確かめる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F415
+  statement: ホストプロファイルは、監視対象ネットワークのホストの IP アドレスを含むイベント画面から開ける
+  kind: fact
+  source: Host Profiles(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 監視対象ネットワークのホスト
+  origin: Cisco
+  verified: true
+- id: F608
+  statement: 侵入ポリシーでは、ルールの既定の動作、CVE 番号、GID、SID、割り当てられたグループを確認できる
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F721
+  statement: 通信ごとに違う侵入ポリシーが要るときは、アクセス制御のルールを分ける
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 違う侵入ポリシーが要るときは
+  origin: Cisco
+  verified: true
+- id: F1017
+  statement: SQL、スキャナ、音声と映像、バックアップの通信は、Fastpath を設定できる例に挙がる
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

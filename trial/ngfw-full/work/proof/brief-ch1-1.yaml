@@ -1,0 +1,475 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch1
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 対比するスライドは、左右の2つを同じ項目の行で比べ、同じ順に並べる
+  - 手順のスライドは、左から右に3段か4段で並べる。段の名前は体言止めにし、行う操作と画面の場所を書く
+  - 枝分かれのスライドは、問いを1つか2つに絞り、行き先に、行う操作か結果を書く
+  - 推奨されるほうを1つの強調の色で示し、ほかの箇所に同じ色を使わない
+  - 版による違いは、図の中の近い場所に、版の番号とともに書く
+  - 略語と製品に固有の語が初めて出るスライドでは、図の中に短い説明を添える
+  - 例のスライドは、架空の例であることを示し、事実にない件数、名前、IP アドレスを作らない
+  slides:
+  - id: ch1-s1
+    relation: contrast-before-after
+    real: false
+    reason: null
+  - id: ch1-s2
+    relation: structure
+    real: false
+    reason: null
+  - id: ch1-s3
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch1-s4
+    relation: structure
+    real: false
+    reason: null
+  - id: ch1-s5
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch1-s6
+    relation: structure
+    real: false
+    reason: null
+  - id: ch1-s7
+    relation: structure
+    real: false
+    reason: null
+  - id: ch1-s8
+    relation: structure
+    real: false
+    reason: null
+  - id: ch1-s9
+    relation: process
+    real: false
+    reason: null
+  - id: ch1-s10
+    relation: list
+    real: false
+    reason: 互いに独立した項目で、順序や上下の関係がないため
+slides:
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  question: 旧名の Firepower は、今のどの製品か
+  title: 新旧の名前
+  point: Firepower の名の管理の製品と検査の製品は、今は Secure Firewall の名で呼ばれる
+  qualifiers: []
+  not_copied:
+  - qualifier: secure.cisco.com の現版では
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F102
+  - F103
+  - F104
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-1
+  question: Secure Firewall は、1つの製品の名前か
+  title: 名前に含まれる製品群
+  point: Secure Firewall は、ASA と Firepower の両方の製品群を含むブランドの名前である
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F101
+- id: ch1-s3
+  chapter: ch1
+  section: ch1-1
+  question: Management Center と Threat Defense は、何が違うか
+  title: 設定する側と通信を調べる側
+  point: Management Center で検査の決まり（ポリシー）を作り、Threat Defense の機器に届けて使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 一度に1つ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F1030
+  - F1032
+  - F109
+  - F111
+- id: ch1-s4
+  chapter: ch1
+  section: ch1-1
+  question: Snort は、製品のどこで働くか
+  title: Snort の役割
+  point: Snort は、許可した通信の中身を、侵入ポリシーに沿って深く検査する検知エンジンである
+  qualifiers: []
+  not_copied:
+  - qualifier: 主な方法
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F119
+  - F221
+- id: ch1-s5
+  chapter: ch1
+  section: ch1-1
+  question: Snort 3 は、前の版と何が違うか
+  title: Snort の版による違い
+  point: Snort 3 は、パケット単位ではなく、通信の流れを単位に検査する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F118
+  - F119
+  - F120
+  - F121
+- id: ch1-s6
+  chapter: ch1
+  section: ch1-1
+  question: ルールや評価の情報は、誰が作るか
+  title: Talos の役割
+  point: Talos は、侵入のルールと、URL などの評価の情報を届ける、Cisco の調査組織である
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F106
+  - F107
+  - F122
+- id: ch1-s7
+  chapter: ch1
+  section: ch1-2
+  question: 侵入ポリシーは、どこから使われるか
+  title: ポリシーの組み立て
+  point: 侵入、ファイル、ネットワーク分析の各ポリシーは、アクセス制御ポリシーから指定して使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 主な方法
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F221
+  - F222
+  - F227
+- id: ch1-s8
+  chapter: ch1
+  section: ch1-2
+  question: 1つのポリシーを、何台の機器に使えるか
+  title: 機器への割り当て
+  point: 一つのアクセス制御ポリシーを複数の機器に使えるが、機器ごとに適用できるのは一度に一つである
+  qualifiers: []
+  not_copied:
+  - qualifier: 一度に1つ
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F109
+  - F110
+- id: ch1-s9
+  chapter: ch1
+  section: ch1-2
+  question: 作ったポリシーを、機器にどう反映するか
+  title: 設定の適用
+  point: 作ったポリシーは、Deploy から対象の機器を選んで適用する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F111
+  - F113
+- id: ch1-s10
+  chapter: ch1
+  section: ch1-2
+  question: どの機能に、どのライセンスが要るか
+  title: ライセンスと使える機能
+  point: 侵入、マルウェア、URL の分類と評価には、それぞれに対応する有効なライセンスが要る
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F114
+  - F116
+  - F117
+facts:
+- id: F101
+  statement: Secure Firewall というブランドは、ASA と Firepower の両製品群を含む
+  kind: fact
+  source: Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F102
+  statement: 旧名 Firepower Management Center は、Secure Firewall Management Center に対応する
+  kind: fact
+  source: Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F103
+  statement: 旧名 Firepower Threat Defense(FTD)は、Secure Firewall Threat Defense に対応する
+  kind: fact
+  source: Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F104
+  statement: secure.cisco.com の現版では、Firepower の語は 1000、2000、4100、9300 のハードウェアにだけ使う
+  kind: fact
+  source: Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - secure.cisco.com の現版では
+  origin: Cisco
+  verified: true
+- id: F106
+  statement: Talos は Cisco の脅威インテリジェンスの調査組織である
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F107
+  statement: Threat Defense は Talos から、Security Intelligence のフィードと URL の分類と評価を受け取る
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F109
+  statement: 1つのアクセス制御ポリシーは複数の機器に割り当てられるが、機器に適用できるのは一度に1つである
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 一度に1つ
+  origin: Cisco
+  verified: true
+- id: F110
+  statement: アクセス制御ポリシーは Policies > Access Control の New Policy で作る
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F111
+  statement: ポリシーを機器に適用するには、Deploy から対象の機器への配備を始める
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F113
+  statement: ネットワーク分析ポリシーと侵入ポリシーは、機器で動く Snort の版に対応するものが配備される
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F114
+  statement: アプリケーションの検出(application detection)に必要なライセンスは Essentials である
+  kind: fact
+  source: Threat Capabilities of Cisco Secure Firewall(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F116
+  statement: 侵入ポリシーには Threat、マルウェアとファイルの制御には Malware の有効なライセンスが必要である
+  kind: fact
+  source: Access Control Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F117
+  statement: URL の分類と評価には URL ライセンスが必要で、手動の URL の指定には不要である
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F118
+  statement: Snort 2 はパケット単位で検査し、複数のパケットに分けた攻撃への対応に限界があった
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F119
+  statement: Snort 3 はフローを単位とする検知エンジンを使い、通信の流れの正規化がしやすい
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F120
+  statement: Snort 3 は、1つの制御スレッドと複数の検知スレッドからなるマルチスレッドのプロセスである
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F121
+  statement: 侵入ルールの更新パッケージは、Snort 2 では SRU、Snort 3 では LSP と呼ぶ
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F122
+  statement: Talos のルールは通常は週2回公開され、重大な更新は臨時にも公開される
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F221
+  statement: 侵入の検査を有効にする主な方法は、アクセス制御の Allow のルールの Inspection タブで、侵入ポリシーを指定することである
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 主な方法
+  origin: Cisco
+  verified: true
+- id: F222
+  statement: ファイルポリシーは、動作が Allow、Interactive Block、Interactive Block with reset のルールに付けられる
+  kind: fact
+  source: Malware and File Policy(secure.cisco.com、2026年8月)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F227
+  statement: 既定のネットワーク分析ポリシーは、アクセス制御ポリシーの詳細設定で指定し、初期値は Balanced である
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1030
+  statement: Management Center は、専用のハードウェアか仮想で動く、Web で操作する複数機器の管理装置である
+  kind: fact
+  source: Management Center Overview(Management Center Administration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F1032
+  statement: Management Center は機器へ分析の指示を送り、機器は生成したイベントを同じ経路で送り返す
+  kind: fact
+  source: Device Registration(Management Center Device Configuration Guide、7.7 版)
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

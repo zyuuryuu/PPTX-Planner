@@ -1,0 +1,376 @@
+- id: F1001
+  q: Q4.6
+  s: しきい値のLimitは、指定の時間内に指定の件数までのイベントだけを記録して表示する。
+  quote: Limit Logs and displays events for the specified number of packets (specified by the Count argument) that trigger the rule during the specified time period.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual:
+  - 指定の時間内
+- id: F1002
+  q: Q4.6
+  s: しきい値のThresholdは、指定の時間内に指定の件数に達すると、イベントを1件記録して表示する。
+  quote: Threshold Logs and displays a single event when the specified number of packets (specified by the Count argument) trigger the rule during the specified time period.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual:
+  - 指定の時間内
+- id: F1003
+  q: Q4.6
+  s: しきい値のBothは、指定の件数に達した後、指定の時間ごとに1回だけイベントを記録して表示する。
+  quote: Both Logs and displays an event once per specified time period, after the specified number (count) of packets trigger the rule.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual:
+  - 指定の件数に達した後
+- id: F1004
+  q: Q4.6
+  s: しきい値の件数は、追跡の単位を送信元IPアドレスか宛先IPアドレスにして数える。
+  quote: Secondly, specify tracking, which determines whether the event threshold is calculated per source or destination IP address.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual: []
+- id: F1005
+  q: Q4.6
+  s: CountはIPアドレスごと、時間ごとの必要件数で、Secondsは件数が0に戻るまでの秒数である。
+  quote: Count The number of event instances per specified time period per tracking IP address required to meet the threshold. Seconds The number of seconds that elapse before the count resets.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual: []
+- id: F1006
+  q: Q4.6
+  s: Snort 3のルールのしきい値は、Objects > Intrusion RulesのSnort 3 All Rulesタブから設定する。
+  quote: Procedure Choose Objects > Intrusion Rules. Click Snort 3 All Rules tab. From an intrusion rule's Alert Configuration column, click the None link.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual: []
+- id: F1007
+  q: Q4.6
+  s: 1つのルールに設定できるしきい値は1つで、追加すると既存のしきい値を上書きする。
+  quote: You can set a single threshold for a rule from the Rule Detail window. Adding a threshold overwrites any existing threshold for the rule.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual: []
+- id: F1008
+  q: Q4.6
+  s: しきい値はパケットスレッドごとに適用するため、別のフローでは設定より多いアラートが出る場合がある。
+  quote: The threshold you set for an intrusion rule is applied to each packet thread. However, the configuration is fully applied only within the context of a unique flow. You might see more alerts on different network flows, but you will not see fewer alerts than the configured number.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual:
+  - 場合がある
+- id: F1009
+  q: Q4.6
+  s: しきい値を消すには、Alert Configuration列のリンクから編集を開き、ThresholdタブでResetを押す。
+  quote: To remove the threshold for the rule, click Threshold link in the Alert Configuration column. Click Edit (). Click Threshold tab. Click Reset. Click Save.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual: []
+- id: F1010
+  q: Q4.7
+  s: 抑制は、特定のIPアドレスや範囲が特定のルールに一致したときの、イベントの通知を止める。
+  quote: Intrusion policy suppression configuration is a security mechanism that suppresses intrusion event notification when a specific IP address or range of IP addresses triggers a specific rule or inspector
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual: []
+- id: F1011
+  q: Q4.7
+  s: Snort 3の抑制では、送信元か宛先のネットワークを指定し、そのパケットのイベントを出さないようにする。
+  quote: Choose Source Networks to suppress events generated by packets originating from a specified source IP address. Choose Destination Networks to suppress events generated by packets going to a specified destination IP address.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual: []
+- id: F1012
+  q: Q4.7
+  s: 抑制の解除は、Suppressionsタブで対象のClearを押して保存し、その後に設定を適用する。
+  quote: Click Suppressions tab. Remove the suppression by clicking Clear () next to the suppression. Click Save. What to do next Deploy configuration changes.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual: []
+- id: F1013
+  q: Q4.7
+  s: パケットビューの抑制の手順では、Source、Destination、ルール全体を抑えるRuleから選ぶ。
+  quote: Click Source to suppress events generated by packets originating from a specified source IP address. Click Destination to suppress events generated by packets going to a specified destination IP address. Click Rule to completely suppress events for the rule that triggered this event.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Administration Guide, 7.7)
+  qual: []
+- id: F1014
+  q: Q4.2
+  s: プレフィルタのルールは自作のプレフィルタポリシーに作り、既定のポリシーには作れない。
+  quote: Before you begin You cannot create rules in the default prefilter policy. If you have not created a custom prefilter policy, do so now.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  title: Prefilter Policies (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1015
+  q: Q4.2
+  s: プレフィルタのルールは、Policies > Access Control > PrefilterでAdd Prefilter Ruleを押して追加する。
+  quote: Procedure Step 1 Choose Policies > Access Control heading > Prefilter and create or edit a prefilter policy. Step 2 Click Add Prefilter Rule.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  title: Prefilter Policies (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1016
+  q: Q4.2
+  s: Fastpathした通信は、Security Intelligence、復号、深い検査、検出、帯域制限などを通らない。
+  quote: 'Fastpathing traffic in the prefilter stage bypasses all further inspection and handling. This includes: Security Intelligence User identity discovery (identity policy) Decryption Access control rules Deep inspection of packet payloads Discovery Rate limiting'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  title: Prefilter Policies (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1017
+  q: Q4.2
+  s: SQL、スキャナ、音声と映像、バックアップの通信は、Fastpathを設定できる例に挙がる。
+  quote: SQL traffic between trusted endpoints on the internal network. Scanner traffic. Scanner probes can create a lot of false-positive responses from intrusion policies. Voice/video. Backups.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  title: Prefilter Policies (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1018
+  q: Q4.2
+  s: Secure Firewall 3100などの対応機種では、Fastpathした一部の通信をNICのハードウェアが処理する。
+  quote: 'For the following models, certain traffic that you configure to be fastpathed by a prefilter policy is handled by the hardware (specifically, in the NIC), not by the Firewall Threat Defense software: Firepower 4100/9300 Secure Firewall 3100 Secure Firewall 4200'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  title: Prefilter Policies (Device Configuration Guide, 7.7)
+  qual:
+  - 対応機種
+  - 一部の
+- id: F1019
+  q: Q4.2
+  s: IPv6の通信や、passive、inline、inline tapのインターフェイスのフローは、オフロードできない。
+  quote: 'These flows cannot be offloaded: Any flows that do not use IPv4 addressing, such as IPv6 addressing. Flows for any protocol other than TCP, UDP, and GRE. Note PPTP GRE connections cannot be offloaded. Flows on interfaces configured in passive, inline, or inline tap mode.'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  title: Prefilter Policies (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1020
+  q: Q3.2
+  s: 影響レベル1のVulnerableは赤で、ホストがネットワークマップにあり脆弱性が対応付く場合などに付く。
+  quote: 'Vulnerable () Vulnerable red Either: the source or the destination host is in the network map, and a vulnerability is mapped to the host the source or destination host is potentially compromised by a virus, trojan, or other piece of malicious software'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Administration Guide, 7.7)
+  qual:
+  - 場合などに
+- id: F1021
+  q: Q3.3
+  s: Transfer Packetsが有効な機器は、イベントの情報とパケットのデータを管理側へ送る。
+  quote: When the Transfer Packets option is enabled, the device sends event metadata and packet data associated with the intrusion event to the Secure Firewall Management Center.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Administration Guide, 7.7)
+  qual:
+  - 有効な機器
+- id: F1022
+  q: Q3.3
+  s: パケットビューのEvent Informationは、(GID:SID:Rev)付きのメッセージや分類、優先度を示す。
+  quote: Event The event message. For rule-based events, this corresponds to the rule message. For other events, this is determined by the decoder or preprocessor. The ID for the event is appended to the message in the format (GID:SID:Rev).
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Administration Guide, 7.7)
+  qual: []
+- id: F1023
+  q: Q3.3
+  s: パケットビューのIPアドレスを押すと、Whois、ホストプロファイル、Blockリストへの追加を選べる。
+  quote: Click the address or domain name to view the context menu, then select Whois to do a whois search on the host, View Host Profile to view host information, or choose an option to add the address to a global Block list or Do-Not-Block list.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Administration Guide, 7.7)
+  qual: []
+- id: F1024
+  q: Q3.3
+  s: Packet Bytesの欄は、イベントのパケットのデータを16進数とASCIIで表示する。
+  quote: On the packet view, click the arrow next to Packet Bytes to view hexadecimal and ASCII versions of the bytes included in the intrusion-event packet data.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Administration Guide, 7.7)
+  qual: []
+- id: F1025
+  q: Q3.3
+  s: パケットビューのDownload Packetは、イベントのパケットをlibpcap形式で保存する。
+  quote: click Download Packetto save a copy of the captured packet for the event you are viewing or click Download All Packets to save copies of the captured packets for all the events whose packets you previously selected. The captured packet is saved in libpcap format.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Administration Guide, 7.7)
+  qual: []
+- id: F1026
+  q: Q1.3
+  s: ルール更新の影響を受けたポリシーは古いと表示され、再び適用するまで変更が効かない。
+  quote: If a rule update affects your deployment, the web interface marks affected intrusion and network analysis policies as out of date, as well as their parent access control policies. You must re-deploy an updated policy for its changes to take effect.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/intrusion-overview.html
+  title: Intrusion Prevention (Device Configuration Guide, 7.7)
+  qual:
+  - ルール更新の影響を受けた
+- id: F1027
+  q: Q1.3
+  s: 一部の設定の適用でSnortが再起動する間、通信が落ちるか検査なしで通るかは、機器の扱いで決まる。
+  quote: deploying some configurations restarts the Snort process, which interrupts traffic inspection. Whether traffic drops during this interruption or passes without further inspection depends on how the target device handles traffic.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  title: Configuration Deployment (Device Configuration Guide, 7.7)
+  qual:
+  - 一部の
+- id: F1028
+  q: Q1.3
+  s: inlineの構成では、Snortの再起動中、Fail OpenのDownが無効なら落ち、有効なら検査なしで通る。
+  quote: 'when the Snort process restarts. Table 4. The Firewall Threat Defense and the Firewall Threat Defense Virtual Restart Traffic Effects Interface configuration Restart traffic behavior inline: Snort Fail Open: Down: disabled dropped inline: Snort Fail Open: Down: enabled passed without inspection'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  title: Configuration Deployment (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1029
+  q: Q1.3
+  s: routedかtransparentでpreserve-connectionが有効なら、停止中にパケットが届く既存のTCP/UDPは検査なしで通る。
+  quote: 'routed, transparent (including EtherChannel, redundant, subinterface): preserve-connection enabled (configure snort preserve-connection enable ; default) For more information, see Cisco Secure Firewall Threat Defense Command Reference. existing TCP/UDP flows: passed without inspection so long as at least one packet arrives while Snort is down'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  title: Configuration Deployment (Device Configuration Guide, 7.7)
+  qual:
+  - routedかtransparent
+  - preserve-connectionが有効なら
+  - 停止中にパケットが届く
+- id: F1030
+  q: Q1.2
+  s: Management Centerは、専用のハードウェアか仮想で動く、Webで操作する複数機器の管理装置である。
+  quote: The Firewall Management Center is a powerful web-based multi-device manager that runs on its own server hardware or as a virtual device on a hypervisor.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/get-started-overview.html
+  title: Firewall Management Center Overview (Administration Guide, 7.7)
+  qual: []
+- id: F1031
+  q: Q1.2
+  s: Management Centerが主たる管理装置の場合、Threat Defenseへの直接の設定は対応しない。
+  quote: Configure the Firewall Threat Defense using the Firewall Management Center. Direct configuration is not supported.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/get-started-overview.html
+  title: Firewall Management Center Overview (Administration Guide, 7.7)
+  qual:
+  - 主たる管理装置の場合
+- id: F1032
+  q: Q1.2
+  s: Management Centerは機器へ分析の指示を送り、機器は生成したイベントを同じ経路で送り返す。
+  quote: The Firewall Management Center uses this channel to send information to the device about how you want to analyze and manage your network traffic to the device. As the device evaluates the traffic, it generates events and sends them to the Firewall Management Center using the same channel.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-device-registration.html
+  title: Device Registration (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1033
+  q: Q1.2
+  s: 機器の初回の登録では、登録キーと、必要に応じたNAT IDで、管理装置と機器が認証し合う。
+  quote: The Firewall Management Center and device use the registration key and NAT ID (instead of IP addresses) to authenticate and authorize for initial registration.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-device-registration.html
+  title: Device Registration (Device Configuration Guide, 7.7)
+  qual:
+  - 初回の登録
+  - 必要に応じた
+- id: F1034
+  q: Q1.5
+  s: アクセス制御のルールで扱う接続は、ファイルの検査を侵入の検査より先に行う。
+  quote: File and intrusion inspection order defines the traffic processing sequence that performs file inspection before intrusion inspection for any single connection handled by an access control rule, preventing files blocked by a file policy from being inspected for intrusions
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  title: Access Control Rules (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1035
+  q: Q1.8
+  s: 検査の例では、許可した通信は、ネットワーク検出、ファイル、侵入の順に調べられる。
+  quote: Access Control Rule A allows matching traffic to proceed. The traffic is then inspected for discovery data by the network discovery policy, for prohibited files and malware by File Policy A, and then for intrusions by Intrusion Policy A.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/intrusion-overview.html
+  title: Intrusion Prevention (Device Configuration Guide, 7.7)
+  qual:
+  - 例
+- id: F1036
+  q: Q1.7
+  s: Block with resetは接続をリセットするが、HTTPの応答ページを返すWebの要求は除く。
+  quote: Block with reset rules reset the connection except for web requests met with an HTTP response page.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  title: Access Control Rules (Device Configuration Guide, 7.7)
+  qual:
+  - 除く
+- id: F1037
+  q: Q1.7
+  s: Trustの通信でも、復号ルールに一致すれば、必要に応じて復号され、検査される。
+  quote: if a connection matches both a decryption rule that requires decryption, and a trust access control rule, the connection is decrypted and inspected as needed, prior to being allowed by the trust rule.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  title: Access Control Rules (Device Configuration Guide, 7.7)
+  qual:
+  - 必要に応じて
+- id: F1038
+  q: Q1.7
+  s: MonitorにLayer 7の条件があると、後のルールで遮断する接続でも、初期のパケットは通る。
+  quote: If a monitor rule contains layer 7 conditions, such as an application condition, the system allows early packets to pass and the connection to be established (or the SSL handshake to complete), even if a subsequent rule would block the connection.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  title: Access Control Rules (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1039
+  q: Q2.6
+  s: passiveの構成では、Threat Defenseは通信の遮断や帯域の調整などの操作ができない。
+  quote: When you configure the Firewall Threat Defense in a passive deployment, the Firewall Threat Defense cannot take certain actions such as blocking or shaping traffic.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
+  title: Inline Sets and Passive Interfaces (Device Configuration Guide, 7.7)
+  qual:
+  - passiveの構成
+- id: F1040
+  q: Q2.6
+  s: inline tapでは、機器はパケットの複製を分析し、通信の流れは変えない。
+  quote: With tap mode, the Firewall Threat Defense is deployed inline, but the network traffic flow is undisturbed. Instead, the Firewall Threat Defense makes a copy of each packet so that it can analyze the packets.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/interfaces-settings-ifcs-ips.html
+  title: Inline Sets and Passive Interfaces (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1041
+  q: Q4.8
+  s: Talosが作ったルールは変更を保存できないが、変更した複製は自作のルールとして保存できる。
+  quote: You cannot save changes to any rule created by Talos, but you can save a copy of a modified rule as a custom rule.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual: []
+- id: F1042
+  q: Q4.8
+  s: Snort 3の自作ルールのGIDは自動で付き、Globalドメインの標準テキストルールでは2000になる。
+  quote: The system automatically generates the GID based on whether you are in the Global domain or a sub-domain while uploading the rules. For all standard text rules, this value is 2000 for a Global domain.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual:
+  - Globalドメイン
+- id: F1043
+  q: Q4.8
+  s: 自作ルールは、Objects > Intrusion RulesのSnort 3 All Rulesで、.txtか.rulesを取り込む。
+  quote: Procedure Choose Objects > Intrusion Rules. Click Snort 3 All Rules tab. Click the Tasks drop-down list. Drag and drop the .txt or .rules file that contains the Snort 3 custom rules that you have created.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual: []
+- id: F1044
+  q: Q4.8
+  s: 取り込んだ自作ルールは既定で全て無効で、有効にするには状態を変える。
+  quote: Review the summary to know the new rule IDs that are being added and optionally download it. Then, click Finish. All uploaded rules are disabled by default. Change their state as needed to ensure the rules are active.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/g_tuning_intrusion_policies_using_rules.html
+  title: Tune Intrusion Policies using Rules (Snort 3 Custom Intrusion Policies guide)
+  qual:
+  - 既定
+- id: F1045
+  q: Q2.1
+  s: Ciscoは、付属のポリシーを基に、自社のネットワークに合わせた独自のポリシーを作ることを強く勧める。
+  quote: Although you can use system-provided policies as-is, Cisco strongly recommends that you use them as the base for custom policies that you tune to suit your network.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/intrusion-overview.html
+  title: Intrusion Prevention (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1046
+  q: Q3.5
+  s: lookupでは、IPアドレスのWhoisと位置情報、URLの分類と評価を調べられる。
+  quote: Regional Internet Registries (RIR) information (Whois) for any IP address. URL category and reputation as classified by the URL Filtering feature. Geolocation information for any IP address
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/analysis-lookup.html
+  title: Lookups (Administration Guide, 7.7)
+  qual: []
+- id: F1047
+  q: Q4.3
+  s: 侵入ポリシーと変数セットの異なる組は、それぞれ1つのポリシーとして数える。
+  quote: Every unique pair of intrusion policy and variable set counts as one policy. You may want to consolidate intrusion policies or variable sets so you can associate a single intrusion policy-variable set pair with multiple access control rules.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  title: Access Control Rules (Device Configuration Guide, 7.7)
+  qual: []
+- id: F1048
+  q: Q3.2
+  s: 影響レベルCurrently Not Vulnerableの色は黄で、例えばTCPやUDPではポートが開いていない場合である。
+  quote: 'Currently Not Vulnerable () Currently Not Vulnerable yellow Either the source or the destination host is in the network map and one of these is true: for port-oriented traffic (for example, TCP or UDP), the port is not open'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Administration Guide, 7.7)
+  qual:
+  - 例えば
+  - 場合
+- id: F1049
+  q: Q3.2
+  s: 影響レベルUnknown Targetの色は青で、監視対象ネットワークのホストがマップにない場合である。
+  quote: Unknown Target () Unknown Target blue Either the source or destination host is on a monitored network, but there is no entry for the host in the network map.
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Administration Guide, 7.7)
+  qual:
+  - 場合
+- id: F1050
+  q: Q3.2
+  s: Impact欄の検索では、色の名前は指定せず、Impact 0からImpact 5までの値を指定する。
+  quote: 'For example, do not use blue, level 1, or 0. Valid case-insensitive values are: Impact 0, Impact Level 0 Impact 1, Impact Level 1 Impact 2, Impact Level 2 Impact 3, Impact Level 3 Impact 4, Impact Level 4 Impact 5, Impact Level 5'
+  src: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  title: Intrusion Events (Administration Guide, 7.7)
+  qual:
+  - 検索

@@ -1,0 +1,462 @@
+- id: F501
+  q: "Q2.1"
+  s: "7.3版の解説では、Connectivity Over Securityは最小限の約600のルールを有効にする。"
+  quote: "A policy for customers who favor connectivity over security with a minimal set (about 600) of enabled Snort rules."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: ["7.3版の解説では", "約600"]
+- id: F502
+  q: "Q2.1"
+  s: "7.3版の解説では、Balanced Security and Connectivityは通常約15,000のルールを有効にする。"
+  quote: "The most popular policy represents a balance of security and connectivity that typically enables about 15,000 rules."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: ["7.3版の解説では", "通常"]
+- id: F503
+  q: "Q2.1"
+  s: "7.3版の解説では、Security Over Connectivityは負荷が増え、スループットが下がる場合がある。"
+  quote: "A policy for customers who what the strongest security and are willing to potentially spend extra time tuning false positive alerts. This policy may increase the load on the firewall and reduce its overall throughput. This policy includes about 19,000 enabled rules."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: ["7.3版の解説では", "場合がある"]
+- id: F504
+  q: "Q2.1"
+  s: "7.3版の解説では、Maximum Detectionは検証用の環境向けで、本番への適用は推奨されない。"
+  quote: "A policy for lab use and not recommended for production deployment due to the extremely high rule count. Customers are likely to experience low throughput, a high number of false positives and an impact on production traffic. This policy enables over 37,000 rules."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: ["7.3版の解説では"]
+- id: F505
+  q: "Q2.1"
+  s: "Connectivity Over Securityは、遮断するルールのうち最も重要なものだけを有効にし、一般には推奨されない。"
+  quote: "The intrusion policy enables far fewer rules than those enabled in the Security over Connectivity policy. Only the most critical rules that block traffic are enabled. Hence, it is not recommended in general."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: ["一般には"]
+- id: F506
+  q: "Q2.1"
+  s: "Security Over Connectivityは、正当な通信にアラートを出すか落とし得る異常検知のルールを多く有効にする。"
+  quote: "The intrusion policy enables numerous network anomaly intrusion rules that could alert on or drop legitimate traffic."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: ["得る"]
+- id: F507
+  q: "Q2.1"
+  s: "No Rules Activeは全ての侵入ルールが無効で、独自の侵入ポリシーを一から作る出発点になる。"
+  quote: "All intrusion rules are disabled here. This policy provides a starting point if you want to create your own intrusion policy instead of basing it on the enabled rules in one of the other system-provided policies."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: []
+- id: F508
+  q: "Q2.1"
+  s: "侵入ポリシーは、Policies > IntrusionでCreate Policyを押し、名前とBase Policyを決めて保存する。"
+  quote: "Step 1: Navigate to Policies > Intrusion. Step 2: Click Create Policy. The Create Intrusion Policy window appears. Figure 3: Create Intrusion Policy Step 3: Give your policy a Name and optional Description. Step 4: Select a Base Policy (see description below) and Save your new policy."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: []
+- id: F509
+  q: "Q2.1"
+  s: "作った侵入ポリシーは、アクセス制御ポリシーのルールを追加する画面のIntrusion Policyで選ぶ。"
+  quote: "The Intrusion policy created is then selected under the Access Control Policy > Add Rule > Intrusion Policy. Leave the Variable-Set at Default-Set."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: []
+- id: F510
+  q: "Q2.1"
+  s: "有効なルールは、侵入ポリシーのSnort3版を開き、View Effective Policyで確認できる。"
+  quote: "Click on Snort3 version of the newly created Intrusion policy > View Effective Policy to view the Intrusion rules under it."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: []
+- id: F511
+  q: "Q2.1"
+  s: "Snort 3では、ルールグループごとにSecurity Level(1〜4)があり、基本ポリシーに対応する。"
+  quote: "Each of these groups has an associated Security Level (1-4). These security levels correspond with the base policies mentioned above."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: []
+- id: F512
+  q: "Q2.2"
+  s: "ネットワーク分析ポリシーは、preprocessorやinspectorで通信を復号・正規化する。"
+  quote: "These components are critical to the detection/inspection process because they decode and normalize network traffic."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: []
+- id: F513
+  q: "Q2.2"
+  s: "ネットワーク分析ポリシーは、侵入ポリシーと同じ基本ポリシーを使うことが最も重要である。"
+  quote: "The most important thing to remember about the Network Analysis Policy is that it should use the same base policy as your Intrusion policy."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: []
+- id: F514
+  q: "Q2.2"
+  s: "両ポリシーの4種の基本ポリシーは組で働くよう設計され、常に対応するものを選ぶ。"
+  quote: "Base policies are explained below. Each policy type, Intrusion, and Network Analysis are available with the same four Talos base policies. They are designed to work together, so always select the Network Analysis policy that matches your Intrusion policy."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: []
+- id: F515
+  q: "Q2.2"
+  s: "ネットワーク分析ポリシーは、Policies > IntrusionのNetwork Analysis Policiesタブで作る。"
+  quote: "Step 1: Navigate to Policies > Intrusion and then click the Network Analysis Policies tab. Step 2: Click Create Policy. The Create Network Analysis Policy window appears."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: []
+- id: F516
+  q: "Q2.2"
+  s: "ネットワーク分析ポリシーは、アクセス制御ポリシーのAdvanced設定のDefault Network Analysis Policyで割り当てる。"
+  quote: "The Network Policy is assigned to the Access Control Policy under Advanced settings of the Access Control Policy > Network Analysis and Intrusion Policies > Default Network Analysis Policy. Balanced Security and Connectivity is selected by default."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: []
+- id: F517
+  q: "Q2.2"
+  s: "アプリケーションの識別中は、Advanced設定で指定した侵入ポリシーで通信を検査できる。"
+  quote: "To address this behavior, the Access Control policy contains an Advanced setting called \"Intrusion Policy used before Access Control rule is determined.\" This setting allows the user to select an Intrusion policy that will evaluate the traffic while an application or URL is being identified."
+  src: "snort-3-adoption.txt"
+  title: "Snort 3 Adoption Guide"
+  qual: ["できる"]
+- id: F518
+  q: "Q2.3"
+  s: "変数セットは、Objects > Object Management > Variable Setで編集や作成ができる。"
+  quote: "You will find Variable Sets on the FMC under Objects > Object Management > Variable Set. Here you can edit the Default-Set or create your own custom Variable Sets."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: []
+- id: F519
+  q: "Q2.3"
+  s: "システム提供のDefault-Setは、直接編集しないことが望ましいとする文書がある。"
+  quote: "It is advisable to not edit the system-provided Default-Set. These are the variables used to define the networks and port numbers in the Intrusion rules under Intrusion policy."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: ["望ましい"]
+- id: F520
+  q: "Q2.3"
+  s: "Talosのルールの大半は、$HOME_NETと$EXTERNAL_NETを使う。"
+  quote: "There are two that stand out, $HOME_NET and $EXTERNAL_NET. These are used in the vast majority of Talos rules, in addition, several of the other variables are based on these."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: ["大半"]
+- id: F521
+  q: "Q2.3"
+  s: "多くの利用者は、公開アドレス空間を使わない前提で、HOME_NETにIPv4-Private-All-RFC1918を入れる。"
+  quote: "To do this, many customers simply include the system object group IPv4-Private-All-RFC1918 in their $HOME_NET variable. This is appropriate assuming you do not use any public address space in your networks."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: ["公開アドレス空間を使わない前提で"]
+- id: F522
+  q: "Q2.3"
+  s: "独自の変数セットを使う場合は、対象のアクセス制御ルールでそのセットが選ばれていることを確かめる。"
+  quote: "If using a custom Variable Set, make sure that it is selected under the relevant Access Control Rule under Policies > Access Control > Edit icon of the Access Control Policy > Edit icon of the Access Control Rule."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: ["使う場合は"]
+- id: F523
+  q: "Q2.3"
+  s: "侵入ポリシーを選ぶと、アクセス制御ルールの変数セットは既定でDefault-Setになる。"
+  quote: "By default, the system-defined Default-Set is selected whenever an Intrusion Policy is chosen. If you are a beginner, keep the variable set as Default-Set with no changes."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: ["既定で"]
+- id: F524
+  q: "Q2.4"
+  s: "ネットワーク検出ポリシーは、通る通信を受動的に監視し、検出データを作る対象を指定する。"
+  quote: "A discovery policy specifies the networks and ports that a Secure Firewall system passively monitors to generate discovery data based on the network traffic passing through the deployed firewalls."
+  src: "discovery-policy.txt"
+  title: "Network Discovery Policy"
+  qual: []
+- id: F525
+  q: "Q2.4"
+  s: "ネットワーク検出のルールは、Policies > Network DiscoveryのAdd Ruleで追加する。"
+  quote: "Step 1: Navigate to Policies > Network Discovery. Step 2: Click Add Rule on the right side to add a discovery rule. The Add Rule window displays."
+  src: "discovery-policy.txt"
+  title: "Network Discovery Policy"
+  qual: []
+- id: F526
+  q: "Q2.4"
+  s: "検出の対象には、社内で実際に使うアドレス範囲だけを指定するのが理想である。"
+  quote: "Step 3: Choose the predefined network objects or create new network objects that define your company's internal network precisely. Ideally, only the specific network address ranges in use should be added"
+  src: "discovery-policy.txt"
+  title: "Network Discovery Policy"
+  qual: ["理想"]
+- id: F527
+  q: "Q2.4"
+  s: "ホストを検出するルールでは、Applicationsの検出も指定する必要がある。"
+  quote: "Note that the Secure Firewall system cannot discover hosts or users in a rule without also discovering applications. (Required)"
+  src: "discovery-policy.txt"
+  title: "Network Discovery Policy"
+  qual: []
+- id: F528
+  q: "Q2.4"
+  s: "NAT機器やロードバランサは、紛らわしいイベントを大量に生むため、検出の除外を検討する。"
+  quote: "Step 5: Possible hosts to consider for exclusion from monitoring include load balancers (or specific ports on load balancers) and NAT devices. These devices may create excessive and misleading events, which fill the FMC database."
+  src: "discovery-policy.txt"
+  title: "Network Discovery Policy"
+  qual: ["検討する"]
+- id: F529
+  q: "Q2.4"
+  s: "検出ポリシーを数日動かすと、OS、サーバ、アプリ、脆弱性の情報を含むホストの情報が見られる。"
+  quote: "After running a discovery policy for several days, you should see a network map and host profiles with details about the operating systems, servers, and client applications running in your environment, along with potential vulnerabilities that may be present based on these details."
+  src: "discovery-policy.txt"
+  title: "Network Discovery Policy"
+  qual: ["数日"]
+- id: F530
+  q: "Q2.4"
+  s: "FMCはホストの数の上限を超えると、既定では新しいホストの登録を止める。"
+  quote: "The FMC database has a limit of how many hosts and users it can store. If you exceed the host limits, by default, the FMC will stop inserting new hosts."
+  src: "discovery-policy.txt"
+  title: "Network Discovery Policy"
+  qual: ["既定では"]
+- id: F531
+  q: "Q2.4"
+  s: "FMCのホスト数の上限は機種で異なり、FMC 1700は50,000、FMC 4700は600,000である。"
+  quote: "Each FMC model has a different limit to how many hosts it can store: | Maximum network map size | FMC 1700 | FMC 2700 | FMC 4700 | FMCv | FMCv300 | Hosts | 50,000 | 150,000 | 600,000 | 50,000 | 150,000"
+  src: "discovery-policy.txt"
+  title: "Network Discovery Policy"
+  qual: []
+- id: F532
+  q: "Q2.4"
+  s: "7日間見えなかったホストはデータベースから期限切れになり、この期間は変更できる。"
+  quote: "Hosts which haven't been seen in seven days expire from the database, allowing more to be inserted. The host timeout length and host limit behavior can be modified by navigating to the Advanced tab of your network discovery policy."
+  src: "discovery-policy.txt"
+  title: "Network Discovery Policy"
+  qual: []
+- id: F533
+  q: "Q2.5"
+  s: "推奨ルールはSnort 3ではFMC 7.1以降で使え、7.0では使えない。"
+  quote: "Recommendations is an FMC in release 7.1 or higher supported feature for Snort 3, and it is not available in release 7.0."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: []
+- id: F534
+  q: "Q2.5"
+  s: "Snort 3では、侵入ポリシー上部のRecommendations層のNot in useから推奨ルールを設定する。"
+  quote: "Step 1: On the FMC, navigate to Policies > Intrusion. Click on the Snort 3 Version link for the policy you want to edit. Step 2: Click the Not in use button next to the Recommendations layer near the top of the policy."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: []
+- id: F535
+  q: "Q2.5"
+  s: "10.x向けの手順では、View Effective PolicyのRecommendationsタブでStart、Generate、Acceptの順に進む。"
+  quote: "Inside the Intrusion policy > View Effective policy > go to the Recommendations tab and click on Start > Generate. Review the generated rules and click on Accept."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: ["10.x向けの手順では"]
+- id: F536
+  q: "Q2.5"
+  s: "Accept Recommendations to Disable Rulesは、アラート過多か性能改善が必要な場合だけ有効にする。"
+  quote: "The Accept Recommendations to Disable Rules option allows Recommendations to disable rules written for vulnerabilities not found on hosts in your network. Only enable this option if you need to trim your rule set due to a high number of alerts or to improve inspection performance."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: ["場合だけ"]
+- id: F537
+  q: "Q2.5"
+  s: "Tenable連携の文書は、ルール無効化の受け入れは基本の保護を外し得るため、強く非推奨とする。"
+  quote: "Accept Recommendation to Disable Rules: When enabled, the system disables any rule that does not explicitly correspond to a vulnerability identified by Tenable. This option is strongly discouraged in all environments, as it can remove base protections which are recommended for all organizations."
+  src: "tenable-connector.txt"
+  title: "Tenable Connector"
+  qual: ["得る", "Tenable連携の文書は"]
+- id: F538
+  q: "Q2.5"
+  s: "対象のネットワークを空欄にすると、全IPv4・IPv6アドレスのホストが推奨の対象になる。"
+  quote: "As with Snort 2, leaving the Protected Networks blank includes all IPv4 and IPv6 addresses."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: ["空欄"]
+- id: F539
+  q: "Q2.5"
+  s: "Tenable連携の文書は、Security Levelは基本ポリシーより1段上を選ぶのを目安とする。"
+  quote: "Security Level: This setting determines how aggressive the system should be when selecting additional rules to enable. A general rule of thumb is to choose one level higher than the base policy you started with."
+  src: "tenable-connector.txt"
+  title: "Tenable Connector"
+  qual: ["目安", "Tenable連携の文書は"]
+- id: F540
+  q: "Q2.5"
+  s: "Snort 3の推奨で追加されるルールの動作は、Talosのポリシーでの状態を引き継ぐ。"
+  quote: "Another difference between Snort 2 and Snort 3 is that additional rules enabled by Recommendations will inherit their rule state from the Talos policy rather than always being set to Generate (alert), as is the case with the Snort 2 policy."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: []
+- id: F541
+  q: "Q2.5"
+  s: "推奨ルールは、System > Tools > Schedulingのタスクで、1〜2週間ごとの更新を予定できる。"
+  quote: "Step 5: To effectively use Recommendations they should be updated periodically. To do so, navigate to System (gear icon) > Tools > Scheduling. Click Add Task and add a Job Type of Cisco Recommended Rules as shown below. Figure 13: Cisco Recommended Rules Task Schedule this job to run every one or two weeks"
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: ["できる"]
+- id: F542
+  q: "Q2.5"
+  s: "侵入ポリシーの層は、基本、グループの上書き、推奨、ルールの上書きの順で、後ほど優先される。"
+  quote: "Intrusion policies contain up to four layers of rule state configuration: Base Policy > Group Overrides > Recommendations > Rule Overrides For any given rule, the setting in the rightmost layer takes precedence."
+  src: "tenable-connector.txt"
+  title: "Tenable Connector"
+  qual: []
+- id: F543
+  q: "Q2.6"
+  s: "インラインの構成ではPrevention、パッシブや遮断させない場合はDetectionを選ぶ。"
+  quote: "Step 4: Select an Inspection Mode. For an inline deployment select Prevention. For a passive deployment or if you do not want to allow the policy to drop traffic select Detection."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: []
+- id: F544
+  q: "Q2.6"
+  s: "Talosのネットワーク分析ポリシーはPreventionモードであり、TACへの相談前に変えないことが重要である。"
+  quote: "In addition, these poicies are all in Prevention mode as opposed to Detection mode. It is important that users do not change these settings before consuting with TAC."
+  src: "snort-3-adoption.txt"
+  title: "Snort 3 Adoption Guide"
+  qual: ["TACへの相談前に"]
+- id: F545
+  q: "Q2.6"
+  s: "Snortの侵入イベントなどのsyslog送信は、7.0以降、アクセス制御ポリシーのLoggingタブで設定する。"
+  quote: "Syslog alerting moved in release 7.0 from the Intrusion policy to the Access Control policy Logging tab. The functionality remains the same, but it can now be configured for both Snort version policies there."
+  src: "snort-3-adoption.txt"
+  title: "Snort 3 Adoption Guide"
+  qual: ["7.0以降"]
+- id: F546
+  q: "Q2.6"
+  s: "ログの外部保存では、新規の導入にはsyslogが推奨される。"
+  quote: "Syslog is recommended for any new deployments as it has the best performance scaling and is road mapped as the preferred logging configuration."
+  src: "logging-best-practices.txt"
+  title: "Logging Best Practices"
+  qual: ["新規の導入には"]
+- id: F601
+  q: "Q3.1"
+  s: "重要な資産への影響、繰り返す攻撃、C2通信の兆候、悪性ファイル転送を示すイベントを優先する。"
+  quote: "Prioritize intrusion and malware events that affect critical assets, show repeated exploit attempts, indicate command-and-control activity, or involve malicious file transfer."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: []
+- id: F602
+  q: "Q3.1"
+  s: "特定のルールが誤検知を頻発し、環境に当てはまらないと判断した場合は、ルールの状態を上書きする。"
+  quote: "This is often the case if you have a specific rule that is frequently generating false positive alerts and you determine that the rule does not apply to your environment. You can edit your policy and override a specific rule state in these cases to enable a rule (set it to block, drop, alert, etc.) or disable it as needed."
+  src: "intrusion-policy-73.txt"
+  title: "Intrusion Policy (Cisco Secure Firewall Threat Defense, includes Release 7.3 features)"
+  qual: ["場合は"]
+- id: F603
+  q: "Q3.1"
+  s: "Snortの既定の分類は優先度1〜4を持ち、1が最も重大で4が最も軽い。"
+  quote: "Snort's current default classifications use priority values 1-4, with 1 being the most severe and 4 being the least severe."
+  src: "snort-rules_options_general_classtype.txt"
+  title: "Snort 3 Rule Writing Guide: classtype"
+  qual: ["既定の分類"]
+- id: F604
+  q: "Q3.3"
+  s: "侵入イベントには、一致したパケット全体も記録され、分析で重要になる場合がある。"
+  quote: "The full matching packet is also captured in intrusion events, which can be critical for analysis."
+  src: "logging-best-practices.txt"
+  title: "Logging Best Practices"
+  qual: ["場合がある"]
+- id: F605
+  q: "Q3.3"
+  s: "Snort 3では、パケットの表示や保存は正規化した一部の項目を含み、完全なパケットデータではない。"
+  quote: "| Intrusion event packet view | Packet view/download includes select normalized fields not complete packet data"
+  src: "snort-3-adoption.txt"
+  title: "Snort 3 Adoption Guide"
+  qual: ["Snort 3では"]
+- id: F606
+  q: "Q3.3"
+  s: "7.0.1以降のSnort 3では、パケットビューからルールの有効化、無効化、抑制、しきい値の設定ができる。"
+  quote: "| Enable/disable/suppress/threshold from analysis packet view | Available (7.0.1)"
+  src: "snort-3-adoption.txt"
+  title: "Snort 3 Adoption Guide"
+  qual: ["7.0.1以降"]
+- id: F607
+  q: "Q3.3"
+  s: "Unified Eventsでは、行の左端の記号でイベントの詳細を開き、Snortルールやルールを起こしたURLを確認できる。"
+  quote: "To view the details of a particular event, click on the angle bracket on the left-most side of the event row. Event details will pop up on the right side as below. Event Details Scroll down through the Event Details to view further details such as the Snort rule, the URL triggering the rule, etc."
+  src: "snortml-machine-learning-based-exploit-detection.txt"
+  title: "SnortML: Machine Learning-based Exploit Detection"
+  qual: []
+- id: F608
+  q: "Q3.4"
+  s: "侵入ポリシーでは、ルールの既定の動作、CVE番号、GID、SID、割り当てられたグループを確認できる。"
+  quote: "The default action for the rules, the CVE number, GID, SID, assigned rule groups, etc. can be viewed within the Intrusion policy."
+  src: "threat-capabilities-of-cisco-secure-firewall.txt"
+  title: "Threat Capabilities of Cisco Secure Firewall"
+  qual: []
+- id: F609
+  q: "Q3.4"
+  s: "Talosのルールは通常週2回公開され、重要な更新は定例外に公開される場合もある。"
+  quote: "Talos rules are released twice a week as part of the normal release cycle and can also be released out of cycle for critical rule updates."
+  src: "snort-3-adoption.txt"
+  title: "Snort 3 Adoption Guide"
+  qual: ["通常", "場合もある"]
+- id: F610
+  q: "Q3.5"
+  s: "ホストの情報は、OS、アプリ、サービス、ユーザー、脆弱性を示し、侵入イベントの分析に使える。"
+  quote: "Host Profiles provide the operating-system, application, service, user, and vulnerability context used by Cisco Recommendations and intrusion-event analysis."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: []
+- id: F611
+  q: "Q3.5"
+  s: "通信が想定どおりでないときは、Analysis > Unified Eventsで接続イベントの動作を確認する。"
+  quote: "Navigate to Analysis > Unified Events and verify that you can see connection events related to your activity. Then confirm that the action for that event is what you expect (e.g. allowed/blocked)."
+  src: "access-control-policy.txt"
+  title: "Access Control Policy"
+  qual: []
+- id: F612
+  q: "Q3.6"
+  s: "WEIRDが記録する異常な通信の振る舞いは、Snortの組み込みinspectorのルールが生成する。"
+  quote: "WEIRD records unusual or anomalous network behavior that does not conform to expected protocol norms. These events are generated by built-in Snort inspector rules."
+  src: "advanced-logging.txt"
+  title: "Advanced Logging"
+  qual: []
+- id: F613
+  q: "Q3.6"
+  s: "ポートスキャンのイベント(GID 122)は、侵入ポリシーのGID 122のルールの動作を変えても影響を受けない。"
+  quote: "While there are Snort 3 intrusion rules for the portscan inspector (GID:122) these rules do NOT have to be enabled for these intrusion events to trigger. Changing the rule action in the Snort 3 Intrusion policy for GID:122 rules has no impact on alerting or port scan detection behavior."
+  src: "port-scan-detection.txt"
+  title: "Port Scan Detection (Release 7.2)"
+  qual: []
+- id: F614
+  q: "Q3.6"
+  s: "ポートスキャンイベントのパケットは実物ではなく、システムが生成する擬似パケットである。"
+  quote: "This is not an actual packet, this is called a pseudo packet. When the port scan event is triggered, the system generates a simulated packet containing fields such as the source/destination IP, port, protocol, etc."
+  src: "port-scan-detection.txt"
+  title: "Port Scan Detection (Release 7.2)"
+  qual: []
+- id: F615
+  q: "Q3.6"
+  s: "Elephant flowはCPUを大きく消費し、遅延の増加やパケットの落ちを招く場合がある。"
+  quote: "Elephant flows are important because they can potentially consume an inordinate amount of CPU resources. This can impact other competing flows for detection resources and cause issues such as increased latency or packet drops."
+  src: "elephant-flow-throttling.txt"
+  title: "Elephant Flow Throttling (Release 7.2)"
+  qual: ["場合がある"]
+- id: F616
+  q: "Q3.6"
+  s: "性能の確認では、機器の状態をTroubleshooting > Health > Monitorで監視できる。"
+  quote: "Compare event volume, application health, throughput, and Snort resource utilization before and after major inspection changes. Device Health can be monitored under Troubleshooting > Health > Monitor > Selecting the Device."
+  src: "threat-protection-best-practices.txt"
+  title: "Threat Protection Best Practices (Cisco Secure Firewall, references Management Center 10.x)"
+  qual: []
+- id: F617
+  q: "Q3.7"
+  s: "Tenable連携は、ホストとCVEの対応をファイアウォールの管理側のホスト情報に取り込む。"
+  quote: "The connector synchronizes host-to-CVE mappings from Tenable into your firewall manager's internal host database, and additionally creates a dynamic object representing all known-vulnerable hosts."
+  src: "tenable-connector.txt"
+  title: "Tenable Connector"
+  qual: []
+- id: F618
+  q: "Q3.7"
+  s: "SnortMLのルールはGID 411で、ルールのメッセージの先頭に(snort_ml)が付く。"
+  quote: "The SnortML IPS rules have GID: 411and rule message: prepended with '(snort_ml)'. GID stands for Generator ID which identifies the source or subsystem generator behind the rule."
+  src: "threat-capabilities-of-cisco-secure-firewall.txt"
+  title: "Threat Capabilities of Cisco Secure Firewall"
+  qual: []
+- id: F619
+  q: "Q3.7"
+  s: "SnortMLのルールは、基本ポリシーがMaximum Detection以外なら、既定で無効とする解説がある。"
+  quote: "The SnortML rule is enabled by default when using the base intrusion policy Maximum Detection. If the base intrusion policy used in your configuration is other than Maximum Detection, the SnortML rule will be disabled by default."
+  src: "snortml-machine-learning-based-exploit-detection.txt"
+  title: "SnortML: Machine Learning-based Exploit Detection"
+  qual: ["既定で"]
+- id: F620
+  q: "Q3.7"
+  s: "10.1版では、SnortMLはSecurity Over Connectivityの侵入ポリシーでも既定で有効になった。"
+  quote: "As of 10.1, the latency impact of SnortML has now been reduced so far that it has been enabled by default in our Security Over Connectivity intrusion policy."
+  src: "whats-new-in-101.txt"
+  title: "What's New in 10.1"
+  qual: ["10.1版では"]
