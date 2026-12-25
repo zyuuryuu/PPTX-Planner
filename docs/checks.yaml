@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 281
+count: 282
 checks:
 
 # ---- 工程0
@@ -167,6 +167,15 @@ checks:
   target: "素材台帳: `testimony` の `verified`、`confirmation`"
   check: "`verified: true` の `testimony` に、本人に確かめた記録(`confirmation`)がある。記録のないものは `verified: false` である"
   judge: machine
+
+- id: K01-32
+  stage: 1
+  group: "素材台帳"
+  target: "素材台帳: `statement`、`qualifiers`"
+  check: "事実の文と限定が、[文章の書き方](writing.md)の機械で測る検査のうち、助詞と「の」の連続、冗長な言い回し、直訳調と比喩、公用文の表記の検査を通る。出典の文字(`quote`)は見ない"
+  judge: machine
+  refers: [KX-03, KX-05, KX-08, KX-20]
+  note: "後の工程が事実の文と限定を写すため、直訳調が下流に広がった。詳しい版の試行では、446件のうち96件に「の」の連続があり、検査がなかったため足した。"
 
 - id: K01-14
   stage: 1
@@ -486,7 +495,7 @@ checks:
   target: "主張の骨子: `answer`、`summary`、主張"
   check: "`answer`、`summary`、各主張が、[文章の書き方](writing.md)の機械で測る検査と、[使う語彙](terms.md)の検査を通る。新しい語は、語彙表に登録されている"
   judge: machine
-  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
+  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
 
 - id: K02-26
   stage: 2
@@ -584,7 +593,7 @@ checks:
   target: "章構成: 章と節の題と要点"
   check: "章と節の題と要点が、[文章の書き方](writing.md)の機械で測る検査と、[使う語彙](terms.md)の検査を通る"
   judge: machine
-  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
+  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
 
 - id: K03-12
   stage: 3
@@ -756,7 +765,7 @@ checks:
   target: "ストーリーライン: 題と要点"
   check: "題と要点が、[文章の書き方](writing.md)の機械で測る検査と、[使う語彙](terms.md)の検査を通る。新しい語は、語彙表に登録されている"
   judge: machine
-  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
+  refers: [KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22]
 
 - id: K04-16
   stage: 4
@@ -1919,9 +1928,9 @@ checks:
   defined_in: writing.md#機械で測るもの
 
 - id: KX-03
-  stage: [2, 3, 4, 7]
+  stage: [1, 2, 3, 4, 7]
   group: "文の機械の検査"
-  target: "読み手に見せる文"
+  target: "読み手に見せる文と、素材台帳の事実の文(工程1)"
   check: "「の」の連続と、同じ助詞の重なりが、連続する回数の上限以下である"
   judge: machine
   defined_in: writing.md#機械で測るもの
@@ -1930,14 +1939,14 @@ checks:
   stage: [2, 3, 4, 7]
   group: "文の機械の検査"
   target: "読み手に見せる文"
-  check: "漢字の連なりが、連続する字数の上限以下である"
+  check: "漢字の連なりが字数の上限以下で、名詞の連なりが語の数の上限以下である。語彙表の語と `allowed` の語は、一つと数える"
   judge: machine
   defined_in: writing.md#機械で測るもの
 
 - id: KX-05
-  stage: [2, 3, 4, 7]
+  stage: [1, 2, 3, 4, 7]
   group: "文の機械の検査"
-  target: "読み手に見せる文"
+  target: "読み手に見せる文と、素材台帳の事実の文(工程1)"
   check: "辞書にある冗長な言い回しを含まない"
   judge: machine
   defined_in: writing.md#機械で測るもの
@@ -1959,10 +1968,10 @@ checks:
   defined_in: writing.md#機械で測るもの
 
 - id: KX-08
-  stage: [2, 3, 4, 7]
+  stage: [1, 2, 3, 4, 7]
   group: "文の機械の検査"
-  target: "読み手に見せる文"
-  check: "辞書にある、LLMに多い語を含まない"
+  target: "読み手に見せる文と、素材台帳の事実の文(工程1)"
+  check: "辞書にある、直訳調の言い回しと比喩を含まない"
   judge: machine
   defined_in: writing.md#機械で測るもの
 
@@ -1970,17 +1979,19 @@ checks:
   stage: [2, 3, 4, 7]
   group: "文の機械の検査"
   target: "読み手に見せる文"
-  check: "ぼかし(「など」「等」「といった」)の数が、上限以下である"
+  check: "ぼかし(「など」「等」「といった」)が、1文に1回以下である"
   judge: machine
   defined_in: writing.md#機械で測るもの
 
 - id: KX-10
   stage: [2, 3, 4, 7]
   group: "文の機械の検査"
-  target: "読み手に見せる文"
-  check: "「また」「さらに」「加えて」で始まる文の割合が、上限以下である"
+  target: "スライド仕様の中身: 見出し(`label`)"
+  check: "見出しが体言止めである。「〜か」で終わる問いは除く。当たれば警告とする"
   judge: machine
-  defined_in: writing.md#機械で測るもの
+  level: warning
+  defined_in: writing.md#文の決まり
+  note: "オーナーが、適切な体言止めを求めたため足した(2026-12-25)。前にこの番号にあった検査(「また」「さらに」で始まる文の割合)は、上限が決まらず動いていなかったため、廃止した。"
 
 - id: KX-11
   stage: [2, 3, 4, 7]
@@ -2055,9 +2066,9 @@ checks:
   defined_in: terms.md
 
 - id: KX-20
-  stage: [2, 3, 4, 7]
+  stage: [1, 2, 3, 4, 7]
   group: "文の機械の検査"
-  target: "読み手に見せる文"
+  target: "読み手に見せる文と、素材台帳の事実の文(工程1)"
   check: "「公用文作成の考え方」(令和4年 文化審議会建議)の表記と用語の辞書に当たる語句がない"
   judge: machine
   defined_in: writing.md#公用文作成の考え方

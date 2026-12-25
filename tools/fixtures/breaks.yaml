@@ -919,6 +919,41 @@ cases:
   - file: 03-chapters.yaml
     old: 'title: 問い合わせの件数'
     new: 'title: 経費精算問合件数増加傾向分析'
+- check: KX-04
+  how: 節の題で、名詞を四つつなげる
+  stage: 3
+  edits:
+  - file: 03-chapters.yaml
+    old: 'title: 問い合わせの件数'
+    new: 'title: システム操作画面メニュー'
+- check: KX-09
+  how: 1つの要点に「など」を2回書く
+  stage: 4
+  edits:
+  - file: 04-storyline.yaml
+    old: 'point: 応答率は、2024年度の81%から19ポイント下がった'
+    new: 'point: 応答率などは、2024年度の81%などから19ポイント下がった'
+- check: KX-10
+  how: 図の見出しを文にする
+  stage: 7
+  edits:
+  - file: 07-slides/ch1.yaml
+    old: 'label: 応答した着信'
+    new: 'label: 着信に応答した'
+- check: KX-08
+  how: 素材台帳の事実の文に、比喩を書く
+  stage: 1
+  edits:
+  - file: 01-sources.yaml
+    old: 'statement: 経費精算システムの申請画面'
+    new: 'statement: 経費精算の土台になる申請画面'
+- check: KX-03
+  how: 素材台帳の事実の文に、「の」を続ける
+  stage: 1
+  edits:
+  - file: 01-sources.yaml
+    old: 'statement: 経費精算システムの申請画面'
+    new: 'statement: 経費精算システムの申請の画面'
 - check: KX-13
   how: 題に句点を付け、動詞で終える
   stage: 4

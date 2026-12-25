@@ -250,7 +250,7 @@ docs に書き方の定めがないため、道具が次の書式で読む。
 
 | 対象 | 決めたこと |
 |---|---|
-| `style.yaml` の上限 | `limits` の下に置く。`max_claims`(主張の数)、`summary_max_chars`(要約の文の字数)、`title_max_chars`(題の字数)、`point_max_chars`(要点の字数)、`section_max_slides`、`section_summary_min_slides`、`max_commas`(1文の読点の数)、`max_kanji_run`(漢字の連なり)。ない値を使う検査は、不合格になる |
+| `style.yaml` の上限 | `limits` の下に置く。`max_claims`(主張の数)、`summary_max_chars`(要約の文の字数)、`title_max_chars`(題の字数)、`point_max_chars`(要点の字数)、`section_max_slides`、`section_summary_min_slides`、`max_commas`(1文の読点の数)、`max_kanji_run`(漢字の連なり)、`max_noun_run`(名詞の連なり)。ない値を使う検査は、不合格になる |
 | `style.yaml` の要点の位置 | [工程6](../docs/stages/06-patterns.md)の例の通り、最上位の `point_position` に置く |
 | 資料の型の定義 | 付属する定義は docs/deck-types.md から読む。資料用の定義は `definitions/deck-type.yaml`(定義1件) |
 | 型の定義 | 付属する型の候補の表(識別子、区分、土台、含意)を docs/patterns.md から読む。`expresses` などは表にないため、資料の定義 `definitions/patterns.yaml`(定義の並び)に書く。同じ `id` は、資料の定義が上書きする |

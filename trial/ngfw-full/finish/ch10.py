@@ -60,7 +60,7 @@ def summary_(prs, d):
 
 SLIDES = {
     "ch10-cover": ("e5ba6c1b", cover_),
-    "ch10-s1": ("1465cd9f", s1),
+    "ch10-s1": ("5c5eb31f", s1),
     "ch10-s2": ("3112f781", s2),
     "ch10-s3": ("64a2f535", s3),
     "ch10-s4": ("df3cbbc8", s4),
