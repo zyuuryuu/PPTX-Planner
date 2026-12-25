@@ -1,0 +1,380 @@
+# checks/check-patterns-machine--all--1.yaml
+task: check-patterns-machine
+target:
+- style.yaml
+- terms.yaml
+commit: aeef0c3
+round: 1
+results:
+- check: K06-23
+  item: production
+  verdict: pass
+  quote: 'production: manuscript'
+- check: K06-22
+  item: T-base-policy
+  verdict: pass
+  quote: '基本ポリシー: defined_in: ch1-s1'
+- check: K06-22
+  item: T-recommended-rule
+  verdict: pass
+  quote: '推奨ルール: defined_in: ch1-s4'
+- check: K06-22
+  item: T-host-info
+  verdict: pass
+  quote: 'ホストの情報: defined_in: ch1-s4'
+- check: K06-22
+  item: T-discovery
+  verdict: pass
+  quote: 'ネットワーク検出: defined_in: ch1-s4'
+- check: K06-22
+  item: T-variable
+  verdict: pass
+  quote: '変数: defined_in: ch1-s2'
+- check: K06-22
+  item: T-detection-mode
+  verdict: pass
+  quote: '検知モード: defined_in: ch1-s5'
+- check: K06-22
+  item: T-prevention-mode
+  verdict: pass
+  quote: '防御モード: defined_in: ch1-s5'
+- check: K06-22
+  item: T-impact-level
+  verdict: pass
+  quote: '影響レベル: defined_in: ch2-s1'
+- check: K06-22
+  item: T-packet-view
+  verdict: pass
+  quote: 'パケットビュー: defined_in: ch2-s3'
+- check: K06-22
+  item: T-threshold
+  verdict: pass
+  quote: 'しきい値: defined_in: ch3-s4'
+- check: K06-22
+  item: T-suppression
+  verdict: pass
+  quote: '抑制: defined_in: ch3-s4'
+- check: K06-22
+  item: T-eve
+  verdict: pass
+  quote: 'EVE: defined_in: ch4-s1'
+- check: K06-22
+  item: T-ignore-scanner
+  verdict: pass
+  quote: 'Ignore Scanner: defined_in: ch4-s5'
+- check: K06-22
+  item: T-ignore-target
+  verdict: pass
+  quote: 'Ignore Target: defined_in: ch4-s5'
+- check: K06-22
+  item: T-si
+  verdict: pass
+  quote: 'Security Intelligence: defined_in: ch4-s6'
+- check: K06-22
+  item: T-do-not-block
+  verdict: pass
+  quote: 'Do Not Block: defined_in: ch4-s7'
+- check: K06-22
+  item: T-clean-list
+  verdict: pass
+  quote: 'クリーンリスト: defined_in: ch4-s10'
+- check: K06-22
+  item: T-eve-monitor
+  verdict: pass
+  quote: '監視モード: defined_in: ch4-s1'
+- check: K06-22
+  item: T-eve-protect
+  verdict: pass
+  quote: '保護モード: defined_in: ch4-s1'
+- check: K06-22
+  item: T-scan-detect
+  verdict: pass
+  quote: '検出モード: defined_in: ch4-s3'
+- check: K06-22
+  item: T-sensitivity
+  verdict: pass
+  quote: '感度: defined_in: ch4-s3'
+- check: K06-22
+  item: T-custom-feed
+  verdict: pass
+  quote: '独自のフィード: defined_in: ch4-s6'
+- check: K06-22
+  item: T-rollback
+  verdict: pass
+  quote: 'ロールバック: defined_in: ch5-s2'
+- check: K06-22
+  item: T-lsp
+  verdict: pass
+  quote: 'LSP: defined_in: ch5-s3'
+- check: K06-18
+  item: T-false-positive
+  verdict: pass
+  quote: '誤検知: defined_in: None、no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う'
+- check: K06-18
+  item: T-miss
+  verdict: pass
+  quote: '検知漏れ: defined_in: None、no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う'
+- check: K06-18
+  item: T-tuning
+  verdict: pass
+  quote: '調整: defined_in: None、no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う'
+- check: K06-18
+  item: T-base-policy
+  verdict: pass
+  quote: '基本ポリシー: defined_in: ch1-s1、no_definition: None'
+- check: K06-18
+  item: T-intrusion-policy
+  verdict: pass
+  quote: '侵入ポリシー: defined_in: None、no_definition: ブリーフの「読み手が既に知っていること」にある'
+- check: K06-18
+  item: T-rule
+  verdict: pass
+  quote: 'ルール: defined_in: None、no_definition: ブリーフの「読み手が既に知っていること」にある'
+- check: K06-18
+  item: T-recommended-rule
+  verdict: pass
+  quote: '推奨ルール: defined_in: ch1-s4、no_definition: None'
+- check: K06-18
+  item: T-host-info
+  verdict: pass
+  quote: 'ホストの情報: defined_in: ch1-s4、no_definition: None'
+- check: K06-18
+  item: T-discovery
+  verdict: pass
+  quote: 'ネットワーク検出: defined_in: ch1-s4、no_definition: None'
+- check: K06-18
+  item: T-variable
+  verdict: pass
+  quote: '変数: defined_in: ch1-s2、no_definition: None'
+- check: K06-18
+  item: T-detection-mode
+  verdict: pass
+  quote: '検知モード: defined_in: ch1-s5、no_definition: None'
+- check: K06-18
+  item: T-prevention-mode
+  verdict: pass
+  quote: '防御モード: defined_in: ch1-s5、no_definition: None'
+- check: K06-18
+  item: T-event
+  verdict: pass
+  quote: '侵入イベント: defined_in: None、no_definition: ブリーフの「読み手が既に知っていること」にある'
+- check: K06-18
+  item: T-impact-level
+  verdict: pass
+  quote: '影響レベル: defined_in: ch2-s1、no_definition: None'
+- check: K06-18
+  item: T-packet-view
+  verdict: pass
+  quote: 'パケットビュー: defined_in: ch2-s3、no_definition: None'
+- check: K06-18
+  item: T-threshold
+  verdict: pass
+  quote: 'しきい値: defined_in: ch3-s4、no_definition: None'
+- check: K06-18
+  item: T-suppression
+  verdict: pass
+  quote: '抑制: defined_in: ch3-s4、no_definition: None'
+- check: K06-18
+  item: T-eve
+  verdict: pass
+  quote: 'EVE: defined_in: ch4-s1、no_definition: None'
+- check: K06-18
+  item: T-port-scan
+  verdict: pass
+  quote: 'ポートスキャン: defined_in: None、no_definition: ブリーフの「読み手が既に知っていること」にある'
+- check: K06-18
+  item: T-ignore-scanner
+  verdict: pass
+  quote: 'Ignore Scanner: defined_in: ch4-s5、no_definition: None'
+- check: K06-18
+  item: T-ignore-target
+  verdict: pass
+  quote: 'Ignore Target: defined_in: ch4-s5、no_definition: None'
+- check: K06-18
+  item: T-si
+  verdict: pass
+  quote: 'Security Intelligence: defined_in: ch4-s6、no_definition: None'
+- check: K06-18
+  item: T-do-not-block
+  verdict: pass
+  quote: 'Do Not Block: defined_in: ch4-s7、no_definition: None'
+- check: K06-18
+  item: T-clean-list
+  verdict: pass
+  quote: 'クリーンリスト: defined_in: ch4-s10、no_definition: None'
+- check: K06-18
+  item: T-eve-monitor
+  verdict: pass
+  quote: '監視モード: defined_in: ch4-s1、no_definition: None'
+- check: K06-18
+  item: T-eve-protect
+  verdict: pass
+  quote: '保護モード: defined_in: ch4-s1、no_definition: None'
+- check: K06-18
+  item: T-scan-detect
+  verdict: pass
+  quote: '検出モード: defined_in: ch4-s3、no_definition: None'
+- check: K06-18
+  item: T-sensitivity
+  verdict: pass
+  quote: '感度: defined_in: ch4-s3、no_definition: None'
+- check: K06-18
+  item: T-custom-feed
+  verdict: pass
+  quote: '独自のフィード: defined_in: ch4-s6、no_definition: None'
+- check: K06-18
+  item: T-rollback
+  verdict: pass
+  quote: 'ロールバック: defined_in: ch5-s2、no_definition: None'
+- check: K06-18
+  item: T-lsp
+  verdict: pass
+  quote: 'LSP: defined_in: ch5-s3、no_definition: None'
+- check: K06-21
+  item: T-false-positive
+  verdict: pass
+  quote: '誤検知: 害のない通信やファイルを、脅威として検知するか遮断すること'
+- check: K06-21
+  item: T-miss
+  verdict: pass
+  quote: '検知漏れ: 攻撃の通信やファイルを、検知できないこと'
+- check: K06-21
+  item: T-tuning
+  verdict: pass
+  quote: '調整: 誤検知を減らすために、設定を変えること'
+- check: K06-21
+  item: T-base-policy
+  verdict: pass
+  quote: '基本ポリシー: 侵入ポリシーの土台として選ぶ、Cisco が付属で出すポリシー'
+- check: K06-21
+  item: T-intrusion-policy
+  verdict: pass
+  quote: '侵入ポリシー: 侵入防御のルールと動作をまとめた設定'
+- check: K06-21
+  item: T-rule
+  verdict: pass
+  quote: 'ルール: 攻撃の通信を見つける条件と、一致したときの動作の組'
+- check: K06-21
+  item: T-recommended-rule
+  verdict: pass
+  quote: '推奨ルール: ホストの情報をもとに、有効にするルールを提案する機能'
+- check: K06-21
+  item: T-host-info
+  verdict: pass
+  quote: 'ホストの情報: ネットワーク検出が集めた、ホストの OS、サービス、脆弱性などの情報'
+- check: K06-21
+  item: T-discovery
+  verdict: pass
+  quote: 'ネットワーク検出: 通信を見て、ホストやアプリケーションの情報を集める機能'
+- check: K06-21
+  item: T-variable
+  verdict: pass
+  quote: '変数: ルールが対象のネットワークやポートを指すために使う値'
+- check: K06-21
+  item: T-detection-mode
+  verdict: pass
+  quote: '検知モード: Block のルールに一致しても、イベントだけを出す検査のモード'
+- check: K06-21
+  item: T-prevention-mode
+  verdict: pass
+  quote: '防御モード: 見つけた脅威の通信を遮断するモード。侵入防御とポートスキャンの検出にある'
+- check: K06-21
+  item: T-event
+  verdict: pass
+  quote: '侵入イベント: ルールに一致した通信の記録'
+- check: K06-21
+  item: T-impact-level
+  verdict: pass
+  quote: '影響レベル: 侵入のデータと、ホストの情報や脆弱性との関連を示す段階'
+- check: K06-21
+  item: T-packet-view
+  verdict: pass
+  quote: 'パケットビュー: 侵入イベントを起こしたパケットの情報を示す画面'
+- check: K06-21
+  item: T-threshold
+  verdict: pass
+  quote: 'しきい値: 一定の時間に出すイベントの件数を限る設定'
+- check: K06-21
+  item: T-suppression
+  verdict: pass
+  quote: '抑制: ルールか、送信元か宛先ごとに、イベントを出さない設定'
+- check: K06-21
+  item: T-eve
+  verdict: pass
+  quote: 'EVE: 暗号化された通信を復号せずに見て、送信元のアプリケーションや脅威を推定する機能'
+- check: K06-21
+  item: T-port-scan
+  verdict: pass
+  quote: 'ポートスキャン: 開いているポートやホストを探すために、多くの宛先に接続を試みること'
+- check: K06-21
+  item: T-ignore-scanner
+  verdict: pass
+  quote: 'Ignore Scanner: ポートスキャンの検出で、送信元として無視するホストのリスト'
+- check: K06-21
+  item: T-ignore-target
+  verdict: pass
+  quote: 'Ignore Target: ポートスキャンの検出で、宛先として無視するホストのリスト'
+- check: K06-21
+  item: T-si
+  verdict: pass
+  quote: 'Security Intelligence: 評価の悪い IP アドレス、URL、ドメインの通信を、早い段階で遮断する機能'
+- check: K06-21
+  item: T-do-not-block
+  verdict: pass
+  quote: 'Do Not Block: Security Intelligence の遮断から外す、IP アドレスや URL のリスト'
+- check: K06-21
+  item: T-clean-list
+  verdict: pass
+  quote: 'クリーンリスト: SHA-256 の値を登録したファイルを、クリーンの判定として扱うリスト'
+- check: K06-21
+  item: T-eve-monitor
+  verdict: pass
+  quote: '監視モード: EVE で、通信を遮断せずに、結果だけを見るモード'
+- check: K06-21
+  item: T-eve-protect
+  verdict: pass
+  quote: '保護モード: EVE で、脅威の信頼度がしきい値以上の通信を遮断するモード'
+- check: K06-21
+  item: T-scan-detect
+  verdict: pass
+  quote: '検出モード: ポートスキャンの検出で、通信を遮断せずに、イベントを出すモード'
+- check: K06-21
+  item: T-sensitivity
+  verdict: pass
+  quote: '感度: ポートスキャンをどれだけ見つけやすくするかの段階。Low、Medium、High がある'
+- check: K06-21
+  item: T-custom-feed
+  verdict: pass
+  quote: '独自のフィード: Security Intelligence に、利用する組織が自分で加える、宛先の一覧'
+- check: K06-21
+  item: T-rollback
+  verdict: pass
+  quote: 'ロールバック: 機器の設定を、前に配備した版に戻す操作'
+- check: K06-21
+  item: T-lsp
+  verdict: pass
+  quote: 'LSP: Snort 3 のルールの更新をまとめたパッケージ'
+- check: KX-24
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-25
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-26
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-29
+  verdict: pass
+  quote: 載せない約束がない
+- check: KX-33
+  verdict: pass
+  quote: 言い方の求めがない
+- check: KX-31
+  verdict: pass
+  quote: 依頼者の答えの記録(requests/A*.md)がない
+- check: KX-30
+  verdict: pass
+  quote: 約束の一覧をまだコミットしていない
+- check: KX-27
+  verdict: pass
+  quote: 位置を約束したものがない

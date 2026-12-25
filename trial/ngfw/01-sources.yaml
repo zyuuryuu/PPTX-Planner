@@ -1,0 +1,1595 @@
+- id: F001
+  statement: 有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込みである
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: policies with more enabled rules will likely require more tuning after deployment to reduce False Positive alerts
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 見込み
+  origin: Cisco
+  answers:
+  - Q1.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F002
+  statement: Balanced Security and Connectivity が、推奨される基本ポリシーである
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: The system uses the Balanced Security and Connectivity policies and settings as defaults in most cases and is the recommended policy.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F003
+  statement: Maximum Detection は、検知の範囲の試験と、パッシブの構成でだけ推奨される
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: It is recommended only for coverage testing and in passive deployment scenarios.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 検知の範囲の試験と、パッシブの構成
+  origin: Cisco
+  answers:
+  - Q1.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F004
+  statement: HOME_NET と EXTERNAL_NET の既定値は any で、誤検知が増える場合がある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: The default value for both variables is “any” which means any IPv4 or IPv6 address. While this ensures complete traffic inspection, it is not as efficient and may result in additional false positive detections.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  answers:
+  - Q1.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F005
+  statement: HOME_NET に、ファイアウォールが守るネットワークを設定する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Set $HOME_NET to the networks protected by the firewall.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F006
+  statement: HOME_NET のほかの変数の値は、変えないことが推奨される
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: It is recommended to not change any variable values other than $HOME_NET.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F007
+  statement: 内部の機器で誤検知が多すぎる場合は、EXTERNAL_NET から HOME_NET を除くことを検討する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: If you are getting too many false positives on your internal devices, consider modifying the $EXTERNAL_NET variable to exclude $HOME_NET.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 内部の機器で誤検知が多すぎる場合
+  origin: Cisco
+  answers:
+  - Q1.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F008
+  statement: 推奨ルールの機能は、ホストの情報を使い、どのルールが環境に当てはまるかを決める
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: The Recommendations feature uses this host database to determine which Snort rules apply to your environment.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: supports
+  verified: true
+- id: F009
+  statement: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Run Cisco Recommendations after Network Discovery has collected representative host data. Review the proposed rule changes before applying them and refresh recommendations after major environment changes.
+  source_file: sources/bp.txt
+  qualifiers:
+  - ネットワーク検出が代表的なホストの情報を集めた後
+  origin: Cisco
+  answers:
+  - Q1.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F010
+  statement: 境界の機器だけの構成では、内部の通信が十分に見えず、正確なホストの情報を得られないおそれがある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: If your firewall deployment consists only of edge devices, they probably do not have exposure to enough internal host traffic to provide accurate host data.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 境界の機器だけの構成
+  - おそれがある
+  origin: Cisco
+  answers:
+  - Q1.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: contradicts
+  verified: true
+- id: F011
+  statement: 既定のネットワーク検出のルールは、アプリケーションだけを検出し、ホストとユーザーは検出しない
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/discovery-policy
+  as_of: 2026-08
+  superseded_by: null
+  quote: The system ships with a discovery rule that enables application discovery for all traffic. However, by default, host and user discovery is not defined.
+  source_file: sources/discovery-policy.txt
+  qualifiers:
+  - 既定
+  origin: Cisco
+  answers:
+  - Q1.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F012
+  statement: 検知モードでは、Block のルールに一致してもアラートだけを出す
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Detection —Triggered Block rules create an alert.
+  qualifiers:
+  - 検知モード
+  origin: Cisco
+  answers:
+  - Q1.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F013
+  statement: 防御モードを選ぶ前に、Block のルールをアラートだけにして、誤検知の多いルールを見つける方法がある
+  kind: fact
+  source: Create a Custom Snort 3 Intrusion Policy(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_creating_custom_snort3_intrusion_pol.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Before selecting the prevention mode, you might want block rules to alert only so you can identify rules that cause many false positives.
+  qualifiers:
+  - 防御モードを選ぶ前
+  origin: Cisco
+  answers:
+  - Q1.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F014
+  statement: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: color indicates the correlation between intrusion data, network discovery data, and vulnerability information.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F015
+  statement: 影響レベルが Vulnerable になる条件の1つは、送信元か宛先のホストがネットワークマップにあり、脆弱性がホストに対応付いていることである
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: the source or the destination host is in the network map, and a vulnerability is mapped to the host
+  qualifiers:
+  - 条件の1つ
+  origin: Cisco
+  answers:
+  - Q2.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F016
+  statement: 影響レベルが Unknown Target のとき、送信元か宛先の、監視の対象のネットワークにあるホストが、ネットワークマップにない
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Either the source or destination host is on a monitored network, but there is no entry for the host in the network map.
+  qualifiers:
+  - 影響レベルが Unknown Target のとき
+  origin: Cisco
+  answers:
+  - Q2.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F017
+  statement: パケットビューは、イベントを起こしたルールに関わるパケットの情報を示す
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: A packet view provides information about the packet data associated with the rule that generated an intrusion event.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F018
+  statement: パケットの転送を無効にした機器のイベントでは、パケットビューにパケットの情報が入らない
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: The packet view on a Secure Firewall Management Center does not contain packet information when the Transfer Packets option is disabled for the device detecting the event.
+  qualifiers:
+  - パケットの転送を無効にした機器
+  origin: Cisco
+  answers:
+  - Q2.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F019
+  statement: 件数の多い侵入イベントでは、攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤りのどれが原因かを判断する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: For high-volume intrusion events, determine whether the cause is an attack, a vulnerable service, expected application behavior, a scanner, a protocol-detection issue, or an incorrect variable.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 件数の多い侵入イベント
+  origin: Cisco
+  answers:
+  - Q2.2
+  stance:
+    H1: supports
+    H2: contradicts
+    H3: contradicts
+  verified: true
+- id: F020
+  statement: 件数が多いという理由だけで、ルールを無効にしない。先に、反応する理由と、ポリシーの範囲、変数、アプリケーションの検出、しきい値の直しが要るかを確かめる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Do not disable a signature only because it is noisy. First determine why it is firing and whether the policy scope, variables, application detection, or threshold should be corrected.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 件数が多いという理由だけ
+  origin: Cisco
+  answers:
+  - Q2.2
+  stance:
+    H1: neutral
+    H2: contradicts
+    H3: neutral
+  verified: true
+- id: F021
+  statement: NetFlow のデータから加えたホストには OS の情報がなく、影響レベルを Vulnerable にできない
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Because no operating system information is available for hosts added to the network map from NetFlow data, the system cannot assign Vulnerable (impact level 1: red) impact levels for intrusion events involving those hosts.'
+  qualifiers:
+  - NetFlow のデータから加えたホスト
+  origin: Cisco
+  answers:
+  - Q2.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F022
+  statement: 受動的な検出でホストの情報が不正確なときは、機器の置き場所を見直す
+  kind: fact
+  source: Network Discovery Overview(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/discovery-overview.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: If passive detection inaccurately identifies your network assets, consider the placement of your managed devices.
+  qualifiers:
+  - 受動的な検出でホストの情報が不正確なとき
+  origin: Cisco
+  answers:
+  - Q2.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F023
+  statement: プレフィルタの Fastpath は、以後の全ての検査と処理を通さない
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Fastpathing traffic in the prefilter stage bypasses all further inspection and handling.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F024
+  statement: アクセス制御の Trust は、侵入の検査とネットワーク検出だけを免除する
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Traffic trusted by access control rules is only exempt from intrusion inspection and discovery.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F025
+  statement: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Some examples of traffic that you can set fastpath prefiltering for are given below. VPN traffic that is going through the device. That is, the device is not an endpoint in the VPN topology. SQL traffic between trusted endpoints on the internal network. Scanner traffic. Scanner probes can create a lot of false-positive responses from intrusion policies.
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  answers:
+  - Q3.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F026
+  statement: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  kind: fact
+  source: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-prefilter.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Use this action for traffic that you can trust and that would not benefit from any of the security features available.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F027
+  statement: アクセス制御のルールごとに、1つの侵入ポリシーを Allow か Interactive Block のルールに割り当てられる
+  kind: fact
+  source: Access Control Rules(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-rules.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: In an access control policy, you can associate one intrusion policy with each Allow and Interactive Block rule
+  qualifiers:
+  - Allow か Interactive Block のルール
+  origin: Cisco
+  answers:
+  - Q3.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F028
+  statement: Alert は、イベントだけを生成し、パケットも接続も落とさない
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Alert — Generates only events for matching packet and does not drop packet or connection.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F029
+  statement: Disable は、そのルールで通信を照合せず、イベントも生成しない
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Disable —Does not match traffic against this rule. No events are generated.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F030
+  statement: Pass は、自作のルールだけで使え、付属のルールでは使えない
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: The Pass action is available only for custom rules and not for system-provided rules.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F031
+  statement: Pass は、イベントを生成せず、以後の Snort のルールで評価せずにパケットを通す
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Pass — No events are generated, allows packet to pass without further evaluation by any subsequent Snort rules.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F032
+  statement: ルールグループのセキュリティレベルを変えると、保護を調整しながら、Talos のルールの更新を引き続き生かせる
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: Modifying the Security Level for a group allows you to customize your protection but still take advantage of regular Talos rule updates.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - Snort 3
+  origin: Cisco
+  answers:
+  - Q3.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F033
+  statement: 個別のルールの状態を上書きすると、その状態はポリシーに残り続ける
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: Keep in mind that this overridden rule state is permanent in your policy.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.2
+  stance:
+    H1: neutral
+    H2: contradicts
+    H3: neutral
+  verified: true
+- id: F034
+  statement: 抑制するとイベントは出なくなるが、Snort は通信の処理を続けるため、性能の問題が起きる場合がある
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: Suppression can lead performance issues, because while no events are generated, Snort still has to process the traffic.
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  answers:
+  - Q3.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F035
+  statement: 2014年の技術文書によると、抑制しても、通信を落とすルールは働き続け、イベントが出ないまま通信が落ちる場合がある
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: Suppression does not prevent drop rules from dropping traffic, so traffic may be silently dropped when it matches with drop rule.
+  qualifiers:
+  - 2014年
+  - 場合がある
+  origin: Cisco
+  answers:
+  - Q3.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F036
+  statement: Snort 3 では、抑制はルールごとの設定で、全てのポリシーに効く
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Rule suppressions are per rule (apply to all policies).
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  answers:
+  - Q3.3
+  stance:
+    H1: supports
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F037
+  statement: Snort 3 では、しきい値はルールごとの設定で、全てのポリシーに効く
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: Rule thresholds are per rule (apply to all policies).
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  answers:
+  - Q3.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F038
+  statement: しきい値は、通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルールに向く
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: This is a good option to configure when a rule is expected to regularly trigger a limited number of events on normal traffic, but could be an indication of a problem if more than a certain number of packets match the rule.
+  qualifiers:
+  - 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+  origin: Cisco
+  answers:
+  - Q3.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F039
+  statement: 変更は、適切なアプリケーションかネットワークにルールを限るなど、いちばん狭いものを選ぶ
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Prefer the narrowest change, for example, limit the rule to the correct application or network.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.4
+  stance:
+    H1: supports
+    H2: contradicts
+    H3: neutral
+  verified: true
+- id: F040
+  statement: 2014年の技術文書は、信頼する通信を検査なしで通す最善の方法として、侵入ポリシーを付けない Trust か Allow を挙げる
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: The best option for permitting trusted traffic to pass through a Sourcefire appliance without inspection is enabling Trust or Allow action without an associated Intrusion Policy.
+  qualifiers:
+  - 2014年
+  - 信頼する通信
+  origin: Cisco
+  answers:
+  - Q3.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F041
+  statement: 調整は、検知の範囲を弱めずに誤検知を減らすものとする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Tuning should reduce false positives without weakening coverage.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.4
+  stance:
+    H1: supports
+    H2: contradicts
+    H3: neutral
+  verified: true
+- id: F042
+  statement: Snort 3 のポリシーの編集では、変更がすぐに保存される
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: While editing a Snort 3 policy, all the changes are saved immediately.
+  qualifiers:
+  - Snort 3
+  origin: Cisco
+  answers:
+  - Q5.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F043
+  statement: ロールバックは、既存の接続を全て切り、ルーティングテーブルを初期化する
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Rollback is a disruptive operation. Executing a rollback terminates all existing connections and resets routing tables
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F044
+  statement: ロールバックで戻せるのは、現在の版より前の直近10版までである
+  kind: fact
+  source: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/get-started-deployment.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: You can roll back to any one of the last 10 versions before the currently deployed version.
+  qualifiers:
+  - 現在の版より前
+  origin: Cisco
+  answers:
+  - Q5.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F045
+  statement: 大きな検査の変更の前後で、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を比べる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Compare event volume, application health, throughput, and Snort resource utilization before and after major inspection changes.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 大きな検査の変更
+  origin: Cisco
+  answers:
+  - Q5.1
+  stance:
+    H1: supports
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F046
+  statement: LSP の更新の頻度は、毎週火曜日と木曜日である
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: leave the import frequency as per the LSP update frequency which is every Tuesday and Thursday
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F047
+  statement: ルールの更新は、独自に変えた設定を上書きしない
+  kind: fact
+  source: Updates(Management Center Administration Guide、7.6 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/760/management-center-admin-76/system-updates.html
+  as_of: 7.6 版
+  superseded_by: null
+  quote: Updates do not override customized settings.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F048
+  statement: 手動で有効にしたルールは、今も要るかを定期的に見直す
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: If you manually enable rules, you should revisit them regularly to ensure they are still needed based on the current threats in your network.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 手動で有効にしたルール
+  origin: Cisco
+  answers:
+  - Q5.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F049
+  statement: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: If you find a Snort rule that triggers alerts on benign traffic, please report it to Cisco Technical Support.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F050
+  statement: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから、保護モードに移す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Start in Monitor mode and review process names, threat confidence and false positives before moving to Protect mode.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F051
+  statement: EVE の遮断のしきい値が Very High のとき、悪意があると検知し、脅威の信頼度が 99% 以上の通信を遮断する
+  kind: fact
+  source: EVE Exception List(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/eve-exception-list
+  as_of: 2026-08
+  superseded_by: null
+  quote: The block threshold configured in the below example is Very High, which means that traffic detected as malicious with Encrypted Visibility Threat Confidence Score 99% and above will be blocked.
+  source_file: sources/eve-exception-list.txt
+  qualifiers:
+  - 遮断のしきい値が Very High のとき
+  origin: Cisco
+  answers:
+  - Q4.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F052
+  statement: EVE の例外は、範囲を狭く保ち、理由を書く
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: keep EVE exceptions narrow and include a reason
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F053
+  statement: EVE の例外リストは、Threat Defense の 7.6.0 版以降で使える
+  kind: fact
+  source: Encrypted Visibility Engine(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/encrypted-traffic-eve.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Exception list is supported only from threat defense version 7.6.0 or later.
+  qualifiers:
+  - 7.6.0 版以降
+  origin: Cisco
+  answers:
+  - Q4.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F054
+  statement: Management Center 10.x では、EVE の例外リストは共通で、EVE を使う全てのアクセス制御ポリシーに効く
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: In Management Center 10.x, the exception list is global and applies to all the access control policies that use EVE.
+  source_file: sources/bp.txt
+  qualifiers:
+  - Management Center 10.x
+  origin: Cisco
+  answers:
+  - Q4.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F055
+  statement: ポートスキャンの検出は、検出モードと既定の感度 Medium から始める
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Begin in Detection mode. Medium is the default sensitivity and is a practical starting point.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F056
+  statement: 感度 Medium では、NAT の機器やプロキシなど、とても活発なホストが誤検知を生む場合がある
+  kind: fact
+  source: Threat Detection(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Medium—This level uses moderate values for both the interval and port/protocol/host counts. However, very active hosts such as network address translators and proxies might generate false positives.
+  qualifiers:
+  - 感度 Medium
+  - 場合がある
+  origin: Cisco
+  answers:
+  - Q4.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F057
+  statement: 感度を Low にすると誤検知は抑えられるが、遅いスキャンなど、一部のポートスキャンを見逃す場合がある
+  kind: fact
+  source: Threat Detection(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-threat-detection.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: Low—This level uses the shortest time window for portscan detection, coupled with high counts for ports, protocols, and hosts. Thus, you should see portscan events for the most aggressive scanners only. Select this sensitivity level to suppress false positives, but remember that some types of port scans, such as slow or filtered scans, might be missed.
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  answers:
+  - Q4.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F058
+  statement: Ignore Scanner には、認められたスキャナ、DNS サーバ、Web プロキシなど、確認済みの信頼できる送信元だけを、スキャンに似た通信が想定される場合に加える
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Add only verified, trusted sources—such as authorized scanners, DNS servers, or web proxies—to Ignore Scanner when their scanning-like traffic is expected.
+  source_file: sources/bp.txt
+  qualifiers:
+  - スキャンに似た通信が想定される場合
+  origin: Cisco
+  answers:
+  - Q4.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F059
+  statement: Ignore Target は、選んだホストかネットワークでポートスキャンの検出を抑えるため、控えめに使う
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Use Ignore Target sparingly, because it suppresses port-scan detection for the selected hosts or networks.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F060
+  statement: ポートスキャンの防御モードには、イベントの件数が正確になり、誤検知に対処した後にだけ移す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Move to Prevention mode only after the event rate is accurate and false positives have been addressed.
+  source_file: sources/bp.txt
+  qualifiers:
+  - イベントの件数が正確になり、誤検知に対処した後
+  origin: Cisco
+  answers:
+  - Q4.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F061
+  statement: Security Intelligence では、新しいか信頼度の低い独自のフィードを、監視だけの設定で始め、一致を見直してから遮断にする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Place new or lower-confidence custom feeds in monitor-only mode first, review the matches, and then enable blocking.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 新しいか信頼度の低い独自のフィード
+  origin: Cisco
+  answers:
+  - Q4.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F062
+  statement: Do Not Block の登録は、確認済みの例外にだけ使う
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Use Do Not Block entries only for verified exceptions
+  source_file: sources/bp.txt
+  qualifiers:
+  - 確認済みの例外
+  origin: Cisco
+  answers:
+  - Q4.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F063
+  statement: Do Not Block のリストは Block のリストによる遮断を免除するが、一致した通信を自動で信頼も Fastpath もしない
+  kind: fact
+  source: Security Intelligence(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-security-intelligence.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: You can refine Security Intelligence Block listing with Do Not Block lists and monitor-only Block lists. These mechanisms exempt traffic from being blocked by a Block list, but do not automatically trust or fastpath matching traffic.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F064
+  statement: URL の評価が Questionable の通信の遮断は、誤検知を増やす場合があるため、厳しい方針の組織だけで使う
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Block Questionable reputation only if you have an aggressive security posture as it can increase false positives.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  answers:
+  - Q4.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F065
+  statement: URL の評価では、Untrusted の URL を遮断することが勧められている
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: It is recommended to block URLs having Untrusted reputation.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F066
+  statement: URL を手動で指定して例外を作るときは、例外のルールを、ほかに当たる一般のルールより上に置く
+  kind: fact
+  source: URL Filtering(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: If you use manual URL filtering to create exceptions to other rules, position the specific rule with the exceptions above the general rule that would otherwise apply.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F067
+  statement: Talos が付けた URL の分類や評価に同意できないときは、異議を申し立てられる
+  kind: fact
+  source: URL Filtering(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/access-url-filtering.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: This task allows you to challenge URL categorizations or reputation scores when you disagree with the assignments made by Talos Intelligence.
+  qualifiers:
+  - 分類や評価に同意できないとき
+  origin: Cisco
+  answers:
+  - Q4.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F068
+  statement: AMP クラウドの判定が誤りだと分かっているファイルは、SHA-256 の値をファイルリストに加えて判定を上書きできる
+  kind: fact
+  source: File Policies(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: If a file has a disposition in the AMP cloud that you know to be incorrect, you can add the file's SHA-256 value to a file list that overrides the disposition from the cloud
+  qualifiers:
+  - 判定が誤りだと分かっているファイル
+  origin: Cisco
+  answers:
+  - Q4.5
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F069
+  statement: ファイルをクリーンの判定として扱うには、クリーンリストに加える
+  kind: fact
+  source: File Policies(Management Center Device Configuration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/device-config/770/management-center-device-config-77/advanced-access-file.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: To treat a file as if the AMP cloud assigned a clean disposition, add the file to the clean list.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.5
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F070
+  statement: Do Not Block の登録、EVE の例外、URL の例外、復号の除外は定期的に見直し、要らなくなった登録を消す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Review Do Not Block entries, EVE exceptions, URL exceptions and decryption bypasses periodically. Remove entries that are no longer required.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F071
+  statement: Snort 3 の全体のしきい値は、アラートをルールと宛先の IP アドレスごとに60秒に1件までに限る固定の値である
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com、2026年8月)
+  locator: https://secure.cisco.com/secure-firewall/docs/snort-3-adoption
+  as_of: 2026-08
+  superseded_by: null
+  quote: This threshold limits intrusion rule alerting to one alert every 60 seconds per rule, per destination IP address. In Snort 2, this threshold can be adjusted or disabled. Snort 3 uses a fixed threshold.
+  source_file: sources/snort-3-adoption.txt
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  answers:
+  - Q3.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F072
+  statement: 基本ポリシーは付属のポリシーで、保護の強さと接続のしやすさの釣り合いがそれぞれ違う
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: The Secure Firewall includes several default base policies; each provides a different balance of security and connectivity.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F073
+  statement: 変数は、ルールが検査する IP アドレスやポートなどを指す
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: Variables are used in the Snort rule header as criteria for traffic inspection to control aspects such as the source/destination IP and port(s) that the rule inspects.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F074
+  statement: EXTERNAL_NET を any のままにすると、検知漏れは最も起こりにくいが、誤検知は増える見込みである
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/intrusion-policy-73
+  as_of: 2026-08
+  superseded_by: null
+  quote: The first option of leaving it to the default is the least likely to result in a False Negative (missed) detection. It means all networks will be considered external. While this sounds like a concern, it really means “any network which could be a source or destination of an attack on my home network.” This includes the home network itself. By leaving this to “any,” you can detect attacks originating from your home network and targeting your home network – internal attacks. The downside of this setting is that you will likely have more false positives.
+  source_file: sources/intrusion-policy-73.txt
+  qualifiers:
+  - 見込み
+  origin: Cisco
+  answers:
+  - Q1.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F075
+  statement: 防御モードでは、Block のルールに一致すると、アラートを出し、接続を落とす
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Prevention —Triggered Block rules create an event (alert) and drop the connection.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F076
+  statement: 検査のモードは、侵入ポリシーの編集画面の Mode で切り替える
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Change the mode—Click the Mode drop-down to change the inspection mode.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q1.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F077
+  statement: 影響レベルが Currently Not Vulnerable になるのは、送信元か宛先のホストがネットワークマップにあり、TCP や UDP ではポートが開いていないとき、ICMP などではホストがそのプロトコルを使っていないときである
+  kind: fact
+  source: Intrusion Events(Management Center Administration Guide、7.7 版)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/admin/770/management-center-admin-77/events-intrusion.html
+  as_of: 7.7 版
+  superseded_by: null
+  quote: 'Either the source or the destination host is in the network map and one of these is true: for port-oriented traffic (for example, TCP or UDP), the port is not open for non-port-oriented traffic (for example, ICMP), the host does not use the protocol'
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F078
+  statement: ポリシーを変える前に、Unified Event Viewer の詳細で、ルールに一致した理由を確かめる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Use the Unified Event Viewer details to understand why a rule matched before changing the policy.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q2.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F079
+  statement: しきい値は、侵入イベントの件数を減らすために使える
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
+  locator: https://www.cisco.com/c/en/us/support/docs/security/firesight-management-center/117909-config-sourcefire-00.html
+  as_of: '2014-07-10'
+  superseded_by: null
+  quote: You can use Threshold to reduce the number of intrusion events.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q3.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F080
+  statement: EVE は、暗号化された通信を復号せずに分析し、アプリケーションや疑わしい接続を見分けられる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Encrypted Visibility Engine (EVE) analyzes encrypted-session metadata and fingerprints without decrypting the payload. It can identify client processes, applications, operating systems, and suspicious encrypted connections.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F081
+  statement: EVE が誤って遮断した通信は、Unified Events の Reason 列で Encrypted Visibility Block の選択肢を開いて Add EVE exception rule を選び、例外リストに加えられる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: If you see false positives wherein the traffic is getting blocked by EVE, you can easily add them to the EVE exception list. Click on the options against Encrypted Visibility Block under the Reason column of Unified Events as shown below, and click on Add EVE exception rule.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F082
+  statement: ポートスキャンの防御モードを有効にする前に、遮断の期間(既定の3600秒を推奨)と、手動で遮断を解く手順を決める
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Define the block duration and a manual unblock procedure before enabling prevention. When you select the Portscan Mode as Prevention, under Prevention tab, the duration is set at 3600 seconds by default which is recommended.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F083
+  statement: Security Intelligence は、悪意があると分かっている IP アドレス、URL、ドメインの接続を、評価をもとに、深い検査の前に遮断するか監視する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: It uses reputation intelligence to quickly block or monitor connections involving known malicious IP addresses, URLs, and domains before deeper inspection.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F084
+  statement: Do Not Block に一致した通信も、アクセス制御で評価され、ほかのセキュリティ機能に遮断される場合がある
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: A Do Not Block match is still evaluated by access control and can still be blocked by another security control.
+  source_file: sources/bp.txt
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  answers:
+  - Q4.3
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F085
+  statement: Untrusted は、極めて悪い、悪意のある、または望ましくない動作を示す URL の評価である
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: The URLs having Untrusted reputation are the ones displaying behavior that is exceptionally bad, malicious, or undesirable.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q4.4
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F086
+  statement: ルールの動作は、Revert to default で、システムの既定の動作に戻る
+  kind: fact
+  source: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
+  locator: https://www.cisco.com/c/en/us/td/docs/security/secure-firewall/management-center/snort3/snort3-custom-policies/intrusion-policies/t_editing_snort_3_intrusion_policies.html
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  quote: Revert to default —Reverts to the system default action.
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F087
+  statement: 本番の変更に備え、確かめたポリシーのバックアップと、文書にしたロールバックの手順を用意しておく
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Keep a tested policy backup and a documented rollback process for production changes.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.1
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true
+- id: F088
+  statement: 侵入、マルウェア、EVE、DNS、URL、ポートスキャンのイベントを、誤検知と遮断の漏れの両方について見直す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  locator: https://secure.cisco.com/secure-firewall/docs/threat-protection-best-practices
+  as_of: 2026-09
+  superseded_by: null
+  quote: Review intrusion, malware, EVE, DNS, URL, and portscan events for false positives and missed enforcement.
+  source_file: sources/bp.txt
+  qualifiers: []
+  origin: Cisco
+  answers:
+  - Q5.2
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+  verified: true

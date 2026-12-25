@@ -1,0 +1,58 @@
+# 題と要点と、根拠の事実(tools/points_brief.py が作った。直さない)
+slides:
+- id: ch5-s1
+  題: 変更の前後で比べる項目
+  要点: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+  出どころ: cited
+  事実:
+  - id: F045
+    statement: 大きな検査の変更の前後で、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を比べる
+    quote: Compare event volume, application health, throughput, and Snort resource utilization before and after major inspection changes.
+    qualifiers:
+    - 大きな検査の変更
+- id: ch5-s2
+  題: ロールバックが接続に与える影響
+  要点: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+  出どころ: cited
+  事実:
+  - id: F043
+    statement: ロールバックは、既存の接続を全て切り、ルーティングテーブルを初期化する
+    quote: Rollback is a disruptive operation. Executing a rollback terminates all existing connections and resets routing tables
+  - id: F044
+    statement: ロールバックで戻せるのは、現在の版より前の直近10版までである
+    quote: You can roll back to any one of the last 10 versions before the currently deployed version.
+    qualifiers:
+    - 現在の版より前
+- id: ch5-s3
+  題: 残った設定と登録
+  要点: 手動で有効にしたルールと例外の登録は、今も要るかを定期的に見直す
+  出どころ: cited
+  事実:
+  - id: F047
+    statement: ルールの更新は、独自に変えた設定を上書きしない
+    quote: Updates do not override customized settings.
+  - id: F048
+    statement: 手動で有効にしたルールは、今も要るかを定期的に見直す
+    quote: If you manually enable rules, you should revisit them regularly to ensure they are still needed based on the current threats in your network.
+    qualifiers:
+    - 手動で有効にしたルール
+  - id: F070
+    statement: Do Not Block の登録、EVE の例外、URL の例外、復号の除外は定期的に見直し、要らなくなった登録を消す
+    quote: Review Do Not Block entries, EVE exceptions, URL exceptions and decryption bypasses periodically. Remove entries that are no longer required.
+- id: ch5-s4
+  題: 調整しても残る誤検知の扱い
+  要点: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  出どころ: cited
+  事実:
+  - id: F049
+    statement: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+    quote: If you find a Snort rule that triggers alerts on benign traffic, please report it to Cisco Technical Support.
+terms:
+- 語: 誤検知
+  定義: 害のない通信やファイルを、脅威として検知するか遮断すること
+- 語: 調整
+  定義: 誤検知を減らすために、設定を変えること
+- 語: ルール
+  定義: 攻撃の通信を見つける条件と、一致したときの動作の組
+- 語: ロールバック
+  定義: 機器の設定を、前に配備した版に戻す操作

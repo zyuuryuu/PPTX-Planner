@@ -1,0 +1,136 @@
+slides:
+- id: ch4-s1
+  relation: process
+  real: false
+  show: 最初に EVE の説明「暗号化された通信を復号せずに分析し、アプリケーションや疑わしい接続を見分ける」を添える。左から右に3段で並べる。1段目は「監視モードで始める」、2段目は「見直す」で、確かめる項目としてプロセス名、脅威の信頼度、誤検知の3つを段の中に書く。3段目は「保護モードに移す」とし、「遮断のしきい値が Very High のとき、悪意があると検知し、脅威の信頼度が 99% 以上の通信を遮断する」と添える
+  focus: 監視モードと保護モードの間に、誤検知などの見直しが入ること
+  facts:
+  - F050
+  - F051
+  - F080
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch4-s2
+  relation: list
+  relation_reason: 例外を作るときに確かめる項目が互いに独立していて、順序がないため
+  real: false
+  show: 確かめる項目を4つ並べる。範囲は「狭く保つ」、理由は「書く」、使える版は「Threat Defense 7.6.0 版以降」、効く先は「Management Center 10.x では、EVE を使う全てのアクセス制御ポリシーに共通」とする。範囲と理由の2つを強調する。加え方として「Unified Events の Reason 列の Encrypted Visibility Block から Add EVE exception rule を選ぶ」を足す
+  focus: 例外は、範囲を狭く保ち、理由を書くこと。使える版と、効く先の広さも、作る前に確かめること
+  facts:
+  - F052
+  - F053
+  - F054
+  - F081
+  axis: 例外を作る前に確かめる項目
+  base: none
+  holds: []
+- id: ch4-s3
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目は「検出モードと既定の感度 Medium で始める」、2段目は「件数が正確になり、誤検知に対処したか」を確かめる、3段目は「防御モードへ移す」とする。防御モードの前に決めることとして「遮断の期間(既定の3600秒を推奨)と、手動で遮断を解く手順」と添える
+  focus: 防御モードへ移すのは、件数が正確になり、誤検知に対処した後だけであること
+  facts:
+  - F055
+  - F060
+  - F082
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch4-s4
+  relation: contrast-options
+  real: false
+  show: 左に感度 Medium、右に感度 Low を置き、同じ2行で比べる。「誤検知」の行は、Medium が「生む場合がある」、Low が「抑えられる」とする。「注意する対象の例」の行は、Medium が「NAT の機器やプロキシなど、とても活発なホストの誤検知」、Low が「遅いスキャンなど、一部のポートスキャンを見逃す場合がある」とする
+  focus: Low は誤検知を抑える代わりに、遅いスキャンなど一部のポートスキャンを見逃す場合があること
+  facts:
+  - F056
+  - F057
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch4-s5
+  relation: contrast-options
+  real: false
+  show: 左に Ignore Scanner、右に Ignore Target を置き、同じ2行で比べる。「指定するもの」の行は、左が「確認済みの信頼できる送信元だけ」、右が「検出を抑えるホストかネットワーク」とする。「使い方」の行は、左が「スキャンに似た通信が想定される場合に加える」、右が「控えめに使う」とする。左を強調の色で示す
+  focus: Ignore Scanner に加えるのは確認済みの信頼できる送信元だけで、検出を抑える Ignore Target は控えめに使うこと
+  facts:
+  - F058
+  - F059
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - emphasized
+- id: ch4-s6
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。始点に「新しいか信頼度の低い独自のフィード」と書く。1段目は「監視だけの設定で始める」、2段目は「一致を見直す」、3段目は「遮断にする」とする。最初に、Security Intelligence の説明「悪意があると分かっている IP アドレス、URL、ドメインの接続を、深い検査の前に遮断するか監視する」を添える
+  focus: 新しいか信頼度の低い独自のフィードは、一致を見直すまで遮断にしないこと
+  facts:
+  - F061
+  - F083
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch4-s7
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目は「誤って遮断した宛先が、確認済みの例外かを確かめる」、2段目は「確認済みの例外だけを Do Not Block に加える」、3段目は「Block のリストによる遮断が免除される」とする。3段目の近くに「一致した通信を、自動で信頼も Fastpath もしない」と書く。ほかの遮断は残ることとして「アクセス制御で評価され、ほかのセキュリティ機能に遮断される場合がある」と添える
+  focus: Do Not Block に加えて遮断から外すのは、確認済みの例外だけであること
+  facts:
+  - F062
+  - F063
+  - F084
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch4-s8
+  relation: contrast-options
+  real: false
+  show: 左に Untrusted、右に Questionable を置き、「遮断の扱い」の行で比べる。左は「遮断することが勧められている」、右は「厳しい方針の組織だけで遮断する」とする。右の扱いのすぐ下に、理由として「遮断すると誤検知を増やす場合がある」と書く。左を強調の色で示す。Untrusted の意味として「極めて悪い、悪意のある、または望ましくない動作を示す評価」と添える
+  focus: 勧められている遮断は Untrusted で、Questionable の遮断は厳しい方針の組織に限ること
+  facts:
+  - F064
+  - F065
+  - F085
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - emphasized
+- id: ch4-s9
+  relation: contrast-options
+  real: false
+  show: 左に例外のルール、右に異議の申し立てを置き、同じ2行で比べる。「使う場面」の行は、左が「URL を手動で指定して例外を作るとき」、右が「Talos が付けた分類や評価に同意できないとき」とする。「行う操作」の行は、左が「例外のルールを、ほかに当たる一般のルールより上に置く」、右が「異議を申し立てる」とする
+  focus: 自分で例外を作るならルールを一般のルールより上に置き、分類や評価に同意できないなら異議を申し立てること
+  facts:
+  - F066
+  - F067
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - distinct-kinds
+- id: ch4-s10
+  relation: contrast-before-after
+  real: false
+  show: 上書きの前と後を、同じ2つの項目で比べる。「クリーンリスト」は、前が「登録なし」、後が「ファイルの SHA-256 の値を登録」とする。「ファイルの扱い」は、前が「誤りだと分かっている AMP クラウドの判定」、後が「クリーンの判定として扱う」とする。対象は「判定が誤りだと分かっている、害のないファイル」と書く。後を強調の色で示す
+  focus: 判定が誤りだと分かっている害のないファイルは、クリーンリストに加えると、クリーンの判定として扱われること
+  facts:
+  - F068
+  - F069
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - ordered
+  - comparable
+  - emphasized
+issues:
+- 'ch4-s1、ch4-s3、ch4-s6、ch4-s7: 骨組みの規則は、手順の段ごとに、行うことと確かめることを書くよう求める。事実には、確かめることが一部の段にしかないため、ない段には行うことか結果だけを書いた'

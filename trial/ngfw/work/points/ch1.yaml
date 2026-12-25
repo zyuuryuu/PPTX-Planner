@@ -1,0 +1,102 @@
+# 題と要点と、根拠の事実(tools/points_brief.py が作った。直さない)
+slides:
+- id: ch1-s1
+  題: 土台に選ぶ基本ポリシー
+  要点: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+  出どころ: cited
+  事実:
+  - id: F001
+    statement: 有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込みである
+    quote: policies with more enabled rules will likely require more tuning after deployment to reduce False Positive alerts
+    qualifiers:
+    - 見込み
+  - id: F002
+    statement: Balanced Security and Connectivity が、推奨される基本ポリシーである
+    quote: The system uses the Balanced Security and Connectivity policies and settings as defaults in most cases and is the recommended policy.
+  - id: F003
+    statement: Maximum Detection は、検知の範囲の試験と、パッシブの構成でだけ推奨される
+    quote: It is recommended only for coverage testing and in passive deployment scenarios.
+    qualifiers:
+    - 検知の範囲の試験と、パッシブの構成
+- id: ch1-s2
+  題: HOME_NET の設定値
+  要点: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+  出どころ: cited
+  事実:
+  - id: F004
+    statement: HOME_NET と EXTERNAL_NET の既定値は any で、誤検知が増える場合がある
+    quote: The default value for both variables is “any” which means any IPv4 or IPv6 address. While this ensures complete traffic inspection, it is not as efficient and may result in additional false positive detections.
+    qualifiers:
+    - 場合がある
+  - id: F005
+    statement: HOME_NET に、ファイアウォールが守るネットワークを設定する
+    quote: Set $HOME_NET to the networks protected by the firewall.
+- id: ch1-s3
+  題: EXTERNAL_NET の扱い
+  要点: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+  出どころ: cited
+  事実:
+  - id: F006
+    statement: HOME_NET のほかの変数の値は、変えないことが推奨される
+    quote: It is recommended to not change any variable values other than $HOME_NET.
+  - id: F007
+    statement: 内部の機器で誤検知が多すぎる場合は、EXTERNAL_NET から HOME_NET を除くことを検討する
+    quote: If you are getting too many false positives on your internal devices, consider modifying the $EXTERNAL_NET variable to exclude $HOME_NET.
+    qualifiers:
+    - 内部の機器で誤検知が多すぎる場合
+- id: ch1-s4
+  題: 推奨ルールを使う時期
+  要点: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+  出どころ: cited
+  事実:
+  - id: F008
+    statement: 推奨ルールの機能は、ホストの情報を使い、どのルールが環境に当てはまるかを決める
+    quote: The Recommendations feature uses this host database to determine which Snort rules apply to your environment.
+  - id: F009
+    statement: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+    quote: Run Cisco Recommendations after Network Discovery has collected representative host data. Review the proposed rule changes before applying them and refresh recommendations after major environment changes.
+    qualifiers:
+    - ネットワーク検出が代表的なホストの情報を集めた後
+  - id: F010
+    statement: 境界の機器だけの構成では、正確なホストの情報を得られるほど内部の通信が見えていないおそれがある
+    quote: If your firewall deployment consists only of edge devices, they probably do not have exposure to enough internal host traffic to provide accurate host data.
+    qualifiers:
+    - 境界の機器だけの構成
+    - おそれがある
+  - id: F011
+    statement: 既定のネットワーク検出のルールは、アプリケーションだけを検出し、ホストとユーザーは検出しない
+    quote: The system ships with a discovery rule that enables application discovery for all traffic. However, by default, host and user discovery is not defined.
+    qualifiers:
+    - 既定
+- id: ch1-s5
+  題: 誤検知の多いルールの洗い出し
+  要点: 検知モードで Block のルールをアラートだけにし、防御モードを選ぶ前に、誤検知の多いルールを見つける
+  出どころ: cited
+  事実:
+  - id: F012
+    statement: 検知モードでは、Block のルールに一致してもアラートだけを出す
+    quote: Detection —Triggered Block rules create an alert.
+    qualifiers:
+    - 検知モード
+  - id: F013
+    statement: 防御モードを選ぶ前に、Block のルールをアラートだけにして、誤検知の多いルールを見つける方法がある
+    quote: Before selecting the prevention mode, you might want block rules to alert only so you can identify rules that cause many false positives.
+    qualifiers:
+    - 防御モードを選ぶ前
+terms:
+- 語: 誤検知
+  定義: 害のない通信やファイルを、脅威として検知するか遮断すること
+- 語: 基本ポリシー
+  定義: 侵入ポリシーの土台として選ぶ、Cisco が付属で出すポリシー
+- 語: ルール
+  定義: 攻撃の通信を見つける条件と、一致したときの動作の組
+- 語: 推奨ルール
+  定義: ホストの情報をもとに、有効にするルールを提案する機能
+- 語: ホストの情報
+  定義: ネットワーク検出が集めた、ホストの OS、サービス、脆弱性などの情報
+- 語: ネットワーク検出
+  定義: 通信を見て、ホストやアプリケーションの情報を集める機能
+- 語: 検知モード
+  定義: Block のルールに一致しても、イベントだけを出す検査のモード
+- 語: 防御モード
+  定義: 見つけた脅威の通信を遮断するモード。侵入防御とポートスキャンの検出にある

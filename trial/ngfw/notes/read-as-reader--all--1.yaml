@@ -1,0 +1,186 @@
+scenario: main-reader
+target: "全5章(ビルドした実物ではなく文面 deck.md を通読。見た目は扱わない)"
+commit: "不明(渡された3ファイルに記載なし)"
+round: 1
+
+chapters:
+  - chapter: ch1
+    question: "誤検知を調べる前に、何を整えればよいか"
+    answer: "基本ポリシーは Balanced にする。HOME_NET を守るネットワークにする。ホストの情報を集めてから推奨ルールを使う。防御モードを選ぶ前に、検知モードでうるさいルールを洗い出す。ただし EXTERNAL_NET をどうするかは決められず、すでに防御モードで運用中の場合に何をするかも分からない。"
+  - chapter: ch2
+    question: "アラートが誤検知かどうかを、どう確かめるか"
+    answer: "影響レベルは手がかりにとどめ、パケットビューでパケットを見る。件数が多いものは原因の候補に当てはめる。ただしパケットの何を見れば誤検知と言えるか、候補をどう見分けるかが分からず、自分では判定できない。"
+  - chapter: ch3
+    question: "原因ごとに、どの方法を選べばよいか"
+    answer: "方法は Fastpath、Trust、Alert、Disable、Pass、しきい値、抑制、ルールの適用先の限定がある。迷ったら影響の範囲が狭いものを選ぶ。ただし原因と方法の対応が示されず、狭い順も分からないので、問いには答えられない。"
+  - chapter: ch4
+    question: "侵入防御のほかの機能の誤検知を、どう減らすか"
+    answer: "EVE、ポートスキャン、独自のフィードは、遮断しない状態で始めて見直してから遮断する。誤った遮断や判定は、確認済みのものだけを例外、Do Not Block、クリーンリストに登録する。URL は Untrusted の遮断を基本にする。"
+  - chapter: ch5
+    question: "調整した後に、何を確かめ、どう保つか"
+    answer: "大きな変更の前後で件数、アプリケーションの状態、スループット、Snort の資源を比べる。登録した例外は定期的に見直す。戻すにはロールバックがあるが接続が全て切れる。個々の調整だけを戻す方法と、攻撃を見逃していないかの確かめ方は分からない。"
+
+steps:
+  - slide: title
+    understood: "原因を確かめ、影響の範囲が狭い方法で直し、前後を比べる。EVE などは監視だけで始める"
+    stuck: "EVE が何か分からない。「EVE などの機能」がどこまでを指すか分からない。対象の版の説明がない"
+  - slide: ch1-s1
+    understood: "基本ポリシーは Balanced を選ぶ。Maximum Detection は試験とパッシブだけ"
+    carried: [Balanced Security and Connectivity, Maximum Detection, 基本ポリシー]
+    stuck: "「推奨の範囲」という項目名の意味を一度考える"
+  - slide: ch1-s2
+    understood: "HOME_NET は any から守るネットワークに変える"
+    carried: [HOME_NET]
+    stuck: "どこで設定するか、元に戻すにはどうするかが書かれていない"
+  - slide: ch1-s3
+    understood: "EXTERNAL_NET は版の違う2つの文書で案内が違う"
+    carried: [EXTERNAL_NET]
+    stuck: "「HOME_NET を除く」は何から除くのか分からない。自分がどちらに従うのか分からない"
+  - slide: ch1-s4
+    understood: "ホストの情報を集めてから推奨ルールを実行し、案を見直して適用する"
+    carried: [推奨ルール, ネットワーク検出]
+    stuck: "「既定のルールはアプリケーションだけを検出」がどのルールか迷う。「代表的」の判断の目安がない"
+  - slide: ch1-s5
+    understood: "防御モードの前に、遮断せずアラートだけにして、うるさいルールを探す"
+    carried: [検知モード, 防御モード, Block]
+    stuck: "Block のルールの動作を1つずつ書き換えるのか、検知モードにすれば自動でそうなるのか分からない"
+  - slide: ch1-summary
+    understood: "基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる"
+    stuck: "「ほかの変数は案内の違いを踏まえる」では何をするか決まらない"
+  - slide: ch2-s1
+    understood: "影響レベルは3つのデータの関連から決まる"
+    carried: [影響レベル, Vulnerable, ネットワークマップ]
+    stuck: "影響レベルにどんな値があるか、Vulnerable が何を意味するか、誤検知の判断にどう使うかが分からない"
+  - slide: ch2-s2
+    understood: "ホストの情報が足りないと Vulnerable にならない"
+    carried: [Unknown Target]
+    stuck: "「機器の置き場所」がどの機器か分からない。脚注の「限定」が何を限定するのか分からない"
+  - slide: ch2-s3
+    understood: "パケットビューでパケットの情報を見られる。見られない場合がある"
+    carried: [パケットビュー]
+    stuck: "「パケットの転送を無効にした」がどの設定か分からない。パケットの何を見るかがない"
+  - slide: ch2-s4
+    understood: "件数が多い原因は攻撃以外にもあり、6つの候補がある"
+    stuck: "候補の見分け方がない"
+  - slide: ch2-s5
+    understood: "件数が多いだけでは無効にしない。反応する理由を先に確かめる"
+    stuck: "4つの項目で何を確かめるのか分からない"
+  - slide: ch2-summary
+    understood: "影響レベルだけで決めず、パケットを確かめ、原因を見分ける"
+  - slide: ch3-s1
+    understood: "Fastpath は以後の全検査を外し、Trust は侵入の検査とネットワーク検出を外す"
+    carried: [Fastpath, Trust, プレフィルタ]
+    stuck: "原因の話から、急に方法の話になる"
+  - slide: ch3-s2
+    understood: "Fastpath は、信頼でき、検査しても意味がない通信にだけ使う"
+    stuck: "「セキュリティ機能の効果がない」の判断の仕方が分からない"
+  - slide: ch3-s3
+    understood: "Alert はイベントを残し落とさない。Disable と Pass はイベントを残さない"
+    carried: [Alert, Disable, Pass]
+    stuck: "Block がここにない"
+  - slide: ch3-s4
+    understood: "しきい値と抑制はイベントを減らすだけで、遮断は残る。全ポリシーに効く"
+    carried: [しきい値, 抑制]
+    stuck: "全体のしきい値は固定なのに、ルールごとの設定があるとも読め、関係が分からない"
+  - slide: ch3-s5
+    understood: "いちばん狭い変更を選ぶ"
+    stuck: "方法を狭い順に並べられない。ルールの適用先を限る操作が分からない"
+  - slide: ch3-s6
+    understood: "2014年の文書は検査なしで通す方法、新しい文書は狭い変更を挙げる"
+    stuck: "今どちらに従うのかが、要点からは分からない"
+  - slide: ch3-summary
+    understood: "原因に合う方法のうち、影響が最も狭いものを選ぶ"
+    stuck: "「原因に合う方法」が本文のどこにもない"
+  - slide: ch4-s1
+    understood: "EVE は監視で始め、見直して保護に移す"
+    stuck: "EVE が何をする機能か分からない"
+  - slide: ch4-s2
+    understood: "EVE の例外は狭くし、理由を書く"
+    stuck: "狭くする指定の単位と、理由を書く場所が分からない"
+  - slide: ch4-s3
+    understood: "ポートスキャンの検出は、遮断せずに始めて、後で防御にする"
+    stuck: "「検出モード」と第1章の「検知モード」が同じか分からない。「件数が正確」の確かめ方がない"
+  - slide: ch4-s4
+    understood: "Low は誤検知が減るが、遅いスキャンなどを見逃す場合がある"
+    stuck: "「感度 Medium の誤検知: 生む場合がある」が文として読めない"
+  - slide: ch4-s5
+    understood: "Ignore Scanner は信頼できる送信元だけ。Ignore Target は控えめに"
+    stuck: "Ignore Target が宛先のことか、何が検出されなくなるのかが分からない"
+  - slide: ch4-s6
+    understood: "新しい独自のフィードは監視で始めて、見直して遮断する"
+    stuck: "「新しいか信頼度の低い」で一度読み違える"
+  - slide: ch4-s7
+    understood: "確認済みの宛先だけを Do Not Block に入れる。検査はなくならない"
+    stuck: "「確認済みの例外」を何で確認するか分からない"
+  - slide: ch4-s8
+    understood: "Untrusted は遮断し、Questionable は厳しい組織だけ"
+    stuck: "評価の段階の並びがないので「Untrusted まで」の範囲が分からない"
+  - slide: ch4-s9
+    understood: "例外のルールは上に置く。分類が違えば Talos に異議を出す"
+    stuck: "「URL の手動の指定」と、申し立ての窓口が分からない"
+  - slide: ch4-s10
+    understood: "誤判定のファイルは SHA-256 をクリーンリストに登録する"
+    stuck: "「上書きの前のファイルの扱い」の文が取れない"
+  - slide: ch4-summary
+    understood: "監視で始め、誤りは例外の登録で直す"
+    stuck: "監視モード、検出モード、監視だけ、が混ざる。「感度を下げる見逃し」が読めない"
+  - slide: ch5-s1
+    understood: "大きな検査の変更の前後で4項目を比べる"
+    stuck: "「大きな検査の変更」に個々のルールの調整が入るか分からない。見逃しを確かめる項目がない"
+  - slide: ch5-s2
+    understood: "ロールバックできるが、接続が全部切れる"
+    stuck: "ソフトウェアの版と設定の版が同じ「版」。接続を切らずに戻す方法がない"
+  - slide: ch5-s3
+    understood: "手動で有効にしたルールと例外は定期的に見直す"
+    stuck: "無効化、しきい値、抑制、Fastpath が見直しの対象にない。復号の除外が初めて出る"
+  - slide: ch5-s4
+    understood: "残る誤検知は Cisco に報告する"
+    stuck: "何を添えて報告するかがない"
+  - slide: ch5-summary
+    understood: "前後を比べ、例外を定期的に見直す"
+
+findings:
+  - {slide: title, kind: undefined-term, severity: low, phrase: "EVE などの機能は、監視だけで始める", note: "EVE が未説明。「など」の範囲も分からない。URL やファイルの対処は監視で始める話ではない"}
+  - {slide: title, kind: unanswered-question, severity: medium, phrase: "7.2 / 7.3 / 7.6 / 7.7 / 10.1 版", note: "資料の全体で版が混在し、自分の版でどれが使えるかの説明がない"}
+  - {slide: ch1-s2, kind: unanswered-question, severity: medium, phrase: "HOME_NET の値", note: "設定する画面と、戻し方(変更前の値の控え)がない"}
+  - {slide: ch1-s3, kind: unreadable-sentence, severity: high, phrase: "HOME_NET を除くことを検討", note: "何の値から除くのかがない。EXTERNAL_NET の値をどう書くのか分からず、作業できない"}
+  - {slide: ch1-s3, kind: unanswered-question, severity: medium, phrase: "避ける案内と条件付きで検討する案内に分かれる", note: "どちらに従うかの判断がない。章のまとめの「案内の違いを踏まえる」も同じ"}
+  - {slide: ch1-s4, kind: undefined-term, severity: medium, phrase: "推奨ルール", note: "FMC のどの機能か分からない。公式の名前がない。ルールを無効にするのか(見逃しの懸念)、戻せるのかも不明"}
+  - {slide: ch1-s4, kind: unreadable-sentence, severity: medium, phrase: "ホストを検出するルールか（既定のルールはアプリケーションだけを検出）", note: "「ルール」が侵入ルールに読める。ネットワーク検出のルールと明記がない"}
+  - {slide: ch1-s4, kind: unanswered-question, severity: low, phrase: "代表的なホストの情報 / 変更の案", note: "集まったと判断する目安がない。境界の機器だけの構成だった場合の対処もない"}
+  - {slide: ch1-s5, kind: unreadable-sentence, severity: high, phrase: "検知モードで Block のルールをアラートだけにし", note: "モードを切り替えるのか、ルールの動作を書き換えるのか分からない。書き換えると読めば戻し忘れが起きる"}
+  - {slide: ch1-s5, kind: unanswered-question, severity: high, phrase: "防御モードを選ぶ前に使える方法", note: "運用中の防御モードの環境で使ってよいかがない。切り替えると遮断が止まるという注意もない"}
+  - {slide: ch2-s1, kind: undefined-term, severity: high, phrase: "影響レベル / Vulnerable", note: "値の一覧、高低の意味、誤検知の判断への使い方がない。第2章の問いの手がかりが使えない"}
+  - {slide: ch2-s2, kind: undefined-term, severity: low, phrase: "Unknown Target / 機器の置き場所 / 限定", note: "Unknown Target の位置づけと、どの機器の置き場所かが分からない"}
+  - {slide: ch2-s3, kind: unreadable-sentence, severity: medium, phrase: "パケットの転送を無効にした機器", note: "通信を転送しない機器にも読める。どこへ何を転送する設定かがない"}
+  - {slide: ch2-s3, kind: unanswered-question, severity: high, phrase: "ルールに関わるパケットの情報を示す", note: "パケットの何を見れば誤検知と判定できるかがない。章の問いに答えていない"}
+  - {slide: ch2-s4, kind: unanswered-question, severity: high, phrase: "原因が候補のどれに当たるかを判断する", note: "判断の仕方がない。「脆弱なサービス」「プロトコルの検出の問題」は意味も分からない。件数の少ない誤検知の扱いもない"}
+  - {slide: ch2-s5, kind: unreadable-sentence, severity: medium, phrase: "ポリシーの範囲 / アプリケーションの検出 / しきい値", note: "各項目で何がどうなら直すのかがない。しきい値の説明は第3章"}
+  - {slide: ch3-s1, kind: leap, severity: high, phrase: "Fastpath は以後の全ての検査を外し", note: "章の問いは「原因ごと」なのに、ch2-s4 の原因と方法の対応がどのスライドにもない"}
+  - {slide: ch3-s1, kind: unanswered-question, severity: low, phrase: "侵入の検査とネットワーク検出だけ", note: "ファイルやマルウェアの検査が残るのか疑問が残る(材料からは確かめられない。出典との照合が要る)"}
+  - {slide: ch3-s2, kind: unreadable-sentence, severity: medium, phrase: "セキュリティ機能の効果がない通信", note: "どう判断するかが分からない"}
+  - {slide: ch3-s3, kind: abandoned-framework, severity: medium, phrase: "Alert / Disable / Pass", note: "ch1-s5 の Block がない。Block を Alert に変えると遮断しなくなることが、調整の注意として示されない"}
+  - {slide: ch3-s4, kind: contradiction, severity: medium, phrase: "全体のしきい値…固定の値で、変えられない / ルールごとの設定で", note: "全体の設定とルールごとの設定の関係が分からない。変えられないのがどちらか迷う"}
+  - {slide: ch3-s4, kind: unanswered-question, severity: medium, phrase: "（2014年の文書） / 限定 Snort 3、7.2 版の時点", note: "今の版でも同じかが分からない。抑制の解除の方法もない"}
+  - {slide: ch3-s5, kind: unanswered-question, severity: high, phrase: "いちばん狭い変更 / ルールを、適切なアプリケーションかネットワークに限る", note: "これまでの方法を狭い順に比べられない。限る操作の場所と手順がなく、そのまま使えない"}
+  - {slide: ch3-s6, kind: stall, severity: medium, phrase: "侵入ポリシーを付けない Trust か Allow", note: "新旧のどちらに従うか、要点が言わない。ch3-s2 の Fastpath との使い分けも分からない。Allow は初出"}
+  - {slide: ch3-summary, kind: conclusion-drift, severity: medium, phrase: "原因に合う方法のうち / 検査を、Disable は検知を", note: "原因との対応は本文にない。検査と検知の違いが分からない。Alert と Pass が落ちている"}
+  - {slide: ch4-s1, kind: undefined-term, severity: high, phrase: "EVE", note: "何をする機能か、正式な名前も本文にない(脚注に Encrypted Visibility Engine があるだけ)"}
+  - {slide: ch4-s2, kind: unanswered-question, severity: low, phrase: "範囲を狭く保つ / 全てのアクセス制御ポリシーに共通", note: "狭くする指定の単位が分からない。全ポリシー共通と両立する方法がない"}
+  - {slide: ch4-s3, kind: synonym, severity: medium, phrase: "検出モード", note: "ch1-s5 の検知モード、ch4-s1 の監視モードと保護モードとの違いが分からない。題にポートスキャンがない"}
+  - {slide: ch4-s3, kind: unanswered-question, severity: low, phrase: "件数が正確になり", note: "何と比べて正確と言うのかがない"}
+  - {slide: ch4-s4, kind: unreadable-sentence, severity: medium, phrase: "感度 Medium の誤検知: 生む場合がある", note: "主語と述語がつながらない"}
+  - {slide: ch4-s5, kind: undefined-term, severity: medium, phrase: "Ignore Scanner / Ignore Target / 控えめに", note: "送信元と宛先の区別が明記されず、指定すると何を見逃すかも分からない"}
+  - {slide: ch4-s6, kind: unreadable-sentence, severity: low, phrase: "新しいか信頼度の低い独自のフィード", note: "「新しいかどうか」に読める"}
+  - {slide: ch4-s7, kind: unanswered-question, severity: low, phrase: "確認済みの例外 / 信頼も Fastpath もしない", note: "確認の方法がない。後の検査は続くと言い切ってほしい"}
+  - {slide: ch4-s8, kind: undefined-term, severity: medium, phrase: "Untrusted まで / Questionable", note: "評価の段階と並びがなく、「まで」の範囲が分からない"}
+  - {slide: ch4-s9, kind: unreadable-sentence, severity: low, phrase: "URL の手動の指定 / 一般のルール / 異議を申し立てる", note: "どの操作か、どこに申し立てるかがない"}
+  - {slide: ch4-s10, kind: unreadable-sentence, severity: medium, phrase: "上書きの前のファイルの扱い: 誤りだと分かっている AMP クラウドの判定", note: "扱いではなく判定が書かれている。誤りと分かる方法と、登録の外し方もない"}
+  - {slide: ch4-summary, kind: conclusion-drift, severity: medium, phrase: "独自のフィードは監視だけで始め / 確認済みの送信元だけを検出から外す", note: "本文の「新しいか信頼度の低い」が落ちる。Ignore Target が落ちる。ポートスキャンは本文では「検出モード」"}
+  - {slide: ch4-summary, kind: unreadable-sentence, severity: low, phrase: "感度を下げる見逃し", note: "語の関係が取れない"}
+  - {slide: ch5-s1, kind: unanswered-question, severity: high, phrase: "大きな検査の変更 / イベントの件数", note: "個々のルールの調整が対象か分からない。件数が減っても本物を見逃していないかの確かめ方がない"}
+  - {slide: ch5-s2, kind: unanswered-question, severity: high, phrase: "ロールバックで設定を前の版に戻す", note: "戻し方はこれだけで、接続が全て切れる。個々の調整(Disable、抑制、例外など)だけを戻す方法がない"}
+  - {slide: ch5-s2, kind: meaning-shift, severity: low, phrase: "版 / 原因: 戻せるのは…10版まで", note: "設定の版と 7.7 版が同じ語。10版の制限は「原因」ではない"}
+  - {slide: ch5-s3, kind: abandoned-framework, severity: high, phrase: "手動で有効にしたルールと例外の登録", note: "第3章と第4章の Disable、しきい値、抑制、Fastpath、Trust、Ignore Scanner、クリーンリストが見直しの対象にない"}
+  - {slide: ch5-s3, kind: premature-premise, severity: low, phrase: "手動で有効にしたルール / 復号の除外", note: "どちらもこれまでに出ていない"}
+  - {slide: ch5-s4, kind: unanswered-question, severity: low, phrase: "Cisco の技術サポートに報告する", note: "何を添えるか、報告までの暫定の対処がない"}

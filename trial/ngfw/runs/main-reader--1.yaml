@@ -1,0 +1,144 @@
+scenario: main-reader
+commit: unknown
+round: 1
+steps:
+  - slide: cover
+    understood: FMC 管理の FTD と Snort 3 の誤検知調整を、公式文書からまとめた非公式資料だと分かった。
+  - slide: summary
+    understood: 原因を確かめ、狭い方法で直し、前後を比べるのが全体の結論だと分かった。
+    stuck: EVE と独自のフィードが何か、まだ分からない。
+  - slide: toc
+    understood: 土台、確かめ方、侵入防御の調整、ほかの機能、確認と見直しの順で進む。
+  - slide: ch1-cover
+    understood: 誤検知を調べる前の準備を扱う。
+  - slide: ch1-s1
+    understood: 基本ポリシーは Balanced Security and Connectivity を選ぶ。
+  - slide: ch1-s2
+    understood: HOME_NET は any から守るネットワークに変える。
+  - slide: ch1-s3
+    understood: EXTERNAL_NET は、文書により避ける案内と条件付きで検討する案内がある。
+    stuck: 自分の環境でどちらに従えばよいかが分からない。
+  - slide: ch1-s4
+    understood: ホストの情報を集めてから推奨ルールを実行する。
+  - slide: ch1-s5
+    understood: 検知モードで誤検知の多いルールを見つけてから防御モードを選ぶ。
+    stuck: 題は Block のルールをアラートにすると読めるが、本文はポリシー全体の Mode の切り替えである。見つけたルールをどうするかは、ここでは示されない。
+  - slide: ch1-summary
+    understood: 基本ポリシー、守るネットワーク、ホストの情報を整えて検知モードで確かめる。
+  - slide: ch2-cover
+    understood: 誤検知かどうかの確かめ方を扱う。
+  - slide: ch2-s1
+    understood: 影響レベルは3種類の情報の関連を示す。
+    stuck: Vulnerable が誤検知の判断にどう関わるかは分からない。
+  - slide: ch2-s2
+    understood: ホストの情報が足りないと影響レベルは低く出ることがある。
+  - slide: ch2-s3
+    understood: パケットの転送を無効にしていなければ、パケットビューで情報を見られる。
+    stuck: パケットの何を見れば誤検知と判断できるのかが示されない。
+  - slide: ch2-s4
+    understood: 件数の多いイベントは攻撃以外の原因もある。
+    stuck: どの原因かを見分ける手がかりがない。
+  - slide: ch2-s5
+    understood: 無効にする前に、反応する理由と範囲、変数、検出、しきい値を確かめる。
+  - slide: ch2-summary
+    understood: 影響レベルに頼らず、パケットと原因を確かめる。
+    stuck: 章の問い「どう確かめるか」に対する、誤検知と判定する基準がない。
+  - slide: ch3-cover
+    understood: 調整方法の選び方を扱う。
+  - slide: ch3-s1
+    understood: Fastpath は全ての検査を、Trust は侵入の検査とネットワーク検出を外す。
+  - slide: ch3-s2
+    understood: Fastpath は、信頼でき、かつ検査の効果がない通信に限る。
+  - slide: ch3-s3
+    understood: Disable と Pass はイベントを残さず、Alert は残して落とさない。
+  - slide: ch3-s4
+    understood: しきい値と抑制はイベントだけを減らし、抑制しても遮断は続く。
+    stuck: ルールごとの設定が全ポリシーに効くなら、範囲を狭くするにはどうするのかが分からない。
+  - slide: ch3-1-summary
+    understood: 方法ごとに、外れるものや減るものが違う。
+  - slide: ch3-s5
+    understood: いちばん狭い変更を選ぶ。
+    stuck: ルールをアプリケーションやネットワークに限る方法は、前の4枚のどれにも当たらない。前の方法の中でどれが狭いかの順も分からない。
+  - slide: ch3-s6
+    understood: 古い文書は信頼通信を侵入ポリシーなしで通す設定を、新しい文書は狭い変更を勧める。
+    stuck: 信頼する通信があるとき、結局どちらに従うのかが分からない。
+  - slide: ch3-summary
+    understood: 影響の範囲がいちばん狭い方法を選ぶ。
+  - slide: ch4-cover
+    understood: 侵入防御以外の機能の誤検知を扱う。
+  - slide: ch4-s1
+    understood: EVE は監視モードで見直してから保護モードに移す。
+  - slide: ch4-s2
+    understood: EVE の例外は狭くし、理由を残す。
+  - slide: ch4-s3
+    understood: ポートスキャンは検出モードと感度 Medium で始める。
+    stuck: 件数が正確になったかを何で判断するのかが分からない。
+  - slide: ch4-s4
+    understood: 感度を Low にすると誤検知は減るが見逃しが出る。
+  - slide: ch4-s5
+    understood: 確認済みの送信元だけを Ignore Scanner に加える。
+  - slide: ch4-s6
+    understood: 新しい独自のフィードは監視だけで始める。
+  - slide: ch4-s7
+    understood: Do Not Block は Block のリストだけを免除し、他の検査は残る。
+  - slide: ch4-s8
+    understood: Untrusted は遮断し、Questionable の遮断は厳しい組織に限る。
+  - slide: ch4-s9
+    understood: URL の例外ルールは上に置き、分類には異議を出せる。
+  - slide: ch4-s10
+    understood: 害がないと分かったファイルはクリーンリストで上書きする。
+  - slide: ch4-summary
+    understood: 監視か検出から始め、例外の登録で直す。
+  - slide: ch5-cover
+    understood: 調整後の確認と維持を扱う。
+  - slide: ch5-s1
+    understood: 大きな変更の前後で4項目を比べる。
+    stuck: 日々の調整(ルールの Disable や抑制)が対象かが分からない。攻撃を見逃していないかの確かめ方もない。
+  - slide: ch5-s2
+    understood: ルールの動作は Revert to default、全体はロールバックで戻すが、接続が切れる。
+    stuck: 抑制、しきい値、Trust や Fastpath、例外の登録だけを戻す方法が分からない。
+  - slide: ch5-s3
+    understood: 手動の有効化、例外の登録、復号の除外は定期的に見直す。
+    stuck: 復号の除外はここで初めて出る。抑制や Disable は見直しの対象に入っていない。
+  - slide: ch5-s4
+    understood: 害のない通信で反応するルールは Cisco に報告する。
+  - slide: ch5-summary
+    understood: 前後を比べ、残した設定を見直す。
+  - slide: sources-1
+    understood: 出典と版がページ番号付きで分かる。
+  - slide: sources-2
+    understood: 出典の続き。
+findings:
+  - slide: ch2-summary
+    kind: unanswered-question
+    note: 第2章の問い(ch2-cover「アラートが誤検知かどうかを、どう確かめるか」)に対し、ch2-s3 はパケットが見られる条件、ch2-s4 は原因の候補までで、何が見えたら誤検知と判断するかがない。重大度は高。
+  - slide: ch3-s5
+    kind: leap
+    note: 「ルールをアプリケーションかネットワークに限る」は ch3-s1 から s4 の方法のどれでもなく、各方法の狭さの順もない。ch3-cover の問い「どの方法を、どう選べばよいか」に答えきれていない。重大度は高。
+  - slide: ch5-s2
+    kind: unanswered-question
+    note: 戻し方は Revert to default(ルールの動作)とロールバック(接続が全て切れる)だけで、ch3-s4 の抑制としきい値、ch3-s2 の Fastpath、ch4 の例外の登録を個別に戻す方法がない。読み手の懸念「戻し方」が残る。重大度は中。
+  - slide: ch5-s1
+    kind: undefined-term
+    note: 「大きな検査の変更」の範囲がなく、ch3 の個々の調整に前後比較が要るか分からない。要約の「変更の前後を比べる」(summary)は全ての変更を指すように読める。重大度は中。
+  - slide: ch3-s6
+    kind: unclear-ask
+    note: 2014年の Trust か Allow と新しい文書の狭い変更を並べるだけで、どちらをいつ取るかがない。ch3-s2 の2条件との関係もなく、Allow は ch3-s1 で紹介されていない。重大度は中。
+  - slide: ch3-s4
+    kind: contradiction
+    note: ルールごとのしきい値と抑制は「全てのポリシーに効く」(本スライド下段)のに、ch3-summary は影響の範囲がいちばん狭いものを選ぶという。抑制の範囲をどう評価するかがない。重大度は中。
+  - slide: ch1-s3
+    kind: unclear-ask
+    note: 避ける案内と条件付きで検討する案内を並べ、どちらに従うかを示さない。ch1-summary も「案内の違いを踏まえる」だけである。重大度は中。
+  - slide: ch4-summary
+    kind: conclusion-drift
+    note: 要点の「EVE、ポートスキャン、独自のフィード」に、同じスライド4行目の URL とファイル(ch4-s8 から s10)が含まれない。重大度は中。
+  - slide: ch4-s3
+    kind: convention-change
+    note: 「検知モード」(ch1-s5)、「監視モード」「保護モード」(ch4-s1)、「検出モード」「防御モード」(ch4-s3)が並び、同じ段階なのか違う設定なのか分からない。重大度は低。
+  - slide: ch1-s5
+    kind: form-content-mismatch
+    note: 題は Block のルールをアラートだけにする操作に読めるが、図の操作は侵入ポリシーの Mode で検知モードを選ぶことである。重大度は低。
+  - slide: ch5-s3
+    kind: premature-premise
+    note: 「復号の除外」は本文のどこにも前置きがなく、ここで初めて出る。重大度は低。

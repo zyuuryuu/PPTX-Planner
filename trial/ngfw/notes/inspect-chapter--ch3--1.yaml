@@ -1,0 +1,320 @@
+# 読み戻し(スライドの文の写しだけを読んで、ほかの入力を開く前に書いた)
+# ch3-s1: 7.7版では、Fastpathはプレフィルタで設定し、通信を以後の全ての検査と処理から外す。 Trustはアクセス制御で設定し、侵入の検査とネットワーク検出だけを外す。 Trustで他の何が残るかは、分からない。
+# ch3-s2: 7.7版では、通信が信頼でき、かつセキュリティ機能の効果がない場合に、Fastpathを設定する。 例はスキャナの通信である。どちらかを満たさなければ、Fastpathを使わない。 誰がそう定めているかは、分からない。
+# ch3-s3: Alertのルールは侵入イベントを残し、パケットも接続も落とさない。 Disableのルールは通信を照合せず、侵入イベントを残さない。 自作のルールで使うPassは、以後のSnortのルールで評価せずにパケットを通し、侵入イベントを残さない。 対象の版は、分からない。
+# ch3-s4: しきい値は、一定の時間の侵入イベントを決まった件数までに減らす。 7.2版の時点で、Snort 3の全体のしきい値は、ルールと宛先IPアドレスごとに60秒に1件の固定値である。 抑制は侵入イベントを出なくするが、通信を落とすルールは働き続ける。 そのため、イベントなしで通信が落ちる場合がある(2014年の文書)。 しきい値と抑制はルールごとの設定で、全ポリシーに効く(Snort 3、7.2版の時点)。
+# ch3-s5: 方法が複数ある場合は、いちばん狭い変更を選ぶ。例は、ルールを適切なアプリケーションかネットワークに限ることである。 調整の目的は、検知の範囲を弱めずに誤検知を減らすことである。 何の方法か、誰の勧めか、対象の版は、分からない。
+# ch3-s6: 2014-07-10の技術文書は、信頼する通信を検査なしで通す方法を挙げ、例は侵入ポリシーを付けないTrustかAllowである。 10.1版の新しい文書は、いちばん狭い変更を選ぶことを挙げ、例はルールを適切なアプリケーションかネットワークに限ることである。 新しい文書が前の方法を取り消したかは、分からない。
+# K07-05は対象なし(章の作業票に contradiction がない)。K07-09、K07-28は文だけの原稿のため対象外
+task: inspect-chapter
+target: 07-slides/ch3.yaml
+commit: 未確認
+round: 1
+model: claude-sonnet-5-6
+results:
+- check: K07-13
+  item: ch3-s1 title
+  verdict: pass
+  quote: Fastpath と Trust
+- check: K07-13
+  item: ch3-s1 point
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K07-13
+  item: ch3-s1 body1
+  verdict: pass
+  quote: 'Fastpath: 設定する場所は、プレフィルタ'
+- check: K07-13
+  item: ch3-s1 body2
+  verdict: pass
+  quote: 'Fastpath: 外れるものは、以後の全ての検査と処理'
+- check: K07-13
+  item: ch3-s1 body3
+  verdict: pass
+  quote: 'Trust: 設定する場所は、アクセス制御'
+- check: K07-13
+  item: ch3-s1 body4
+  verdict: pass
+  quote: 'Trust: 外れるものは、侵入の検査とネットワーク検出だけ'
+- check: K07-13
+  item: ch3-s1 body5
+  verdict: pass
+  quote: '対象の版: 7.7 版'
+- check: K07-13
+  item: ch3-s2 title
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: K07-13
+  item: ch3-s2 point
+  verdict: pass
+  quote: Fastpath は、スキャナの通信のように、信頼でき、セキュリティ機能の効果がない通信に使う
+- check: K07-13
+  item: ch3-s2 body1
+  verdict: pass
+  quote: 'はじめに確かめること: 信頼できる通信か'
+- check: K07-13
+  item: ch3-s2 body2
+  verdict: fail
+  quote: '次に確かめること: セキュリティ機能の効果がない通信か'
+  reason: '軽。F026は「信頼でき、かつ効果がない」という2条件だけを述べ、確かめる順は述べない。「はじめに」「次に」の順は裏付けがない(立証設計の holds: ordered に由来)'
+- check: K07-13
+  item: ch3-s2 body3
+  verdict: pass
+  quote: '両方が「はい」の場合: Fastpath を設定する'
+- check: K07-13
+  item: ch3-s2 body4
+  verdict: pass
+  quote: '設定できる通信の例: スキャナの通信'
+- check: K07-13
+  item: ch3-s2 body5
+  verdict: pass
+  quote: 'どちらかが「いいえ」の場合: Fastpath を使わない'
+- check: K07-13
+  item: ch3-s2 body6
+  verdict: pass
+  quote: '対象の版: 7.7 版'
+- check: K07-13
+  item: ch3-s3 title
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: K07-13
+  item: ch3-s3 point
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: K07-13
+  item: ch3-s3 body1
+  verdict: pass
+  quote: 'Alert: 侵入イベントを残す'
+- check: K07-13
+  item: ch3-s3 body2
+  verdict: pass
+  quote: 'Alert: パケットも接続も落とさない'
+- check: K07-13
+  item: ch3-s3 body3
+  verdict: pass
+  quote: 'Disable: 侵入イベントを残さない'
+- check: K07-13
+  item: ch3-s3 body4
+  verdict: pass
+  quote: 'Disable: そのルールで通信を照合しない'
+- check: K07-13
+  item: ch3-s3 body5
+  verdict: pass
+  quote: 'Pass（自作のルールだけ）: 侵入イベントを残さない'
+- check: K07-13
+  item: ch3-s3 body6
+  verdict: pass
+  quote: 'Pass（自作のルールだけ）: 以後の Snort のルールで評価せずに、パケットを通す'
+- check: K07-13
+  item: ch3-s4 title
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: K07-13
+  item: ch3-s4 point
+  verdict: fail
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+  reason: 中。抑制の後半はF035(2014-07-10の文書)だけが根拠なのに、qualifiers の「Snort 3」「7.2 版の時点」で、Snort 3 の 7.2 版の事実と読める
+- check: K07-13
+  item: ch3-s4 body1
+  verdict: pass
+  quote: 'しきい値: 減らすものは、侵入イベント'
+- check: K07-13
+  item: ch3-s4 body2
+  verdict: fail
+  quote: 'しきい値: 一定の時間に出す侵入イベントを、決まった件数までとする'
+  reason: 中。しきい値の一般の動きを述べる事実が sources にない。F071は Snort 3 の全体のしきい値だけ、F037は適用先だけを述べる
+- check: K07-13
+  item: ch3-s4 body3
+  verdict: pass
+  quote: 'Snort 3 の全体のしきい値（7.2 版の時点）: ルールと宛先の IP アドレスごとに、60秒に1件まで'
+- check: K07-13
+  item: ch3-s4 body4
+  verdict: pass
+  quote: 'Snort 3 の全体のしきい値（7.2 版の時点）: 固定の値で、変えられない'
+- check: K07-13
+  item: ch3-s4 body5
+  verdict: pass
+  quote: '抑制: 減らすものは、侵入イベント'
+- check: K07-13
+  item: ch3-s4 body6
+  verdict: pass
+  quote: '抑制: 侵入イベントが出なくなる（2014年の文書）'
+- check: K07-13
+  item: ch3-s4 body7
+  verdict: pass
+  quote: '抑制の注意: 通信を落とすルールは働き続ける。侵入イベントを出さないまま、通信を落とす場合がある（2014年の文書）。'
+- check: K07-13
+  item: ch3-s4 body8
+  verdict: pass
+  quote: 'しきい値と抑制の両方の注意: ルールごとの設定で、全てのポリシーに効く（Snort 3、7.2 版の時点）'
+- check: K07-13
+  item: ch3-s5 title
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: K07-13
+  item: ch3-s5 point
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: K07-13
+  item: ch3-s5 body1
+  verdict: pass
+  quote: いちばん狭い変更を選ぶ
+- check: K07-13
+  item: ch3-s5 body2
+  verdict: pass
+  quote: '狭い変更の例: ルールを、適切なアプリケーションかネットワークに限る'
+- check: K07-13
+  item: ch3-s5 body3
+  verdict: pass
+  quote: '調整の目的: 検知の範囲を弱めずに、誤検知を減らす'
+- check: K07-13
+  item: ch3-s6 title
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: K07-13
+  item: ch3-s6 point
+  verdict: pass
+  quote: 2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲がいちばん狭い変更を挙げる
+- check: K07-13
+  item: ch3-s6 body1
+  verdict: pass
+  quote: '2014年の技術文書（2014-07-10）: 挙げる方法は、信頼する通信を検査なしで通すこと'
+- check: K07-13
+  item: ch3-s6 body2
+  verdict: pass
+  quote: '2014年の技術文書（2014-07-10）: 設定の例は、侵入ポリシーを付けない Trust か Allow'
+- check: K07-13
+  item: ch3-s6 body3
+  verdict: pass
+  quote: '新しい文書（10.1 版）: 挙げる方法は、いちばん狭い変更を選ぶこと'
+- check: K07-13
+  item: ch3-s6 body4
+  verdict: pass
+  quote: '新しい文書（10.1 版）: 設定の例は、適切なアプリケーションかネットワークにルールを限ること'
+- check: K07-14
+  item: ch3-s1
+  verdict: pass
+  quote: 外れるものは、侵入の検査とネットワーク検出だけ
+- check: K07-14
+  item: ch3-s2
+  verdict: pass
+  quote: スキャナの通信(「場合がある」を写さない理由は正しい)
+- check: K07-14
+  item: ch3-s3
+  verdict: pass
+  quote: Pass（自作のルールだけ）
+- check: K07-14
+  item: ch3-s4
+  verdict: pass
+  quote: 侵入イベントを出さないまま、通信を落とす場合がある（2014年の文書）
+- check: K07-14
+  item: ch3-s5
+  verdict: pass
+  quote: いちばん狭い変更を選ぶ
+- check: K07-14
+  item: ch3-s6
+  verdict: fail
+  quote: 2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲がいちばん狭い変更を挙げる
+  reason: 中。F040は「信頼する通信を検査なしで通す場合の最善の方法は、侵入ポリシーを付けない Trust か Allow」と述べる。文は条件の部分を「挙げる方法」にし、本来の方法を「設定の例」にしており、信頼する通信を検査なしで通すことを勧めると読める
+- check: K07-15
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K07-15
+  item: ch3-s2
+  verdict: pass
+  quote: Fastpath は、スキャナの通信のように、信頼でき、セキュリティ機能の効果がない通信に使う
+- check: K07-15
+  item: ch3-s3
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: K07-15
+  item: ch3-s4
+  verdict: fail
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+  reason: 中。読み戻しでは抑制の働きが Snort 3 の 7.2 版の話と読めうるが、F035は2014年の文書である(K07-13の ch3-s4 point と同じ原因)
+- check: K07-15
+  item: ch3-s6
+  verdict: fail
+  quote: 挙げる方法は、信頼する通信を検査なしで通すこと
+  reason: 中。F040は「信頼する通信を検査なしで通す場合の最善の方法は、侵入ポリシーを付けない Trust か Allow」と述べる。文は条件の部分を「挙げる方法」にし、本来の方法を「設定の例」にしており、信頼する通信を検査なしで通すことを勧めると読める
+- check: K07-25
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K07-26
+  item: ch3-s1
+  verdict: pass
+  quote: 7.7 版
+- check: K07-27
+  item: ch3-s1
+  verdict: pass
+  quote: Fastpath と Trust
+- check: K07-25
+  item: ch3-s2
+  verdict: pass
+  quote: Fastpath は、スキャナの通信のように、信頼でき、セキュリティ機能の効果がない通信に使う
+- check: K07-26
+  item: ch3-s2
+  verdict: pass
+  quote: 7.7 版
+- check: K07-27
+  item: ch3-s2
+  verdict: pass
+  quote: 検査から外す通信の条件
+- check: K07-25
+  item: ch3-s3
+  verdict: pass
+  quote: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+- check: K07-26
+  item: ch3-s3
+  verdict: pass
+  quote: 以後の Snort のルールで評価せずに、パケットを通す
+- check: K07-27
+  item: ch3-s3
+  verdict: pass
+  quote: ルールの動作と侵入イベント
+- check: K07-25
+  item: ch3-s4
+  verdict: pass
+  quote: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: K07-26
+  item: ch3-s4
+  verdict: pass
+  quote: ルールごとの設定で、全てのポリシーに効く（Snort 3、7.2 版の時点）
+- check: K07-27
+  item: ch3-s4
+  verdict: pass
+  quote: しきい値と抑制の働き
+- check: K07-25
+  item: ch3-s5
+  verdict: pass
+  quote: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+- check: K07-26
+  item: ch3-s5
+  verdict: pass
+  quote: 検知の範囲を弱めずに、誤検知を減らす
+- check: K07-27
+  item: ch3-s5
+  verdict: pass
+  quote: 変更の範囲の絞り方
+- check: K07-25
+  item: ch3-s6
+  verdict: pass
+  quote: 2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲がいちばん狭い変更を挙げる
+- check: K07-26
+  item: ch3-s6
+  verdict: pass
+  quote: 設定の例は、適切なアプリケーションかネットワークにルールを限ること
+- check: K07-27
+  item: ch3-s6
+  verdict: pass
+  quote: 新旧の文書の勧め方
+- check: K07-29
+  item: T-threshold ch3-s4
+  verdict: pass
+  quote: 一定の時間に出す侵入イベントを、決まった件数までとする
+- check: K07-29
+  item: T-suppression ch3-s4
+  verdict: pass
+  quote: 侵入イベントが出なくなる（2014年の文書）

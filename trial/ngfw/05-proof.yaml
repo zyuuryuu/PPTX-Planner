@@ -1,0 +1,403 @@
+# 立証の設計(tools/proof_brief.py --join が章の成果物をつないだ)
+- id: ch1-s1
+  relation: contrast-options
+  real: false
+  show: 左に Balanced Security and Connectivity、右に Maximum Detection を置き、「推奨の範囲」の行で比べる。左は「推奨される基本ポリシー」、右は「検知の範囲の試験と、パッシブの構成でだけ推奨」とし、左だけを強調の色にする。行の近くに 10.1 版と書く。2つの下に、選ぶときの注意として「有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込み(7.3 版)」を添える。最初に「基本ポリシーは付属のポリシーで、保護の強さと接続のしやすさの釣り合いがそれぞれ違う(7.3 版)」と添える
+  focus: 推奨される基本ポリシーは左の Balanced Security and Connectivity で、右の Maximum Detection は推奨の範囲が限られ、有効なルールが多いほど調整が増える見込みであること
+  facts:
+  - F001
+  - F002
+  - F003
+  - F072
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - emphasized
+- id: ch1-s2
+  relation: contrast-before-after
+  real: false
+  show: 左に変更前、右に変更後を置き、「HOME_NET の値」の行で比べる。左は既定値の「any」、右は「ファイアウォールが守るネットワーク」とし、右だけを強調の色にする。左の値の近くに「既定の any では、誤検知が増える場合がある(7.3 版)」、右の値の近くに 10.1 版と書く。変数の説明として「ルールが検査する IP アドレスやポートなどを指すもの(7.3 版)」と添える
+  focus: HOME_NET の値が、既定の any から、ファイアウォールが守るネットワークに変わること
+  facts:
+  - F004
+  - F005
+  - F073
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+  - ordered
+- id: ch1-s3
+  relation: contrast-options
+  real: false
+  show: 左に 10.1 版の文書(Threat Protection Best Practices)、右に 7.3 版の文書(Intrusion Policy)を置き、「対象の変数」と「案内の内容」の2行で比べる。左は「HOME_NET のほかの変数」「値を変えないことを推奨」、右は「EXTERNAL_NET」「内部の機器で誤検知が多すぎる場合は、HOME_NET を除くことを検討」とする。EXTERNAL_NET を any のままにしたときのこととして「検知漏れは最も起こりにくいが、誤検知は増える見込み(7.3 版)」と添える。EXTERNAL_NET を any のままにしたときのこととして「検知漏れは最も起こりにくいが、誤検知は増える見込み(7.3 版)」と添える。この資料が基本とする案内は「新しい 10.1 版の文書」と示す
+  focus: EXTERNAL_NET の変更を、10.1 版の文書は避けるよう案内し、7.3 版の文書は、内部の機器で誤検知が多すぎる場合に検討するよう案内すること
+  facts:
+  - F006
+  - F007
+  - F074
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - comparable
+- id: ch1-s4
+  relation: process
+  real: false
+  show: 左から右に3段で並べ、段ごとに、行うことと確かめることを書く。1段目は「ネットワーク検出で、代表的なホストの情報を集める」で、確かめることは「ホストを検出するルールか(既定のルールはアプリケーションだけを検出)」と「境界の機器だけの構成ではないか(内部の通信が十分に見えていないおそれがある、7.3 版)」とする。2段目は「推奨ルールを実行する」で、確かめることは「代表的なホストの情報が集まった後か(10.1 版)」とし、ホストの情報から、環境に当てはまるルールを決めることを添える。3段目は「変更を適用する」で、確かめることは「変更の案を見直したか(10.1 版)」とする
+  focus: 推奨ルールの実行が、代表的なホストの情報を集める段の後に来ること
+  facts:
+  - F008
+  - F009
+  - F010
+  - F011
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch1-s5
+  relation: process
+  real: false
+  show: 左から右に3段で並べ、段ごとに、行うことと確かめることを書く。1段目は「検知モードで、Block のルールをアラートだけにする」で、確かめることは「Block のルールに一致しても、アラートだけが出ること」とする。2段目は「出たアラートから、誤検知の多いルールを見つける」とする。3段目は「防御モードを選ぶ」とする。防御モードの前に使える方法の1つと分かるように「防御モードを選ぶ前に使える方法」と添える。モードの切り替えは「侵入ポリシーの編集画面の Mode」、防御モードの働きは「Block のルールに一致すると、アラートを出し、接続を落とす」と添える
+  focus: 防御モードを選ぶ段より前に、アラートだけが出る検知モードで、誤検知の多い Block のルールが見つかること
+  facts:
+  - F012
+  - F013
+  - F075
+  - F076
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch2-s1
+  relation: structure
+  real: false
+  show: 中央に「影響レベル」を置き、周りの「侵入のデータ」「ネットワーク検出のデータ」「脆弱性の情報」の3つと線で結ぶ。下に、Vulnerable になる条件の1つの例として「送信元か宛先のホストがネットワークマップにあり、脆弱性がホストに対応付いている」を添える(7.7 版)。値の例をもう1つ、「Currently Not Vulnerable」は「送信元か宛先のホストがネットワークマップにあり、TCP や UDP ではポートが開いていない。ICMP などでは、ホストがそのプロトコルを使っていない」と示す
+  focus: 影響レベルは、侵入のデータだけでなく、ネットワーク検出のデータと脆弱性の情報を合わせた3つの関連で決まること
+  facts:
+  - F014
+  - F015
+  - F077
+  axis: 影響レベルの元になる情報の種類
+  base: none
+  holds:
+  - connected
+- id: ch2-s2
+  relation: causality
+  real: false
+  show: 影響レベルが下がる2つの場合と、情報が不正確なときの直し方を並べる。1つ目は「NetFlow のデータから加えたホスト」で、「OS の情報がない」ため「影響レベルを Vulnerable にできない」。2つ目は「影響レベルが Unknown Target のとき」で、「送信元か宛先の、監視の対象のネットワークにあるホストが、ネットワークマップにない」。直し方は「受動的な検出でホストの情報が不正確なときは、機器の置き場所を見直す」とする(7.7 版)
+  focus: Vulnerable でない影響レベルの裏に、OS の情報がない、ネットワークマップにないという、ホストの情報の不足がある場合があること
+  facts:
+  - F016
+  - F021
+  - F022
+  axis: null
+  base: none
+  holds:
+  - causal
+- id: ch2-s3
+  relation: branching-flow
+  real: false
+  show: 問い「パケットの転送を無効にした機器のイベントか」を1つ置き、2つに分ける。「いいえ」の先に「パケットビューで、イベントを起こしたルールに関わるパケットの情報を見る」、「はい」の先に「パケットビューにパケットの情報が入らない」を置く(7.7 版)
+  focus: パケットビューでパケットの情報を見られるかどうかが、機器がパケットの転送を無効にしているかで分かれること
+  facts:
+  - F017
+  - F018
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - opposed
+- id: ch2-s4
+  relation: structure
+  real: false
+  show: 「件数の多い侵入イベント」を上に置き、下に、公式の文書が挙げる判断の候補を6つ並べる。候補は「攻撃」「脆弱なサービス」「想定どおりのアプリケーションの動作」「スキャナ」「プロトコルの検出の問題」「変数の誤り」とする
+  focus: 6つの候補のうち「攻撃」は1つで、想定どおりのアプリケーションの動作や変数の誤りも、件数の多い侵入イベントの原因になること
+  facts:
+  - F019
+  axis: 公式の文書が挙げる、原因の候補
+  base: none
+  holds:
+  - causal
+- id: ch2-s5
+  relation: list
+  relation_reason: 確かめる項目は互いに独立していて、出典に順序がないため
+  real: false
+  show: 件数の多いルールを無効にする前に、先に確かめることを並べる。確かめることは「反応する理由」と、直しが要るかを見る4つの項目「ポリシーの範囲」「変数」「アプリケーションの検出」「しきい値」とする。確かめる画面は「Unified Event Viewer の詳細」とする
+  focus: 件数の多さだけでは無効にする理由にならず、先に、反応する理由と直す箇所を確かめること
+  facts:
+  - F020
+  - F078
+  axis: ルールを無効にする前に確かめる項目
+  base: none
+  holds: []
+- id: ch3-s1
+  relation: contrast-options
+  real: false
+  show: 左に Fastpath、右に Trust を置き、同じ2行で比べる。1行目は設定する所で、左が「プレフィルタ」、右が「アクセス制御」。2行目は外れるもので、左が「以後の全ての検査と処理」、右が「侵入の検査とネットワーク検出だけ」。版は「7.7 版」と図の近くに書く
+  focus: 外れるものの行で、Fastpath は以後の全て、Trust は侵入の検査とネットワーク検出の2つだけと、範囲が違うこと
+  facts:
+  - F023
+  - F024
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch3-s2
+  relation: branching-flow
+  real: false
+  show: 1つ目に「信頼できる通信か」、2つ目に「セキュリティ機能の効果がない通信か」を確かめる。両方が「はい」なら Fastpath を設定し、どちらかが「いいえ」なら使わない。設定できる通信の例として、スキャナの通信を挙げる(7.7 版)
+  focus: 信頼できるだけでは Fastpath に進まず、セキュリティ機能の効果がないことも満たして初めて進むこと
+  facts:
+  - F025
+  - F026
+  axis: null
+  base: none
+  holds:
+  - ordered
+  - connected
+- id: ch3-s3
+  relation: list
+  relation_reason: 3つの動作は互いに独立していて、2案の対比に収まらず、順序や上下の関係もないため
+  real: false
+  show: Alert、Disable、Pass の3つを上から並べ、それぞれに侵入イベントの有無と通信の扱いを書く。Alert は「イベントを残す」「パケットも接続も落とさない」。Disable は「イベントを残さない」「そのルールで照合しない」。Pass は「イベントを残さない」「以後の Snort のルールで評価せずに通す」とし、名前の横に「自作のルールだけ」と書く
+  focus: この3つの動作のうち、侵入イベントを残すのは Alert で、Disable と、自作のルールで使う Pass は残さないこと
+  facts:
+  - F028
+  - F029
+  - F030
+  - F031
+  axis: 誤検知の調整で使う動作ごとの、侵入イベントの有無
+  base: none
+  holds: []
+- id: ch3-s4
+  relation: contrast-options
+  real: false
+  show: しきい値と抑制を、同じ項目で比べる。減らすものは、両方とも「侵入イベント」。イベントの出方は、しきい値が「件数を減らす(2014年の文書)」、抑制が「出なくなる(2014年の文書)」。例として、Snort 3 の全体のしきい値は「ルールと宛先の IP アドレスごとに60秒に1件までで、変えられない(7.2 版の時点)」とする。抑制の注意として「通信を落とすルールは働き続け、イベントが出ないまま通信が落ちる場合がある(2014年の文書)」、両方の注意として「どちらもルールごとの設定で、全てのポリシーに効く(Snort 3、7.2 版の時点)」を書く
+  focus: しきい値も抑制も減らすのは侵入イベントで、全てのポリシーに効き、抑制しても通信を落とすルールは働き続けること
+  facts:
+  - F034
+  - F035
+  - F036
+  - F037
+  - F038
+  - F071
+  - F079
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch3-s5
+  relation: statement
+  relation_reason: 選び方の決まりを1つ述べ、根拠の事実に比べる項目がないため
+  real: false
+  show: 中央に「いちばん狭い変更を選ぶ」と大きく書く。すぐ下に、狭い変更の例として「ルールを、適切なアプリケーションかネットワークに限る」と書き、その下に、調整の目的として「検知の範囲を弱めずに、誤検知を減らす」と小さく添える。範囲を分ける仕組みとして「アクセス制御では、Allow か Interactive Block のルールごとに、1つの侵入ポリシーを割り当てられる(7.7 版)」と添える
+  focus: 方法を選ぶ基準は変更の狭さで、ルールを適切なアプリケーションかネットワークに限ることがその例であること
+  facts:
+  - F039
+  - F041
+  - F027
+  axis: null
+  base: none
+  holds: []
+- id: ch3-s6
+  relation: contrast-options
+  real: false
+  show: 2014年の技術文書(2014-07-10)と、10.1 版の文書の勧め方を並べる。1つ目は勧める場面で、2014年の文書が「信頼する通信を検査なしで通す場合」、10.1 版の文書が「調整で変更を選ぶ場合」。2つ目は勧める内容で、2014年の文書が「侵入ポリシーを付けない Trust か Allow」、10.1 版の文書が「いちばん狭い変更。例は、適切なアプリケーションかネットワークにルールを限ること」。強調は 10.1 版の文書だけに付ける。この資料が基本とする勧めは「新しい文書の、いちばん狭い変更」と示す
+  focus: 挙げる方法が、2014年の文書では信頼する通信を検査なしで通すこと、新しい文書ではいちばん狭い変更を選ぶことと、違っていること
+  facts:
+  - F039
+  - F040
+  - F024
+  axis: null
+  base: none
+  holds:
+  - comparable
+- id: ch4-s1
+  relation: process
+  real: false
+  show: 最初に EVE の説明「暗号化された通信を復号せずに分析し、アプリケーションや疑わしい接続を見分ける」を添える。左から右に3段で並べる。1段目は「監視モードで始める」、2段目は「見直す」で、確かめる項目としてプロセス名、脅威の信頼度、誤検知の3つを段の中に書く。3段目は「保護モードに移す」とし、「遮断のしきい値が Very High のとき、悪意があると検知し、脅威の信頼度が 99% 以上の通信を遮断する」と添える
+  focus: 監視モードと保護モードの間に、誤検知などの見直しが入ること
+  facts:
+  - F050
+  - F051
+  - F080
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch4-s2
+  relation: list
+  relation_reason: 例外を作るときに確かめる項目が互いに独立していて、順序がないため
+  real: false
+  show: 確かめる項目を4つ並べる。範囲は「狭く保つ」、理由は「書く」、使える版は「Threat Defense 7.6.0 版以降」、効く先は「Management Center 10.x では、EVE を使う全てのアクセス制御ポリシーに共通」とする。範囲と理由の2つを強調する。加え方として「Unified Events の Reason 列の Encrypted Visibility Block から Add EVE exception rule を選ぶ」を足す
+  focus: 例外は、範囲を狭く保ち、理由を書くこと。使える版と、効く先の広さも、作る前に確かめること
+  facts:
+  - F052
+  - F053
+  - F054
+  - F081
+  axis: 例外を作る前に確かめる項目
+  base: none
+  holds: []
+- id: ch4-s3
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目は「検出モードと既定の感度 Medium で始める」、2段目は「件数が正確になり、誤検知に対処したか」を確かめる、3段目は「防御モードへ移す」とする。防御モードの前に決めることとして「遮断の期間(既定の3600秒を推奨)と、手動で遮断を解く手順」と添える
+  focus: 防御モードへ移すのは、件数が正確になり、誤検知に対処した後だけであること
+  facts:
+  - F055
+  - F060
+  - F082
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch4-s4
+  relation: contrast-options
+  real: false
+  show: 左に感度 Medium、右に感度 Low を置き、同じ2行で比べる。「誤検知」の行は、Medium が「生む場合がある」、Low が「抑えられる」とする。「注意する対象の例」の行は、Medium が「NAT の機器やプロキシなど、とても活発なホストの誤検知」、Low が「遅いスキャンなど、一部のポートスキャンを見逃す場合がある」とする
+  focus: Low は誤検知を抑える代わりに、遅いスキャンなど一部のポートスキャンを見逃す場合があること
+  facts:
+  - F056
+  - F057
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - opposed
+- id: ch4-s5
+  relation: contrast-options
+  real: false
+  show: 左に Ignore Scanner、右に Ignore Target を置き、同じ2行で比べる。「指定するもの」の行は、左が「確認済みの信頼できる送信元だけ」、右が「検出を抑えるホストかネットワーク」とする。「使い方」の行は、左が「スキャンに似た通信が想定される場合に加える」、右が「控えめに使う」とする。左を強調の色で示す
+  focus: Ignore Scanner に加えるのは確認済みの信頼できる送信元だけで、検出を抑える Ignore Target は控えめに使うこと
+  facts:
+  - F058
+  - F059
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - emphasized
+- id: ch4-s6
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。始点に「新しいか信頼度の低い独自のフィード」と書く。1段目は「監視だけの設定で始める」、2段目は「一致を見直す」、3段目は「遮断にする」とする。最初に、Security Intelligence の説明「悪意があると分かっている IP アドレス、URL、ドメインの接続を、深い検査の前に遮断するか監視する」を添える
+  focus: 新しいか信頼度の低い独自のフィードは、一致を見直すまで遮断にしないこと
+  facts:
+  - F061
+  - F083
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch4-s7
+  relation: process
+  real: false
+  show: 左から右に3段で並べる。1段目は「誤って遮断した宛先が、確認済みの例外かを確かめる」、2段目は「確認済みの例外だけを Do Not Block に加える」、3段目は「Block のリストによる遮断が免除される」とする。3段目の近くに「一致した通信を、自動で信頼も Fastpath もしない」と書く。ほかの遮断は残ることとして「アクセス制御で評価され、ほかのセキュリティ機能に遮断される場合がある」と添える
+  focus: Do Not Block に加えて遮断から外すのは、確認済みの例外だけであること
+  facts:
+  - F062
+  - F063
+  - F084
+  axis: null
+  base: none
+  holds:
+  - ordered
+- id: ch4-s8
+  relation: contrast-options
+  real: false
+  show: 左に Untrusted、右に Questionable を置き、「遮断の扱い」の行で比べる。左は「遮断することが勧められている」、右は「厳しい方針の組織だけで遮断する」とする。右の扱いのすぐ下に、理由として「遮断すると誤検知を増やす場合がある」と書く。左を強調の色で示す。Untrusted の意味として「極めて悪い、悪意のある、または望ましくない動作を示す評価」と添える
+  focus: 勧められている遮断は Untrusted で、Questionable の遮断は厳しい方針の組織に限ること
+  facts:
+  - F064
+  - F065
+  - F085
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - emphasized
+- id: ch4-s9
+  relation: contrast-options
+  real: false
+  show: 左に例外のルール、右に異議の申し立てを置き、同じ2行で比べる。「使う場面」の行は、左が「URL を手動で指定して例外を作るとき」、右が「Talos が付けた分類や評価に同意できないとき」とする。「行う操作」の行は、左が「例外のルールを、ほかに当たる一般のルールより上に置く」、右が「異議を申し立てる」とする
+  focus: 自分で例外を作るならルールを一般のルールより上に置き、分類や評価に同意できないなら異議を申し立てること
+  facts:
+  - F066
+  - F067
+  axis: null
+  base: none
+  holds:
+  - comparable
+  - distinct-kinds
+- id: ch4-s10
+  relation: contrast-before-after
+  real: false
+  show: 上書きの前と後を、同じ2つの項目で比べる。「クリーンリスト」は、前が「登録なし」、後が「ファイルの SHA-256 の値を登録」とする。「ファイルの扱い」は、前が「誤りだと分かっている AMP クラウドの判定」、後が「クリーンの判定として扱う」とする。対象は「判定が誤りだと分かっている、害のないファイル」と書く。後を強調の色で示す
+  focus: 判定が誤りだと分かっている害のないファイルは、クリーンリストに加えると、クリーンの判定として扱われること
+  facts:
+  - F068
+  - F069
+  axis: null
+  base: none
+  holds:
+  - opposed
+  - ordered
+  - comparable
+  - emphasized
+- id: ch5-s1
+  relation: list
+  relation_reason: 比べる4つの項目は互いに独立していて、順序や上下の関係がないため
+  real: false
+  show: 表の行に、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用の4つを置く。列は左を「変更の前」、右を「変更の後」とし、4行とも左右を見比べる形にする。表の上に「大きな検査の変更」と書く
+  focus: 大きな検査の変更では、4つの項目のどれも、変更の前と後の両方を見て比べること
+  facts:
+  - F045
+  axis: 変更の前後で比べる項目
+  base: none
+  holds: []
+- id: ch5-s2
+  relation: contrast-options
+  real: false
+  show: 左に Revert to default、右にロールバックを置き、同じ2行で比べる。「戻るもの」の行は、左が「ルールの動作を、システムの既定の動作に戻す」、右が「設定を前の版に戻す。戻せるのは直近10版まで」とする。「影響」の行は、右に「既存の接続が全て切れる」とする。備えとして「確かめたポリシーのバックアップと、文書にしたロールバックの手順を用意しておく(10.1 版)」と添える
+  focus: 個別のルールだけなら Revert to default で戻せること。ロールバックは、既存の接続を全て切ること
+  facts:
+  - F043
+  - F044
+  - F086
+  - F087
+  axis: null
+  base: none
+  holds:
+  - comparable
+- id: ch5-s3
+  relation: list
+  real: false
+  show: 見直す対象を2つ並べる。1つ目は「手動で有効にしたルール」で、行うことは「今も要るかを定期的に見直す(7.3 版)」、注として「独自に変えた設定は、ルールの更新で上書きされない(7.6 版)」。2つ目は「例外の登録(Do Not Block の登録、EVE の例外、URL の例外、復号の除外)」で、行うことは「定期的に見直し、要らなくなった登録を消す(10.1 版)」とする。あわせて「侵入、マルウェア、EVE などのイベントを、誤検知と遮断の漏れの両方について見直す(10.1 版)」と添える
+  focus: 手動で有効にしたルールは更新の後も残るため、例外の登録とともに定期的に見直すこと
+  facts:
+  - F047
+  - F048
+  - F070
+  - F088
+  axis: 見直す対象
+  base: none
+  holds: []
+  relation_reason: 見直す2つの対象は互いに独立していて、順序や上下の関係がないため
+- id: ch5-s4
+  relation: statement
+  relation_reason: 報告する先を1つ述べ、比べる相手や順序がないため
+  real: false
+  show: 「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」の1文を中央に大きく置き、「Cisco の技術サポート」だけを強調の色にする
+  focus: 害のない通信でアラートを出すルールの報告先が、Cisco の技術サポートであること
+  facts:
+  - F049
+  axis: null
+  base: none
+  holds: []

@@ -1,0 +1,359 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch3
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 対比するスライドは、左右の2つを同じ項目の行で比べ、同じ順に並べる
+  - 手順のスライドは、左から右に3段か4段で並べ、段ごとに、行うことと確かめることを書く
+  - 枝分かれのスライドは、問いを1つか2つに絞り、行き先に、行う操作を書く
+  - 推奨されるほうを1つの強調の色で示し、ほかの箇所に同じ色を使わない
+  - 版による違いは、図の中の近い場所に、版の番号とともに書く
+  slides:
+  - id: ch3-s1
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch3-s2
+    relation: branching-flow
+    real: false
+    reason: null
+  - id: ch3-s3
+    relation: list
+    real: false
+    reason: 3つの動作は互いに独立していて、2案の対比に収まらず、順序や上下の関係もないため
+  - id: ch3-s4
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch3-s5
+    relation: statement
+    real: false
+    reason: 選び方の決まりを1つ述べ、根拠の事実に比べる項目がないため
+  - id: ch3-s6
+    relation: contrast-options
+    real: false
+    reason: null
+slides:
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: 通信を検査から外すと、何の検査が外れるか
+  title: Fastpath と Trust
+  point: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F023
+  - F024
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: 信頼する通信なら、検査から外すほうが早いのではないか
+  title: 検査から外す通信の条件
+  point: Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。スキャナの通信が誤検知を生むことの限定で、要点は Fastpath の使い所だけを述べる
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F025
+  - F026
+  objection:
+    claim: C3
+    index: 0
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-1
+  question: ルールの動作を変えると、検知はどうなるか
+  title: ルールの動作と侵入イベント
+  point: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F028
+  - F029
+  - F030
+  - F031
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-1
+  question: 抑制としきい値は、何を減らすのか
+  title: しきい値と抑制の働き
+  point: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  not_copied:
+  - qualifier: 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+    reason: 要点の範囲に関わらない。しきい値に向くルールの限定で、要点は向くルールに触れない
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。性能の問題と、イベントが出ないまま落ちることの限定で、要点はどちらにも触れない
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F034
+  - F035
+  - F036
+  - F037
+  - F038
+  - F071
+  objection:
+    claim: C3
+    index: 1
+- id: ch3-s5
+  chapter: ch3
+  section: ch3-2
+  question: 方法が複数あるとき、どれから選ぶか
+  title: 変更の範囲の絞り方
+  point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F039
+  - F041
+- id: ch3-s6
+  chapter: ch3
+  section: ch3-2
+  question: 新旧の文書で、勧め方はどう違うか
+  title: 新旧の文書の勧め方
+  point: 2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲がいちばん狭い変更を挙げる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F039
+  - F040
+facts:
+- id: F023
+  statement: プレフィルタの Fastpath は、以後の全ての検査と処理を通さない
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Prefilter Policies
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F024
+  statement: アクセス制御の Trust は、侵入の検査とネットワーク検出だけを免除する
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Prefilter Policies
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F025
+  statement: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Prefilter Policies
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F026
+  statement: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Prefilter Policies
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F028
+  statement: Alert は、イベントだけを生成し、パケットも接続も落とさない
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F029
+  statement: Disable は、そのルールで通信を照合せず、イベントも生成しない
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F030
+  statement: Pass は、自作のルールだけで使え、付属のルールでは使えない
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F031
+  statement: Pass は、イベントを生成せず、以後の Snort のルールで評価せずにパケットを通す
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F034
+  statement: 抑制するとイベントは出なくなるが、Snort は通信の処理を続けるため、性能の問題が起きる場合がある
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F035
+  statement: 抑制しても、通信を落とすルールは働き続け、イベントが出ないまま通信が落ちる場合がある
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F036
+  statement: Snort 3 では、抑制はルールごとの設定で、全てのポリシーに効く
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  verified: true
+- id: F037
+  statement: Snort 3 では、しきい値はルールごとの設定で、全てのポリシーに効く
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  verified: true
+- id: F038
+  statement: しきい値は、通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルールに向く
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers:
+  - 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+  origin: Cisco
+  verified: true
+- id: F039
+  statement: 変更は、適切なアプリケーションかネットワークにルールを限るなど、いちばん狭いものを選ぶ
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F040
+  statement: 2014年の技術文書は、信頼する通信を検査なしで通す最善の方法として、侵入ポリシーを付けない Trust か Allow を挙げる
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers:
+  - 2014年
+  - 信頼する通信
+  origin: Cisco
+  verified: true
+- id: F041
+  statement: 調整は、検知の範囲を弱めずに誤検知を減らすものとする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F071
+  statement: Snort 3 の全体のしきい値は、アラートをルールと宛先の IP アドレスごとに60秒に1件までに限る固定の値である
+  kind: fact
+  source: Snort 3 Adoption(secure.cisco.com)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - Snort 3
+  - 7.2 版の時点
+  origin: Cisco
+  verified: true
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 5
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3

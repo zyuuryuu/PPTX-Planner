@@ -941,6 +941,9 @@ def test_false_alarms(t):
         ("K07-11", "章の番号(「第3章」)を書く",
          [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である",
            "new": "text: 前の年度の応答率は{F002}である。理由は第3章で扱う"}]),
+        ("K07-11", "値のない事実の文字の通りに、時期を書く",
+         [{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": "text: 前の年度の応答率は{F002}である。システムは2025年4月に入れ替えた"},
+          {"file": "07-slides/ch1.yaml", "old": "  sources: [F002, F003]", "new": "  sources: [F002, F003, F012]"}]),
     ]
     for cid, how, edits in cases:
         deck = broken_copy(edits)
@@ -949,6 +952,11 @@ def test_false_alarms(t):
         t.expect(rows and all(r["verdict"] == "pass" for r in rows), f"{cid} が誤検出しない: {how}",
                  str([r for r in rows if r["verdict"] == "fail"])[:300])
         shutil.rmtree(deck.parent)
+    deck = broken_copy([{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": "text: 前の年度の応答率は{F002}である。システムは2025年5月に入れ替えた"},
+                        {"file": "07-slides/ch1.yaml", "old": "  sources: [F002, F003]", "new": "  sources: [F002, F003, F012]"}])
+    code, _ = check(deck, "--id", "K07-11", "--stage", 7)
+    t.expect(code == 1, "K07-11 は、値のない事実の文字と違う時期(4月を5月)を止める")
+    shutil.rmtree(deck.parent)
     deck = broken_copy([{"file": "07-slides/ch1.yaml", "old": "text: 前の年度の応答率は{F002}である", "new": "text: 前の年度の応答率は81%である"}])
     with open(deck / "style.yaml", "a", encoding="utf-8") as f:
         f.write("accepted:\n  - {check: K07-11, artifact: 07-slides/ch1.yaml, item: ch1-s1, by: user, reason: 見本の受け入れ}\n")
@@ -1652,6 +1660,15 @@ def test_manuscript(t):
     shown = (deck / "build" / "deck.txt").read_text(encoding="utf-8")
     t.expect("応答率は、2024年度の81%から19ポイント下がった" in shown and "ch1-s1" not in shown and "(ノート)" not in shown,
              "finish.py text は、画面の文字だけを抜き出し、内部のIDは資料に出ない", shown[:200])
+
+    # 表紙と要約は、front.yaml がある資料だけに置く
+    plain = finish.entries(deck)
+    (deck / "front.yaml").write_text("title: 応答率の報告\nlines:\n  - {label: 読み手, text: 担当者}\n", encoding="utf-8")
+    rows = finish.entries(deck)
+    t.expect([e["id"] for e in rows[:3]] == ["cover", "summary", "toc"] and [e["no"] for e in rows] == list(range(1, len(plain) + 3))
+             and rows[1]["point"] == C.yaml.safe_load((deck / "02-claims.yaml").read_text(encoding="utf-8"))["summary"],
+             "front.yaml がある資料は、表紙と要約が先頭に入り、ページ番号が続く", f"{[(e['no'], e['id']) for e in rows[:4]]}")
+    (deck / "front.yaml").unlink()
 
     # 壊した版
     spec = deck / "07-slides" / "ch1.yaml"

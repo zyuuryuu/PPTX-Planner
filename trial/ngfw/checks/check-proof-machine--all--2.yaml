@@ -1,0 +1,939 @@
+# checks/check-proof-machine--all--2.yaml
+task: check-proof-machine
+target: 05-proof.yaml
+commit: aeef0c3
+round: 2
+results:
+- check: K05-01
+  item: ch1-s1
+  verdict: pass
+  quote: 'relation: contrast-options'
+- check: K05-02
+  item: ch1-s1
+  verdict: pass
+  quote: 'facts: [''F001'', ''F002'', ''F003'']'
+- check: K05-03
+  item: ch1-s1
+  verdict: pass
+  quote: 'facts: [''F001'', ''F002'', ''F003'']'
+- check: K05-07
+  item: ch1-s1
+  verdict: pass
+  quote: 'show: 左に Balanced Security and Conn…、focus: 推奨される基本ポリシーは左の Balanced Secur…'
+- check: K05-11
+  item: ch1-s1
+  verdict: pass
+  quote: 'relation: contrast-options、holds: [''opposed'', ''comparable'', ''emphasized'']'
+- check: K05-01
+  item: ch1-s2
+  verdict: pass
+  quote: 'relation: contrast-before-after'
+- check: K05-02
+  item: ch1-s2
+  verdict: pass
+  quote: 'facts: [''F004'', ''F005'']'
+- check: K05-03
+  item: ch1-s2
+  verdict: pass
+  quote: 'facts: [''F004'', ''F005'']'
+- check: K05-07
+  item: ch1-s2
+  verdict: pass
+  quote: 'show: 左に変更前、右に変更後を置き、「HOME_NET の値」の…、focus: HOME_NET の値が、既定の any から、ファイアウ…'
+- check: K05-11
+  item: ch1-s2
+  verdict: pass
+  quote: 'relation: contrast-before-after、holds: [''opposed'', ''comparable'', ''ordered'']'
+- check: K05-01
+  item: ch1-s3
+  verdict: pass
+  quote: 'relation: contrast-options'
+- check: K05-02
+  item: ch1-s3
+  verdict: pass
+  quote: 'facts: [''F006'', ''F007'']'
+- check: K05-03
+  item: ch1-s3
+  verdict: pass
+  quote: 'facts: [''F006'', ''F007'']'
+- check: K05-07
+  item: ch1-s3
+  verdict: pass
+  quote: 'show: 左に 10.1 版の文書(Threat Protectio…、focus: EXTERNAL_NET の変更を、10.1 版の文書は避…'
+- check: K05-11
+  item: ch1-s3
+  verdict: pass
+  quote: 'relation: contrast-options、holds: [''opposed'', ''comparable'']'
+- check: K05-01
+  item: ch1-s4
+  verdict: pass
+  quote: 'relation: process'
+- check: K05-02
+  item: ch1-s4
+  verdict: pass
+  quote: 'facts: [''F008'', ''F009'', ''F010'', ''F011'']'
+- check: K05-03
+  item: ch1-s4
+  verdict: pass
+  quote: 'facts: [''F008'', ''F009'', ''F010'', ''F011'']'
+- check: K05-07
+  item: ch1-s4
+  verdict: pass
+  quote: 'show: 左から右に3段で並べ、段ごとに、行うことと確かめることを書…、focus: 推奨ルールの実行が、代表的なホストの情報を集める段の後に来…'
+- check: K05-11
+  item: ch1-s4
+  verdict: pass
+  quote: 'relation: process、holds: [''ordered'']'
+- check: K05-01
+  item: ch1-s5
+  verdict: pass
+  quote: 'relation: process'
+- check: K05-02
+  item: ch1-s5
+  verdict: pass
+  quote: 'facts: [''F012'', ''F013'']'
+- check: K05-03
+  item: ch1-s5
+  verdict: pass
+  quote: 'facts: [''F012'', ''F013'']'
+- check: K05-07
+  item: ch1-s5
+  verdict: pass
+  quote: 'show: 左から右に3段で並べ、段ごとに、行うことと確かめることを書…、focus: 防御モードを選ぶ段より前に、アラートだけが出る検知モードで…'
+- check: K05-11
+  item: ch1-s5
+  verdict: pass
+  quote: 'relation: process、holds: [''ordered'']'
+- check: K05-01
+  item: ch2-s1
+  verdict: pass
+  quote: 'relation: structure'
+- check: K05-02
+  item: ch2-s1
+  verdict: pass
+  quote: 'facts: [''F014'', ''F015'']'
+- check: K05-03
+  item: ch2-s1
+  verdict: pass
+  quote: 'facts: [''F014'', ''F015'']'
+- check: K05-07
+  item: ch2-s1
+  verdict: pass
+  quote: 'show: 中央に「影響レベル」を置き、周りの「侵入のデータ」「ネット…、focus: 影響レベルは、侵入のデータだけでなく、ネットワーク検出のデ…'
+- check: K05-11
+  item: ch2-s1
+  verdict: pass
+  quote: 'relation: structure、holds: [''connected'']'
+- check: K05-01
+  item: ch2-s2
+  verdict: pass
+  quote: 'relation: causality'
+- check: K05-02
+  item: ch2-s2
+  verdict: pass
+  quote: 'facts: [''F016'', ''F021'', ''F022'']'
+- check: K05-03
+  item: ch2-s2
+  verdict: pass
+  quote: 'facts: [''F016'', ''F021'', ''F022'']'
+- check: K05-07
+  item: ch2-s2
+  verdict: pass
+  quote: 'show: 左に原因、右に結果を置き、矢印で結ぶ。主な行は「NetFl…、focus: Vulnerable でない影響レベルの裏に、OS の情報…'
+- check: K05-11
+  item: ch2-s2
+  verdict: pass
+  quote: 'relation: causality、holds: [''causal'']'
+- check: K05-01
+  item: ch2-s3
+  verdict: pass
+  quote: 'relation: branching-flow'
+- check: K05-02
+  item: ch2-s3
+  verdict: pass
+  quote: 'facts: [''F017'', ''F018'']'
+- check: K05-03
+  item: ch2-s3
+  verdict: pass
+  quote: 'facts: [''F017'', ''F018'']'
+- check: K05-07
+  item: ch2-s3
+  verdict: pass
+  quote: 'show: 問い「パケットの転送を無効にした機器のイベントか」を1つ置…、focus: パケットビューでパケットの情報を見られるかどうかが、機器が…'
+- check: K05-11
+  item: ch2-s3
+  verdict: pass
+  quote: 'relation: branching-flow、holds: [''ordered'', ''opposed'']'
+- check: K05-01
+  item: ch2-s4
+  verdict: pass
+  quote: 'relation: structure'
+- check: K05-02
+  item: ch2-s4
+  verdict: pass
+  quote: 'facts: [''F019'']'
+- check: K05-03
+  item: ch2-s4
+  verdict: pass
+  quote: 'facts: [''F019'']'
+- check: K05-07
+  item: ch2-s4
+  verdict: pass
+  quote: 'show: 「件数の多い侵入イベント」を上に置き、下に、公式の文書が挙…、focus: 6つの候補のうち「攻撃」は1つで、想定どおりのアプリケーシ…'
+- check: K05-11
+  item: ch2-s4
+  verdict: pass
+  quote: 'relation: structure、holds: [''causal'']'
+- check: K05-01
+  item: ch2-s5
+  verdict: pass
+  quote: 'relation: statement'
+- check: K05-02
+  item: ch2-s5
+  verdict: pass
+  quote: 'facts: [''F020'']'
+- check: K05-03
+  item: ch2-s5
+  verdict: pass
+  quote: 'facts: [''F020'']'
+- check: K05-07
+  item: ch2-s5
+  verdict: pass
+  quote: 'show: 「件数が多いという理由だけで、ルールを無効にしない」の1文…、focus: 件数の多さだけでは、ルールを無効にする理由にならないこと'
+- check: K05-08
+  item: ch2-s5
+  verdict: pass
+  quote: 1つの理由だけで止めないという行動の決まりで、比べる相手や順序がないため
+- check: K05-11
+  item: ch2-s5
+  verdict: pass
+  quote: 'relation: statement、holds: []'
+- check: K05-01
+  item: ch3-s1
+  verdict: pass
+  quote: 'relation: contrast-options'
+- check: K05-02
+  item: ch3-s1
+  verdict: pass
+  quote: 'facts: [''F023'', ''F024'']'
+- check: K05-03
+  item: ch3-s1
+  verdict: pass
+  quote: 'facts: [''F023'', ''F024'']'
+- check: K05-07
+  item: ch3-s1
+  verdict: pass
+  quote: 'show: 左に Fastpath、右に Trust を置き、同じ2行…、focus: 外れるものの行で、Fastpath は以後の全て、Trus…'
+- check: K05-11
+  item: ch3-s1
+  verdict: pass
+  quote: 'relation: contrast-options、holds: [''comparable'', ''opposed'']'
+- check: K05-01
+  item: ch3-s2
+  verdict: pass
+  quote: 'relation: branching-flow'
+- check: K05-02
+  item: ch3-s2
+  verdict: pass
+  quote: 'facts: [''F025'', ''F026'']'
+- check: K05-03
+  item: ch3-s2
+  verdict: pass
+  quote: 'facts: [''F025'', ''F026'']'
+- check: K05-07
+  item: ch3-s2
+  verdict: pass
+  quote: 'show: 左から問いを2つ並べる。1つ目は「信頼できる通信か」、2つ…、focus: 信頼できるだけでは Fastpath に進まず、セキュリテ…'
+- check: K05-11
+  item: ch3-s2
+  verdict: pass
+  quote: 'relation: branching-flow、holds: [''ordered'', ''connected'']'
+- check: K05-01
+  item: ch3-s3
+  verdict: pass
+  quote: 'relation: list'
+- check: K05-02
+  item: ch3-s3
+  verdict: pass
+  quote: 'facts: [''F028'', ''F029'', ''F030'', ''F031'']'
+- check: K05-03
+  item: ch3-s3
+  verdict: pass
+  quote: 'facts: [''F028'', ''F029'', ''F030'', ''F031'']'
+- check: K05-07
+  item: ch3-s3
+  verdict: pass
+  quote: 'show: Alert、Disable、Pass の3つを上から並べ、…、focus: この3つの動作のうち、侵入イベントを残すのは Alert …'
+- check: K05-08
+  item: ch3-s3
+  verdict: pass
+  quote: 3つの動作は互いに独立していて、2案の対比に収まらず、順序や上下の関係もないため
+- check: K05-11
+  item: ch3-s3
+  verdict: pass
+  quote: 'relation: list、holds: []'
+- check: K05-01
+  item: ch3-s4
+  verdict: pass
+  quote: 'relation: contrast-options'
+- check: K05-02
+  item: ch3-s4
+  verdict: pass
+  quote: 'facts: [''F034'', ''F035'', ''F036'', ''F037'', ''F038'', ''F071'']'
+- check: K05-03
+  item: ch3-s4
+  verdict: pass
+  quote: 'facts: [''F034'', ''F035'', ''F036'', ''F037'', ''F038'', ''F071'']'
+- check: K05-07
+  item: ch3-s4
+  verdict: pass
+  quote: 'show: しきい値と抑制を、同じ2つの項目で比べる。1つ目は減らすも…、focus: しきい値も抑制も減らすのは侵入イベントで、全てのポリシーに…'
+- check: K05-11
+  item: ch3-s4
+  verdict: pass
+  quote: 'relation: contrast-options、holds: [''comparable'', ''opposed'']'
+- check: K05-01
+  item: ch3-s5
+  verdict: pass
+  quote: 'relation: statement'
+- check: K05-02
+  item: ch3-s5
+  verdict: pass
+  quote: 'facts: [''F039'', ''F041'']'
+- check: K05-03
+  item: ch3-s5
+  verdict: pass
+  quote: 'facts: [''F039'', ''F041'']'
+- check: K05-07
+  item: ch3-s5
+  verdict: pass
+  quote: 'show: 中央に「いちばん狭い変更を選ぶ」と大きく書く。すぐ下に、狭…、focus: 方法を選ぶ基準は変更の狭さで、ルールを適切なアプリケーショ…'
+- check: K05-08
+  item: ch3-s5
+  verdict: pass
+  quote: 選び方の決まりを1つ述べ、根拠の事実に比べる項目がないため
+- check: K05-11
+  item: ch3-s5
+  verdict: pass
+  quote: 'relation: statement、holds: []'
+- check: K05-01
+  item: ch3-s6
+  verdict: pass
+  quote: 'relation: contrast-options'
+- check: K05-02
+  item: ch3-s6
+  verdict: pass
+  quote: 'facts: [''F039'', ''F040'']'
+- check: K05-03
+  item: ch3-s6
+  verdict: pass
+  quote: 'facts: [''F039'', ''F040'']'
+- check: K05-07
+  item: ch3-s6
+  verdict: pass
+  quote: 'show: 2014年の技術文書(2014-07-10)と、新しい文書…、focus: 挙げる方法が、2014年の文書では信頼する通信を検査なしで…'
+- check: K05-11
+  item: ch3-s6
+  verdict: pass
+  quote: 'relation: contrast-options、holds: [''comparable'']'
+- check: K05-01
+  item: ch4-s1
+  verdict: pass
+  quote: 'relation: process'
+- check: K05-02
+  item: ch4-s1
+  verdict: pass
+  quote: 'facts: [''F050'', ''F051'']'
+- check: K05-03
+  item: ch4-s1
+  verdict: pass
+  quote: 'facts: [''F050'', ''F051'']'
+- check: K05-07
+  item: ch4-s1
+  verdict: pass
+  quote: 'show: 左から右に3段で並べる。1段目は「監視モードで始める」、2…、focus: 監視モードと保護モードの間に、誤検知などの見直しが入ること'
+- check: K05-11
+  item: ch4-s1
+  verdict: pass
+  quote: 'relation: process、holds: [''ordered'']'
+- check: K05-01
+  item: ch4-s2
+  verdict: pass
+  quote: 'relation: list'
+- check: K05-02
+  item: ch4-s2
+  verdict: pass
+  quote: 'facts: [''F052'', ''F053'', ''F054'']'
+- check: K05-03
+  item: ch4-s2
+  verdict: pass
+  quote: 'facts: [''F052'', ''F053'', ''F054'']'
+- check: K05-07
+  item: ch4-s2
+  verdict: pass
+  quote: 'show: 確かめる項目を4つ並べる。範囲は「狭く保つ」、理由は「書く…、focus: 例外は、範囲を狭く保ち、理由を書くこと。使える版と、効く先…'
+- check: K05-08
+  item: ch4-s2
+  verdict: pass
+  quote: 例外を作るときに確かめる項目が互いに独立していて、順序がないため
+- check: K05-11
+  item: ch4-s2
+  verdict: pass
+  quote: 'relation: list、holds: []'
+- check: K05-01
+  item: ch4-s3
+  verdict: pass
+  quote: 'relation: process'
+- check: K05-02
+  item: ch4-s3
+  verdict: pass
+  quote: 'facts: [''F055'', ''F060'']'
+- check: K05-03
+  item: ch4-s3
+  verdict: pass
+  quote: 'facts: [''F055'', ''F060'']'
+- check: K05-07
+  item: ch4-s3
+  verdict: pass
+  quote: 'show: 左から右に4段で並べる。1段目は「検出モードと既定の感度 …、focus: 防御モードへ移すのは、件数の確認と誤検知への対処の両方が済…'
+- check: K05-11
+  item: ch4-s3
+  verdict: pass
+  quote: 'relation: process、holds: [''ordered'']'
+- check: K05-01
+  item: ch4-s4
+  verdict: pass
+  quote: 'relation: contrast-options'
+- check: K05-02
+  item: ch4-s4
+  verdict: pass
+  quote: 'facts: [''F056'', ''F057'']'
+- check: K05-03
+  item: ch4-s4
+  verdict: pass
+  quote: 'facts: [''F056'', ''F057'']'
+- check: K05-07
+  item: ch4-s4
+  verdict: pass
+  quote: 'show: 左に感度 Medium、右に感度 Low を置き、同じ2行…、focus: Low は誤検知を抑える代わりに、遅いスキャンなど一部のポ…'
+- check: K05-11
+  item: ch4-s4
+  verdict: pass
+  quote: 'relation: contrast-options、holds: [''comparable'', ''opposed'']'
+- check: K05-01
+  item: ch4-s5
+  verdict: pass
+  quote: 'relation: contrast-options'
+- check: K05-02
+  item: ch4-s5
+  verdict: pass
+  quote: 'facts: [''F058'', ''F059'']'
+- check: K05-03
+  item: ch4-s5
+  verdict: pass
+  quote: 'facts: [''F058'', ''F059'']'
+- check: K05-07
+  item: ch4-s5
+  verdict: pass
+  quote: 'show: 左に Ignore Scanner、右に Ignore T…、focus: Ignore Scanner に加えるのは確認済みの信頼で…'
+- check: K05-11
+  item: ch4-s5
+  verdict: pass
+  quote: 'relation: contrast-options、holds: [''comparable'', ''emphasized'']'
+- check: K05-01
+  item: ch4-s6
+  verdict: pass
+  quote: 'relation: process'
+- check: K05-02
+  item: ch4-s6
+  verdict: pass
+  quote: 'facts: [''F061'']'
+- check: K05-03
+  item: ch4-s6
+  verdict: pass
+  quote: 'facts: [''F061'']'
+- check: K05-07
+  item: ch4-s6
+  verdict: pass
+  quote: 'show: 左から右に3段で並べる。始点に「新しいか信頼度の低い独自の…、focus: 新しいか信頼度の低い独自のフィードは、一致を見直すまで遮断…'
+- check: K05-11
+  item: ch4-s6
+  verdict: pass
+  quote: 'relation: process、holds: [''ordered'']'
+- check: K05-01
+  item: ch4-s7
+  verdict: pass
+  quote: 'relation: process'
+- check: K05-02
+  item: ch4-s7
+  verdict: pass
+  quote: 'facts: [''F062'', ''F063'']'
+- check: K05-03
+  item: ch4-s7
+  verdict: pass
+  quote: 'facts: [''F062'', ''F063'']'
+- check: K05-07
+  item: ch4-s7
+  verdict: pass
+  quote: 'show: 左から右に3段で並べる。1段目は「誤って遮断した宛先が、確…、focus: Do Not Block に加えて遮断から外すのは、確認済…'
+- check: K05-11
+  item: ch4-s7
+  verdict: pass
+  quote: 'relation: process、holds: [''ordered'']'
+- check: K05-01
+  item: ch4-s8
+  verdict: pass
+  quote: 'relation: contrast-options'
+- check: K05-02
+  item: ch4-s8
+  verdict: pass
+  quote: 'facts: [''F064'', ''F065'']'
+- check: K05-03
+  item: ch4-s8
+  verdict: pass
+  quote: 'facts: [''F064'', ''F065'']'
+- check: K05-07
+  item: ch4-s8
+  verdict: pass
+  quote: 'show: 左に Untrusted、右に Questionable …、focus: 勧められている遮断は Untrusted で、Questi…'
+- check: K05-11
+  item: ch4-s8
+  verdict: pass
+  quote: 'relation: contrast-options、holds: [''comparable'', ''emphasized'']'
+- check: K05-01
+  item: ch4-s9
+  verdict: pass
+  quote: 'relation: contrast-options'
+- check: K05-02
+  item: ch4-s9
+  verdict: pass
+  quote: 'facts: [''F066'', ''F067'']'
+- check: K05-03
+  item: ch4-s9
+  verdict: pass
+  quote: 'facts: [''F066'', ''F067'']'
+- check: K05-07
+  item: ch4-s9
+  verdict: pass
+  quote: 'show: 左に例外のルール、右に異議の申し立てを置き、同じ2行で比べ…、focus: 自分で例外を作るならルールを一般のルールより上に置き、分類…'
+- check: K05-11
+  item: ch4-s9
+  verdict: pass
+  quote: 'relation: contrast-options、holds: [''comparable'', ''distinct-kinds'']'
+- check: K05-01
+  item: ch4-s10
+  verdict: pass
+  quote: 'relation: contrast-before-after'
+- check: K05-02
+  item: ch4-s10
+  verdict: pass
+  quote: 'facts: [''F068'', ''F069'']'
+- check: K05-03
+  item: ch4-s10
+  verdict: pass
+  quote: 'facts: [''F068'', ''F069'']'
+- check: K05-07
+  item: ch4-s10
+  verdict: pass
+  quote: 'show: 上書きの前と後を、同じ2つの項目で比べる。「クリーンリスト…、focus: 判定が誤りだと分かっている害のないファイルは、クリーンリス…'
+- check: K05-11
+  item: ch4-s10
+  verdict: pass
+  quote: 'relation: contrast-before-after、holds: [''opposed'', ''ordered'', ''comparable'', ''emphasized'']'
+- check: K05-01
+  item: ch5-s1
+  verdict: pass
+  quote: 'relation: list'
+- check: K05-02
+  item: ch5-s1
+  verdict: pass
+  quote: 'facts: [''F045'']'
+- check: K05-03
+  item: ch5-s1
+  verdict: pass
+  quote: 'facts: [''F045'']'
+- check: K05-07
+  item: ch5-s1
+  verdict: pass
+  quote: 'show: 表の行に、イベントの件数、アプリケーションの状態、スループ…、focus: 大きな検査の変更では、4つの項目のどれも、変更の前と後の両…'
+- check: K05-08
+  item: ch5-s1
+  verdict: pass
+  quote: 比べる4つの項目は互いに独立していて、順序や上下の関係がないため
+- check: K05-11
+  item: ch5-s1
+  verdict: pass
+  quote: 'relation: list、holds: []'
+- check: K05-01
+  item: ch5-s2
+  verdict: pass
+  quote: 'relation: causality'
+- check: K05-02
+  item: ch5-s2
+  verdict: pass
+  quote: 'facts: [''F043'', ''F044'']'
+- check: K05-03
+  item: ch5-s2
+  verdict: pass
+  quote: 'facts: [''F043'', ''F044'']'
+- check: K05-07
+  item: ch5-s2
+  verdict: pass
+  quote: 'show: 左に原因の「ロールバックで設定を前の版に戻す」、右に結果の…、focus: ロールバックをすると、既存の接続が一部ではなく全て切れるこ…'
+- check: K05-11
+  item: ch5-s2
+  verdict: pass
+  quote: 'relation: causality、holds: [''causal'']'
+- check: K05-01
+  item: ch5-s3
+  verdict: pass
+  quote: 'relation: list'
+- check: K05-02
+  item: ch5-s3
+  verdict: pass
+  quote: 'facts: [''F046'', ''F047'', ''F048'', ''F070'']'
+- check: K05-03
+  item: ch5-s3
+  verdict: pass
+  quote: 'facts: [''F046'', ''F047'', ''F048'', ''F070'']'
+- check: K05-07
+  item: ch5-s3
+  verdict: pass
+  quote: 'show: 見直す対象を2つ並べる。1つ目は「手動で有効にしたルール」…、focus: 手動で有効にしたルールは更新の後も残るため、例外の登録とと…'
+- check: K05-08
+  item: ch5-s3
+  verdict: pass
+  quote: 見直す2つの対象は互いに独立していて、順序や上下の関係がないため
+- check: K05-11
+  item: ch5-s3
+  verdict: pass
+  quote: 'relation: list、holds: []'
+- check: K05-01
+  item: ch5-s4
+  verdict: pass
+  quote: 'relation: statement'
+- check: K05-02
+  item: ch5-s4
+  verdict: pass
+  quote: 'facts: [''F049'']'
+- check: K05-03
+  item: ch5-s4
+  verdict: pass
+  quote: 'facts: [''F049'']'
+- check: K05-07
+  item: ch5-s4
+  verdict: pass
+  quote: 'show: 「害のない通信でアラートを出すルールは、Cisco の技術…、focus: 害のない通信でアラートを出すルールの報告先が、Cisco …'
+- check: K05-08
+  item: ch5-s4
+  verdict: pass
+  quote: 報告する先を1つ述べ、比べる相手や順序がないため
+- check: K05-11
+  item: ch5-s4
+  verdict: pass
+  quote: 'relation: statement、holds: []'
+- check: K05-05
+  verdict: pass
+  quote: 対象がない
+- check: K05-04
+  verdict: pass
+  quote: 対象がない
+- check: K05-10
+  verdict: pass
+  quote: 対象がない
+- check: K05-09
+  item: F001
+  verdict: pass
+  quote: '使うスライド: [''ch1-s1'']'
+- check: K05-09
+  item: F002
+  verdict: pass
+  quote: '使うスライド: [''ch1-s1'']'
+- check: K05-09
+  item: F003
+  verdict: pass
+  quote: '使うスライド: [''ch1-s1'']'
+- check: K05-09
+  item: F004
+  verdict: pass
+  quote: '使うスライド: [''ch1-s2'']'
+- check: K05-09
+  item: F005
+  verdict: pass
+  quote: '使うスライド: [''ch1-s2'']'
+- check: K05-09
+  item: F006
+  verdict: pass
+  quote: '使うスライド: [''ch1-s3'']'
+- check: K05-09
+  item: F007
+  verdict: pass
+  quote: '使うスライド: [''ch1-s3'']'
+- check: K05-09
+  item: F008
+  verdict: pass
+  quote: '使うスライド: [''ch1-s4'']'
+- check: K05-09
+  item: F009
+  verdict: pass
+  quote: '使うスライド: [''ch1-s4'']'
+- check: K05-09
+  item: F010
+  verdict: pass
+  quote: '使うスライド: [''ch1-s4'']'
+- check: K05-09
+  item: F011
+  verdict: pass
+  quote: '使うスライド: [''ch1-s4'']'
+- check: K05-09
+  item: F012
+  verdict: pass
+  quote: '使うスライド: [''ch1-s5'']'
+- check: K05-09
+  item: F013
+  verdict: pass
+  quote: '使うスライド: [''ch1-s5'']'
+- check: K05-09
+  item: F014
+  verdict: pass
+  quote: '使うスライド: [''ch2-s1'']'
+- check: K05-09
+  item: F015
+  verdict: pass
+  quote: '使うスライド: [''ch2-s1'']'
+- check: K05-09
+  item: F016
+  verdict: pass
+  quote: '使うスライド: [''ch2-s2'']'
+- check: K05-09
+  item: F021
+  verdict: pass
+  quote: '使うスライド: [''ch2-s2'']'
+- check: K05-09
+  item: F022
+  verdict: pass
+  quote: '使うスライド: [''ch2-s2'']'
+- check: K05-09
+  item: F017
+  verdict: pass
+  quote: '使うスライド: [''ch2-s3'']'
+- check: K05-09
+  item: F018
+  verdict: pass
+  quote: '使うスライド: [''ch2-s3'']'
+- check: K05-09
+  item: F019
+  verdict: pass
+  quote: '使うスライド: [''ch2-s4'']'
+- check: K05-09
+  item: F020
+  verdict: pass
+  quote: '使うスライド: [''ch2-s5'']'
+- check: K05-09
+  item: F023
+  verdict: pass
+  quote: '使うスライド: [''ch3-s1'']'
+- check: K05-09
+  item: F024
+  verdict: pass
+  quote: '使うスライド: [''ch3-s1'']'
+- check: K05-09
+  item: F025
+  verdict: pass
+  quote: '使うスライド: [''ch3-s2'']'
+- check: K05-09
+  item: F026
+  verdict: pass
+  quote: '使うスライド: [''ch3-s2'']'
+- check: K05-09
+  item: F028
+  verdict: pass
+  quote: '使うスライド: [''ch3-s3'']'
+- check: K05-09
+  item: F029
+  verdict: pass
+  quote: '使うスライド: [''ch3-s3'']'
+- check: K05-09
+  item: F030
+  verdict: pass
+  quote: '使うスライド: [''ch3-s3'']'
+- check: K05-09
+  item: F031
+  verdict: pass
+  quote: '使うスライド: [''ch3-s3'']'
+- check: K05-09
+  item: F034
+  verdict: pass
+  quote: '使うスライド: [''ch3-s4'']'
+- check: K05-09
+  item: F035
+  verdict: pass
+  quote: '使うスライド: [''ch3-s4'']'
+- check: K05-09
+  item: F036
+  verdict: pass
+  quote: '使うスライド: [''ch3-s4'']'
+- check: K05-09
+  item: F037
+  verdict: pass
+  quote: '使うスライド: [''ch3-s4'']'
+- check: K05-09
+  item: F038
+  verdict: pass
+  quote: '使うスライド: [''ch3-s4'']'
+- check: K05-09
+  item: F071
+  verdict: pass
+  quote: '使うスライド: [''ch3-s4'']'
+- check: K05-09
+  item: F039
+  verdict: fail
+  quote: '使うスライド: [''ch3-s5'', ''ch3-s6'']'
+  reason: 同じ事実を複数のスライドが使う
+- check: K05-09
+  item: F041
+  verdict: pass
+  quote: '使うスライド: [''ch3-s5'']'
+- check: K05-09
+  item: F040
+  verdict: pass
+  quote: '使うスライド: [''ch3-s6'']'
+- check: K05-09
+  item: F050
+  verdict: pass
+  quote: '使うスライド: [''ch4-s1'']'
+- check: K05-09
+  item: F051
+  verdict: pass
+  quote: '使うスライド: [''ch4-s1'']'
+- check: K05-09
+  item: F052
+  verdict: pass
+  quote: '使うスライド: [''ch4-s2'']'
+- check: K05-09
+  item: F053
+  verdict: pass
+  quote: '使うスライド: [''ch4-s2'']'
+- check: K05-09
+  item: F054
+  verdict: pass
+  quote: '使うスライド: [''ch4-s2'']'
+- check: K05-09
+  item: F055
+  verdict: pass
+  quote: '使うスライド: [''ch4-s3'']'
+- check: K05-09
+  item: F060
+  verdict: pass
+  quote: '使うスライド: [''ch4-s3'']'
+- check: K05-09
+  item: F056
+  verdict: pass
+  quote: '使うスライド: [''ch4-s4'']'
+- check: K05-09
+  item: F057
+  verdict: pass
+  quote: '使うスライド: [''ch4-s4'']'
+- check: K05-09
+  item: F058
+  verdict: pass
+  quote: '使うスライド: [''ch4-s5'']'
+- check: K05-09
+  item: F059
+  verdict: pass
+  quote: '使うスライド: [''ch4-s5'']'
+- check: K05-09
+  item: F061
+  verdict: pass
+  quote: '使うスライド: [''ch4-s6'']'
+- check: K05-09
+  item: F062
+  verdict: pass
+  quote: '使うスライド: [''ch4-s7'']'
+- check: K05-09
+  item: F063
+  verdict: pass
+  quote: '使うスライド: [''ch4-s7'']'
+- check: K05-09
+  item: F064
+  verdict: pass
+  quote: '使うスライド: [''ch4-s8'']'
+- check: K05-09
+  item: F065
+  verdict: pass
+  quote: '使うスライド: [''ch4-s8'']'
+- check: K05-09
+  item: F066
+  verdict: pass
+  quote: '使うスライド: [''ch4-s9'']'
+- check: K05-09
+  item: F067
+  verdict: pass
+  quote: '使うスライド: [''ch4-s9'']'
+- check: K05-09
+  item: F068
+  verdict: pass
+  quote: '使うスライド: [''ch4-s10'']'
+- check: K05-09
+  item: F069
+  verdict: pass
+  quote: '使うスライド: [''ch4-s10'']'
+- check: K05-09
+  item: F045
+  verdict: pass
+  quote: '使うスライド: [''ch5-s1'']'
+- check: K05-09
+  item: F043
+  verdict: pass
+  quote: '使うスライド: [''ch5-s2'']'
+- check: K05-09
+  item: F044
+  verdict: pass
+  quote: '使うスライド: [''ch5-s2'']'
+- check: K05-09
+  item: F046
+  verdict: pass
+  quote: '使うスライド: [''ch5-s3'']'
+- check: K05-09
+  item: F047
+  verdict: pass
+  quote: '使うスライド: [''ch5-s3'']'
+- check: K05-09
+  item: F048
+  verdict: pass
+  quote: '使うスライド: [''ch5-s3'']'
+- check: K05-09
+  item: F070
+  verdict: pass
+  quote: '使うスライド: [''ch5-s3'']'
+- check: K05-09
+  item: F049
+  verdict: pass
+  quote: '使うスライド: [''ch5-s4'']'
+- check: KX-24
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-25
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-26
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-29
+  verdict: pass
+  quote: 載せない約束がない
+- check: KX-33
+  verdict: pass
+  quote: 言い方の求めがない
+- check: KX-31
+  verdict: pass
+  quote: 依頼者の答えの記録(requests/A*.md)がない
+- check: KX-30
+  verdict: pass
+  quote: 約束の一覧をまだコミットしていない
+- check: KX-27
+  verdict: pass
+  quote: 位置を約束したものがない
+- check: K05-18
+  verdict: pass
+  quote: 語彙表に excludes がない

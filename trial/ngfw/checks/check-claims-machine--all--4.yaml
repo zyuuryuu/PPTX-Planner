@@ -1,0 +1,1108 @@
+# checks/check-claims-machine--all--4.yaml
+task: check-claims-machine
+target:
+- 01-sources.yaml
+- 02-answers.yaml
+- 02-claims.yaml
+commit: aeef0c3
+round: 4
+results:
+- check: K02-01
+  item: Q0
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: K02-01
+  item: Q1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K02-01
+  item: Q1.1
+  verdict: pass
+  quote: 推奨される基本ポリシーは Balanced Security and Connectivity で、有効なルールを増やすほど調整が多く要る見込みである
+- check: K02-01
+  item: Q1.2
+  verdict: pass
+  quote: HOME_NET には守るネットワークを設定する。EXTERNAL_NET を変えるかは、公式の文書で案内が分かれる
+- check: K02-01
+  item: Q1.3
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+- check: K02-01
+  item: Q1.4
+  verdict: pass
+  quote: 検知モードにすると、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: K02-01
+  item: Q2
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: K02-01
+  item: Q2.1
+  verdict: pass
+  quote: 影響レベルはホストの情報との関連を示し、パケットビューはルールに関わるパケットの情報を示す
+- check: K02-01
+  item: Q2.2
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: K02-01
+  item: Q2.3
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: K02-01
+  item: Q3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K02-01
+  item: Q3.1
+  verdict: pass
+  quote: Fastpath は全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K02-01
+  item: Q3.2
+  verdict: pass
+  quote: Alert は検知を残して通信を止めず、Disable は検知もやめる。Pass は自作のルールだけで使える
+- check: K02-01
+  item: Q3.3
+  verdict: pass
+  quote: しきい値と抑制はイベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: K02-01
+  item: Q3.4
+  verdict: pass
+  quote: 新しい文書は影響の範囲がいちばん狭い変更を、2014年の文書は侵入ポリシーのない Trust か Allow を挙げる
+- check: K02-01
+  item: Q4
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: K02-01
+  item: Q4.1
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: K02-01
+  item: Q4.2
+  verdict: pass
+  quote: ポートスキャンは感度 Medium の検出モードで始め、確認済みの信頼できる送信元だけを検出から外す
+- check: K02-01
+  item: Q4.3
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは監視だけで始め、Do Not Block は確認済みの例外にだけ使う
+- check: K02-01
+  item: Q4.4
+  verdict: pass
+  quote: URL の例外のルールは一般のルールより上に置き、分類や評価の誤りには異議を申し立てる
+- check: K02-01
+  item: Q4.5
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+- check: K02-01
+  item: Q5
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: K02-01
+  item: Q5.1
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: K02-01
+  item: Q5.2
+  verdict: pass
+  quote: 更新は独自に変えた設定を上書きしない。手動で有効にしたルールと例外の登録は、定期的に見直す
+- check: K02-01
+  item: Q5.3
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K02-02
+  item: Q1.1
+  verdict: pass
+  quote: 'evidence: [''F001'', ''F002'', ''F003'']'
+- check: K02-02
+  item: Q1.2
+  verdict: pass
+  quote: 'evidence: [''F004'', ''F005'', ''F006'', ''F007'']'
+- check: K02-02
+  item: Q1.3
+  verdict: pass
+  quote: 'evidence: [''F008'', ''F009'', ''F010'', ''F011'']'
+- check: K02-02
+  item: Q1.4
+  verdict: pass
+  quote: 'evidence: [''F012'', ''F013'']'
+- check: K02-02
+  item: Q2.1
+  verdict: pass
+  quote: 'evidence: [''F014'', ''F015'', ''F016'', ''F017'', ''F018'']'
+- check: K02-02
+  item: Q2.2
+  verdict: pass
+  quote: 'evidence: [''F019'', ''F020'']'
+- check: K02-02
+  item: Q2.3
+  verdict: pass
+  quote: 'evidence: [''F021'', ''F022'']'
+- check: K02-02
+  item: Q3.1
+  verdict: pass
+  quote: 'evidence: [''F023'', ''F024'', ''F025'', ''F026'', ''F027'']'
+- check: K02-02
+  item: Q3.2
+  verdict: pass
+  quote: 'evidence: [''F028'', ''F029'', ''F030'', ''F031'', ''F032'', ''F033'']'
+- check: K02-02
+  item: Q3.3
+  verdict: pass
+  quote: 'evidence: [''F034'', ''F035'', ''F036'', ''F037'', ''F038'', ''F071'']'
+- check: K02-02
+  item: Q3.4
+  verdict: pass
+  quote: 'evidence: [''F039'', ''F040'', ''F041'']'
+- check: K02-02
+  item: Q4.1
+  verdict: pass
+  quote: 'evidence: [''F050'', ''F051'', ''F052'', ''F053'', ''F054'']'
+- check: K02-02
+  item: Q4.2
+  verdict: pass
+  quote: 'evidence: [''F055'', ''F056'', ''F057'', ''F058'', ''F059'', ''F060'']'
+- check: K02-02
+  item: Q4.3
+  verdict: pass
+  quote: 'evidence: [''F061'', ''F062'', ''F063'']'
+- check: K02-02
+  item: Q4.4
+  verdict: pass
+  quote: 'evidence: [''F064'', ''F065'', ''F066'', ''F067'']'
+- check: K02-02
+  item: Q4.5
+  verdict: pass
+  quote: 'evidence: [''F068'', ''F069'']'
+- check: K02-02
+  item: Q5.1
+  verdict: pass
+  quote: 'evidence: [''F042'', ''F043'', ''F044'', ''F045'']'
+- check: K02-02
+  item: Q5.2
+  verdict: pass
+  quote: 'evidence: [''F046'', ''F047'', ''F048'', ''F070'']'
+- check: K02-02
+  item: Q5.3
+  verdict: pass
+  quote: 'evidence: [''F049'']'
+- check: K02-05
+  item: Q1.1
+  verdict: pass
+  quote: 推奨される基本ポリシーは Balanced Security and Connectivity で、有効なルールを増やすほど調整が多く要る見込みである
+- check: K02-05
+  item: Q1.2
+  verdict: pass
+  quote: HOME_NET には守るネットワークを設定する。EXTERNAL_NET を変えるかは、公式の文書で案内が分かれる
+- check: K02-05
+  item: Q1.3
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+- check: K02-05
+  item: Q1.4
+  verdict: pass
+  quote: 検知モードにすると、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+- check: K02-05
+  item: Q2.1
+  verdict: pass
+  quote: 影響レベルはホストの情報との関連を示し、パケットビューはルールに関わるパケットの情報を示す
+- check: K02-05
+  item: Q2.2
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: K02-05
+  item: Q2.3
+  verdict: pass
+  quote: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+- check: K02-05
+  item: Q3.1
+  verdict: pass
+  quote: Fastpath は全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+- check: K02-05
+  item: Q3.2
+  verdict: pass
+  quote: Alert は検知を残して通信を止めず、Disable は検知もやめる。Pass は自作のルールだけで使える
+- check: K02-05
+  item: Q3.3
+  verdict: pass
+  quote: しきい値と抑制はイベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+- check: K02-05
+  item: Q3.4
+  verdict: pass
+  quote: 新しい文書は影響の範囲がいちばん狭い変更を、2014年の文書は侵入ポリシーのない Trust か Allow を挙げる
+- check: K02-05
+  item: Q4.1
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: K02-05
+  item: Q4.2
+  verdict: pass
+  quote: ポートスキャンは感度 Medium の検出モードで始め、確認済みの信頼できる送信元だけを検出から外す
+- check: K02-05
+  item: Q4.3
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは監視だけで始め、Do Not Block は確認済みの例外にだけ使う
+- check: K02-05
+  item: Q4.4
+  verdict: pass
+  quote: URL の例外のルールは一般のルールより上に置き、分類や評価の誤りには異議を申し立てる
+- check: K02-05
+  item: Q4.5
+  verdict: pass
+  quote: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+- check: K02-05
+  item: Q5.1
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: K02-05
+  item: Q5.2
+  verdict: pass
+  quote: 更新は独自に変えた設定を上書きしない。手動で有効にしたルールと例外の登録は、定期的に見直す
+- check: K02-05
+  item: Q5.3
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K02-05
+  item: Q1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K02-05
+  item: Q2
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: K02-05
+  item: Q3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K02-05
+  item: Q4
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: K02-05
+  item: Q5
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: K02-05
+  item: Q0
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: K02-04
+  item: Q1.1
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K02-04
+  item: Q1.2
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K02-04
+  item: Q1.3
+  verdict: pass
+  quote: '根拠の限定 4件: 写した 4件、not_copied 0件'
+- check: K02-04
+  item: Q1.4
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K02-04
+  item: Q2.1
+  verdict: pass
+  quote: '根拠の限定 3件: 写した 3件、not_copied 0件'
+- check: K02-04
+  item: Q2.2
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K02-04
+  item: Q2.3
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K02-04
+  item: Q3.1
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K02-04
+  item: Q3.2
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K02-04
+  item: Q3.3
+  verdict: pass
+  quote: '根拠の限定 4件: 写した 4件、not_copied 0件'
+- check: K02-04
+  item: Q3.4
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K02-04
+  item: Q4.1
+  verdict: pass
+  quote: '根拠の限定 3件: 写した 3件、not_copied 0件'
+- check: K02-04
+  item: Q4.2
+  verdict: pass
+  quote: '根拠の限定 4件: 写した 4件、not_copied 0件'
+- check: K02-04
+  item: Q4.3
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K02-04
+  item: Q4.4
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K02-04
+  item: Q4.5
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K02-04
+  item: Q5.1
+  verdict: pass
+  quote: '根拠の限定 3件: 写した 3件、not_copied 0件'
+- check: K02-04
+  item: Q5.2
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K02-04
+  item: Q5.3
+  verdict: pass
+  quote: '根拠の限定 0件: 写した 0件、not_copied 0件'
+- check: K02-04
+  item: Q1
+  verdict: pass
+  quote: '根拠の限定 10件: 写した 1件、not_copied 9件(検知の範囲の試験と、パッシブの構成、見込み、場合がある、内部の機器で誤検知が多すぎる場合、ネットワーク検出が代表的なホストの情報を集めた後、境界の機器だけの構成、既定、おそれ…'
+- check: K02-04
+  item: Q2
+  verdict: pass
+  quote: '根拠の限定 8件: 写した 1件、not_copied 7件(条件の1つ、パケットの転送を無効にした機器、影響レベルが Unknown Target のとき、件数が多いという理由だけ、受動的な検出でホストの情報が不正確なとき、場合がある、…'
+- check: K02-04
+  item: Q3
+  verdict: pass
+  quote: '根拠の限定 7件: 写した 0件、not_copied 7件(場合がある、Allow か Interactive Block のルール、Snort 3、7.2 版の時点、通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超え…'
+- check: K02-04
+  item: Q4
+  verdict: pass
+  quote: '根拠の限定 11件: 写した 1件、not_copied 10件(遮断のしきい値が Very High のとき、7.6.0 版以降、Management Center 10.x、場合がある、イベントの件数が正確になり、誤検知に対処した後、…'
+- check: K02-04
+  item: Q5
+  verdict: pass
+  quote: '根拠の限定 4件: 写した 1件、not_copied 3件(Snort 3、現在の版より前、手動で有効にしたルール)'
+- check: K02-04
+  item: Q0
+  verdict: pass
+  quote: '根拠の限定 4件: 写した 0件、not_copied 4件(検知モード、件数の多い侵入イベント、新しいか信頼度の低い独自のフィード、大きな検査の変更)'
+- check: K02-11
+  item: C1
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 0件、not_copied 2件(ネットワーク検出が代表的なホストの情報を集めた後、防御モードを選ぶ前)'
+- check: K02-11
+  item: C2
+  verdict: pass
+  quote: '根拠の限定 3件: 写した 1件、not_copied 2件(件数が多いという理由だけ、NetFlow のデータから加えたホスト)'
+- check: K02-11
+  item: C3
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 0件、not_copied 1件(場合がある)'
+- check: K02-11
+  item: C4
+  verdict: pass
+  quote: '根拠の限定 4件: 写した 0件、not_copied 4件(スキャンに似た通信が想定される場合、イベントの件数が正確になり、誤検知に対処した後、新しいか信頼度の低い独自のフィード、確認済みの例外)'
+- check: K02-11
+  item: C5
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 1件、not_copied 1件(手動で有効にしたルール)'
+- check: K02-22
+  item: summary
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 0件、not_copied 2件(件数の多い侵入イベント、大きな検査の変更)'
+- check: K02-06
+  item: C1
+  verdict: pass
+  quote: 'question: Q1(階層 1)'
+- check: K02-06
+  item: C2
+  verdict: pass
+  quote: 'question: Q2(階層 1)'
+- check: K02-06
+  item: C3
+  verdict: pass
+  quote: 'question: Q3(階層 1)'
+- check: K02-06
+  item: C4
+  verdict: pass
+  quote: 'question: Q4(階層 1)'
+- check: K02-06
+  item: C5
+  verdict: pass
+  quote: 'question: Q5(階層 1)'
+- check: K02-07
+  verdict: pass
+  quote: 主張 5件、上限 5
+- check: K02-10
+  item: C1
+  verdict: pass
+  quote: 'evidence: [''F002'', ''F005'', ''F009'', ''F013'']'
+- check: K02-12
+  item: C1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K02-10
+  item: C2
+  verdict: pass
+  quote: 'evidence: [''F014'', ''F017'', ''F019'', ''F020'', ''F021'']'
+- check: K02-12
+  item: C2
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: K02-10
+  item: C3
+  verdict: pass
+  quote: 'evidence: [''F039'', ''F023'', ''F024'', ''F029'', ''F035'', ''F041'']'
+- check: K02-12
+  item: C3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K02-10
+  item: C4
+  verdict: pass
+  quote: 'evidence: [''F050'', ''F055'', ''F058'', ''F060'', ''F061'', ''F062'']'
+- check: K02-12
+  item: C4
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: K02-10
+  item: C5
+  verdict: pass
+  quote: 'evidence: [''F045'', ''F043'', ''F047'', ''F048'', ''F070'']'
+- check: K02-12
+  item: C5
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: K02-17
+  verdict: pass
+  quote: 対象がない
+- check: K02-20
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: K02-21
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-24
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-25
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-26
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-29
+  verdict: pass
+  quote: 載せない約束がない
+- check: KX-33
+  verdict: pass
+  quote: 言い方の求めがない
+- check: KX-31
+  verdict: pass
+  quote: 依頼者の答えの記録(requests/A*.md)がない
+- check: KX-30
+  verdict: pass
+  quote: 約束の一覧をまだコミットしていない
+- check: KX-27
+  verdict: pass
+  quote: 位置を約束したものがない
+- check: K02-27
+  verdict: pass
+  quote: 語彙表に excludes がない
+- check: K02-28
+  verdict: pass
+  quote: 理由(why)を書いていない
+- check: KX-32
+  verdict: pass
+  quote: 対象がない
+- check: KX-34
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-34
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-34
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-34
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-34
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-34
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-34
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-02
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-04
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-02
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-04
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-02
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-04
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-02
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-04
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-02
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-04
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-02
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-04
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-02
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-04
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-01
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-01
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-01
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-01
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-01
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-01
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-01
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-11
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-11
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-11
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-11
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-11
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-11
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-11
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-13
+  verdict: pass
+  quote: 対象がない
+- check: KX-14
+  verdict: pass
+  quote: 対象がない
+- check: KX-15
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-16
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-15
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-16
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-15
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-16
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-15
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-16
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-15
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-16
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-15
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-16
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-15
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-16
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-17
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-18
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-19
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-17
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-18
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-19
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-17
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-18
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-19
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-17
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-18
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-19
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-17
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-18
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-19
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-17
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-18
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-19
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-17
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-18
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-19
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-28
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-28
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-28
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-28
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-28
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-28
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-28
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-23
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-23
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-23
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-23
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-23
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-23
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-23
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-03
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-05
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-06
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-07
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-08
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-12
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-20
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-21
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-22
+  item: answer
+  verdict: pass
+  quote: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+- check: KX-03
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-05
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-06
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-07
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-08
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-12
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-20
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-21
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-22
+  item: summary
+  verdict: pass
+  quote: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。EVE などの機能は、監視だけで始める
+- check: KX-03
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-05
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-06
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-07
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-08
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-12
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-20
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-21
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-22
+  item: C1 statement
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-03
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-05
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-06
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-07
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-08
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-12
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-20
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-21
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-22
+  item: C2 statement
+  verdict: pass
+  quote: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+- check: KX-03
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-05
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-06
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-07
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-08
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-12
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-20
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-21
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-22
+  item: C3 statement
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-03
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-05
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-06
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-07
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-08
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-12
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-20
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-21
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-22
+  item: C4 statement
+  verdict: pass
+  quote: EVE、ポートスキャン、独自のフィードは監視だけで始め、誤った遮断と判定は例外の登録で直す
+- check: KX-03
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-05
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-06
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-07
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-08
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-12
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-20
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-21
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+- check: KX-22
+  item: C5 statement
+  verdict: pass
+  quote: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す

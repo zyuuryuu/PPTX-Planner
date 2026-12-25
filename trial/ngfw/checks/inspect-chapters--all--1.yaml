@@ -1,0 +1,294 @@
+task: inspect-chapters
+target: 03-chapters.yaml
+commit: 6ff52a3
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K03-07
+  item: ch1
+  verdict: pass
+  quote: 誤検知を調べる前に、何を整えればよいか → 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K03-07
+  item: ch2
+  verdict: pass
+  quote: アラートが誤検知かどうかを、どう確かめるか → 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: K03-07
+  item: ch3
+  verdict: pass
+  quote: 原因ごとに、どの方法を選べばよいか → 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K03-07
+  item: ch4
+  verdict: pass
+  quote: 侵入防御のほかの機能の誤検知を、どう減らすか → 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: K03-07
+  item: ch5
+  verdict: pass
+  quote: 調整した後に、何を確かめ、どう保つか → 変更の前後を比べ、残した設定を定期的に見直す
+- check: K03-08
+  item: ch1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K03-08
+  item: ch2
+  verdict: fail
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+  reason: 節 ch2-1 が写した「パケットの転送を無効にした機器」を not_copied にしている。章の要点は「パケット…を確かめて」と述べるため、理由「章の要点はその細部を述べない」は成り立たない
+- check: K03-08
+  item: ch3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K03-08
+  item: ch4
+  verdict: fail
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+  reason: 節 ch4-3 が写した「新しいか信頼度の低い独自のフィード」を落とし、監視から始めることを全体に広げている。理由は成り立たない
+- check: K03-08
+  item: ch5
+  verdict: fail
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+  reason: 節 ch5-1 が写した「大きな検査の変更」を落としている。章の要点は「変更の前後を比べ」と述べるため、理由は成り立たない
+- check: K03-09
+  item: ch1-1
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: K03-09
+  item: ch1-2
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: K03-09
+  item: ch2-1
+  verdict: fail
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+  reason: from の Q2.1 の限定「パケットの転送を無効にした機器」は例外だが、要点は「パケットビューで一致した通信を確かめる」と無条件に述べる
+- check: K03-09
+  item: ch2-2
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: K03-09
+  item: ch3-1
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: K03-09
+  item: ch3-2
+  verdict: fail
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+  reason: from の Q3.4 は「新しい文書は…勧め」と出所を限り、2014年の文書との違いを述べる。要点はどちらも落として言い切り、強い
+- check: K03-09
+  item: ch4-1
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: K03-09
+  item: ch4-2
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: K03-09
+  item: ch4-3
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: K03-09
+  item: ch4-4
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: K03-09
+  item: ch5-1
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: K03-09
+  item: ch5-2
+  verdict: fail
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+  reason: from の Q5.2 と Q5.3 の答えに「定期的に見直す」がない。「残るため」という因果も加えている
+- check: K03-15
+  verdict: pass
+  quote: '対象なし。chapters は ch1〜ch5 の全てが kind: body で、結びの章がない'
+- check: K03-17
+  item: 1段目
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる / 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する / 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ / 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする / 変更の前後を比べ、残した設定を定期的に見直す
+- check: K03-17
+  item: ch1
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する / ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: K03-17
+  item: ch2
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる / 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: K03-17
+  item: ch3
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う / 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: K03-17
+  item: ch4
+  verdict: fail
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く / ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える / Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする / URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+  reason: 節の要点を順に読んでも章の要点が導けない。ch4-4(URL とファイル)は「検知だけの設定で見直してから遮断に移す」に当たらない
+- check: K03-17
+  item: ch5
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う / ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: K03-18
+  item: ch1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K03-18
+  item: ch2
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: K03-18
+  item: ch3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K03-18
+  item: ch4
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: K03-18
+  item: ch5
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: K03-18
+  item: ch1-1
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: K03-18
+  item: ch1-2
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: K03-18
+  item: ch2-1
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: K03-18
+  item: ch2-2
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: K03-18
+  item: ch3-1
+  verdict: fail
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+  reason: 「どれに影響するかが違う」は、方法も影響の中身も示さず、否定した文が主張として成り立たない
+- check: K03-18
+  item: ch3-2
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: K03-18
+  item: ch4-1
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: K03-18
+  item: ch4-2
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: K03-18
+  item: ch4-3
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: K03-18
+  item: ch4-4
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: K03-18
+  item: ch5-1
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: K03-18
+  item: ch5-2
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: K03-19
+  item: ch1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K03-19
+  item: ch2
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: K03-19
+  item: ch3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K03-19
+  item: ch4
+  verdict: fail
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+  reason: ch4 を抜いても、answer(土台、原因、狭い方法、前後の比較)は成り立つ。answer がほかの機能を述べていない
+- check: K03-19
+  item: ch5
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: K03-19
+  item: ch1-1
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: K03-19
+  item: ch1-2
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: K03-19
+  item: ch2-1
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: K03-19
+  item: ch2-2
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: K03-19
+  item: ch3-1
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: K03-19
+  item: ch3-2
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: K03-19
+  item: ch4-1
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: K03-19
+  item: ch4-2
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: K03-19
+  item: ch4-3
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: K03-19
+  item: ch4-4
+  verdict: fail
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+  reason: ch4-4 を抜いても、章の要点(監視から始め、例外は確認済みだけ)は成り立つ
+- check: K03-19
+  item: ch5-1
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: K03-19
+  item: ch5-2
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: K03-20
+  item: 章の分け方
+  verdict: fail
+  quote: 調整の前に整える土台 / 侵入イベントの誤検知の確かめ方 / 侵入防御の調整の選び方 / 侵入防御のほかの誤検知の減らし方 / 調整の後の確認と見直し
+  reason: 軸が項目の列挙で、基準を一言で言えない。第1〜3章と第5章は調整の段階、第4章は対象の機能で、水準が違う
+- check: K03-20
+  item: ch1
+  verdict: fail
+  quote: 基本ポリシーと変数 / ホストの情報と適用の段階
+  reason: 節の軸が一つでない。環境の情報が、ch1-1(変数)と ch1-2(ホストの情報)の両方に入る
+- check: K03-20
+  item: ch2
+  verdict: pass
+  quote: イベントで見る項目 / 原因の見分け
+- check: K03-20
+  item: ch3
+  verdict: pass
+  quote: 方法ごとの影響の違い / 選ぶ順
+- check: K03-20
+  item: ch4
+  verdict: fail
+  quote: EVE / ポートスキャンの検出 / 評価の悪い宛先の遮断 / URL とファイル
+  reason: ch4-3「評価の悪い宛先の遮断」には URL の評価による遮断も入り、URL が ch4-3 と ch4-4 にまたがる。ch4-4 は URL とファイルという別の対象をまとめている
+- check: K03-20
+  item: ch5
+  verdict: pass
+  quote: 変更の確認と戻し方 / 更新と見直し

@@ -1,0 +1,518 @@
+rules:
+- 「誤検知」は、害のない通信やファイルを、脅威として検知するか遮断することを指す。機能が違っても言い換えない
+- 版が違うと動きが変わる設定は、根拠の版の限定を必ず写す
+- 「遮断」は通信を止めること、「抑制」は侵入イベントを出さないことに使い分ける
+- 公式の文書で案内が分かれる箇所は、どちらかに決めつけず、文書の違いを述べる
+- 画面の用語(Fastpath、Trust、Alert など)は英字のまま書く
+slides:
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  question: どの基本ポリシーを選べばよいか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q1.1
+  evidence:
+  - F001
+  - F002
+  - F003
+  - F072
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 推奨の基本ポリシーを選ぶ。有効なルールが多いものは調整が増える
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-1
+  question: 変数の HOME_NET には、何を設定するか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q1.2
+  evidence:
+  - F004
+  - F005
+  - F073
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 既定の any のままにせず、守るネットワークを設定する
+- id: ch1-s3
+  chapter: ch1
+  section: ch1-1
+  question: EXTERNAL_NET も変えてよいか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q1.2
+  evidence:
+  - F006
+  - F007
+  - F074
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 公式の文書で案内が分かれる。内部の機器の誤検知が多すぎる場合だけ検討する
+- id: ch1-s4
+  chapter: ch1
+  section: ch1-2
+  question: 推奨ルールは、いつ使えばよいか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q1.3
+  evidence:
+  - F008
+  - F009
+  - F010
+  - F011
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: ホストの情報を集めた後に実行する。既定のネットワーク検出はホストを検出しない
+- id: ch1-s5
+  chapter: ch1
+  section: ch1-2
+  question: 通信を止めずに、誤検知を見つけられるか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q1.4
+  evidence:
+  - F012
+  - F013
+  - F075
+  - F076
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 検知モードで、防御モードを選ぶ前に見つける
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルは、何を示すのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q2.1
+  evidence:
+  - F014
+  - F015
+  - F077
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 侵入のデータとホストの情報や脆弱性の関連を示す
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルは、いつ信じられないのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q2.3
+  evidence:
+  - F016
+  - F021
+  - F022
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: ホストの情報が足りないか不正確だと、危険を正しく示さない場合がある
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルのほかに、何を見て確かめるか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q2.1
+  evidence:
+  - F017
+  - F018
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: パケットビューで、ルールに関わるパケットを見る
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-2
+  question: 件数の多いイベントは、何が原因か
+  form: point
+  role: null
+  required: null
+  from:
+  - Q2.2
+  evidence:
+  - F019
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 攻撃のほかに、想定どおりの動作、スキャナ、変数の誤りなどの原因がある
+- id: ch2-s5
+  chapter: ch2
+  section: ch2-2
+  question: 件数が多ければ、ルールを止めてよいか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q2.2
+  evidence:
+  - F020
+  - F078
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 件数だけを理由に止めない
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: 通信を検査から外すと、何の検査が外れるか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q3.1
+  evidence:
+  - F023
+  - F024
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: Fastpath は全て、Trust は侵入の検査とネットワーク検出だけ
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: 信頼する通信なら、検査から外すほうが早いのではないか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q3.1
+  evidence:
+  - F025
+  - F026
+  provenance: cited
+  objection:
+    claim: C3
+    index: 0
+  contradiction: null
+  gist: スキャナのように、信頼でき、検査の効果がない通信に限る
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-1
+  question: ルールの動作を変えると、検知はどうなるか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q3.2
+  evidence:
+  - F028
+  - F029
+  - F030
+  - F031
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: Alert は検知が残り、Disable と Pass は残らない
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-1
+  question: 抑制としきい値は、何を減らすのか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q3.3
+  evidence:
+  - F034
+  - F035
+  - F036
+  - F037
+  - F038
+  - F071
+  - F079
+  provenance: cited
+  objection:
+    claim: C3
+    index: 1
+  contradiction: null
+  gist: イベントを減らすだけで、通信を落とすルールは働き続ける
+- id: ch3-s5
+  chapter: ch3
+  section: ch3-2
+  question: 方法が複数あるとき、どれから選ぶか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q3.4
+  evidence:
+  - F039
+  - F041
+  - F027
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 影響の範囲がいちばん狭い変更を選ぶ
+- id: ch3-s6
+  chapter: ch3
+  section: ch3-2
+  question: 新旧の文書で、勧め方はどう違うか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q3.4
+  evidence:
+  - F039
+  - F040
+  - F024
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 2014年の技術文書は、信頼する通信に Trust か Allow を挙げ、新しい文書の勧め方と違う
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: EVE は、どのモードで始めるか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.1
+  evidence:
+  - F050
+  - F051
+  - F080
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 監視モードで誤検知を見直してから、保護モードに移す
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: EVE の誤検知は、どう例外にするか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.1
+  evidence:
+  - F052
+  - F053
+  - F054
+  - F081
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 範囲を狭く保ち、理由を書く。版によって使えないか、全てのポリシーに効く
+- id: ch4-s3
+  chapter: ch4
+  section: ch4-2
+  question: ポートスキャンの検出は、どの設定で始めるか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.2
+  evidence:
+  - F055
+  - F060
+  - F082
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 検出モードと感度 Medium で始め、誤検知に対処した後に防御モードに移す
+- id: ch4-s4
+  chapter: ch4
+  section: ch4-2
+  question: 感度を下げれば、誤検知は減るか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.2
+  evidence:
+  - F056
+  - F057
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: Low で抑えられるが、一部のポートスキャンを見逃す場合がある
+- id: ch4-s5
+  chapter: ch4
+  section: ch4-2
+  question: ポートスキャンの検出から、何を外してよいか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.2
+  evidence:
+  - F058
+  - F059
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 確認済みの送信元だけを Ignore Scanner に加え、Ignore Target は控えめに使う
+- id: ch4-s6
+  chapter: ch4
+  section: ch4-3
+  question: 独自のフィードは、すぐに遮断してよいか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.3
+  evidence:
+  - F061
+  - F083
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 監視だけで始め、一致を見直してから遮断にする
+- id: ch4-s7
+  chapter: ch4
+  section: ch4-3
+  question: 誤って遮断した宛先を、どう外すか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.3
+  evidence:
+  - F062
+  - F063
+  - F084
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 確認済みの例外だけを Do Not Block に加える。検査は続く
+- id: ch4-s8
+  chapter: ch4
+  section: ch4-4
+  question: URL の評価は、どこまで遮断するか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.4
+  evidence:
+  - F064
+  - F065
+  - F085
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: Untrusted は遮断が勧められ、Questionable は誤検知を増やす場合がある
+- id: ch4-s9
+  chapter: ch4
+  section: ch4-4
+  question: URL の例外を、どう作るか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.4
+  evidence:
+  - F066
+  - F067
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 例外のルールを上に置き、分類や評価には異議を申し立てる
+- id: ch4-s10
+  chapter: ch4
+  section: ch4-4
+  question: ファイルの誤った判定を、どう直すか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q4.5
+  evidence:
+  - F068
+  - F069
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: クリーンリストに加えて、判定を上書きする
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 変更の前後で、何を比べるか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q5.1
+  evidence:
+  - F045
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: イベントの件数、アプリケーションの状態、スループット、資源の使用を比べる
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 調整を、どう元に戻すか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q5.1
+  evidence:
+  - F043
+  - F044
+  - F086
+  - F087
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: ロールバックは既存の接続を全て切る
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-2
+  question: 独自に変えた設定は、そのまま残してよいか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q5.2
+  evidence:
+  - F047
+  - F048
+  - F070
+  - F088
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: 残るため、手動の設定と例外を定期的に見直す
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 害のない通信で反応するルールは、どうするか
+  form: point
+  role: null
+  required: null
+  from:
+  - Q5.3
+  evidence:
+  - F049
+  provenance: cited
+  objection: null
+  contradiction: null
+  gist: Cisco の技術サポートに報告する
+promises: []

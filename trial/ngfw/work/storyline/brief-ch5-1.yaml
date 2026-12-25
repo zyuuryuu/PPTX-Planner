@@ -1,0 +1,605 @@
+# 作業票 1/1
+# 工程4の作業票(tools/storyline_brief.py が作った。直さない)
+chapter_id: ch5
+states:
+  chapter: ch5
+  entry:
+    terms:
+    - 誤検知
+    - 検知漏れ
+    - 調整
+    - 侵入ポリシー
+    - ルール
+    - 侵入イベント
+    - ポートスキャン
+    - 基本ポリシー
+    - 推奨ルール
+    - ホストの情報
+    - ネットワーク検出
+    - 変数
+    - 検知モード
+    - 防御モード
+    - 影響レベル
+    - パケットビュー
+    - しきい値
+    - 抑制
+    - EVE
+    - Ignore Scanner
+    - Ignore Target
+    - Security Intelligence
+    - Do Not Block
+    - クリーンリスト
+    accepted:
+    - C1
+    - C2
+    - C3
+    - C4
+    open_questions:
+    - 調整した後に、何を確かめ、どう保つか
+  exit:
+    terms:
+    - 誤検知
+    - 検知漏れ
+    - 調整
+    - 侵入ポリシー
+    - ルール
+    - 侵入イベント
+    - ポートスキャン
+    - 基本ポリシー
+    - 推奨ルール
+    - ホストの情報
+    - ネットワーク検出
+    - 変数
+    - 検知モード
+    - 防御モード
+    - 影響レベル
+    - パケットビュー
+    - しきい値
+    - 抑制
+    - EVE
+    - Ignore Scanner
+    - Ignore Target
+    - Security Intelligence
+    - Do Not Block
+    - クリーンリスト
+    - ロールバック
+    - LSP
+    accepted:
+    - C1
+    - C2
+    - C3
+    - C4
+    - C5
+    answered:
+    - 調整した後に、何を確かめ、どう保つか
+    open_questions: []
+    concerns_answered:
+    - 調整した後に、戻し方が分からなくならないか
+note: tools/storyline_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引き。侵入防御を中心に、ほかの機能の誤検知も扱う。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  FMC でイベントを見て、侵入ポリシーなどのセキュリティの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎。FMC の画面の基本操作。侵入防御が署名で攻撃を検知すること。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 30
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+deck_type:
+  id: research-report
+  required_slides: []
+  annotation:
+    qualifiers: footnote
+    provenance: none
+  limits: null
+  name: 調査報告
+limits:
+  max_claims: 5
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+skeleton:
+  rules:
+  - 「誤検知」は、害のない通信やファイルを、脅威として検知するか遮断することを指す。機能が違っても言い換えない
+  - 版が違うと動きが変わる設定は、根拠の版の限定を必ず写す
+  - 「遮断」は通信を止めること、「抑制」は侵入イベントを出さないことに使い分ける
+  - 公式の文書で案内が分かれる箇所は、どちらかに決めつけず、文書の違いを述べる
+  - 画面の用語(Fastpath、Trust、Alert など)は英字のまま書く
+  slides:
+  - id: ch5-s1
+    chapter: ch5
+    section: ch5-1
+    question: 変更の前後で、何を比べるか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q5.1
+    evidence:
+    - F042
+    - F045
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: イベントの件数、アプリケーションの状態、スループット、資源の使用を比べる
+  - id: ch5-s2
+    chapter: ch5
+    section: ch5-1
+    question: 変更の前に戻すと、何が起きるか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q5.1
+    evidence:
+    - F043
+    - F044
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: ロールバックは既存の接続を全て切る
+  - id: ch5-s3
+    chapter: ch5
+    section: ch5-2
+    question: 更新の後も、独自の設定は残るか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q5.2
+    evidence:
+    - F046
+    - F047
+    - F048
+    - F070
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 残るため、手動の設定と例外を定期的に見直す
+  - id: ch5-s4
+    chapter: ch5
+    section: ch5-2
+    question: 調整しても残る誤検知は、どうするか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q5.3
+    evidence:
+    - F049
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: Cisco の技術サポートに報告する
+  other_chapters:
+  - id: ch1-s1
+    chapter: ch1
+    question: どの基本ポリシーを選べばよいか
+  - id: ch1-s2
+    chapter: ch1
+    question: 変数の HOME_NET には、何を設定するか
+  - id: ch1-s3
+    chapter: ch1
+    question: EXTERNAL_NET も変えてよいか
+  - id: ch1-s4
+    chapter: ch1
+    question: 推奨ルールは、いつ使えばよいか
+  - id: ch1-s5
+    chapter: ch1
+    question: 通信を止めずに、誤検知を見つけられるか
+  - id: ch2-s1
+    chapter: ch2
+    question: 影響レベルは、何を示すのか
+  - id: ch2-s2
+    chapter: ch2
+    question: 影響レベルは、いつ信じられないのか
+  - id: ch2-s3
+    chapter: ch2
+    question: 影響レベルのほかに、何を見て確かめるか
+  - id: ch2-s4
+    chapter: ch2
+    question: 件数の多いイベントは、何が原因か
+  - id: ch2-s5
+    chapter: ch2
+    question: 件数が多ければ、ルールを止めてよいか
+  - id: ch3-s1
+    chapter: ch3
+    question: 通信を検査から外すと、何の検査が外れるか
+  - id: ch3-s2
+    chapter: ch3
+    question: 信頼する通信なら、検査から外すほうが早いのではないか
+  - id: ch3-s3
+    chapter: ch3
+    question: ルールの動作を変えると、検知はどうなるか
+  - id: ch3-s4
+    chapter: ch3
+    question: 抑制としきい値は、何を減らすのか
+  - id: ch3-s5
+    chapter: ch3
+    question: 方法が複数あるとき、どれから選ぶか
+  - id: ch3-s6
+    chapter: ch3
+    question: 古い文書の勧め方に従ってよいか
+  - id: ch4-s1
+    chapter: ch4
+    question: EVE は、どのモードで始めるか
+  - id: ch4-s2
+    chapter: ch4
+    question: EVE の誤検知は、どう例外にするか
+  - id: ch4-s3
+    chapter: ch4
+    question: ポートスキャンの検出は、どの設定で始めるか
+  - id: ch4-s4
+    chapter: ch4
+    question: 感度を下げれば、誤検知は減るか
+  - id: ch4-s5
+    chapter: ch4
+    question: ポートスキャンの検出から、何を外してよいか
+  - id: ch4-s6
+    chapter: ch4
+    question: 独自のフィードは、すぐに遮断してよいか
+  - id: ch4-s7
+    chapter: ch4
+    question: 誤って遮断した宛先を、どう外すか
+  - id: ch4-s8
+    chapter: ch4
+    question: URL の評価は、どこまで遮断するか
+  - id: ch4-s9
+    chapter: ch4
+    question: URL の誤った遮断を、どう直すか
+  - id: ch4-s10
+    chapter: ch4
+    question: ファイルの誤った判定を、どう直すか
+chapter:
+  id: ch5
+  kind: body
+  title: 調整の後の確認と見直し
+  question: 調整した後に、何を確かめ、どう保つか
+  point: 変更の前後を比べ、残した設定を定期的に見直す
+  not_copied:
+  - qualifier: Snort 3
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 大きな検査の変更
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 手動で有効にしたルール
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 現在の版より前
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  claims:
+  - C5
+  sections:
+  - id: ch5-1
+    title: 変更の確認と戻し方
+    point: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+    qualifiers:
+    - Snort 3
+    - 現在の版より前
+    - 大きな検査の変更
+    from:
+    - Q5.1
+  - id: ch5-2
+    title: 更新と見直し
+    point: ルールの更新の後も独自の設定は残るため、定期的に見直す
+    qualifiers:
+    - 手動で有効にしたルール
+    from:
+    - Q5.2
+    - Q5.3
+  slides: 4
+  slides_reason: 手順が中心で、反論が少ないため、少なく充てる
+answers:
+- question: Q5.1
+  answer: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+  qualifiers:
+  - Snort 3
+  - 現在の版より前
+  - 大きな検査の変更
+  evidence:
+  - F042
+  - F043
+  - F044
+  - F045
+- question: Q5.2
+  answer: LSP は毎週火曜日と木曜日に更新され、独自に変えた設定は上書きされずに残る
+  qualifiers:
+  - 手動で有効にしたルール
+  evidence:
+  - F046
+  - F047
+  - F048
+  - F070
+- question: Q5.3
+  answer: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  evidence:
+  - F049
+facts:
+- id: F042
+  statement: Snort 3 のポリシーの編集では、変更がすぐに保存される
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - Snort 3
+  origin: Cisco
+  verified: true
+- id: F043
+  statement: ロールバックは、既存の接続を全て切り、ルーティングテーブルを初期化する
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Configuration Deployment
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F044
+  statement: ロールバックで戻せるのは、現在の版より前の直近10版までである
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Configuration Deployment
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 現在の版より前
+  origin: Cisco
+  verified: true
+- id: F045
+  statement: 大きな検査の変更の前後で、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を比べる
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 大きな検査の変更
+  origin: Cisco
+  verified: true
+- id: F046
+  statement: LSP の更新の頻度は、毎週火曜日と木曜日である
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F047
+  statement: ルールの更新は、独自に変えた設定を上書きしない
+  kind: fact
+  source: Management Center Administration Guide 7.6, Updates
+  as_of: 7.6 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F048
+  statement: 手動で有効にしたルールは、今も要るかを定期的に見直す
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 手動で有効にしたルール
+  origin: Cisco
+  verified: true
+- id: F049
+  statement: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  kind: fact
+  source: Options to Reduce False Positive Intrusions(Document ID 117909)
+  as_of: '2014-07-10'
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F070
+  statement: Do Not Block の登録、EVE の例外、URL の例外、復号の除外は定期的に見直し、要らなくなった登録を消す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+terms:
+- id: T-false-positive
+  term: 誤検知
+  kind: noun
+  definition: 害のない通信やファイルを、脅威として検知するか遮断すること
+  defined_in: null
+  no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う
+- id: T-miss
+  term: 検知漏れ
+- id: T-tuning
+  term: 調整
+  kind: noun
+  definition: 誤検知を減らすために、設定を変えること
+  defined_in: null
+  no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う
+- id: T-base-policy
+  term: 基本ポリシー
+- id: T-intrusion-policy
+  term: 侵入ポリシー
+- id: T-rule
+  term: ルール
+  kind: noun
+  definition: 攻撃の通信を見つける条件と、一致したときの動作の組
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-recommended-rule
+  term: 推奨ルール
+- id: T-host-info
+  term: ホストの情報
+- id: T-discovery
+  term: ネットワーク検出
+- id: T-variable
+  term: 変数
+- id: T-detection-mode
+  term: 検知モード
+- id: T-prevention-mode
+  term: 防御モード
+- id: T-event
+  term: 侵入イベント
+- id: T-impact-level
+  term: 影響レベル
+- id: T-packet-view
+  term: パケットビュー
+- id: T-threshold
+  term: しきい値
+- id: T-suppression
+  term: 抑制
+- id: T-eve
+  term: EVE
+- id: T-port-scan
+  term: ポートスキャン
+- id: T-ignore-scanner
+  term: Ignore Scanner
+- id: T-ignore-target
+  term: Ignore Target
+- id: T-si
+  term: Security Intelligence
+- id: T-do-not-block
+  term: Do Not Block
+- id: T-clean-list
+  term: クリーンリスト
+- id: T-rollback
+  term: ロールバック
+  kind: noun
+  definition: 機器の設定を、前に配備した版に戻す操作
+  defined_in: null
+  no_definition: null
+- id: T-lsp
+  term: LSP
+  kind: noun
+  definition: Snort 3 のルールの更新をまとめたパッケージ
+  defined_in: null
+  no_definition: null
+banned: []
+promises: []

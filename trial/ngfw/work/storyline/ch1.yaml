@@ -1,0 +1,98 @@
+slides:
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  question: どの基本ポリシーを選べばよいか
+  title: 土台に選ぶ基本ポリシー
+  point: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+  qualifiers: []
+  not_copied:
+  - qualifier: 見込み
+    reason: 要点の範囲に関わらない。要点は選ぶポリシーを述べ、調整の量に触れない
+  - qualifier: 検知の範囲の試験と、パッシブの構成
+    reason: 要点の範囲に関わらない。Maximum Detection の限定で、要点はそのポリシーに触れない
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F001
+  - F002
+  - F003
+  - F072
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-1
+  question: 変数の HOME_NET には、何を設定するか
+  title: HOME_NET の設定値
+  point: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。誤検知が増えることの限定で、要点は設定する値だけを述べる
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F004
+  - F005
+  - F073
+- id: ch1-s3
+  chapter: ch1
+  section: ch1-1
+  question: EXTERNAL_NET も変えてよいか
+  title: EXTERNAL_NET の扱い
+  point: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+  qualifiers: []
+  not_copied:
+  - qualifier: 見込み
+    reason: 要点の範囲に関わらない。any のままにしたときの誤検知の増え方の限定で、要点は案内が分かれることだけを述べる
+  - qualifier: 内部の機器で誤検知が多すぎる場合
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F006
+  - F007
+  - F074
+- id: ch1-s4
+  chapter: ch1
+  section: ch1-2
+  question: 推奨ルールは、いつ使えばよいか
+  title: 推奨ルールを使う時期
+  point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+  qualifiers: []
+  not_copied:
+  - qualifier: 境界の機器だけの構成
+    reason: 要点の範囲に関わらない。情報を得にくい構成の限定で、要点は実行の時期だけを述べる
+  - qualifier: おそれがある
+    reason: 要点の範囲に関わらない。情報を得にくい構成の限定で、要点は実行の時期だけを述べる
+  - qualifier: 既定
+    reason: 要点の範囲に関わらない。ネットワーク検出の既定のルールの限定で、要点はその設定に触れない
+  provenance: cited
+  from:
+  - Q1.3
+  evidence:
+  - F008
+  - F009
+  - F010
+  - F011
+- id: ch1-s5
+  chapter: ch1
+  section: ch1-2
+  question: 通信を止めずに、誤検知を見つけられるか
+  title: 誤検知の多いルールの洗い出し
+  point: 防御モードを選ぶ前に、検知モードで Block のルールをアラートだけにすると、誤検知の多いルールを見つけられる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.4
+  evidence:
+  - F012
+  - F013
+  - F075
+  - F076
+new_terms: []
+issues:
+- 'ch1-s1: 骨組みの要旨は、推奨の基本ポリシーを選ぶことと、有効なルールが多いほど調整が増えることの2つの主張を含む。要点は1つの主張に限るため前者だけを書いた。後者(F001、限定は「見込み」)は本文で述べる必要がある'

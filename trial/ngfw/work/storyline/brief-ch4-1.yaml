@@ -1,0 +1,855 @@
+# 作業票 1/1
+# 工程4の作業票(tools/storyline_brief.py が作った。直さない)
+chapter_id: ch4
+states:
+  chapter: ch4
+  entry:
+    terms:
+    - 誤検知
+    - 検知漏れ
+    - 調整
+    - 侵入ポリシー
+    - ルール
+    - 侵入イベント
+    - ポートスキャン
+    - 基本ポリシー
+    - 推奨ルール
+    - ホストの情報
+    - ネットワーク検出
+    - 変数
+    - 検知モード
+    - 防御モード
+    - 影響レベル
+    - パケットビュー
+    - しきい値
+    - 抑制
+    accepted:
+    - C1
+    - C2
+    - C3
+    open_questions:
+    - 侵入防御のほかの機能の誤検知を、どう減らすか
+  exit:
+    terms:
+    - 誤検知
+    - 検知漏れ
+    - 調整
+    - 侵入ポリシー
+    - ルール
+    - 侵入イベント
+    - ポートスキャン
+    - 基本ポリシー
+    - 推奨ルール
+    - ホストの情報
+    - ネットワーク検出
+    - 変数
+    - 検知モード
+    - 防御モード
+    - 影響レベル
+    - パケットビュー
+    - しきい値
+    - 抑制
+    - EVE
+    - Ignore Scanner
+    - Ignore Target
+    - Security Intelligence
+    - Do Not Block
+    - クリーンリスト
+    accepted:
+    - C1
+    - C2
+    - C3
+    - C4
+    answered:
+    - 侵入防御のほかの機能の誤検知を、どう減らすか
+    open_questions:
+    - 調整した後に、何を確かめ、どう保つか
+note: tools/storyline_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引き。侵入防御を中心に、ほかの機能の誤検知も扱う。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  FMC でイベントを見て、侵入ポリシーなどのセキュリティの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎。FMC の画面の基本操作。侵入防御が署名で攻撃を検知すること。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 30
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+deck_type:
+  id: research-report
+  required_slides: []
+  annotation:
+    qualifiers: footnote
+    provenance: none
+  limits: null
+  name: 調査報告
+limits:
+  max_claims: 5
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+skeleton:
+  rules:
+  - 「誤検知」は、害のない通信やファイルを、脅威として検知するか遮断することを指す。機能が違っても言い換えない
+  - 版が違うと動きが変わる設定は、根拠の版の限定を必ず写す
+  - 「遮断」は通信を止めること、「抑制」は侵入イベントを出さないことに使い分ける
+  - 公式の文書で案内が分かれる箇所は、どちらかに決めつけず、文書の違いを述べる
+  - 画面の用語(Fastpath、Trust、Alert など)は英字のまま書く
+  slides:
+  - id: ch4-s1
+    chapter: ch4
+    section: ch4-1
+    question: EVE は、どのモードで始めるか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q4.1
+    evidence:
+    - F050
+    - F051
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 監視モードで誤検知を見直してから、保護モードに移す
+  - id: ch4-s2
+    chapter: ch4
+    section: ch4-1
+    question: EVE の誤検知は、どう例外にするか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q4.1
+    evidence:
+    - F052
+    - F053
+    - F054
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 範囲を狭く保ち、理由を書く。版によって使えないか、全てのポリシーに効く
+  - id: ch4-s3
+    chapter: ch4
+    section: ch4-2
+    question: ポートスキャンの検出は、どの設定で始めるか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q4.2
+    evidence:
+    - F055
+    - F060
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 検出モードと感度 Medium で始め、誤検知に対処した後に防御モードに移す
+  - id: ch4-s4
+    chapter: ch4
+    section: ch4-2
+    question: 感度を下げれば、誤検知は減るか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q4.2
+    evidence:
+    - F056
+    - F057
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: Low で抑えられるが、一部のポートスキャンを見逃す場合がある
+  - id: ch4-s5
+    chapter: ch4
+    section: ch4-2
+    question: ポートスキャンの検出から、何を外してよいか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q4.2
+    evidence:
+    - F058
+    - F059
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 確認済みの送信元だけを Ignore Scanner に加え、Ignore Target は控えめに使う
+  - id: ch4-s6
+    chapter: ch4
+    section: ch4-3
+    question: 独自のフィードは、すぐに遮断してよいか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q4.3
+    evidence:
+    - F061
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 監視だけで始め、一致を見直してから遮断にする
+  - id: ch4-s7
+    chapter: ch4
+    section: ch4-3
+    question: 誤って遮断した宛先を、どう外すか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q4.3
+    evidence:
+    - F062
+    - F063
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 確認済みの例外だけを Do Not Block に加える。検査は続く
+  - id: ch4-s8
+    chapter: ch4
+    section: ch4-4
+    question: URL の評価は、どこまで遮断するか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q4.4
+    evidence:
+    - F064
+    - F065
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: Untrusted は遮断が勧められ、Questionable は誤検知を増やす場合がある
+  - id: ch4-s9
+    chapter: ch4
+    section: ch4-4
+    question: URL の誤った遮断を、どう直すか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q4.4
+    evidence:
+    - F066
+    - F067
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 例外のルールを上に置き、分類や評価には異議を申し立てる
+  - id: ch4-s10
+    chapter: ch4
+    section: ch4-4
+    question: ファイルの誤った判定を、どう直すか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q4.5
+    evidence:
+    - F068
+    - F069
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: クリーンリストに加えて、判定を上書きする
+  other_chapters:
+  - id: ch1-s1
+    chapter: ch1
+    question: どの基本ポリシーを選べばよいか
+  - id: ch1-s2
+    chapter: ch1
+    question: 変数の HOME_NET には、何を設定するか
+  - id: ch1-s3
+    chapter: ch1
+    question: EXTERNAL_NET も変えてよいか
+  - id: ch1-s4
+    chapter: ch1
+    question: 推奨ルールは、いつ使えばよいか
+  - id: ch1-s5
+    chapter: ch1
+    question: 通信を止めずに、誤検知を見つけられるか
+  - id: ch2-s1
+    chapter: ch2
+    question: 影響レベルは、何を示すのか
+  - id: ch2-s2
+    chapter: ch2
+    question: 影響レベルは、いつ信じられないのか
+  - id: ch2-s3
+    chapter: ch2
+    question: 影響レベルのほかに、何を見て確かめるか
+  - id: ch2-s4
+    chapter: ch2
+    question: 件数の多いイベントは、何が原因か
+  - id: ch2-s5
+    chapter: ch2
+    question: 件数が多ければ、ルールを止めてよいか
+  - id: ch3-s1
+    chapter: ch3
+    question: 通信を検査から外すと、何の検査が外れるか
+  - id: ch3-s2
+    chapter: ch3
+    question: 信頼する通信なら、検査から外すほうが早いのではないか
+  - id: ch3-s3
+    chapter: ch3
+    question: ルールの動作を変えると、検知はどうなるか
+  - id: ch3-s4
+    chapter: ch3
+    question: 抑制としきい値は、何を減らすのか
+  - id: ch3-s5
+    chapter: ch3
+    question: 方法が複数あるとき、どれから選ぶか
+  - id: ch3-s6
+    chapter: ch3
+    question: 古い文書の勧め方に従ってよいか
+  - id: ch5-s1
+    chapter: ch5
+    question: 変更の前後で、何を比べるか
+  - id: ch5-s2
+    chapter: ch5
+    question: 変更の前に戻すと、何が起きるか
+  - id: ch5-s3
+    chapter: ch5
+    question: 更新の後も、独自の設定は残るか
+  - id: ch5-s4
+    chapter: ch5
+    question: 調整しても残る誤検知は、どうするか
+chapter:
+  id: ch4
+  kind: body
+  title: 侵入防御のほかの誤検知の減らし方
+  question: 侵入防御のほかの機能の誤検知を、どう減らすか
+  point: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+  not_copied:
+  - qualifier: スキャンに似た通信が想定される場合
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 判定が誤りだと分かっているファイル
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 場合がある
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 新しいか信頼度の低い独自のフィード
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 確認済みの例外
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  claims:
+  - C4
+  sections:
+  - id: ch4-1
+    title: EVE
+    point: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+    not_copied:
+    - qualifier: 遮断のしきい値が Very High のとき
+      reason: 個々の設定の細部の限定で、節の要点はその設定に触れない。スライドが述べる
+    - qualifier: 7.6.0 版以降
+      reason: 個々の設定の細部の限定で、節の要点はその設定に触れない。スライドが述べる
+    - qualifier: Management Center 10.x
+      reason: 個々の設定の細部の限定で、節の要点はその設定に触れない。スライドが述べる
+    from:
+    - Q4.1
+  - id: ch4-2
+    title: ポートスキャンの検出
+    point: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+    qualifiers:
+    - 場合がある
+    - スキャンに似た通信が想定される場合
+    not_copied:
+    - qualifier: 誤検知に対処した後
+      reason: 個々の設定の細部の限定で、節の要点はその設定に触れない。スライドが述べる
+    from:
+    - Q4.2
+  - id: ch4-3
+    title: 評価の悪い宛先の遮断
+    point: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+    qualifiers:
+    - 新しいか信頼度の低い独自のフィード
+    - 確認済みの例外
+    from:
+    - Q4.3
+  - id: ch4-4
+    title: URL とファイル
+    point: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+    qualifiers:
+    - 場合がある
+    - 判定が誤りだと分かっているファイル
+    not_copied:
+    - qualifier: 分類や評価に同意できないとき
+      reason: 個々の設定の細部の限定で、節の要点はその設定に触れない。スライドが述べる
+    from:
+    - Q4.4
+    - Q4.5
+  slides: 10
+  slides_reason: 機能が5つあり、機能ごとに始め方と例外の作り方が違うため、最も多く充てる
+answers:
+- question: Q4.1
+  answer: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+  qualifiers:
+  - 遮断のしきい値が Very High のとき
+  - 7.6.0 版以降
+  - Management Center 10.x
+  evidence:
+  - F050
+  - F051
+  - F052
+  - F053
+  - F054
+- question: Q4.2
+  answer: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+  qualifiers:
+  - 場合がある
+  - スキャンに似た通信が想定される場合
+  - 誤検知に対処した後
+  evidence:
+  - F055
+  - F056
+  - F057
+  - F058
+  - F059
+  - F060
+- question: Q4.3
+  answer: 新しいか信頼度の低い独自のフィードは監視だけで始め、Do Not Block は確認済みの例外にだけ使う
+  qualifiers:
+  - 新しいか信頼度の低い独自のフィード
+  evidence:
+  - F061
+  - F062
+  - F063
+- question: Q4.4
+  answer: URL の例外のルールは一般のルールより上に置き、分類や評価の誤りには異議を申し立てる
+  qualifiers:
+  - 場合がある
+  - 分類や評価に同意できないとき
+  evidence:
+  - F064
+  - F065
+  - F066
+  - F067
+- question: Q4.5
+  answer: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+  evidence:
+  - F068
+  - F069
+facts:
+- id: F050
+  statement: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから、保護モードに移す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F051
+  statement: EVE の遮断のしきい値が Very High のとき、悪意があると検知し、脅威の信頼度が 99% 以上の通信を遮断する
+  kind: fact
+  source: EVE Exception List(secure.cisco.com)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 遮断のしきい値が Very High のとき
+  origin: Cisco
+  verified: true
+- id: F052
+  statement: EVE の例外は、範囲を狭く保ち、理由を書く
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F053
+  statement: EVE の例外リストは、Threat Defense の 7.6.0 版以降で使える
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Encrypted Visibility Engine
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 7.6.0 版以降
+  origin: Cisco
+  verified: true
+- id: F054
+  statement: Management Center 10.x では、EVE の例外リストは共通で、EVE を使う全てのアクセス制御ポリシーに効く
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - Management Center 10.x
+  origin: Cisco
+  verified: true
+- id: F055
+  statement: ポートスキャンの検出は、検出モードと既定の感度 Medium から始める
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F056
+  statement: 感度 Medium では、NAT の機器やプロキシなど、とても活発なホストが誤検知を生む場合がある
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Threat Detection
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 感度 Medium
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F057
+  statement: 感度を Low にすると誤検知は抑えられるが、遅いスキャンなど、一部のポートスキャンを見逃す場合がある
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Threat Detection
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F058
+  statement: Ignore Scanner には、確認済みの信頼できる送信元だけを、スキャンに似た通信が想定される場合に加える
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - スキャンに似た通信が想定される場合
+  origin: Cisco
+  verified: true
+- id: F059
+  statement: Ignore Target は、選んだホストかネットワークでポートスキャンの検出を抑えるため、控えめに使う
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F060
+  statement: ポートスキャンの防御モードには、イベントの件数が正確になり、誤検知に対処した後にだけ移す
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 誤検知に対処した後
+  origin: Cisco
+  verified: true
+- id: F061
+  statement: Security Intelligence では、新しいか信頼度の低い独自のフィードを、監視だけの設定で始め、一致を見直してから遮断にする
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 新しいか信頼度の低い独自のフィード
+  origin: Cisco
+  verified: true
+- id: F062
+  statement: Do Not Block の登録は、確認済みの例外にだけ使う
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 確認済みの例外
+  origin: Cisco
+  verified: true
+- id: F063
+  statement: Do Not Block のリストは Block のリストによる遮断を免除するが、一致した通信を自動で信頼も Fastpath もしない
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Security Intelligence
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F064
+  statement: URL の評価が Questionable の通信の遮断は、誤検知を増やす場合があるため、厳しい方針の組織だけで使う
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F065
+  statement: URL の評価では、Untrusted の URL を遮断することが勧められている
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F066
+  statement: URL を手動で指定して例外を作るときは、例外のルールを、ほかに当たる一般のルールより上に置く
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, URL Filtering
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F067
+  statement: Talos が付けた URL の分類や評価に同意できないときは、異議を申し立てられる
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, URL Filtering
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 分類や評価に同意できないとき
+  origin: Cisco
+  verified: true
+- id: F068
+  statement: AMP クラウドの判定が誤りだと分かっているファイルは、SHA-256 の値をファイルリストに加えて判定を上書きできる
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, File Policies
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 判定が誤りだと分かっているファイル
+  origin: Cisco
+  verified: true
+- id: F069
+  statement: ファイルをクリーンの判定として扱うには、クリーンリストに加える
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, File Policies
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+terms:
+- id: T-false-positive
+  term: 誤検知
+  kind: noun
+  definition: 害のない通信やファイルを、脅威として検知するか遮断すること
+  defined_in: null
+  no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う
+- id: T-miss
+  term: 検知漏れ
+- id: T-tuning
+  term: 調整
+- id: T-base-policy
+  term: 基本ポリシー
+- id: T-intrusion-policy
+  term: 侵入ポリシー
+- id: T-rule
+  term: ルール
+  kind: noun
+  definition: 攻撃の通信を見つける条件と、一致したときの動作の組
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-recommended-rule
+  term: 推奨ルール
+- id: T-host-info
+  term: ホストの情報
+- id: T-discovery
+  term: ネットワーク検出
+- id: T-variable
+  term: 変数
+- id: T-detection-mode
+  term: 検知モード
+- id: T-prevention-mode
+  term: 防御モード
+  kind: noun
+  definition: Block のルールに一致した接続を落とす検査のモード
+  defined_in: null
+  no_definition: null
+- id: T-event
+  term: 侵入イベント
+- id: T-impact-level
+  term: 影響レベル
+- id: T-packet-view
+  term: パケットビュー
+- id: T-threshold
+  term: しきい値
+  kind: noun
+  definition: 一定の時間に出すイベントの件数を限る設定
+  defined_in: null
+  no_definition: null
+- id: T-suppression
+  term: 抑制
+- id: T-eve
+  term: EVE
+  kind: noun
+  definition: 暗号化された通信を復号せずに見て、送信元のアプリケーションや脅威を推定する機能
+  defined_in: null
+  no_definition: null
+- id: T-port-scan
+  term: ポートスキャン
+  kind: noun
+  definition: 開いているポートやホストを探すために、多くの宛先に接続を試みること
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-ignore-scanner
+  term: Ignore Scanner
+  kind: noun
+  definition: ポートスキャンの検出で、送信元として無視するホストのリスト
+  defined_in: null
+  no_definition: null
+- id: T-ignore-target
+  term: Ignore Target
+  kind: noun
+  definition: ポートスキャンの検出で、宛先として無視するホストのリスト
+  defined_in: null
+  no_definition: null
+- id: T-si
+  term: Security Intelligence
+  kind: noun
+  definition: 評価の悪い IP アドレス、URL、ドメインの通信を、早い段階で遮断する機能
+  defined_in: null
+  no_definition: null
+- id: T-do-not-block
+  term: Do Not Block
+  kind: noun
+  definition: Security Intelligence の遮断から外す、IP アドレスや URL のリスト
+  defined_in: null
+  no_definition: null
+- id: T-clean-list
+  term: クリーンリスト
+  kind: noun
+  definition: SHA-256 の値を登録したファイルを、クリーンの判定として扱うリスト
+  defined_in: null
+  no_definition: null
+- id: T-rollback
+  term: ロールバック
+- id: T-lsp
+  term: LSP
+banned: []
+promises: []

@@ -1,0 +1,613 @@
+# 作業票 1/1
+# 工程4の作業票(tools/storyline_brief.py が作った。直さない)
+chapter_id: ch2
+states:
+  chapter: ch2
+  entry:
+    terms:
+    - 誤検知
+    - 検知漏れ
+    - 調整
+    - 侵入ポリシー
+    - ルール
+    - 侵入イベント
+    - ポートスキャン
+    - 基本ポリシー
+    - 推奨ルール
+    - ホストの情報
+    - ネットワーク検出
+    - 変数
+    - 検知モード
+    - 防御モード
+    accepted:
+    - C1
+    open_questions:
+    - アラートが誤検知かどうかを、どう確かめるか
+  exit:
+    terms:
+    - 誤検知
+    - 検知漏れ
+    - 調整
+    - 侵入ポリシー
+    - ルール
+    - 侵入イベント
+    - ポートスキャン
+    - 基本ポリシー
+    - 推奨ルール
+    - ホストの情報
+    - ネットワーク検出
+    - 変数
+    - 検知モード
+    - 防御モード
+    - 影響レベル
+    - パケットビュー
+    accepted:
+    - C1
+    - C2
+    answered:
+    - アラートが誤検知かどうかを、どう確かめるか
+    open_questions:
+    - 原因ごとに、どの方法を選べばよいか
+note: tools/storyline_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引き。侵入防御を中心に、ほかの機能の誤検知も扱う。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  FMC でイベントを見て、侵入ポリシーなどのセキュリティの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎。FMC の画面の基本操作。侵入防御が署名で攻撃を検知すること。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 30
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+deck_type:
+  id: research-report
+  required_slides: []
+  annotation:
+    qualifiers: footnote
+    provenance: none
+  limits: null
+  name: 調査報告
+limits:
+  max_claims: 5
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+skeleton:
+  rules:
+  - 「誤検知」は、害のない通信やファイルを、脅威として検知するか遮断することを指す。機能が違っても言い換えない
+  - 版が違うと動きが変わる設定は、根拠の版の限定を必ず写す
+  - 「遮断」は通信を止めること、「抑制」は侵入イベントを出さないことに使い分ける
+  - 公式の文書で案内が分かれる箇所は、どちらかに決めつけず、文書の違いを述べる
+  - 画面の用語(Fastpath、Trust、Alert など)は英字のまま書く
+  slides:
+  - id: ch2-s1
+    chapter: ch2
+    section: ch2-1
+    question: 影響レベルは、何を示すのか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q2.1
+    evidence:
+    - F014
+    - F015
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 侵入のデータとホストの情報や脆弱性の関連を示す
+  - id: ch2-s2
+    chapter: ch2
+    section: ch2-1
+    question: 影響レベルは、いつ信じられないのか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q2.3
+    evidence:
+    - F016
+    - F021
+    - F022
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: ホストの情報が足りないか不正確だと、危険を正しく示さない場合がある
+  - id: ch2-s3
+    chapter: ch2
+    section: ch2-1
+    question: 影響レベルのほかに、何を見て確かめるか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q2.1
+    evidence:
+    - F017
+    - F018
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: パケットビューで、ルールに関わるパケットを見る
+  - id: ch2-s4
+    chapter: ch2
+    section: ch2-2
+    question: 件数の多いイベントは、何が原因か
+    form: point
+    role: null
+    required: null
+    from:
+    - Q2.2
+    evidence:
+    - F019
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 攻撃のほかに、想定どおりの動作、スキャナ、変数の誤りなどの原因がある
+  - id: ch2-s5
+    chapter: ch2
+    section: ch2-2
+    question: 件数が多ければ、ルールを止めてよいか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q2.2
+    evidence:
+    - F020
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 件数だけを理由に止めない
+  other_chapters:
+  - id: ch1-s1
+    chapter: ch1
+    question: どの基本ポリシーを選べばよいか
+  - id: ch1-s2
+    chapter: ch1
+    question: 変数の HOME_NET には、何を設定するか
+  - id: ch1-s3
+    chapter: ch1
+    question: EXTERNAL_NET も変えてよいか
+  - id: ch1-s4
+    chapter: ch1
+    question: 推奨ルールは、いつ使えばよいか
+  - id: ch1-s5
+    chapter: ch1
+    question: 通信を止めずに、誤検知を見つけられるか
+  - id: ch3-s1
+    chapter: ch3
+    question: 通信を検査から外すと、何の検査が外れるか
+  - id: ch3-s2
+    chapter: ch3
+    question: 信頼する通信なら、検査から外すほうが早いのではないか
+  - id: ch3-s3
+    chapter: ch3
+    question: ルールの動作を変えると、検知はどうなるか
+  - id: ch3-s4
+    chapter: ch3
+    question: 抑制としきい値は、何を減らすのか
+  - id: ch3-s5
+    chapter: ch3
+    question: 方法が複数あるとき、どれから選ぶか
+  - id: ch3-s6
+    chapter: ch3
+    question: 古い文書の勧め方に従ってよいか
+  - id: ch4-s1
+    chapter: ch4
+    question: EVE は、どのモードで始めるか
+  - id: ch4-s2
+    chapter: ch4
+    question: EVE の誤検知は、どう例外にするか
+  - id: ch4-s3
+    chapter: ch4
+    question: ポートスキャンの検出は、どの設定で始めるか
+  - id: ch4-s4
+    chapter: ch4
+    question: 感度を下げれば、誤検知は減るか
+  - id: ch4-s5
+    chapter: ch4
+    question: ポートスキャンの検出から、何を外してよいか
+  - id: ch4-s6
+    chapter: ch4
+    question: 独自のフィードは、すぐに遮断してよいか
+  - id: ch4-s7
+    chapter: ch4
+    question: 誤って遮断した宛先を、どう外すか
+  - id: ch4-s8
+    chapter: ch4
+    question: URL の評価は、どこまで遮断するか
+  - id: ch4-s9
+    chapter: ch4
+    question: URL の誤った遮断を、どう直すか
+  - id: ch4-s10
+    chapter: ch4
+    question: ファイルの誤った判定を、どう直すか
+  - id: ch5-s1
+    chapter: ch5
+    question: 変更の前後で、何を比べるか
+  - id: ch5-s2
+    chapter: ch5
+    question: 変更の前に戻すと、何が起きるか
+  - id: ch5-s3
+    chapter: ch5
+    question: 更新の後も、独自の設定は残るか
+  - id: ch5-s4
+    chapter: ch5
+    question: 調整しても残る誤検知は、どうするか
+chapter:
+  id: ch2
+  kind: body
+  title: 侵入イベントの誤検知の確かめ方
+  question: アラートが誤検知かどうかを、どう確かめるか
+  point: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+  not_copied:
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: パケットの転送を無効にした機器
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 件数が多いという理由だけ
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 受動的な検出でホストの情報が不正確なとき
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 場合がある
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 影響レベルが Unknown Target のとき
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 条件の1つ
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  claims:
+  - C2
+  sections:
+  - id: ch2-1
+    title: イベントで見る項目
+    point: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+    qualifiers:
+    - 条件の1つ
+    - 影響レベルが Unknown Target のとき
+    - パケットの転送を無効にした機器
+    - 場合がある
+    - NetFlow のデータから加えたホスト
+    - 受動的な検出でホストの情報が不正確なとき
+    from:
+    - Q2.1
+    - Q2.3
+  - id: ch2-2
+    title: 原因の見分け
+    point: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+    qualifiers:
+    - 件数が多いという理由だけ
+    from:
+    - Q2.2
+  slides: 5
+  slides_reason: 読み手は原因を確かめずにルールを止めているため、多く充てる
+answers:
+- question: Q2.1
+  answer: 影響レベルはホストの情報との関連を示し、パケットビューはルールに関わるパケットの情報を示す
+  qualifiers:
+  - 条件の1つ
+  - 影響レベルが Unknown Target のとき
+  - パケットの転送を無効にした機器
+  evidence:
+  - F014
+  - F015
+  - F016
+  - F017
+  - F018
+- question: Q2.3
+  answer: ホストの情報が足りないか不正確だと、影響レベルは実際の危険を正しく示さない場合がある
+  qualifiers:
+  - 場合がある
+  - NetFlow のデータから加えたホスト
+  - 受動的な検出でホストの情報が不正確なとき
+  evidence:
+  - F021
+  - F022
+- question: Q2.2
+  answer: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+  qualifiers:
+  - 件数が多いという理由だけ
+  evidence:
+  - F019
+  - F020
+facts:
+- id: F014
+  statement: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  kind: fact
+  source: Management Center Administration Guide 7.7, Intrusion Events
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F015
+  statement: 影響レベルが Vulnerable になる条件の1つは、送信元か宛先のホストがネットワークマップにあり、脆弱性がホストに対応付いていることである
+  kind: fact
+  source: Management Center Administration Guide 7.7, Intrusion Events
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 条件の1つ
+  origin: Cisco
+  verified: true
+- id: F016
+  statement: 影響レベルが Unknown Target のとき、監視の対象のネットワークにあるホストが、ネットワークマップにない
+  kind: fact
+  source: Management Center Administration Guide 7.7, Intrusion Events
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 影響レベルが Unknown Target のとき
+  origin: Cisco
+  verified: true
+- id: F017
+  statement: パケットビューは、イベントを起こしたルールに関わるパケットの情報を示す
+  kind: fact
+  source: Management Center Administration Guide 7.7, Intrusion Events
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F018
+  statement: パケットの転送を無効にした機器のイベントでは、パケットビューにパケットの情報が入らない
+  kind: fact
+  source: Management Center Administration Guide 7.7, Intrusion Events
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - パケットの転送を無効にした機器
+  origin: Cisco
+  verified: true
+- id: F019
+  statement: 件数の多い侵入イベントでは、攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤りのどれが原因かを判断する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 件数の多い侵入イベント
+  origin: Cisco
+  verified: true
+- id: F020
+  statement: 件数が多いという理由だけで、ルールを無効にしない
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 件数が多いという理由だけ
+  origin: Cisco
+  verified: true
+- id: F021
+  statement: NetFlow のデータから加えたホストには OS の情報がなく、影響レベルを Vulnerable にできない
+  kind: fact
+  source: Management Center Administration Guide 7.7, Intrusion Events
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - NetFlow のデータから加えたホスト
+  origin: Cisco
+  verified: true
+- id: F022
+  statement: 受動的な検出でホストの情報が不正確なときは、機器の置き場所を見直す
+  kind: fact
+  source: Management Center Device Configuration Guide 7.7, Network Discovery Overview
+  as_of: 7.7 版
+  superseded_by: null
+  qualifiers:
+  - 受動的な検出でホストの情報が不正確なとき
+  origin: Cisco
+  verified: true
+terms:
+- id: T-false-positive
+  term: 誤検知
+  kind: noun
+  definition: 害のない通信やファイルを、脅威として検知するか遮断すること
+  defined_in: null
+  no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う
+- id: T-miss
+  term: 検知漏れ
+- id: T-tuning
+  term: 調整
+- id: T-base-policy
+  term: 基本ポリシー
+- id: T-intrusion-policy
+  term: 侵入ポリシー
+- id: T-rule
+  term: ルール
+  kind: noun
+  definition: 攻撃の通信を見つける条件と、一致したときの動作の組
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-recommended-rule
+  term: 推奨ルール
+- id: T-host-info
+  term: ホストの情報
+  kind: noun
+  definition: ネットワーク検出が集めた、ホストの OS、サービス、脆弱性などの情報
+  defined_in: null
+  no_definition: null
+- id: T-discovery
+  term: ネットワーク検出
+- id: T-variable
+  term: 変数
+  kind: noun
+  definition: ルールが対象のネットワークやポートを指すために使う値
+  defined_in: null
+  no_definition: null
+- id: T-detection-mode
+  term: 検知モード
+- id: T-prevention-mode
+  term: 防御モード
+- id: T-event
+  term: 侵入イベント
+  kind: noun
+  definition: ルールに一致した通信の記録
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-impact-level
+  term: 影響レベル
+  kind: noun
+  definition: 侵入のデータと、ホストの情報や脆弱性との関連を示す段階
+  defined_in: null
+  no_definition: null
+- id: T-packet-view
+  term: パケットビュー
+  kind: noun
+  definition: 侵入イベントを起こしたパケットの情報を示す画面
+  defined_in: null
+  no_definition: null
+- id: T-threshold
+  term: しきい値
+- id: T-suppression
+  term: 抑制
+- id: T-eve
+  term: EVE
+- id: T-port-scan
+  term: ポートスキャン
+- id: T-ignore-scanner
+  term: Ignore Scanner
+- id: T-ignore-target
+  term: Ignore Target
+- id: T-si
+  term: Security Intelligence
+- id: T-do-not-block
+  term: Do Not Block
+- id: T-clean-list
+  term: クリーンリスト
+- id: T-rollback
+  term: ロールバック
+- id: T-lsp
+  term: LSP
+banned: []
+promises: []

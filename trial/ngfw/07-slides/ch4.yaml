@@ -1,0 +1,242 @@
+- id: ch4-s1
+  status: done
+  title: EVE の初めのモード
+  point: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
+  qualifiers: []
+  not_copied:
+  - qualifier: 遮断のしきい値が Very High のとき
+    reason: 要点の範囲に関わらない。要点はモードを移す順を述べ、遮断のしきい値ごとの動きには触れない
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: EVE（Encrypted Visibility Engine）の働き
+      text: 暗号化された通信を復号せずに分析し、アプリケーションや疑わしい接続を見分ける
+    - label: 最初
+      text: 監視モードで始める
+    - label: 次に見直す項目
+      text: プロセス名
+    - label: 次に見直す項目
+      text: 脅威の信頼度
+    - label: 次に見直す項目
+      text: 誤検知
+    - label: 見直した後
+      text: 保護モードに移す
+    - label: 遮断のしきい値が Very High のとき
+      text: 悪意があると検知し、脅威の信頼度が 99% 以上の通信を遮断する
+  sources:
+  - F050
+  - F051
+  - F080
+- id: ch4-s2
+  status: done
+  title: EVE の例外の範囲と理由
+  point: EVE の例外は、範囲を狭く保ち、理由を書く
+  qualifiers: []
+  not_copied:
+  - qualifier: 7.6.0 版以降
+    reason: 要点の範囲に関わらない。例外リストを使える版の限定で、要点は例外の作り方だけを述べる
+  - qualifier: Management Center 10.x
+    reason: 要点の範囲に関わらない。例外が効く範囲の限定で、要点は例外の作り方だけを述べる
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 例外の範囲
+      text: 狭く保つ
+    - label: 例外の理由
+      text: 書く
+    - label: 誤って遮断した通信の加え方
+      text: Unified Events の Reason 列で Encrypted Visibility Block を開く。Add EVE exception rule を選ぶ（10.1 版）。
+    - label: 例外リストを使える版
+      text: Threat Defense 7.6.0 版以降
+    - label: 例外リストが効く先
+      text: Management Center 10.x では、EVE を使う全てのアクセス制御ポリシーに共通
+  sources:
+  - F052
+  - F053
+  - F054
+  - F081
+- id: ch4-s3
+  status: done
+  title: 検出モードと感度の初期設定
+  point: ポートスキャンは検出モードと感度 Medium で始め、件数が正確になり、誤検知に対処した後にだけ、防御モードへ移す
+  qualifiers: []
+  not_copied:
+  - qualifier: イベントの件数が正確になり、誤検知に対処した後
+    reason: 要点が「件数が正確になり、誤検知に対処した後」と別の言い方で述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 最初
+      text: 検出モードと既定の感度 Medium で始める
+    - label: 次に確かめること
+      text: イベントの件数が正確になったか
+    - label: 次に確かめること
+      text: 誤検知に対処したか
+    - label: 両方が済んだ後
+      text: 防御モードへ移す
+    - label: 防御モードの前に決めること
+      text: 遮断の期間（既定の3600秒を推奨）と、手動で遮断を解く手順
+  sources:
+  - F055
+  - F060
+  - F082
+- id: ch4-s4
+  status: done
+  title: 感度 Low の効果と見逃し
+  point: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 感度 Medium の誤検知
+      text: とても活発なホストで起こる場合がある。例は、NAT の機器やプロキシ。
+    - label: 感度 Low の誤検知
+      text: 抑えられる
+    - label: 感度 Low の見逃し
+      text: 遅いスキャンなど、一部のポートスキャンを見逃す場合がある
+  sources:
+  - F056
+  - F057
+- id: ch4-s5
+  status: done
+  title: 検出から外すホスト
+  point: Ignore Scanner に加えるのは、スキャンに似た通信が想定される、確認済みの信頼できる送信元だけにする
+  qualifiers: []
+  not_copied:
+  - qualifier: スキャンに似た通信が想定される場合
+    reason: 要点が、同じ条件を別の言い方で述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Ignore Scanner に加えるもの
+      text: 確認済みの信頼できる送信元だけ。例は、認められたスキャナ、DNS サーバ、Web プロキシ。
+    - label: Ignore Scanner を使う場面
+      text: スキャンに似た通信が想定される場合
+    - label: Ignore Target に加えるもの
+      text: ポートスキャンの検出を抑えるホストかネットワーク
+    - label: Ignore Target の使い方
+      text: 検出を抑えるため、控えめに使う
+  sources:
+  - F058
+  - F059
+- id: ch4-s6
+  status: done
+  title: 独自のフィードの始め方
+  point: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Security Intelligence の働き
+      text: 悪意があると分かっている IP アドレス、URL、ドメインの接続を、深い検査の前に遮断するか監視する
+    - label: 対象
+      text: 新しいか信頼度の低い独自のフィード
+    - label: 最初
+      text: 監視だけの設定で始める
+    - label: 次
+      text: 一致を見直す
+    - label: 見直した後
+      text: 遮断にする
+  sources:
+  - F061
+  - F083
+- id: ch4-s7
+  status: done
+  title: Do Not Block に加える例外
+  point: Block のリストで誤って遮断した通信は、確認済みの例外だけを Do Not Block に加えて、その遮断から外す
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点が「その遮断から外す」と、外れる遮断を Block のリストによるものに限っている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 最初
+      text: 誤って遮断した通信が、確認済みの例外かを確かめる
+    - label: 次
+      text: 確認済みの例外だけを Do Not Block に加える
+    - label: 加えた結果
+      text: Block のリストによる遮断が免除される。自動で信頼も Fastpath もしない。
+    - label: 残る遮断
+      text: アクセス制御で評価され、ほかのセキュリティ機能に遮断される場合がある
+  sources:
+  - F062
+  - F063
+  - F084
+- id: ch4-s8
+  status: done
+  title: URL の評価と遮断の範囲
+  point: 評価が Untrusted の URL は遮断し、Questionable の遮断は厳しい方針の組織に限る
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Untrusted の意味
+      text: 特に悪い、悪意のある、または望ましくない動作を示す評価
+    - label: Untrusted の遮断の扱い
+      text: 遮断することが勧められている
+    - label: Questionable の遮断の扱い
+      text: 厳しい方針の組織だけで遮断する
+    - label: Questionable の遮断を限る理由
+      text: 遮断すると誤検知を増やす場合がある
+  sources:
+  - F064
+  - F065
+  - F085
+- id: ch4-s9
+  status: done
+  title: URL の例外と、分類や評価への異議
+  point: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てられる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 例外のルールを使う場面
+      text: URL の手動の指定で例外を作るとき
+    - label: 例外のルールで行う操作
+      text: 例外のルールを、該当する一般のルールより上に置く
+    - label: 異議の申し立てを使う場面
+      text: Talos が付けた分類や評価に同意できないとき
+    - label: 異議の申し立てで行う操作
+      text: 分類や評価への異議を申し立てる
+  sources:
+  - F066
+  - F067
+- id: ch4-s10
+  status: done
+  title: ファイルの判定の上書き
+  point: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+  qualifiers: []
+  not_copied:
+  - qualifier: 判定が誤りだと分かっているファイル
+    reason: 要点が、同じ条件を別の言い方で述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 対象
+      text: 判定が誤りだと分かっている、害のないファイル
+    - label: 上書きの前
+      text: AMP クラウドの誤った判定が付いている
+    - label: 行う操作
+      text: ファイルの SHA-256 の値をクリーンリストに加える
+    - label: 上書きの後
+      text: クリーンの判定として扱う
+  sources:
+  - F068
+  - F069

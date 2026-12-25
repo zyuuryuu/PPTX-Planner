@@ -1,0 +1,507 @@
+# ストーリーライン(tools/storyline_brief.py --join が章の成果物をつないだ。直すときは章の成果物か、つないだ後のこのファイル)
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  question: どの基本ポリシーを選べばよいか
+  title: 土台に選ぶ基本ポリシー
+  point: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+  qualifiers: []
+  not_copied:
+  - qualifier: 見込み
+    reason: 要点の範囲に関わらない。要点は選ぶポリシーを述べ、調整の量に触れない
+  - qualifier: 検知の範囲の試験と、パッシブの構成
+    reason: 要点の範囲に関わらない。Maximum Detection の限定で、要点はそのポリシーに触れない
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F001
+  - F002
+  - F003
+  - F072
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-1
+  question: 変数の HOME_NET には、何を設定するか
+  title: HOME_NET の設定値
+  point: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。誤検知が増えることの限定で、要点は設定する値だけを述べる
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F004
+  - F005
+  - F073
+- id: ch1-s3
+  chapter: ch1
+  section: ch1-1
+  question: EXTERNAL_NET も変えてよいか
+  title: EXTERNAL_NET の扱い
+  point: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+  qualifiers: []
+  not_copied:
+  - qualifier: 見込み
+    reason: 要点の範囲に関わらない。any のままにしたときの誤検知の増え方の限定で、要点は案内が分かれることだけを述べる
+  - qualifier: 内部の機器で誤検知が多すぎる場合
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F006
+  - F007
+  - F074
+- id: ch1-s4
+  chapter: ch1
+  section: ch1-2
+  question: 推奨ルールは、いつ使えばよいか
+  title: 推奨ルールを使う時期
+  point: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+  qualifiers: []
+  not_copied:
+  - qualifier: 境界の機器だけの構成
+    reason: 要点の範囲に関わらない。情報を得にくい構成の限定で、要点は実行の時期だけを述べる
+  - qualifier: おそれがある
+    reason: 要点の範囲に関わらない。情報を得にくい構成の限定で、要点は実行の時期だけを述べる
+  - qualifier: 既定
+    reason: 要点の範囲に関わらない。ネットワーク検出の既定のルールの限定で、要点はその設定に触れない
+  provenance: cited
+  from:
+  - Q1.3
+  evidence:
+  - F008
+  - F009
+  - F010
+  - F011
+- id: ch1-s5
+  chapter: ch1
+  section: ch1-2
+  question: 通信を止めずに、誤検知を見つけられるか
+  title: 誤検知の多いルールの洗い出し
+  point: 防御モードを選ぶ前に、検知モードで Block のルールをアラートだけにすると、誤検知の多いルールを見つけられる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.4
+  evidence:
+  - F012
+  - F013
+  - F075
+  - F076
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルは、何を示すのか
+  title: 影響レベルの元になる情報
+  point: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  qualifiers: []
+  not_copied:
+  - qualifier: 条件の1つ
+    reason: 中身の見出し「Vulnerable になる条件の例」が、別の言い方で述べている
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F014
+  - F015
+  - F077
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルは、いつ信じられないのか
+  title: ホストの情報の不備による影響
+  point: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+  qualifiers: []
+  not_copied:
+  - qualifier: 受動的な検出でホストの情報が不正確なとき
+    reason: 要点の範囲に関わらない。機器の置き場所を見直す場合の限定で、要点は置き場所に触れない
+  - qualifier: 影響レベルが Unknown Target のとき
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F016
+  - F021
+  - F022
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルのほかに、何を見て確かめるか
+  title: パケットビューで見る情報
+  point: パケットビューは、パケットの転送を無効にした機器を除き、ルールに関わるパケットの情報を示す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F017
+  - F018
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-2
+  question: 件数の多いイベントは、何が原因か
+  title: 件数の多いイベントの原因
+  point: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F019
+- id: ch2-s5
+  chapter: ch2
+  section: ch2-2
+  question: 件数が多ければ、ルールを止めてよいか
+  title: イベントの件数とルールの扱い
+  point: 件数が多いという理由だけで、ルールを無効にしない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F020
+  - F078
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: 通信を検査から外すと、何の検査が外れるか
+  title: Fastpath と Trust
+  point: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F023
+  - F024
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: 信頼する通信なら、検査から外すほうが早いのではないか
+  title: 検査から外す通信の条件
+  point: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。スキャナの通信が誤検知を生むことの限定で、要点も中身も、そのことに触れない
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F025
+  - F026
+  objection:
+    claim: C3
+    index: 0
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-1
+  question: ルールの動作を変えると、検知はどうなるか
+  title: ルールの動作と侵入イベント
+  point: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2
+  evidence:
+  - F028
+  - F029
+  - F030
+  - F031
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-1
+  question: 抑制としきい値は、何を減らすのか
+  title: しきい値と抑制の働き
+  point: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける（2014年の文書）
+  qualifiers: []
+  not_copied:
+  - qualifier: 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+    reason: 要点の範囲に関わらない。しきい値に向くルールの限定で、要点は向くルールに触れない
+  - qualifier: 場合がある
+    reason: 要点の範囲に関わらない。性能の問題と、イベントが出ないまま落ちることの限定で、要点はどちらにも触れない
+  - qualifier: Snort 3
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: 7.2 版の時点
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.3
+  evidence:
+  - F034
+  - F035
+  - F036
+  - F037
+  - F038
+  - F071
+  - F079
+  objection:
+    claim: C3
+    index: 1
+- id: ch3-s5
+  chapter: ch3
+  section: ch3-2
+  question: 方法が複数あるとき、どれから選ぶか
+  title: 変更の範囲の絞り方
+  point: 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ
+  qualifiers: []
+  not_copied:
+  - qualifier: Allow か Interactive Block のルール
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F039
+  - F041
+  - F027
+- id: ch3-s6
+  chapter: ch3
+  section: ch3-2
+  question: 新旧の文書で、勧め方はどう違うか
+  title: 新旧の文書の勧め方
+  point: 2014年の文書は信頼する通信を検査なしで通す場合の設定を、新しい文書は影響の範囲がいちばん狭い変更を勧める
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4
+  evidence:
+  - F039
+  - F040
+  - F024
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: EVE は、どのモードで始めるか
+  title: EVE の初めのモード
+  point: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
+  qualifiers: []
+  not_copied:
+  - qualifier: 遮断のしきい値が Very High のとき
+    reason: 要点の範囲に関わらない。要点はモードを移す順を述べ、遮断のしきい値ごとの動きには触れない
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F050
+  - F051
+  - F080
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: EVE の誤検知は、どう例外にするか
+  title: EVE の例外の範囲と理由
+  point: EVE の例外は、範囲を狭く保ち、理由を書く
+  qualifiers: []
+  not_copied:
+  - qualifier: 7.6.0 版以降
+    reason: 要点の範囲に関わらない。例外リストを使える版の限定で、要点は例外の作り方だけを述べる
+  - qualifier: Management Center 10.x
+    reason: 要点の範囲に関わらない。例外が効く範囲の限定で、要点は例外の作り方だけを述べる
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F052
+  - F053
+  - F054
+  - F081
+- id: ch4-s3
+  chapter: ch4
+  section: ch4-2
+  question: ポートスキャンの検出は、どの設定で始めるか
+  title: 検出モードと感度の初期設定
+  point: ポートスキャンは検出モードと感度 Medium で始め、件数が正確になり、誤検知に対処した後にだけ、防御モードへ移す
+  qualifiers: []
+  not_copied:
+  - qualifier: イベントの件数が正確になり、誤検知に対処した後
+    reason: 要点が「件数が正確になり、誤検知に対処した後」と別の言い方で述べている
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F055
+  - F060
+  - F082
+- id: ch4-s4
+  chapter: ch4
+  section: ch4-2
+  question: 感度を下げれば、誤検知は減るか
+  title: 感度 Low の効果と見逃し
+  point: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F056
+  - F057
+- id: ch4-s5
+  chapter: ch4
+  section: ch4-2
+  question: ポートスキャンの検出から、何を外してよいか
+  title: 検出から外すホスト
+  point: Ignore Scanner に加えるのは、スキャンに似た通信が想定される、確認済みの信頼できる送信元だけにする
+  qualifiers: []
+  not_copied:
+  - qualifier: スキャンに似た通信が想定される場合
+    reason: 要点が、同じ条件を別の言い方で述べている
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F058
+  - F059
+- id: ch4-s6
+  chapter: ch4
+  section: ch4-3
+  question: 独自のフィードは、すぐに遮断してよいか
+  title: 独自のフィードの始め方
+  point: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F061
+  - F083
+- id: ch4-s7
+  chapter: ch4
+  section: ch4-3
+  question: 誤って遮断した宛先を、どう外すか
+  title: Do Not Block に加える例外
+  point: Block のリストで誤って遮断した通信は、確認済みの例外だけを Do Not Block に加えて、その遮断から外す
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点が「その遮断から外す」と、外れる遮断を Block のリストによるものに限っている
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F062
+  - F063
+  - F084
+- id: ch4-s8
+  chapter: ch4
+  section: ch4-4
+  question: URL の評価は、どこまで遮断するか
+  title: URL の評価と遮断の範囲
+  point: 評価が Untrusted の URL は遮断し、Questionable の遮断は厳しい方針の組織に限る
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F064
+  - F065
+  - F085
+- id: ch4-s9
+  chapter: ch4
+  section: ch4-4
+  question: URL の例外を、どう作るか
+  title: URL の例外と、分類や評価への異議
+  point: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てられる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F066
+  - F067
+- id: ch4-s10
+  chapter: ch4
+  section: ch4-4
+  question: ファイルの誤った判定を、どう直すか
+  title: ファイルの判定の上書き
+  point: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+  qualifiers: []
+  not_copied:
+  - qualifier: 判定が誤りだと分かっているファイル
+    reason: 要点が、同じ条件を別の言い方で述べている
+  provenance: cited
+  from:
+  - Q4.5
+  evidence:
+  - F068
+  - F069
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 変更の前後で、何を比べるか
+  title: 変更の前後で比べる項目
+  point: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q5.1
+  evidence:
+  - F045
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 調整を、どう元に戻すか
+  title: 調整を元に戻す方法
+  point: Revert to default はルールの動作を既定に戻し、ロールバックは設定を前の版に戻して既存の接続を全て切る
+  qualifiers: []
+  not_copied:
+  - qualifier: 現在の版より前
+    reason: 要点が「前の版」と別の言い方で述べている
+  provenance: cited
+  from:
+  - Q5.1
+  evidence:
+  - F043
+  - F044
+  - F086
+  - F087
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-2
+  question: 独自に変えた設定は、そのまま残してよいか
+  title: 残った設定と登録
+  point: 手動で有効にしたルール、例外の登録、復号の除外は、今も要るかを定期的に見直す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q5.2
+  evidence:
+  - F047
+  - F048
+  - F070
+  - F088
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 害のない通信で反応するルールは、どうするか
+  title: 害のない通信で反応するルール
+  point: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q5.3
+  evidence:
+  - F049

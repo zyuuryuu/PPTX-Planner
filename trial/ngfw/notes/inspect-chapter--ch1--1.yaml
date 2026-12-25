@@ -1,0 +1,315 @@
+# 章 ch1 の検査の記録
+# read_back は、スライドの文の写しだけを読んで、ほかの入力を開く前に書いた。
+read_back:
+- target: ch1-s1
+  answer: >-
+    基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ(10.1版)。
+    Maximum Detection は、検知の範囲の試験とパッシブの構成に限って推奨される(10.1版)。
+    有効なルールが多いポリシーほど、導入後の誤検知の調整が多く要る見込みである(7.3版)。
+- target: ch1-s2
+  answer: >-
+    HOME_NET は既定の any では誤検知が増える場合がある(7.3版)。
+    ファイアウォールが守るネットワークに変える(10.1版)。
+- target: ch1-s3
+  answer: >-
+    10.1版の Threat Protection Best Practices は、HOME_NET 以外の変数の値を変えないことを推奨する。
+    7.3版の Intrusion Policy は EXTERNAL_NET について、内部の機器で誤検知が多すぎる場合は HOME_NET を除くことを検討するよう案内する。
+- target: ch1-s4
+  answer: >-
+    推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直して適用する(10.1版)。
+    ホストを検出するルールがあるかを先に確かめる。既定のルールはアプリケーションだけを検出する。
+    境界の機器だけの構成では、内部の通信が十分に見えないおそれがある(7.3版)。
+    「境界の機器だけの構成ではないか」が、その構成なら何をするのかは分からない。
+- target: ch1-s5
+  answer: >-
+    防御モードを選ぶ前に、検知モードで Block のルールをアラートだけにし、出たアラートから誤検知の多いルールを見つけられる。
+    見つけたルールをどう扱うかは分からない。版は分からない。
+task: inspect-chapter
+target: 07-slides/ch1.yaml
+commit: unknown
+round: 1
+model: claude-sonnet-5-6
+results:
+- check: K07-13
+  item: ch1-s1.title
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: K07-13
+  item: ch1-s1.point
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: K07-13
+  item: ch1-s1.body1
+  verdict: pass
+  quote: 推奨される基本ポリシー（10.1 版）
+- check: K07-13
+  item: ch1-s1.body2
+  verdict: pass
+  quote: 検知の範囲の試験と、パッシブの構成でだけ推奨（10.1 版）
+- check: K07-13
+  item: ch1-s1.body3
+  verdict: pass
+  quote: 有効なルールの多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込み（7.3 版）
+- check: K07-13
+  item: ch1-s2.title
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: K07-13
+  item: ch1-s2.point
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: K07-13
+  item: ch1-s2.body1
+  verdict: pass
+  quote: HOME_NET
+- check: K07-13
+  item: ch1-s2.body2
+  verdict: pass
+  quote: any（既定値）。誤検知を増やす場合がある（7.3 版）。
+- check: K07-13
+  item: ch1-s2.body3
+  verdict: pass
+  quote: ファイアウォールが守るネットワーク（10.1 版）
+- check: K07-13
+  item: ch1-s3.title
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: K07-13
+  item: ch1-s3.point
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: K07-13
+  item: ch1-s3.body1
+  verdict: pass
+  quote: '対象の変数: HOME_NET のほかの変数'
+- check: K07-13
+  item: ch1-s3.body2
+  verdict: pass
+  quote: '案内の内容: 値を変えないことを推奨'
+- check: K07-13
+  item: ch1-s3.body3
+  verdict: pass
+  quote: '対象の変数: EXTERNAL_NET'
+- check: K07-13
+  item: ch1-s3.body4
+  verdict: pass
+  quote: '案内の内容: 内部の機器で誤検知が多すぎる場合は、HOME_NET を除くことを検討'
+- check: K07-13
+  item: ch1-s4.title
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: K07-13
+  item: ch1-s4.point
+  verdict: pass
+  quote: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する
+- check: K07-13
+  item: ch1-s4.body1
+  verdict: pass
+  quote: ネットワーク検出で、代表的なホストの情報を集める
+- check: K07-13
+  item: ch1-s4.body2
+  verdict: pass
+  quote: ホストを検出するルールか（既定のルールはアプリケーションだけを検出）
+- check: K07-13
+  item: ch1-s4.body3
+  verdict: pass
+  quote: 境界の機器だけの構成ではないか（内部の通信が十分に見えていないおそれがある、7.3 版）
+- check: K07-13
+  item: ch1-s4.body4
+  verdict: pass
+  quote: 推奨ルールを実行する
+- check: K07-13
+  item: ch1-s4.body5
+  verdict: pass
+  quote: ホストの情報から、環境に当てはまるルールを決める
+- check: K07-13
+  item: ch1-s4.body6
+  verdict: pass
+  quote: 代表的なホストの情報が集まった後か（10.1 版）
+- check: K07-13
+  item: ch1-s4.body7
+  verdict: pass
+  quote: 変更を適用する
+- check: K07-13
+  item: ch1-s4.body8
+  verdict: pass
+  quote: 変更の案を見直したか（10.1 版）
+- check: K07-13
+  item: ch1-s5.title
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: K07-13
+  item: ch1-s5.point
+  verdict: pass
+  quote: 検知モードで Block のルールをアラートだけにし、防御モードを選ぶ前に、誤検知の多いルールを見つける
+- check: K07-13
+  item: ch1-s5.body1
+  verdict: pass
+  quote: 防御モードを選ぶ前に使える方法
+- check: K07-13
+  item: ch1-s5.body2
+  verdict: pass
+  quote: 検知モードで、Block のルールをアラートだけにする
+- check: K07-13
+  item: ch1-s5.body3
+  verdict: pass
+  quote: Block のルールに一致しても、アラートだけが出ること
+- check: K07-13
+  item: ch1-s5.body4
+  verdict: pass
+  quote: 出たアラートから、誤検知の多いルールを見つける
+- check: K07-13
+  item: ch1-s5.body5
+  verdict: pass
+  quote: 防御モードを選ぶ
+- check: K07-14
+  item: ch1-s1
+  verdict: pass
+  quote: 検知の範囲の試験と、パッシブの構成でだけ推奨／調整が多く要る見込み
+- check: K07-14
+  item: ch1-s2
+  verdict: pass
+  quote: 誤検知を増やす場合がある（7.3 版）
+- check: K07-14
+  item: ch1-s3
+  verdict: pass
+  quote: 内部の機器で誤検知が多すぎる場合は
+- check: K07-14
+  item: ch1-s4
+  verdict: pass
+  quote: 集めた後に実行する／既定のルール／境界の機器だけの構成／おそれがある
+- check: K07-14
+  item: ch1-s5
+  verdict: pass
+  quote: 検知モードで／防御モードを選ぶ前に
+- check: K07-15
+  item: ch1-s1
+  verdict: pass
+  quote: 推奨される基本ポリシー（10.1 版）
+- check: K07-15
+  item: ch1-s2
+  verdict: pass
+  quote: any（既定値）。誤検知を増やす場合がある
+- check: K07-15
+  item: ch1-s3
+  verdict: fail
+  quote: 内部の機器で誤検知が多すぎる場合は、HOME_NET を除くことを検討
+  reason: F007 の「EXTERNAL_NET から」が文にない。何から除くのかが書かれず、読み戻しにも現れなかった
+  severity: 中
+  suggestion: '案内の内容: 内部の機器で誤検知が多すぎる場合は、EXTERNAL_NET から HOME_NET を除くことを検討'
+- check: K07-15
+  item: ch1-s4
+  verdict: fail
+  quote: 内部の通信が十分に見えていないおそれがある
+  reason: F010 の「正確なホストの情報を得られるほど」がなく、何に対して不十分かが分からない
+  severity: 低
+  suggestion: 境界の機器だけの構成ではないか（正確なホストの情報を得られるほど内部の通信が見えていないおそれがある、7.3 版）
+- check: K07-15
+  item: ch1-s5
+  verdict: pass
+  quote: 防御モードを選ぶ前に使える方法
+- check: K07-25
+  item: ch1-s1
+  verdict: pass
+  quote: 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ
+- check: K07-25
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- check: K07-25
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる
+- check: K07-25
+  item: ch1-s5
+  verdict: pass
+  quote: 検知モードで Block のルールをアラートだけにし、防御モードを選ぶ前に、誤検知の多いルールを見つける
+- check: K07-25
+  item: ch1-s4
+  verdict: fail
+  quote: ホストを検出するルールか（既定のルールはアプリケーションだけを検出）
+  reason: 主体の検査。どの「ルール」かがない。F011 はネットワーク検出のルールだが、この資料の「ルール」は侵入防御のルールを指し、取り違える
+  severity: 中
+  suggestion: ネットワーク検出のルールがホストを検出するか（既定のルールはアプリケーションだけを検出）
+- check: K07-25
+  item: ch1-s4
+  verdict: fail
+  quote: 代表的なホストの情報が集まった後か（10.1 版）
+  reason: 重複の検査。要点と「最初に行うこと」が述べた順序を、もう一度述べている
+  severity: 低
+  suggestion: 'この行を削り、版を「最初に行うこと」に付ける: ネットワーク検出で、代表的なホストの情報を集める（10.1 版）'
+- check: K07-26
+  item: ch1-s5
+  verdict: fail
+  quote: 検知モードで Block のルールをアラートだけにし、防御モードを選ぶ前に、誤検知の多いルールを見つける
+  reason: 中身の4行は題と要点の言い直しが中心で、新しい情報は「使える方法の1つ」という位置づけにほぼ限られる。統合か存続かの判断が記録にない
+  severity: 低
+  suggestion: 設計セッションが判断する。検知モードの説明を担うため、残す案が考えられる
+- check: K07-27
+  item: ch1-s1
+  verdict: pass
+  quote: 土台に選ぶ基本ポリシー
+- check: K07-27
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の設定値
+- check: K07-27
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET の扱い
+- check: K07-27
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールを使う時期
+- check: K07-27
+  item: ch1-s5
+  verdict: pass
+  quote: 誤検知の多いルールの洗い出し
+- check: K07-29
+  item: 基本ポリシー (ch1-s1)
+  verdict: fail
+  quote: 土台に選ぶ基本ポリシー
+  reason: 何の土台か（侵入ポリシー）も、Cisco が付属で出すポリシーであることも説明していない
+  severity: 中
+  suggestion: '題: 侵入ポリシーの土台（基本ポリシー）。「付属のポリシー」と書くには根拠の事実を足す'
+- check: K07-29
+  item: 変数 (ch1-s2)
+  verdict: fail
+  quote: '変数: HOME_NET'
+  reason: 変数がルールの対象のネットワークやポートを指す値だという説明がない
+  severity: 中
+  suggestion: '変数: HOME_NET（ルールが対象のネットワークを指すのに使う値）。根拠の事実の追加が要る'
+- check: K07-29
+  item: ホストの情報 (ch1-s4)
+  verdict: fail
+  quote: ネットワーク検出で、代表的なホストの情報を集める
+  reason: ホストの情報が何を含むか（OS、サービス、脆弱性など）の説明がない
+  severity: 中
+  suggestion: ネットワーク検出で、代表的なホストの情報（OS、サービスなど）を集める。根拠の事実の追加が要る
+- check: K07-29
+  item: 防御モード (ch1-s5)
+  verdict: fail
+  quote: 防御モードを選ぶ
+  reason: 防御モードが脅威の通信を遮断するという説明がない
+  severity: 中
+  suggestion: 防御モード（脅威の通信を遮断するモード）を選ぶ。根拠の事実の追加が要る
+- check: K07-29
+  item: 推奨ルール (ch1-s4)
+  verdict: pass
+  quote: ホストの情報から、環境に当てはまるルールを決める
+- check: K07-29
+  item: ネットワーク検出 (ch1-s4)
+  verdict: pass
+  quote: ネットワーク検出で、代表的なホストの情報を集める
+- check: K07-29
+  item: 検知モード (ch1-s5)
+  verdict: pass
+  quote: Block のルールに一致しても、アラートだけが出ること
+- check: K07-29
+  item: 誤検知／検知漏れ／調整
+  verdict: pass
+  quote: ブリーフの目的で使う語
+- check: K07-29
+  item: 侵入ポリシー／ルール／侵入イベント／ポートスキャン
+  verdict: pass
+  quote: ブリーフの「読み手が既に知っていること」にある

@@ -1,0 +1,217 @@
+order:
+  conclusion: first
+  basis: time
+chapters:
+- id: ch1
+  kind: body
+  title: 調整の前に整える土台
+  question: 誤検知を調べる前に、何を整えればよいか
+  point: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+  not_copied: []
+  claims:
+  - C1
+  sections:
+  - id: ch1-1
+    title: 基本ポリシーと変数
+    point: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定し、ほかの変数は案内の違いを踏まえる
+    not_copied:
+    - qualifier: 検知の範囲の試験と、パッシブの構成
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 見込み
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 場合がある
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 内部の機器で誤検知が多すぎる場合
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    from:
+    - Q1.1
+    - Q1.2
+  - id: ch1-2
+    title: ホストの情報と適用の段階
+    point: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+    not_copied:
+    - qualifier: 境界の機器だけの構成
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: おそれがある
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 既定
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: ネットワーク検出が代表的なホストの情報を集めた後
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 防御モードを選ぶ前
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    from:
+    - Q1.3
+    - Q1.4
+  slides: 5
+  slides_reason: 土台の誤りは誤検知の原因になるため、設定ごとに1枚を充てる
+- id: ch2
+  kind: body
+  title: 侵入イベントの誤検知の確かめ方
+  question: アラートが誤検知かどうかを、どう確かめるか
+  point: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+  not_copied: []
+  claims:
+  - C2
+  sections:
+  - id: ch2-1
+    title: イベントで見る項目
+    point: 影響レベルは手がかりにとどめ、パケットの情報があれば、パケットビューで確かめる
+    not_copied:
+    - qualifier: 条件の1つ
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 影響レベルが Unknown Target のとき
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: パケットの転送を無効にした機器
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 場合がある
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: NetFlow のデータから加えたホスト
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 受動的な検出でホストの情報が不正確なとき
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    from:
+    - Q2.1
+    - Q2.3
+  - id: ch2-2
+    title: 原因の見分け
+    point: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+    not_copied:
+    - qualifier: 件数が多いという理由だけ
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    from:
+    - Q2.2
+  slides: 5
+  slides_reason: 読み手は原因を確かめずにルールを止めているため、多く充てる
+- id: ch3
+  kind: body
+  title: 侵入防御の調整の選び方
+  question: どの方法を、どう選べばよいか
+  point: 方法ごとの影響を比べ、影響の範囲がいちばん狭いものを選ぶ
+  not_copied: []
+  claims:
+  - C3
+  sections:
+  - id: ch3-1
+    title: 方法ごとの影響の違い
+    point: Fastpath と Trust は検査を、Disable は検知を、しきい値と抑制は侵入イベントだけを減らす
+    not_copied:
+    - qualifier: 場合がある
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: Allow か Interactive Block のルール
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: Snort 3
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 2014年
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 7.2 版の時点
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    from:
+    - Q3.1
+    - Q3.2
+    - Q3.3
+  - id: ch3-2
+    title: 選ぶ順
+    point: 2014年の文書は信頼する通信を検査なしで通す場合の設定を、新しい文書は影響の範囲がいちばん狭い変更を勧める
+    from:
+    - Q3.4
+  slides: 6
+  slides_reason: 読み手の懸念(検知漏れと、ほかの方法)に答える章のため、多く充てる
+- id: ch4
+  kind: body
+  title: 侵入防御のほかの誤検知の減らし方
+  question: 侵入防御のほかの機能の誤検知を、どう減らすか
+  point: EVE、ポートスキャン、独自のフィードは監視か検出だけで始め、誤った遮断と判定は例外の登録で直す
+  not_copied: []
+  claims:
+  - C4
+  sections:
+  - id: ch4-1
+    title: EVE
+    point: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+    not_copied:
+    - qualifier: 遮断のしきい値が Very High のとき
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 7.6.0 版以降
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: Management Center 10.x
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    from:
+    - Q4.1
+  - id: ch4-2
+    title: ポートスキャンの検出
+    point: 感度 Medium の検出モードで始め、感度を下げる見逃しに注意し、確認済みの送信元だけを検出から外す
+    not_copied:
+    - qualifier: 場合がある
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: スキャンに似た通信が想定される場合
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: イベントの件数が正確になり、誤検知に対処した後
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    from:
+    - Q4.2
+  - id: ch4-3
+    title: 評価の悪い宛先の遮断
+    point: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+    not_copied:
+    - qualifier: 新しいか信頼度の低い独自のフィード
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 場合がある
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 確認済みの例外
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    from:
+    - Q4.3
+  - id: ch4-4
+    title: URL とファイル
+    point: URL は Untrusted の遮断を基本とし、誤った遮断や判定は、例外のルールとクリーンリストで直す
+    not_copied:
+    - qualifier: 場合がある
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 分類や評価に同意できないとき
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 判定が誤りだと分かっているファイル
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    from:
+    - Q4.4
+    - Q4.5
+  slides: 10
+  slides_reason: 機能が5つあり、機能ごとに始め方と例外の作り方が違うため、最も多く充てる
+- id: ch5
+  kind: body
+  title: 調整の後の確認と見直し
+  question: 調整した後に、何を確かめ、どう保つか
+  point: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+  not_copied: []
+  claims:
+  - C5
+  sections:
+  - id: ch5-1
+    title: 変更の確認と戻し方
+    point: 大きな検査の変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+    not_copied:
+    - qualifier: Snort 3
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    - qualifier: 現在の版より前
+      reason: 個々の事実の細部の限定で、節の要点はその細部を述べない。スライドが述べる
+    from:
+    - Q5.1
+  - id: ch5-2
+    title: 更新と見直し
+    point: 手動で有効にしたルールと例外の登録は定期的に見直し、害のない通信で反応するルールは Cisco に報告する
+    from:
+    - Q5.2
+    - Q5.3
+  slides: 4
+  slides_reason: 手順が中心で、反論が少ないため、少なく充てる
+omitted: []
+contradictions: []
+objections:
+- claim: C3
+  index: 0
+  to: body
+- claim: C3
+  index: 1
+  to: body

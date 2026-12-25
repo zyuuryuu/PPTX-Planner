@@ -1,0 +1,668 @@
+# 作業票 1/1
+# 工程4の作業票(tools/storyline_brief.py が作った。直さない)
+chapter_id: ch1
+states:
+  chapter: ch1
+  entry:
+    terms:
+    - 誤検知
+    - 検知漏れ
+    - 調整
+    - 侵入ポリシー
+    - ルール
+    - 侵入イベント
+    - ポートスキャン
+    accepted: []
+    open_questions: []
+  exit:
+    terms:
+    - 誤検知
+    - 検知漏れ
+    - 調整
+    - 侵入ポリシー
+    - ルール
+    - 侵入イベント
+    - ポートスキャン
+    - 基本ポリシー
+    - 推奨ルール
+    - ホストの情報
+    - ネットワーク検出
+    - 変数
+    - 検知モード
+    - 防御モード
+    accepted:
+    - C1
+    answered: []
+    open_questions:
+    - アラートが誤検知かどうかを、どう確かめるか
+note: tools/storyline_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引き。侵入防御を中心に、ほかの機能の誤検知も扱う。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  FMC でイベントを見て、侵入ポリシーなどのセキュリティの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎。FMC の画面の基本操作。侵入防御が署名で攻撃を検知すること。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 30
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+deck_type:
+  id: research-report
+  required_slides: []
+  annotation:
+    qualifiers: footnote
+    provenance: none
+  limits: null
+  name: 調査報告
+limits:
+  max_claims: 5
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+skeleton:
+  rules:
+  - 「誤検知」は、害のない通信やファイルを、脅威として検知するか遮断することを指す。機能が違っても言い換えない
+  - 版が違うと動きが変わる設定は、根拠の版の限定を必ず写す
+  - 「遮断」は通信を止めること、「抑制」は侵入イベントを出さないことに使い分ける
+  - 公式の文書で案内が分かれる箇所は、どちらかに決めつけず、文書の違いを述べる
+  - 画面の用語(Fastpath、Trust、Alert など)は英字のまま書く
+  slides:
+  - id: ch1-s1
+    chapter: ch1
+    section: ch1-1
+    question: どの基本ポリシーを選べばよいか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q1.1
+    evidence:
+    - F001
+    - F002
+    - F003
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 推奨の基本ポリシーを選ぶ。有効なルールが多いものは調整が増える
+  - id: ch1-s2
+    chapter: ch1
+    section: ch1-1
+    question: 変数の HOME_NET には、何を設定するか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q1.2
+    evidence:
+    - F004
+    - F005
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 既定の any のままにせず、守るネットワークを設定する
+  - id: ch1-s3
+    chapter: ch1
+    section: ch1-1
+    question: EXTERNAL_NET も変えてよいか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q1.2
+    evidence:
+    - F006
+    - F007
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 公式の文書で案内が分かれる。内部の機器の誤検知が多すぎる場合だけ検討する
+  - id: ch1-s4
+    chapter: ch1
+    section: ch1-2
+    question: 推奨ルールは、いつ使えばよいか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q1.3
+    evidence:
+    - F008
+    - F009
+    - F010
+    - F011
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: ホストの情報を集めた後に実行する。既定のネットワーク検出はホストを検出しない
+  - id: ch1-s5
+    chapter: ch1
+    section: ch1-2
+    question: 通信を止めずに、誤検知を見つけられるか
+    form: point
+    role: null
+    required: null
+    from:
+    - Q1.4
+    evidence:
+    - F012
+    - F013
+    provenance: cited
+    objection: null
+    contradiction: null
+    gist: 検知モードで、防御モードを選ぶ前に見つける
+  other_chapters:
+  - id: ch2-s1
+    chapter: ch2
+    question: 影響レベルは、何を示すのか
+  - id: ch2-s2
+    chapter: ch2
+    question: 影響レベルは、いつ信じられないのか
+  - id: ch2-s3
+    chapter: ch2
+    question: 影響レベルのほかに、何を見て確かめるか
+  - id: ch2-s4
+    chapter: ch2
+    question: 件数の多いイベントは、何が原因か
+  - id: ch2-s5
+    chapter: ch2
+    question: 件数が多ければ、ルールを止めてよいか
+  - id: ch3-s1
+    chapter: ch3
+    question: 通信を検査から外すと、何の検査が外れるか
+  - id: ch3-s2
+    chapter: ch3
+    question: 信頼する通信なら、検査から外すほうが早いのではないか
+  - id: ch3-s3
+    chapter: ch3
+    question: ルールの動作を変えると、検知はどうなるか
+  - id: ch3-s4
+    chapter: ch3
+    question: 抑制としきい値は、何を減らすのか
+  - id: ch3-s5
+    chapter: ch3
+    question: 方法が複数あるとき、どれから選ぶか
+  - id: ch3-s6
+    chapter: ch3
+    question: 古い文書の勧め方に従ってよいか
+  - id: ch4-s1
+    chapter: ch4
+    question: EVE は、どのモードで始めるか
+  - id: ch4-s2
+    chapter: ch4
+    question: EVE の誤検知は、どう例外にするか
+  - id: ch4-s3
+    chapter: ch4
+    question: ポートスキャンの検出は、どの設定で始めるか
+  - id: ch4-s4
+    chapter: ch4
+    question: 感度を下げれば、誤検知は減るか
+  - id: ch4-s5
+    chapter: ch4
+    question: ポートスキャンの検出から、何を外してよいか
+  - id: ch4-s6
+    chapter: ch4
+    question: 独自のフィードは、すぐに遮断してよいか
+  - id: ch4-s7
+    chapter: ch4
+    question: 誤って遮断した宛先を、どう外すか
+  - id: ch4-s8
+    chapter: ch4
+    question: URL の評価は、どこまで遮断するか
+  - id: ch4-s9
+    chapter: ch4
+    question: URL の誤った遮断を、どう直すか
+  - id: ch4-s10
+    chapter: ch4
+    question: ファイルの誤った判定を、どう直すか
+  - id: ch5-s1
+    chapter: ch5
+    question: 変更の前後で、何を比べるか
+  - id: ch5-s2
+    chapter: ch5
+    question: 変更の前に戻すと、何が起きるか
+  - id: ch5-s3
+    chapter: ch5
+    question: 更新の後も、独自の設定は残るか
+  - id: ch5-s4
+    chapter: ch5
+    question: 調整しても残る誤検知は、どうするか
+chapter:
+  id: ch1
+  kind: body
+  title: 調整の前に整える土台
+  question: 誤検知を調べる前に、何を整えればよいか
+  point: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+  not_copied:
+  - qualifier: おそれがある
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: ネットワーク検出が代表的なホストの情報を集めた後
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 内部の機器で誤検知が多すぎる場合
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 場合がある
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 境界の機器だけの構成
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 既定
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 検知の範囲の試験と、パッシブの構成
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 見込み
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 防御モードを選ぶ前
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  claims:
+  - C1
+  sections:
+  - id: ch1-1
+    title: 基本ポリシーと変数
+    point: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+    qualifiers:
+    - 検知の範囲の試験と、パッシブの構成
+    - 見込み
+    - 場合がある
+    - 内部の機器で誤検知が多すぎる場合
+    from:
+    - Q1.1
+    - Q1.2
+  - id: ch1-2
+    title: ホストの情報と適用の段階
+    point: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+    qualifiers:
+    - 境界の機器だけの構成
+    - おそれがある
+    - 既定
+    - ネットワーク検出が代表的なホストの情報を集めた後
+    - 防御モードを選ぶ前
+    from:
+    - Q1.3
+    - Q1.4
+  slides: 5
+  slides_reason: 土台の誤りは誤検知の原因になるため、設定ごとに1枚を充てる
+answers:
+- question: Q1.1
+  answer: 推奨される基本ポリシーは Balanced Security and Connectivity で、有効なルールを増やすほど調整が多く要る見込みである
+  qualifiers:
+  - 検知の範囲の試験と、パッシブの構成
+  evidence:
+  - F001
+  - F002
+  - F003
+- question: Q1.2
+  answer: HOME_NET には守るネットワークを設定する。EXTERNAL_NET を変えるかは、公式の文書で案内が分かれる
+  qualifiers:
+  - 場合がある
+  - 内部の機器で誤検知が多すぎる場合
+  evidence:
+  - F004
+  - F005
+  - F006
+  - F007
+- question: Q1.3
+  answer: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+  qualifiers:
+  - 境界の機器だけの構成
+  - おそれがある
+  - 既定
+  evidence:
+  - F008
+  - F009
+  - F010
+  - F011
+- question: Q1.4
+  answer: 検知モードにすると、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+  evidence:
+  - F012
+  - F013
+facts:
+- id: F001
+  statement: 有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込みである
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 見込み
+  origin: Cisco
+  verified: true
+- id: F002
+  statement: Balanced Security and Connectivity が、推奨される基本ポリシーである
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F003
+  statement: Maximum Detection は、検知の範囲の試験と、パッシブの構成でだけ推奨される
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - 検知の範囲の試験と、パッシブの構成
+  origin: Cisco
+  verified: true
+- id: F004
+  statement: HOME_NET と EXTERNAL_NET の既定値は any で、誤検知が増える場合がある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 場合がある
+  origin: Cisco
+  verified: true
+- id: F005
+  statement: HOME_NET に、ファイアウォールが守るネットワークを設定する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F006
+  statement: HOME_NET のほかの変数の値は、変えないことが推奨される
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F007
+  statement: 内部の機器で誤検知が多すぎる場合は、EXTERNAL_NET から HOME_NET を除くことを検討する
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 内部の機器で誤検知が多すぎる場合
+  origin: Cisco
+  verified: true
+- id: F008
+  statement: 推奨ルールの機能は、ホストの情報を使い、どのルールが環境に当てはまるかを決める
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers: []
+  origin: Cisco
+  verified: true
+- id: F009
+  statement: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+  kind: fact
+  source: Threat Protection Best Practices(secure.cisco.com、10.1 版)
+  as_of: 2026-09
+  superseded_by: null
+  qualifiers:
+  - ネットワーク検出が代表的なホストの情報を集めた後
+  origin: Cisco
+  verified: true
+- id: F010
+  statement: 境界の機器だけの構成では、正確なホストの情報を得られるほど内部の通信が見えていないおそれがある
+  kind: fact
+  source: Intrusion Policy(secure.cisco.com、7.3 版)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 境界の機器だけの構成
+  - おそれがある
+  origin: Cisco
+  verified: true
+- id: F011
+  statement: 既定のネットワーク検出のルールは、アプリケーションだけを検出し、ホストとユーザーは検出しない
+  kind: fact
+  source: Network Discovery Policy(secure.cisco.com)
+  as_of: 2026-08
+  superseded_by: null
+  qualifiers:
+  - 既定
+  origin: Cisco
+  verified: true
+- id: F012
+  statement: 検知モードでは、Block のルールに一致してもアラートだけを出す
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - 検知モード
+  origin: Cisco
+  verified: true
+- id: F013
+  statement: 防御モードを選ぶ前に、Block のルールをアラートだけにして、誤検知の多いルールを見つける方法がある
+  kind: fact
+  source: Custom Snort 3 Intrusion Policies for Access Control, Create a custom snort 3 intrusion policy
+  as_of: 2026-12 閲覧
+  superseded_by: null
+  qualifiers:
+  - 防御モードを選ぶ前
+  origin: Cisco
+  verified: true
+terms:
+- id: T-false-positive
+  term: 誤検知
+  kind: noun
+  definition: 害のない通信やファイルを、脅威として検知するか遮断すること
+  defined_in: null
+  no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う
+- id: T-miss
+  term: 検知漏れ
+- id: T-tuning
+  term: 調整
+  kind: noun
+  definition: 誤検知を減らすために、設定を変えること
+  defined_in: null
+  no_definition: ブリーフの目的で使う語で、読み手が日常の運用で使う
+- id: T-base-policy
+  term: 基本ポリシー
+  kind: noun
+  definition: 侵入ポリシーの土台として選ぶ、Cisco が付属で出すポリシー
+  defined_in: null
+  no_definition: null
+- id: T-intrusion-policy
+  term: 侵入ポリシー
+- id: T-rule
+  term: ルール
+  kind: noun
+  definition: 攻撃の通信を見つける条件と、一致したときの動作の組
+  defined_in: null
+  no_definition: ブリーフの「読み手が既に知っていること」にある
+- id: T-recommended-rule
+  term: 推奨ルール
+  kind: noun
+  definition: ホストの情報をもとに、有効にするルールを提案する機能
+  defined_in: null
+  no_definition: null
+- id: T-host-info
+  term: ホストの情報
+  kind: noun
+  definition: ネットワーク検出が集めた、ホストの OS、サービス、脆弱性などの情報
+  defined_in: null
+  no_definition: null
+- id: T-discovery
+  term: ネットワーク検出
+  kind: noun
+  definition: 通信を見て、ホストやアプリケーションの情報を集める機能
+  defined_in: null
+  no_definition: null
+- id: T-variable
+  term: 変数
+  kind: noun
+  definition: ルールが対象のネットワークやポートを指すために使う値
+  defined_in: null
+  no_definition: null
+- id: T-detection-mode
+  term: 検知モード
+  kind: noun
+  definition: Block のルールに一致しても、イベントだけを出す検査のモード
+  defined_in: null
+  no_definition: null
+- id: T-prevention-mode
+  term: 防御モード
+  kind: noun
+  definition: Block のルールに一致した接続を落とす検査のモード
+  defined_in: null
+  no_definition: null
+- id: T-event
+  term: 侵入イベント
+- id: T-impact-level
+  term: 影響レベル
+- id: T-packet-view
+  term: パケットビュー
+- id: T-threshold
+  term: しきい値
+- id: T-suppression
+  term: 抑制
+- id: T-eve
+  term: EVE
+- id: T-port-scan
+  term: ポートスキャン
+- id: T-ignore-scanner
+  term: Ignore Scanner
+- id: T-ignore-target
+  term: Ignore Target
+- id: T-si
+  term: Security Intelligence
+- id: T-do-not-block
+  term: Do Not Block
+- id: T-clean-list
+  term: クリーンリスト
+- id: T-rollback
+  term: ロールバック
+- id: T-lsp
+  term: LSP
+banned: []
+promises: []

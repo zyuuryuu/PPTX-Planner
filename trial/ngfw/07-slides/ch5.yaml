@@ -1,0 +1,90 @@
+- id: ch5-s1
+  status: done
+  title: 変更の前後で比べる項目
+  point: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 比べる場面
+      text: 大きな検査の変更
+    - label: 変更の前と後の両方で見る項目
+      text: イベントの件数
+    - label: 変更の前と後の両方で見る項目
+      text: アプリケーションの状態
+    - label: 変更の前と後の両方で見る項目
+      text: スループット
+    - label: 変更の前と後の両方で見る項目
+      text: Snort の資源の使用
+  sources:
+  - F045
+- id: ch5-s2
+  status: done
+  title: 調整を元に戻す方法
+  point: Revert to default はルールの動作を既定に戻し、ロールバックは設定を前の版に戻して既存の接続を全て切る
+  qualifiers: []
+  not_copied:
+  - qualifier: 現在の版より前
+    reason: 要点が「前の版」と別の言い方で述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Revert to default で戻るもの
+      text: ルールの動作を、システムの既定の動作に戻す
+    - label: ロールバックで戻るもの
+      text: 設定を前の版に戻す。戻せるのは、現在の版より前の直近10版まで（7.7 版の文書）。
+    - label: ロールバックの影響
+      text: 既存の接続が全て切れ、ルーティングテーブルが初期化される（7.7 版の文書）
+    - label: 前もって用意するもの
+      text: 確かめたポリシーのバックアップと、文書にしたロールバックの手順（10.1 版の文書）
+  sources:
+  - F043
+  - F044
+  - F086
+  - F087
+- id: ch5-s3
+  status: done
+  title: 残った設定と登録
+  point: 手動で有効にしたルール、例外の登録、復号の除外は、今も要るかを定期的に見直す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 手動で有効にしたルール
+      text: 今も要るかを定期的に見直す（7.3 版）
+    - label: 手動で有効にしたルール
+      text: 独自に変えた設定は、ルールの更新で上書きされない（7.6 版）
+    - label: 例外の登録と復号の除外
+      text: 定期的に見直し、要らなくなった登録を消す（10.1 版）
+    - label: 例外の登録の例
+      text: Do Not Block の登録、EVE の例外、URL の例外
+    - label: 侵入、マルウェア、EVE、ポートスキャンなどのイベント
+      text: 誤検知と遮断の漏れの両方について見直す（10.1 版）
+  sources:
+  - F047
+  - F048
+  - F070
+  - F088
+- id: ch5-s4
+  status: done
+  title: 害のない通信で反応するルール
+  point: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 報告するルール
+      text: 害のない通信でアラートを出すルール
+    - label: 報告先
+      text: Cisco の技術サポート
+    - label: 根拠の文書
+      text: 2014年の技術文書
+  sources:
+  - F049

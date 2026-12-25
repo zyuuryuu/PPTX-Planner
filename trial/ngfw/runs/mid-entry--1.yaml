@@ -1,0 +1,29 @@
+scenario: mid-entry
+commit: unknown
+round: 1
+steps:
+  - slide: ch3-summary
+    understood: 直前の章の結論は、影響の範囲がいちばん狭い方法を選ぶことだと分かった。
+  - slide: ch4-cover
+    understood: 侵入防御のほかの機能の誤検知の減らし方を扱う章だと分かった。
+  - slide: ch4-s1
+    understood: EVE は暗号化通信を復号せずに分析する機能で、監視モードで始めて保護モードに移す。
+    stuck: EVE の正式な名前は出典欄にしかない。「保護モード」とは何をするモードかの説明もない。
+  - slide: ch4-s3
+    understood: ポートスキャンは検出モードで始め、条件がそろったら防御モードへ移す。
+    stuck: 監視モード、保護モード、検出モード、防御モードの対応が分からない。
+  - slide: ch4-summary
+    understood: 第4章は、監視か検出から始め、誤った遮断や判定は例外の登録で直すと言える。
+  - slide: ch5-s1
+    understood: 大きな検査の変更の前後で4項目を比べる。
+    stuck: どこからが「大きな検査の変更」なのか分からない。
+findings:
+  - slide: ch4-s1
+    kind: undefined-term
+    note: EVE の正式名(Encrypted Visibility Engine)が本文になく、ch4-s2 の出典欄で初めて分かる。第4章から読むと略語のままになる。
+  - slide: ch4-s3
+    kind: convention-change
+    note: 慎重に始める段階と遮断する段階を、ch4-s1 は「監視モード」「保護モード」、ch4-s3 は「検出モード」「防御モード」、ch4-s6 は「監視だけ」「遮断」と呼ぶ。製品の用語の違いなのか説明がない。
+  - slide: ch5-s1
+    kind: undefined-term
+    note: 「大きな検査の変更」の範囲が示されない。例外の登録やルール1件の Disable が当たるか判断できない。

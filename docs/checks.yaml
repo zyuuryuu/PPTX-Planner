@@ -1305,7 +1305,7 @@ checks:
   stage: 7
   group: "事実"
   target: "スライド仕様: `text`、`body.data`、`notes` の数値"
-  check: "`text`、`body.data`、`notes` に、事実のIDによらない数値がない"
+  check: "`text`、`body.data`、`notes` に、事実のIDによらない数値がない。値(`value`)のない `sources` の事実の文、限定、時点、出典に、単位までそのままある数字(版の番号、年、型番など)は、事実の文字の通りとして認める"
   judge: machine
 
 - id: K07-12

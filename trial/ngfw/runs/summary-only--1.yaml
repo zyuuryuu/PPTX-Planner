@@ -1,0 +1,11 @@
+scenario: summary-only
+commit: unknown
+round: 1
+steps:
+  - slide: summary
+    understood: 誤検知は原因を確かめて影響の狭い方法で直し、前後を比べ、ほかの機能は監視や検出から始めるという方針が分かった。
+    stuck: EVE と「独自のフィード」が何か、要約だけでは分からない。
+findings:
+  - slide: summary
+    kind: undefined-term
+    note: 要約の「EVE」が説明なしで出る。副次的な読み手は何の機能か分からない(第4章の行)。

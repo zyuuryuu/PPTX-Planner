@@ -1,0 +1,180 @@
+# 章 ch5 の検査の記録
+# read_back は、スライドの文の写しだけを読んだ時点で書いた(章の作業票とスライド仕様を開く前)
+task: inspect-chapter
+target: 07-slides/ch5.yaml
+commit: bf25d07
+round: 1
+model: claude-sonnet-5-6
+note: K07-05は対象のcontradictionがなく、K07-09とK07-28は文だけの原稿のため判定しない
+read_back:
+- target: ch5-s1
+  answer: 大きな検査の変更を行うときは、変更の前と後の両方で、イベントの件数、アプリケーションの状態、スループット、Snortの資源の使用を見て比べる。何を大きな検査の変更とするか、比べる主体、どうなれば問題かは分からない。
+- target: ch5-s2
+  answer: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる。戻せるのは現在の版より前の直近10版までである。7.7版の文書で確かめた。対象の製品と管理の方式は分からない。
+- target: ch5-s3
+  answer: 手動で有効にしたルールと例外の登録(Do Not Block、EVE、URL、復号の除外)は、今も要るかを定期的に見直し、要らない登録は消す(10.1版)。独自に変えた設定はルールの更新で上書きされない(7.6版)。
+- target: ch5-s4
+  answer: 害のない通信でアラートを出すルールは、Ciscoの技術サポートに報告する。題からは、調整しても誤検知が残る場合の扱いと読める。ただし要点と本文には、調整した後という条件がない。
+results:
+- check: K07-13
+  item: ch5-s1 title
+  verdict: pass
+  quote: 変更の前後で比べる項目
+- check: K07-13
+  item: ch5-s1 point
+  verdict: pass
+  quote: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: K07-13
+  item: ch5-s1 body.data[1]
+  verdict: pass
+  quote: '比べる場面: 大きな検査の変更'
+- check: K07-13
+  item: ch5-s1 body.data[2]
+  verdict: pass
+  quote: '変更の前と後の両方で見る項目: イベントの件数'
+- check: K07-13
+  item: ch5-s1 body.data[3]
+  verdict: pass
+  quote: '変更の前と後の両方で見る項目: アプリケーションの状態'
+- check: K07-13
+  item: ch5-s1 body.data[4]
+  verdict: pass
+  quote: '変更の前と後の両方で見る項目: スループット'
+- check: K07-13
+  item: ch5-s1 body.data[5]
+  verdict: pass
+  quote: '変更の前と後の両方で見る項目: Snort の資源の使用'
+- check: K07-13
+  item: ch5-s2 title
+  verdict: pass
+  quote: ロールバックが接続に与える影響
+- check: K07-13
+  item: ch5-s2 point
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: K07-13
+  item: ch5-s2 body.data[1]
+  verdict: pass
+  quote: '原因: ロールバックで設定を前の版に戻す'
+- check: K07-13
+  item: ch5-s2 body.data[2]
+  verdict: fail
+  quote: '原因: 戻せるのは、現在の版より前の直近10版まで'
+  reason: F044は戻せる版の範囲を述べるだけである。「原因」の見出しは、直近10版の制限が接続の切断の原因であると述べることになり、裏付けがない
+- check: K07-13
+  item: ch5-s2 body.data[3]
+  verdict: pass
+  quote: '結果: 既存の接続が全て切れる'
+- check: K07-13
+  item: ch5-s2 body.data[4]
+  verdict: pass
+  quote: '確かめた文書の版: 7.7 版'
+- check: K07-13
+  item: ch5-s3 title
+  verdict: pass
+  quote: 残った設定と登録
+- check: K07-13
+  item: ch5-s3 point
+  verdict: pass
+  quote: 手動で有効にしたルールと例外の登録は、今も要るかを定期的に見直す
+- check: K07-13
+  item: ch5-s3 body.data[1]
+  verdict: pass
+  quote: '手動で有効にしたルール: 今も要るかを定期的に見直す（7.3 版）'
+- check: K07-13
+  item: ch5-s3 body.data[2]
+  verdict: pass
+  quote: '手動で有効にしたルール: 独自に変えた設定は、ルールの更新で上書きされない（7.6 版）'
+- check: K07-13
+  item: ch5-s3 body.data[3]
+  verdict: pass
+  quote: '例外の登録: Do Not Block の登録、EVE の例外、URL の例外、復号の除外'
+- check: K07-13
+  item: ch5-s3 body.data[4]
+  verdict: pass
+  quote: '例外の登録: 定期的に見直し、要らなくなった登録を消す（10.1 版）'
+- check: K07-13
+  item: ch5-s4 title
+  verdict: pass
+  quote: 調整しても残る誤検知の扱い
+- check: K07-13
+  item: ch5-s4 point
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+- check: K07-13
+  item: ch5-s4 body.data[1]
+  verdict: pass
+  quote: '報告するルール: 害のない通信でアラートを出すルール'
+- check: K07-13
+  item: ch5-s4 body.data[2]
+  verdict: pass
+  quote: '報告先: Cisco の技術サポート'
+- check: K07-14
+  item: ch5-s1
+  verdict: pass
+  quote: 大きな検査の変更の前後で
+- check: K07-14
+  item: ch5-s2
+  verdict: pass
+  quote: 戻せるのは、現在の版より前の直近10版まで
+- check: K07-14
+  item: ch5-s3
+  verdict: pass
+  quote: 手動で有効にしたルールと例外の登録は
+- check: K07-14
+  item: ch5-s4
+  verdict: pass
+  quote: 害のない通信でアラートを出すルール
+- check: K07-15
+  item: ch5-s1
+  verdict: pass
+  quote: イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+- check: K07-15
+  item: ch5-s2
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- check: K07-15
+  item: ch5-s3
+  verdict: pass
+  quote: 定期的に見直し、要らなくなった登録を消す（10.1 版）
+- check: K07-25
+  item: ch5-s1
+  verdict: pass
+  quote: '変更の前と後の両方で見る項目: スループット'
+- check: K07-25
+  item: ch5-s2
+  verdict: pass
+  quote: '確かめた文書の版: 7.7 版'
+- check: K07-25
+  item: ch5-s3
+  verdict: pass
+  quote: 独自に変えた設定は、ルールの更新で上書きされない（7.6 版）
+- check: K07-25
+  item: ch5-s4
+  verdict: pass
+  quote: '報告先: Cisco の技術サポート'
+- check: K07-26
+  item: ch5-s1
+  verdict: fail
+  quote: '比べる場面: 大きな検査の変更 / イベントの件数 / アプリケーションの状態 / スループット / Snort の資源の使用'
+  reason: 中身は題と要点の言い直しだけで、新しい情報がない。統合するか残すかの判断の記録がない
+- check: K07-26
+  item: ch5-s2
+  verdict: pass
+  quote: 戻せるのは、現在の版より前の直近10版まで
+- check: K07-26
+  item: ch5-s3
+  verdict: pass
+  quote: 独自に変えた設定は、ルールの更新で上書きされない（7.6 版）
+- check: K07-26
+  item: ch5-s4
+  verdict: fail
+  quote: '報告するルール: 害のない通信でアラートを出すルール / 報告先: Cisco の技術サポート'
+  reason: 中身は要点の言い直しだけで、新しい情報がない。統合するか残すかの判断の記録がない
+- check: K07-27
+  verdict: pass
+  quote: スライドは比べる項目、影響、見直し、報告先を述べ、ブリーフの既知の内容を説明していない
+- check: K07-29
+  item: T-rollback
+  verdict: pass
+  quote: ロールバックで設定を前の版に戻す

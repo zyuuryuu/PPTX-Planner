@@ -1,0 +1,26 @@
+scenario: titles-and-points
+commit: unknown
+round: 1
+steps:
+  - slide: ch1-cover
+    understood: 基本ポリシー、守るネットワーク、ホストの情報を整えて検知モードで確かめる章で、2つの節の要点から章の要点が言える。
+  - slide: ch2-cover
+    understood: 影響レベルを手がかりにとどめてパケットで確かめ、件数の多いイベントは原因を見分けることが、2つの節から言える。
+  - slide: ch3-cover
+    understood: 方法ごとに減るものが違い、狭いものを選ぶと分かる。
+    stuck: 節「選ぶ順」の要点は2つの文書の勧めを並べるだけで、順も、章の要点「いちばん狭いもの」も言えない。
+  - slide: ch4-cover
+    understood: EVE、ポートスキャン、独自のフィード、URL とファイルの4節がある。
+    stuck: 章の要点に URL とファイルがなく、第4節が結論に含まれるのか分からない。
+  - slide: ch5-cover
+    understood: 変更の前後を比べ、ロールバックの影響を知り、残した設定を見直す章だと分かる。
+findings:
+  - slide: ch3-s6
+    kind: leap
+    note: 節「選ぶ順」の要点(2014年は検査なしで通す設定、新しい文書は狭い変更を勧める)は対立する2案の併記で、どちらを取るかがない。章の要点「影響の範囲がいちばん狭いものを選ぶ」はここから出てこない。
+  - slide: ch4-cover
+    kind: conclusion-drift
+    note: 章の要点は「EVE、ポートスキャン、独自のフィード」だけで、節「URL とファイル」(URL は Untrusted を遮断、クリーンリストで上書き)が落ちている。URL の節は監視だけで始める方針でもない。
+  - slide: ch1-s1
+    kind: abstraction-jump
+    note: 節の要点の「ほかの変数は案内の違いを踏まえる」は、どう踏まえるのか(変えるのか変えないのか)が分からない。ch1-s3 の題と要点も案内が分かれると述べるだけである。

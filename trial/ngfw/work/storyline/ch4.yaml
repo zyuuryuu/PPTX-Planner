@@ -1,0 +1,179 @@
+slides:
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: EVE は、どのモードで始めるか
+  title: EVE の初めのモード
+  point: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
+  qualifiers: []
+  not_copied:
+  - qualifier: 遮断のしきい値が Very High のとき
+    reason: 要点の範囲に関わらない。要点はモードを移す順を述べ、遮断のしきい値ごとの動きには触れない
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F050
+  - F051
+  - F080
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: EVE の誤検知は、どう例外にするか
+  title: EVE の例外の範囲と理由
+  point: EVE の例外は、範囲を狭く保ち、理由を書く
+  qualifiers: []
+  not_copied:
+  - qualifier: 7.6.0 版以降
+    reason: 要点の範囲に関わらない。例外リストを使える版の限定で、要点は例外の作り方だけを述べる
+  - qualifier: Management Center 10.x
+    reason: 要点の範囲に関わらない。例外が効く範囲の限定で、要点は例外の作り方だけを述べる
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F052
+  - F053
+  - F054
+  - F081
+- id: ch4-s3
+  chapter: ch4
+  section: ch4-2
+  question: ポートスキャンの検出は、どの設定で始めるか
+  title: 検出モードと感度の初期設定
+  point: ポートスキャンは検出モードと感度 Medium で始め、件数が正確になり、誤検知に対処した後にだけ、防御モードへ移す
+  qualifiers: []
+  not_copied:
+  - qualifier: イベントの件数が正確になり、誤検知に対処した後
+    reason: 要点が「件数が正確になり、誤検知に対処した後」と別の言い方で述べている
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F055
+  - F060
+  - F082
+- id: ch4-s4
+  chapter: ch4
+  section: ch4-2
+  question: 感度を下げれば、誤検知は減るか
+  title: 感度 Low の効果と見逃し
+  point: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F056
+  - F057
+- id: ch4-s5
+  chapter: ch4
+  section: ch4-2
+  question: ポートスキャンの検出から、何を外してよいか
+  title: 検出から外すホスト
+  point: Ignore Scanner に加えるのは、スキャンに似た通信が想定される、確認済みの信頼できる送信元だけにする
+  qualifiers: []
+  not_copied:
+  - qualifier: スキャンに似た通信が想定される場合
+    reason: 要点が、同じ条件を別の言い方で述べている
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F058
+  - F059
+- id: ch4-s6
+  chapter: ch4
+  section: ch4-3
+  question: 独自のフィードは、すぐに遮断してよいか
+  title: 独自のフィードの始め方
+  point: Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F061
+  - F083
+- id: ch4-s7
+  chapter: ch4
+  section: ch4-3
+  question: 誤って遮断した宛先を、どう外すか
+  title: Do Not Block に加える例外
+  point: Block のリストで誤って遮断した通信は、確認済みの例外だけを Do Not Block に加えて、その遮断から外す
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点が「その遮断から外す」と、外れる遮断を Block のリストによるものに限っている
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F062
+  - F063
+  - F084
+- id: ch4-s8
+  chapter: ch4
+  section: ch4-4
+  question: URL の評価は、どこまで遮断するか
+  title: URL の評価と遮断の範囲
+  point: 評価が Untrusted の URL は遮断し、Questionable の遮断は厳しい方針の組織に限る
+  qualifiers: []
+  not_copied:
+  - qualifier: 場合がある
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F064
+  - F065
+  - F085
+- id: ch4-s9
+  chapter: ch4
+  section: ch4-4
+  question: URL の例外を、どう作るか
+  title: URL の例外と、分類や評価への異議
+  point: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てられる
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F066
+  - F067
+- id: ch4-s10
+  chapter: ch4
+  section: ch4-4
+  question: ファイルの誤った判定を、どう直すか
+  title: ファイルの判定の上書き
+  point: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+  qualifiers: []
+  not_copied:
+  - qualifier: 判定が誤りだと分かっているファイル
+    reason: 要点が、同じ条件を別の言い方で述べている
+  provenance: cited
+  from:
+  - Q4.5
+  evidence:
+  - F068
+  - F069
+new_terms:
+- term: 監視モード
+  definition: EVE で、通信を遮断せずに、脅威の信頼度や誤検知を見直すためのモード
+- term: 保護モード
+  definition: EVE で、悪意があると検知した通信を、遮断のしきい値に応じて遮断するモード
+- term: 検出モード
+  definition: ポートスキャンの検出で、通信を遮断せずに、イベントで知らせるモード
+- term: 感度
+  definition: ポートスキャンの検出のしやすさを決める設定。低くすると誤検知は抑えられるが、見逃しが出る場合がある
+- term: 独自のフィード
+  definition: Security Intelligence で、利用する組織が自分で加える、評価の悪い宛先の一覧
+issues:
+- 'ch4-s1: 節 ch4-1 は「遮断のしきい値が Very High のとき」をスライドが述べるとしている。要点に写すと、モードを移す順までこの条件に限られて読めるため、not_copied とした。F051 の内容は本文で条件とともに述べる必要がある'
+- 'ch4-s3: 語彙表の「防御モード」の定義は、侵入防御の検査のモードだけを指し、ポートスキャンの防御モードに合わない。定義を広げるか、語を分ける必要がある'
+- 'ch4-s5: 1文に2つの主張をつながないため、Ignore Target を控えめに使うこと(F059)は要点に入れていない。本文で述べる必要がある'
+- 'new_terms: 監視モード、保護モード、検出モード、独自のフィードの定義は、材料に明文がなく、事実と章の要点の文脈から書いた。出典での確認が要る'

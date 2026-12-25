@@ -1,0 +1,60 @@
+- target: ch1-s1
+  answer: 推奨される基本ポリシーは Balanced Security and Connectivity で、Maximum Detection の推奨は試験とパッシブの構成に限られる
+- target: ch1-s2
+  answer: HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える
+- target: ch1-s3
+  answer: EXTERNAL_NET は、10.1 版では値を変えないことが推奨され、7.3 版では内部の機器で誤検知が多すぎる場合に限り変更を検討する
+- target: ch1-s4
+  answer: 推奨ルールは、代表的なホストの情報を集めた後に実行する
+- target: ch1-s5
+  answer: 防御モードを選ぶ前に、アラートだけを出す検知モードで、誤検知の多い Block のルールを見つける
+- target: ch2-s1
+  answer: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の3つを関連付けて決まる
+- target: ch2-s2
+  answer: 影響レベルが Vulnerable でない裏に、OS の情報がない、ネットワークマップにないといったホストの情報の不足がある場合がある
+- target: ch2-s3
+  answer: パケットビューでパケットの情報を見られるかは、機器がパケットの転送を無効にしているかで分かれる
+- target: ch2-s4
+  answer: 件数の多い侵入イベントの原因は攻撃だけではなく、想定どおりのアプリケーションの動作や変数の誤りなどもある
+- target: ch2-s5
+  answer: 件数が多いという理由だけで、ルールを無効にしない
+- target: ch3-s1
+  answer: Fastpath は以後の全ての検査と処理を外すが、Trust が外すのは侵入の検査とネットワーク検出だけである
+- target: ch3-s2
+  answer: Fastpath は、信頼でき、かつセキュリティ機能の効果がない通信にだけ設定する
+- target: ch3-s3
+  answer: 侵入イベントを残すのは Alert だけで、Disable と自作のルールで使う Pass は残さない
+- target: ch3-s4
+  answer: しきい値と抑制が減らすのは侵入イベントで、抑制でイベントが出なくなっても、通信を落とすルールは働き続ける
+- target: ch3-s5
+  answer: 調整の方法は、ルールを適切なアプリケーションかネットワークに限るなど、いちばん狭い変更を選ぶ
+- target: ch3-s6
+  answer: 2014年の文書は信頼する通信を検査なしで通すことを挙げたが、新しい文書はいちばん狭い変更を選ぶことを挙げる
+- target: ch4-s1
+  answer: 監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
+- target: ch4-s2
+  answer: 例外を作るときは、範囲を狭く保ち、理由を書く
+- target: ch4-s3
+  answer: 防御モードへ移すのは、イベントの件数が正確だと確かめ、誤検知に対処した後だけにする
+- target: ch4-s4
+  answer: 感度 Low は誤検知を抑えるが、遅いスキャンなど一部のポートスキャンを見逃す場合がある
+- target: ch4-s5
+  answer: Ignore Scanner に加えるのは、スキャンに似た通信が想定される場合の、確認済みの信頼できる送信元だけにする
+- target: ch4-s6
+  answer: 新しいか信頼度の低い独自のフィードは、監視だけで始め、一致を見直すまで遮断にしない
+- target: ch4-s7
+  answer: Do Not Block に加えて遮断から外すのは、確認済みの例外だけにする
+- target: ch4-s8
+  answer: 遮断が勧められるのは Untrusted で、Questionable の遮断は厳しい方針の組織に限る
+- target: ch4-s9
+  answer: 自分で例外を作るならルールを一般のルールより上に置き、Talos の分類や評価に同意できないなら異議を申し立てる
+- target: ch4-s10
+  answer: 判定が誤りだと分かっているファイルは、SHA-256 の値をクリーンリストに加えると、クリーンの判定になる
+- target: ch5-s1
+  answer: 大きな検査の変更では、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を、変更の前と後で比べる
+- target: ch5-s2
+  answer: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+- target: ch5-s3
+  answer: 手動で有効にしたルールも例外の登録も、定期的に見直す
+- target: ch5-s4
+  answer: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する

@@ -1,0 +1,122 @@
+- id: ch2-s1
+  status: done
+  title: 影響レベルの元になる情報
+  point: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  qualifiers: []
+  not_copied:
+  - qualifier: 条件の1つ
+    reason: 中身の見出し「Vulnerable になる条件の例」が、別の言い方で述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 影響レベルの元になる情報
+      text: 侵入のデータ
+    - label: 影響レベルの元になる情報
+      text: ネットワーク検出のデータ
+    - label: 影響レベルの元になる情報
+      text: 脆弱性の情報
+    - label: Vulnerable になる条件の例
+      text: 送信元か宛先のホストがネットワークマップにある。かつ、脆弱性がそのホストに対応付いている。
+    - label: Currently Not Vulnerable になる条件
+      text: 送信元か宛先のホストがネットワークマップにある。かつ、TCP や UDP ではポートが開いていない。ICMP などでは、ホストがそのプロトコルを使っていない。
+  sources:
+  - F014
+  - F015
+  - F077
+- id: ch2-s2
+  status: done
+  title: ホストの情報の不備による影響
+  point: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+  qualifiers: []
+  not_copied:
+  - qualifier: 受動的な検出でホストの情報が不正確なとき
+    reason: 要点の範囲に関わらない。機器の置き場所を見直す場合の限定で、要点は置き場所に触れない
+  - qualifier: 影響レベルが Unknown Target のとき
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: 要点は細部を述べず、中身の文がこの条件を付けて述べている
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: NetFlow のデータから加えたホスト
+      text: OS の情報がないため、影響レベルを Vulnerable にできない
+    - label: 影響レベルが Unknown Target のとき
+      text: 送信元か宛先の、監視の対象のネットワークにあるホストが、ネットワークマップにない
+    - label: 受動的な検出でホストの情報が不正確なとき
+      text: 機器の置き場所を見直す
+  sources:
+  - F016
+  - F021
+  - F022
+- id: ch2-s3
+  status: done
+  title: パケットビューで見る情報
+  point: パケットビューは、パケットの転送を無効にした機器を除き、ルールに関わるパケットの情報を示す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 確かめる問い
+      text: イベントを検知した機器で、パケットの転送（設定名は Transfer Packets）を無効にしているか
+    - label: いいえの場合
+      text: イベントを起こしたルールに関わるパケットの情報が、パケットビューで見られる
+    - label: はいの場合
+      text: パケットビューにパケットの情報が入らない
+  sources:
+  - F017
+  - F018
+- id: ch2-s4
+  status: done
+  title: 件数の多いイベントの原因
+  point: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 件数の多い侵入イベント
+      text: 原因が候補のどれに当たるかを判断する
+    - label: 公式の文書が挙げる原因の候補
+      text: 攻撃
+    - label: 公式の文書が挙げる原因の候補
+      text: 脆弱なサービス
+    - label: 公式の文書が挙げる原因の候補
+      text: 想定どおりのアプリケーションの動作
+    - label: 公式の文書が挙げる原因の候補
+      text: スキャナ
+    - label: 公式の文書が挙げる原因の候補
+      text: プロトコルの検出の問題
+    - label: 公式の文書が挙げる原因の候補
+      text: 変数の誤り
+  sources:
+  - F019
+- id: ch2-s5
+  status: done
+  title: イベントの件数とルールの扱い
+  point: 件数が多いという理由だけで、ルールを無効にしない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 先に確かめること
+      text: ルールが反応する理由
+    - label: 確かめる画面
+      text: Unified Event Viewer の詳細
+    - label: 直しが要るかを確かめる項目
+      text: ポリシーの範囲
+    - label: 直しが要るかを確かめる項目
+      text: 変数
+    - label: 直しが要るかを確かめる項目
+      text: アプリケーションの検出
+    - label: 直しが要るかを確かめる項目
+      text: しきい値
+  sources:
+  - F020
+  - F078

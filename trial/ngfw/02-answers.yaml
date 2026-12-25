@@ -1,0 +1,333 @@
+- question: Q1.1
+  answer: 推奨される基本ポリシーは Balanced Security and Connectivity で、有効なルールを増やすほど調整が多く要る見込みである
+  qualifiers:
+  - 検知の範囲の試験と、パッシブの構成
+  evidence:
+  - F001
+  - F002
+  - F003
+  - F072
+- question: Q1.2
+  answer: HOME_NET には守るネットワークを設定する。EXTERNAL_NET を変えるかは、公式の文書で案内が分かれる
+  qualifiers:
+  - 場合がある
+  - 内部の機器で誤検知が多すぎる場合
+  - 見込み
+  evidence:
+  - F004
+  - F005
+  - F006
+  - F007
+  - F073
+  - F074
+- question: Q1.3
+  answer: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+  qualifiers:
+  - 境界の機器だけの構成
+  - おそれがある
+  - 既定
+  evidence:
+  - F008
+  - F009
+  - F010
+  - F011
+- question: Q1.4
+  answer: 検知モードにすると、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+  evidence:
+  - F012
+  - F013
+  - F075
+  - F076
+- question: Q2.1
+  answer: 影響レベルはホストの情報との関連を示し、パケットビューはルールに関わるパケットの情報を示す
+  qualifiers:
+  - 条件の1つ
+  - 影響レベルが Unknown Target のとき
+  - パケットの転送を無効にした機器
+  evidence:
+  - F014
+  - F015
+  - F016
+  - F017
+  - F018
+  - F077
+- question: Q2.2
+  answer: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+  qualifiers:
+  - 件数が多いという理由だけ
+  evidence:
+  - F019
+  - F020
+  - F078
+- question: Q2.3
+  answer: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+  qualifiers:
+  - 場合がある
+  - NetFlow のデータから加えたホスト
+  - 受動的な検出でホストの情報が不正確なとき
+  evidence:
+  - F021
+  - F022
+- question: Q3.1
+  answer: Fastpath は全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+  qualifiers:
+  - 場合がある
+  - Allow か Interactive Block のルール
+  evidence:
+  - F023
+  - F024
+  - F025
+  - F026
+  - F027
+- question: Q3.2
+  answer: Alert は検知を残して通信を止めず、Disable は検知もやめる。Pass は自作のルールだけで使える
+  qualifiers:
+  - Snort 3
+  evidence:
+  - F028
+  - F029
+  - F030
+  - F031
+  - F032
+  - F033
+- question: Q3.3
+  answer: しきい値と抑制はイベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+  qualifiers:
+  - 場合がある
+  - 2014年
+  - Snort 3
+  - 7.2 版の時点
+  - 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+  evidence:
+  - F034
+  - F035
+  - F036
+  - F037
+  - F038
+  - F071
+  - F079
+- question: Q3.4
+  answer: 新しい文書は影響の範囲がいちばん狭い変更を、2014年の文書は侵入ポリシーのない Trust か Allow を挙げる
+  qualifiers:
+  - 信頼する通信
+  evidence:
+  - F039
+  - F040
+  - F041
+- question: Q4.1
+  answer: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+  qualifiers:
+  - 遮断のしきい値が Very High のとき
+  - 7.6.0 版以降
+  - Management Center 10.x
+  evidence:
+  - F050
+  - F051
+  - F052
+  - F053
+  - F054
+  - F080
+  - F081
+- question: Q4.2
+  answer: ポートスキャンは感度 Medium の検出モードで始め、確認済みの信頼できる送信元だけを検出から外す
+  qualifiers:
+  - 場合がある
+  - スキャンに似た通信が想定される場合
+  - イベントの件数が正確になり、誤検知に対処した後
+  evidence:
+  - F055
+  - F056
+  - F057
+  - F058
+  - F059
+  - F060
+  - F082
+- question: Q4.3
+  answer: 新しいか信頼度の低い独自のフィードは監視だけで始め、Do Not Block は確認済みの例外にだけ使う
+  qualifiers:
+  - 新しいか信頼度の低い独自のフィード
+  - 場合がある
+  evidence:
+  - F061
+  - F062
+  - F063
+  - F083
+  - F084
+- question: Q4.4
+  answer: URL の例外のルールは一般のルールより上に置き、分類や評価の誤りには異議を申し立てる
+  qualifiers:
+  - 場合がある
+  - 分類や評価に同意できないとき
+  evidence:
+  - F064
+  - F065
+  - F066
+  - F067
+  - F085
+- question: Q4.5
+  answer: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
+  qualifiers:
+  - 判定が誤りだと分かっているファイル
+  evidence:
+  - F068
+  - F069
+- question: Q5.1
+  answer: 大きな検査の変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+  qualifiers:
+  - Snort 3
+  - 現在の版より前
+  evidence:
+  - F042
+  - F043
+  - F044
+  - F045
+  - F086
+  - F087
+- question: Q5.2
+  answer: 更新は独自に変えた設定を上書きしない。手動で有効にしたルールと例外の登録は、定期的に見直す
+  evidence:
+  - F046
+  - F047
+  - F048
+  - F070
+  - F088
+- question: Q5.3
+  answer: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  evidence:
+  - F049
+- question: Q1
+  answer: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+  not_copied:
+  - qualifier: 検知の範囲の試験と、パッシブの構成
+    reason: Q1.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 見込み
+    reason: Q1.2 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 場合がある
+    reason: Q1.2 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 内部の機器で誤検知が多すぎる場合
+    reason: Q1.2 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 境界の機器だけの構成
+    reason: Q1.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: おそれがある
+    reason: Q1.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 既定
+    reason: Q1.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: ネットワーク検出が代表的なホストの情報を集めた後
+    reason: Q1.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 防御モードを選ぶ前
+    reason: Q1.4 の答えの限定で、この答えはその細部を述べない
+  from:
+  - Q1.1
+  - Q1.2
+  - Q1.3
+  - Q1.4
+  assumes: []
+- question: Q2
+  answer: 誤検知かどうかは影響レベルだけで決めず、パケットを確かめ、件数の多い侵入イベントは原因を見分ける
+  not_copied:
+  - qualifier: 条件の1つ
+    reason: Q2.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 影響レベルが Unknown Target のとき
+    reason: Q2.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: パケットの転送を無効にした機器
+    reason: Q2.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 件数が多いという理由だけ
+    reason: Q2.2 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 場合がある
+    reason: Q2.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: Q2.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 受動的な検出でホストの情報が不正確なとき
+    reason: Q2.3 の答えの限定で、この答えはその細部を述べない
+  from:
+  - Q2.1
+  - Q2.2
+  - Q2.3
+  assumes: []
+- question: Q3
+  answer: 方法ごとの影響を比べ、影響の範囲がいちばん狭いものを選ぶ
+  not_copied:
+  - qualifier: 場合がある
+    reason: Q3.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: Allow か Interactive Block のルール
+    reason: Q3.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: Snort 3
+    reason: Q3.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 2014年
+    reason: Q3.4 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 7.2 版の時点
+    reason: Q3.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+    reason: Q3.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 信頼する通信
+    reason: Q3.4 の答えの限定で、この答えはその細部を述べない
+  from:
+  - Q3.1
+  - Q3.2
+  - Q3.3
+  - Q3.4
+  assumes: []
+- question: Q4
+  answer: EVE、ポートスキャン、独自のフィードは監視か検出だけで始め、誤った遮断と判定は例外の登録で直す
+  qualifiers:
+  - 新しいか信頼度の低い独自のフィード
+  not_copied:
+  - qualifier: 遮断のしきい値が Very High のとき
+    reason: Q4.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 7.6.0 版以降
+    reason: Q4.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: Management Center 10.x
+    reason: Q4.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 場合がある
+    reason: Q4.4 の答えの限定で、この答えはその細部を述べない
+  - qualifier: スキャンに似た通信が想定される場合
+    reason: Q4.2 の答えの限定で、この答えはその細部を述べない
+  - qualifier: イベントの件数が正確になり、誤検知に対処した後
+    reason: Q4.2 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 感度 Medium
+    reason: Q4.2 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 確認済みの例外
+    reason: Q4.3 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 分類や評価に同意できないとき
+    reason: Q4.4 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 判定が誤りだと分かっているファイル
+    reason: Q4.5 の答えの限定で、この答えはその細部を述べない
+  from:
+  - Q4.1
+  - Q4.2
+  - Q4.3
+  - Q4.4
+  - Q4.5
+  assumes: []
+- question: Q5
+  answer: 大きな検査の変更の前後を比べ、残した設定と例外の登録を定期的に見直す
+  not_copied:
+  - qualifier: Snort 3
+    reason: Q5.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 現在の版より前
+    reason: Q5.1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 手動で有効にしたルール
+    reason: Q5.2 の答えの限定で、この答えはその細部を述べない
+  from:
+  - Q5.1
+  - Q5.2
+  - Q5.3
+  assumes: []
+- question: Q0
+  answer: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。侵入防御のほかの機能は、監視だけで始めて例外の登録で直す
+  not_copied:
+  - qualifier: 検知モード
+    reason: Q1 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 件数の多い侵入イベント
+    reason: Q2 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 新しいか信頼度の低い独自のフィード
+    reason: Q4 の答えの限定で、この答えはその細部を述べない
+  - qualifier: 大きな検査の変更
+    reason: Q5 の答えの限定で、この答えはその細部を述べない
+  from:
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+  - Q5
+  assumes: []

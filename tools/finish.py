@@ -9,7 +9,8 @@
   python3 tools/finish.py view  <資料のディレクトリ> [--chapter ch1 ...] [--front]                   build/deck.pptx を画像にする
   python3 tools/finish.py text  <資料のディレクトリ> [--notes]                                      build/deck.pptx の文字を抜き出す
 
-brief   work/finish/<名前>.md に、スライドごとの文を書く。--front は、どの章にも入らないスライド(目次、付録の扉、出典の一覧など)。
+brief   work/finish/<名前>.md に、スライドごとの文を書く。--front は、どの章にも入らないスライド(表紙、要約、目次、付録の扉、出典の一覧など)。
+        表紙と要約は、資料のディレクトリに front.yaml(title と、label と text を並べた lines)がある資料だけに置く。
         章扉と章のまとめは、その章の原稿に入る。
 build   finish/ のコードを読み、スライドを、ストーリーラインの順に1枚ずつ作る。ノートはこの道具が書く。
         作ったスライドのIDと原稿の版を build/finish.json に残す。資料の中には、内部のIDを書かない。
@@ -40,6 +41,7 @@ import received  # noqa: E402
 CODE, PARTS = "finish", "parts.py"
 PPTX, MANIFEST = "deck.pptx", "finish.json"
 FRONT = "front"
+FRONT_YAML = "front.yaml"
 
 RULES = """# 仕上げの原稿
 
@@ -62,17 +64,47 @@ def rev_of(entry):
     return hashlib.sha1(json.dumps({k: entry.get(k) for k in keys}, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()[:8]
 
 
+def opening(root, deck):
+    """表紙と要約。資料のディレクトリに front.yaml がある資料だけに置く。要約の文は、主張の骨子の summary と、章の要点を写す。"""
+    path = root / FRONT_YAML
+    if not path.is_file():
+        return []
+    doc = C.yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    if not doc.get("title"):
+        raise SystemExit(f"{path} に、資料の題(title)がない")
+    rows = [{"id": "cover", "kind": "表紙", "title": doc["title"], "lines": [[x.get("label") or "", x["text"]] for x in doc.get("lines") or []]}]
+    claims = C.yaml.safe_load((root / "02-claims.yaml").read_text(encoding="utf-8")) or {}
+    if claims.get("summary"):
+        rows.append({"id": "summary", "kind": "要約", "title": "要約", "point": claims["summary"],
+                     "lines": [[f"第{i}章 {c.get('title')}", c.get("point")] for i, c in enumerate(deck.chapters, 1)]})
+    for n, e in enumerate(rows, 1):
+        e.update(no=n, chapter=None, source=None)
+    return rows
+
+
+def seal(e, src=None):
+    """決まった項目をそろえ、原稿の版を付ける。"""
+    for k in ("label", "point", "relation", "foot", "notes"):
+        e[k] = e.get(k) or ""
+    said = {x for pair in e["lines"] or [] for x in pair}                          # 説明の文(text)は、lines に入らない
+    e["lines"] = [*(e["lines"] or []), *[["", x] for x in (src or {}).get("body", []) if x not in said]]
+    e["body"] = [x for pair in e["lines"] for x in pair if x]
+    e["rev"] = rev_of(e)
+    return e
+
+
 def entries(root):
     """作るスライドの並び。1件は、仕上げに渡す文と、その版(rev)。照合に使う中身は source に持つ。"""
     import render as R
     root = Path(root)
     deck = R.Deck(root, "full")
     source = {s["id"]: s for s in received.base_of(root, deck=deck)["slides"]}
+    out = [seal(e) for e in opening(root, deck)]
+    deck.first_page = len(out) + 1
     order = R.deck_order(deck)
-    for n, it in enumerate(order, 1):
+    for n, it in enumerate(order, deck.first_page):
         deck.page_of[it["id"]] = n
-    out = []
-    for n, it in enumerate(order, 1):
+    for n, it in enumerate(order, deck.first_page):
         sid, src = it["id"], source.get(it["id"])
         e = {"id": sid, "no": n, "kind": it["kind"], "chapter": it["chapter"], "source": src}
         frag, ctx = it["fn"](n)
@@ -98,13 +130,7 @@ def entries(root):
             e.update(title="付録", lines=[])
         else:                                                     # まとめと、出典の一覧
             e.update(label=p["kicker"], title=p["title"], point=p["point"], lines=[["", x] for x in ctx.items], foot=R.foot_text(p["foot"]), notes=ctx.notes)
-        for k in ("label", "point", "relation", "foot", "notes"):
-            e[k] = e.get(k) or ""
-        said = {x for pair in e["lines"] or [] for x in pair}                      # 説明の文(text)は、lines に入らない
-        e["lines"] = [*(e["lines"] or []), *[["", x] for x in (src or {}).get("body", []) if x not in said]]
-        e["body"] = [x for pair in e["lines"] for x in pair if x]
-        e["rev"] = rev_of(e)
-        out.append(e)
+        out.append(seal(e, src))
     return out
 
 
