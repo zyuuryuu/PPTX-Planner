@@ -1,0 +1,66 @@
+# 状態の記録。機械の命令(tools/status.py、tools/check.py --write)だけが書く。直接は直さない。
+artifacts:
+  00-brief.md:
+    state: checked
+    commit: 22d3d80
+    rounds: 2
+    checks:
+    - checks/check-brief-machine--all--2.yaml
+  01-hypotheses.yaml:
+    state: checked
+    commit: 22d3d80
+    rounds: 2
+    checks:
+    - checks/check-plan-machine--all--2.yaml
+  01-plan.yaml:
+    state: checked
+    commit: 22d3d80
+    rounds: 2
+    checks:
+    - checks/check-plan-machine--all--2.yaml
+    - checks/check-sources-machine--all--2.yaml
+  01-sources.yaml:
+    state: checked
+    commit: 22d3d80
+    rounds: 2
+    checks:
+    - checks/check-claims-machine--all--2.yaml
+    - checks/check-sources-machine--all--2.yaml
+  02-answers.yaml:
+    state: checked
+    commit: 22d3d80
+    rounds: 2
+    checks:
+    - checks/check-claims-machine--all--2.yaml
+  02-claims.yaml:
+    state: checked
+    commit: 22d3d80
+    rounds: 2
+    checks:
+    - checks/check-claims-machine--all--2.yaml
+  03-chapters.yaml:
+    state: checked
+    commit: 22d3d80
+    rounds: 2
+    checks:
+    - checks/check-chapters-machine--all--2.yaml
+    - checks/check-storyline-machine--all--2.yaml
+  04-chapter-states.yaml:
+    state: checked
+    commit: 22d3d80
+    rounds: 2
+    checks:
+    - checks/check-storyline-machine--all--2.yaml
+  04-scenarios.yaml:
+    state: checked
+    commit: 22d3d80
+    rounds: 2
+    checks:
+    - checks/check-storyline-machine--all--2.yaml
+  04-storyline.yaml:
+    state: checked
+    commit: 22d3d80
+    rounds: 2
+    checks:
+    - checks/check-storyline-machine--all--2.yaml
+slides: {}

@@ -1,0 +1,3286 @@
+# checks/check-chapters-machine--all--2.yaml
+task: check-chapters-machine
+target: 03-chapters.yaml
+commit: 22d3d80
+round: 2
+results:
+- check: K03-08
+  item: ch1
+  verdict: pass
+  quote: '根拠の限定 0件: 写した 0件、not_copied 0件'
+- check: K03-09
+  item: ch1-1
+  verdict: pass
+  quote: '根拠の限定 4件: 写した 4件、not_copied 0件'
+- check: K03-09
+  item: ch1-2
+  verdict: pass
+  quote: '根拠の限定 6件: 写した 6件、not_copied 0件'
+- check: K03-08
+  item: ch2
+  verdict: pass
+  quote: '根拠の限定 0件: 写した 0件、not_copied 0件'
+- check: K03-09
+  item: ch2-1
+  verdict: pass
+  quote: '根拠の限定 6件: 写した 6件、not_copied 0件'
+- check: K03-09
+  item: ch2-2
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K03-08
+  item: ch3
+  verdict: pass
+  quote: '根拠の限定 0件: 写した 0件、not_copied 0件'
+- check: K03-09
+  item: ch3-1
+  verdict: pass
+  quote: '根拠の限定 5件: 写した 5件、not_copied 0件'
+- check: K03-09
+  item: ch3-2
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K03-08
+  item: ch4
+  verdict: pass
+  quote: '根拠の限定 0件: 写した 0件、not_copied 0件'
+- check: K03-09
+  item: ch4-1
+  verdict: pass
+  quote: '根拠の限定 3件: 写した 0件、not_copied 3件(7.6.0 版以降、Management Center 10.x、遮断のしきい値が Very High のとき)'
+- check: K03-09
+  item: ch4-2
+  verdict: pass
+  quote: '根拠の限定 4件: 写した 3件、not_copied 1件(誤検知に対処した後)'
+- check: K03-09
+  item: ch4-3
+  verdict: pass
+  quote: '根拠の限定 2件: 写した 2件、not_copied 0件'
+- check: K03-09
+  item: ch4-4
+  verdict: pass
+  quote: '根拠の限定 3件: 写した 2件、not_copied 1件(分類や評価に同意できないとき)'
+- check: K03-08
+  item: ch5
+  verdict: pass
+  quote: '根拠の限定 0件: 写した 0件、not_copied 0件'
+- check: K03-09
+  item: ch5-1
+  verdict: pass
+  quote: '根拠の限定 3件: 写した 3件、not_copied 0件'
+- check: K03-09
+  item: ch5-2
+  verdict: pass
+  quote: '根拠の限定 1件: 写した 1件、not_copied 0件'
+- check: K03-01
+  item: C1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K03-01
+  item: C2
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: K03-01
+  item: C3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K03-01
+  item: C4
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: K03-01
+  item: C5
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: K03-02
+  item: ch1
+  verdict: pass
+  quote: 'kind: body、claims: [''C1'']'
+- check: K03-02
+  item: ch2
+  verdict: pass
+  quote: 'kind: body、claims: [''C2'']'
+- check: K03-02
+  item: ch3
+  verdict: pass
+  quote: 'kind: body、claims: [''C3'']'
+- check: K03-02
+  item: ch4
+  verdict: pass
+  quote: 'kind: body、claims: [''C4'']'
+- check: K03-02
+  item: ch5
+  verdict: pass
+  quote: 'kind: body、claims: [''C5'']'
+- check: K03-03
+  verdict: pass
+  quote: 対象がない
+- check: K03-04
+  item: ch1
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: K03-04
+  item: ch1-1
+  verdict: pass
+  quote: 'title: 基本ポリシーと変数、point: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する'
+- check: K03-04
+  item: ch1-2
+  verdict: pass
+  quote: 'title: ホストの情報と適用の段階、point: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す'
+- check: K03-04
+  item: ch2
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: K03-04
+  item: ch2-1
+  verdict: pass
+  quote: 'title: イベントで見る項目、point: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる'
+- check: K03-04
+  item: ch2-2
+  verdict: pass
+  quote: 'title: 原因の見分け、point: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる'
+- check: K03-04
+  item: ch3
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: K03-04
+  item: ch3-1
+  verdict: pass
+  quote: 'title: 方法ごとの影響の違い、point: 方法によって、検査、通信、イベントのどれに影響するかが違う'
+- check: K03-04
+  item: ch3-2
+  verdict: pass
+  quote: 'title: 選ぶ順、point: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ'
+- check: K03-04
+  item: ch4
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: K03-04
+  item: ch4-1
+  verdict: pass
+  quote: 'title: EVE、point: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く'
+- check: K03-04
+  item: ch4-2
+  verdict: pass
+  quote: 'title: ポートスキャンの検出、point: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える'
+- check: K03-04
+  item: ch4-3
+  verdict: pass
+  quote: 'title: 評価の悪い宛先の遮断、point: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする'
+- check: K03-04
+  item: ch4-4
+  verdict: pass
+  quote: 'title: URL とファイル、point: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す'
+- check: K03-04
+  item: ch5
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: K03-04
+  item: ch5-1
+  verdict: pass
+  quote: 'title: 変更の確認と戻し方、point: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う'
+- check: K03-04
+  item: ch5-2
+  verdict: pass
+  quote: 'title: 更新と見直し、point: ルールの更新の後も独自の設定は残るため、定期的に見直す'
+- check: K03-05
+  item: ch1-1
+  verdict: pass
+  quote: 'from: [''Q1.1'', ''Q1.2'']'
+- check: K03-05
+  item: ch1-2
+  verdict: pass
+  quote: 'from: [''Q1.3'', ''Q1.4'']'
+- check: K03-05
+  item: ch2-1
+  verdict: pass
+  quote: 'from: [''Q2.1'', ''Q2.3'']'
+- check: K03-05
+  item: ch2-2
+  verdict: pass
+  quote: 'from: [''Q2.2'']'
+- check: K03-05
+  item: ch3-1
+  verdict: pass
+  quote: 'from: [''Q3.1'', ''Q3.2'', ''Q3.3'']'
+- check: K03-05
+  item: ch3-2
+  verdict: pass
+  quote: 'from: [''Q3.4'']'
+- check: K03-05
+  item: ch4-1
+  verdict: pass
+  quote: 'from: [''Q4.1'']'
+- check: K03-05
+  item: ch4-2
+  verdict: pass
+  quote: 'from: [''Q4.2'']'
+- check: K03-05
+  item: ch4-3
+  verdict: pass
+  quote: 'from: [''Q4.3'']'
+- check: K03-05
+  item: ch4-4
+  verdict: pass
+  quote: 'from: [''Q4.4'', ''Q4.5'']'
+- check: K03-05
+  item: ch5-1
+  verdict: pass
+  quote: 'from: [''Q5.1'']'
+- check: K03-05
+  item: ch5-2
+  verdict: pass
+  quote: 'from: [''Q5.2'', ''Q5.3'']'
+- check: K03-06
+  item: ch1
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: K03-06
+  item: ch1-1
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: K03-06
+  item: ch1-2
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: K03-06
+  item: ch2
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: K03-06
+  item: ch2-1
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: K03-06
+  item: ch2-2
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: K03-06
+  item: ch3
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: K03-06
+  item: ch3-1
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: K03-06
+  item: ch3-2
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: K03-06
+  item: ch4
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: K03-06
+  item: ch4-1
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: K03-06
+  item: ch4-2
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: K03-06
+  item: ch4-3
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: K03-06
+  item: ch4-4
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: K03-06
+  item: ch5
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: K03-06
+  item: ch5-1
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: K03-06
+  item: ch5-2
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: K03-12
+  item: C3 objections[0]
+  verdict: pass
+  quote: 信頼する通信なら、検査から外すほうが早いのではないか
+- check: K03-10
+  verdict: pass
+  quote: 対象がない
+- check: K03-13
+  verdict: pass
+  quote: 枚数の合計 30、ブリーフの枚数の目安 30
+- check: K03-14
+  item: ch1
+  verdict: pass
+  quote: 土台の誤りは誤検知の原因になるため、設定ごとに1枚を充てる
+- check: K03-14
+  item: ch2
+  verdict: pass
+  quote: 読み手は原因を確かめずにルールを止めているため、多く充てる
+- check: K03-14
+  item: ch3
+  verdict: pass
+  quote: 読み手の懸念(検知漏れと、ほかの方法)に答える章のため、多く充てる
+- check: K03-14
+  item: ch4
+  verdict: pass
+  quote: 機能が5つあり、機能ごとに始め方と例外の作り方が違うため、最も多く充てる
+- check: K03-14
+  item: ch5
+  verdict: pass
+  quote: 手順が中心で、反論が少ないため、少なく充てる
+- check: K03-16
+  item: order.conclusion
+  verdict: pass
+  quote: '立場: 中立、order.conclusion: first'
+- check: KX-24
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-25
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-26
+  verdict: pass
+  quote: 約束の一覧がないか、約束がない
+- check: KX-29
+  verdict: pass
+  quote: 載せない約束がない
+- check: KX-33
+  verdict: pass
+  quote: 言い方の求めがない
+- check: KX-31
+  verdict: pass
+  quote: 依頼者の答えの記録(requests/A*.md)がない
+- check: KX-30
+  verdict: pass
+  quote: 約束の一覧をまだコミットしていない
+- check: KX-27
+  verdict: pass
+  quote: 位置を約束したものがない
+- check: KX-32
+  verdict: pass
+  quote: 対象がない
+- check: KX-34
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-34
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-34
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-34
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-34
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-34
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-34
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-34
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-34
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-34
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-34
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-34
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-34
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-34
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-34
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-34
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-34
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-34
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-34
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-34
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-34
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-34
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-34
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-34
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-34
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-34
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-34
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-34
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-34
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-34
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-34
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-34
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-34
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-34
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-02
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-04
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-02
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-04
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-02
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-04
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-02
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-04
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-02
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-04
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-02
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-04
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-02
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-04
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-02
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-04
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-02
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-04
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-02
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-04
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-02
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-04
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-02
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-04
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-02
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-04
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-02
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-04
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-02
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-04
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-02
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-04
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-02
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-04
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-02
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-04
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-02
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-04
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-02
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-04
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-02
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-04
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-02
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-04
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-02
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-04
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-02
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-04
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-02
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-04
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-02
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-04
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-02
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-04
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-02
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-04
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-02
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-04
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-02
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-04
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-02
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-04
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-02
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-04
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-02
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-04
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-02
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-04
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-01
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-01
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-01
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-01
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-01
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-01
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-01
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-01
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-01
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-01
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-01
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-01
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-01
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-01
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-01
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-01
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-01
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-11
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-11
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-11
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-11
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-11
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-11
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-11
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-11
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-11
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-11
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-11
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-11
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-11
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-11
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-11
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-11
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-11
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-11
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-11
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-11
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-11
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-11
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-11
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-11
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-11
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-11
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-11
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-11
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-11
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-11
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-11
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-11
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-11
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-11
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-13
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-14
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-13
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-14
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-13
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-14
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-13
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-14
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-13
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-14
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-13
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-14
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-13
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-14
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-13
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-14
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-13
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-14
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-13
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-14
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-13
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-14
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-13
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-14
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-13
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-14
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-13
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-14
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-13
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-14
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-13
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-14
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-13
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-14
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-15
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-16
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-15
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-16
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-15
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-16
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-15
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-16
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-15
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-16
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-15
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-16
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-15
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-16
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-15
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-16
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-15
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-16
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-15
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-16
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-15
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-16
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-15
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-16
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-15
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-16
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-15
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-16
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-15
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-16
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-15
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-16
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-15
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-16
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-15
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-16
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-15
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-16
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-15
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-16
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-15
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-16
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-15
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-16
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-15
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-16
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-15
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-16
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-15
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-16
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-15
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-16
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-15
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-16
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-15
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-16
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-15
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-16
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-15
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-16
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-15
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-16
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-15
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-16
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-15
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-16
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-15
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-16
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-17
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-18
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-19
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-17
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-18
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-19
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-17
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-18
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-19
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-17
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-18
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-19
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-17
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-18
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-19
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-17
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-18
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-19
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-17
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-18
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-19
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-17
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-18
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-19
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-17
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-18
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-19
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-17
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-18
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-19
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-17
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-18
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-19
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-17
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-18
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-19
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-17
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-18
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-19
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-17
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-18
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-19
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-17
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-18
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-19
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-17
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-18
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-19
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-17
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-18
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-19
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-17
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-18
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-19
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-17
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-18
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-19
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-17
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-18
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-19
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-17
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-18
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-19
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-17
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-18
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-19
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-17
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-18
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-19
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-17
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-18
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-19
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-17
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-18
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-19
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-17
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-18
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-19
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-17
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-18
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-19
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-17
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-18
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-19
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-17
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-18
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-19
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-17
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-18
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-19
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-17
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-18
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-19
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-17
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-18
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-19
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-17
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-18
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-19
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-17
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-18
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-19
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-28
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-28
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-28
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-28
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-28
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-28
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-28
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-28
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-28
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-28
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-28
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-28
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-28
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-28
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-28
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-28
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-28
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-28
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-28
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-28
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-28
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-28
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-28
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-28
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-28
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-28
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-28
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-28
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-28
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-28
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-28
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-28
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-28
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-28
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-23
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-23
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-23
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-23
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-23
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-23
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-23
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-23
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-23
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-23
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-23
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-23
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-23
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-23
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-23
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-23
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-23
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-23
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-23
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-23
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-23
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-23
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-23
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-23
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-23
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-23
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-23
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-23
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-23
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-23
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-23
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-23
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-23
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-23
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-03
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-05
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-06
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-07
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-08
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-12
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-20
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-21
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-22
+  item: ch1 title
+  verdict: pass
+  quote: 調整の前に整える土台
+- check: KX-03
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-05
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-06
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-07
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-08
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-12
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-20
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-21
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-22
+  item: ch1 point
+  verdict: pass
+  quote: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+- check: KX-03
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-05
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-06
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-07
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-08
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-12
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-20
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-21
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-22
+  item: ch1-1 title
+  verdict: pass
+  quote: 基本ポリシーと変数
+- check: KX-03
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-05
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-06
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-07
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-08
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-12
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-20
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-21
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-22
+  item: ch1-1 point
+  verdict: pass
+  quote: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+- check: KX-03
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-05
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-06
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-07
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-08
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-12
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-20
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-21
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-22
+  item: ch1-2 title
+  verdict: pass
+  quote: ホストの情報と適用の段階
+- check: KX-03
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-05
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-06
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-07
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-08
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-12
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-20
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-21
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-22
+  item: ch1-2 point
+  verdict: pass
+  quote: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+- check: KX-03
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-05
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-06
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-07
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-08
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-12
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-20
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-21
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-22
+  item: ch2 title
+  verdict: pass
+  quote: 侵入イベントの誤検知の確かめ方
+- check: KX-03
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-05
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-06
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-07
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-08
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-12
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-20
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-21
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-22
+  item: ch2 point
+  verdict: pass
+  quote: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+- check: KX-03
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-05
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-06
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-07
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-08
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-12
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-20
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-21
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-22
+  item: ch2-1 title
+  verdict: pass
+  quote: イベントで見る項目
+- check: KX-03
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-05
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-06
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-07
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-08
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-12
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-20
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-21
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-22
+  item: ch2-1 point
+  verdict: pass
+  quote: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+- check: KX-03
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-05
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-06
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-07
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-08
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-12
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-20
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-21
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-22
+  item: ch2-2 title
+  verdict: pass
+  quote: 原因の見分け
+- check: KX-03
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-05
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-06
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-07
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-08
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-12
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-20
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-21
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-22
+  item: ch2-2 point
+  verdict: pass
+  quote: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+- check: KX-03
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-05
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-06
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-07
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-08
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-12
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-20
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-21
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-22
+  item: ch3 title
+  verdict: pass
+  quote: 侵入防御の調整の選び方
+- check: KX-03
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-05
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-06
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-07
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-08
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-12
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-20
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-21
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-22
+  item: ch3 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+- check: KX-03
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-05
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-06
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-07
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-08
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-12
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-20
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-21
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-22
+  item: ch3-1 title
+  verdict: pass
+  quote: 方法ごとの影響の違い
+- check: KX-03
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-05
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-06
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-07
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-08
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-12
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-20
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-21
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-22
+  item: ch3-1 point
+  verdict: pass
+  quote: 方法によって、検査、通信、イベントのどれに影響するかが違う
+- check: KX-03
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-05
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-06
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-07
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-08
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-12
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-20
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-21
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-22
+  item: ch3-2 title
+  verdict: pass
+  quote: 選ぶ順
+- check: KX-03
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-05
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-06
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-07
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-08
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-12
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-20
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-21
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-22
+  item: ch3-2 point
+  verdict: pass
+  quote: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+- check: KX-03
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-05
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-06
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-07
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-08
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-12
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-20
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-21
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-22
+  item: ch4 title
+  verdict: pass
+  quote: 侵入防御のほかの誤検知の減らし方
+- check: KX-03
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-05
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-06
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-07
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-08
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-12
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-20
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-21
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-22
+  item: ch4 point
+  verdict: pass
+  quote: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+- check: KX-03
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-05
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-06
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-07
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-08
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-12
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-20
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-21
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-22
+  item: ch4-1 title
+  verdict: pass
+  quote: EVE
+- check: KX-03
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-05
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-06
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-07
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-08
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-12
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-20
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-21
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-22
+  item: ch4-1 point
+  verdict: pass
+  quote: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+- check: KX-03
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-05
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-06
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-07
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-08
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-12
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-20
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-21
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-22
+  item: ch4-2 title
+  verdict: pass
+  quote: ポートスキャンの検出
+- check: KX-03
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-05
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-06
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-07
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-08
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-12
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-20
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-21
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-22
+  item: ch4-2 point
+  verdict: pass
+  quote: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+- check: KX-03
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-05
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-06
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-07
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-08
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-12
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-20
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-21
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-22
+  item: ch4-3 title
+  verdict: pass
+  quote: 評価の悪い宛先の遮断
+- check: KX-03
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-05
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-06
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-07
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-08
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-12
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-20
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-21
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-22
+  item: ch4-3 point
+  verdict: pass
+  quote: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+- check: KX-03
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-05
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-06
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-07
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-08
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-12
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-20
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-21
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-22
+  item: ch4-4 title
+  verdict: pass
+  quote: URL とファイル
+- check: KX-03
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-05
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-06
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-07
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-08
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-12
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-20
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-21
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-22
+  item: ch4-4 point
+  verdict: pass
+  quote: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+- check: KX-03
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-05
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-06
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-07
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-08
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-12
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-20
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-21
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-22
+  item: ch5 title
+  verdict: pass
+  quote: 調整の後の確認と見直し
+- check: KX-03
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-05
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-06
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-07
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-08
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-12
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-20
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-21
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-22
+  item: ch5 point
+  verdict: pass
+  quote: 変更の前後を比べ、残した設定を定期的に見直す
+- check: KX-03
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-05
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-06
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-07
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-08
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-12
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-20
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-21
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-22
+  item: ch5-1 title
+  verdict: pass
+  quote: 変更の確認と戻し方
+- check: KX-03
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-05
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-06
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-07
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-08
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-12
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-20
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-21
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-22
+  item: ch5-1 point
+  verdict: pass
+  quote: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+- check: KX-03
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-05
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-06
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-07
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-08
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-12
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-20
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-21
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-22
+  item: ch5-2 title
+  verdict: pass
+  quote: 更新と見直し
+- check: KX-03
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-05
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-06
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-07
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-08
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-12
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-20
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-21
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
+- check: KX-22
+  item: ch5-2 point
+  verdict: pass
+  quote: ルールの更新の後も独自の設定は残るため、定期的に見直す
