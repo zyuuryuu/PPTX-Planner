@@ -148,6 +148,9 @@ def main(argv=None):
     if stores(repo):
         raise SystemExit(f"始められない: 前の退避が残っている。先に戻す: {stores(repo)[0]}/tools/seclude.py close <資料のディレクトリ>")
     import check
+    stop = check.sample_unapproved(check.Deck(deck))
+    if stop:
+        raise SystemExit(f"始められない: {stop}")
     task, skill = TASKS[check.Deck(deck).production]
     token = secrets.token_hex(8)
     lines, made = [], repo / ".git" / f"places-{token}"

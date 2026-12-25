@@ -286,8 +286,8 @@ def code_hash(root):
     return h.hexdigest()
 
 
-def build(root, out=None):
-    """build/deck.pptx を書く。(作ったID, まだないID) を返す。"""
+def build(root, out=None, only=None):
+    """build/deck.pptx を書く。(作ったID, まだないID) を返す。only は、作るスライドのIDを限る。"""
     root = Path(root)
     rows, out = entries(root), Path(out) if out else root / "build"
     parts, code, digest = load_code(root, rows)
@@ -298,7 +298,7 @@ def build(root, out=None):
     if len(prs.slides):
         raise SystemExit(f"{PARTS} の start() が、空でないプレゼンテーションを返した")
     for e in rows:
-        if e["id"] not in code:
+        if e["id"] not in code or (only and e["id"] not in only):
             continue
         rev, fn, name = code[e["id"]]
         before, given = len(prs.slides), {**{k: v for k, v in e.items() if k != "source"}, "dir": str(root)}
@@ -414,14 +414,13 @@ FONTS = """<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontcon
 """
 
 
-def view(root, chapters, front):
+def shoot(out, dpi=60):
+    """out にある deck.pptx を、1枚ごとの画像にする。画像の並びを返す。"""
     import os
-    from PIL import Image
     missing = [x for x in ("soffice", "pdftoppm") if not shutil.which(x)]
     if missing:
         raise SystemExit(f"画像にできない: {'、'.join(missing)} がない")
-    out = Path(root) / "build"
-    dest = out / "finish"
+    dest = Path(out) / "finish"
     if not (out / PPTX).is_file():
         raise SystemExit(f"{out / PPTX} がない。先に build を行う")
     shutil.rmtree(dest, ignore_errors=True)
@@ -432,8 +431,19 @@ def view(root, chapters, front):
     pdf = dest / "deck.pdf"
     if not pdf.is_file():
         raise SystemExit("画像にできない: LibreOffice での変換に失敗した\n" + p.stderr[-1000:])
-    subprocess.run(["pdftoppm", "-r", "60", "-png", str(pdf), str(dest / "p")], check=True)
-    pages = sorted(dest.glob("p-*.png"))
+    subprocess.run(["pdftoppm", "-r", str(dpi), "-png", str(pdf), str(dest / "p")], check=True)
+    return sorted(dest.glob("p-*.png"))
+
+
+def built_problems(out):
+    """build が見つけた、組み立ての問題。"""
+    return [f"{x['id']}: {p}" for x in json.loads((Path(out) / MANIFEST).read_text(encoding="utf-8"))["slides"] for p in x.get("problems") or []]
+
+
+def view(root, chapters, front):
+    from PIL import Image
+    out = Path(root) / "build"
+    dest, pages = out / "finish", shoot(out)
     ids = [x["id"] for x in json.loads((out / MANIFEST).read_text(encoding="utf-8"))["slides"]]
     if len(pages) != len(ids):
         raise SystemExit(f"画像の数({len(pages)})が、スライドの数({len(ids)})と合わない。build からやり直す")

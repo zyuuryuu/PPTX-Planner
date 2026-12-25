@@ -199,7 +199,7 @@ skills:
     stages: [7, 8]
     description: スライド資料の読み手の役のセッションが、ビルドした実物を通読する手順。作業票の1行目がこの名前のときに使う。
 
-count: 148
+count: 150
 tasks:
 
 # ---- 工程0
@@ -376,12 +376,12 @@ tasks:
   name: ユーザーの承認を状態の記録に書く
   notes:
     - 'ユーザーが成果物を承認するたびに行う'
-    - '承認を記録する命令は tools/status.py record-approval である'
+    - '承認を記録する命令は tools/status.py record-approval である。見本のスライドの承認は、tools/sample.py --approve で 04-sample.yaml に書く'
     - 'next: 承認した工程の、次の作業に進む'
   role: designer
   skill: deck-design-0
-  inputs: [00-brief.md, 01-plan.yaml, 01-model.yaml, 02-claims.yaml, 03-chapters.yaml, 04-storyline.yaml, 05-proof.yaml, 06-samples/, terms.yaml]
-  outputs: [status.yaml]
+  inputs: [00-brief.md, 01-plan.yaml, 01-model.yaml, 02-claims.yaml, 03-chapters.yaml, 04-storyline.yaml, 05-proof.yaml, 06-samples/, terms.yaml, 04-sample.yaml]
+  outputs: [status.yaml, 04-sample.yaml]
   sections:
     - 'rework.md#承認の記録'
   references:
@@ -1347,7 +1347,7 @@ tasks:
     - 'rework.md#記録'
     - 'rework.md#検査と記録を守る'
   checks: [K04-01, K04-02, K04-03, K04-04, K04-05, K04-06, K04-07, K04-09, K04-10, K04-11, K04-12, K04-13, K04-14, K04-15, K04-16, K04-17, K04-18, K04-19, K04-26, K04-27, K04-28, K04-29, K04-31, K04-32, K04-33, K04-34, KX-01, KX-02, KX-03, KX-04, KX-05, KX-06, KX-07, KX-08, KX-09, KX-10, KX-11, KX-12, KX-13, KX-14, KX-15, KX-16, KX-17, KX-18, KX-19, KX-20, KX-21, KX-22, KX-23, KX-24, KX-25, KX-26, KX-27, KX-28, KX-29, KX-30, KX-31, KX-32, KX-33, KX-34]
-  next: [inspect-storyline, build-skeleton-deck]
+  next: [inspect-storyline, make-sample-slide, build-skeleton-deck]
 
 - id: inspect-storyline
   stage: 4
@@ -1375,6 +1375,37 @@ tasks:
   checks: [K04-08, K04-17, K04-18, K04-19, K04-20, K04-21, K04-22, K04-23, K04-24, K04-25]
   next: [approve-storyline]
 
+- id: make-sample-slide
+  stage: 4
+  name: 目次と一緒に見せる見本のスライドを選び、中身を書く
+  role: designer
+  skill: deck-design-4
+  inputs: [00-brief.md, 01-sources.yaml, 03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml]
+  outputs: [04-sample.yaml]
+  sections:
+    - 'stages/04-storyline.md#14. 見本にするスライドを選び、中身を書く'
+    - 'stages/04-storyline.md#見本のスライド `04-sample.yaml`'
+  references:
+    - 'stages/04-storyline.md#16. 承認する'
+    - 'stages/07-slide-spec.md#文だけの原稿'
+    - 'writing.md#限定の引き継ぎ'
+  checks: []
+  next: [build-sample-slide]
+
+- id: build-sample-slide
+  stage: 4
+  name: 見本のスライドをビルドする
+  role: machine
+  skill: null
+  command: 'python3 tools/sample.py <資料のディレクトリ>'
+  inputs: [01-sources.yaml, 03-chapters.yaml, 04-storyline.yaml, 04-sample.yaml, style.yaml]
+  outputs: [build/]
+  sections:
+    - 'stages/04-storyline.md#15. 骨組みの資料と見本をビルドする'
+  references: []
+  checks: [K04-35]
+  next: [make-sample-slide, approve-storyline]
+
 - id: build-skeleton-deck
   stage: 4
   name: 骨組みの資料をビルドする
@@ -1386,7 +1417,7 @@ tasks:
   inputs: [01-sources.yaml, 03-chapters.yaml, 04-storyline.yaml]
   outputs: [build/]
   sections:
-    - 'stages/04-storyline.md#14. 骨組みの資料をビルドする'
+    - 'stages/04-storyline.md#15. 骨組みの資料と見本をビルドする'
   references:
     - 'rendering.md#ビルド'
     - 'vocabulary.md#スライドの区分'
@@ -1395,13 +1426,13 @@ tasks:
 
 - id: approve-storyline
   stage: 4
-  name: 題、要点、出どころを章ごとに承認する
+  name: 題、要点、出どころを章ごとに承認し、見本のスライドを承認する
   role: user
   skill: null
   inputs: [build/]
   outputs: []
   sections:
-    - 'stages/04-storyline.md#15. 承認する'
+    - 'stages/04-storyline.md#16. 承認する'
   references: []
   checks: [K04-30]
   next: [make-rework-brief, record-approval]
@@ -1986,13 +2017,13 @@ tasks:
   role: machine
   skill: null
   command: 'python3 tools/chapter_brief.py <資料のディレクトリ> --chapter <章のID> --out <資料のディレクトリ>/work/chapter-brief/<章のID>.yaml --split'
-  inputs: [00-brief.md, 01-sources.yaml, 01-model.yaml, 03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml, 05-proof.yaml, 06-patterns.yaml, 06-samples/, style.yaml, terms.yaml, 07-notes.yaml]
+  inputs: [00-brief.md, 01-sources.yaml, 01-model.yaml, 03-chapters.yaml, 04-storyline.yaml, 04-chapter-states.yaml, 05-proof.yaml, 06-patterns.yaml, 06-samples/, style.yaml, terms.yaml, 07-notes.yaml, 04-sample.yaml]
   outputs: ['「章の作業票」']
   sections:
     - 'organization.md#章の作業票'
   references:
     - 'terms.md#製造の時期: 登録済みの語だけで書く'
-  checks: []
+  checks: [K07-54]
   next: [assign-chapters]
 
 - id: assign-chapters
@@ -2029,7 +2060,7 @@ tasks:
     model: opus
     arguments: <作業の置き場> <章のID> [直しの指摘のファイル]
     body: 'stages/07-slide-spec.md#章ごとのスキルの本文'
-    basis: 0cd0162f5ed5
+    basis: cd7c81c4d8fa
     secluded: true
   inputs: ['「章の作業票」', 06-samples/]
   restricted: true
@@ -2089,7 +2120,7 @@ tasks:
     model: opus
     arguments: <作業の置き場> <章のID> [直しの指摘のファイル]
     body: 'stages/07-slide-spec.md#文だけの原稿のスキルの本文'
-    basis: fb5631e1aa1c
+    basis: 013fc2e12057
     secluded: true
   inputs: ['「章の作業票」']
   restricted: true

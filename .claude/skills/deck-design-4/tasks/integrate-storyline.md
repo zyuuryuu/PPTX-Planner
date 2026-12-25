@@ -40,8 +40,9 @@
 - 「10. 章の作業票を作る」: `make-storyline-chapter-brief`(機械)
 - 「11. 問いに、題と要点で答える」: `write-storyline-chapter`(設計セッション)
 - 「12. 章の成果物をつなぐ」: `join-storyline`(機械)
-- 「14. 骨組みの資料をビルドする」: `build-skeleton-deck`(機械)
-- 「15. 承認する」: `approve-storyline`(ユーザー)
+- 「14. 見本にするスライドを選び、中身を書く」: `make-sample-slide`(設計セッション)
+- 「15. 骨組みの資料と見本をビルドする」: `build-sample-slide`(機械)、`build-skeleton-deck`(機械)
+- 「16. 承認する」: `approve-storyline`(ユーザー)
 
 ### 13. つないだ後に直す(`docs/stages/04-storyline.md`)
 

@@ -91,3 +91,4 @@ description: スライド資料の工程4(ストーリーライン)で、設計�
 | 4 | `write-storyline-skeleton` | ストーリーラインの骨組みと、章の前提と到達点と、テストの場面を書く | 4 | [tasks/write-storyline-skeleton.md](tasks/write-storyline-skeleton.md) |
 | 5 | `write-storyline-chapter` | 章のスライドの題と要点を書く | 4 | [tasks/write-storyline-chapter.md](tasks/write-storyline-chapter.md) |
 | 6 | `integrate-storyline` | つないだストーリーラインを直す | 4 | [tasks/integrate-storyline.md](tasks/integrate-storyline.md) |
+| 7 | `make-sample-slide` | 目次と一緒に見せる見本のスライドを選び、中身を書く | 4 | [tasks/make-sample-slide.md](tasks/make-sample-slide.md) |

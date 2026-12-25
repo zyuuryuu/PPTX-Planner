@@ -2,7 +2,7 @@
 # 工程の文書の合格条件は、tools/checks_table.py がこの台帳から作る。
 # count は検査の件数。項目を足すとき、消すときに、あわせて直す。
 
-count: 285
+count: 287
 checks:
 
 # ---- 工程0
@@ -878,6 +878,14 @@ checks:
   check: "骨組みの資料を見て、章ごとに、題、要点、出どころに同意する"
   judge: user
 
+- id: K04-35
+  stage: 4
+  group: "承認"
+  target: "見本のスライド"
+  check: "目次と一緒に見せる見本に、ストーリーラインのスライドを1枚選び、初めて見る考え方か形、選んだ理由、同じものを使うスライド、中身を書いている"
+  judge: machine
+  defined_in: stages/04-storyline.md#14-見本にするスライドを選び中身を書く
+
 - id: K04-31
   stage: 4
   group: "構造"
@@ -1238,6 +1246,14 @@ checks:
   check: "引き継ぎの検査に通っている"
   judge: pm
   defined_in: organization.md#引き継ぎの検査
+
+- id: K07-54
+  stage: 7
+  group: "開始の条件"
+  target: "見本のスライド"
+  check: "見本のスライドに、オーナーの承認と、その答えの記録がある。執筆を始める前なら、承認の後に中身が変わっていない"
+  judge: machine
+  defined_in: stages/04-storyline.md#16-承認する
 
 - id: K07-02
   stage: 7

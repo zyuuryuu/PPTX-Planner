@@ -553,6 +553,12 @@ cases:
   - file: 04-storyline.yaml
     old: 'qualifiers: [2024年度から2025年度, 2025年度]'
     new: 'qualifiers: [2024年度から2025年度, 2025年度, 代表番号への着信のうち、平日の午前9時から午後5時までに窓口の担当者が受けたもの, 経費精算システムの操作についての問い合わせのうち、同じ社員が同じ日に2回以上かけたものを1件と数えた件数, 午前と午後の境目を正午とし、正午をまたいだ通話を午前に含めた値]'
+- check: K04-35
+  how: 見本に、ストーリーラインにないスライドを選ぶ
+  edits:
+  - file: 04-sample.yaml
+    old: 'slide: ch1-s3'
+    new: 'slide: ch1-s9'
 - check: K05-01
   how: relation を語彙にない値にする
   edits:
@@ -719,6 +725,12 @@ cases:
     new: |2
           definition: 窓口の代表番号にかかった電話の1回
           defined_in: ch2-s1
+- check: K07-54
+  how: 見本の承認で、実在しない答えの記録を挙げる
+  edits:
+  - file: 04-sample.yaml
+    old: requests/A4-1.md
+    new: requests/A4-9.md
 - check: K07-02
   how: スライド仕様の題を、ストーリーラインと変える
   edits:

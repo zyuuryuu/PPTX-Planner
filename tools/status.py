@@ -34,7 +34,7 @@ HEADER = "# 状態の記録。機械の命令(tools/status.py、tools/check.py -
 NAMES = {
     "ブリーフ": C.BRIEF, "資料の表現規約": C.STYLE, "仮説の一覧": C.HYPS, "探索の計画": C.PLAN,
     "素材台帳": C.SOURCES, "画像の素材": C.SOURCES, "仕組みの定義": C.MODEL, "問いごとの答え": C.ANSWERS,
-    "主張の骨子": C.CLAIMS, "章構成": C.CHAPTERS, "ストーリーライン": C.STORY, "章の前提と到達点": C.STATES,
+    "主張の骨子": C.CLAIMS, "章構成": C.CHAPTERS, "ストーリーライン": C.STORY, "見本のスライド": C.SAMPLE, "章の前提と到達点": C.STATES,
     "テストの場面": C.SCENARIOS, "立証の設計": C.PROOF, "表現の対応表": C.PATTERNS, "語彙表": C.TERMS,
 }
 # 下流の順。ある成果物「以降の全て」を挙げるのに使う。
