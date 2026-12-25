@@ -1,0 +1,768 @@
+# 工程4の作業票(tools/storyline_brief.py が作った。直さない)
+note: tools/storyline_brief.py --skeleton が上流の成果物から抜き出した。直さない
+brief: '# ブリーフ
+
+
+  Cisco Secure Firewall で、誤検知を減らす調整の手引き。侵入防御を中心に、ほかの機能の誤検知も扱う。
+
+
+  ## 資料の型
+
+  - 状態: 確定
+
+
+  調査報告(research-report)
+
+
+  ## 伝え方
+
+  - 状態: 確定
+
+
+  配布して読ませる
+
+
+  ## 主な読み手
+
+  - 状態: 確定
+
+
+  FMC でイベントを見て、侵入ポリシーなどのセキュリティの設定を調整する運用担当の技術者
+
+
+  ## 副次的な読み手
+
+  - 状態: 確定
+
+
+  運用を引き継ぐ設計・構築の担当者
+
+
+  ## 読み手が既に知っていること
+
+  - 状態: 確定
+
+
+  ファイアウォールとネットワークの基礎。FMC の画面の基本操作。侵入防御が署名で攻撃を検知すること。
+
+
+  ## 読み手の立場と懸念
+
+  - 状態: 確定
+
+  - 立場: 中立
+
+  - 懸念: 調整したせいで、本物の攻撃を見逃さないか
+
+  - 懸念: ルールを止める以外に、どの方法があるのか分からない
+
+  - 懸念: 調整した後に、戻し方が分からなくならないか
+
+
+  ## 目的
+
+  - 状態: 確定
+
+
+  読み手は、誤検知が疑われるアラートに、その場の判断でルールを止めるか通信を許可して対応している。読んだ後に、原因を確かめ、影響の範囲がいちばん狭い方法を選んで調整できる。
+
+
+  ## 答えるべき問い
+
+  - 状態: 確定
+
+
+  検知漏れを増やさずに誤検知を減らすには、どの順で、何を調整すればよいか
+
+
+  ## 扱わない範囲
+
+  - 状態: 確定
+
+
+  ほかの会社の製品との比較。ルールの自作の詳しい書き方。TLS の復号の設定。迷惑メールの対策。FMC を使わない管理の方法。
+
+
+  ## 使われる場面
+
+  - 状態: 確定
+
+
+  運用担当に配り、調整の作業の前と途中に読む。
+
+
+  ## 書き手の立場
+
+  - 状態: 確定
+
+
+  読み手と同じ製品を扱う技術者
+
+
+  ## 制約
+
+  - 状態: 確定
+
+  - 枚数の目安: 30
+
+
+  ## 外に出せない情報
+
+  - 状態: 確定
+
+
+  実在の顧客の名前、社内の環境の構成と IP アドレス。
+
+
+  ## 手元の資料
+
+  - 状態: 確定
+
+
+  なし。Cisco と Snort の公開の文書を集める。
+
+
+  ## 型ごとの追加の項目
+
+  - 状態: 確定
+
+
+  調査の対象とする期間、地域、分野は何か: 2026年12月の時点で公開されている文書。FMC で管理する Secure Firewall Threat Defense。侵入防御は Snort 3 を対象とし、ほかに EVE、ポートスキャンの検出、Security Intelligence、URL フィルタリング、マルウェア防御を扱う。
+
+  '
+deck_type:
+  id: research-report
+  required_slides: []
+  annotation:
+    qualifiers: footnote
+    provenance: none
+  limits: null
+  name: 調査報告
+limits:
+  max_claims: 5
+  summary_max_chars: 80
+  title_max_chars: 20
+  point_max_chars: 60
+  section_max_slides: 6
+  section_summary_min_slides: 4
+  max_commas: 3
+  max_kanji_run: 8
+  max_no_chain: 2
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+chapters:
+- id: ch1
+  kind: body
+  title: 調整の前に整える土台
+  question: 誤検知を調べる前に、何を整えればよいか
+  point: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+  slides: 5
+  slides_reason: 土台の誤りは誤検知の原因になるため、設定ごとに1枚を充てる
+  claims:
+  - C1
+  qualifiers_count: 0
+  sections:
+  - id: ch1-1
+    title: 基本ポリシーと変数
+    point: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+    from:
+    - Q1.1
+    - Q1.2
+    qualifiers_count: 4
+  - id: ch1-2
+    title: ホストの情報と適用の段階
+    point: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+    from:
+    - Q1.3
+    - Q1.4
+    qualifiers_count: 5
+- id: ch2
+  kind: body
+  title: 侵入イベントの誤検知の確かめ方
+  question: アラートが誤検知かどうかを、どう確かめるか
+  point: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+  slides: 5
+  slides_reason: 読み手は原因を確かめずにルールを止めているため、多く充てる
+  claims:
+  - C2
+  qualifiers_count: 0
+  sections:
+  - id: ch2-1
+    title: イベントで見る項目
+    point: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+    from:
+    - Q2.1
+    - Q2.3
+    qualifiers_count: 6
+  - id: ch2-2
+    title: 原因の見分け
+    point: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+    from:
+    - Q2.2
+    qualifiers_count: 1
+- id: ch3
+  kind: body
+  title: 侵入防御の調整の選び方
+  question: 原因ごとに、どの方法を選べばよいか
+  point: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+  slides: 6
+  slides_reason: 読み手の懸念(検知漏れと、ほかの方法)に答える章のため、多く充てる
+  claims:
+  - C3
+  qualifiers_count: 0
+  sections:
+  - id: ch3-1
+    title: 方法ごとの影響の違い
+    point: 方法によって、検査、通信、イベントのどれに影響するかが違う
+    from:
+    - Q3.1
+    - Q3.2
+    - Q3.3
+    qualifiers_count: 5
+  - id: ch3-2
+    title: 選ぶ順
+    point: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+    from:
+    - Q3.4
+    qualifiers_count: 2
+- id: ch4
+  kind: body
+  title: 侵入防御のほかの誤検知の減らし方
+  question: 侵入防御のほかの機能の誤検知を、どう減らすか
+  point: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+  slides: 10
+  slides_reason: 機能が5つあり、機能ごとに始め方と例外の作り方が違うため、最も多く充てる
+  claims:
+  - C4
+  qualifiers_count: 0
+  sections:
+  - id: ch4-1
+    title: EVE
+    point: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+    from:
+    - Q4.1
+    qualifiers_count: 0
+  - id: ch4-2
+    title: ポートスキャンの検出
+    point: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+    from:
+    - Q4.2
+    qualifiers_count: 2
+  - id: ch4-3
+    title: 評価の悪い宛先の遮断
+    point: Security Intelligence の独自のフィードは監視だけで始め、例外は確認済みのものだけにする
+    from:
+    - Q4.3
+    qualifiers_count: 2
+  - id: ch4-4
+    title: URL とファイル
+    point: URL は例外のルールと異議の申し立てで、ファイルはクリーンリストで、誤った判定を直す
+    from:
+    - Q4.4
+    - Q4.5
+    qualifiers_count: 2
+- id: ch5
+  kind: body
+  title: 調整の後の確認と見直し
+  question: 調整した後に、何を確かめ、どう保つか
+  point: 変更の前後を比べ、残した設定を定期的に見直す
+  slides: 4
+  slides_reason: 手順が中心で、反論が少ないため、少なく充てる
+  claims:
+  - C5
+  qualifiers_count: 0
+  sections:
+  - id: ch5-1
+    title: 変更の確認と戻し方
+    point: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+    from:
+    - Q5.1
+    qualifiers_count: 3
+  - id: ch5-2
+    title: 更新と見直し
+    point: ルールの更新の後も独自の設定は残るため、定期的に見直す
+    from:
+    - Q5.2
+    - Q5.3
+    qualifiers_count: 1
+omitted: []
+objections:
+- claim: C3
+  index: 0
+  to: body
+contradictions: []
+answers:
+- question: Q1.1
+  answer: 推奨される基本ポリシーは Balanced Security and Connectivity で、有効なルールを増やすほど調整が多く要る見込みである
+  evidence:
+  - F001
+  - F002
+  - F003
+  qualifiers_count: 1
+- question: Q1.2
+  answer: HOME_NET には守るネットワークを設定する。EXTERNAL_NET を変えるかは、公式の文書で案内が分かれる
+  evidence:
+  - F004
+  - F005
+  - F006
+  - F007
+  qualifiers_count: 2
+- question: Q1.3
+  answer: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+  evidence:
+  - F008
+  - F009
+  - F010
+  - F011
+  qualifiers_count: 3
+- question: Q1.4
+  answer: 検知モードにすると、防御モードを選ぶ前に、誤検知の多いルールを通信を止めずに見つけられる
+  evidence:
+  - F012
+  - F013
+  qualifiers_count: 0
+- question: Q2.1
+  answer: 影響レベルはホストの情報との関連を示し、パケットビューはルールに関わるパケットの情報を示す
+  evidence:
+  - F014
+  - F015
+  - F016
+  - F017
+  - F018
+  qualifiers_count: 3
+- question: Q2.2
+  answer: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+  evidence:
+  - F019
+  - F020
+  qualifiers_count: 1
+- question: Q2.3
+  answer: ホストの情報が足りないか不正確だと、影響レベルは実際の危険を正しく示さない場合がある
+  evidence:
+  - F021
+  - F022
+  qualifiers_count: 3
+- question: Q3.1
+  answer: Fastpath は全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
+  evidence:
+  - F023
+  - F024
+  - F025
+  - F026
+  - F027
+  qualifiers_count: 2
+- question: Q3.2
+  answer: Alert は検知を残して通信を止めず、Disable は検知もやめる。Pass は自作のルールだけで使える
+  evidence:
+  - F028
+  - F029
+  - F030
+  - F031
+  - F032
+  - F033
+  qualifiers_count: 1
+- question: Q3.3
+  answer: しきい値と抑制はイベントを減らす設定で、抑制しても通信を落とすルールは働き続ける
+  evidence:
+  - F034
+  - F035
+  - F036
+  - F037
+  - F038
+  qualifiers_count: 4
+- question: Q3.4
+  answer: 新しい文書は影響の範囲がいちばん狭い変更を勧め、2014年の文書は信頼する通信に Trust か Allow を勧める
+  evidence:
+  - F039
+  - F040
+  - F041
+  qualifiers_count: 0
+- question: Q4.1
+  answer: EVE は監視モードで誤検知を見直してから保護モードに移し、例外は範囲を狭く保って理由を書く
+  evidence:
+  - F050
+  - F051
+  - F052
+  - F053
+  - F054
+  qualifiers_count: 3
+- question: Q4.2
+  answer: ポートスキャンは検出モードと感度 Medium で始め、確認済みの送信元だけを Ignore Scanner に加える
+  evidence:
+  - F055
+  - F056
+  - F057
+  - F058
+  - F059
+  - F060
+  qualifiers_count: 3
+- question: Q4.3
+  answer: 新しいか信頼度の低い独自のフィードは監視だけで始め、Do Not Block は確認済みの例外にだけ使う
+  evidence:
+  - F061
+  - F062
+  - F063
+  qualifiers_count: 1
+- question: Q4.4
+  answer: URL の例外のルールは一般のルールより上に置き、分類や評価の誤りには異議を申し立てる
+  evidence:
+  - F064
+  - F065
+  - F066
+  - F067
+  qualifiers_count: 2
+- question: Q4.5
+  answer: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+  evidence:
+  - F068
+  - F069
+  qualifiers_count: 0
+- question: Q5.1
+  answer: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+  evidence:
+  - F042
+  - F043
+  - F044
+  - F045
+  qualifiers_count: 3
+- question: Q5.2
+  answer: LSP は毎週火曜日と木曜日に更新され、独自に変えた設定は上書きされずに残る
+  evidence:
+  - F046
+  - F047
+  - F048
+  qualifiers_count: 1
+- question: Q5.3
+  answer: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  evidence:
+  - F049
+  qualifiers_count: 0
+- question: Q1
+  answer: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+  from:
+  - Q1.1
+  - Q1.2
+  - Q1.3
+  - Q1.4
+  qualifiers_count: 0
+- question: Q2
+  answer: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+  from:
+  - Q2.1
+  - Q2.2
+  - Q2.3
+  qualifiers_count: 0
+- question: Q3
+  answer: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+  from:
+  - Q3.1
+  - Q3.2
+  - Q3.3
+  - Q3.4
+  qualifiers_count: 0
+- question: Q4
+  answer: 検知だけの設定で誤検知を見直してから遮断に移し、例外は確認済みのものだけにする
+  from:
+  - Q4.1
+  - Q4.2
+  - Q4.3
+  - Q4.4
+  - Q4.5
+  qualifiers_count: 1
+- question: Q5
+  answer: 変更の前後を比べ、残した設定を定期的に見直す
+  from:
+  - Q5.1
+  - Q5.2
+  - Q5.3
+  qualifiers_count: 0
+- question: Q0
+  answer: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる
+  from:
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+  - Q5
+  qualifiers_count: 0
+claims:
+- id: C1
+  objections: []
+- id: C2
+  objections: []
+- id: C3
+  objections:
+  - objection: 信頼する通信なら、検査から外すほうが早いのではないか
+    response: Fastpath は、以後の全ての検査と処理を通さない。信頼でき、効果がない通信に限って使う
+    evidence:
+    - F023
+    - F026
+- id: C4
+  objections: []
+- id: C5
+  objections: []
+facts:
+- id: F001
+  statement: 有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込みである
+  qualifiers_count: 1
+- id: F002
+  statement: Balanced Security and Connectivity が、推奨される基本ポリシーである
+  qualifiers_count: 0
+- id: F003
+  statement: Maximum Detection は、検知の範囲の試験と、パッシブの構成でだけ推奨される
+  qualifiers_count: 1
+- id: F004
+  statement: HOME_NET と EXTERNAL_NET の既定値は any で、誤検知が増える場合がある
+  qualifiers_count: 1
+- id: F005
+  statement: HOME_NET に、ファイアウォールが守るネットワークを設定する
+  qualifiers_count: 0
+- id: F006
+  statement: HOME_NET のほかの変数の値は、変えないことが推奨される
+  qualifiers_count: 0
+- id: F007
+  statement: 内部の機器で誤検知が多すぎる場合は、EXTERNAL_NET から HOME_NET を除くことを検討する
+  qualifiers_count: 1
+- id: F008
+  statement: 推奨ルールの機能は、ホストの情報を使い、どのルールが環境に当てはまるかを決める
+  qualifiers_count: 0
+- id: F009
+  statement: 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行し、変更の案を見直してから適用する
+  qualifiers_count: 1
+- id: F010
+  statement: 境界の機器だけの構成では、正確なホストの情報を得られるほど内部の通信が見えていないおそれがある
+  qualifiers_count: 2
+- id: F011
+  statement: 既定のネットワーク検出のルールは、アプリケーションだけを検出し、ホストとユーザーは検出しない
+  qualifiers_count: 1
+- id: F012
+  statement: 検知モードでは、Block のルールに一致してもアラートだけを出す
+  qualifiers_count: 1
+- id: F013
+  statement: 防御モードを選ぶ前に、Block のルールをアラートだけにして、誤検知の多いルールを見つける方法がある
+  qualifiers_count: 1
+- id: F014
+  statement: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  qualifiers_count: 0
+- id: F015
+  statement: 影響レベルが Vulnerable になる条件の1つは、送信元か宛先のホストがネットワークマップにあり、脆弱性がホストに対応付いていることである
+  qualifiers_count: 1
+- id: F016
+  statement: 影響レベルが Unknown Target のとき、監視の対象のネットワークにあるホストが、ネットワークマップにない
+  qualifiers_count: 1
+- id: F017
+  statement: パケットビューは、イベントを起こしたルールに関わるパケットの情報を示す
+  qualifiers_count: 0
+- id: F018
+  statement: パケットの転送を無効にした機器のイベントでは、パケットビューにパケットの情報が入らない
+  qualifiers_count: 1
+- id: F019
+  statement: 件数の多い侵入イベントでは、攻撃、脆弱なサービス、想定どおりのアプリケーションの動作、スキャナ、プロトコルの検出の問題、変数の誤りのどれが原因かを判断する
+  qualifiers_count: 1
+- id: F020
+  statement: 件数が多いという理由だけで、ルールを無効にしない
+  qualifiers_count: 1
+- id: F021
+  statement: NetFlow のデータから加えたホストには OS の情報がなく、影響レベルを Vulnerable にできない
+  qualifiers_count: 1
+- id: F022
+  statement: 受動的な検出でホストの情報が不正確なときは、機器の置き場所を見直す
+  qualifiers_count: 1
+- id: F023
+  statement: プレフィルタの Fastpath は、以後の全ての検査と処理を通さない
+  qualifiers_count: 0
+- id: F024
+  statement: アクセス制御の Trust は、侵入の検査とネットワーク検出だけを免除する
+  qualifiers_count: 0
+- id: F025
+  statement: スキャナの通信は、侵入ポリシーの誤検知を多く生む場合があり、Fastpath を設定できる通信の例に挙がる
+  qualifiers_count: 1
+- id: F026
+  statement: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
+  qualifiers_count: 0
+- id: F027
+  statement: アクセス制御のルールごとに、1つの侵入ポリシーを Allow か Interactive Block のルールに割り当てられる
+  qualifiers_count: 1
+- id: F028
+  statement: Alert は、イベントだけを生成し、パケットも接続も落とさない
+  qualifiers_count: 0
+- id: F029
+  statement: Disable は、そのルールで通信を照合せず、イベントも生成しない
+  qualifiers_count: 0
+- id: F030
+  statement: Pass は、自作のルールだけで使え、付属のルールでは使えない
+  qualifiers_count: 0
+- id: F031
+  statement: Pass は、イベントを生成せず、以後の Snort のルールで評価せずにパケットを通す
+  qualifiers_count: 0
+- id: F032
+  statement: ルールグループのセキュリティレベルを変えると、保護を調整しながら、Talos のルールの更新を引き続き生かせる
+  qualifiers_count: 1
+- id: F033
+  statement: 個別のルールの状態を上書きすると、その状態はポリシーに残り続ける
+  qualifiers_count: 0
+- id: F034
+  statement: 抑制するとイベントは出なくなるが、Snort は通信の処理を続けるため、性能の問題が起きる場合がある
+  qualifiers_count: 1
+- id: F035
+  statement: 抑制しても、通信を落とすルールは働き続け、イベントが出ないまま通信が落ちる場合がある
+  qualifiers_count: 1
+- id: F036
+  statement: Snort 3 では、抑制はルールごとの設定で、全てのポリシーに効く
+  qualifiers_count: 2
+- id: F037
+  statement: Snort 3 では、しきい値はルールごとの設定で、全てのポリシーに効く
+  qualifiers_count: 2
+- id: F038
+  statement: しきい値は、通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルールに向く
+  qualifiers_count: 1
+- id: F039
+  statement: 変更は、適切なアプリケーションかネットワークにルールを限るなど、いちばん狭いものを選ぶ
+  qualifiers_count: 0
+- id: F040
+  statement: 2014年の技術文書は、信頼する通信を検査なしで通す最善の方法として、侵入ポリシーを付けない Trust か Allow を挙げる
+  qualifiers_count: 2
+- id: F041
+  statement: 調整は、検知の範囲を弱めずに誤検知を減らすものとする
+  qualifiers_count: 0
+- id: F042
+  statement: Snort 3 のポリシーの編集では、変更がすぐに保存される
+  qualifiers_count: 1
+- id: F043
+  statement: ロールバックは、既存の接続を全て切り、ルーティングテーブルを初期化する
+  qualifiers_count: 0
+- id: F044
+  statement: ロールバックで戻せるのは、現在の版より前の直近10版までである
+  qualifiers_count: 1
+- id: F045
+  statement: 大きな検査の変更の前後で、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用を比べる
+  qualifiers_count: 1
+- id: F046
+  statement: LSP の更新の頻度は、毎週火曜日と木曜日である
+  qualifiers_count: 0
+- id: F047
+  statement: ルールの更新は、独自に変えた設定を上書きしない
+  qualifiers_count: 0
+- id: F048
+  statement: 手動で有効にしたルールは、今も要るかを定期的に見直す
+  qualifiers_count: 1
+- id: F049
+  statement: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  qualifiers_count: 0
+- id: F050
+  statement: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから、保護モードに移す
+  qualifiers_count: 0
+- id: F051
+  statement: EVE の遮断のしきい値が Very High のとき、悪意があると検知し、脅威の信頼度が 99% 以上の通信を遮断する
+  qualifiers_count: 1
+- id: F052
+  statement: EVE の例外は、範囲を狭く保ち、理由を書く
+  qualifiers_count: 0
+- id: F053
+  statement: EVE の例外リストは、Threat Defense の 7.6.0 版以降で使える
+  qualifiers_count: 1
+- id: F054
+  statement: Management Center 10.x では、EVE の例外リストは共通で、EVE を使う全てのアクセス制御ポリシーに効く
+  qualifiers_count: 1
+- id: F055
+  statement: ポートスキャンの検出は、検出モードと既定の感度 Medium から始める
+  qualifiers_count: 0
+- id: F056
+  statement: 感度 Medium では、NAT の機器やプロキシなど、とても活発なホストが誤検知を生む場合がある
+  qualifiers_count: 2
+- id: F057
+  statement: 感度を Low にすると誤検知は抑えられるが、遅いスキャンなど、一部のポートスキャンを見逃す場合がある
+  qualifiers_count: 1
+- id: F058
+  statement: Ignore Scanner には、確認済みの信頼できる送信元だけを、スキャンに似た通信が想定される場合に加える
+  qualifiers_count: 1
+- id: F059
+  statement: Ignore Target は、選んだホストかネットワークでポートスキャンの検出を抑えるため、控えめに使う
+  qualifiers_count: 0
+- id: F060
+  statement: ポートスキャンの防御モードには、イベントの件数が正確になり、誤検知に対処した後にだけ移す
+  qualifiers_count: 1
+- id: F061
+  statement: Security Intelligence では、新しいか信頼度の低い独自のフィードを、監視だけの設定で始め、一致を見直してから遮断にする
+  qualifiers_count: 1
+- id: F062
+  statement: Do Not Block の登録は、確認済みの例外にだけ使う
+  qualifiers_count: 1
+- id: F063
+  statement: Do Not Block のリストは Block のリストによる遮断を免除するが、一致した通信を自動で信頼も Fastpath もしない
+  qualifiers_count: 0
+- id: F064
+  statement: URL の評価が Questionable の通信の遮断は、誤検知を増やす場合があるため、厳しい方針の組織だけで使う
+  qualifiers_count: 1
+- id: F065
+  statement: URL の評価では、Untrusted の URL を遮断することが勧められている
+  qualifiers_count: 0
+- id: F066
+  statement: URL を手動で指定して例外を作るときは、例外のルールを、ほかに当たる一般のルールより上に置く
+  qualifiers_count: 0
+- id: F067
+  statement: Talos が付けた URL の分類や評価に同意できないときは、異議を申し立てられる
+  qualifiers_count: 1
+- id: F068
+  statement: AMP クラウドの判定が誤りだと分かっているファイルは、SHA-256 の値をファイルリストに加えて判定を上書きできる
+  qualifiers_count: 1
+- id: F069
+  statement: ファイルをクリーンの判定として扱うには、クリーンリストに加える
+  qualifiers_count: 0
+promises: []
+terms:
+- id: T-false-positive
+  term: 誤検知
+- id: T-miss
+  term: 検知漏れ
+- id: T-tuning
+  term: 調整
+- id: T-base-policy
+  term: 基本ポリシー
+- id: T-intrusion-policy
+  term: 侵入ポリシー
+- id: T-rule
+  term: ルール
+- id: T-recommended-rule
+  term: 推奨ルール
+- id: T-host-info
+  term: ホストの情報
+- id: T-discovery
+  term: ネットワーク検出
+- id: T-variable
+  term: 変数
+- id: T-detection-mode
+  term: 検知モード
+- id: T-prevention-mode
+  term: 防御モード
+- id: T-event
+  term: 侵入イベント
+- id: T-impact-level
+  term: 影響レベル
+- id: T-packet-view
+  term: パケットビュー
+- id: T-threshold
+  term: しきい値
+- id: T-suppression
+  term: 抑制
+- id: T-eve
+  term: EVE
+- id: T-port-scan
+  term: ポートスキャン
+- id: T-ignore-scanner
+  term: Ignore Scanner
+- id: T-ignore-target
+  term: Ignore Target
+- id: T-si
+  term: Security Intelligence
+- id: T-do-not-block
+  term: Do Not Block
+- id: T-clean-list
+  term: クリーンリスト
+- id: T-rollback
+  term: ロールバック
+- id: T-lsp
+  term: LSP
+banned: []

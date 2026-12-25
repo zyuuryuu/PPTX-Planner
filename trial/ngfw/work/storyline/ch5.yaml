@@ -1,0 +1,66 @@
+slides:
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 変更の前後で、何を比べるか
+  title: 変更の前後で比べる項目
+  point: 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる
+  qualifiers:
+  - 大きな検査の変更
+  not_copied: []
+  provenance: cited
+  from:
+  - Q5.1
+  evidence:
+  - F045
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 変更の前に戻すと、何が起きるか
+  title: ロールバックが接続に与える影響
+  point: ロールバックで設定を前の版に戻すと、既存の接続が全て切れる
+  qualifiers: []
+  not_copied:
+  - qualifier: 現在の版より前
+    reason: 要点が「前の版」と別の言い方で述べている
+  provenance: cited
+  from:
+  - Q5.1
+  evidence:
+  - F043
+  - F044
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-2
+  question: 更新の後も、独自の設定は残るか
+  title: LSP の更新と残る設定
+  point: ルールの更新は独自に変えた設定を上書きしないため、手動で有効にしたルールと例外の登録は、定期的な見直しが要る
+  qualifiers:
+  - 手動で有効にしたルール
+  not_copied: []
+  provenance: cited
+  from:
+  - Q5.2
+  evidence:
+  - F046
+  - F047
+  - F048
+  - F070
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 調整しても残る誤検知は、どうするか
+  title: 調整しても残る誤検知の扱い
+  point: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q5.3
+  evidence:
+  - F049
+new_terms: []
+issues:
+- 'ch5-s1: F042(変更がすぐに保存される)は、比べる項目という問いの答えにならないため、要点に入れていない。限定の「Snort 3」は F042 のもので、F045 にはない'
+- 'ch5-s2: F044(戻せるのは直近10版まで)は、要点を1つの主張に絞ったため、要点に入れていない。戻し方への懸念に答えるには、本文で述べる必要がある'
+- 'ch5-s4: F049 は2014年の文書による。「調整しても残る」という条件は F049 にないため、要点に入れていない'

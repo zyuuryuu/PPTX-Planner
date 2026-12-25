@@ -1,0 +1,80 @@
+slides:
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルは、何を示すのか
+  title: 影響レベルの元になる情報
+  point: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
+  qualifiers: []
+  not_copied:
+  - qualifier: 条件の1つ
+    reason: 要点の範囲に関わらない。Vulnerable になる条件の限定で、要点は個々の段階の条件を述べない
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F014
+  - F015
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルは、いつ信じられないのか
+  title: ホストの情報の不備による影響
+  point: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
+  qualifiers:
+  - 影響レベルが Unknown Target のとき
+  - NetFlow のデータから加えたホスト
+  not_copied:
+  - qualifier: 受動的な検出でホストの情報が不正確なとき
+    reason: 要点の範囲に関わらない。機器の置き場所を見直す場合の限定で、要点は置き場所に触れない
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F016
+  - F021
+  - F022
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-1
+  question: 影響レベルのほかに、何を見て確かめるか
+  title: パケットビューで見る情報
+  point: 影響レベルのほかに見る材料は、パケットビューが示す、ルールに関わるパケットの情報である
+  qualifiers:
+  - パケットの転送を無効にした機器
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F017
+  - F018
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-2
+  question: 件数の多いイベントは、何が原因か
+  title: 件数の多いイベントの原因
+  point: 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F019
+- id: ch2-s5
+  chapter: ch2
+  section: ch2-2
+  question: 件数が多ければ、ルールを止めてよいか
+  title: イベントの件数とルールの扱い
+  point: 件数が多いという理由だけで、ルールを無効にしない
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F020
+new_terms: []
+issues:
+- 'ch2-s2: 根拠の F022 は、ホストの情報が不正確なときに機器の置き場所を見直すことだけを述べる。不正確だと影響レベルが危険を正しく示さないことは、Q2.3 の答えにあるが、根拠の事実は直接には述べていない'

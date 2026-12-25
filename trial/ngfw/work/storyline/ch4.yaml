@@ -1,0 +1,170 @@
+slides:
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: EVE は、どのモードで始めるか
+  title: 監視モードから保護モードへの移行
+  point: EVE は監視モードで始め、誤検知を見直してから保護モードに移す
+  qualifiers: []
+  not_copied:
+  - qualifier: 遮断のしきい値が Very High のとき
+    reason: 要点の範囲に関わらない。要点はモードを移す順を述べ、遮断のしきい値ごとの動きには触れない
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F050
+  - F051
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: EVE の誤検知は、どう例外にするか
+  title: EVE の例外の範囲と理由
+  point: EVE の例外は、範囲を狭く保ち、理由を書く
+  qualifiers:
+  - 7.6.0 版以降
+  - Management Center 10.x
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F052
+  - F053
+  - F054
+- id: ch4-s3
+  chapter: ch4
+  section: ch4-2
+  question: ポートスキャンの検出は、どの設定で始めるか
+  title: 検出モードと感度の初期設定
+  point: ポートスキャンの検出は検出モードと感度 Medium で始め、誤検知に対処した後で防御モードへ移す
+  qualifiers:
+  - 誤検知に対処した後
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F055
+  - F060
+- id: ch4-s4
+  chapter: ch4
+  section: ch4-2
+  question: 感度を下げれば、誤検知は減るか
+  title: 感度 Low の効果と見逃し
+  point: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
+  qualifiers:
+  - 感度 Medium
+  - 場合がある
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F056
+  - F057
+- id: ch4-s5
+  chapter: ch4
+  section: ch4-2
+  question: ポートスキャンの検出から、何を外してよいか
+  title: 検出から外す送信元
+  point: Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える
+  qualifiers:
+  - スキャンに似た通信が想定される場合
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F058
+  - F059
+- id: ch4-s6
+  chapter: ch4
+  section: ch4-3
+  question: 独自のフィードは、すぐに遮断してよいか
+  title: 独自のフィードの始め方
+  point: 新しいか信頼度の低い独自のフィードは、監視だけの設定で始め、一致を見直してから遮断にする
+  qualifiers:
+  - 新しいか信頼度の低い独自のフィード
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F061
+- id: ch4-s7
+  chapter: ch4
+  section: ch4-3
+  question: 誤って遮断した宛先を、どう外すか
+  title: Do Not Block に加える宛先
+  point: 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す
+  qualifiers:
+  - 確認済みの例外
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F062
+  - F063
+- id: ch4-s8
+  chapter: ch4
+  section: ch4-4
+  question: URL の評価は、どこまで遮断するか
+  title: URL の評価と遮断の範囲
+  point: 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る
+  qualifiers:
+  - 場合がある
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F064
+  - F065
+- id: ch4-s9
+  chapter: ch4
+  section: ch4-4
+  question: URL の誤った遮断を、どう直すか
+  title: 例外のルールと異議の申し立て
+  point: URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す
+  qualifiers:
+  - 分類や評価に同意できないとき
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F066
+  - F067
+- id: ch4-s10
+  chapter: ch4
+  section: ch4-4
+  question: ファイルの誤った判定を、どう直すか
+  title: クリーンリストによる上書き
+  point: AMP クラウドの判定が誤りだと分かっているファイルは、クリーンリストに加えて判定を上書きする
+  qualifiers:
+  - 判定が誤りだと分かっているファイル
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.5
+  evidence:
+  - F068
+  - F069
+new_terms:
+- term: 監視モード
+  definition: EVE で、通信を遮断せずに、脅威の信頼度や誤検知を見直すためのモード
+- term: 保護モード
+  definition: EVE で、悪意があると検知した通信を、遮断のしきい値に応じて遮断するモード
+- term: 検出モード
+  definition: ポートスキャンの検出で、通信を遮断せずに、イベントで知らせるモード
+- term: 感度
+  definition: ポートスキャンの検出のしやすさを決める設定。低くすると誤検知は抑えられるが、見逃しが出る場合がある
+- term: 独自のフィード
+  definition: Security Intelligence で、利用する組織が自分で加える、評価の悪い宛先の一覧
+issues:
+- 'ch4-s1: 節 ch4-1 は「遮断のしきい値が Very High のとき」をスライドが述べるとしている。要点に写すと、モードを移す順までこの条件に限られて読めるため、not_copied とした。F051 の内容は本文で条件とともに述べる必要がある'
+- 'ch4-s3: 語彙表の「防御モード」の定義は、侵入防御の検査のモードだけを指し、ポートスキャンの防御モードに合わない。定義を広げるか、語を分ける必要がある'
+- 'ch4-s5: 1文に2つの主張をつながないため、Ignore Target を控えめに使うこと(F059)は要点に入れていない。本文で述べる必要がある'
+- 'new_terms: 監視モード、保護モード、検出モード、独自のフィードの定義は、材料に明文がなく、事実と章の要点の文脈から書いた。出典での確認が要る'

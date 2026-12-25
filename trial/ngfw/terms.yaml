@@ -68,7 +68,7 @@ terms:
 - id: T-prevention-mode
   term: 防御モード
   kind: noun
-  definition: Block のルールに一致した接続を落とす検査のモード
+  definition: 見つけた脅威の通信を遮断するモード。侵入防御とポートスキャンの検出にある
   defined_in: null
   no_definition: null
 - id: T-event
@@ -143,6 +143,36 @@ terms:
   definition: SHA-256 の値を登録したファイルを、クリーンの判定として扱うリスト
   defined_in: null
   no_definition: null
+- id: T-eve-monitor
+  term: 監視モード
+  kind: noun
+  definition: EVE で、通信を遮断せずに、結果だけを見るモード
+  defined_in: null
+  no_definition: null
+- id: T-eve-protect
+  term: 保護モード
+  kind: noun
+  definition: EVE で、脅威の信頼度がしきい値以上の通信を遮断するモード
+  defined_in: null
+  no_definition: null
+- id: T-scan-detect
+  term: 検出モード
+  kind: noun
+  definition: ポートスキャンの検出で、通信を遮断せずに、イベントを出すモード
+  defined_in: null
+  no_definition: null
+- id: T-sensitivity
+  term: 感度
+  kind: noun
+  definition: ポートスキャンをどれだけ見つけやすくするかの段階。Low、Medium、High がある
+  defined_in: null
+  no_definition: null
+- id: T-custom-feed
+  term: 独自のフィード
+  kind: noun
+  definition: Security Intelligence に、利用する組織が自分で加える、宛先の一覧
+  defined_in: null
+  no_definition: null
 - id: T-rollback
   term: ロールバック
   kind: noun
@@ -156,60 +186,138 @@ terms:
   defined_in: null
   no_definition: null
 allowed:
+- AMP
+- Alert
+- Allow
+- Balanced
+- Cisco
+- Connectivity
+- Disable
+- EXTERNAL
+- Fastpath
 - HOME
+- Low
 - Medium
 - NET
+- Pass
+- Questionable
+- Security
+- Snort
+- Trust
 - URL
+- Untrusted
+- Vulnerable
+- and
+- any
+- アプリケーション
+- アラート
 - イベント
+- クラウド
+- サポート
+- スキャナ
+- スキャン
+- スループット
+- セキュリティ
+- データ
 - ネットワーク
 - パケット
+- ファイアウォール
 - ファイル
-- フィード
-- モード
 - 一致
+- 一般
+- 一部
+- 上
+- 上書
+- 下
+- 不備
+- 与
+- 代表的
+- 以後
 - 件数
+- 似
+- 低
 - 使
+- 使用
 - 例外
+- 侵入
 - 侵入防御
 - 保
-- 保護
+- 信頼
+- 信頼度
+- 値
+- 働
+- 元
 - 全
+- 公式
 - 出
+- 分
+- 分類
 - 切
+- 初期設定
 - 判定
 - 判断
 - 前
 - 前後
 - 加
+- 効果
 - 動作
+- 勧
 - 原因
+- 厳
 - 合
 - 土台
+- 報告
+- 場合
+- 変
 - 変更
+- 外
 - 多
+- 大
 - 始
 - 守
 - 定期的
 - 宛先
+- 実行
+- 害
+- 対処
 - 影響
 - 後
 - 悪
+- 情報
 - 想定
-- 感度
 - 戻
 - 手
+- 手動
+- 扱
+- 技術
+- 抑
+- 挙
 - 接続
 - 推奨
 - 攻撃
 - 整
+- 文書
+- 新
+- 新旧
 - 方
 - 方法
+- 方針
 - 既存
+- 既定
+- 時期
 - 更新
 - 書
+- 有効
+- 材料
+- 条件
+- 条件付
+- 案内
 - 検出
 - 検査
 - 検知
+- 検討
+- 機能
+- 止
 - 残
 - 段階
 - 比
@@ -217,34 +325,57 @@ allowed:
 - 洗
 - 減
 - 無効
+- 版
+- 状態
 - 独自
 - 狭
 - 理由
 - 申
 - 異議
+- 登録
 - 監視
 - 直
 - 確
 - 確認
 - 確認済
+- 示
 - 移
+- 移行
 - 種類
 - 立
 - 範囲
+- 組織
+- 絞
+- 続
+- 置
+- 脆弱性
+- 自作
+- 落
+- 複数
+- 要
 - 見
 - 見分
 - 見直
+- 見逃
 - 設定
+- 設定値
 - 評価
 - 誤
+- 資源
 - 起
+- 足
 - 踏
 - 送信元
 - 通信
 - 違
+- 適切
 - 適用
 - 遮断
 - 選
+- 避
+- 関
+- 関連
+- 限
 - 集
 - 項目
 - 順
