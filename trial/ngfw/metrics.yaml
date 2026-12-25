@@ -153,3 +153,25 @@ calls:
   seconds: 21
   note: ch5
   at: 2026-12-25T00:37Z
+- stage: 5
+  task: inspect-proof
+  role: inspector
+  kind: agent
+  model: claude-sonnet-5-5
+  tokens: 126034
+  usage: null
+  tool_uses: 7
+  seconds: 119
+  note: null
+  at: 2026-12-25T00:40Z
+- stage: 5
+  task: restore-point-from-proof
+  role: inspector
+  kind: agent
+  model: claude-sonnet-5-5
+  tokens: 19123
+  usage: null
+  tool_uses: 3
+  seconds: 12
+  note: null
+  at: 2026-12-25T00:40Z

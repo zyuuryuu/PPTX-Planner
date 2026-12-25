@@ -21,7 +21,7 @@ terms:
   term: 基本ポリシー
   kind: noun
   definition: 侵入ポリシーの土台として選ぶ、Cisco が付属で出すポリシー
-  defined_in: null
+  defined_in: ch1-s1
   no_definition: null
 - id: T-intrusion-policy
   term: 侵入ポリシー
@@ -39,37 +39,37 @@ terms:
   term: 推奨ルール
   kind: noun
   definition: ホストの情報をもとに、有効にするルールを提案する機能
-  defined_in: null
+  defined_in: ch1-s4
   no_definition: null
 - id: T-host-info
   term: ホストの情報
   kind: noun
   definition: ネットワーク検出が集めた、ホストの OS、サービス、脆弱性などの情報
-  defined_in: null
+  defined_in: ch1-s4
   no_definition: null
 - id: T-discovery
   term: ネットワーク検出
   kind: noun
   definition: 通信を見て、ホストやアプリケーションの情報を集める機能
-  defined_in: null
+  defined_in: ch1-s4
   no_definition: null
 - id: T-variable
   term: 変数
   kind: noun
   definition: ルールが対象のネットワークやポートを指すために使う値
-  defined_in: null
+  defined_in: ch1-s2
   no_definition: null
 - id: T-detection-mode
   term: 検知モード
   kind: noun
   definition: Block のルールに一致しても、イベントだけを出す検査のモード
-  defined_in: null
+  defined_in: ch1-s5
   no_definition: null
 - id: T-prevention-mode
   term: 防御モード
   kind: noun
   definition: 見つけた脅威の通信を遮断するモード。侵入防御とポートスキャンの検出にある
-  defined_in: null
+  defined_in: ch1-s5
   no_definition: null
 - id: T-event
   term: 侵入イベント
@@ -81,31 +81,31 @@ terms:
   term: 影響レベル
   kind: noun
   definition: 侵入のデータと、ホストの情報や脆弱性との関連を示す段階
-  defined_in: null
+  defined_in: ch2-s1
   no_definition: null
 - id: T-packet-view
   term: パケットビュー
   kind: noun
   definition: 侵入イベントを起こしたパケットの情報を示す画面
-  defined_in: null
+  defined_in: ch2-s3
   no_definition: null
 - id: T-threshold
   term: しきい値
   kind: noun
   definition: 一定の時間に出すイベントの件数を限る設定
-  defined_in: null
+  defined_in: ch3-s4
   no_definition: null
 - id: T-suppression
   term: 抑制
   kind: noun
   definition: ルールか、送信元か宛先ごとに、イベントを出さない設定
-  defined_in: null
+  defined_in: ch3-s4
   no_definition: null
 - id: T-eve
   term: EVE
   kind: noun
   definition: 暗号化された通信を復号せずに見て、送信元のアプリケーションや脅威を推定する機能
-  defined_in: null
+  defined_in: ch4-s1
   no_definition: null
 - id: T-port-scan
   term: ポートスキャン
@@ -117,73 +117,73 @@ terms:
   term: Ignore Scanner
   kind: noun
   definition: ポートスキャンの検出で、送信元として無視するホストのリスト
-  defined_in: null
+  defined_in: ch4-s5
   no_definition: null
 - id: T-ignore-target
   term: Ignore Target
   kind: noun
   definition: ポートスキャンの検出で、宛先として無視するホストのリスト
-  defined_in: null
+  defined_in: ch4-s5
   no_definition: null
 - id: T-si
   term: Security Intelligence
   kind: noun
   definition: 評価の悪い IP アドレス、URL、ドメインの通信を、早い段階で遮断する機能
-  defined_in: null
+  defined_in: ch4-s6
   no_definition: null
 - id: T-do-not-block
   term: Do Not Block
   kind: noun
   definition: Security Intelligence の遮断から外す、IP アドレスや URL のリスト
-  defined_in: null
+  defined_in: ch4-s7
   no_definition: null
 - id: T-clean-list
   term: クリーンリスト
   kind: noun
   definition: SHA-256 の値を登録したファイルを、クリーンの判定として扱うリスト
-  defined_in: null
+  defined_in: ch4-s10
   no_definition: null
 - id: T-eve-monitor
   term: 監視モード
   kind: noun
   definition: EVE で、通信を遮断せずに、結果だけを見るモード
-  defined_in: null
+  defined_in: ch4-s1
   no_definition: null
 - id: T-eve-protect
   term: 保護モード
   kind: noun
   definition: EVE で、脅威の信頼度がしきい値以上の通信を遮断するモード
-  defined_in: null
+  defined_in: ch4-s1
   no_definition: null
 - id: T-scan-detect
   term: 検出モード
   kind: noun
   definition: ポートスキャンの検出で、通信を遮断せずに、イベントを出すモード
-  defined_in: null
+  defined_in: ch4-s3
   no_definition: null
 - id: T-sensitivity
   term: 感度
   kind: noun
   definition: ポートスキャンをどれだけ見つけやすくするかの段階。Low、Medium、High がある
-  defined_in: null
+  defined_in: ch4-s3
   no_definition: null
 - id: T-custom-feed
   term: 独自のフィード
   kind: noun
   definition: Security Intelligence に、利用する組織が自分で加える、宛先の一覧
-  defined_in: null
+  defined_in: ch4-s6
   no_definition: null
 - id: T-rollback
   term: ロールバック
   kind: noun
   definition: 機器の設定を、前に配備した版に戻す操作
-  defined_in: null
+  defined_in: ch5-s2
   no_definition: null
 - id: T-lsp
   term: LSP
   kind: noun
   definition: Snort 3 のルールの更新をまとめたパッケージ
-  defined_in: null
+  defined_in: ch5-s3
   no_definition: null
 allowed:
 - AMP
@@ -215,7 +215,6 @@ allowed:
 - クラウド
 - サポート
 - スキャナ
-- スキャン
 - スループット
 - セキュリティ
 - データ
@@ -223,6 +222,7 @@ allowed:
 - パケット
 - ファイアウォール
 - ファイル
+- ホスト
 - モード
 - 一般
 - 一部
@@ -235,7 +235,6 @@ allowed:
 - 代表的
 - 以後
 - 件数
-- 似
 - 低
 - 使
 - 使用
@@ -295,6 +294,7 @@ allowed:
 - 抑
 - 挙
 - 接続
+- 控
 - 推奨
 - 攻撃
 - 整

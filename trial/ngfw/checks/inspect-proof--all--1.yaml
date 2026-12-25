@@ -1,0 +1,529 @@
+# checks/inspect-proof--all--1.yaml
+# model は作業票の指定。実行環境が示すモデルIDは claude-sonnet-5-6。
+# 参考(上の検査IDの条件に当たらない、事実との照合の指摘。合否に数えていない):
+#   ch1-s3 focus「場合に限って」: F007 の quote に限定(のみ)はない
+#   ch1-s5 show の3段目: F013 の「might want(方法がある)」を、防御モードの前の確認事項にしている
+#   ch2-s2 show: F016 の quote の「送信元か宛先の」が落ちている(statement でも落ちている)
+#   ch3-s3 focus「残すは Alert の1つだけ」: Block もアラートを出す(F012)
+#   ch3-s4 show: F034、F035 は2014年の文書だが年の表示がなく、7.2 版の例と並ぶ
+#   ch4-s10 show、focus: 要点の「害のない」が落ち、F069 の「クリーンの判定として扱う」が「判定に変わる」になっている
+#   ch5-s3 show: F047(ルールの更新)の起点が、例外の登録の枝にもかかる
+task: inspect-proof
+target: 05-proof.yaml
+commit: 514e45d
+round: 1
+model: claude-sonnet-5-5
+results:
+- check: K05-05
+  item: ch1-s1
+  verdict: pass
+  quote: 'real: false / 左に Balanced Security and Connectivity、右に Maximum Detection を'
+- check: K05-05
+  item: ch1-s2
+  verdict: pass
+  quote: 'real: false / 左に変更前、右に変更後を置き、「HOME_NET の値」の行で比べる。左は既定値の「any」、右は「ファイアウォールが守'
+- check: K05-05
+  item: ch1-s3
+  verdict: pass
+  quote: 'real: false / 左に 10.1 版の文書(Threat Protection Best Practices)、右に 7.3 版の文書(I'
+- check: K05-05
+  item: ch1-s4
+  verdict: pass
+  quote: 'real: false / 左から右に3段で並べ、段ごとに、行うことと確かめることを書く。1段目は「ネットワーク検出で、代表的なホストの情報を集める'
+- check: K05-05
+  item: ch1-s5
+  verdict: pass
+  quote: 'real: false / 左から右に3段で並べ、段ごとに、行うことと確かめることを書く。1段目は「検知モードで、Block のルールをアラートだけ'
+- check: K05-05
+  item: ch2-s1
+  verdict: pass
+  quote: 'real: false / 中央に「影響レベル」を置き、周りの「侵入のデータ」「ネットワーク検出のデータ」「脆弱性の情報」の3つと線で結ぶ。下に、V'
+- check: K05-05
+  item: ch2-s2
+  verdict: pass
+  quote: 'real: false / 左に原因、右に結果を置き、矢印で結ぶ。主な行は「NetFlow のデータから加えたホスト」→「OS の情報がない」→「影'
+- check: K05-05
+  item: ch2-s3
+  verdict: pass
+  quote: 'real: false / 問い「パケットの転送を無効にした機器のイベントか」を1つ置き、2つに分ける。「いいえ」の先に「パケットビューで、イベント'
+- check: K05-05
+  item: ch2-s4
+  verdict: pass
+  quote: 'real: false / 「件数の多い侵入イベント」を上に置き、下に、判断する原因の候補を6つに分けて並べる。候補は「攻撃」「脆弱なサービス」「想'
+- check: K05-05
+  item: ch2-s5
+  verdict: pass
+  quote: 'real: false / 「件数が多いという理由だけで、ルールを無効にしない」の1文を、中央に大きく置く'
+- check: K05-05
+  item: ch3-s1
+  verdict: pass
+  quote: 'real: false / 左に Fastpath、右に Trust を置き、同じ2行で比べる。1行目は設定する所で、左が「プレフィルタ」、右が「ア'
+- check: K05-05
+  item: ch3-s2
+  verdict: pass
+  quote: 'real: false / 左から問いを2つ並べる。1つ目は「信頼できる通信か」、2つ目は「セキュリティ機能の効果がない通信か」。両方が「はい」のと'
+- check: K05-05
+  item: ch3-s3
+  verdict: pass
+  quote: 'real: false / Alert、Disable、Pass の3つを上から並べ、それぞれに侵入イベントの有無と通信の扱いを書く。Alert は'
+- check: K05-05
+  item: ch3-s4
+  verdict: pass
+  quote: 'real: false / 左にしきい値、右に抑制を置き、同じ2行で比べる。1行目は減らすもので、左右とも「侵入イベント」。2行目はイベントの出方で'
+- check: K05-05
+  item: ch3-s5
+  verdict: pass
+  quote: 'real: false / 中央に「いちばん狭い変更を選ぶ」と大きく書く。すぐ下に、狭い変更の例として「ルールを、適切なアプリケーションかネットワー'
+- check: K05-05
+  item: ch3-s6
+  verdict: pass
+  quote: 'real: false / 左に2014年の技術文書(2014-07-10)、右に新しい文書(10.1 版、2026-09)を置き、同じ2行で比べる'
+- check: K05-05
+  item: ch4-s1
+  verdict: pass
+  quote: 'real: false / 左から右に3段で並べる。1段目は「監視モードで始める」、2段目は「見直す」で、確かめる項目としてプロセス名、脅威の信頼度'
+- check: K05-05
+  item: ch4-s2
+  verdict: pass
+  quote: 'real: false / 確かめる項目を4つ並べる。範囲は「狭く保つ」、理由は「書く」、使える版は「Threat Defense 7.6.0 版以'
+- check: K05-05
+  item: ch4-s3
+  verdict: pass
+  quote: 'real: false / 左から右に4段で並べる。1段目は「検出モードと既定の感度 Medium で始める」、2段目は「イベントの件数が正確かを確'
+- check: K05-05
+  item: ch4-s4
+  verdict: pass
+  quote: 'real: false / 左に感度 Medium、右に感度 Low を置き、同じ2行で比べる。「誤検知」の行は、Medium が「生む場合がある」'
+- check: K05-05
+  item: ch4-s5
+  verdict: pass
+  quote: 'real: false / 左に Ignore Scanner、右に Ignore Target を置き、同じ2行で比べる。「指定するもの」の行は、'
+- check: K05-05
+  item: ch4-s6
+  verdict: pass
+  quote: 'real: false / 左から右に3段で並べる。始点に「新しいか信頼度の低い独自のフィード」と書く。1段目は「監視だけの設定で始める」、2段目は'
+- check: K05-05
+  item: ch4-s7
+  verdict: pass
+  quote: 'real: false / 左から右に3段で並べる。1段目は「誤って遮断した宛先が、確認済みの例外かを確かめる」、2段目は「確認済みの例外だけを D'
+- check: K05-05
+  item: ch4-s8
+  verdict: pass
+  quote: 'real: false / 左に Untrusted、右に Questionable を置き、「遮断の扱い」の行で比べる。左は「遮断することが勧めら'
+- check: K05-05
+  item: ch4-s9
+  verdict: pass
+  quote: 'real: false / 左に例外のルール、右に異議の申し立てを置き、同じ2行で比べる。「使う場面」の行は、左が「URL を手動で指定して例外を作'
+- check: K05-05
+  item: ch4-s10
+  verdict: pass
+  quote: 'real: false / 左に上書きの前、右に上書きの後を置き、同じ2行で比べる。「クリーンリスト」の行は、左が「登録なし」、右が「ファイルの S'
+- check: K05-05
+  item: ch5-s1
+  verdict: pass
+  quote: 'real: false / 表の行に、イベントの件数、アプリケーションの状態、スループット、Snort の資源の使用の4つを置く。列は左を「変更の前'
+- check: K05-05
+  item: ch5-s2
+  verdict: pass
+  quote: 'real: false / 左に原因の「ロールバックで設定を前の版に戻す」、右に結果の「既存の接続が全て切れる」を置き、左から右への矢印1本で結ぶ。'
+- check: K05-05
+  item: ch5-s3
+  verdict: pass
+  quote: 'real: false / 起点に「独自に変えた設定は、ルールの更新で上書きされない(7.6 版)」を置く。問いは「残っている設定はどちらか」の1つ'
+- check: K05-05
+  item: ch5-s4
+  verdict: pass
+  quote: 'real: false / 「害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する」の1文を中央に大きく置き、「Cisco の'
+- check: K05-12
+  item: ch1-s1
+  verdict: pass
+  quote: 'holds: [''opposed'', ''comparable'', ''emphasized'']'
+- check: K05-12
+  item: ch1-s2
+  verdict: pass
+  quote: 'holds: [''opposed'', ''comparable'', ''ordered'']'
+- check: K05-12
+  item: ch1-s3
+  verdict: pass
+  quote: 'holds: [''opposed'', ''comparable'']'
+- check: K05-12
+  item: ch1-s4
+  verdict: pass
+  quote: 'holds: [''ordered'']'
+- check: K05-12
+  item: ch1-s5
+  verdict: pass
+  quote: 'holds: [''ordered'']'
+- check: K05-12
+  item: ch2-s1
+  verdict: pass
+  quote: 'holds: [''connected'']'
+- check: K05-12
+  item: ch2-s2
+  verdict: pass
+  quote: 'holds: [''causal'']'
+- check: K05-12
+  item: ch2-s3
+  verdict: pass
+  quote: 'holds: [''ordered'', ''opposed'']'
+- check: K05-12
+  item: ch2-s4
+  verdict: pass
+  quote: 'holds: [''causal'', ''grouped'']'
+- check: K05-12
+  item: ch2-s5
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-12
+  item: ch3-s1
+  verdict: pass
+  quote: 'holds: [''comparable'', ''opposed'']'
+- check: K05-12
+  item: ch3-s2
+  verdict: pass
+  quote: 'holds: [''ordered'', ''connected'']'
+- check: K05-12
+  item: ch3-s3
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-12
+  item: ch3-s4
+  verdict: pass
+  quote: 'holds: [''comparable'', ''opposed'']'
+- check: K05-12
+  item: ch3-s5
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-12
+  item: ch3-s6
+  verdict: fail
+  quote: 'holds: [''comparable'', ''opposed'']'
+  reason: comparable と opposed が成り立たない。左(F040)は信頼する通信の通し方、右(F039)は調整で変更を選ぶ基準で、同じ観点で述べていない。2つが対立するとも出典は述べない
+- check: K05-12
+  item: ch4-s1
+  verdict: pass
+  quote: 'holds: [''ordered'']'
+- check: K05-12
+  item: ch4-s2
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-12
+  item: ch4-s3
+  verdict: pass
+  quote: 'holds: [''ordered'']'
+- check: K05-12
+  item: ch4-s4
+  verdict: pass
+  quote: 'holds: [''comparable'', ''opposed'']'
+- check: K05-12
+  item: ch4-s5
+  verdict: pass
+  quote: 'holds: [''comparable'', ''emphasized'']'
+- check: K05-12
+  item: ch4-s6
+  verdict: pass
+  quote: 'holds: [''ordered'']'
+- check: K05-12
+  item: ch4-s7
+  verdict: pass
+  quote: 'holds: [''ordered'']'
+- check: K05-12
+  item: ch4-s8
+  verdict: pass
+  quote: 'holds: [''comparable'', ''emphasized'']'
+- check: K05-12
+  item: ch4-s9
+  verdict: pass
+  quote: 'holds: [''comparable'', ''distinct-kinds'']'
+- check: K05-12
+  item: ch4-s10
+  verdict: pass
+  quote: 'holds: [''opposed'', ''ordered'', ''comparable'', ''emphasized'']'
+- check: K05-12
+  item: ch5-s1
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-12
+  item: ch5-s2
+  verdict: pass
+  quote: 'holds: [''causal'']'
+- check: K05-12
+  item: ch5-s3
+  verdict: fail
+  quote: 'holds: [''ordered'', ''connected'']'
+  reason: ordered が成り立たない。手動で有効にしたルールと例外の登録、更新で上書きされないことと見直しの間に、出典が述べる順序はない
+- check: K05-12
+  item: ch5-s4
+  verdict: pass
+  quote: 'holds: []'
+- check: K05-13
+  item: ch1-s1
+  verdict: pass
+  quote: 'relation: contrast-options / 基本ポリシーには、公式の文書が推奨する Balanced Security and Connectivity を選ぶ'
+- check: K05-13
+  item: ch1-s2
+  verdict: pass
+  quote: 'relation: contrast-before-after / HOME_NET の値は、既定の any から、ファイアウォールが守るネットワークに変える'
+- check: K05-13
+  item: ch1-s3
+  verdict: pass
+  quote: 'relation: contrast-options / EXTERNAL_NET の変更は、公式の文書により、避ける案内と条件付きで検討する案内に分かれる'
+- check: K05-13
+  item: ch1-s4
+  verdict: pass
+  quote: 'relation: process / 推奨ルールは、ネットワーク検出が代表的なホストの情報を集めた後に実行する'
+- check: K05-13
+  item: ch1-s5
+  verdict: pass
+  quote: 'relation: process / 検知モードでは、防御モードを選ぶ前に、誤検知の多い Block のルールを通信を止めずに見つけられる'
+- check: K05-13
+  item: ch2-s1
+  verdict: pass
+  quote: 'relation: structure / 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す'
+- check: K05-13
+  item: ch2-s2
+  verdict: pass
+  quote: 'relation: causality / ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある'
+- check: K05-13
+  item: ch2-s3
+  verdict: pass
+  quote: 'relation: branching-flow / パケットビューは、パケットの転送を無効にした機器を除き、ルールに関わるパケットの情報を示す'
+- check: K05-13
+  item: ch2-s4
+  verdict: pass
+  quote: 'relation: structure / 件数の多い侵入イベントには、攻撃のほか、アプリケーションの想定どおりの動作や変数の誤りという原因もある'
+- check: K05-13
+  item: ch2-s5
+  verdict: pass
+  quote: 'relation: statement / 件数が多いという理由だけで、ルールを無効にしない'
+- check: K05-13
+  item: ch3-s1
+  verdict: pass
+  quote: 'relation: contrast-options / Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す'
+- check: K05-13
+  item: ch3-s2
+  verdict: pass
+  quote: 'relation: branching-flow / Fastpath は、スキャナのように信頼でき、セキュリティ機能の効果がない通信に使う'
+- check: K05-13
+  item: ch3-s3
+  verdict: pass
+  quote: 'relation: list / Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない'
+- check: K05-13
+  item: ch3-s4
+  verdict: pass
+  quote: 'relation: contrast-options / しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける'
+- check: K05-13
+  item: ch3-s5
+  verdict: pass
+  quote: 'relation: statement / 方法が複数あれば、ルールを適切なアプリケーションかネットワークに限るような、いちばん狭い変更を選ぶ'
+- check: K05-13
+  item: ch3-s6
+  verdict: pass
+  quote: 'relation: contrast-options / 2014年の文書は信頼する通信を検査なしで通す方法を、新しい文書は影響の範囲がいちばん狭い変更を挙げる'
+- check: K05-13
+  item: ch4-s1
+  verdict: pass
+  quote: 'relation: process / EVE は監視モードで始め、誤検知を見直してから保護モードに移す'
+- check: K05-13
+  item: ch4-s2
+  verdict: pass
+  quote: 'relation: list / EVE の例外は、範囲を狭く保ち、理由を書く'
+- check: K05-13
+  item: ch4-s3
+  verdict: pass
+  quote: 'relation: process / ポートスキャンは検出モードと感度 Medium で始め、件数を確かめ、誤検知に対処した後、防御モードへ移す'
+- check: K05-13
+  item: ch4-s4
+  verdict: pass
+  quote: 'relation: contrast-options / 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある'
+- check: K05-13
+  item: ch4-s5
+  verdict: fail
+  quote: 'relation: contrast-options / Ignore Scanner には、スキャンに似た通信が想定される場合に、確認済みの信頼できる送信元だけを加える'
+  reason: 要点は Ignore Scanner への加え方という1つの決まりを述べる。2案の対比(AとBのどちらを選ぶか)を述べていない
+- check: K05-13
+  item: ch4-s6
+  verdict: pass
+  quote: 'relation: process / Security Intelligence の新しいか信頼度の低い独自のフィードは、監視だけで始め、見直して遮断に移す'
+- check: K05-13
+  item: ch4-s7
+  verdict: pass
+  quote: 'relation: process / 誤って遮断した宛先は、確認済みの例外だけを Do Not Block に加えて遮断から外す'
+- check: K05-13
+  item: ch4-s8
+  verdict: pass
+  quote: 'relation: contrast-options / 遮断する URL の評価は Untrusted までとし、Questionable は厳しい方針の組織に限る'
+- check: K05-13
+  item: ch4-s9
+  verdict: pass
+  quote: 'relation: contrast-options / URL の誤った遮断は、一般のルールより上に置いた例外のルールか、分類や評価への異議の申し立てで直す'
+- check: K05-13
+  item: ch4-s10
+  verdict: pass
+  quote: 'relation: contrast-before-after / AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする'
+- check: K05-13
+  item: ch5-s1
+  verdict: pass
+  quote: 'relation: list / 大きな検査の変更の前後で、イベントの件数やアプリケーションの状態、スループット、Snort の資源の使用を比べる'
+- check: K05-13
+  item: ch5-s2
+  verdict: pass
+  quote: 'relation: causality / ロールバックで設定を前の版に戻すと、既存の接続が全て切れる'
+- check: K05-13
+  item: ch5-s3
+  verdict: fail
+  quote: 'relation: branching-flow / 手動で有効にしたルールと例外の登録は、今も要るかを定期的に見直す'
+  reason: 要点は2つの対象を同じく定期的に見直すという決まりを述べる。条件で分かれる処理の流れではなく、2つの枝は同じ行き先になる
+- check: K05-13
+  item: ch5-s4
+  verdict: pass
+  quote: 'relation: statement / 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する'
+- check: K05-14
+  item: ch1-s1
+  verdict: fail
+  quote: 選ぶときの注意として「有効なルールが多い基本ポリシーほど、導入後に誤検知を減らす調整が多く要る見込み(7.3 版)」を添える
+  reason: 有効なルールの数と調整の量の注意は、focus(推奨される基本ポリシーと、Maximum Detection の推奨の範囲)に関係しない。抜いても要点は成り立つ
+- check: K05-14
+  item: ch1-s2
+  verdict: pass
+  quote: HOME_NET の値が、既定の any から、ファイアウォールが守るネットワークに変わること
+- check: K05-14
+  item: ch1-s3
+  verdict: pass
+  quote: EXTERNAL_NET の変更を、10.1 版の文書は避けるよう案内し、7.3 版の文書は、内部の機器で誤検知が多すぎる場合に限って検討するよう案内すること
+- check: K05-14
+  item: ch1-s4
+  verdict: pass
+  quote: 推奨ルールの実行が、代表的なホストの情報を集める段の後に来ること
+- check: K05-14
+  item: ch1-s5
+  verdict: pass
+  quote: 防御モードを選ぶ段より前に、アラートだけが出る検知モードで、誤検知の多い Block のルールが見つかること
+- check: K05-14
+  item: ch2-s1
+  verdict: pass
+  quote: 影響レベルは、侵入のデータだけでなく、ネットワーク検出のデータと脆弱性の情報を合わせた3つの関連で決まること
+- check: K05-14
+  item: ch2-s2
+  verdict: pass
+  quote: Vulnerable でない影響レベルの裏に、OS の情報がない、ネットワークマップにないという、ホストの情報の不足がある場合があること
+- check: K05-14
+  item: ch2-s3
+  verdict: pass
+  quote: パケットビューでパケットの情報を見られるかどうかが、機器がパケットの転送を無効にしているかで分かれること
+- check: K05-14
+  item: ch2-s4
+  verdict: pass
+  quote: 6つの候補のうち「攻撃」は1つで、想定どおりのアプリケーションの動作や変数の誤りも、件数の多い侵入イベントの原因になること
+- check: K05-14
+  item: ch2-s5
+  verdict: pass
+  quote: 件数の多さだけでは、ルールを無効にする理由にならないこと
+- check: K05-14
+  item: ch3-s1
+  verdict: pass
+  quote: 外れるものの行で、Fastpath は以後の全て、Trust は侵入の検査とネットワーク検出の2つだけと、範囲が違うこと
+- check: K05-14
+  item: ch3-s2
+  verdict: pass
+  quote: 信頼できるだけでは Fastpath に進まず、セキュリティ機能の効果がないことも満たして初めて進むこと
+- check: K05-14
+  item: ch3-s3
+  verdict: pass
+  quote: イベントの有無の欄で「残す」は Alert の1つだけで、Disable と、自作のルールで使う Pass は「残さない」こと
+- check: K05-14
+  item: ch3-s4
+  verdict: fail
+  quote: '例: Snort 3 の全体のしきい値は、ルールと宛先の IP アドレスごとに60秒に1件まで'
+  reason: 全体のしきい値(F071)の例は、focus(減らすのは侵入イベント、抑制しても通信は落ちる)に関係しない。比べている「ルールごとのしきい値」とは別の固定の設定でもある
+- check: K05-14
+  item: ch3-s5
+  verdict: pass
+  quote: 方法を選ぶ基準は変更の狭さで、ルールを適切なアプリケーションかネットワークに限ることがその例であること
+- check: K05-14
+  item: ch3-s6
+  verdict: pass
+  quote: 挙げる方法が、2014年の文書では信頼する通信を検査なしで通すこと、新しい文書ではいちばん狭い変更を選ぶことと、違っていること
+- check: K05-14
+  item: ch4-s1
+  verdict: pass
+  quote: 監視モードと保護モードの間に、誤検知などの見直しが入ること
+- check: K05-14
+  item: ch4-s2
+  verdict: fail
+  quote: 使える版は「Threat Defense 7.6.0 版以降」、効く先は
+  reason: 使える版と効く先は、focus(範囲を狭く保ち、理由を書く)に関係しない
+- check: K05-14
+  item: ch4-s3
+  verdict: pass
+  quote: 防御モードへ移すのは、件数の確認と誤検知への対処の両方が済んだ後だけであること
+- check: K05-14
+  item: ch4-s4
+  verdict: pass
+  quote: Low は誤検知を抑える代わりに、遅いスキャンなど一部のポートスキャンを見逃す場合があること
+- check: K05-14
+  item: ch4-s5
+  verdict: fail
+  quote: 右に Ignore Target を置き、同じ2行で比べる
+  reason: Ignore Target の列は、focus(Ignore Scanner に加える条件と送信元)に関係しない。抜いても要点は成り立つ
+- check: K05-14
+  item: ch4-s6
+  verdict: pass
+  quote: 新しいか信頼度の低い独自のフィードは、一致を見直すまで遮断にしないこと
+- check: K05-14
+  item: ch4-s7
+  verdict: pass
+  quote: Do Not Block に加えて遮断から外すのは、確認済みの例外だけであること
+- check: K05-14
+  item: ch4-s8
+  verdict: pass
+  quote: 勧められている遮断は Untrusted で、Questionable の遮断は厳しい方針の組織に限ること
+- check: K05-14
+  item: ch4-s9
+  verdict: pass
+  quote: 自分で例外を作るならルールを一般のルールより上に置き、分類や評価に同意できないなら異議を申し立てること
+- check: K05-14
+  item: ch4-s10
+  verdict: pass
+  quote: 判定が誤りだと分かっているファイルは、クリーンリストに加えると、クリーンの判定に変わること
+- check: K05-14
+  item: ch5-s1
+  verdict: pass
+  quote: 大きな検査の変更では、4つの項目のどれも、変更の前と後の両方を見て比べること
+- check: K05-14
+  item: ch5-s2
+  verdict: fail
+  quote: 戻せるのは、現在の版より前の直近10版まで
+  reason: 「直近10版まで」は、focus(既存の接続が全て切れる)に関係しない
+- check: K05-14
+  item: ch5-s3
+  verdict: fail
+  quote: 起点に「独自に変えた設定は、ルールの更新で上書きされない(7.6 版)」を置く
+  reason: 起点の「ルールの更新で上書きされない」は、focus(2つの枝が定期的な見直しに行き着く)に関係しない
+- check: K05-14
+  item: ch5-s4
+  verdict: pass
+  quote: 害のない通信でアラートを出すルールの報告先が、Cisco の技術サポートであること
+- check: K05-15
+  item: ch2-s1
+  verdict: pass
+  quote: 'axis: 影響レベルの元になる情報の種類'
+- check: K05-15
+  item: ch2-s4
+  verdict: fail
+  quote: 'axis: 件数の多い侵入イベントの原因の種類'
+  reason: 6項目が重ならないと言えない。スキャナの通信や脆弱なサービスへの通信は「攻撃」にも入りうる。項目の数も軸から決まらない
+- check: K05-15
+  item: ch3-s3
+  verdict: fail
+  quote: 'axis: 侵入イベントを残すかどうか'
+  reason: 軸は「侵入イベントを残すかどうか」だが、3つを選ぶ基準にならない。F012 ではイベントを残す Block が外れており、項目の数が軸から決まらない
+- check: K05-15
+  item: ch4-s2
+  verdict: fail
+  quote: 'axis: 例外を作るときに確かめる項目'
+  reason: 4項目が同じ水準でない。範囲と理由は行う作業、使える版と効く先は製品の条件である
+- check: K05-15
+  item: ch5-s1
+  verdict: pass
+  quote: 'axis: 変更の前後で比べる項目'
