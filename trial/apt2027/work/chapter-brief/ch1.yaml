@@ -232,7 +232,9 @@ slides:
   point_from: section
   provenance: proposal
   from: []
-  evidence: []
+  evidence:
+  - F213
+  - F203
   required: null
   objection: null
   contradiction: null
@@ -241,7 +243,9 @@ slides:
     real: false
     show: 8件の予測を行に置き、確度の高い順にまとめ、予測、確度、外れたと判断する条件を示すスライドの3列で比べる表。「高い」は5件で、脆弱性の悪用が入口の首位を保つ(ch3-s4)、中国系が境界の機器から日本の組織へ侵入する(ch4-s3)、北朝鮮系が採用と開発者から日本の組織へ侵入する(ch4-s6)、北朝鮮系の窃取額が10億ドル以上になる(ch4-s6)、ロシア系がウクライナの組織への攻撃を続ける(ch4-s8)とする。「やや高い」は1件で、イラン系が産業用の制御装置への攻撃を続ける(ch4-s9)とする。「ごく低い」は2件で、自律した攻撃が主流になる(ch3-s4)、中国系などが日本の重要インフラを止める破壊が公表される(ch4-s3)とする
     focus: 確度は「高い」から「ごく低い」まで予測ごとに違い、8件のどれにも、外れたと判断する条件を示すスライドがあること
-    facts: []
+    facts:
+    - F213
+    - F203
     axis: 予測の確度
     base: none
     holds:
@@ -267,6 +271,32 @@ neighbors:
     title: 公表された事案の偏り
     point: 公表された統計は見つかった事案だけを数えるため、長く潜む諜報の動きは遅れて現れる
 facts:
+- id: F203
+  statement: ESETは、完全に自律したAPTの攻撃が2027年に主流となる可能性は低いと予測している
+  kind: fact
+  source: ESET 2027年予測
+  locator: https://eset.com/blog/en/research/predictions-2027/
+  as_of: '2026-12-10'
+  quote: Fully autonomous campaigns by advanced persistent threat (APT) groups are unlikely to become the norm in 2027,
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  locator: https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment PHIA Probability Yardstick
+  as_of: '2025-03-24'
+  quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
 - id: F215
   statement: ICD 203は、分析の文書に、根拠の情報と、分析者の仮定や判断を区別するよう求めている
   kind: fact
@@ -307,7 +337,7 @@ facts:
   - T-fact
   verified: true
 - id: F332
-  statement: FBIと警察庁などは、TraderTraitorが、暗号資産の管理ソフトを扱うGincoの従業員に、採用前の試験を装って接触したと発表した
+  statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
   kind: fact
   source: Infosecurity Magazine（FBIほかの発表）
   locator: https://www.infosecurity-magazine.com/news/us-japan-north-korea-crypto-heist
@@ -372,7 +402,7 @@ style:
     max_same_word: 3
   rules:
   - id: R001
-    rule: 予測の文は、確度の語(可能性が高い、五分五分、可能性は低い)と期間を持つ
+    rule: 予測の文は、確度の語(確度は高い、やや高い、低い、ごく低い)と期間を持つ
     reason: 依頼者が、予測と事実を分けることと、推論の立て方を求めた
     check: inspection
     issue: null
@@ -394,6 +424,85 @@ style:
     - 作業票
     issue: null
     exceptions: []
+  accepted:
+  - check: K07-11
+    artifact: 07-slides/ch3.yaml
+    item: ch3-s5
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s4
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s6
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた。10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s1
+    reason: 10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s2
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch5.yaml
+    item: ch5-s1
+    reason: 攻撃者の名前 APT-C-60 の中の数字を、道具が数値として読む
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch1.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch2.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch3.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch4.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch5.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch6.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/appendix.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
 terms:
 - id: T-m-vuln-mandiant
   term: Mandiantの脆弱性の悪用の割合
@@ -433,6 +542,10 @@ terms:
   term: 推論
 - id: T-apt
   term: APT
+  kind: noun
+  definition: 高度な技術と豊富な資源を持ち、長い期間にわたり同じ目的を追う攻撃者。国家の支援を受けるものが多い
+  defined_in: ch1-s1
+  no_definition: null
 - id: T-cn
   term: 中国系
   kind: noun
@@ -503,8 +616,6 @@ terms:
   term: 耐量子暗号
 - id: T-tele
   term: 通信情報
-- id: T-spec
-  term: 特定重要電子計算機
 - id: T-vt
   term: Volt Typhoon
 - id: T-qtfy
@@ -529,6 +640,10 @@ terms:
   term: Binance
 - id: T-dmm
   term: DMM Bitcoin
+  kind: noun
+  definition: 日本の暗号資産の取引所の名前
+  defined_in: ch5-s1
+  no_definition: null
 - id: T-edr
   term: EDR
 - id: T-vpn
@@ -545,6 +660,10 @@ terms:
   term: NCSC
 - id: T-eset
   term: ESET
+  kind: noun
+  definition: スロバキアのセキュリティ会社
+  defined_in: ch3-s2
+  no_definition: null
 - id: T-gtig
   term: Google
 - id: T-mandiant
@@ -605,6 +724,8 @@ terms:
   no_definition: null
 - id: T-infra-op
   term: 基幹インフラ事業者
+- id: T-chainalysis
+  term: Chainalysis
 promises:
 - id: PM-01
   what: 全てのスライドで、出典のある事実と、この資料の予測を見分けられるようにする

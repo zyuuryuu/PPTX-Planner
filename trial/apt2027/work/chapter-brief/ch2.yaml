@@ -174,21 +174,31 @@ slides:
   point: この資料は、過去の頻度を変化の要因で上げ下げし、反対の証拠と前提を確かめて確度を決める
   qualifiers:
   - サイバー攻撃に限らない研究
-  not_copied: []
+  not_copied:
+  - qualifier: Mandiantが調べた事案
+    reason: 要点は推論の手順を述べ、この限定は例の数値に付く。中身の例の行に書く
+  - qualifier: Mandiantの推定
+    reason: 要点は推論の手順を述べ、この限定は例の数値に付く。中身の例の行に書く
   provenance: proposal
   from:
   - Q1.2
   evidence:
   - F215
   - F216
+  - F107
+  - F108
+  - F213
   proof:
     relation: process
     real: false
-    show: 左から右へ5つの段階を並べる。順に「過去の頻度を見る」「変化の要因で上げ下げする」「反対の証拠を確かめる」「前提を確かめる」「確度を決める」とする。段階の列の下に、根拠の情報と、分析者の仮定や判断を区別するという、ICD 203の求めを添える。その隣に、地政学の予測の研究が成績の追跡などを改善に必要としたことを、サイバー攻撃に限らない研究と明記して添える
+    show: 左から右へ5つの段階を並べる。順に「過去の頻度を見る」「変化の要因で上げ下げする」「反対の証拠を確かめる」「前提を確かめる」「確度を決める」とする。段階の列の下に、根拠の情報と、分析者の仮定や判断を区別するという、ICD 203の求めを添える。その隣に、地政学の予測の研究が成績の追跡などを改善に必要としたことを、サイバー攻撃に限らない研究と明記して添える。段階ごとに、予測A(脆弱性の悪用が入口の首位を保つ)での当てはめを、Mandiantの調査の値を使って1行ずつ示す
     focus: 確度は最初に決めず、過去の頻度を上げ下げし、反対の証拠と前提を確かめた後の、最後の段階で決めること
     facts:
     - F215
     - F216
+    - F107
+    - F108
+    - F213
     axis: null
     base: none
     holds:
@@ -416,6 +426,34 @@ facts:
   superseded_by: null
   class:
   - T-fact
+- id: F107
+  statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  quote: Exploits remained the most common initial infection vector for the sixth consecutive year, accounting for 32% of intrusions.
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F108
+  statement: Mandiantの推定では、脆弱性の悪用は、平均して修正の公開より7日早く始まる
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  quote: M-Trends 2026 reveals that the mean time to exploit vulnerabilities dropped to an estimated -7 days, meaning exploitation is routinely occurring before a patch is even released.
+  qualifiers:
+  - Mandiantの推定
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
 - id: F109
   statement: Mandiantが2025年に調べた事案のうち、諜報と北朝鮮のIT労働者による事案では、潜伏期間の中央値は122日だった
   kind: fact
@@ -431,7 +469,7 @@ facts:
   class:
   - T-fact
 - id: F213
-  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
   kind: fact
   source: 英国政府 確率の物差し
   locator: https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment PHIA Probability Yardstick
@@ -485,13 +523,10 @@ facts:
   - T-fact
 - id: F218
   statement: 個人がAIで採点した調査では、通説に沿う予測の的中率は68.1%で、逆張りの予測は36.8%だった
-  value: 68.1
-  unit: '%'
   kind: fact
   source: Anton Chuvakinの調査記事
   locator: https://securityboulevard.com/2026/12/i-built-an-ai-tool-to-audit-537-security-predictions-boring-beat-bold-by-31-points-part-1/ Results
   as_of: '2026-12-22'
-  metric: T-m-hit
   quote: Consensus calls win 68.1%; calls built on a contrarian thesis win 36.8% (n=38).
   qualifiers:
   - 個人がAIで採点した、査読のない調査
@@ -652,7 +687,7 @@ style:
     max_same_word: 3
   rules:
   - id: R001
-    rule: 予測の文は、確度の語(可能性が高い、五分五分、可能性は低い)と期間を持つ
+    rule: 予測の文は、確度の語(確度は高い、やや高い、低い、ごく低い)と期間を持つ
     reason: 依頼者が、予測と事実を分けることと、推論の立て方を求めた
     check: inspection
     issue: null
@@ -674,6 +709,85 @@ style:
     - 作業票
     issue: null
     exceptions: []
+  accepted:
+  - check: K07-11
+    artifact: 07-slides/ch3.yaml
+    item: ch3-s5
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s4
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s6
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた。10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s1
+    reason: 10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s2
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch5.yaml
+    item: ch5-s1
+    reason: 攻撃者の名前 APT-C-60 の中の数字を、道具が数値として読む
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch1.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch2.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch3.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch4.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch5.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch6.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/appendix.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
 terms:
 - id: T-m-vuln-mandiant
   term: Mandiantの脆弱性の悪用の割合
@@ -715,7 +829,7 @@ terms:
   term: 前提
   kind: noun
   definition: 予測が成り立つために、続くと置いた状況
-  defined_in: ch1-s2
+  defined_in: ch2-s1
   no_definition: null
 - id: T-inference
   term: 推論
@@ -787,7 +901,7 @@ terms:
   term: 諜報
   kind: noun
   definition: 国家の利益のために、情報をひそかに集める活動
-  defined_in: ch4-s1
+  defined_in: ch2-s3
   no_definition: null
 - id: T-plc
   term: 産業用の制御装置
@@ -807,8 +921,6 @@ terms:
   term: 耐量子暗号
 - id: T-tele
   term: 通信情報
-- id: T-spec
-  term: 特定重要電子計算機
 - id: T-vt
   term: Volt Typhoon
 - id: T-qtfy
@@ -933,6 +1045,8 @@ terms:
   term: 自律した攻撃
 - id: T-infra-op
   term: 基幹インフラ事業者
+- id: T-chainalysis
+  term: Chainalysis
 promises:
 - id: PM-02
   what: 事実から予測を導く推論の立て方を示し、予測ごとに根拠、前提、確度、外れる条件を書く
@@ -947,7 +1061,7 @@ notes_to_writer:
 - 予測、推論の段階、前提、外れたと判断する条件、兆候は、この資料の判断である。公的機関の見解のように書かない
 - 確度の語には、確率の幅を並べる。高い=約80〜90%、やや高い=約55〜75%、低い=約25〜35%、ごく低い=約20%以下
 - 略語と固有の名前は、初めて出る所で一言説明する
-- ch2-s1 の5段階は、1 過去の頻度を見る、2 変化の要因で上げ下げする、3 反対の証拠を確かめる、4 前提を確かめる、5 確度と、外れたと判断する条件を決める、である。例として予測1(脆弱性の悪用が入口の首位を保つ)を使い、1行ずつ当てはめる
+- ch2-s1 の5段階は、1 過去の頻度を見る、2 変化の要因で上げ下げする、3 反対の証拠を確かめる、4 前提を確かめる、5 確度と、外れたと判断する条件を決める、である。例として予測A(脆弱性の悪用が入口の首位を保つ)を使い、1行ずつ当てはめる
 - ch2-s2 は、確度の値が計算でなく、分析者の判断であることを書く。四つの語と幅の対応を全て示す
 - ch2-s3 は、5件の予測ごとに、合う事実と、確かめられない部分を分ける。中国系の作戦量が他国を上回ることは、公表の事実だけでは確かめられない。ロシア系は、通信機器の悪用が続くが、優先順位の移りは確かめられない。判定はこの資料の判断である
 - ch2-s4 は、個人がAIで採点した、査読のない調査で、逆張りは38件であることを本文にも書く

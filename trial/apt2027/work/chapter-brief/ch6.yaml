@@ -181,7 +181,7 @@ slides:
   proof:
     relation: item-comparison
     real: false
-    show: 8件の予測を行に、兆候、確認先、兆候が出たときの対応を列に置いた表。予測1の行に「脆弱性の悪用が入口の32%を占めた」というMandiantの2025年の値を、予測6の行に2026年の窃取額74.1億ドルというTRM Labsの集計を、比べる元の値として添える。全ての列に、この資料の提案であることを示す
+    show: 8件の予測を行に、兆候、確認先、兆候が出たときの対応を列に置いた表。予測Aの行に「脆弱性の悪用が入口の32%を占めた」というMandiantの2025年の値を、予測Fの行に2026年の窃取額74.1億ドルというTRM Labsの集計を、比べる元の値として添える。全ての列に、この資料の提案であることを示す
     focus: 8件の全ての予測に、確かめる先と、兆候が出たときの対応が決まっていること
     facts:
     - F009
@@ -234,7 +234,7 @@ neighbors:
     point: 公的機関は境界の機器について、把握と更新、主なシステムからの分離、接続の基準づくりとログの保存を勧めている
   - id: ch5-s5
     title: 採用と開発者に関する公的機関の勧告
-    point: 採用と開発者への対策は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりである
+    point: 公的機関は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりを勧めている
 facts:
 - id: F009
   statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
@@ -266,13 +266,10 @@ facts:
   - T-fact
 - id: F107
   statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
-  value: 32
-  unit: '%'
   kind: fact
   source: Mandiant「M-Trends 2026」
   locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
   as_of: 2026-03
-  metric: T-m-vuln-mandiant
   quote: Exploits remained the most common initial infection vector for the sixth consecutive year, accounting for 32% of intrusions.
   qualifiers:
   - Mandiantが調べた事案
@@ -377,6 +374,85 @@ style:
     - 作業票
     issue: null
     exceptions: []
+  accepted:
+  - check: K07-11
+    artifact: 07-slides/ch3.yaml
+    item: ch3-s5
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s4
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s6
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた。10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s1
+    reason: 10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s2
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch5.yaml
+    item: ch5-s1
+    reason: 攻撃者の名前 APT-C-60 の中の数字を、道具が数値として読む
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch1.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch2.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch3.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch4.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch5.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch6.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/appendix.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
 terms:
 - id: T-m-vuln-mandiant
   term: Mandiantの脆弱性の悪用の割合
@@ -478,12 +554,6 @@ terms:
   term: 耐量子暗号
 - id: T-tele
   term: 通信情報
-- id: T-spec
-  term: 特定重要電子計算機
-  kind: noun
-  definition: 基幹インフラ事業者の重要な設備のうち、国が届出を求める計算機
-  defined_in: ch3-s5
-  no_definition: null
 - id: T-vt
   term: Volt Typhoon
 - id: T-qtfy
@@ -584,12 +654,14 @@ terms:
   definition: 電力や通信など、国が法律に基づいて指定した重要な役務の事業者
   defined_in: ch3-s5
   no_definition: null
+- id: T-chainalysis
+  term: Chainalysis
 promises: []
 notes_to_writer:
 - 8件の予測の中身は、この申し送りの語と数字のとおりに書く。予測の根拠の事実には、本文で出典の番号を付ける
 - 予測、推論の段階、前提、外れたと判断する条件、兆候は、この資料の判断である。公的機関の見解のように書かない
 - 確度の語には、確率の幅を並べる。高い=約80〜90%、やや高い=約55〜75%、低い=約25〜35%、ごく低い=約20%以下
 - 略語と固有の名前は、初めて出る所で一言説明する
-- ch6-s1 は、予測ごとに、兆候、確認先、兆候が出たときの対応を表にする。予測1と2は「M-Trends」とGoogleの報告、予測3と4は警察庁とJPCERT/CCの注意喚起、予測5は警察庁とFBIの注意喚起、予測6はTRM LabsとChainalysisの集計、予測7と8は米欧の共同勧告を確認先とする。全てこの資料の提案である
-- ch6-s1 の対応の例。予測2の兆候が出たら、検知と対応の自動化の計画を早める。予測4の兆候が出たら、停止を想定した訓練を前倒しする。予測7と8は、欧州の拠点と制御装置の露出を点検する
+- ch6-s1 は、予測ごとに、兆候、確認先、兆候が出たときの対応を表にする。予測Aと2は「M-Trends」とGoogleの報告、予測Cと4は警察庁とJPCERT/CCの注意喚起、予測Eは警察庁とFBIの注意喚起、予測FはTRM LabsとChainalysisの集計、予測Gと8は米欧の共同勧告を確認先とする。全てこの資料の提案である
+- ch6-s1 の対応の例。予測Bの兆候が出たら、検知と対応の自動化の計画を早める。予測Dの兆候が出たら、停止を想定した訓練を前倒しする。予測Gと8は、欧州の拠点と制御装置の露出を点検する
 - ch6-s2 は、2027年4月から9月までに、情報システム部門が境界の機器を、人事部門と開発部門が採用と開発者の決まりを点検し、セキュリティ責任者が四半期ごとに予測を見直す計画を示す。基幹インフラ事業者の届出の期限は2027年3月で、対象の事業者だけの別の期限である(F116)

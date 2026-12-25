@@ -1,0 +1,196 @@
+# 題と要点と、根拠の事実(tools/points_brief.py が作った。直さない)
+slides:
+- id: ch4-s1
+  題: 中国系による侵入の足場
+  要点: 中国系は大手通信事業者のルーターを重視し、大半が乗っ取った機器の通信網を使うとみられている
+  出どころ: cited
+  事実:
+  - id: F002
+    statement: 同じ勧告は、攻撃者が大手通信事業者の基幹ルーターと、事業者と顧客の境界ルーターを重視すると述べている
+    quote: While these actors focus on large backbone routers of major telecommunications providers, as well as provider edge (PE) and customer edge (CE) routers, they also leverage compromised devices and trusted connections
+  - id: F006
+    statement: 英国のNCSCは、中国系攻撃者の大半が、乗っ取った機器でつくる秘匿の通信網を使うとみている
+    quote: The NCSC believes that the majority of China-nexus threat actors are using these networks.
+  - id: F007
+    statement: 米国の共同勧告は、中国系の集団QTFYが、未公開と公開済みの脆弱性で侵入すると述べている
+    quote: QTFY actors exploit zero-day and N-day vulnerabilities to gain initial access to victim networks.
+  - id: F333
+    statement: 米欧などの共同勧告は、中国政府系の攻撃者が、信頼された接続を使って他の網へ移ると述べている
+    quote: leverage compromised devices and trusted connections to pivot into other networks
+- id: ch4-s2
+  題: 侵入した環境に潜む長さ
+  要点: 中国系のVolt Typhoonには、一部の環境に5年以上潜んでいた形跡があると、米国の政府機関は述べている
+  出どころ: cited
+  事実:
+  - id: F004
+    statement: 米国の政府機関は、Volt Typhoonが一部の環境に5年以上潜んでいた兆候を確認したと述べている
+    quote: the U.S. authoring agencies have recently observed indications of Volt Typhoon actors maintaining access and footholds within some victim IT environments for at least five years
+  - id: F109
+    statement: Mandiantが2025年に調べた事案のうち、諜報と北朝鮮のIT労働者による事案では、潜伏期間の中央値は122日だった
+    quote: When looking specifically at the high quantity of cyber espionage and North Korean IT worker incidents, the median dwell time for both categories was 122 days.
+    qualifiers:
+    - Mandiantが調べた事案
+- id: ch4-s3
+  題: 中国系に関する予測
+  要点: 2027年も、中国系が境界の機器を通じて日本の組織へ侵入する確度は高い
+  出どころ: proposal
+  事実:
+  - id: F007
+    statement: 米国の共同勧告は、中国系の集団QTFYが、未公開と公開済みの脆弱性で侵入すると述べている
+    quote: QTFY actors exploit zero-day and N-day vulnerabilities to gain initial access to victim networks.
+  - id: F331
+    statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+    quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+    qualifiers:
+    - 中国の関与が疑われると評価
+  - id: F201
+    statement: ESETは、中国系の集団が、2027年も破壊より諜報を重視すると予測している
+    quote: China-aligned groups are expected to maintain their strategic focus on espionage rather than disruptive operations.
+  - id: F307
+    statement: Googleは2025年に、中国系の作戦量が2026年も他国を上回り、境界の機器と未公開の脆弱性を狙うと予測した
+    quote: 'China: The volume of China-nexus cyber operations is expected to continue surpassing that of other nations. They will prioritize stealthy operations, aggressively targeting edge devices and exploiting zero-day vulnerabilities.'
+  - id: F005
+    statement: 米国の政府機関は、Volt Typhoonが選ぶ標的は通常の諜報と合わないと、高い確信度で評価している
+    quote: assess with high confidence … Volt Typhoon's choice of targets and pattern of behavior is not consistent with traditional cyber espionage or intelligence gathering operations
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+- id: ch4-s4
+  題: 年ごとに見た被害額
+  要点: TRM Labsの集計では、北朝鮮系の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+  出どころ: cited
+  事実:
+  - id: F009
+    statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+    quote: the amount stolen through North Korean hacking operations reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.
+    qualifiers: &id001
+    - 2026年12月7日まで
+    - 報道による
+  - id: F010
+    statement: TRM Labsは、北朝鮮の窃取額が2026年に急増した主因を、10月に起きたBinanceからの63.6億ドルの窃取とみている
+    quote: The sharp increase was largely due to the $6.36 billion theft from cryptocurrency exchange Binance in October.
+    qualifiers: &id002
+    - 報道による
+- id: ch4-s5
+  題: 企業に近づく手口
+  要点: 北朝鮮系は、偽の採用で従業員を狙い、日本人へのなりすましで仕事も受注した
+  出どころ: cited
+  事実:
+  - id: F013
+    statement: FBIは、架空の企業による偽の採用面接と技術試験が、標的を誘い込むために使われたと述べている
+    quote: operated a fictitious company, "CITA Lab," to lure targets into fraudulent employment interviews and "code review tests".
+  - id: F321
+    statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員に、偽の求人を直接送っていると警告している
+    quote: malicious social engineering campaign conducted by North Korean TraderTraitor cyber actors … directly message DevOps employees at blockchain and cryptocurrency companies with fraudulent employment opportunities.
+  - id: F325
+    statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+    quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+    qualifiers: &id003
+    - 件数は示されていない
+  - id: F332
+    statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+    quote: contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company … under the guise of a pre-employment test located on a GitHub page.
+    qualifiers: &id004
+    - 報道による
+- id: ch4-s6
+  題: 北朝鮮系に関する予測
+  要点: 2027年も、北朝鮮系が採用や開発者を通じて日本の組織へ侵入する確度は高い
+  出どころ: proposal
+  事実:
+  - id: F009
+    statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+    quote: the amount stolen through North Korean hacking operations reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.
+    qualifiers: *id001
+  - id: F010
+    statement: TRM Labsは、北朝鮮の窃取額が2026年に急増した主因を、10月に起きたBinanceからの63.6億ドルの窃取とみている
+    quote: The sharp increase was largely due to the $6.36 billion theft from cryptocurrency exchange Binance in October.
+    qualifiers: *id002
+  - id: F204
+    statement: ESETは、2027年も、北朝鮮系の集団が金銭目的の活動を支える道具を早期に使い続ける見込み(likely)だと予測している
+    quote: North Korea-aligned actors, meanwhile, are likely to remain early adopters of tools that support financially motivated
+  - id: F310
+    statement: Googleは2025年に、北朝鮮系が資金の獲得と諜報を続け、IT労働者による活動の拡大を図ると予測した
+    quote: 'North Korea: They will continue to conduct financial operations to generate revenue for the regime, cyber espionage against perceived adversaries, and seek to expand IT worker operations.'
+  - id: F325
+    statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+    quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+    qualifiers: *id003
+  - id: F332
+    statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+    quote: contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company … under the guise of a pre-employment test located on a GitHub page.
+    qualifiers: *id004
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+- id: ch4-s7
+  題: 標的となった機器と業種
+  要点: ロシア系は設定の弱い通信機器を悪用し、西側の物流企業とIT企業が狙われる危険も高まった
+  出どころ: cited
+  事実:
+  - id: F015
+    statement: 米欧などの共同勧告は、ロシアの情報機関FSBが、設定の弱い通信機器を世界で悪用し続けていると述べている
+    quote: Russian Federal Security Service (FSB) Center 16 cyber actors continue to exploit poorly configured and vulnerable networking devices worldwide
+  - id: F017
+    statement: 米欧などの共同勧告は、2022年以降、西側の物流企業とIT企業がロシア軍の部隊に狙われる危険が高まったと述べている
+    quote: Since 2022, Western logistics entities and IT companies have faced an elevated risk of targeting by the Russian General Staff Main Intelligence Directorate (GRU) 85th Main Special Service Center (85th GTsSS)
+- id: ch4-s8
+  題: ロシア系に関する予測
+  要点: 戦争が続く間は、2027年も、ロシア系がウクライナの組織への攻撃を続ける確度は高い
+  出どころ: proposal
+  事実:
+  - id: F017
+    statement: 米欧などの共同勧告は、2022年以降、西側の物流企業とIT企業がロシア軍の部隊に狙われる危険が高まったと述べている
+    quote: Since 2022, Western logistics entities and IT companies have faced an elevated risk of targeting by the Russian General Staff Main Intelligence Directorate (GRU) 85th Main Special Service Center (85th GTsSS)
+  - id: F202
+    statement: ESETは、2027年も、ロシア系の集団がウクライナの組織への破壊と諜報を続ける見込み(likely)だと予測している
+    quote: Russia-aligned groups will likely keep targeting Ukrainian organizations for sabotage and espionage
+    qualifiers:
+    - 戦争が続く間
+  - id: F308
+    statement: Googleは2025年に、ロシア系がウクライナでの戦術の支援より、長期の世界的な目標を優先すると予測した
+    quote: 'Russia: Cyber operations are expected to undergo a strategic shift, prioritizing long-term global strategic goals and the development of advanced cyber capabilities over just tactical support for the conflict in Ukraine.'
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+- id: ch4-s9
+  題: イラン系に関する事実と予測
+  要点: 2027年も、イラン系が産業用の制御装置への攻撃を続ける確度は、やや高い
+  出どころ: proposal
+  事実:
+  - id: F021
+    statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+    quote: The authoring agencies assess a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States.
+  - id: F022
+    statement: 同じ勧告は、攻撃者が借りた基盤と正規の開発ソフトで制御装置に接続したと述べている
+    quote: leased, third-party hosted infrastructure and manufacturers' PLC programming software
+  - id: F230
+    statement: ESETは、2027年に、イラン系の集団が、インターネットに露出した制御装置などへの攻撃を欧州で増やす見込み(likely)だと予測している
+    quote: Iran-aligned activity in Europe is also likely to increase, particularly against internet-exposed IT and operational technology (OT) systems, including programmable logic controllers (PLCs).
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+terms:
+- 語: 事実
+  定義: 公表された文書で確かめた事柄。ほかの機関が述べた評価と見通しを含む
+- 語: 予測
+  定義: 2027年に起きることを、確度を付けて述べる文
+- 語: 確度
+  定義: 予測が当たる見込みの大きさ。この資料の判断で決めた、語と確率の幅で示す
+- 語: 中国系
+  定義: 中国の政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+- 語: 北朝鮮系
+  定義: 北朝鮮の政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+- 語: ロシア系
+  定義: ロシアの政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+- 語: イラン系
+  定義: イランの政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+- 語: 境界の機器
+  定義: VPN機器やルーターなど、社内の網と外の網の間に置く機器
+- 語: 開発者
+  定義: ソフトウェアの開発や運用を担う従業員
+- 語: 産業用の制御装置
+  定義: 工場や水道などの設備を動かす装置
+- 語: Volt Typhoon
+  定義: 米国の重要インフラに潜んだとされる、中国系の攻撃者の名前
+- 語: TRM Labs
+  定義: 暗号資産の流れを調べる米国の会社

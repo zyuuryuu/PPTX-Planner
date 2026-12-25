@@ -1,0 +1,130 @@
+# 題と要点と、根拠の事実(tools/points_brief.py が作った。直さない)
+slides:
+- id: ch2-s1
+  題: 事実から予測を導く推論の5段階
+  要点: この資料は、過去の頻度を変化の要因で上げ下げし、反対の証拠と前提を確かめて確度を決める
+  出どころ: proposal
+  事実:
+  - id: F215
+    statement: ICD 203は、分析の文書に、根拠の情報と、分析者の仮定や判断を区別するよう求めている
+    quote: Analytic products should clearly distinguish statements that convey underlying intelligence information used in analysis
+  - id: F216
+    statement: 地政学を扱う予測の研究は、予測の改善に、予測者の選抜、訓練、チーム化、成績の追跡、予測の統合が必要だとしている
+    quote: Better forecasts require identifying, training, teaming, and tracking forecasters, and optimally aggregating their forecasts.
+    qualifiers: &id001
+    - サイバー攻撃に限らない研究
+  - id: F107
+    statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+    quote: Exploits remained the most common initial infection vector for the sixth consecutive year, accounting for 32% of intrusions.
+    qualifiers:
+    - Mandiantが調べた事案
+  - id: F108
+    statement: Mandiantの推定では、脆弱性の悪用は、平均して修正の公開より7日早く始まる
+    quote: M-Trends 2026 reveals that the mean time to exploit vulnerabilities dropped to an estimated -7 days, meaning exploitation is routinely occurring before a patch is even released.
+    qualifiers:
+    - Mandiantの推定
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+- id: ch2-s2
+  題: 確度を表す四つの語と確率の幅
+  要点: この資料の「確度は高い」は、英国政府の物差しの「highly likely」に当たる約80〜90%を指す
+  出どころ: proposal
+  事実:
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  - id: F214
+    statement: 米国の情報機関が使う基準ICD 203は、可能性を表す語を、7段階に分けた確率の幅に対応させている
+    quote: 01-05% 05-20% 20-45% 45-55% 55-80% 80-95% 95-99%
+- id: ch2-s3
+  題: 2026年を対象とした予測の検証
+  要点: Googleが2026年について出した予測は、ロシア系を除き、少なくとも一部が公表された事実と合う
+  出どころ: proposal
+  事実:
+  - id: F307
+    statement: Googleは2025年に、中国系の作戦量が2026年も他国を上回り、境界の機器と未公開の脆弱性を狙うと予測した
+    quote: 'China: The volume of China-nexus cyber operations is expected to continue surpassing that of other nations. They will prioritize stealthy operations, aggressively targeting edge devices and exploiting zero-day vulnerabilities.'
+  - id: F308
+    statement: Googleは2025年に、ロシア系がウクライナでの戦術の支援より、長期の世界的な目標を優先すると予測した
+    quote: 'Russia: Cyber operations are expected to undergo a strategic shift, prioritizing long-term global strategic goals and the development of advanced cyber capabilities over just tactical support for the conflict in Ukraine.'
+  - id: F309
+    statement: Googleは2025年に、イラン系が諜報、破壊、政治的な主張を装う攻撃の境を曖昧にすると予測した
+    quote: 'Iran: Driven by regional conflicts and the goal of regime stability, Iranian cyber activity will remain resilient, multifaceted, and semi-deniable, deliberately blurring the lines between espionage, disruption, and hacktivism.'
+  - id: F310
+    statement: Googleは2025年に、北朝鮮系が資金の獲得と諜報を続け、IT労働者による活動の拡大を図ると予測した
+    quote: 'North Korea: They will continue to conduct financial operations to generate revenue for the regime, cyber espionage against perceived adversaries, and seek to expand IT worker operations.'
+  - id: F311
+    statement: Googleは2025年に、攻撃者によるAIの利用が、2026年に例外から常態に変わると予測した
+    quote: We anticipate threat actors will move decisively from using AI as an exception to using it as the norm. They will leverage AI to enhance the speed, scope, and effectiveness of operations, streamlining and scaling attacks across the entire lifecycle.
+  - id: F007
+    statement: 米国の共同勧告は、中国系の集団QTFYが、未公開と公開済みの脆弱性で侵入すると述べている
+    quote: QTFY actors exploit zero-day and N-day vulnerabilities to gain initial access to victim networks.
+  - id: F015
+    statement: 米欧などの共同勧告は、ロシアの情報機関FSBが、設定の弱い通信機器を世界で悪用し続けていると述べている
+    quote: Russian Federal Security Service (FSB) Center 16 cyber actors continue to exploit poorly configured and vulnerable networking devices worldwide
+  - id: F021
+    statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+    quote: The authoring agencies assess a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States.
+  - id: F101
+    statement: Googleの脅威分析部門は、LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を初めて確認した
+    quote: In the past quarter, GTIG identified threat actors using LLM frameworks to fully automate vulnerability discovery and exploitation without a human in the loop for the first time.
+  - id: F321
+    statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員に、偽の求人を直接送っていると警告している
+    quote: malicious social engineering campaign conducted by North Korean TraderTraitor cyber actors … directly message DevOps employees at blockchain and cryptocurrency companies with fraudulent employment opportunities.
+- id: ch2-s4
+  題: 通説に沿う予測と逆張りの的中率
+  要点: 通説に沿う予測の的中率は68.1%で、逆張りの36.8%を上回った
+  出どころ: cited
+  事実:
+  - id: F218
+    statement: 個人がAIで採点した調査では、通説に沿う予測の的中率は68.1%で、逆張りの予測は36.8%だった
+    quote: Consensus calls win 68.1%; calls built on a contrarian thesis win 36.8% (n=38).
+    qualifiers:
+    - 個人がAIで採点した、査読のない調査
+    - 逆張りは38件
+  - id: F216
+    statement: 地政学を扱う予測の研究は、予測の改善に、予測者の選抜、訓練、チーム化、成績の追跡、予測の統合が必要だとしている
+    quote: Better forecasts require identifying, training, teaming, and tracking forecasters, and optimally aggregating their forecasts.
+    qualifiers: *id001
+- id: ch2-s5
+  題: 公表された事案の偏り
+  要点: 公表された統計は見つかった事案だけを数えるため、長く潜む諜報の動きは遅れて現れる
+  出どころ: proposal
+  事実:
+  - id: F109
+    statement: Mandiantが2025年に調べた事案のうち、諜報と北朝鮮のIT労働者による事案では、潜伏期間の中央値は122日だった
+    quote: When looking specifically at the high quantity of cyber espionage and North Korean IT worker incidents, the median dwell time for both categories was 122 days.
+    qualifiers:
+    - Mandiantが調べた事案
+  - id: F220
+    statement: Mandiantが2025年に調べた事案では、潜伏期間の中央値は14日だった
+    quote: Global median dwell time rose to 14 days from 11 days.
+    qualifiers:
+    - Mandiantが調べた事案
+  - id: F223
+    statement: EUのENISAは、公開の情報と任意の共有だけでは、脅威の全体像にならないと述べている
+    quote: open sources and information shared voluntarily do not constitute a complete picture of the cyber threat landscape
+terms:
+- 語: 予測の的中率
+  定義: 数値を持つ事実の指標
+- 語: 事実
+  定義: 公表された文書で確かめた事柄。ほかの機関が述べた評価と見通しを含む
+- 語: 予測
+  定義: 2027年に起きることを、確度を付けて述べる文
+- 語: 確度
+  定義: 予測が当たる見込みの大きさ。この資料の判断で決めた、語と確率の幅で示す
+- 語: 前提
+  定義: 予測が成り立つために、続くと置いた状況
+- 語: 推論
+  定義: 事実から予測を導く手順
+- 語: ロシア系
+  定義: ロシアの政府とつながりがあると、公的機関か調査会社が評価した攻撃者
+- 語: 諜報
+  定義: 国家の利益のために、情報をひそかに集める活動
+- 語: Google
+  定義: 米国のIT企業。脅威分析部門が攻撃者を調べている
+- 語: 過去の頻度
+  定義: 予測する動きと同じ種類の出来事が、過去に起きた割合。推論の出発点に置く
+- 語: 逆張り
+  定義: 通説と反対の見通しを述べること

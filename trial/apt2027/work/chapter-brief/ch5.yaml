@@ -175,6 +175,7 @@ slides:
   - 中国の関与が疑われると評価
   - 件数は示されていない
   - 国家の関与は示されていない
+  - 国とのつながりは示されていない
   not_copied: []
   provenance: cited
   from:
@@ -269,6 +270,7 @@ slides:
   - F325
   - F331
   - F332
+  - F213
   objection:
     claim: C4
     index: 0
@@ -284,6 +286,7 @@ slides:
     - F325
     - F331
     - F332
+    - F213
     axis: 根拠の事実に日本の例があるか
     base: none
     holds:
@@ -328,7 +331,7 @@ slides:
   section: ch5-2
   question: 採用と開発者に、何をするのか
   title: 採用と開発者に関する公的機関の勧告
-  point: 採用と開発者への対策は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりである
+  point: 公的機関は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりを勧めている
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -361,7 +364,7 @@ neighbors:
     title: 中国系による侵入の足場
     point: 中国系は大手通信事業者のルーターを重視し、大半が乗っ取った機器の通信網を使うとみられている
   - id: ch4-s2
-    title: 侵入後の潜伏と標的
+    title: 侵入した環境に潜む長さ
     point: 中国系のVolt Typhoonには、一部の環境に5年以上潜んでいた形跡があると、米国の政府機関は述べている
   - id: ch4-s3
     title: 中国系に関する予測
@@ -421,13 +424,10 @@ facts:
   - T-fact
 - id: F111
   statement: 警察庁の調査では、ランサムウェアが侵入した経路の約5割をVPN機器が占めた
-  value: 5
-  unit: 割
   kind: fact
   source: 警察庁 令和8年上半期の脅威情勢
   locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf p.10
   as_of: 2026-09
-  metric: T-m-vpn
   quote: 被害組織へのアンケート結果によると、侵入経路は VPN 機器が約５割を占める状況である。
   qualifiers:
   - 被害組織へのアンケート
@@ -438,13 +438,10 @@ facts:
   - T-fact
 - id: F120
   statement: 警察庁などは、北朝鮮系のTraderTraitorが、DMM Bitcoinから約482億円の暗号資産を盗んだと特定した
-  value: 482
-  unit: 億円
   kind: fact
   source: 警察庁ほか 注意喚起
   locator: https://www.npa.go.jp/bureau/cyber/pdf/20241224_caution.pdf
   as_of: '2024-12-24'
-  metric: T-m-dmm
   quote: 北朝鮮を背景とするサイバー攻撃グループ「TraderTraitor」（トレイダートレイター）が、暗号資産関連事業者「株式会社DMMBitcoin」から約482億円相当の暗号資産を窃取したことを特定したと公表しました。
   qualifiers: []
   origin: 警察庁
@@ -459,7 +456,8 @@ facts:
   locator: https://blogs.jpcert.or.jp/en/2026/07/apt-c-60_2026.html
   as_of: '2026-07-13'
   quote: has continued to observe similar attack activity
-  qualifiers: []
+  qualifiers:
+  - 国とのつながりは示されていない
   origin: JPCERT/CC
   verified: true
   superseded_by: null
@@ -479,6 +477,19 @@ facts:
   superseded_by: null
   class:
   - T-forecast
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  locator: https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment PHIA Probability Yardstick
+  as_of: '2025-03-24'
+  quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
 - id: F225
   statement: NCSCなどは、網の境界にある機器を洗い出し、把握するよう勧めている
   kind: fact
@@ -612,7 +623,7 @@ facts:
   - T-fact
   verified: true
 - id: F332
-  statement: FBIと警察庁などは、TraderTraitorが、暗号資産の管理ソフトを扱うGincoの従業員に、採用前の試験を装って接触したと発表した
+  statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
   kind: fact
   source: Infosecurity Magazine（FBIほかの発表）
   locator: https://www.infosecurity-magazine.com/news/us-japan-north-korea-crypto-heist
@@ -738,6 +749,85 @@ style:
     - 作業票
     issue: null
     exceptions: []
+  accepted:
+  - check: K07-11
+    artifact: 07-slides/ch3.yaml
+    item: ch3-s5
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s4
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch4.yaml
+    item: ch4-s6
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた。10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s1
+    reason: 10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch6.yaml
+    item: ch6-s2
+    reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-11
+    artifact: 07-slides/ch5.yaml
+    item: ch5-s1
+    reason: 攻撃者の名前 APT-C-60 の中の数字を、道具が数値として読む
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch1.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch2.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch3.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch4.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch5.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/ch6.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
+  - check: K07-10
+    artifact: 07-slides/appendix.yaml
+    item: null
+    reason: 全ての章を1つのブランチに書いたため、比べる版がない
+    by: 設計セッション(依頼者は未確認)
+    decision: D007
 terms:
 - id: T-m-vuln-mandiant
   term: Mandiantの脆弱性の悪用の割合
@@ -815,7 +905,7 @@ terms:
   term: 取引先
   kind: noun
   definition: 業務を委託する会社、子会社、海外拠点を含む、自社とつながる組織
-  defined_in: ch1-s1
+  defined_in: ch5-s2
   no_definition: null
 - id: T-dev
   term: 開発者
@@ -843,7 +933,7 @@ terms:
   term: 諜報
   kind: noun
   definition: 国家の利益のために、情報をひそかに集める活動
-  defined_in: ch4-s1
+  defined_in: ch2-s3
   no_definition: null
 - id: T-plc
   term: 産業用の制御装置
@@ -863,8 +953,6 @@ terms:
   term: 耐量子暗号
 - id: T-tele
   term: 通信情報
-- id: T-spec
-  term: 特定重要電子計算機
 - id: T-vt
   term: Volt Typhoon
 - id: T-qtfy
@@ -925,7 +1013,7 @@ terms:
   term: NCSC
   kind: noun
   definition: 英国の国家サイバーセキュリティセンター
-  defined_in: ch2-s2
+  defined_in: ch3-s2
   no_definition: null
 - id: T-eset
   term: ESET
@@ -993,6 +1081,8 @@ terms:
   term: 自律した攻撃
 - id: T-infra-op
   term: 基幹インフラ事業者
+- id: T-chainalysis
+  term: Chainalysis
 promises: []
 notes_to_writer:
 - 8件の予測の中身は、この申し送りの語と数字のとおりに書く。予測の根拠の事実には、本文で出典の番号を付ける
@@ -1001,5 +1091,5 @@ notes_to_writer:
 - 略語と固有の名前は、初めて出る所で一言説明する
 - ch5-s1 で、APT-C-60は国とのつながりが公表の文書で示されていないことを書く。F303は攻撃者が特定されていない
 - ch5-s2 で、GincoはDMM Bitcoinの窃取につながった取引先であることと、F111がランサムウェアの調査であること、F301は手口の説明で日本の件数ではないことを書く。反論「公表された少ない例から、入口を二つに絞ってよいのか」に、絞り込みはこの資料の判断であると答える
-- ch5-s3 は、8件の予測を、確度と、日本での例の公表の有無で分ける。予測3と5を「先に備える」、予測1、2、4、6、7、8を「兆候を監視する」とする。図には予測3、5、7、8を置き、ほかの4件は欄外に「兆候を監視する」と示す。予測1は、境界の機器への備えに含める。反論「ロシア系やイラン系を後に回してよいのか」に、公表された主な標的が日本の外であることで答える
+- ch5-s3 は、8件の予測を、確度と、日本での例の公表の有無で分ける。予測Cと5を「先に備える」、予測A、B、D、F、G、Hを「兆候を監視する」とする。図には予測C、E、G、Hを置き、ほかの4件は欄外に「兆候を監視する」と示す。予測Aは、境界の機器への備えに含める。反論「ロシア系やイラン系を後に回してよいのか」に、公表された主な標的が日本の外であることで答える
 - ch5-s4 で、公的機関の勧告(事実)と、同じ点検を主要な取引先に求めること(この資料の提案)を分けて書く
