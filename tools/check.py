@@ -260,8 +260,7 @@ ARTIFACTS = {
     SLIDES: (7, None), HANDOVER: (7, dict), RULINGS: (7, list),
 }
 # 書くものがある資料だけに置く成果物。なくても、書式の誤りにしない。
-OPTIONAL = {ACCEPT, HANDOVER, RULINGS}
-OPTIONAL = {MODEL, PROMISES}
+OPTIONAL = {MODEL, PROMISES, ACCEPT, HANDOVER, RULINGS}
 # スライドの作り方(資料の表現規約の production)。manuscript は文だけの原稿を書いて仕上げる、patterns は型のデータを書いて道具が描く。
 # 項目のない資料は、この項目ができる前(2026-12-24 より前)の資料とみなし、patterns とする。
 PRODUCTIONS = ("manuscript", "patterns")
@@ -4038,7 +4037,7 @@ def k08_findings(d, r):
         R15.judge(not x["problem"], x["finding"], f"{x['slide']} {x['kind']}: {x['note']}", x["problem"])
         if x["finding"].startswith("runs/") or (x["row"] or {}).get("severity"):
             sev, choice = (x["row"] or {}).get("severity"), (x["row"] or {}).get("decision")
-            bad = f"severity: {sev} が、高、中、低のどれでもない" if sev not in findings.SEVERITIES and choice != "reject" else \
+            bad = f"severity: {sev} が、高、中、低のどれでもない" if sev not in findings.SEVERITIES and findings.is_open(x) else \
                 "重大度が高の指摘が残っている" if sev == "高" and findings.is_open(x) else None
             R11.judge(not bad, x["finding"], f"重大度 {sev}、採否 {choice}", bad)
 
@@ -5041,7 +5040,7 @@ def format_scope(deck, stage=None, task=None):
         return sorted(names), names
     top = 8 if stage is None else stage
     names = [n for n, (s, _) in ARTIFACTS.items() if s <= top and n not in skip]
-    required = {n for n in names if stage is not None and ARTIFACTS[n][0] == stage and n not in OPTIONAL}
+    required = {n for n in names if stage is not None and ARTIFACTS[n][0] == stage}
     if stage is None:
         required = {n for n in names if deck.exists(n)}
     return names, required

@@ -5,6 +5,8 @@
   python3 tools/storyline_brief.py <資料のディレクトリ> --skeleton [--out <ファイル>]
   python3 tools/storyline_brief.py <資料のディレクトリ> --chapter ch2 --from-skeleton <骨組みのファイル> [--out <ファイル> [--split]]
   python3 tools/storyline_brief.py <資料のディレクトリ> --join      章の成果物をつなぐ
+  python3 tools/storyline_brief.py <資料のディレクトリ> --table     全てのスライドの題と要点を、1つの表 work/storyline/table.txt に書く
+  python3 tools/storyline_brief.py <資料のディレクトリ> --apply-table   直した表の題と要点を、04-storyline.yaml に写す
 
 置き場は <資料のディレクトリ>/work/storyline/ である(骨組み skeleton.yaml、章の成果物 <章のID>.yaml)。
 
@@ -250,6 +252,60 @@ def join(root):
     print(yaml.safe_dump({"new_terms": terms, "issues": issues}, allow_unicode=True, sort_keys=False, width=1000))
 
 
+TABLE = "table.txt"
+FIXED = "="           # 表で直せない要点の印
+
+
+def table(root):
+    """資料の全ての題と要点を、章の順に1行ずつ並べた表。"""
+    d = C.Deck(root)
+    out = ["# スライドのID | 題 | 要点。題と要点だけを直す。行を足さず、消さず、並べ替えない",
+           f"# 「{FIXED} 」で始まる要点は、節か章の要点を引いている。直すときは 03-chapters.yaml を直す"]
+    heads = {c.get("id"): c for c in d.chapters}
+    chapter = section = None
+    for s in d.story:
+        if s.get("chapter") != chapter:
+            chapter, section, ch = s.get("chapter"), None, heads.get(s.get("chapter")) or {}
+            out += ["", f"## {chapter} {ch.get('title') or ''}: {ch.get('point') or ''}"]
+        if s.get("section") != section:
+            section = s.get("section")
+            sec = d.sections.get(section, (None, {}))[1]
+            out.append(f"### {section} {sec.get('title') or ''}: {sec.get('point') or ''}")
+        point = C.story_point(d, s)[0] or ""
+        out.append(f"{s.get('id')} | {s.get('title')} | {FIXED + ' ' if not s.get('point') else ''}{point}".rstrip())
+    return "\n".join(out) + "\n"
+
+
+def apply_table(root):
+    """直した表の題と要点を写す。変わったスライドのIDを返す。ほかの項目は変えない。"""
+    path, d = Path(root) / WORK / TABLE, C.Deck(root)
+    rows = [[c.strip() for c in x.split("|")] for x in path.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")]
+    bad = [r[0] for r in rows if len(r) != 3]
+    if bad:
+        raise SystemExit("ID、題、要点の3つに分けられない行: " + "、".join(bad))
+    if [r[0] for r in rows] != [s.get("id") for s in d.story]:
+        raise SystemExit("表のスライドのIDか順が、04-storyline.yaml と違う")
+    now = dict(tuple(c.strip() for c in x.split("|", 1)) for x in table(root).splitlines() if x.strip() and not x.startswith("#"))
+    changed = []
+    for s, (sid, title, point) in zip(d.story, rows):
+        if now[sid] == f"{title} | {point}".rstrip():
+            continue
+        if not s.get("point"):
+            if now[sid].split("|", 1)[1].strip() != point:
+                raise SystemExit(f"{sid}: 要点を、ここでは直せない。節か章の要点は 03-chapters.yaml で直す")
+        elif not point:
+            raise SystemExit(f"{sid}: 要点が空である")
+        else:
+            s["point"] = point
+        s["title"] = title
+        changed.append(sid)
+    if changed:
+        path = Path(root) / C.STORY
+        head = re.match(r"(?:#[^\n]*\n)*", path.read_text(encoding="utf-8")).group(0)
+        path.write_text(head + yaml.safe_dump(d.load(C.STORY), allow_unicode=True, sort_keys=False, width=1000), encoding="utf-8")
+    return changed
+
+
 def main():
     ap = argparse.ArgumentParser(description="工程4(ストーリーライン)の作業票を作る")
     ap.add_argument("deck")
@@ -257,6 +313,8 @@ def main():
     g.add_argument("--skeleton", action="store_true", help="全体の骨組みを決める呼び出しの作業票")
     g.add_argument("--chapter", help="章ごとに中身を書く呼び出しの作業票")
     g.add_argument("--join", action="store_true", help="章の成果物をつなぐ")
+    g.add_argument("--table", action="store_true", help="全ての題と要点を1つの表に書く")
+    g.add_argument("--apply-table", action="store_true", help="直した表の題と要点を写す")
     ap.add_argument("--from-skeleton", help="--chapter で使う骨組みのファイル")
     ap.add_argument("--out")
     ap.add_argument("--split", action="store_true", help="--out のファイルを、1回で読める大きさに分けて書く")
@@ -265,6 +323,15 @@ def main():
         ap.error("--chapter には --from-skeleton が要る")
     if a.split and not a.out:
         ap.error("--split には --out が要る")
+    if a.table:
+        path = Path(a.deck) / WORK / TABLE
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(table(a.deck), encoding="utf-8")
+        print(f"{path} に書いた")
+        return
+    if a.apply_table:
+        print("題か要点を写したスライド: " + ("、".join(apply_table(a.deck)) or "なし"))
+        return
     if a.join:
         join(a.deck)
         return

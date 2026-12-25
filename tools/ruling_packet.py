@@ -16,6 +16,7 @@
 - --chapter を付けると、章を裁定する作業票を作る。小さなスキル(docs/environments/claude-code.md)が、これだけを読んで裁定する。
   文を切らず、章のスライド仕様、型の収容量、章と節の要点、立証の設計、事実の全てを入れる。その章の描画と機械の検査の結果と、
   章のスライドに触れている設計の判断も入れる。--split は、1回で読める大きさに分けて番号を付ける。
+- --chapter と --out を付けると、指摘の番号の一覧を --out と同じ場所の index-<章のID>.yaml に書く。裁定の採否を、指摘の採否の記録に写すために使う。
 - 成果物は書き換えない。
 """
 import argparse
@@ -66,12 +67,12 @@ def findings_of(path):
     doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     out = []
     if "findings" in doc or "scenario" in doc:
-        for f in C.dicts(doc.get("findings")):
-            out.append({"from": path.name, "slide": f.get("slide"), "kind": f.get("kind"), "note": f.get("note") or ""})
+        for n, f in enumerate(C.dicts(doc.get("findings")), 1):
+            out.append({"id": f"{path.parent.name}/{path.stem}#{n}", "from": path.name, "slide": f.get("slide"), "kind": f.get("kind"), "note": f.get("note") or ""})
     else:
-        for r in C.dicts(doc.get("results")):
+        for n, r in enumerate(C.dicts(doc.get("results")), 1):
             if r.get("verdict") == "fail":
-                out.append({"from": path.name, "slide": r.get("item"), "kind": r.get("check"),
+                out.append({"id": f"{path.parent.name}/{path.stem}#{n}", "from": path.name, "slide": r.get("item"), "kind": r.get("check"),
                             "note": " ".join(str(x) for x in (r.get("quote"), r.get("reason")) if x)})
     return out
 
@@ -161,6 +162,10 @@ def main():
     found = [f for p in paths for f in findings_of(p)]
     if a.chapter:
         text = chapter_packet(a.deck, a.chapter, found)
+        if a.out:         # 裁定の番号から、記録の中の指摘を引く一覧。tools/findings.py が、採否の記録に写すときに使う
+            index = Path(a.out).parent / f"index-{a.chapter}.yaml"
+            index.parent.mkdir(parents=True, exist_ok=True)
+            index.write_text(dump([f["id"] for f in found]) + "\n", encoding="utf-8")
         if a.split:
             made = chapter_brief.write_split(Path(a.out), text)
             print("、".join(map(str, made)) + f" に書いた(指摘 {len(found)}件)")

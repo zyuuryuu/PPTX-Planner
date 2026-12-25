@@ -232,8 +232,9 @@ def layout_rows(path):
 
 
 def shape_of(entry):
-    """中身の見出しの並びの印。文だけの直しでは変わらず、件数、順、見出しが変わると変わる。"""
-    return hashlib.sha1(json.dumps([x[0] for x in entry["lines"]], ensure_ascii=False).encode("utf-8")).hexdigest()[:6]
+    """中身のまとまりの印。文や見出しの言い換えでは変わらず、件数と、同じ見出しを持つ範囲が変わると変わる。"""
+    heads = [x[0] for x in entry["lines"]]
+    return hashlib.sha1(json.dumps([heads.index(h) if h else -1 for h in heads]).encode("utf-8")).hexdigest()[:6]
 
 
 def layout_code(base, entries_):
@@ -246,7 +247,7 @@ def layout_code(base, entries_):
         elif mark is None:
             wrong.append(f"{sid}: 印がない。組み立てを確かめてから finish.py seal を行う")
         elif mark != shape_of(now[sid]):
-            wrong.append(f"{sid}: 中身の見出しの並びが変わった。番号を直し、印を消して finish.py seal を行う")
+            wrong.append(f"{sid}: 中身の件数かまとまりが変わった。番号を直し、印を消して finish.py seal を行う")
     if wrong:
         raise SystemExit(f"{base / LAYOUT} が、今の原稿と合わない\n  " + "\n  ".join(wrong))
 
@@ -458,7 +459,7 @@ def view(root, chapters, front):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="文だけの原稿から、PowerPoint の資料を仕上げる")
-    ap.add_argument("mode", choices=("brief", "build", "view", "text", "seal"))
+    ap.add_argument("mode", choices=("brief", "build", "view", "text", "seal", "version"))
     ap.add_argument("deck")
     ap.add_argument("--chapter", action="append", default=[])
     ap.add_argument("--front", action="store_true", help="どの章にも入らないスライド")
@@ -473,6 +474,9 @@ def main(argv=None):
     if a.mode == "build":
         done, rest = build(root)
         print(f"{root / 'build' / PPTX} に {len(done)}枚を書いた。まだないスライド: {'、'.join(rest) or 'なし'}")
+        return 0
+    if a.mode == "version":
+        print(version(root) or "まだ仕上がった資料がない")
         return 0
     if a.mode == "seal":
         print(f"印を付けた: {'、'.join(seal_layout(root)) or 'なし'}")

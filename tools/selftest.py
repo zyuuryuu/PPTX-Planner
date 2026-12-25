@@ -1720,6 +1720,116 @@ def test_manuscript(t):
     return covered
 
 
+def test_kit(t):
+    """1枚を1行で組む仕上げ(finish/layout.txt と tools/finish_kit/)。"""
+    import finish
+    deck = manuscript_copy()
+    rows = [e for e in finish.entries(deck) if e["kind"] in ("本編", "付録")]
+    layout = deck / "finish" / "layout.txt"
+    layout.parent.mkdir()
+
+    def write(skip=None):
+        layout.write_text("".join(f"{e['id']} k.put(k.notes({[i for i in range(len(e['lines'])) if (e['id'], i) != skip]}))\n" for e in rows), encoding="utf-8")
+
+    write()
+    code, _, err = tool("finish.py", "build", deck)
+    t.expect(code != 0 and "印がない" in err, "finish.py build は、印のない組み立てを止める", err[-200:])
+    tool("finish.py", "seal", deck)
+    code, out, err = tool("finish.py", "build", deck)
+    shown, problem = finish.compare(deck)
+    bad = {k: [x for x in v if x[0] == "止める"] for k, v in shown.items() if any(x[0] == "止める" for x in v)}
+    t.expect(code == 0 and "まだないスライド: なし" in out and not problem and not bad, "組み立ての一覧だけで、表紙や目次も含めて全てのスライドができ、原稿と合う", f"{(out + err)[-300:]} {problem} {bad}")
+    was = finish.version(deck)
+    spec = deck / "07-slides" / "ch1.yaml"
+    kept = spec.read_text(encoding="utf-8")
+    spec.write_text(kept.replace("着信がさらに増える", "着信がまた増える"), encoding="utf-8")
+    code, _, err = tool("finish.py", "build", deck)
+    t.expect(code == 0 and finish.version(deck) != was, "文だけの直しは、組み立てを変えずに作り直せて、資料の版が変わる", err[-200:])
+    docs = yaml.safe_load(kept)
+    docs[0]["body"]["data"].append({"label": "足した見出し", "text": "足した文"})
+    spec.write_text(yaml.safe_dump(docs, allow_unicode=True), encoding="utf-8")
+    code, _, err = tool("finish.py", "build", deck)
+    t.expect(code != 0 and docs[0]["id"] in err and "変わった" in err, "中身の件数が変わると、build が止まる", err[-200:])
+    spec.write_text(kept, encoding="utf-8")
+    many = next(e for e in rows if len(e["lines"]) > 1)
+    write(skip=(many["id"], len(many["lines"]) - 1))
+    tool("finish.py", "seal", deck)
+    tool("finish.py", "build", deck)
+    found, _ = finish.compare(deck)
+    t.expect(any("使っていない" in why for _, _, why in found[many["id"]]), "使っていない中身を、照合が止める", f"{found[many['id']]}")
+    shutil.rmtree(deck.parent)
+
+
+def test_findings(t):
+    """指摘の採否の記録(tools/findings.py)と、合格基準の採点(tools/acceptance.py)。壊した版で確かめた検査のIDを返す。"""
+    import findings
+    import storyline_brief
+    deck = broken_copy([])
+    run = lambda *a: subprocess.run(["git", "-C", str(deck), "-c", "user.name=t", "-c", "user.email=t@example.com", *a], capture_output=True, text=True).stdout.strip()
+
+    def rows(cid):
+        return [r for r in check(deck, "--id", cid)[1]["results"] if r["verdict"] == "fail"]
+
+    record, ruled, covered = deck / "runs" / "main-reader--1.yaml", deck / "rulings.yaml", set()
+    (deck / "checks" / "inspect-sources--all--1.yaml").unlink()
+    ruled.unlink()
+    record.write_text(record.read_text(encoding="utf-8").replace("commit: 0000000", "commit: unknown"), encoding="utf-8")
+    run("init", "-q")
+    run("add", "--all", "--", ".", ":!runs")
+    run("commit", "-qm", "1")
+    t.expect(rows("K08-16") and rows("K08-15") and rows("K08-11"), "版のない記録と、採否のない指摘が不合格になる(K08-11、K08-15、K08-16)")
+    covered |= {"K08-11", "K08-15", "K08-16"}
+    tool("findings.py", deck, "stamp")
+    t.expect(f"commit: {run('rev-parse', '--short=10', 'HEAD')}" in record.read_text(encoding="utf-8") and not rows("K08-16"), "findings.py stamp は、まだコミットしていない記録に、今の版を書く")
+    run("add", "--all")
+    run("commit", "-qm", "2")
+
+    # 章の裁定を写す
+    answers = deck / "work" / "answers" / "rule-on-chapter-ch1.md"
+    (deck / "work" / "rulings").mkdir()
+    code, _, err = tool("ruling_packet.py", deck, "runs", "--chapter", "ch1", "--out", deck / "work" / "rulings" / "brief-ch1.md")
+    answers.write_text("# ch1 の指摘の裁定\n\n## 2. 執筆へ\n\n| スライド | 指摘 | 直す中身 |\n|---|---|---|\n| ch1-s1 | 1、K07-25 | 語を言い換える |\n", encoding="utf-8")
+    code, out, err = tool("findings.py", deck, "sync")
+    got = findings.rulings(deck)
+    t.expect(code == 0 and len(got) == 1 and got[0]["decision"] == "fix" and "語を言い換える" in got[0]["reason"], "findings.py sync は、章の裁定の採否と理由を写す", f"{got} {err[-200:]}")
+    t.expect("変わっていない" in str(rows("K08-15")), "直すと決めたスライドが変わっていなければ、K08-15 が不合格になる", f"{rows('K08-15')}")
+    spec = deck / "07-slides" / "ch1.yaml"
+    spec.write_text(re.sub(r"(- id: ch1-s1\n(?:.*\n)*?  title: )", r"\1直した", spec.read_text(encoding="utf-8"), count=1), encoding="utf-8")
+    t.expect(not rows("K08-15") and not rows("K08-11"), "スライドが変われば、K08-15 と K08-11 に通る", f"{rows('K08-15')} {rows('K08-11')}")
+
+    def rule(**kw):
+        ruled.write_text(yaml.safe_dump([{**got[0], **kw}], allow_unicode=True), encoding="utf-8")
+
+    rule(decision="accept")
+    t.expect("severity" in str(rows("K08-11")), "重大度を書かずに残した指摘は、K08-11 が挙げる", f"{rows('K08-11')}")
+    rule(decision="accept", severity="高")
+    t.expect("残っている" in str(rows("K08-11")), "重大度が高の指摘を残すと、K08-11 が不合格になる", f"{rows('K08-11')}")
+    rule(decision="accept", severity="低", reason="前の行で分かる")
+    t.expect(rows("K08-13"), "残した指摘が検査の報告になければ、K08-13 が不合格になる")
+    covered.add("K08-13")
+    code, out, err = tool("acceptance.py", deck, "--write")
+    t.expect(code == 1 and "runs/main-reader--1#1" in out and not rows("K08-13") and "| 2 | 手順のスライドを見て、迷わず操作できる | 合格 |" in out
+             and "未確認" in out, "acceptance.py は、6項目の結果と残した指摘を報告に書き、確かめていない項目を未確認とする", (out + err)[-400:])
+    t.expect(len(rows("K09-17")) >= 1, "未確認の基準が残れば、K09-17 が不合格になる")
+    covered.add("K09-17")
+
+    # 題と要点の1つの表
+    path = deck / "work" / "storyline" / "table.txt"
+    before = yaml.safe_load((deck / "04-storyline.yaml").read_text(encoding="utf-8"))
+    tool("storyline_brief.py", deck, "--table")
+    text = path.read_text(encoding="utf-8")
+    t.expect(storyline_brief.apply_table(deck) == [], "直していない題と要点の表は、何も変えない")
+    path.write_text(text.replace(f"ch1-s2 | {before[0]['title']}", "ch1-s2 | 直した題"), encoding="utf-8")
+    code, out, err = tool("storyline_brief.py", deck, "--apply-table")
+    after = yaml.safe_load((deck / "04-storyline.yaml").read_text(encoding="utf-8"))
+    t.expect(after[0]["title"] == "直した題" and after[1:] == before[1:] and {**after[0], "title": before[0]["title"]} == before[0], "直した題だけを、ストーリーラインに写す", (out + err)[-200:])
+    path.write_text("\n".join(x for x in text.splitlines() if not x.startswith("ch1-s1 |")), encoding="utf-8")
+    code, _, err = tool("storyline_brief.py", deck, "--apply-table")
+    t.expect(code != 0 and "違う" in err, "スライドを消した表は、写さずに止まる", err[-200:])
+    shutil.rmtree(deck.parent)
+    return covered
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="道具の自己確認。")
     ap.add_argument("--break", dest="brk", nargs=2, metavar=("検査のID", "出力先"), help="壊した版を作る")
@@ -1749,9 +1859,10 @@ def main(argv=None):
     test_fixture(t)
     test_cases(t, breaks)
     test_format(t, breaks)
-    rendered = set(test_render(t)) | set(test_built_text(t)) | set(test_annotations(t)) | set(test_branch(t)) | set(test_promise_history(t)) | set(test_manuscript(t))
+    rendered = set(test_render(t)) | set(test_built_text(t)) | set(test_annotations(t)) | set(test_branch(t)) | set(test_promise_history(t)) | set(test_manuscript(t)) | set(test_findings(t))
     uncovered = test_tables(t, breaks, rendered)
     test_status(t)
+    test_kit(t)
     test_carry_over(t)
     test_overlay(t)
     test_false_alarms(t)

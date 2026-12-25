@@ -22,7 +22,7 @@ description: スライド資料の工程8(全体検査)で、PMが行う作業�
 - 型の見本にしたスライドの仕様を、該当する章のファイルに入れる。章の執筆のセッションは、そのスライドを書き直さない。
 - 子セッションを起こすときは、道具が出す作業票を、最初のメッセージにする。執筆の子セッションには、あわせて章の作業票を渡す。内容を要約して伝えない。
 - 設計の見直しが必要になったら、Issueを立てて設計セッションとユーザーに知らせる。自分では設計を直さない。
-- 工程8で、読み手の役のセッションの指摘を、1件ずつIssueにする。読み手の役のセッションは、読んで指摘を書くだけである。
+- 工程8で、読み手の役のセッションの記録を、コミットする。指摘を1件ずつの採否の記録に分けるのは、道具である。読み手の役のセッションは、読んで指摘を書くだけである。
 - 工程9を進め、ユーザーの承認の後に引き渡す。
 
 節は、工程3で決める。長い章は、節ごとに子セッションを起こしてよい。
@@ -92,5 +92,4 @@ description: スライド資料の工程8(全体検査)で、PMが行う作業�
 | 順 | 作業 | 名前 | 工程 | 手順 |
 |---|---|---|---|---|
 | 1 | `coordinate-integration` | 結合テストを進める | 8 | [tasks/coordinate-integration.md](tasks/coordinate-integration.md) |
-| 2 | `file-defects` | エラーを1件ずつIssueにする | 8 | [tasks/file-defects.md](tasks/file-defects.md) |
-| 3 | `coordinate-regression` | 回帰テストを進める | 8 | [tasks/coordinate-regression.md](tasks/coordinate-regression.md) |
+| 2 | `coordinate-regression` | 回帰テストを進める | 8 | [tasks/coordinate-regression.md](tasks/coordinate-regression.md) |

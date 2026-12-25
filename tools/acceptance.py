@@ -262,8 +262,10 @@ def pictures(g):
         leak = [f"{s['id']}(「{w}」)" for s in texts for w in words if any(w in t for _, t in s["parts"])]
         if words:
             g.judge("外に出せない語が、画面にない", leak, f"{len(words)}語を探し、0件")
+        elif "confidential" in g.conf:
+            g.add("外に出せない語が、画面にない", OK, "探す語はないと決めている")
         else:
-            g.add("外に出せない語が、画面にない", UNKNOWN, f"{C.ACCEPT} の confidential に、探す語がない")
+            g.add("外に出せない語が、画面にない", UNKNOWN, f"{C.ACCEPT} に confidential がない")
     else:
         g.add("画像のあるスライドに、出典の表示がある", UNKNOWN, "仕上がった資料がない")
     if wide not in ("internal", "external"):

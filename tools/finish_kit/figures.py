@@ -80,7 +80,8 @@ class K(_K):
         owner = shot.get("owner") or shots.get("owner")
         if not owner:
             raise ValueError("shots.yaml に、画像の権利を持つ者(owner)がない")
-        ratio, size, cap = pic.height / pic.width, shot["size"], .66
+        ratio, size = pic.height / pic.width, shot["size"]
+        credit = [shot.get("note", "画面例(版によって異なる)"), f"© {owner}「{shot['doc']}」", shot["url"]]
         if shot["place"] == "top":
             h = size - .3
             w = min(WIDTH, h / ratio)
@@ -88,17 +89,17 @@ class K(_K):
             top += size + .1
         else:
             w = size
+            for _ in range(3):          # 画像を狭めると説明の行が増えるため、行の数を見積もり直す
+                cap = .1 + .165 * sum(-(-units(x) * 9 / 72 // (w - .1)) for x in credit)
+                w = min(w, (bottom - top - cap) / ratio)
             h = w * ratio
-            if h > bottom - top - cap:
-                h = bottom - top - cap
-                w = h / ratio
             x, y, cw = R - w, top, w
         pic.left, pic.top, pic.width, pic.height = (Inches(v) for v in (x, y, w, h))
         pic.line.color.theme_color, pic.line.width = GRAY, 9525
         pic.name = "画面の画像"
         pic._element.nvPicPr.cNvPr.set("descr", f"{owner}「{shot['doc']}」の画面例")
-        t = (" " if shot["place"] == "top" else "\n").join([shot.get("note", "画面例(版によって異なる)"), f"© {owner}「{shot['doc']}」", shot["url"]])
-        label(self.s, x, y + h + .04, cw, cap - .04, t, 8, GRAY, False, LEFT, TOP_)
+        t = (" " if shot["place"] == "top" else "\n").join(credit)
+        label(self.s, x, y + h + .04, cw, cap - .04, t, 9, GRAY, False, LEFT, TOP_)
         if shot["place"] == "top":
             return super().put(*a, top=top, bottom=bottom, **kw)
         full, blocks.WIDTH = blocks.WIDTH, WIDTH - w - .35

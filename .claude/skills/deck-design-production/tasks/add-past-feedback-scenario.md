@@ -30,6 +30,7 @@
 ## 成果物
 
 - `04-scenarios.yaml`
+- `feedback.yaml`
 
 ## 検査
 
