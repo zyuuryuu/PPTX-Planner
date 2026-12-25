@@ -1,0 +1,75 @@
+answer: 土台を整え、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる
+summary: 誤検知は、原因を確かめ、影響の範囲がいちばん狭い方法で直し、変更の前後を比べる。件数が多いだけの理由で、ルールを無効にしない
+hypothesis: H1
+axis: 調整の前の準備、原因の確認、調整の方法、調整の後
+why: []
+claims:
+- id: C1
+  statement: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+  not_copied:
+  - qualifier: ネットワーク検出が代表的なホストの情報を集めた後
+    reason: 事実 F009 の限定で、この文はその細部を述べない。章のスライドが述べる
+  - qualifier: 防御モードを選ぶ前
+    reason: 事実 F013 の限定で、この文はその細部を述べない。章のスライドが述べる
+  question: Q1
+  evidence:
+  - F002
+  - F005
+  - F009
+  - F013
+  assumes: []
+  objections: []
+- id: C2
+  statement: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+  not_copied:
+  - qualifier: 件数の多い侵入イベント
+    reason: 事実 F019 の限定で、この文はその細部を述べない。章のスライドが述べる
+  - qualifier: 件数が多いという理由だけ
+    reason: 事実 F020 の限定で、この文はその細部を述べない。章のスライドが述べる
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: 事実 F021 の限定で、この文はその細部を述べない。章のスライドが述べる
+  question: Q2
+  evidence:
+  - F014
+  - F017
+  - F019
+  - F020
+  - F021
+  assumes: []
+  objections: []
+- id: C3
+  statement: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+  not_copied:
+  - qualifier: 場合がある
+    reason: 事実 F035 の限定で、この文はその細部を述べない。章のスライドが述べる
+  question: Q3
+  evidence:
+  - F039
+  - F023
+  - F024
+  - F029
+  - F035
+  - F041
+  assumes: []
+  objections:
+  - objection: 信頼する通信なら、検査から外すほうが早いのではないか
+    response: Fastpath は、以後の全ての検査と処理を通さない。信頼でき、効果がない通信に限って使う
+    evidence:
+    - F023
+    - F026
+- id: C4
+  statement: 変更の前後を比べ、残した設定を定期的に見直す
+  not_copied:
+  - qualifier: 大きな検査の変更
+    reason: 事実 F045 の限定で、この文はその細部を述べない。章のスライドが述べる
+  - qualifier: 手動で有効にしたルール
+    reason: 事実 F048 の限定で、この文はその細部を述べない。章のスライドが述べる
+  question: Q4
+  evidence:
+  - F045
+  - F043
+  - F047
+  - F048
+  assumes: []
+  objections: []
+contradictions: []

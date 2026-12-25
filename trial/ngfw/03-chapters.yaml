@@ -1,0 +1,189 @@
+order:
+  conclusion: first
+  basis: time
+chapters:
+- id: ch1
+  kind: body
+  title: 調整の前の準備
+  question: 誤検知を調べる前に、何を整えればよいか
+  point: 推奨の基本ポリシー、守るネットワーク、ホストの情報を整え、検知モードで確かめる
+  not_copied:
+  - qualifier: おそれがある
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: ネットワーク検出が代表的なホストの情報を集めた後
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 内部の機器で誤検知が多すぎる場合
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 場合がある
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 境界の機器だけの構成
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 既定
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 検知の範囲の試験と、パッシブの構成
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 見込み
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 防御モードを選ぶ前
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  claims:
+  - C1
+  sections:
+  - id: ch1-1
+    title: 基本ポリシーと変数
+    point: 推奨の基本ポリシーを選び、HOME_NET に守るネットワークを設定する
+    qualifiers:
+    - 検知の範囲の試験と、パッシブの構成
+    - 見込み
+    - 場合がある
+    - 内部の機器で誤検知が多すぎる場合
+    from:
+    - Q1.1
+    - Q1.2
+  - id: ch1-2
+    title: ホストの情報と適用の段階
+    point: ホストの情報を集めてから推奨ルールを使い、検知モードで誤検知を洗い出す
+    qualifiers:
+    - 境界の機器だけの構成
+    - おそれがある
+    - 既定
+    - ネットワーク検出が代表的なホストの情報を集めた後
+    - 防御モードを選ぶ前
+    from:
+    - Q1.3
+    - Q1.4
+  slides: 5
+  slides_reason: 土台の誤りは誤検知の原因になるため、設定ごとに1枚を充てる
+- id: ch2
+  kind: body
+  title: 誤検知かどうかの確かめ方
+  question: アラートが誤検知かどうかを、どう確かめるか
+  point: 誤検知かどうかは、影響レベルだけで決めず、パケットと原因の種類を確かめて判断する
+  not_copied:
+  - qualifier: NetFlow のデータから加えたホスト
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: パケットの転送を無効にした機器
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 件数が多いという理由だけ
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 受動的な検出でホストの情報が不正確なとき
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 場合がある
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 影響レベルが Unknown Target のとき
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 条件の1つ
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  claims:
+  - C2
+  sections:
+  - id: ch2-1
+    title: イベントで見る項目
+    point: 影響レベルは手がかりにとどめ、パケットビューで一致した通信を確かめる
+    qualifiers:
+    - 条件の1つ
+    - 影響レベルが Unknown Target のとき
+    - パケットの転送を無効にした機器
+    - 場合がある
+    - NetFlow のデータから加えたホスト
+    - 受動的な検出でホストの情報が不正確なとき
+    from:
+    - Q2.1
+    - Q2.3
+  - id: ch2-2
+    title: 原因の見分け
+    point: 件数の多い侵入イベントは、攻撃だけでなく、想定どおりの動作や変数の誤りでも起こる
+    qualifiers:
+    - 件数が多いという理由だけ
+    from:
+    - Q2.2
+  slides: 5
+  slides_reason: 読み手は原因を確かめずにルールを止めているため、多く充てる
+- id: ch3
+  kind: body
+  title: 原因に合う調整の選び方
+  question: 原因ごとに、どの方法を選べばよいか
+  point: 原因に合う方法のうち、影響の範囲がいちばん狭いものを選ぶ
+  not_copied:
+  - qualifier: 2014年
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 7.2 版の時点
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: Allow か Interactive Block のルール
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: Snort 3
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 信頼する通信
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 場合がある
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  claims:
+  - C3
+  sections:
+  - id: ch3-1
+    title: 方法ごとの影響の違い
+    point: 方法によって、検査、通信、通知のどれに影響するかが違う
+    qualifiers:
+    - 場合がある
+    - Allow か Interactive Block のルール
+    - Snort 3
+    - 7.2 版の時点
+    - 通常の通信でも限られた件数のイベントを定期的に起こし、一定の数を超えると問題の兆候になりうるルール
+    from:
+    - Q3.1
+    - Q3.2
+    - Q3.3
+  - id: ch3-2
+    title: 選ぶ順
+    point: 原因に合う方法のうち、影響の範囲がいちばん狭いものから選ぶ
+    qualifiers:
+    - 2014年
+    - 信頼する通信
+    from:
+    - Q3.4
+  slides: 6
+  slides_reason: 読み手の懸念(検知漏れと、ほかの方法)に答える章のため、最も多く充てる
+- id: ch4
+  kind: body
+  title: 調整の後の確認と見直し
+  question: 調整した後に、何を確かめ、どう保つか
+  point: 変更の前後を比べ、残した設定を定期的に見直す
+  not_copied:
+  - qualifier: Snort 3
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 大きな検査の変更
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 手動で有効にしたルール
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  - qualifier: 現在の版より前
+    reason: 節の要点の限定で、章の要点はその細部を述べない
+  claims:
+  - C4
+  sections:
+  - id: ch4-1
+    title: 変更の確認と戻し方
+    point: 変更の前後を比べ、ロールバックは既存の接続を全て切ることを踏まえて使う
+    qualifiers:
+    - Snort 3
+    - 現在の版より前
+    - 大きな検査の変更
+    from:
+    - Q4.1
+  - id: ch4-2
+    title: 更新と見直し
+    point: ルールの更新の後も独自の設定は残るため、定期的に見直す
+    qualifiers:
+    - 手動で有効にしたルール
+    from:
+    - Q4.2
+    - Q4.3
+  slides: 4
+  slides_reason: 手順が中心で、反論が少ないため、少なく充てる
+omitted: []
+contradictions: []
+objections:
+- claim: C3
+  index: 0
+  to: body
