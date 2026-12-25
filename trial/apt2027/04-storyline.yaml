@@ -1,0 +1,572 @@
+# ストーリーライン(tools/storyline_brief.py --join が章の成果物をつないだ。直すときは章の成果物か、つないだ後のこのファイル)
+- id: ch1-s1
+  chapter: ch1
+  section: ch1-1
+  question: 先に備えるべき動きはどれか
+  title: 2027年度に優先する二つの侵入
+  form: point_from
+  point_from: section
+  provenance: proposal
+  from: []
+  evidence:
+  - F119
+  - F120
+  - F325
+  required: null
+  objection: null
+  contradiction: null
+  not_copied:
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s1)に写す
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s1)に写す
+- id: ch1-s2
+  chapter: ch1
+  section: ch1-2
+  question: どこまでが事実で、どこからが予測か
+  title: 事実、予測、提案の意味と印
+  form: role
+  role: detail
+  point: null
+  provenance: proposal
+  from: []
+  evidence:
+  - F215
+  required: null
+  objection: null
+  contradiction: null
+- id: ch1-s3
+  chapter: ch1
+  section: ch1-2
+  question: 2027年の予測は全部で何か
+  title: 8件の予測と確度
+  form: point_from
+  point_from: section
+  provenance: proposal
+  from: []
+  evidence: []
+  required: null
+  objection: null
+  contradiction: null
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 事実からどう予測を導くのか
+  form: point
+  title: 事実から予測を導く推論の5段階
+  point: 予測の確度は、過去の頻度を変化の要因で上げ下げし、反対の証拠と前提を確かめて決める
+  qualifiers:
+  - サイバー攻撃に限らない研究
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.2
+  evidence:
+  - F215
+  - F216
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: 「確度が高い」とは何%か
+  form: point
+  title: 確度を表す四つの語と確率の幅
+  point: 「確度は高い」は、英国政府が使う確率の物差しの「highly likely」に当たる約80〜90%を指す
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.2
+  evidence:
+  - F213
+  - F214
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-2
+  question: 去年の予測は当たったのか
+  form: point
+  title: 2026年を対象とした予測の検証
+  point: Googleが2026年について出した予測は、ロシア系を除き、少なくとも一部が公表された事実と合う
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.1
+  evidence:
+  - F307
+  - F308
+  - F309
+  - F310
+  - F311
+  - F007
+  - F015
+  - F021
+  - F101
+  - F321
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-2
+  question: どの種類の予測が当たりやすいか
+  form: point
+  title: 通説に沿う予測と逆張りの的中率
+  point: 通説に沿う予測の的中率は68.1%で、逆張りの36.8%を上回った
+  qualifiers:
+  - 個人がAIで採点した、査読のない調査
+  - 逆張りは38件
+  not_copied:
+  - qualifier: サイバー攻撃に限らない研究
+    reason: 要点の範囲に関わらない。要点は的中率の調査の結果だけを述べ、この限定は、予測の改善の条件を扱う別の研究に付くため
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F218
+  - F216
+- id: ch2-s5
+  chapter: ch2
+  section: ch2-2
+  question: 公表された事案だけで見誤らないか
+  form: point
+  title: 公表された事案の偏り
+  point: 2025年は、諜報と北朝鮮のIT労働者による事案が、潜伏期間の中央値122日で、全体の14日より遅く見つかった
+  qualifiers:
+  - Mandiantが調べた事案
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3
+  evidence:
+  - F109
+  - F220
+  - F223
+  - F224
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: AIによる攻撃は、もう起きているのか
+  title: 自動化された攻撃の現状
+  point: 脆弱性の発見と悪用を全て自動で行った攻撃者が確認された一方、人が標的を決める事例も残る
+  qualifiers:
+  - Anthropicが確認した事例
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F101
+  - F104
+  - F106
+  objection: null
+  contradiction: null
+  required: null
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: AIはAPTの攻撃をどこまで変えるのか
+  title: 自律した攻撃の見通し
+  point: 自律した攻撃は2027年の主流にならないとの見通しが出ている一方、完全な自律に近づくとの見方もある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F203
+  - F205
+  - F207
+  - F208
+  - F210
+  objection: null
+  contradiction: null
+  required: null
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-1
+  question: 脆弱性はどれだけ早く悪用されるのか
+  title: 修正の公開と悪用の時期
+  point: 侵入の31%から32%は脆弱性の悪用で始まり、悪用は平均して修正の公開より7日早いと推定されている
+  qualifiers:
+  - Mandiantが調べた事案
+  - Mandiantの推定
+  - Verizonが集めた事案
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F107
+  - F108
+  - F110
+  objection: null
+  contradiction: null
+  required: null
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-1
+  question: 2027年に、AIと脆弱性はどう動くか
+  title: 2027年に多い侵入の入口
+  point: 2027年も、脆弱性の悪用が入口の首位を保つ確度は高い
+  qualifiers:
+  - Mandiantが調べた事案
+  - Mandiantの推定
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q2.1
+  - Q2.2
+  - Q2.3
+  evidence:
+  - F101
+  - F107
+  - F108
+  - F203
+  - F208
+  objection:
+    claim: C2
+    index: 0
+  contradiction: null
+  required: null
+- id: ch3-s5
+  chapter: ch3
+  section: ch3-2
+  question: 2027年には何が予定されているのか
+  title: 2027年の主な日程
+  point: 通信情報の利用と基幹インフラ事業者による機器の届出をはじめ、制度と行事の予定が2027年1月から12月まで続く
+  qualifiers:
+  - 別に定める例外を除く
+  - 非常時は一時停止できる
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.4
+  - Q2.5
+  evidence:
+  - F112
+  - F113
+  - F115
+  - F116
+  - F117
+  - F118
+  - F313
+  objection: null
+  contradiction: null
+  required: null
+- id: ch3-s6
+  chapter: ch3
+  section: ch3-2
+  question: 2027年に台湾で衝突が起きるという意味か
+  title: 台湾をめぐる中国の目標
+  point: 2027年は、中国が台湾に侵攻できる能力を整える目標の年とされ、侵攻の期日ではない
+  qualifiers:
+  - 能力の目標であり、侵攻の期日ではない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.4
+  evidence:
+  - F114
+  - F316
+  objection: null
+  contradiction: null
+  required: null
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: 中国系は何を足場に侵入しているのか
+  title: 中国系による侵入の足場
+  point: 中国系は、通信事業者のルーターや、乗っ取った機器でつくる秘匿の通信網を足場にした
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.1
+  evidence:
+  - F001
+  - F002
+  - F006
+  - F007
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: 侵入した後、何をしているのか
+  title: 侵入後の潜伏と標的
+  point: 中国系のVolt Typhoonには、一部の環境に5年以上潜んでいた形跡があった
+  qualifiers:
+  - Mandiantが調べた事案
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.1
+  evidence:
+  - F004
+  - F005
+  - F109
+- id: ch4-s3
+  chapter: ch4
+  section: ch4-1
+  question: 2027年に、中国系は日本へどう動くか
+  title: 2027年の侵入と破壊の予測
+  point_from: section
+  provenance: proposal
+  from:
+  - Q3.1
+  - Q3.1.1
+  - Q3.1.2
+  evidence:
+  - F006
+  - F007
+  - F119
+  - F201
+  - F307
+  - F005
+  not_copied:
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s1)に写す
+- id: ch4-s4
+  chapter: ch4
+  section: ch4-2
+  question: 北朝鮮系はどれだけ盗んでいるのか
+  title: 年ごとに見た被害額
+  point: 北朝鮮系による暗号資産の窃取額は、2025年の18.2億ドルから2026年の74.1億ドルに増えた
+  qualifiers:
+  - 2026年12月7日まで
+  - 報道による
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2.1
+  evidence:
+  - F009
+  - F010
+- id: ch4-s5
+  chapter: ch4
+  section: ch4-2
+  question: 北朝鮮系はどこから会社に入るのか
+  title: 企業への侵入経路
+  point: 北朝鮮系は、偽の採用と、従業員へのなりすましで企業に侵入した
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2.1
+  evidence:
+  - F013
+  - F014
+  - F321
+- id: ch4-s6
+  chapter: ch4
+  section: ch4-2
+  question: 2027年に、北朝鮮系は日本へどう動くか
+  title: 侵入の継続と窃取額の予測
+  point_from: section
+  provenance: proposal
+  from:
+  - Q3.2
+  - Q3.2.1
+  - Q3.2.2
+  evidence:
+  - F010
+  - F204
+  - F310
+  - F321
+  - F325
+  not_copied:
+  - qualifier: 報道による
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch4-s4)に写す
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か提案を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライド(ch5-s1)に写す
+- id: ch4-s7
+  chapter: ch4
+  section: ch4-3
+  question: ロシア系は誰を狙ってきたのか
+  title: 標的となった機器と業種
+  point: ロシア系は、設定の弱い通信機器に加え、西側の物流企業とIT企業を狙った
+  qualifiers:
+  - 勧告の作成機関が入手した標本
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.3.1
+  evidence:
+  - F015
+  - F017
+  - F019
+  - F020
+- id: ch4-s8
+  chapter: ch4
+  section: ch4-3
+  question: 2027年に、ロシア系はどう動くか
+  title: 2027年の標的と日本企業との関わり
+  point_from: section
+  provenance: proposal
+  from:
+  - Q3.3
+  - Q3.3.1
+  - Q3.3.2
+  evidence:
+  - F017
+  - F202
+  - F308
+  qualifiers:
+  - 戦争が続く間
+- id: ch4-s9
+  chapter: ch4
+  section: ch4-4
+  question: イラン系はどう動くか
+  title: 制御装置への攻撃に関する事実と予測
+  point_from: section
+  provenance: proposal
+  from:
+  - Q3.4
+  - Q3.4.1
+  - Q3.4.2
+  evidence:
+  - F021
+  - F022
+  - F230
+  - F309
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: 日本はどの攻撃者に狙われたのか
+  title: 国内の事案で名前が示された攻撃者
+  point: 日本では、MirrorFaceとTraderTraitorの攻撃に加え、北朝鮮のIT労働者による受注が確認された
+  qualifiers:
+  - 中国の関与が疑われると評価
+  - 件数は示されていない
+  - 国家の関与は示されていない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F119
+  - F120
+  - F121
+  - F325
+  - F303
+  objection:
+    claim: C3
+    index: 0
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 国内では、どこが入口になったのか
+  title: 侵入の入口となった機器や組織
+  point: 侵入の入口には、VPN機器のほか、対策が不十分な取引先もある
+  qualifiers:
+  - 被害組織へのアンケート
+  - 件数は示されていない
+  - 攻撃者は特定されていない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F111
+  - F301
+  - F304
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-2
+  question: どの予測に先に備えるのか
+  title: 確度と国内での確認による予測の分類
+  point: 日本企業は、境界の機器と取引先、採用と開発者を狙う動きに、ロシア系とイラン系の動きより先に備える
+  qualifiers:
+  - 中国の関与が疑われると評価
+  - 戦争が続く間
+  - 件数は示されていない
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q4.1
+  - Q4.2
+  evidence:
+  - F017
+  - F021
+  - F119
+  - F120
+  - F202
+  - F301
+  - F325
+  objection:
+    claim: C4
+    index: 0
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: 境界の機器と取引先に、何をするのか
+  title: 境界の機器に関する公的機関の勧告
+  point: 境界の機器への対策は、把握と更新、主なシステムからの分離、接続の基準づくりとログの保存である
+  qualifiers:
+  - 具体的な日数は示されていない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F225
+  - F227
+  - F228
+  - F229
+  - F327
+- id: ch5-s5
+  chapter: ch5
+  section: ch5-2
+  question: 採用と開発者に、何をするのか
+  title: 採用と開発者に関する公的機関の勧告
+  point: 採用と開発者への対策は、採用時と雇用中の本人確認、求人元の確認、社外の選考用コードを会社の端末で扱わない決まりである
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.2
+  evidence:
+  - F322
+  - F323
+  - F324
+  - F326
+- id: ch6-s1
+  chapter: ch6
+  section: ch6-1
+  question: 予測が外れそうだと、何で気づくのか
+  title: 予測ごとの兆候、確認先と対応
+  point: null
+  role: reference
+  required: null
+  qualifiers:
+  - Mandiantの推定
+  not_copied: []
+  provenance: proposal
+  from: []
+  evidence:
+  - F108
+  objection: null
+  contradiction: null
+- id: ch6-s2
+  chapter: ch6
+  section: ch6-1
+  question: 誰が、何を、いつまでに始めるのか
+  title: 2027年度の担当と期限
+  point_from: section
+  role: null
+  required: null
+  provenance: proposal
+  from: []
+  evidence:
+  - F116
+  objection: null
+  contradiction: null
+- id: ap-s1
+  chapter: appendix
+  appendix_of: ch2-s5
+  question: 「中国系」という判断はどこまで確かか
+  title: 攻撃者を特定する判断の確かさ
+  point: 攻撃者の特定は、手口や基盤などの指標に基づく判断であり、確度を付けて示される
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.4
+  evidence:
+  - F027
+  - F028

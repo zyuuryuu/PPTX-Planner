@@ -1,0 +1,95 @@
+slides:
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: AIによる攻撃は、もう起きているのか
+  title: 攻撃の自動化の現状
+  point: 脆弱性の発見と悪用を全て自動で行った攻撃者が確認された一方、人が標的を決める事例も残る
+  qualifiers: [同社が確認した事例]
+  not_copied: []
+  provenance: cited
+  from: [Q2.1]
+  evidence: [F101, F104, F106]
+  objection: null
+  contradiction: null
+  required: null
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: AIはAPTの攻撃をどこまで変えるのか
+  title: 自律した攻撃の見通し
+  point: 完全に自律した攻撃が2027年に広がるかは、公的機関と企業の見通しが割れている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from: [Q2.2]
+  evidence: [F203, F205, F207, F208, F210]
+  objection: null
+  contradiction: null
+  required: null
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-1
+  question: 脆弱性はどれだけ早く悪用されるのか
+  title: 修正の公開と悪用の時期
+  point: 侵入の入口の31%から32%を占める脆弱性の悪用は、平均して修正の公開より7日早く始まると推定されている
+  qualifiers: [同社が調べた事案, 同社の推定, 同社が集めた事案]
+  not_copied: []
+  provenance: cited
+  from: [Q2.3]
+  evidence: [F107, F108, F110]
+  objection: null
+  contradiction: null
+  required: null
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-1
+  question: 2027年に、AIと脆弱性はどう動くか
+  title: 2027年の侵入の入口
+  point: 脆弱性の悪用が、2027年も侵入の入口の首位を保つ確度は高い
+  qualifiers: [同社が調べた事案, 同社の推定]
+  not_copied: []
+  provenance: proposal
+  from: [Q2.1, Q2.2, Q2.3]
+  evidence: [F101, F107, F108, F203, F208]
+  objection:
+    claim: C2
+    index: 0
+  contradiction: null
+  required: null
+- id: ch3-s5
+  chapter: ch3
+  section: ch3-2
+  question: 2027年には何が予定されているのか
+  title: 2027年の主な日程
+  point: 通信情報の利用と基幹インフラ事業者による機器の届出をはじめ、制度と行事の予定が2027年1月から12月まで続く
+  qualifiers: [別に定める例外を除く, 非常時は一時停止できる]
+  not_copied: []
+  provenance: cited
+  from: [Q2.4, Q2.5]
+  evidence: [F112, F113, F115, F116, F117, F118, F313]
+  objection: null
+  contradiction: null
+  required: null
+- id: ch3-s6
+  chapter: ch3
+  section: ch3-2
+  question: 2027年に台湾で衝突が起きるという意味か
+  title: 台湾をめぐる中国の目標
+  point: 2027年は、中国が台湾に侵攻できる能力を整える目標の年とされ、侵攻の期日ではない
+  qualifiers: ["能力の目標であり、侵攻の期日ではない"]
+  not_copied: []
+  provenance: cited
+  from: [Q2.4]
+  evidence: [F114, F316]
+  objection: null
+  contradiction: null
+  required: null
+new_terms:
+- term: 自律した攻撃
+  definition: 初めから終わりまで、人の介入なしに自動で行う攻撃
+issues:
+- "ch3-s4: 反論C2-0の本文が作業票にない。objectionは写したが、要点が反論に答えているかを確かめられない"
+- "ch3-s4: 節ch3-1の要点(悪用はAIの利用でさらに早まる確度が高い)と章の要点の後半を、直接述べるスライドがない。骨組みの予測2件は、入口の首位と、自律した攻撃の主流化である。節の要点を改めるか、予測を加える必要がある"
+- "ch3-s2: F205は2028年までのAIを使う道具の常用、F207は現在の傾向を述べており、完全に自律した攻撃の2027年の見通しを直接は述べていない。骨組みの「3件と2件」という数え方は、同じ問いへの見通しの件数としては使えない"
+- "ch3-s5: 基幹インフラ事業者は法令の用語だが、語彙表になく、定義の材料も作業票にない。届出の対象の範囲を示すため、要点に残した"

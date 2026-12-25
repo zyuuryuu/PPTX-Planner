@@ -37,13 +37,13 @@ s("F028","米国の情報機関は、攻撃者を特定する指標に、手口�
 s("F101","Googleの脅威分析部門は、LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を初めて確認した","2026年11月時点")
 s("F102","Googleの脅威分析部門は、攻撃者がこの枠組みを世界の組織への攻撃に使い続ける確度を、highly likelyと予測している")
 s("F103","Googleの脅威分析部門は、LLMを使う道具の多くが痕跡を残し、諜報の隠密さを損なう場合があると評価している")
-s("F104","Anthropicは、複数のAIを使う攻撃の事例でも、標的の設定と窃取したデータの確認は人が行ったと述べている","2026年9月時点","同社が確認した事例")
+s("F104","Anthropicは、複数のAIを使う攻撃の事例でも、標的の設定と窃取したデータの確認は人が行ったと述べている","2026年9月時点","Anthropicが確認した事例")
 s("F105","Anthropicは、報告した能力について、意欲のある攻撃者なら使えるとみなすべきだとしている")
 s("F106","警察庁は、国家を背景とする集団がAIで人の介入なしに攻撃したとする民間の報告を紹介している","民間企業の報告")
-s("F107","Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった","同社が調べた事案")
-s("F108","Mandiantの推定では、脆弱性の悪用は、平均して修正の公開より7日早く始まる","2025年の事案","同社の推定")
-s("F109","Mandiantが2025年に調べた事案のうち、諜報と北朝鮮のIT労働者による事案では、潜伏期間の中央値は122日だった","同社が調べた事案")
-s("F110","Verizonが2026年に公表した調査では、侵害の31%が脆弱性の悪用から始まった","同社が集めた事案")
+s("F107","Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった","Mandiantが調べた事案")
+s("F108","Mandiantの推定では、脆弱性の悪用は、平均して修正の公開より7日早く始まる","2025年の事案","Mandiantの推定")
+s("F109","Mandiantが2025年に調べた事案のうち、諜報と北朝鮮のIT労働者による事案では、潜伏期間の中央値は122日だった","Mandiantが調べた事案")
+s("F110","Verizonが2026年に公表した調査では、侵害の31%が脆弱性の悪用から始まった","Verizonが集めた事案")
 s("F111","警察庁の調査では、ランサムウェアが侵入した経路の約5割をVPN機器が占めた","2026年上半期の公表","被害組織へのアンケート")
 s("F112","2027年11月27日と28日に、英国でG20の首脳会議が開かれる予定である")
 s("F113","2027年3月19日から9月26日まで、横浜市で国際園芸博覧会が開かれる予定である")
@@ -73,10 +73,10 @@ s("F214","米国の情報機関が使う基準ICD 203は、可能性を表す語
 s("F215","ICD 203は、分析の文書に、根拠の情報と、分析者の仮定や判断を区別するよう求めている")
 s("F216","地政学を扱う予測の研究は、予測の改善に、予測者の選抜、訓練、チーム化、成績の追跡、予測の統合が必要だとしている","サイバー攻撃に限らない研究")
 s("F217","同じ研究では、成績で選ばれた「超予測者」の誤差が、比べた群の中で最小だった","サイバー攻撃に限らない研究")
-s("F218","個人がAIで採点した調査では、通説に沿う予測の的中率は68.1%で、逆張りの予測は36.8%だった","査読のない調査","逆張りは38件")
+s("F218","個人がAIで採点した調査では、通説に沿う予測の的中率は68.1%で、逆張りの予測は36.8%だった","個人がAIで採点した、査読のない調査","逆張りは38件")
 s("F219","Googleは2024年に、2025年もロシア、中国、イラン、北朝鮮の活動が続くと予測していた","2025年の予測")
-s("F220","Mandiantが2025年に調べた事案では、潜伏期間の中央値は14日だった","同社が調べた事案")
-s("F222","Mandiantが2025年に調べた事案では、組織が自ら先に気づいた割合は52%だった","同社が調べた事案")
+s("F220","Mandiantが2025年に調べた事案では、潜伏期間の中央値は14日だった","Mandiantが調べた事案")
+s("F222","Mandiantが2025年に調べた事案では、組織が自ら先に気づいた割合は52%だった","Mandiantが調べた事案")
 s("F223","EUのENISAは、公開の情報と任意の共有だけでは、脅威の全体像にならないと述べている","2026年版の報告")
 s("F224","ENISAは、報告の増加が、ある程度は、活動の増加を示すとは限らないと注意している","2026年版の報告")
 s("F225","NCSCなどは、網の境界にある機器を洗い出し、把握するよう勧めている","2026年4月の勧告")
@@ -171,5 +171,44 @@ def val(i,v,u):
 for f in out:
     if f['id'] not in ('F107','F110','F111','F120','F218','F222','F304') :
         for k in ('value','unit','metric'): f.pop(k,None)
+# 脚注を2行に収めるため、出典の名前を短くそろえる。正式な題名は locator のURLの先にある
+SHORT={
+"米欧などの共同勧告（NSA、CISA、FBIほか）":"米欧などの共同勧告 CSA250827","中国系の攻撃者に関する共同勧告（IC3 CSA 250827）":"米欧などの共同勧告 CSA250827",
+"米政府機関などの共同勧告 AA24-038A（豪ACSC掲載版）":"米政府の共同勧告 AA24-038A",
+"英NCSCほかの共同勧告（中国系の秘匿ネットワーク）":"英NCSCほか共同勧告 CSA260423","中国系の秘匿ネットワークに関する共同勧告（IC3 CSA 260423）":"英NCSCほか共同勧告 CSA260423","NCSCほか「Defending against China-nexus covert networks of compromised devices」":"英NCSCほか共同勧告 CSA260423",
+"FBI、NSA、CNMFの共同勧告 JCSA-20260826-01":"FBIほか共同勧告 QTFY","FBIほか共同勧告「China-Linked Hacking Group QTFY」":"FBIほか共同勧告 QTFY",
+"Korea JoongAng Daily（TRM Labsの報告を報じた記事）":"Korea JoongAng Daily",
+"FBI公共広報 I-121726-PSA":"FBI PSA261217","FBI PSA I-121726-PSA（IC3掲載のPSA261217）":"FBI PSA261217",
+"FBI公共広報 I-101326-PSA（米病院協会AHAの掲載版）":"FBI PSA261013","FBI PSA I-101326-PSA（AHA掲載の写し）":"FBI PSA261013",
+"FBIとCISAの公共広報 I-062626-PSA":"FBI PSA260626",
+"米欧などの共同勧告（FSB Center 16）":"米欧の共同勧告 FSB","米欧などの共同勧告（GRU 26165部隊）":"米欧の共同勧告 GRU",
+"米政府機関の共同勧告（イラン系によるPLCの悪用）":"米政府の共同勧告 PLC",
+"MIT CyberIR掲載のODNI「A Guide to Cyber Attribution」紹介ページ":"ODNI「A Guide to Cyber Attribution」",
+"Google Threat Intelligence Group のブログ記事":"Google GTIG","Google Threat Intelligence「Agentic threat activity crosses a significant threshold」":"Google GTIG",
+"Anthropic「Detecting and countering misuse of AI: September 2026」":"Anthropic 悪用の報告書",
+"警察庁「令和8年上半期におけるサイバー空間をめぐる脅威の情勢等について」":"警察庁 令和8年上半期の脅威情勢",
+"Mandiant「M-Trends 2026」解説":"Mandiant「M-Trends 2026」",
+"Verizon 2026 DBIR 発表":"Verizon「2026 DBIR」",
+"農林水産省「2027年国際園芸博覧会」":"農林水産省",
+"米国防総省 中国の軍事力に関する年次報告（2025年）":"米国防総省 年次報告",
+"内閣官房国家サイバー統括室ほかの説明資料（令和8年10月）":"内閣官房ほか 説明資料","内閣官房・内閣府「サイバー対処能力強化法等の施行について」":"内閣官房ほか 説明資料",
+"欧州委員会「Cyber Resilience Act」":"欧州委員会","NSA「CNSA 2.0 FAQ」Ver. 2.1":"NSA「CNSA 2.0 FAQ」",
+"警察庁ほか 注意喚起（令和6年12月24日）":"警察庁ほか 注意喚起",
+"JPCERT/CC Eyes「Update on Attacks by Threat Group APT-C-60 in 2026」":"JPCERT/CC Eyes",
+"ESET「predictions 2027」":"ESET 2027年予測",
+"NCSC「Artificial intelligence and cyber intrusion」":"英NCSC AIの評価","NCSC「Impact of AI on cyber threat from now to 2027」":"英NCSC AIの評価",
+"NCSC Annual Review 2026":"英NCSC 年次報告","ODNI「Annual Threat Assessment 2026」":"ODNI 年次脅威評価",
+"Google Cloud「Cloud CISO Perspectives: our security forecast 2027」":"Google 2027年予測",
+"Google Cloud「Cybersecurity Forecast 2025」解説":"Google 2025年予測","Google Cloud「Cybersecurity Forecast 2026」の紹介記事":"Google 2026年予測",
+"英国政府「Explaining uncertainty in UK intelligence assessment」":"英国政府 確率の物差し",
+"Mellersほか「Improving the Accuracy of Geopolitical Risk Assessments」":"Mellersほかの研究",
+"Anton Chuvakin「537 security predictions」監査記事(Security Boulevard)":"Anton Chuvakinの調査記事",
+"IPA「情報セキュリティ白書2026」第1章":"IPA「情報セキュリティ白書2026」",
+"デジタル庁の公表資料":"デジタル庁","熊本日日新聞（共同通信配信）の記事":"共同通信",
+"トレンドマイクロのプレスリリース「法人セキュリティ脅威予測2026」":"トレンドマイクロ 2026年予測",
+"EU理事会のプレスリリース（2026年1月26日）":"EU理事会","The Korea Times（韓国国防省当局者の発言）":"The Korea Times","Ahram Onlineの記事":"Ahram Online",
+"米中経済安全保障調査委員会（USCC）2026年年次報告 第9章":"米議会USCC 年次報告",
+}
+for f in out: f["source"]=SHORT.get(f["source"],f["source"])
 yaml.safe_dump(out,open("01-sources.yaml","w"),allow_unicode=True,sort_keys=False,width=1000)
 print(len(out), "修正した不合格:",sorted(fails))
