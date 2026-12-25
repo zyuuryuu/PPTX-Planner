@@ -39,7 +39,7 @@
 
 ## ch5-s2(本編)
 
-- 版: b569f528
+- 版: 078cbd05
 - 題: 調整を元に戻す方法
 - 要点: Revert to default はルールの動作を既定に戻し、ロールバックは設定を前の版に戻して既存の接続を全て切る
 - 関係: 2つの案の対比
@@ -51,11 +51,11 @@
   - 既存の接続が全て切れ、ルーティングテーブルが初期化される（7.7 版の文書）
 - 中身の見出し: 前もって用意するもの
   - 確かめたポリシーのバックアップと、文書にしたロールバックの手順（10.1 版の文書）
-- 脚注: 出典: Management Center Device Configuration Guide 7.7, Configuration Deployment、Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies、Threat Protection Best Practices(secure.cisco.com、10.1 版)
+- 脚注: 出典: Configuration Deployment(Management Center Device Configuration Guide、7.7 版)、Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)、Threat Protection Best Practices(secure.cisco.com、10.1 版)
 
 ## ch5-s3(本編)
 
-- 版: 058dda64
+- 版: 93f273c9
 - 題: 残った設定と登録
 - 要点: 手動で有効にしたルール、例外の登録、復号の除外は、今も要るかを定期的に見直す
 - 関係: 独立した項目の並び
@@ -68,11 +68,11 @@
   - Do Not Block の登録、EVE の例外、URL の例外
 - 中身の見出し: 侵入、マルウェア、EVE、ポートスキャンなどのイベント
   - 誤検知と遮断の漏れの両方について見直す（10.1 版）
-- 脚注: 出典: Management Center Administration Guide 7.6, Updates、Intrusion Policy(secure.cisco.com、7.3 版)、Threat Protection Best Practices(secure.cisco.com、10.1 版)
+- 脚注: 出典: Updates(Management Center Administration Guide、7.6 版)、Intrusion Policy(secure.cisco.com、7.3 版)、Threat Protection Best Practices(secure.cisco.com、10.1 版)
 
 ## ch5-s4(本編)
 
-- 版: 49f2f6b7
+- 版: d59f9d94
 - 題: 害のない通信で反応するルール
 - 要点: 害のない通信でアラートを出すルールは、Cisco の技術サポートに報告する
 - 中身の見出し: 報告するルール
@@ -81,7 +81,7 @@
   - Cisco の技術サポート
 - 中身の見出し: 根拠の文書
   - 2014年の技術文書
-- 脚注: 出典: Options to Reduce False Positive Intrusions
+- 脚注: 出典: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)
 
 ## ch5-summary(章のまとめ)
 

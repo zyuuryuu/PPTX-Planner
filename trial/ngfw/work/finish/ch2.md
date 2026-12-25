@@ -24,7 +24,7 @@
 
 ## ch2-s1(本編)
 
-- 版: 7d379373
+- 版: 9c94060c
 - 題: 影響レベルの元になる情報
 - 要点: 影響レベルは、侵入のデータ、ネットワーク検出のデータ、脆弱性の情報の関連を示す
 - 関係: 上位と下位
@@ -36,11 +36,11 @@
   - 送信元か宛先のホストがネットワークマップにある。かつ、脆弱性がそのホストに対応付いている。
 - 中身の見出し: Currently Not Vulnerable になる条件
   - 送信元か宛先のホストがネットワークマップにある。かつ、TCP や UDP ではポートが開いていない。ICMP などでは、ホストがそのプロトコルを使っていない。
-- 脚注: 出典: Management Center Administration Guide 7.7, Intrusion Events
+- 脚注: 出典: Intrusion Events(Management Center Administration Guide、7.7 版)
 
 ## ch2-s2(本編)
 
-- 版: ef1c3ba9
+- 版: 33e34442
 - 題: ホストの情報の不備による影響
 - 要点: ホストの情報が足りないと、影響レベルは Vulnerable にならない場合がある
 - 関係: 原因と結果のつながり
@@ -50,11 +50,11 @@
   - 送信元か宛先の、監視の対象のネットワークにあるホストが、ネットワークマップにない
 - 中身の見出し: 受動的な検出でホストの情報が不正確なとき
   - 機器の置き場所を見直す
-- 脚注: 出典: Management Center Administration Guide 7.7, Intrusion Events、Management Center Device Configuration Guide 7.7, Network Discovery Overview
+- 脚注: 出典: Intrusion Events(Management Center Administration Guide、7.7 版)、Network Discovery Overview(Management Center Device Configuration Guide、7.7 版)
 
 ## ch2-s3(本編)
 
-- 版: 62af43ba
+- 版: 71162bea
 - 題: パケットビューで見る情報
 - 要点: パケットビューは、パケットの転送を無効にした機器を除き、ルールに関わるパケットの情報を示す
 - 関係: 条件による分かれ道
@@ -64,7 +64,7 @@
   - イベントを起こしたルールに関わるパケットの情報が、パケットビューで見られる
 - 中身の見出し: はいの場合
   - パケットビューにパケットの情報が入らない
-- 脚注: 出典: Management Center Administration Guide 7.7, Intrusion Events
+- 脚注: 出典: Intrusion Events(Management Center Administration Guide、7.7 版)
 
 ## ch2-s4(本編)
 

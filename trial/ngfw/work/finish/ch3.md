@@ -24,7 +24,7 @@
 
 ## ch3-s1(本編)
 
-- 版: c9371cdf
+- 版: 73da8cef
 - 題: Fastpath と Trust
 - 要点: Fastpath は以後の全ての検査を外し、Trust は侵入の検査とネットワーク検出だけを外す
 - 関係: 2つの案の対比
@@ -36,11 +36,11 @@
   - 外れるものは、侵入の検査とネットワーク検出だけ
 - 中身の見出し: 対象の版
   - 7.7 版
-- 脚注: 出典: Management Center Device Configuration Guide 7.7, Prefilter Policies
+- 脚注: 出典: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
 
 ## ch3-s2(本編)
 
-- 版: e0a88b4f
+- 版: bd166c73
 - 題: 検査から外す通信の条件
 - 要点: Fastpath は、信頼でき、セキュリティ機能の効果がない通信に使う
 - 関係: 条件による分かれ道
@@ -56,11 +56,11 @@
   - スキャナの通信
 - 中身の見出し: 対象の版
   - 7.7 版
-- 脚注: 出典: Management Center Device Configuration Guide 7.7, Prefilter Policies
+- 脚注: 出典: Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
 
 ## ch3-s3(本編)
 
-- 版: ae7292eb
+- 版: e7f9322f
 - 題: ルールの動作と侵入イベント
 - 要点: Alert は侵入イベントを残し、Disable と、自作のルールで使う Pass は残さない
 - 関係: 独立した項目の並び
@@ -73,11 +73,11 @@
 - 中身の見出し: Pass（自作のルールだけ）
   - 侵入イベントを残さない
   - 以後の Snort のルールで評価せずに、パケットを通す
-- 脚注: 出典: Custom Snort 3 Intrusion Policies for Access Control, Edit Snort 3 Intrusion Policies
+- 脚注: 出典: Edit Snort 3 Intrusion Policies(cisco.com、2026-12 閲覧)
 
 ## ch3-s4(本編)
 
-- 版: 069c7fe8
+- 版: 23373365
 - 題: しきい値と抑制の働き
 - 要点: しきい値と抑制は侵入イベントを減らす設定で、抑制しても通信を落とすルールは働き続ける（2014年の文書）
 - 関係: 2つの案の対比
@@ -91,7 +91,7 @@
   - 通信を落とすルールは働き続ける。侵入イベントを出さないまま、通信を落とす場合がある（2014年の文書）。
 - 中身の見出し: ルールごとのしきい値と抑制の注意
   - ルールごとの設定で、全てのポリシーに効く（Snort 3、7.2 版の時点）
-- 脚注: 出典: Options to Reduce False Positive Intrusions、Snort 3 Adoption
+- 脚注: 出典: Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)、Snort 3 Adoption(secure.cisco.com、2026年8月)
 
 ## ch3-1-summary(節のまとめ)
 
@@ -118,7 +118,7 @@
 
 ## ch3-s6(本編)
 
-- 版: 3710cb19
+- 版: bb065caa
 - 題: 新旧の文書の勧め方
 - 要点: 2014年の文書は信頼する通信を検査なしで通す場合の設定を、新しい文書は影響の範囲がいちばん狭い変更を勧める
 - 関係: 2つの案の対比
@@ -130,7 +130,7 @@
 - 中身の見出し: 新しい文書（10.1 版）
   - 勧める場面は、調整で変更を選ぶ場合
   - 勧める変更は、いちばん狭い変更。例は、適切なアプリケーションかネットワークにルールを限ること。
-- 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、Options to Reduce False Positive Intrusions、Management Center Device Configuration Guide 7.7, Prefilter Policies
+- 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、Options to Reduce False Positive Intrusions(Document ID 117909、2014年7月10日)、Prefilter Policies(Management Center Device Configuration Guide、7.7 版)
 
 ## ch3-summary(章のまとめ)
 

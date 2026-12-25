@@ -24,7 +24,7 @@
 
 ## ch4-s1(本編)
 
-- 版: f6e22d63
+- 版: d9e0c349
 - 題: EVE の初めのモード
 - 要点: EVE は監視モードで始め、プロセス名、脅威の信頼度、誤検知を見直してから保護モードに移す
 - 中身の見出し: EVE の働き
@@ -39,11 +39,11 @@
   - 保護モードに移す
 - 中身の見出し: 遮断のしきい値が Very High のとき
   - 悪意があると検知し、脅威の信頼度が 99% 以上の通信を遮断する
-- 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、EVE Exception List
+- 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、EVE Exception List(secure.cisco.com、2026年8月)
 
 ## ch4-s2(本編)
 
-- 版: 594563a3
+- 版: 7a0ed1c1
 - 題: EVE の例外の範囲と理由
 - 要点: EVE の例外は、範囲を狭く保ち、理由を書く
 - 関係: 独立した項目の並び
@@ -57,7 +57,7 @@
   - Threat Defense 7.6.0 版以降
 - 中身の見出し: 例外リストが効く先
   - Management Center 10.x では、EVE を使う全てのアクセス制御ポリシーに共通
-- 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、Management Center Device Configuration Guide 7.7, Encrypted Visibility Engine
+- 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、Encrypted Visibility Engine(Management Center Device Configuration Guide、7.7 版)
 
 ## ch4-s3(本編)
 
@@ -77,7 +77,7 @@
 
 ## ch4-s4(本編)
 
-- 版: c1617eb3
+- 版: a68bc495
 - 題: 感度 Low の効果と見逃し
 - 要点: 感度 Medium で出る誤検知は Low に下げると抑えられるが、一部のポートスキャンを見逃す場合がある
 - 関係: 2つの案の対比
@@ -87,7 +87,7 @@
   - 抑えられる
 - 中身の見出し: 感度 Low の見逃し
   - 遅いスキャンなど、一部のポートスキャンを見逃す場合がある
-- 脚注: 出典: Management Center Device Configuration Guide 7.7, Threat Detection
+- 脚注: 出典: Threat Detection(Management Center Device Configuration Guide、7.7 版)
 
 ## ch4-s5(本編)
 
@@ -124,7 +124,7 @@
 
 ## ch4-s7(本編)
 
-- 版: 6140b35f
+- 版: 01c26c28
 - 題: Do Not Block に加える例外
 - 要点: Block のリストで誤って遮断した通信は、確認済みの例外だけを Do Not Block に加えて、その遮断から外す
 - 中身の見出し: 最初
@@ -135,7 +135,7 @@
   - Block のリストによる遮断が免除される。自動で信頼も Fastpath もしない。
 - 中身の見出し: 残る遮断
   - アクセス制御で評価され、ほかのセキュリティ機能に遮断される場合がある
-- 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、Management Center Device Configuration Guide 7.7, Security Intelligence
+- 脚注: 出典: Threat Protection Best Practices(secure.cisco.com、10.1 版)、Security Intelligence(Management Center Device Configuration Guide、7.7 版)
 
 ## ch4-s8(本編)
 
@@ -155,7 +155,7 @@
 
 ## ch4-s9(本編)
 
-- 版: 91fbf2c8
+- 版: 8cea45a0
 - 題: URL の例外と、分類や評価への異議
 - 要点: URL の例外のルールは一般のルールより上に置き、分類や評価に同意できないときは、異議を申し立てられる
 - 関係: 2つの案の対比
@@ -167,11 +167,11 @@
   - Talos が付けた分類や評価に同意できないとき
 - 中身の見出し: 異議の申し立てで行う操作
   - 分類や評価への異議を申し立てる
-- 脚注: 出典: Management Center Device Configuration Guide 7.7, URL Filtering
+- 脚注: 出典: URL Filtering(Management Center Device Configuration Guide、7.7 版)
 
 ## ch4-s10(本編)
 
-- 版: 441a8d86
+- 版: d7325c69
 - 題: ファイルの判定の上書き
 - 要点: AMP クラウドの判定が誤りだと分かっている害のないファイルは、クリーンリストに加えて判定を上書きする
 - 関係: 前と後の対比
@@ -183,7 +183,7 @@
   - ファイルの SHA-256 の値をクリーンリストに加える
 - 中身の見出し: 上書きの後
   - クリーンの判定として扱う
-- 脚注: 出典: Management Center Device Configuration Guide 7.7, File Policies
+- 脚注: 出典: File Policies(Management Center Device Configuration Guide、7.7 版)
 
 ## ch4-summary(章のまとめ)
 
