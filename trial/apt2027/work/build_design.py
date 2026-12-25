@@ -75,7 +75,7 @@ dict(id="ch1",kind="intro",title="結論と資料の読み方",question="2027年
 dict(id="ch2",kind="body",title="予測の立て方と限界",question="2027年の予測は、どこまで頼れるのか",point=parent["Q1"][0],not_copied=[],claims=["C1"],
  sections=[sec("ch2-1","予測の立て方","この資料は、事実と変化の要因から予測を導き、確度を語と確率の幅で示す",["Q1.2"],"サイバー攻撃に限らない研究"),sec("ch2-2","予測の限界","予測は、通説に沿う傾向では当たりやすいが、根拠の統計は見つかった事案に限られる",["Q1.1","Q1.3"])],slides=5,slides_reason="予測の根拠は、読み手が最も疑う点であるため"),
 dict(id="ch3",kind="body",title="動きを変える要因",question="2027年に、侵入の入口と攻撃の方法は変わるのか",point=parent["Q2"][0],not_copied=[],claims=["C2"],
- sections=[sec("ch3-1","AIと脆弱性","脆弱性の悪用が入口の首位を保つ確度は高く、自律した攻撃が主流になる確度はごく低い",["Q2.1","Q2.2","Q2.3"]),sec("ch3-2","国際情勢と制度","2027年は、台湾をめぐる節目と、日本で始まる新しい制度が重なる",["Q2.4","Q2.5"])],slides=6,slides_reason="技術、情勢、制度の変化を、予測の前に共有するため"),
+ sections=[sec("ch3-1","AIと脆弱性","2027年に、脆弱性の悪用が入口の首位を保つ確度は高く、自律した攻撃が主流になる確度はごく低い",["Q2.1","Q2.2","Q2.3"]),sec("ch3-2","国際情勢と制度","2027年は、台湾をめぐる節目と、日本で始まる新しい制度が重なる",["Q2.4","Q2.5"])],slides=6,slides_reason="技術、情勢、制度の変化を、予測の前に共有するため"),
 dict(id="ch4",kind="body",title="攻撃者ごとの予測",question="2027年に、各国系の攻撃者はどう動くのか",point=parent["Q3"][0],not_copied=[],claims=["C3"],
  sections=[sec("ch4-1","中国系の動き",parent["Q3.1"][0],["Q3.1"]),sec("ch4-2","北朝鮮系の動き",parent["Q3.2"][0],["Q3.2"]),sec("ch4-3","ロシア系の動き",parent["Q3.3"][0],["Q3.3"]),sec("ch4-4","イラン系の動き",parent["Q3.4"][0],["Q3.4"])],slides=9,slides_reason="資料の中心であり、事実、見通し、予測を国ごとに分けて示すため"),
 dict(id="ch5",kind="body",title="日本企業への影響と備え",question="日本企業は、何から備えればよいのか",point=parent["Q4"][0],not_copied=[],claims=["C4"],
