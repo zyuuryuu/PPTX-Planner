@@ -8,6 +8,7 @@
   python3 tools/finish.py build <資料のディレクトリ>                                                finish/ のコードから build/deck.pptx を作る
   python3 tools/finish.py view  <資料のディレクトリ> [--chapter ch1 ...] [--front]                   build/deck.pptx を画像にする
   python3 tools/finish.py text  <資料のディレクトリ> [--notes]                                      build/deck.pptx の文字を抜き出す
+  python3 tools/finish.py seal  <資料のディレクトリ>                                                finish/layout.txt の、印のない行に、見出しの並びの印を付ける
 
 brief   work/finish/<名前>.md に、スライドごとの文を書く。--front は、どの章にも入らないスライド(表紙、要約、目次、付録の扉、出典の一覧など)。
         表紙と要約は、資料のディレクトリに front.yaml(title と、label と text を並べた lines)がある資料だけに置く。
@@ -18,7 +19,12 @@ view    build/finish/ に、1枚ごとの画像と、6枚ずつ並べた画像�
 text    build/deck.txt に、画面に出る文字を順に書く。読み手の役が読む。--notes を付けると、ノートも書く。
 
 finish/ の約束:
-  parts.py      資料に共通の部品。start() が、空のプレゼンテーションを返す。
+  layout.txt    組み立ての一覧。1行が1枚で、「スライドのID @印 組み立て」と書く。組み立ては tools/finish_kit/ の部品で書き、
+                部品の説明は blocks.py と figures.py の先頭にある。文は原稿から番号で取るため、文だけの直しでは書き換えない。
+                印は、中身の見出しの並びから作る。並びが変わると、番号がずれるため、build が止める。組み立てを直し、印を消して seal を行う。
+                この一覧がある資料では、章扉、まとめ、表紙、目次などを書かなければ、finish_kit/pages.py の決まった組み立てで作る。
+  figs.py       この資料だけの図。figures.py の K を継いだクラス K を持つ。なければ書かない。
+  parts.py      色、字体、寸法、題や脚注の枠を変えるときだけ書く。なければ tools/finish_kit/parts.py を使う。start() が、空のプレゼンテーションを返す。
   <名前>.py     SLIDES = {"ch1-s1": ("原稿の版", 関数)}。関数は (prs, d) を受け取り、スライドをちょうど1枚足す。
                 d は、そのスライドの原稿である。題、要点、脚注は d から取り、書き写さない。
 """
@@ -41,6 +47,10 @@ import check as C  # noqa: E402
 import received  # noqa: E402
 
 CODE, PARTS = "finish", "parts.py"
+KIT = HERE / "finish_kit"
+KIT_MODULES = ("blocks", "figures", "pages")
+LAYOUT, FIGS = "layout.txt", "figs.py"
+AUTO = "auto"          # 原稿の版でなく、見出しの並びの印で確かめるスライドの、コードの側の版
 PPTX, MANIFEST = "deck.pptx", "finish.json"
 FRONT = "front"
 FRONT_YAML = "front.yaml"
@@ -158,14 +168,17 @@ def brief_md(root, rows):
 
 # ---------------------------------------------------------------- 仕上げのコード
 
-def load_code(root):
+def load_code(root, rows=None):
     """finish/ のコードを読む。(parts のモジュール, {スライドのID: (版, 関数, ファイル名)}, コードの要約値) を返す。"""
     base = Path(root).resolve() / CODE
-    if not (base / PARTS).is_file():
-        raise SystemExit(f"{base / PARTS} がない。最初の章の仕上げで、共通の部品を作る")
-    files = [base / PARTS] + sorted(p for p in base.glob("*.py") if p.name != PARTS)
+    if not (base / PARTS).is_file() and not (base / LAYOUT).is_file():
+        raise SystemExit(f"{base / LAYOUT} がない。最初の章の仕上げで、組み立ての一覧を書く")
+    files = [base / PARTS if (base / PARTS).is_file() else KIT / PARTS] + sorted(p for p in base.glob("*.py") if p.name not in (PARTS, FIGS))
     slides, parts = {}, None
-    sys.path.insert(0, str(base))
+    paths = [str(base), str(KIT)]
+    for name in (*KIT_MODULES, Path(FIGS).stem, "parts"):          # 前に読んだ別の資料の部品を、使い回さない
+        sys.modules.pop(name, None)
+    sys.path[:0] = paths
     was, sys.dont_write_bytecode = sys.dont_write_bytecode, True
     try:
         for path in files:
@@ -181,15 +194,93 @@ def load_code(root):
                 if sid in slides:
                     raise SystemExit(f"{sid} が、{slides[sid][2]} と {path.name} の両方にある")
                 slides[sid] = (rev, fn, path.name)
+        if (base / LAYOUT).is_file():
+            rows = rows or entries(root)
+            for sid, (mark, fn) in layout_code(base, rows).items():
+                if sid in slides:
+                    raise SystemExit(f"{sid} が、{slides[sid][2]} と {LAYOUT} の両方にある")
+                slides[sid] = (AUTO, fn, LAYOUT)
+            pages = importlib.import_module("pages")
+            for e in rows:
+                fn = pages.default(e["kind"])
+                if fn and e["id"] not in slides:
+                    slides[e["id"]] = (AUTO, fn, "tools/finish_kit/pages.py")
     finally:
-        sys.path.remove(str(base))
+        for x in paths:
+            sys.path.remove(x)
         sys.dont_write_bytecode = was
     return parts, slides, code_hash(root)
 
 
+LINE = re.compile(r"(\S+)(?:\s+@(\w+))?\s+(\S.*)")
+
+
+def layout_rows(path):
+    """組み立ての一覧を読む。[(行の番号, スライドのID, 印か None, 組み立て)]。"""
+    out = []
+    for n, x in enumerate(path.read_text(encoding="utf-8").splitlines()):
+        if not x.strip() or x.startswith("#"):
+            continue
+        m = LINE.fullmatch(x.strip())
+        if not m:
+            raise SystemExit(f"{path} の {n + 1}行目を読めない: {x[:60]}")
+        out.append((n, *m.groups()))
+    twice = sorted({r[1] for r in out if sum(q[1] == r[1] for q in out) > 1})
+    if twice:
+        raise SystemExit(f"{path} に、同じスライドが2回ある: {'、'.join(twice)}")
+    return out
+
+
+def shape_of(entry):
+    """中身の見出しの並びの印。文だけの直しでは変わらず、件数、順、見出しが変わると変わる。"""
+    return hashlib.sha1(json.dumps([x[0] for x in entry["lines"]], ensure_ascii=False).encode("utf-8")).hexdigest()[:6]
+
+
+def layout_code(base, entries_):
+    """組み立ての一覧を、スライドのIDから (印, 関数) への対応にする。"""
+    figs = importlib.import_module(Path(FIGS).stem if (base / FIGS).is_file() else "figures")
+    rows, now, wrong = layout_rows(base / LAYOUT), {e["id"]: e for e in entries_}, []
+    for n, sid, mark, _ in rows:
+        if sid not in now:
+            wrong.append(f"{sid}: 原稿にない")
+        elif mark is None:
+            wrong.append(f"{sid}: 印がない。組み立てを確かめてから finish.py seal を行う")
+        elif mark != shape_of(now[sid]):
+            wrong.append(f"{sid}: 中身の見出しの並びが変わった。番号を直し、印を消して finish.py seal を行う")
+    if wrong:
+        raise SystemExit(f"{base / LAYOUT} が、今の原稿と合わない\n  " + "\n  ".join(wrong))
+
+    def slide(code):
+        steps = [compile(x.strip(), LAYOUT, "eval") for x in code.split(" ;; ")]
+
+        def fn(prs, d):
+            k = figs.K(prs, d)
+            for x in steps:
+                eval(x, {**vars(figs), "k": k})          # 仕上げのコードと同じく、この資料の作り手が書いたものだけを読む
+        return fn
+    return {sid: (mark, slide(code)) for _, sid, mark, code in rows}
+
+
+def seal_layout(root):
+    """印のない行に、今の原稿の印を付ける。付けたIDを返す。"""
+    path = Path(root) / CODE / LAYOUT
+    if not path.is_file():
+        raise SystemExit(f"{path} がない")
+    text, now, done = path.read_text(encoding="utf-8").splitlines(), {e["id"]: e for e in entries(root)}, []
+    for n, sid, mark, code in layout_rows(path):
+        if mark is None:
+            if sid not in now:
+                raise SystemExit(f"{sid} が、原稿にない")
+            text[n] = f"{sid} @{shape_of(now[sid])} {code}"
+            done.append(sid)
+    path.write_text("\n".join(text) + "\n", encoding="utf-8")
+    return done
+
+
 def code_hash(root):
-    h = hashlib.sha1()
-    for p in sorted((Path(root) / CODE).glob("*.py")):
+    h, base = hashlib.sha1(), Path(root) / CODE
+    kit = sorted(KIT.glob("*.py")) if (base / LAYOUT).is_file() or not (base / PARTS).is_file() else []
+    for p in kit + sorted([*base.glob("*.py"), *base.glob(LAYOUT)]):
         h.update(p.name.encode("utf-8") + b"\0" + p.read_bytes() + b"\0")
     return h.hexdigest()
 
@@ -197,8 +288,8 @@ def code_hash(root):
 def build(root, out=None):
     """build/deck.pptx を書く。(作ったID, まだないID) を返す。"""
     root = Path(root)
-    parts, code, digest = load_code(root)
     rows, out = entries(root), Path(out) if out else root / "build"
+    parts, code, digest = load_code(root, rows)
     unknown = sorted(set(code) - {e["id"] for e in rows})
     if unknown:
         raise SystemExit(f"原稿にないスライドがコードにある: {'、'.join(unknown)}")
@@ -209,9 +300,9 @@ def build(root, out=None):
         if e["id"] not in code:
             continue
         rev, fn, name = code[e["id"]]
-        before = len(prs.slides)
+        before, given = len(prs.slides), {**{k: v for k, v in e.items() if k != "source"}, "dir": str(root)}
         try:
-            fn(prs, {k: v for k, v in e.items() if k != "source"})
+            fn(prs, given)
         except Exception as error:
             raise SystemExit(f"{name} の {e['id']} を作れない: {type(error).__name__}: {error}") from error
         if len(prs.slides) != before + 1:
@@ -219,7 +310,12 @@ def build(root, out=None):
         slide = prs.slides[before]
         if e["notes"] or slide.has_notes_slide:
             slide.notes_slide.notes_text_frame.text = e["notes"]
-        done.append({"id": e["id"], "rev": rev})
+        problems = list(given.get("problems") or [])
+        items = given.get("items")                              # tools/finish_kit の部品で組んだスライドは、使った中身の番号が分かる
+        if items is not None:
+            lost = [i for i in range(len(items)) if i not in items.used]
+            problems += [f"原稿の中身 {i}番「{e['lines'][i][1][:30]}」を使っていない" for i in lost]
+        done.append({"id": e["id"], "rev": e["rev"] if rev == AUTO else rev, **({"problems": problems} if problems else {})})
     out.mkdir(parents=True, exist_ok=True)
     prs.save(out / PPTX)
     (out / MANIFEST).write_text(json.dumps({"code": digest, "pptx": hashlib.sha1((out / PPTX).read_bytes()).hexdigest(), "slides": done},
@@ -265,6 +361,7 @@ def _compare(root, out, stamp):
             continue
         if x["rev"] != e["rev"]:
             rows.append(("止める", "古い", f"原稿の版が {e['rev']} に変わった(コードは {x['rev']})。作り直す"))
+        rows += [("止める", "組み立て", p) for p in x.get("problems") or []]
         shown = received.norm("\n".join([s["title"], *s["lines"]]))
         fixed = [("題", e["title"]), ("要点", e["point"]), ("脚注", e["foot"])]
         fixed += [("文", t) for t in ([e["label"], *e["body"]] if e["source"] is None else [])]
@@ -283,6 +380,30 @@ def _compare(root, out, stamp):
             if a["kind"] != "要点の抜け" or not any(kind == "要点の書き換え" for _, kind, _ in found[sid]):
                 found[sid].append((a["level"], a["kind"], a["why"]))
     return found, None
+
+
+def version(root, build_dir=None):
+    """仕上がった資料の版。原稿と仕上げのコードが同じなら、作り直しても変わらない。まだなければ None。"""
+    path = (Path(build_dir) if build_dir else Path(root) / "build") / MANIFEST
+    if not path.is_file():
+        return None
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    return hashlib.sha1(json.dumps([doc["code"], [[x["id"], x["rev"]] for x in doc["slides"]]]).encode("utf-8")).hexdigest()[:8]
+
+
+def built(root, build_dir=None):
+    """仕上がった資料のスライドを、役割ごとの文にする。(スライドの並び, 読めない理由)。1枚は {id, kind, chapter, parts: [(役割, 文)]}。"""
+    _, problem = compare(root, build_dir)
+    if problem:
+        return [], problem
+    out = Path(build_dir) if build_dir else Path(root) / "build"
+    now, slides = {e["id"]: e for e in entries(root)}, []
+    for x, s in zip(json.loads((out / MANIFEST).read_text(encoding="utf-8"))["slides"], received.read_pptx(out / PPTX)):
+        e = now.get(x["id"]) or {}
+        roles = {received.norm(e.get(k)): role for k, role in (("foot", "footnote"), ("point", "point"), ("title", "title")) if e.get(k)}
+        slides.append({"id": x["id"], "kind": e.get("kind"), "chapter": e.get("chapter"),
+                       "parts": [("title", s["title"]), *[(roles.get(received.norm(t), "body"), t) for t in s["lines"]]]})
+    return slides, None
 
 
 # ---------------------------------------------------------------- 画像
@@ -337,7 +458,7 @@ def view(root, chapters, front):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="文だけの原稿から、PowerPoint の資料を仕上げる")
-    ap.add_argument("mode", choices=("brief", "build", "view", "text"))
+    ap.add_argument("mode", choices=("brief", "build", "view", "text", "seal"))
     ap.add_argument("deck")
     ap.add_argument("--chapter", action="append", default=[])
     ap.add_argument("--front", action="store_true", help="どの章にも入らないスライド")
@@ -353,6 +474,9 @@ def main(argv=None):
         done, rest = build(root)
         print(f"{root / 'build' / PPTX} に {len(done)}枚を書いた。まだないスライド: {'、'.join(rest) or 'なし'}")
         return 0
+    if a.mode == "seal":
+        print(f"印を付けた: {'、'.join(seal_layout(root)) or 'なし'}")
+        return 0
     if a.mode == "text":
         lines = []
         for n, s in enumerate(received.read_pptx(root / "build" / PPTX), 1):
@@ -365,8 +489,8 @@ def main(argv=None):
         return 0
     rows = entries(root)
     if a.changed:
-        code = load_code(root)[1]
-        mine = [e for e in rows if e["id"] in code and code[e["id"]][0] != e["rev"]]
+        code = load_code(root, rows)[1]
+        mine = [e for e in rows if e["id"] in code and code[e["id"]][0] not in (AUTO, e["rev"])]
         name = "changed"
         if not mine:
             print("原稿が変わったスライドはない")

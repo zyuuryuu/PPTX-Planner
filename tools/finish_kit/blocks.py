@@ -1,4 +1,5 @@
 """中身の組み立て。文の量から、字の大きさと高さを決め、中身の領域(TOP から BOTTOM)に収める。
+図の部品は figures.py にある。
 
 使い方:
   k = K(prs, d)                          題、要点、脚注の枠を作る
@@ -14,8 +15,12 @@
   tree    上の1つから、下の箱へ分かれる
   change  前と後。2つの箱を矢印で結ぶ
   decide  問いの箱から、「はい」「いいえ」で分かれる
+  panels  横に並ぶ囲み。1つの囲みに、項目の名前と文の組を入れる
+  links   原因と結果の組を、1行ずつ
+  title   途中に置く小見出し
   notes   説明。左に見出し、右に文。warn の番号だけ、橙の地にする
   side    2つを左右に並べる
+  badge   右上の札。seen は、文のまま載せずに図の形で示した中身の届け出。使っていない中身があると、道具が止める
 """
 import re
 
@@ -118,6 +123,19 @@ def tall(texts, size, w, before=3):
     return sum(p.text.count("\v") + 1 for p in ps) * size * EM + (len(ps) - 1) * before / 72
 
 
+class Items(list):
+    """原稿の中身。使った番号を覚える。使っていない中身は、画面に出ないため、道具が止める。"""
+
+    def __init__(self, rows):
+        super().__init__(rows)
+        self.used = set()
+
+    def __getitem__(self, i):
+        if isinstance(i, int):
+            self.used.add(i % len(self) if self else i)
+        return super().__getitem__(i)
+
+
 class Block:
     grow = 1.6
 
@@ -129,7 +147,8 @@ class Block:
 
 class K:
     def __init__(self, prs, d, *breaks, half=None):
-        self.d, self.items, self.pad = d, d["lines"], 1
+        self.d, self.items, self.pad = d, Items(d["lines"]), 1
+        d["items"] = self.items
         lines = wrap(d["point"], POINT, WIDTH)
         cuts = []
         if breaks:
@@ -152,6 +171,10 @@ class K:
 
     def name(self, i):
         return self.items[i][0].split(" / ")[-1]
+
+    def seen(self, *a):
+        """文のまま載せず、図の形で示した中身を届け出る。画面のどこで分かるかを、組み立てる者が確かめてから書く。"""
+        self.items.used.update(self.idx(*a))
 
     def kind(self, i):
         return self.items[i][0].split(" / ")[0]
@@ -180,7 +203,7 @@ class K:
             if sum(need) <= room:
                 break
         else:
-            print(f"収まらない: {self.d['id']} {sum(need):.2f} > {room:.2f}")
+            self.d.setdefault("problems", []).append(f"中身が、いちばん小さい字でも収まらない(高さ {sum(need):.2f} インチ、置ける高さ {room:.2f} インチ)")
         slack = max(0, room - sum(need))
         extra = [min(n * (b.grow - 1), slack * n / sum(need)) for n, b in zip(need, blocks)]
         left = slack - sum(extra)
@@ -238,7 +261,8 @@ class K:
 
     def badge(self, i, value=None):
         """右上の札。架空の例などの、スライド全体の位置づけを示す。"""
-        box(self.s, R - 2.6, .4, 2.6, .42, P(value or self.items[i][1], 14, True, ORANGE), "warn", pad=.05)
+        t = self.items[i][1]
+        box(self.s, R - 2.6, .4, 2.6, .42, P(value or t, 14, True, ORANGE), "warn", pad=.05)
 
     def banner(self, i):
         """読み解く対象の文を、そのまま大きく見せる。"""
