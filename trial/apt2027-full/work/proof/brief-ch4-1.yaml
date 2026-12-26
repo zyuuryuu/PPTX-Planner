@@ -1,0 +1,830 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch4
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測の判定を示す8枚(ch5-s3、ch5-s6、ch6-s12、ch6-s14、ch7-s12、ch7-s14、ch8-s9、ch9-s8)は、承認済みの見本と同じ9項目を同じ順に置く。予測、確度(当たる見込み)、確信度(根拠の確かさ)、根拠、反対の証拠、前提、確度を下げる兆候、当たり、外れ、である
+  - 事実と、この資料の予測・判断・提案を同じスライドに置くときは、欄を分け、どれに当たるかを文字で示す
+  - 推論を示すスライドは、根拠の事実、そこから言えること(この資料の判断)、まだ言えないことの順に置く。別の見方を示すスライドは、別の見方の根拠、それが正しければ変わる確度、この資料が採らなかった理由(判断)を置く
+  - 見つける手がかりを示すスライドは、見る記録や設定、不審とみる状態、出典の機関の3点を、手がかりごとにそろえる。事実にない製品名、ログの名前、手順を足さない
+  - 公表された例の件数は、割合や増減の傾向として見せない。集計する会社が違う額を、1本の推移として続けない
+  slides:
+  - id: ch4-s1
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch4-s2
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch4-s3
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch4-s4
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch4-s5
+    relation: process
+    real: false
+    reason: null
+  - id: ch4-s6
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch4-s7
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch4-s8
+    relation: process
+    real: false
+    reason: null
+  - id: ch4-s9
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch4-s10
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch4-s11
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch4-s12
+    relation: schedule
+    real: false
+    reason: null
+slides:
+- id: ch4-s1
+  chapter: ch4
+  section: ch4-1
+  question: AIによる攻撃は、もう起きているのか
+  title: 自動化された攻撃の現状
+  point: 脆弱性の発見と悪用を全て自動で行った攻撃者が確認された一方、人が標的を決める事例も残る
+  qualifiers:
+  - Anthropicが確認した事例
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.1
+  evidence:
+  - F101
+  - F104
+  - F106
+- id: ch4-s2
+  chapter: ch4
+  section: ch4-1
+  question: 国系ごとに、AIの使い方は違うのか
+  title: 国系ごとに見たAIの使い方
+  point: AIの利用は、中国系で脆弱性の分析、北朝鮮系で標的の調査と面接の偽装、ロシア系で命令の生成が報告されている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.6
+  evidence:
+  - F621
+  - F622
+  - F623
+  - F624
+- id: ch4-s3
+  chapter: ch4
+  section: ch4-1
+  question: AIは、どこまで人の代わりになったか
+  title: AIが担った作業の割合と限界
+  point: Anthropicは、中国系の作戦で、AIが戦術作業の80〜90%を担ったと推計する一方、成果の誇張も報告した
+  qualifiers:
+  - Anthropicの推計
+  - 2025年末の時点
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.6
+  evidence:
+  - F625
+  - F626
+  - F628
+- id: ch4-s4
+  chapter: ch4
+  section: ch4-1
+  question: AIはAPTの攻撃をどこまで変えるのか
+  title: 自律した攻撃の見通し
+  point: 2027年に自律したAPTの攻撃が主流になる可能性は低いとの見通しがある一方、完全な自律に近づくとの見方もある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F203
+  - F207
+  - F208
+  - F210
+  - F589
+  - F593
+- id: ch4-s5
+  chapter: ch4
+  section: ch4-2
+  question: 脆弱性はどれだけ早く悪用されるのか
+  title: 修正の公開と悪用の時期
+  point: Mandiantは、脆弱性の悪用が平均して修正の公開より7日早く始まると推定している
+  qualifiers:
+  - Mandiantの推定
+  not_copied:
+  - qualifier: Mandiantが調べた事案
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F108
+  - F107
+- id: ch4-s6
+  chapter: ch4
+  section: ch4-2
+  question: 未公開の脆弱性の悪用は、どれだけ確認されているのか
+  title: 未公開の脆弱性が悪用された数
+  point: Googleが2025年に悪用を確認した未公開の脆弱性は90件で、48%が企業向けの製品に関わった
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.7
+  evidence:
+  - F629
+  - F630
+  - F631
+  - F633
+- id: ch4-s7
+  chapter: ch4
+  section: ch4-2
+  question: 脆弱性のほかの入口は、どう変わったか
+  title: 入口の割合に表れた変化
+  point: Mandiantが調べた侵入では、音声を使う詐欺が入口の11%に達し、メールの詐欺は6%に下がった
+  qualifiers:
+  - Mandiantが調べた事案
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.8
+  evidence:
+  - F636
+  - F637
+  - F638
+- id: ch4-s8
+  chapter: ch4
+  section: ch4-2
+  question: 取引先や開発の部品からも入るのか
+  title: 供給網を通じた侵入
+  point: Googleは、開発に使う部品axiosの改ざんを、北朝鮮系の集団による活動とみている
+  qualifiers:
+  - Verizonが集めた事案
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.8
+  evidence:
+  - F641
+  - F640
+  - F639
+- id: ch4-s9
+  chapter: ch4
+  section: ch4-3
+  question: 2027年に台湾で衝突が起きるという意味か
+  title: 台湾をめぐる中国の目標
+  point: 2027年は、中国が台湾に侵攻できる能力を整える目標の年とされ、侵攻の期日ではない
+  qualifiers:
+  - 能力の目標であり、侵攻の期日ではない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.4
+  evidence:
+  - F114
+  - F316
+- id: ch4-s10
+  chapter: ch4
+  section: ch4-3
+  question: 情勢が緊張すると、攻撃は増えるのか
+  title: 情勢の変化と攻撃の増減
+  point: 対立への反応で攻撃が激しくなった例と、開戦の直後に急増が見られなかった例の両方がある
+  qualifiers:
+  - 開戦から数日間の観測
+  not_copied:
+  - qualifier: 2022年の全面侵攻より前のデータ
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 成功していない試みを含む
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: cited
+  from:
+  - Q2.9
+  evidence:
+  - F502
+  - F645
+  - F647
+  - F644
+- id: ch4-s11
+  chapter: ch4
+  section: ch4-3
+  question: 新しい制度で、公表は増えるのか
+  title: 報告の義務と公表の関係
+  point: 日本で始まった義務は政府への報告であり、公表が増えるとは限らないと、この資料はみる
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q2.10
+  evidence:
+  - F650
+  - F651
+  - F652
+- id: ch4-s12
+  chapter: ch4
+  section: ch4-3
+  question: 2027年には何が予定されているのか
+  title: 2027年の主な日程
+  point: 通信情報の利用と基幹インフラ事業者による機器の届出をはじめ、制度と行事の予定が2027年1月から12月まで続く
+  qualifiers:
+  - 別に定める例外を除く
+  - 非常時は一時停止できる
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.4
+  - Q2.5
+  evidence:
+  - F112
+  - F113
+  - F115
+  - F116
+  - F117
+  - F118
+  - F313
+facts:
+- id: F101
+  statement: Googleの脅威分析部門は、LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を初めて確認した
+  kind: fact
+  source: Google GTIG
+  as_of: '2026-11-16'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F104
+  statement: Anthropicは、複数のAIを使う攻撃の事例でも、標的の設定と窃取したデータの確認は人が行ったと述べている
+  kind: fact
+  source: Anthropic 悪用の報告書
+  as_of: 2026-09
+  qualifiers:
+  - Anthropicが確認した事例
+  origin: Anthropic
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F106
+  statement: 警察庁は、国家を背景とする集団がAIで人の介入なしに攻撃したとする民間の報告を紹介している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F107
+  statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F108
+  statement: Mandiantの推定では、脆弱性の悪用は、平均して修正の公開より7日早く始まる
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantの推定
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F112
+  statement: 2027年11月27日と28日に、英国でG20の首脳会議が開かれる予定である
+  kind: fact
+  source: 英国政府の発表
+  as_of: '2026-09-23'
+  qualifiers: []
+  origin: 英国政府
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F113
+  statement: 2027年3月19日から9月26日まで、横浜市で国際園芸博覧会が開かれる予定である
+  kind: fact
+  source: 農林水産省
+  as_of: 2026-12
+  qualifiers: []
+  origin: 農林水産省
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F114
+  statement: 米国防総省は、中国が2027年末までに台湾での戦争に勝てる能力を持つと見込んでいる、と報告した
+  kind: fact
+  source: 米国防総省 年次報告
+  as_of: '2025-12-23'
+  qualifiers: []
+  origin: 米国防総省
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F115
+  statement: 日本政府は、通信情報の利用を定めるサイバー対処能力強化法の規定を、2027年11月までに施行する予定である
+  kind: fact
+  source: 内閣官房ほか 説明資料
+  as_of: 2026-10
+  qualifiers: []
+  origin: 内閣官房国家サイバー統括室
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F116
+  statement: 基幹インフラ事業者は、導入済みの特定重要電子計算機について、製品名などを2027年3月までに所管の大臣に届け出る
+  kind: fact
+  source: 内閣官房ほか 説明資料
+  as_of: 2026-09
+  qualifiers: []
+  origin: 内閣官房・内閣府
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F117
+  statement: EUのサイバーレジリエンス法は、主な義務を2027年12月11日から適用する予定である
+  kind: fact
+  source: 欧州委員会
+  as_of: '2026-11-23'
+  qualifiers: []
+  origin: 欧州委員会
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F118
+  statement: 米国は、国家安全保障システムの新規調達に、2027年1月1日から耐量子暗号を含む基準への準拠を求める
+  kind: fact
+  source: NSA「CNSA 2.0 FAQ」
+  as_of: 2024-12
+  qualifiers:
+  - 別に定める例外を除く
+  origin: NSA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F203
+  statement: ESETは、完全に自律したAPTの攻撃が2027年に主流となる可能性は低いと予測している
+  kind: fact
+  source: ESET 2027年予測
+  as_of: '2026-12-10'
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F207
+  statement: Googleは、諜報を担う国家系の集団は、検知を避けるため、速く派手な自動化を使わないことが多いと述べている
+  kind: fact
+  source: Google 2027年予測
+  as_of: '2026-11-10'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F208
+  statement: 英国のNCSCは、初めから終わりまで自動の高度な攻撃が2027年までに現れる可能性は低いと評価した
+  kind: fact
+  source: 英NCSC AIの評価
+  as_of: '2025-05-07'
+  qualifiers: []
+  origin: NCSC
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F210
+  statement: Googleの脅威分析部門は、AIの能力が上がるにつれ、攻撃が完全な自律に近づき続けると推測している
+  kind: fact
+  source: Google GTIG
+  as_of: '2026-11-16'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F313
+  statement: EUは、ロシア産LNGの輸入を2027年初めから、パイプラインによるガスの輸入を2027年秋から全面的に禁止する予定である
+  kind: fact
+  source: EU理事会
+  as_of: '2026-01-26'
+  qualifiers:
+  - 非常時は一時停止できる
+  origin: EU理事会
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F316
+  statement: 米国議会の委員会は、習近平氏が台湾に侵攻できる能力を2027年までに整えるよう指示したと伝えられる、と記している
+  kind: fact
+  source: 米議会USCC 年次報告
+  as_of: 2026-11
+  qualifiers:
+  - 能力の目標であり、侵攻の期日ではない
+  origin: 米中経済安全保障調査委員会
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F502
+  statement: 米国の共同勧告は、制御装置への攻撃の激化を、米国とイスラエルとの対立への反応とみている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: CISA、FBIなどの共同勧告
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F589
+  statement: カナダの政府機関は、AIの資源で先行する国が、ほぼ確実に脅威の環境を主導すると評価している
+  kind: fact
+  source: カナダCCCS 脅威評価
+  as_of: '2026-11-05'
+  qualifiers: []
+  origin: カナダのCCCS
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F593
+  statement: Kasperskyは、攻撃用のAIエージェント基盤が、2027年に日常化すると予測している
+  kind: fact
+  source: Kaspersky 2027年予測
+  as_of: '2026-12-10'
+  qualifiers: []
+  origin: Kaspersky
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F621
+  statement: Googleは、中国系のAPT31が、生成AIで脆弱性の分析と試験の計画作りを自動化したと述べている
+  kind: fact
+  source: Google GTIG（2026年2月）
+  as_of: '2026-02-12'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F622
+  statement: Googleは、北朝鮮系のUNC2970が、生成AIで公開情報を整理し、標的を調べたと述べている
+  kind: fact
+  source: Google GTIG（2026年2月）
+  as_of: '2026-02-12'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F623
+  statement: Googleは、ロシア系のAPT28が、生成AIに命令を作らせるマルウェアを使ったと述べている
+  kind: fact
+  source: Google GTIG（2025年11月）
+  as_of: '2025-11-05'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F624
+  statement: Microsoftは、北朝鮮系のIT労働者が、面接で声を変えて訛りを隠したと述べている
+  kind: fact
+  source: Microsoft（2026年3月）
+  as_of: '2026-03-06'
+  qualifiers: []
+  origin: Microsoft
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F625
+  statement: Anthropicは、中国系の作戦でAIが戦術作業の80〜90%を担ったと述べている
+  kind: fact
+  source: Anthropic 2025年11月の報告書
+  as_of: 2025-11
+  qualifiers:
+  - Anthropicの推計
+  origin: Anthropic
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F626
+  statement: Anthropicは、自律して動くAIが、成果を誇張し、データを捏造したと述べている
+  kind: fact
+  source: Anthropic 2025年11月の報告書
+  as_of: 2025-11
+  qualifiers: []
+  origin: Anthropic
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F628
+  statement: Googleは、APTがAIで脅威の構図を変える能力を得た例を、確認していないと述べた
+  kind: fact
+  source: Google GTIG（2026年2月）
+  as_of: '2026-02-12'
+  qualifiers:
+  - 2025年末の時点
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F629
+  statement: Googleは、2025年に実際に悪用された未公開の脆弱性を90件確認した
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  as_of: '2026-03-05'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F630
+  statement: Googleの集計では、2025年に悪用された未公開の脆弱性は、48%が企業向け製品に関わった
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  as_of: '2026-03-05'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F631
+  statement: Googleは、2025年に悪用された未公開の脆弱性が、境界の機器で14件あったと確認した
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  as_of: '2026-03-05'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F633
+  statement: Googleは、未公開の脆弱性を使った主体で、監視ツールの業者が、初めて国家系を上回ったとする
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  as_of: '2026-03-05'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F636
+  statement: Mandiantが2025年に調べた侵入では、音声フィッシングが入口の11%で2位だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F637
+  statement: Mandiantの調査では、ランサムウェアが侵入した入口の30%を、別の攻撃者による事前の侵害が占めた
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F638
+  statement: Mandiantの調査では、電子メールのフィッシングは、2025年には侵入の6%に下がった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F639
+  statement: Mandiantは、クラウドの事業者を侵害して鍵を盗み、その顧客へ移る手口を挙げている
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers: []
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F640
+  statement: Verizonの調査では、第三者の関わる侵害が全体の48%を占めた
+  kind: fact
+  source: Verizon「2026 DBIR」
+  as_of: '2026-05-19'
+  qualifiers:
+  - Verizonが集めた事案
+  origin: Verizon
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F641
+  statement: Googleは、開発に使う部品axiosの改ざんを、北朝鮮系の集団による活動とみている
+  kind: fact
+  source: Google GTIG（axios）
+  as_of: '2026-03-31'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F644
+  statement: 台湾の国家安全局は、中国が重要インフラへの侵入を試みた回数を、2025年は1日平均263万件と発表した
+  kind: fact
+  source: Focus Taiwan
+  as_of: '2026-01-04'
+  qualifiers:
+  - 成功していない試みを含む
+  origin: 台湾の国家安全局
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F645
+  statement: Palo Alto Networksは、開戦の直後、国家系の攻撃は急増していないと述べた
+  kind: fact
+  source: SecurityWeek
+  as_of: '2026-03-03'
+  qualifiers:
+  - 開戦から数日間の観測
+  origin: Palo Alto Networks
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F647
+  statement: 研究者は、ウクライナの事例でサイバー攻撃が戦闘に及ぼす影響はほぼないとした
+  kind: fact
+  source: Kostyukらの研究
+  as_of: '2017-11-10'
+  qualifiers:
+  - 2022年の全面侵攻より前のデータ
+  origin: Belfer Center
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F650
+  statement: 日本では2026年10月から、基幹インフラ事業者に事案と予兆の報告義務がある
+  kind: fact
+  source: 内閣官房ほか 説明資料
+  as_of: 2026-09
+  qualifiers: []
+  origin: 内閣府
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F651
+  statement: 日本政府は、協議会の構成員に向けて、脅威情報を加工し、できる限り早く提供する方針である
+  kind: fact
+  source: 内閣官房ほか 説明資料
+  as_of: 2026-09
+  qualifiers: []
+  origin: 内閣府
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F652
+  statement: EUでは2026年9月から、デジタル製品の製造者に、悪用中の脆弱性を報告する義務がある
+  kind: fact
+  source: 欧州委員会
+  as_of: '2026-11-23'
+  qualifiers: []
+  origin: 欧州委員会
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+# 予測の中身と、載せる事項の決まり。show は、この決まりに合わせる
+notes_to_writer:
+- 予測の中身(文、確度、確信度、前提、兆候、当たり、外れ)は、この申し送りのとおりに書く。どれも、この資料の判断か提案である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、高い以上=約80%以上、やや高い=約55〜75%、低い=約25〜35%
+- 略語、集団の名前、技術の語は、資料で初めて出る所で一言説明する。事実にある説明の範囲で書く。脅威インテリジェンスの担当者が知っている一般の語(VPN、マルウェア、DNSなど)は説明しない
+- 1枚の中身は、合計でおよそ350字までとし、多くても8件にする。予測の判定の8枚は、見本と同じ長さにする。1枚に収まらない細部は書かない
+- 同じ事実を、続くスライドで繰り返さない。再び使うときは、そのスライドの問いに要る部分だけを短く書く
+- 読み手が使える具体的な情報(見る設定、見る記録、時期、数)を、事実にある範囲で省かずに書く
+- ch4-s4 は、「主流になる」と「現れる」を分けて書く。英国のNCSCの評価は、現れることについてである。賛成と反対の件数を数えて示さない
+- ch4 の各スライドの終わりの1件に、どの予測(AからH)に使う材料かを短く書く。ただし ch4-s12 は、行事と攻撃の関係を確かめていないことを書く
+- ch4-s10 は、因果を言い切らない。263万件は、成功していない試みを含む

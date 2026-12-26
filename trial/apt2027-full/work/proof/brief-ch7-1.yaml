@@ -1,0 +1,846 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch7
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測の判定を示す8枚(ch5-s3、ch5-s6、ch6-s12、ch6-s14、ch7-s12、ch7-s14、ch8-s9、ch9-s8)は、承認済みの見本と同じ9項目を同じ順に置く。予測、確度(当たる見込み)、確信度(根拠の確かさ)、根拠、反対の証拠、前提、確度を下げる兆候、当たり、外れ、である
+  - 事実と、この資料の予測・判断・提案を同じスライドに置くときは、欄を分け、どれに当たるかを文字で示す
+  - 推論を示すスライドは、根拠の事実、そこから言えること(この資料の判断)、まだ言えないことの順に置く。別の見方を示すスライドは、別の見方の根拠、それが正しければ変わる確度、この資料が採らなかった理由(判断)を置く
+  - 見つける手がかりを示すスライドは、見る記録や設定、不審とみる状態、出典の機関の3点を、手がかりごとにそろえる。事実にない製品名、ログの名前、手順を足さない
+  - 公表された例の件数は、割合や増減の傾向として見せない。集計する会社が違う額を、1本の推移として続けない
+  slides:
+  - id: ch7-s1
+    relation: structure
+    real: false
+    reason: null
+  - id: ch7-s2
+    relation: trend
+    real: false
+    reason: null
+  - id: ch7-s3
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch7-s4
+    relation: trend
+    real: false
+    reason: null
+  - id: ch7-s5
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch7-s6
+    relation: process
+    real: false
+    reason: null
+  - id: ch7-s7
+    relation: process
+    real: false
+    reason: null
+  - id: ch7-s8
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch7-s9
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch7-s10
+    relation: trend
+    real: false
+    reason: null
+  - id: ch7-s11
+    relation: contrast-before-after
+    real: false
+    reason: null
+  - id: ch7-s12
+    relation: causality
+    real: false
+    reason: null
+  - id: ch7-s13
+    relation: trend
+    real: false
+    reason: null
+  - id: ch7-s14
+    relation: causality
+    real: false
+    reason: null
+slides:
+- id: ch7-s1
+  chapter: ch7
+  section: ch7-1
+  question: 北朝鮮系には、どのような集団があるのか
+  title: 北朝鮮系の主な集団と役割
+  point: 警察庁とFBIは、WaterPlumとIT労働者による活動の一部を、同じ機関が主導すると評価している
+  qualifiers:
+  - 2025年時点
+  not_copied:
+  - qualifier: 全てが北朝鮮系の攻撃かは不明
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: cited
+  from:
+  - Q3.2.3
+  evidence:
+  - F444
+  - F012
+  - F455
+  - F457
+- id: ch7-s2
+  chapter: ch7
+  section: ch7-1
+  question: 北朝鮮系はどれだけ盗んでいるのか
+  title: 年ごとに見た窃取額
+  point: TRM Labsの集計では、北朝鮮系の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+  qualifiers:
+  - 2026年12月7日まで
+  - 報道による
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2.1
+  evidence:
+  - F009
+  - F010
+- id: ch7-s3
+  chapter: ch7
+  section: ch7-1
+  question: 集計する会社で、額はどれだけ違うか
+  title: 窃取額の集計による差
+  point: 2025年の窃取額は、TRM Labsが18.2億ドル、Chainalysisが少なくとも20.2億ドルと集計した
+  qualifiers:
+  - 報道による
+  not_copied:
+  - qualifier: 2026年12月7日まで
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: cited
+  from:
+  - Q3.2.5
+  evidence:
+  - F009
+  - F011
+  - F463
+  - F465
+- id: ch7-s4
+  chapter: ch7
+  section: ch7-1
+  question: 急増は、1件の事案によるものか
+  title: 大口の事案が動かす窃取額
+  point: TRM Labsは、2026年に窃取額が急増した主因を、Binanceからの63.6億ドルの窃取とみている
+  qualifiers:
+  - 2026年10月30日時点
+  not_copied:
+  - qualifier: 報道による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: cited
+  from:
+  - Q3.2.6
+  evidence:
+  - F467
+  - F466
+  - F468
+  - F010
+- id: ch7-s5
+  chapter: ch7
+  section: ch7-2
+  question: 北朝鮮系はどこから会社に入るのか
+  title: 企業に近づく手口
+  point: 北朝鮮系は、偽の採用で暗号資産企業の従業員を狙い、日本人へのなりすましで仕事も受注した
+  qualifiers:
+  - 件数は示されていない
+  - 報道による
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2.1
+  evidence:
+  - F013
+  - F321
+  - F325
+  - F332
+- id: ch7-s6
+  chapter: ch7
+  section: ch7-2
+  question: 偽の採用から、どう感染するのか
+  title: 偽の技能試験による端末の侵害
+  point: FBIは、TraderTraitorが偽の技能試験でコードを複製させ、端末を侵害したと述べている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2.3
+  evidence:
+  - F449
+  - F448
+  - F441
+  - F442
+- id: ch7-s7
+  chapter: ch7
+  section: ch7-2
+  question: 盗んだ資産は、どこへ行くのか
+  title: 盗んだ資産の洗浄と凍結
+  point: 制裁を監視する国際チームの報告は、中国が引き続き、北朝鮮による資金洗浄の主な拠点だと述べている
+  qualifiers:
+  - 2026年10月30日時点
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2.3
+  evidence:
+  - F458
+  - F469
+  - F443
+- id: ch7-s8
+  chapter: ch7
+  section: ch7-3
+  question: 採用と委託では、何を見ればよいか
+  title: 採用と業務委託での兆候
+  point: FBIは、IT労働者が、口座や住所、SNSのアカウントを頻繁に切り替える傾向を挙げている
+  qualifiers:
+  - 応募の一例
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2.4
+  evidence:
+  - F453
+  - F446
+  - F450
+  - F454
+- id: ch7-s9
+  chapter: ch7
+  section: ch7-3
+  question: 開発の端末では、何を見ればよいか
+  title: 開発の環境と遠隔操作の兆候
+  point: FBIは、IT労働者が、AnyDeskなどの遠隔操作ソフトを使い続けていると述べている
+  qualifiers:
+  - 警告が出ない設定もある
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2.4
+  evidence:
+  - F452
+  - F447
+  - F456
+- id: ch7-s10
+  chapter: ch7
+  section: ch7-4
+  question: 公表が続くとみる根拠は何か
+  title: 続いた公表からの推論
+  point: 日本の機関は、DMM Bitcoinからの窃取、IT労働者の受注、WaterPlumの感染を続けて公表した
+  qualifiers:
+  - 件数は示されていない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.2.1
+  evidence:
+  - F120
+  - F337
+  - F336
+  - F325
+- id: ch7-s11
+  chapter: ch7
+  section: ch7-4
+  question: 摘発で、活動は減らないのか
+  title: 摘発と検知の強化による変化
+  point: 摘発と検知の強化は、IT労働者の活動を止めず、協力者を使う形に変えたと、この資料はみる
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q3.2.3
+  evidence:
+  - F451
+  - F326
+  - F454
+- id: ch7-s12
+  chapter: ch7
+  section: ch7-4
+  question: 2027年に、北朝鮮系は日本へどう動くか
+  title: 北朝鮮系の侵入が公表される見込み
+  point_from: section
+  qualifiers: []
+  not_copied:
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 報道による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from:
+  - Q3.2
+  - Q3.2.1
+  - Q3.2.2
+  evidence:
+  - F325
+  - F332
+  - F336
+  - F337
+  - F310
+  - F213
+  section_point: 北朝鮮系の日本への侵入が、2027年も公表される確度は高い
+- id: ch7-s13
+  chapter: ch7
+  section: ch7-5
+  question: 北朝鮮系の窃取額が、10億ドルを超えたのはどの年か
+  title: 10億ドルを超えた年
+  point: 複数の集計を並べると、北朝鮮系の窃取額は、2022年と、2024年から2026年まで10億ドルを超えた
+  qualifiers:
+  - 2026年12月7日まで
+  - 報道による
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q3.2.7
+  evidence:
+  - F464
+  - F462
+  - F465
+  - F011
+  - F009
+- id: ch7-s14
+  chapter: ch7
+  section: ch7-5
+  question: 2027年の窃取額は、どうなるか
+  title: 窃取額に関する予測
+  point_from: section
+  qualifiers: []
+  not_copied:
+  - qualifier: 2026年12月7日まで
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 報道による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 2026年10月30日時点
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from:
+  - Q3.2
+  - Q3.2.1
+  - Q3.2.2
+  evidence:
+  - F009
+  - F010
+  - F204
+  - F469
+  - F213
+  section_point: 2027年の窃取額が、10億ドル以上になる確度は、やや高い
+facts:
+- id: F009
+  statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+  kind: fact
+  source: Korea JoongAng Daily
+  as_of: '2026-12-16'
+  qualifiers:
+  - 2026年12月7日まで
+  - 報道による
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F010
+  statement: TRM Labsは、北朝鮮の窃取額が2026年に急増した主因を、10月に起きたBinanceからの63.6億ドルの窃取とみている
+  kind: fact
+  source: Korea JoongAng Daily
+  as_of: '2026-12-16'
+  qualifiers:
+  - 報道による
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F011
+  statement: Chainalysisは、北朝鮮が2025年に少なくとも20.2億ドルの暗号資産を盗んだと集計した
+  kind: fact
+  source: Chainalysis（ブログ）
+  as_of: '2025-12-18'
+  qualifiers: []
+  origin: Chainalysis
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F012
+  statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員を狙ったと述べている
+  kind: fact
+  source: FBI PSA261217
+  as_of: '2026-12-17'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F013
+  statement: FBIは、架空の企業による偽の採用面接と技術試験が、標的を誘い込むために使われたと述べている
+  kind: fact
+  source: FBI PSA261217
+  as_of: '2026-12-17'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F120
+  statement: 警察庁などは、北朝鮮系のTraderTraitorが、DMM Bitcoinから約482億円の暗号資産を盗んだと特定した
+  kind: fact
+  source: 警察庁ほか 注意喚起
+  as_of: '2024-12-24'
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F204
+  statement: ESETは、2027年も、北朝鮮系の集団が金銭目的の活動を支える道具を早期に使い続ける見込み(likely)だと予測している
+  kind: fact
+  source: ESET 2027年予測
+  as_of: '2026-12-10'
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  as_of: '2025-03-24'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F310
+  statement: Googleは2025年に、北朝鮮系が資金の獲得と諜報を続け、IT労働者による活動の拡大を図ると予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F321
+  statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員に、偽の求人を直接送っていると警告している
+  kind: fact
+  source: FBI PSA261217
+  as_of: 2026-12-17
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F332
+  statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+  kind: fact
+  source: Infosecurity Magazine（FBIほかの発表）
+  as_of: '2024-12-24'
+  qualifiers:
+  - 報道による
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F325
+  statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers:
+  - 件数は示されていない
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F326
+  statement: 各国が共同で出した注意喚起は、企業に、身分証明書の厳格な審査や対面での面接による本人確認の強化を求めている
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F336
+  statement: 警察庁などは2026年に、北朝鮮のWaterPlumが、日本を含む100以上の国と地域でIT技術者の端末をマルウェアに感染させたと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  as_of: '2026-09-18'
+  qualifiers: []
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F337
+  statement: 政府は2025年8月に、北朝鮮のIT労働者が日本人になりすまし、日本企業などの仲介サイトで業務を受注した事例を確認したと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（IT労働者）
+  as_of: '2025-08-27'
+  qualifiers: []
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F441
+  statement: 警察庁などは、WaterPlumが交流サイトや求人サイトで求職者に接触すると述べている
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  as_of: '2026-09-18'
+  qualifiers: []
+  origin: 警察庁・FBIなど
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F442
+  statement: 警察庁などは、2025年12月頃から2026年7月までに、WaterPlumにより3万台以上とみられるPCが感染したと述べている
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  as_of: '2026-09-18'
+  qualifiers: []
+  origin: 警察庁・FBIなど
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F443
+  statement: 警察庁などは、WaterPlumの管理先へ約17億円相当以上が送金されたと確認した
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  as_of: '2026-09-18'
+  qualifiers: []
+  origin: 警察庁・FBIなど
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F444
+  statement: 警察庁とFBIは、WaterPlumとIT労働者による活動の一部を、同じ313総局が主導すると評価している
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  as_of: '2026-09-18'
+  qualifiers: []
+  origin: 警察庁・FBIなど
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F446
+  statement: 警察庁などは、北朝鮮のIT労働者が応募した例で、面接の映像が途切れる特徴を挙げている
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  as_of: '2026-09-18'
+  qualifiers:
+  - 応募の一例
+  origin: 警察庁・FBIなど
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F447
+  statement: 警察庁などは、開発ツールVS Codeの制限モードで、不正な設定ファイルの実行を防げると述べている
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  as_of: '2026-09-18'
+  qualifiers:
+  - 警告が出ない設定もある
+  origin: 警察庁・FBIなど
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F448
+  statement: FBIは、TraderTraitorが、架空企業を名乗る偽の採用面接で標的を誘ったと述べている
+  kind: fact
+  source: FBI PSA261217
+  as_of: '2026-12-17'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F449
+  statement: FBIは、TraderTraitorが偽の技能試験でコードを複製させ、端末を侵害したと述べている
+  kind: fact
+  source: FBI PSA261217
+  as_of: '2026-12-17'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F450
+  statement: FBIは、新規取得のドメインや薄いサイトが架空企業の兆候となり得るとしている
+  kind: fact
+  source: FBI PSA261217
+  as_of: '2026-12-17'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F451
+  statement: FBIは、IT労働者が摘発や検知の強化に対抗し、協力者の利用を増やしていると述べている
+  kind: fact
+  source: FBI PSA261013
+  as_of: '2026-10-13'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F452
+  statement: FBIは、IT労働者がAnyDeskなどの遠隔操作ソフトを使い続けていると述べている
+  kind: fact
+  source: FBI PSA261013
+  as_of: '2026-10-13'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F453
+  statement: FBIは、IT労働者が、口座、住所、SNSのアカウントを頻繁に切り替える傾向を挙げている
+  kind: fact
+  source: FBI PSA261013
+  as_of: '2026-10-13'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F454
+  statement: FBIは、従業員への暗号資産払いの取り決めに注意するよう勧めている
+  kind: fact
+  source: FBI PSA250723
+  as_of: '2025-07-23'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F455
+  statement: FBIは、KimsukyがQRコードを使う標的型メールで、認証情報を狙うと警告している
+  kind: fact
+  source: FBI FLASH（Kimsuky）
+  as_of: '2026-01-08'
+  qualifiers:
+  - 2025年時点
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F456
+  statement: FBIは、QRコードを使う詐欺が、認証済みの接続を盗んで再利用する被害に至ることが多いと述べている
+  kind: fact
+  source: FBI FLASH（Kimsuky）
+  as_of: '2026-01-08'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F457
+  statement: Symantecは、米国の医療と非営利の4組織への攻撃に、北朝鮮系も使うランサムウェアMedusaの使用を報告した
+  kind: fact
+  source: Symantecの報告（Lazarus）
+  as_of: '2026-02-24'
+  qualifiers:
+  - 全てが北朝鮮系の攻撃かは不明
+  origin: Symantec
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F458
+  statement: 多国間制裁監視チームの報告は、中国が引き続き、北朝鮮による資金洗浄の主な拠点だと述べている
+  kind: fact
+  source: 多国間制裁監視チームの報告
+  as_of: '2026-09-16'
+  qualifiers: []
+  origin: MSMT(多国間制裁監視チーム)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F462
+  statement: Chainalysisは、北朝鮮による2025年の窃取額が2024年より6.81億ドル増えたと集計した
+  kind: fact
+  source: Chainalysis（ブログ）
+  as_of: '2025-12-18'
+  qualifiers: []
+  origin: Chainalysis
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F463
+  statement: Ellipticは、2025年10月初めまでの北朝鮮の窃取額を20億ドル超と集計した
+  kind: fact
+  source: Elliptic（ブログ）
+  as_of: '2025-10-06'
+  qualifiers: []
+  origin: Elliptic
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F464
+  statement: Ellipticは、2025年より前の最多年を2022年の13.5億ドルとしている
+  kind: fact
+  source: Elliptic（ブログ）
+  as_of: '2025-10-06'
+  qualifiers: []
+  origin: Elliptic
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F465
+  statement: 米国務省は、多国間制裁監視チームの集計として、北朝鮮による21か月間の窃取額を28億ドル以上と紹介している
+  kind: fact
+  source: 米国務省の資料
+  as_of: '2026-01-12'
+  qualifiers: []
+  origin: MSMT(米国務省経由)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F466
+  statement: TRM Labsは、北朝鮮の割合を2020年7%、2024年39%、2025年63%と集計した
+  kind: fact
+  source: TRM Labs（2026年10月）
+  as_of: '2026-10-30'
+  qualifiers: []
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F467
+  statement: TRM Labsは、Binanceの事案を除くと、2026年に北朝鮮が占める割合は45%だとしている
+  kind: fact
+  source: TRM Labs（2026年10月）
+  as_of: '2026-10-30'
+  qualifiers:
+  - 2026年10月30日時点
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F468
+  statement: TRM Labsは10月末の時点で、Binanceの事案に政府の帰属発表はないと記している
+  kind: fact
+  source: TRM Labs（2026年10月）
+  as_of: '2026-10-30'
+  qualifiers:
+  - 2026年10月30日時点
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F469
+  statement: TRM Labsは10月30日時点で、約27億ドルが凍結されたと報告した
+  kind: fact
+  source: TRM Labs（2026年10月）
+  as_of: '2026-10-30'
+  qualifiers:
+  - 2026年10月30日時点
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+# 予測の中身と、載せる事項の決まり。show は、この決まりに合わせる
+notes_to_writer:
+- 予測の中身(文、確度、確信度、前提、兆候、当たり、外れ)は、この申し送りのとおりに書く。どれも、この資料の判断か提案である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、高い以上=約80%以上、やや高い=約55〜75%、低い=約25〜35%
+- 略語、集団の名前、技術の語は、資料で初めて出る所で一言説明する。事実にある説明の範囲で書く。脅威インテリジェンスの担当者が知っている一般の語(VPN、マルウェア、DNSなど)は説明しない
+- 1枚の中身は、合計でおよそ350字までとし、多くても8件にする。予測の判定の8枚は、見本と同じ長さにする。1枚に収まらない細部は書かない
+- 同じ事実を、続くスライドで繰り返さない。再び使うときは、そのスライドの問いに要る部分だけを短く書く
+- 読み手が使える具体的な情報(見る設定、見る記録、時期、数)を、事実にある範囲で省かずに書く
+- ch7-s1 は、活動の一部を同じ機関が主導するとの評価で、全てではないことを落とさない
+- ch7-s3 は、期間と数え方の違う集計を並べる。どれが正しいかは決めない。判定に使うのはTRM LabsとChainalysisの集計である
+- ch7-s4 の割合は、世界で盗まれた暗号資産のうち北朝鮮が占める割合である。Binanceの事案に政府の帰属発表がないことを書く
+- ch7-s10 は、2024年、2025年、2026年に続けて公表があったことから、予測Cより高い確度にした筋道を示す。公表の対象は、窃取、受注、感染と種類が違う
+- ch7-s11 は、別の見方(摘発で活動が減る)と、この資料の見方(形を変えて続く)を並べ、減れば予測Eの確度を下げることを書く
+- 'ch7-s12 は、見本と同じ9項目を、同じ見出しと順で書く。予測E: 2027年に、北朝鮮系による採用か開発者を通じた日本への侵入が、日本の公的機関により公表される。確度: 高い(約80〜90%)。確信度: 高い。公的機関の公表が、3年続けて複数ある。根拠: 2024年にGincoの従業員への接触(報道による)、2025年にIT労働者の受注、2026年にWaterPlumによる感染が公表された。反対の証拠: IT労働者の受注は、件数が示されていない。前提: 制裁が続き、北朝鮮が外貨を必要とし続ける。確度を下げる兆候: 2027年9月末まで、該当する公表がない。このとき、やや高い(約55〜75%)に下げる。当たり: 2027年に、日本の公的機関が、該当する侵入かIT労働者の受注を公表する。外れ: 2027年に、どちらの公表もない'
+- ch7-s13 は、集計した会社が年ごとに違うことを必ず書く。10億ドルを超えた年を示し、境目を10億ドルにした理由を、判断として書く。2023年より前の年を全て調べたわけではない
+- 'ch7-s14 は、見本と同じ9項目を、同じ見出しと順で書く。予測F: 2027年に、北朝鮮系による暗号資産の窃取額が、10億ドル以上になる。確度: やや高い(約55〜75%)。確信度: 低い。会社の集計だけに頼り、1件の大口の事案で大きく動く。根拠: TRM Labsの集計は、2025年が18.2億ドル、2026年が74.1億ドルである(12月7日まで、報道による)。反対の証拠: 2026年のうち63.6億ドルは、Binanceの1件が占める。除くと、10億ドルをわずかに上回る。前提: 暗号資産を盗む活動への備えが、1年では大きく進まない。確度を下げる兆候: 2027年6月末の集計が、5億ドルに届かない。このとき、低い(約25〜35%)に下げる。当たり: TRM LabsかChainalysisの2027年の集計が、10億ドル以上。外れ: 両方の集計が、10億ドルを下回る'

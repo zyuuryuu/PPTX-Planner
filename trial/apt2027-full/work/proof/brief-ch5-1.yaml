@@ -1,0 +1,363 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch5
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測の判定を示す8枚(ch5-s3、ch5-s6、ch6-s12、ch6-s14、ch7-s12、ch7-s14、ch8-s9、ch9-s8)は、承認済みの見本と同じ9項目を同じ順に置く。予測、確度(当たる見込み)、確信度(根拠の確かさ)、根拠、反対の証拠、前提、確度を下げる兆候、当たり、外れ、である
+  - 事実と、この資料の予測・判断・提案を同じスライドに置くときは、欄を分け、どれに当たるかを文字で示す
+  - 推論を示すスライドは、根拠の事実、そこから言えること(この資料の判断)、まだ言えないことの順に置く。別の見方を示すスライドは、別の見方の根拠、それが正しければ変わる確度、この資料が採らなかった理由(判断)を置く
+  - 見つける手がかりを示すスライドは、見る記録や設定、不審とみる状態、出典の機関の3点を、手がかりごとにそろえる。事実にない製品名、ログの名前、手順を足さない
+  - 公表された例の件数は、割合や増減の傾向として見せない。集計する会社が違う額を、1本の推移として続けない
+  slides:
+  - id: ch5-s1
+    relation: causality
+    real: false
+    reason: null
+  - id: ch5-s2
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch5-s3
+    relation: causality
+    real: false
+    reason: null
+  - id: ch5-s4
+    relation: causality
+    real: false
+    reason: null
+  - id: ch5-s5
+    relation: causality
+    real: false
+    reason: null
+  - id: ch5-s6
+    relation: causality
+    real: false
+    reason: null
+slides:
+- id: ch5-s1
+  chapter: ch5
+  section: ch5-1
+  question: なぜ、首位が続くとみるのか
+  title: 6年続いた首位からの推論
+  point: Mandiantが調べた侵入で、脆弱性の悪用は6年続けて首位であり、2位の11%との差も大きい
+  qualifiers:
+  - Mandiantが調べた事案
+  - Verizonが集めた事案
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.3
+  evidence:
+  - F107
+  - F636
+  - F110
+- id: ch5-s2
+  chapter: ch5
+  section: ch5-1
+  question: 別の入口が首位になることはないのか
+  title: 入口の数え方による順位の違い
+  point: 入口の数え方が違えば首位は変わるため、この資料は、判定にMandiantの分類を使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 成功していない試みを含む
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: Mandiantが調べた事案
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from:
+  - Q2.8
+  evidence:
+  - F643
+  - F107
+  - F638
+- id: ch5-s3
+  chapter: ch5
+  section: ch5-1
+  question: 2027年に、入口と攻撃の方法はどう変わるか
+  title: 入口の首位に関する予測
+  point_from: section
+  qualifiers:
+  - Mandiantが調べた事案
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q2.1
+  - Q2.2
+  - Q2.3
+  evidence:
+  - F107
+  - F636
+  - F638
+  - F213
+  objection: null
+  section_point: 2027年も、脆弱性の悪用が、侵入する入口の首位を保つ確度は高い
+- id: ch5-s4
+  chapter: ch5
+  section: ch5-2
+  question: なぜ、主流にならないとみるのか
+  title: 自律した攻撃が広がりにくい理由
+  point: Googleは、諜報を担う国家系の集団が、検知を避けるため、派手な自動化を使わないことが多いと述べている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F207
+  - F103
+  - F203
+  - F208
+- id: ch5-s5
+  chapter: ch5
+  section: ch5-2
+  question: 自律が予想より早く進むことはないか
+  title: 自律が早く進むとの見方
+  point: Kasperskyは、攻撃に使うAIエージェントの基盤が、2027年に日常化すると予測している
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q2.2
+  evidence:
+  - F593
+  - F210
+  - F101
+- id: ch5-s6
+  chapter: ch5
+  section: ch5-2
+  question: 2027年に、自律した攻撃は主流になるか
+  title: 自律した攻撃に関する予測
+  point_from: section
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q2.1
+  - Q2.2
+  - Q2.3
+  evidence:
+  - F203
+  - F208
+  - F207
+  - F210
+  - F213
+  objection:
+    claim: C2
+    index: 0
+  section_point: 2027年に、自律した攻撃がAPTの主流にならない確度は、高い以上である
+facts:
+- id: F101
+  statement: Googleの脅威分析部門は、LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を初めて確認した
+  kind: fact
+  source: Google GTIG
+  as_of: '2026-11-16'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F103
+  statement: Googleの脅威分析部門は、LLMを使う道具の多くが痕跡を残し、諜報の隠密さを損なう場合があると評価している
+  kind: fact
+  source: Google GTIG
+  as_of: '2026-11-16'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F107
+  statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F110
+  statement: Verizonが2026年に公表した調査では、侵害の31%が脆弱性の悪用から始まった
+  kind: fact
+  source: Verizon「2026 DBIR」
+  as_of: '2026-05-19'
+  qualifiers:
+  - Verizonが集めた事案
+  origin: Verizon
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F203
+  statement: ESETは、完全に自律したAPTの攻撃が2027年に主流となる可能性は低いと予測している
+  kind: fact
+  source: ESET 2027年予測
+  as_of: '2026-12-10'
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F207
+  statement: Googleは、諜報を担う国家系の集団は、検知を避けるため、速く派手な自動化を使わないことが多いと述べている
+  kind: fact
+  source: Google 2027年予測
+  as_of: '2026-11-10'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F208
+  statement: 英国のNCSCは、初めから終わりまで自動の高度な攻撃が2027年までに現れる可能性は低いと評価した
+  kind: fact
+  source: 英NCSC AIの評価
+  as_of: '2025-05-07'
+  qualifiers: []
+  origin: NCSC
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F210
+  statement: Googleの脅威分析部門は、AIの能力が上がるにつれ、攻撃が完全な自律に近づき続けると推測している
+  kind: fact
+  source: Google GTIG
+  as_of: '2026-11-16'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  as_of: '2025-03-24'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F593
+  statement: Kasperskyは、攻撃用のAIエージェント基盤が、2027年に日常化すると予測している
+  kind: fact
+  source: Kaspersky 2027年予測
+  as_of: '2026-12-10'
+  qualifiers: []
+  origin: Kaspersky
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F636
+  statement: Mandiantが2025年に調べた侵入では、音声フィッシングが入口の11%で2位だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F638
+  statement: Mandiantの調査では、電子メールのフィッシングは、2025年には侵入の6%に下がった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F643
+  statement: Microsoftは、初期侵入を試みた手口の73.3%を、利用者の操作や正規アカウントなどが占めるとする
+  kind: fact
+  source: Microsoft 防御報告2026
+  as_of: 2026-10
+  qualifiers:
+  - 成功していない試みを含む
+  origin: Microsoft
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+# 予測の中身と、載せる事項の決まり。show は、この決まりに合わせる
+notes_to_writer:
+- 予測の中身(文、確度、確信度、前提、兆候、当たり、外れ)は、この申し送りのとおりに書く。どれも、この資料の判断か提案である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、高い以上=約80%以上、やや高い=約55〜75%、低い=約25〜35%
+- 略語、集団の名前、技術の語は、資料で初めて出る所で一言説明する。事実にある説明の範囲で書く。脅威インテリジェンスの担当者が知っている一般の語(VPN、マルウェア、DNSなど)は説明しない
+- 1枚の中身は、合計でおよそ350字までとし、多くても8件にする。予測の判定の8枚は、見本と同じ長さにする。1枚に収まらない細部は書かない
+- 同じ事実を、続くスライドで繰り返さない。再び使うときは、そのスライドの問いに要る部分だけを短く書く
+- 読み手が使える具体的な情報(見る設定、見る記録、時期、数)を、事実にある範囲で省かずに書く
+- ch5-s3 は、承認済みの見本の中身をそのまま使う
+- ch5-s1 は、6年続いた首位と、2位との差から予測Aを導く筋道を示す。統計はAPTに限らない侵入が対象であることを書く
+- ch5-s2 は、数え方(調べた侵入の入口か、試みを含む手口か)が違えば順位が変わるため、判定に使う統計を「M-Trends」に決めたことを、判断として書く。手口の数え方の違いであり、どちらかの誤りではない
+- ch5-s4 と ch5-s5 は、どちらの見方も公平に示し、ch5-s5 で、早く進むとの見方が正しければ予測Bの確度を下げることを書く
+- 'ch5-s6 は、見本と同じ9項目を、同じ見出しと順で書く。予測B: 2027年に、初めから終わりまで人の介入のない攻撃は、APTの主流にならない。確度: 高い以上(約80%以上)。確信度: 中くらい。根拠の多くは他社の予測と評価で、攻撃の数を調べた統計ではない。根拠: ESETは、2027年に主流となる可能性は低いと予測し、英国のNCSCは、2027年までに現れる可能性は低いと評価した。反対の証拠: Googleは、AIの能力が上がるにつれ、攻撃が完全な自律に近づき続けると推測している。前提: 検知を避けたい攻撃者が、派手な自動化を使わない。確度を下げる兆候: 人の介入がないAPTの攻撃を、Google、Mandiant、NCSCのうち二つ以上が報告する。このとき、やや高い(約55〜75%)に下げる。当たり: 2028年3月までに、Google、Mandiant、NCSCのどれも、2027年の主流と評価しない。外れ: 一つでも、主流と評価する'

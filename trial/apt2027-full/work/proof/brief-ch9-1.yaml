@@ -1,0 +1,415 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch9
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測の判定を示す8枚(ch5-s3、ch5-s6、ch6-s12、ch6-s14、ch7-s12、ch7-s14、ch8-s9、ch9-s8)は、承認済みの見本と同じ9項目を同じ順に置く。予測、確度(当たる見込み)、確信度(根拠の確かさ)、根拠、反対の証拠、前提、確度を下げる兆候、当たり、外れ、である
+  - 事実と、この資料の予測・判断・提案を同じスライドに置くときは、欄を分け、どれに当たるかを文字で示す
+  - 推論を示すスライドは、根拠の事実、そこから言えること(この資料の判断)、まだ言えないことの順に置く。別の見方を示すスライドは、別の見方の根拠、それが正しければ変わる確度、この資料が採らなかった理由(判断)を置く
+  - 見つける手がかりを示すスライドは、見る記録や設定、不審とみる状態、出典の機関の3点を、手がかりごとにそろえる。事実にない製品名、ログの名前、手順を足さない
+  - 公表された例の件数は、割合や増減の傾向として見せない。集計する会社が違う額を、1本の推移として続けない
+  slides:
+  - id: ch9-s1
+    relation: structure
+    real: false
+    reason: null
+  - id: ch9-s2
+    relation: process
+    real: false
+    reason: null
+  - id: ch9-s3
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch9-s4
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch9-s5
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch9-s6
+    relation: causality
+    real: false
+    reason: null
+  - id: ch9-s7
+    relation: causality
+    real: false
+    reason: null
+  - id: ch9-s8
+    relation: causality
+    real: false
+    reason: null
+slides:
+- id: ch9-s1
+  chapter: ch9
+  section: ch9-1
+  question: イラン系には、どのような集団があるのか
+  title: イラン系の主な集団と標的
+  point: イラン系には、制御装置を狙う集団、企業の網に入る集団、個人を狙う集団がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4.3
+  evidence:
+  - F021
+  - F507
+  - F509
+  - F511
+- id: ch9-s2
+  chapter: ch9
+  section: ch9-1
+  question: 制御装置は、どう攻撃されたのか
+  title: 制御装置への不正な書き込み
+  point: 米国の共同勧告は、被害組織の一つで、不正な設定ファイルが制御装置に送られたと述べている
+  qualifiers:
+  - 一つの被害組織での例
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4.3
+  evidence:
+  - F503
+  - F504
+  - F022
+- id: ch9-s3
+  chapter: ch9
+  section: ch9-1
+  question: 個人は、どう狙われるのか
+  title: 記者と専門家を狙う諜報
+  point: Check Pointは、APT42系がイスラエルの記者や大学教授、サイバーセキュリティの専門家を狙ったと報告している
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4.3
+  evidence:
+  - F509
+  - F510
+  - F511
+- id: ch9-s4
+  chapter: ch9
+  section: ch9-2
+  question: 被害の主張は、どこまで本当か
+  title: 主張と確認できた被害の差
+  point: SentinelLABSは、イラン情報省とつながる主体の主張が、検証できる証拠を超えることが多いと述べている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4.4
+  evidence:
+  - F513
+  - F505
+- id: ch9-s5
+  chapter: ch9
+  section: ch9-2
+  question: イラン系は、何を見れば気づけるか
+  title: イラン系を見つける手がかり
+  point: 米国の共同勧告は、制御装置の通信ポートに不審な通信がないか調べるよう勧めている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4.4
+  evidence:
+  - F506
+  - F504
+  - F512
+- id: ch9-s6
+  chapter: ch9
+  section: ch9-3
+  question: なぜ、制御装置への攻撃が続くとみるのか
+  title: 対立と制御装置への攻撃の関係
+  point: 米国の共同勧告は、制御装置への攻撃の激化を、米国とイスラエルとの対立への反応とみている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.4.3
+  evidence:
+  - F502
+  - F021
+  - F230
+- id: ch9-s7
+  chapter: ch9
+  section: ch9-3
+  question: 対立が和らげば、攻撃は減るのか
+  title: 攻撃が減る場合の見方
+  point: 攻撃が対立への反応であれば、対立が和らぐと減りうるため、確度をやや高いに留めた
+  qualifiers: []
+  not_copied:
+  - qualifier: 開戦から数日間の観測
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from:
+  - Q3.4.4
+  evidence:
+  - F502
+  - F645
+  - F505
+- id: ch9-s8
+  chapter: ch9
+  section: ch9-3
+  question: イラン系はどう動くか
+  title: イラン系に関する予測
+  point_from: section
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q3.4
+  - Q3.4.1
+  - Q3.4.2
+  evidence:
+  - F021
+  - F022
+  - F230
+  - F213
+  section_point: 2027年も、イラン系が産業用の制御装置への攻撃を続ける確度は、やや高い
+facts:
+- id: F021
+  statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F022
+  statement: 同じ勧告は、攻撃者が借りた基盤と正規の開発ソフトで制御装置に接続したと述べている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  as_of: '2025-03-24'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F230
+  statement: ESETは、2027年に、イラン系の集団が、インターネットに露出した制御装置などへの攻撃を欧州で増やす見込み(likely)だと予測している
+  kind: fact
+  source: ESET 2027年予測
+  as_of: '2026-12-10'
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F502
+  statement: 米国の共同勧告は、制御装置への攻撃の激化を、米国とイスラエルとの対立への反応とみている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: CISA、FBIなどの共同勧告
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F503
+  statement: 米国の共同勧告は、被害組織の一つで、不正な設定ファイルが制御装置に送られたと述べている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers:
+  - 一つの被害組織での例
+  origin: CISA、FBIなどの共同勧告
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F504
+  statement: 米国の共同勧告は、制御装置の四つの通信ポートへの不正な通信を確認したと述べている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: CISA、FBIなどの共同勧告
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F505
+  statement: 米国の共同勧告は、被害の一部で操業の混乱と金銭の損失が出たと述べている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: CISA、FBIなどの共同勧告
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F506
+  statement: 米国の共同勧告は、制御装置の通信ポートに不審な通信がないか調べるよう勧めている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: CISA、FBIなどの共同勧告
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F507
+  statement: Symantecは、MuddyWaterが米国の銀行や空港などの網に入ったと報告している
+  kind: fact
+  source: Symantecの報告（イラン系）
+  as_of: '2026-03-05'
+  qualifiers: []
+  origin: Symantec（Broadcom）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F509
+  statement: Check Pointは、APT42系が、イスラエルの記者、大学教授、サイバーセキュリティの専門家を狙ったと報告している
+  kind: fact
+  source: Check Pointの報告
+  as_of: '2025-06-25'
+  qualifiers: []
+  origin: Check Point
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F510
+  statement: Proofpointは、TA453が開戦後も、従来の標的から情報を集めることを優先していると評価している
+  kind: fact
+  source: Proofpointの分析
+  as_of: '2026-03-11'
+  qualifiers: []
+  origin: Proofpoint
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F511
+  statement: FBIは、イラン情報省の攻撃者が、マルウェアで反体制派や記者を狙うと評価している
+  kind: fact
+  source: FBI FLASH（イラン）
+  as_of: '2026-09-15'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F512
+  statement: FBIは、そのマルウェアが、メッセージアプリTelegramの接続先へ定期的に送信したと述べている
+  kind: fact
+  source: FBI FLASH（イラン）
+  as_of: '2026-09-15'
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F513
+  statement: SentinelLABSは、イラン情報省とつながる主体による被害の主張が、検証できる証拠を超えることが多いと述べている
+  kind: fact
+  source: SentinelLABSの報告
+  as_of: '2026-07-21'
+  qualifiers: []
+  origin: SentinelOne
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F645
+  statement: Palo Alto Networksは、開戦の直後、国家系の攻撃は急増していないと述べた
+  kind: fact
+  source: SecurityWeek
+  as_of: '2026-03-03'
+  qualifiers:
+  - 開戦から数日間の観測
+  origin: Palo Alto Networks
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+# 予測の中身と、載せる事項の決まり。show は、この決まりに合わせる
+notes_to_writer:
+- 予測の中身(文、確度、確信度、前提、兆候、当たり、外れ)は、この申し送りのとおりに書く。どれも、この資料の判断か提案である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、高い以上=約80%以上、やや高い=約55〜75%、低い=約25〜35%
+- 略語、集団の名前、技術の語は、資料で初めて出る所で一言説明する。事実にある説明の範囲で書く。脅威インテリジェンスの担当者が知っている一般の語(VPN、マルウェア、DNSなど)は説明しない
+- 1枚の中身は、合計でおよそ350字までとし、多くても8件にする。予測の判定の8枚は、見本と同じ長さにする。1枚に収まらない細部は書かない
+- 同じ事実を、続くスライドで繰り返さない。再び使うときは、そのスライドの問いに要る部分だけを短く書く
+- 読み手が使える具体的な情報(見る設定、見る記録、時期、数)を、事実にある範囲で省かずに書く
+- ch9-s2 の設定ファイルの例は、一つの被害組織での例である
+- ch9-s7 は、別の見方(対立が和らげば減る)が正しい場合に、予測Hの確度がどう変わるかを書く
+- 'ch9-s8 は、見本と同じ9項目を、同じ見出しと順で書く。予測H: 2027年も、イラン系が産業用の制御装置への攻撃を続ける。確度: やや高い(約55〜75%)。確信度: 中くらい。米国の政府機関の評価があるが、対立が続くかは分からない。根拠: 米国の政府機関は、イラン系APTの一群が、制御装置を悪用して米国内の混乱を狙っていると評価した。ESETは、2027年に欧州で増える見込みだと予測した。反対の証拠: ESETの予測は欧州での見込みで、攻撃が起きた記録ではない。前提: 米国とイランの対立が続く。確度を下げる兆候: 2027年9月末まで、該当する新しい公表がない。このとき、低い(約25〜35%)に下げる。当たり: 2027年に、米国か欧州の公的機関が、イラン系による制御装置への攻撃を公表する。外れ: 2027年に、該当する公表がない'

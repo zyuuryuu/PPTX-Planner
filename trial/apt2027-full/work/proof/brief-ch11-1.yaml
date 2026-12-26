@@ -1,0 +1,501 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch11
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測の判定を示す8枚(ch5-s3、ch5-s6、ch6-s12、ch6-s14、ch7-s12、ch7-s14、ch8-s9、ch9-s8)は、承認済みの見本と同じ9項目を同じ順に置く。予測、確度(当たる見込み)、確信度(根拠の確かさ)、根拠、反対の証拠、前提、確度を下げる兆候、当たり、外れ、である
+  - 事実と、この資料の予測・判断・提案を同じスライドに置くときは、欄を分け、どれに当たるかを文字で示す
+  - 推論を示すスライドは、根拠の事実、そこから言えること(この資料の判断)、まだ言えないことの順に置く。別の見方を示すスライドは、別の見方の根拠、それが正しければ変わる確度、この資料が採らなかった理由(判断)を置く
+  - 見つける手がかりを示すスライドは、見る記録や設定、不審とみる状態、出典の機関の3点を、手がかりごとにそろえる。事実にない製品名、ログの名前、手順を足さない
+  - 公表された例の件数は、割合や増減の傾向として見せない。集計する会社が違う額を、1本の推移として続けない
+  slides:
+  - id: ch11-s1
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch11-s2
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch11-s3
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch11-s4
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch11-s5
+    relation: branching-flow
+    real: false
+    reason: null
+  - id: ch11-s6
+    relation: schedule
+    real: false
+    reason: null
+  - id: ch11-s7
+    relation: process
+    real: false
+    reason: null
+  - id: ch11-s8
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch11-s9
+    relation: item-comparison
+    real: false
+    reason: null
+slides:
+- id: ch11-s1
+  chapter: ch11
+  section: ch11-1
+  question: 入口と中国系の予測は、何を見て見直すか
+  title: 予測AからDの兆候
+  point: 予測AからDは、入口の統計、AIを悪用した例、国内の機関による公表を見て見直す
+  qualifiers: []
+  not_copied:
+  - qualifier: Mandiantが調べた事案
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from: []
+  evidence:
+  - F101
+  - F107
+  - F331
+- id: ch11-s2
+  chapter: ch11
+  section: ch11-1
+  question: ほかの国系の予測は、何を見て見直すか
+  title: 予測EからHの兆候
+  point: 予測EからHは、国内の注意喚起、窃取額の集計、戦争と対立の動きを見て見直す
+  qualifiers: []
+  not_copied:
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 2026年12月7日まで
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 報道による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 戦争が続く間
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from: []
+  evidence:
+  - F325
+  - F009
+  - F202
+  - F021
+- id: ch11-s3
+  chapter: ch11
+  section: ch11-1
+  question: 国内の情報は、どこから得られるか
+  title: 国内で情報を共有する枠組み
+  point: 警察、IPA、JPCERT/CCが、それぞれ情報を共有する枠組みを運営している
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from: []
+  evidence:
+  - F567
+  - F568
+  - F570
+- id: ch11-s4
+  chapter: ch11
+  section: ch11-1
+  question: 情報は、いつ、どこで更新されるのか
+  title: 兆候を見る情報源と更新の時期
+  point_from: section
+  qualifiers: []
+  not_copied:
+  - qualifier: Mandiantが調べた事案
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: Verizonが集めた事案
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 2026年12月7日まで
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 報道による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from: []
+  evidence:
+  - F107
+  - F110
+  - F009
+  - F335
+  section_point: 予測ごとに兆候と情報源を決め、四半期ごとに見直す
+- id: ch11-s5
+  chapter: ch11
+  section: ch11-2
+  question: 兆候が出たら、確度をどう変えるのか
+  title: 確度を動かす目安
+  point: 決めた兆候が出たら確度を見直し、前提が崩れたら予測を立て直す
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from: []
+  evidence:
+  - F213
+- id: ch11-s6
+  chapter: ch11
+  section: ch11-2
+  question: いつ、何を見直すのか
+  title: 見直しの時期と当たり外れの判定
+  point: 各予測の当たり外れは、年が終わった後に、決めた情報源を見て判定する
+  qualifiers: []
+  not_copied:
+  - qualifier: 2026年12月7日まで
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 報道による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: Mandiantが調べた事案
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from: []
+  evidence:
+  - F009
+  - F107
+- id: ch11-s7
+  chapter: ch11
+  section: ch11-2
+  question: 予測の付け方の良し悪しは、どう測るか
+  title: 確度の付け方の採点
+  point: この資料は、確率と結果の差を点数にするブライアスコアで、確度の付け方を年をまたいで測る
+  qualifiers: []
+  not_copied:
+  - qualifier: カナダ政府の1部署による予測
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from: []
+  evidence:
+  - F608
+- id: ch11-s8
+  chapter: ch11
+  section: ch11-2
+  question: なぜ、予測ごとに確度が違うのか
+  title: 予測ごとに確度を分けた理由
+  point: 例が続く予測と、破壊の例がない予測を高い以上、公表や前提が変わりうる予測をやや高いとした
+  qualifiers: []
+  not_copied:
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 2026年12月7日まで
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 報道による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 戦争が続く間
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from: []
+  evidence:
+  - F331
+  - F325
+  - F009
+  - F202
+  - F308
+  - F021
+  - F230
+  - F201
+  - F213
+  - F335
+- id: ch11-s9
+  chapter: ch11
+  section: ch11-2
+  question: 8件のほかに、予測すべきことはないか
+  title: 見送った予測の候補
+  point: 供給網の改ざんの続発は、過去の頻度を数える資料が足りないため、予測から外した
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from: []
+  evidence:
+  - F641
+  - F639
+facts:
+- id: F009
+  statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+  kind: fact
+  source: Korea JoongAng Daily
+  as_of: '2026-12-16'
+  qualifiers:
+  - 2026年12月7日まで
+  - 報道による
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F021
+  statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F101
+  statement: Googleの脅威分析部門は、LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を初めて確認した
+  kind: fact
+  source: Google GTIG
+  as_of: '2026-11-16'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F107
+  statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F110
+  statement: Verizonが2026年に公表した調査では、侵害の31%が脆弱性の悪用から始まった
+  kind: fact
+  source: Verizon「2026 DBIR」
+  as_of: '2026-05-19'
+  qualifiers:
+  - Verizonが集めた事案
+  origin: Verizon
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F201
+  statement: ESETは、中国系の集団が、2027年も破壊より諜報を重視すると予測している
+  kind: fact
+  source: ESET 2027年予測
+  as_of: '2026-12-10'
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F202
+  statement: ESETは、2027年も、ロシア系の集団がウクライナの組織への破壊と諜報を続ける見込み(likely)だと予測している
+  kind: fact
+  source: ESET 2027年予測
+  as_of: '2026-12-10'
+  qualifiers:
+  - 戦争が続く間
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  as_of: '2025-03-24'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F230
+  statement: ESETは、2027年に、イラン系の集団が、インターネットに露出した制御装置などへの攻撃を欧州で増やす見込み(likely)だと予測している
+  kind: fact
+  source: ESET 2027年予測
+  as_of: '2026-12-10'
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F308
+  statement: Googleは2025年に、ロシア系がウクライナでの戦術の支援より、長期の世界的な目標を優先すると予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F331
+  statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  as_of: '2025-01-08'
+  qualifiers:
+  - 中国の関与が疑われると評価
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F325
+  statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers:
+  - 件数は示されていない
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F335
+  statement: ESETは、2025年10月から2026年3月までの間、ロシア系の攻撃者が引き続き主にウクライナを狙ったと報告している
+  kind: fact
+  source: ESET「APT Activity Report Q4 2025–Q1 2026」
+  as_of: '2026-05-28'
+  qualifiers: []
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F567
+  statement: 警察は、約8800の事業者などと情報窃取の攻撃に関する情報を共有している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F568
+  statement: IPAのJ-CSIPには、2026年8月末に17業界の315組織が参加している
+  kind: fact
+  source: IPA「情報セキュリティ白書2026」
+  as_of: 2026-10
+  qualifiers: []
+  origin: IPA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F570
+  statement: JPCERT/CCは、重要インフラの事業者などに早期警戒情報を提供している
+  kind: fact
+  source: JPCERT/CC 四半期報告
+  as_of: '2026-07-16'
+  qualifiers: []
+  origin: JPCERT/CC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F608
+  statement: 同じ研究では、予測の平均ブライアスコアが0.074だった
+  kind: fact
+  source: MandelとBarnesの研究
+  as_of: '2014-07-14'
+  qualifiers:
+  - カナダ政府の1部署による予測
+  origin: MandelとBarnes
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F639
+  statement: Mandiantは、クラウドの事業者を侵害して鍵を盗み、その顧客へ移る手口を挙げている
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers: []
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F641
+  statement: Googleは、開発に使う部品axiosの改ざんを、北朝鮮系の集団による活動とみている
+  kind: fact
+  source: Google GTIG（axios）
+  as_of: '2026-03-31'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+# 予測の中身と、載せる事項の決まり。show は、この決まりに合わせる
+notes_to_writer:
+- 予測の中身(文、確度、確信度、前提、兆候、当たり、外れ)は、この申し送りのとおりに書く。どれも、この資料の判断か提案である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、高い以上=約80%以上、やや高い=約55〜75%、低い=約25〜35%
+- 略語、集団の名前、技術の語は、資料で初めて出る所で一言説明する。事実にある説明の範囲で書く。脅威インテリジェンスの担当者が知っている一般の語(VPN、マルウェア、DNSなど)は説明しない
+- 1枚の中身は、合計でおよそ350字までとし、多くても8件にする。予測の判定の8枚は、見本と同じ長さにする。1枚に収まらない細部は書かない
+- 同じ事実を、続くスライドで繰り返さない。再び使うときは、そのスライドの問いに要る部分だけを短く書く
+- 読み手が使える具体的な情報(見る設定、見る記録、時期、数)を、事実にある範囲で省かずに書く
+- ch11-s1 と ch11-s2 は、予測ごとに、兆候、確認先、見直し方を示す。兆候と下げる先は、予測の判定の8枚と同じにする。A 2027年春頃の「M-Trends」で2位との差が10ポイント未満、Mandiant、やや高いに下げる。B 人の介入がないAPTの攻撃を二つ以上の機関が報告、Google・Mandiant・NCSC、やや高いに下げる。C 9月末まで公表がない、警察庁とJPCERT/CC、低いに下げる。D 破壊の準備とみられる長い潜伏の公表、警察庁とJPCERT/CC、やや高いに下げる。E 9月末まで公表がない、警察庁とFBI、やや高いに下げる。F 6月末の集計が5億ドルに届かない、TRM Labs、低いに下げる。G 主な標的がウクライナから移ったとの報告、ESETと米欧の公的機関、やや高いに下げる。戦争が終われば立て直す。H 9月末まで新しい公表がない、米欧の共同勧告、低いに下げる
+- ch11-s4 は、情報源ごとに、出る時期と使う予測を示す。時期は事実にある範囲で書き、分からないものは「時期は決まっていない」とする。M-Trendsは春頃に出る
+- ch11-s5 は、確度を動かす手順を示す。兆候が出たら一段下げる、前提が崩れたら予測を立て直す、どちらもなければ保つ。四つの語の段は、高い以上、高い、やや高い、低いである。BとDは「高い以上」から「やや高い」に下げる。AとEとGは「高い」から「やや高い」、CとFとHは「やや高い」から「低い」に下げる
+- ch11-s6 は、いつ何をするかを時期の順に示す。四半期ごとに兆候を見る。春頃にM-Trends、6月末に窃取額、9月末に公表の有無を見る。判定は、C・D・E・Hが2027年の終わり、B・Gが2028年3月まで、A・Fが2028年の報告と集計が出た時である。当たりと外れの条件は予測の判定の8枚にあると書き、繰り返さない
+- ch11-s7 は、ブライアスコアの計算を例で示す。確率80%とした予測が当たれば(0.8−1)の2乗で0.04、外れれば0.8の2乗で0.64。0に近いほど良い。例の数字は説明のために置いたもので verbatim の example とする。8件では少なく、年をまたいで集める
+- ch11-s8 は、8件の表にせず、高い以上(B、D)、高い(A、E、G)、やや高い(C、F、H)の3群に分け、群ごとに理由を書く。点数は計算していない
+- ch11-s9 は、見送った候補(供給網の改ざんの続発)について、分かっている事実と、足りない資料、加えられる条件を書く。予測ではない

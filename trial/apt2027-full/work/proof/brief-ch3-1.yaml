@@ -1,0 +1,522 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch3
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測の判定を示す8枚(ch5-s3、ch5-s6、ch6-s12、ch6-s14、ch7-s12、ch7-s14、ch8-s9、ch9-s8)は、承認済みの見本と同じ9項目を同じ順に置く。予測、確度(当たる見込み)、確信度(根拠の確かさ)、根拠、反対の証拠、前提、確度を下げる兆候、当たり、外れ、である
+  - 事実と、この資料の予測・判断・提案を同じスライドに置くときは、欄を分け、どれに当たるかを文字で示す
+  - 推論を示すスライドは、根拠の事実、そこから言えること(この資料の判断)、まだ言えないことの順に置く。別の見方を示すスライドは、別の見方の根拠、それが正しければ変わる確度、この資料が採らなかった理由(判断)を置く
+  - 見つける手がかりを示すスライドは、見る記録や設定、不審とみる状態、出典の機関の3点を、手がかりごとにそろえる。事実にない製品名、ログの名前、手順を足さない
+  - 公表された例の件数は、割合や増減の傾向として見せない。集計する会社が違う額を、1本の推移として続けない
+  slides:
+  - id: ch3-s1
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch3-s2
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch3-s3
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch3-s4
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch3-s5
+    relation: causality
+    real: false
+    reason: null
+  - id: ch3-s6
+    relation: process
+    real: false
+    reason: null
+  - id: ch3-s7
+    relation: entity-relation
+    real: false
+    reason: null
+slides:
+- id: ch3-s1
+  chapter: ch3
+  section: ch3-1
+  question: 去年の予測は当たったのか
+  title: 2026年を対象とした予測の検証
+  point: Googleが2026年について出した五つの予測は、ロシア系を除き、少なくとも一部が公表された事実と合う
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.1
+  evidence:
+  - F307
+  - F308
+  - F309
+  - F310
+  - F311
+  - F007
+  - F015
+  - F021
+  - F101
+  - F321
+- id: ch3-s2
+  chapter: ch3
+  section: ch3-1
+  question: どの種類の予測が当たりやすいか
+  title: 通説に沿う予測と逆張りの的中率
+  point: 通説に沿う予測の的中率は68.1%で、逆張りの36.8%を上回った
+  qualifiers:
+  - 個人がAIで採点した、査読のない調査
+  - 逆張りは38件
+  not_copied:
+  - qualifier: サイバー攻撃に限らない研究
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: cited
+  from:
+  - Q1.1
+  evidence:
+  - F218
+  - F216
+- id: ch3-s3
+  chapter: ch3
+  section: ch3-1
+  question: 情報機関の予測は、どれだけ正確だったか
+  title: 情報機関による予測の採点
+  point: カナダ政府の予測1514件を採点した研究は、確率と当たった割合がよく合うと評価した
+  qualifiers: []
+  not_copied:
+  - qualifier: カナダ政府の1部署による予測
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: cited
+  from:
+  - Q1.8
+  evidence:
+  - F607
+  - F608
+  - F609
+  - F610
+- id: ch3-s4
+  chapter: ch3
+  section: ch3-2
+  question: 公表された事案だけで見誤らないか
+  title: 公表された事案の偏り
+  point: 公表された統計は見つかった事案だけを数えるため、長く潜む諜報の動きは遅れて現れる
+  qualifiers:
+  - Mandiantが調べた事案
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.3
+  evidence:
+  - F109
+  - F220
+  - F223
+- id: ch3-s5
+  chapter: ch3
+  section: ch3-2
+  question: 見つかりにくい攻撃は、どこにあるのか
+  title: 機器に潜む攻撃の見えにくさ
+  point: Googleは、境界の機器を狙った未公開の脆弱性は14件で、実態より少ない可能性が高いとしている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.3
+  evidence:
+  - F423
+  - F406
+- id: ch3-s6
+  chapter: ch3
+  section: ch3-3
+  question: ほかの国の犯行に見せかけられないか
+  title: 別の集団に見せかけた攻撃
+  point: 米国の起訴状は、ロシア軍の要員が、北朝鮮系のマルウェアに似せて攻撃したとしている
+  qualifiers:
+  - 起訴状の主張
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.9
+  evidence:
+  - F611
+  - F613
+- id: ch3-s7
+  chapter: ch3
+  section: ch3-3
+  question: 同じ集団を別のものと数えていないか
+  title: 会社により異なる集団名
+  point: 調査会社が同じ集団に別の名前を付けることがあるため、この資料は名前の対応を添えて示す
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.9
+  evidence:
+  - F614
+  - F615
+  - F616
+facts:
+- id: F007
+  statement: 米国の共同勧告は、中国系の集団QTFYが、未公開と公開済みの脆弱性で侵入すると述べている
+  kind: fact
+  source: FBIほか共同勧告 QTFY
+  as_of: '2026-08-26'
+  qualifiers: []
+  origin: FBI、NSA、CNMF
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F015
+  statement: 米欧などの共同勧告は、ロシアの情報機関FSBが、設定の弱い通信機器を世界で悪用し続けていると述べている
+  kind: fact
+  source: 米欧の共同勧告 FSB
+  as_of: 2026-07
+  qualifiers: []
+  origin: 米欧などの共同勧告（FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F021
+  statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F101
+  statement: Googleの脅威分析部門は、LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を初めて確認した
+  kind: fact
+  source: Google GTIG
+  as_of: '2026-11-16'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F109
+  statement: Mandiantが2025年に調べた事案のうち、諜報と北朝鮮のIT労働者による事案では、潜伏期間の中央値は122日だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F216
+  statement: 地政学を扱う予測の研究は、予測の改善に、予測者の選抜、訓練、チーム化、成績の追跡、予測の統合が必要だとしている
+  kind: fact
+  source: Mellersほかの研究
+  as_of: '2019'
+  qualifiers:
+  - サイバー攻撃に限らない研究
+  origin: Mellersほか
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F218
+  statement: 個人がAIで採点した調査では、通説に沿う予測の的中率は68.1%で、逆張りの予測は36.8%だった
+  kind: fact
+  source: Anton Chuvakinの調査記事
+  as_of: '2026-12-22'
+  qualifiers:
+  - 個人がAIで採点した、査読のない調査
+  - 逆張りは38件
+  origin: Anton Chuvakin
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F220
+  statement: Mandiantが2025年に調べた事案では、潜伏期間の中央値は14日だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: '2026-03-23'
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F223
+  statement: EUのENISAは、公開の情報と任意の共有だけでは、脅威の全体像にならないと述べている
+  kind: fact
+  source: ENISA「Threat Landscape 2026」
+  as_of: 2026-09
+  qualifiers: []
+  origin: ENISA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F307
+  statement: Googleは2025年に、中国系の作戦量が2026年も他国を上回り、境界の機器と未公開の脆弱性を狙うと予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F308
+  statement: Googleは2025年に、ロシア系がウクライナでの戦術の支援より、長期の世界的な目標を優先すると予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F309
+  statement: Googleは2025年に、イラン系が諜報、破壊、政治的な主張を装う攻撃の境を曖昧にすると予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F310
+  statement: Googleは2025年に、北朝鮮系が資金の獲得と諜報を続け、IT労働者による活動の拡大を図ると予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F311
+  statement: Googleは2025年に、攻撃者によるAIの利用が、2026年に例外から常態に変わると予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F321
+  statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員に、偽の求人を直接送っていると警告している
+  kind: fact
+  source: FBI PSA261217
+  as_of: 2026-12-17
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F406
+  statement: Googleは、UNC5221などが平均393日間、検知されずに潜んだと述べている
+  kind: fact
+  source: Google（BRICKSTORM）
+  as_of: '2025-09-24'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F423
+  statement: Googleは、境界の機器を狙った未公開の脆弱性は14件で、実態より少ない可能性が高いとしている
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  as_of: '2026-03-05'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F607
+  statement: 研究者は、カナダ政府の1部署がまとめた戦略情報から、予測1514件の正確さを採点した
+  kind: fact
+  source: MandelとBarnesの研究
+  as_of: '2014-07-14'
+  qualifiers:
+  - カナダ政府の1部署による予測
+  origin: MandelとBarnes
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F608
+  statement: 同じ研究では、予測の平均ブライアスコアが0.074だった
+  kind: fact
+  source: MandelとBarnesの研究
+  as_of: '2014-07-14'
+  qualifiers:
+  - カナダ政府の1部署による予測
+  origin: MandelとBarnes
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F609
+  statement: 同じ研究では、較正指数が0.016で、著者は較正と識別を高く評価した
+  kind: fact
+  source: MandelとBarnesの研究
+  as_of: '2014-07-14'
+  qualifiers:
+  - カナダ政府の1部署による予測
+  origin: MandelとBarnes
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F610
+  statement: 同じ研究は、較正のずれの主因が自信の不足だったと述べている
+  kind: fact
+  source: MandelとBarnesの研究
+  as_of: '2014-07-14'
+  qualifiers:
+  - カナダ政府の1部署による予測
+  origin: MandelとBarnes
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F611
+  statement: 米国の起訴状は、ロシア軍の要員が、北朝鮮系のマルウェアに似せて攻撃したとしている
+  kind: fact
+  source: 米司法省の発表
+  as_of: 2020-10
+  qualifiers:
+  - 起訴状の主張
+  origin: 米国司法省
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F613
+  statement: 同じ起訴状は、被告らが事前にLazarusの検体を分析したとしている
+  kind: fact
+  source: 米司法省の発表
+  as_of: 2020-10
+  qualifiers:
+  - 起訴状の主張
+  origin: 米国司法省
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F614
+  statement: Microsoftは、同じ集団が、会社ごとに違う名前で呼ばれうる例を挙げている
+  kind: fact
+  source: Microsoft（2025年6月）
+  as_of: '2025-06-02'
+  qualifiers: []
+  origin: Microsoft
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F615
+  statement: MicrosoftとCrowdStrikeは、集団名の対応表を公開した
+  kind: fact
+  source: Microsoft（2025年6月）
+  as_of: '2025-06-02'
+  qualifiers: []
+  origin: Microsoft
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F616
+  statement: Microsoftは、この取り組みは統一の命名基準を作るものではないと述べている
+  kind: fact
+  source: Microsoft（2025年6月）
+  as_of: '2025-06-02'
+  qualifiers: []
+  origin: Microsoft
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+# 予測の中身と、載せる事項の決まり。show は、この決まりに合わせる
+notes_to_writer:
+- 予測の中身(文、確度、確信度、前提、兆候、当たり、外れ)は、この申し送りのとおりに書く。どれも、この資料の判断か提案である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、高い以上=約80%以上、やや高い=約55〜75%、低い=約25〜35%
+- 略語、集団の名前、技術の語は、資料で初めて出る所で一言説明する。事実にある説明の範囲で書く。脅威インテリジェンスの担当者が知っている一般の語(VPN、マルウェア、DNSなど)は説明しない
+- 1枚の中身は、合計でおよそ350字までとし、多くても8件にする。予測の判定の8枚は、見本と同じ長さにする。1枚に収まらない細部は書かない
+- 同じ事実を、続くスライドで繰り返さない。再び使うときは、そのスライドの問いに要る部分だけを短く書く
+- 読み手が使える具体的な情報(見る設定、見る記録、時期、数)を、事実にある範囲で省かずに書く
+- ch3-s1 は、5件の予測ごとに、合う事実と、確かめられない部分を分ける。中国系の作戦量が他国を上回ることは、公表の事実だけでは確かめられない。ロシア系は、通信機器の悪用が続くが、優先順位の移りは確かめられない。判定はこの資料の判断である
+- ch3-s2 は、個人がAIで採点した、査読のない調査で、逆張りは38件であることを本文にも書く
+- ch3-s3 は、ブライアスコアが0に近いほど予測がよく当たったことを示す点数であることを、一言で説明する。カナダ政府の1部署の結果で、この資料の予測の当たりやすさは示さないことを書く
+- ch3-s6 は、起訴状の主張で、裁判で認められた事実とは限らないことを書く
