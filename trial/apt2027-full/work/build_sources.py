@@ -193,8 +193,19 @@ S.update({
 "F589":"カナダの政府機関は、AIの資源で先行する国が、2027〜2028年までに優位を得るのはほぼ確実だと評価している",
 "F674":"CERT Polskaは、電力への攻撃を、Berserk Bearとも呼ばれるStatic Tundraの活動群に結び付けている",
 })
+S.update({ # 出典で帰属を確かめて足した(2026-12-26)
+"F665":"Googleは、中国系とみられるUNC5221などの侵害が、法律事務所やSaaS事業者に目立つと述べている",
+"F407":"Googleは、中国系とみられる攻撃者が、機器で盗んだとみられる資格情報で、仮想化の管理サーバへ移った例を報告している",
+"F455":"FBIは、北朝鮮系のKimsukyがQRコードを使う標的型メールで、認証情報を狙うと警告している",
+"F639":"Mandiantは、SaaSの事業者を侵害して鍵を盗み、その顧客へ移る手口を挙げている",
+"F624":"Microsoftは、北朝鮮系のIT労働者が、面接で声を変えるソフトを使って訛りを隠したと述べている",
+"F633":"Googleは、未公開の脆弱性を使った件数で、監視ツールの業者が、初めて国家系の諜報集団を上回ったとする",
+})
+NEXUS="We attribute this activity to UNC5221 and closely related, suspected China-nexus threat clusters … "
+PRE={"F665":NEXUS,"F407":NEXUS,"F455":"the North Korean state-sponsored cyber threat group Kimsuky … "}
 out=list(base)
 for f in L:
+    if f["id"] in PRE: f["quote"]=PRE[f["id"]]+f["quote"]
     i=f["id"]
     if i in OUT: continue
     f["statement"]=S.get(i,f["statement"])

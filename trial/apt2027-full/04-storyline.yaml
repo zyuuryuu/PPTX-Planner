@@ -82,7 +82,7 @@
   section: ch2-1
   question: 過去の頻度は、何を数えたのか
   title: 予測の出発点にした過去の頻度
-  point: 警察庁の一覧では、名指しの公表は2019年と2020年になく、2021年から2025年までは毎年あった
+  point: 日本の機関が攻撃者を名指しした公表は、2019年と2020年になく、2021年から2025年までは毎年あった
   qualifiers: []
   not_copied:
   - qualifier: 2026年上半期までの一覧
@@ -92,6 +92,8 @@
   - Q1.2
   evidence:
   - F550
+  - F120
+  - F336
 - id: ch2-s3
   chapter: ch2
   section: ch2-1
@@ -110,7 +112,7 @@
   section: ch2-1
   question: 都合のよい証拠だけを選んでいないか
   title: 競合する仮説の比較とその限界
-  point: 競合する仮説を並べる方法にも限界があるため、この資料は、反対の証拠を予測ごとに分けて示す
+  point: 一つの見方を支える証拠に偏らないよう、この資料は、反対の証拠を予測ごとに示し、点数は付けない
   qualifiers: []
   not_copied: []
   provenance: proposal
@@ -195,9 +197,13 @@
   section: ch3-1
   question: 去年の予測は当たったのか
   title: 2026年を対象とした予測の検証
-  point: Googleが2026年について出した五つの予測は、ロシア系を除き、少なくとも一部が公表された事実と合う
+  point: Googleが2026年について出した予測は、ロシア系だけが確かめられず、ほかは一部が事実と合うと、この資料はみる
   qualifiers: []
-  not_copied: []
+  not_copied:
+  - qualifier: 2026年12月7日まで
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 報道による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
   provenance: proposal
   from:
   - Q1.1
@@ -210,14 +216,14 @@
   - F007
   - F015
   - F021
-  - F120
+  - F009
   - F101
 - id: ch3-s2
   chapter: ch3
   section: ch3-1
   question: どの種類の予測が当たりやすいか
   title: 通説に沿う予測と逆張りの的中率
-  point: 通説に沿う予測の的中率は68.1%で、逆張りの36.8%を上回った
+  point: 個人がAIで採点した調査では、通説に沿う予測の的中率が68.1%、逆張りが36.8%だった
   qualifiers:
   - 個人がAIで採点した、査読のない調査
   - 逆張りは38件
@@ -235,7 +241,7 @@
   section: ch3-1
   question: 情報機関の予測は、どれだけ正確だったか
   title: 情報機関による予測の採点
-  point: カナダ政府の予測1514件を採点した研究は、確率と当たった割合がよく合うと評価した
+  point: カナダ政府の1部署による予測1514件を採点した研究は、確率と当たった割合がよく合うと評価した
   qualifiers: []
   not_copied:
   - qualifier: カナダ政府の1部署による予測
@@ -269,7 +275,7 @@
   section: ch3-2
   question: 見つかりにくい攻撃は、どこにあるのか
   title: 機器に潜む攻撃の見えにくさ
-  point: Googleは、境界の機器を狙った未公開の脆弱性は14件で、実態より少ない可能性が高いとしている
+  point: Googleが数えた未公開の脆弱性は、境界の機器を狙ったものが14件で、実態より少ない可能性が高いとされる
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -330,7 +336,7 @@
   section: ch4-1
   question: 国系ごとに、AIの使い方は違うのか
   title: 国系ごとに見たAIの使い方
-  point: AIの利用は、中国系で脆弱性の分析、北朝鮮系で標的の調査と面接の偽装、ロシア系で命令の生成が報告されている
+  point: AIの利用は、中国系で脆弱性の分析、北朝鮮系で標的の調査、ロシア系で命令の生成が報告されている
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -340,7 +346,6 @@
   - F621
   - F622
   - F623
-  - F624
 - id: ch4-s3
   chapter: ch4
   section: ch4-1
@@ -363,7 +368,7 @@
   section: ch4-1
   question: AIはAPTの攻撃をどこまで変えるのか
   title: 自律した攻撃の見通し
-  point: 2027年に自律したAPTの攻撃が主流になる可能性は低いとの見通しがある一方、完全な自律に近づくとの見方もある
+  point: 完全に自律したAPTの攻撃が、2027年に主流となる可能性は低いとの予測がある一方、自律へ近づくとの見方もある
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -374,7 +379,6 @@
   - F207
   - F208
   - F210
-  - F589
   - F593
 - id: ch4-s5
   chapter: ch4
@@ -466,12 +470,10 @@
   section: ch4-3
   question: 情勢が緊張すると、攻撃は増えるのか
   title: 情勢の変化と攻撃の増減
-  point: 対立への反応で攻撃が激しくなったとみられる例と、開戦の直後に急増が見られなかった例の両方がある
+  point: 対立への反応で激しくなったとみられる攻撃がある一方、開戦の直後は、国家系の攻撃は急増していない
   qualifiers:
   - 開戦から数日間の観測
   not_copied:
-  - qualifier: 2022年の全面侵攻より前のデータ
-    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
   - qualifier: 成功していない試みを含む
     reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
   provenance: cited
@@ -481,7 +483,6 @@
   - F502
   - F668
   - F645
-  - F647
   - F644
 - id: ch4-s11
   chapter: ch4
@@ -556,7 +557,7 @@
   evidence:
   - F643
   - F107
-  - F638
+  - F636
 - id: ch5-s3
   chapter: ch5
   section: ch5-1
@@ -635,7 +636,7 @@
   section: ch6-1
   question: 中国系には、どのような集団があるのか
   title: 中国系の主な集団と呼び名
-  point: 米欧の勧告と警察庁は、中国系の活動をSalt Typhoon、QTFY、MirrorFaceなどの名前で公表している
+  point: 中国系とされるSalt Typhoonや、中国の関与が疑われるMirrorFaceなど、五つの集団が公表されている
   qualifiers:
   - 中国の関与が疑われると評価
   not_copied: []
@@ -692,7 +693,7 @@
   section: ch6-2
   question: 中国系は何を足場に侵入しているのか
   title: 中国系による侵入の足場
-  point: 中国政府系の攻撃者は通信事業者のルーターを重視し、中国系の大半が乗っ取った機器の通信網を使うとみられている
+  point: 中国政府系の一群は大手通信事業者のルーターを重視し、中国系の大半は乗っ取った機器の通信網を使うとされる
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -788,7 +789,7 @@
   section: ch6-4
   question: 公表が続くとみる根拠は何か
   title: 機器からの侵入が公表された例
-  point: 機器から入る中国系の集団は、日本の機関により2023年にBlackTech、2025年にMirrorFaceが公表された
+  point: 中国の背景か関与が疑われる集団では、2023年にBlackTech、2025年にMirrorFaceの侵入が公表された
   qualifiers:
   - 中国の関与が疑われると評価
   not_copied: []
@@ -896,7 +897,7 @@
   section: ch7-1
   question: 北朝鮮系はどれだけ盗んでいるのか
   title: 年ごとに見た窃取額
-  point: TRM Labsの集計では、北朝鮮系の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+  point: TRM Labsの集計では、北朝鮮系の窃取額が18.2億ドルから、2026年12月7日までに74.1億ドルに増えた
   qualifiers:
   - 2026年12月7日まで
   - 報道による
@@ -912,7 +913,7 @@
   section: ch7-1
   question: 集計する会社で、額はどれだけ違うか
   title: 窃取額の集計による差
-  point: 2025年の窃取額は、TRM Labsが18.2億ドル、Chainalysisが少なくとも20.2億ドルと集計した
+  point: 2025年に北朝鮮系が盗んだ額は、TRM Labsが18.2億ドル、Chainalysisが20.2億ドル以上とする
   qualifiers:
   - 報道による
   not_copied:
@@ -931,7 +932,7 @@
   section: ch7-1
   question: 急増は、1件の事案によるものか
   title: 大口の事案が動かす窃取額
-  point: TRM Labsは、2026年に窃取額が急増した主因を、Binanceからの63.6億ドルの窃取とみている
+  point: TRM Labsは、北朝鮮系の窃取額が2026年に急増した主因を、Binanceからの63.6億ドルの窃取とみている
   qualifiers:
   - 2026年10月30日時点
   not_copied:
@@ -1141,16 +1142,16 @@
   evidence:
   - F672
   - F495
-  - F488
+  - F689
   - F673
-  - F489
-  - F492
+  - F688
+  - F690
 - id: ch8-s2
   chapter: ch8
   section: ch8-1
   question: ロシア系は誰を、どう狙ってきたのか
   title: ロシア系の標的と手口
-  point: ロシア系は、情報機関が設定の弱い通信機器を悪用し、軍の部隊がパスワードの試行と標的型メールを使う
+  point: 米欧の勧告は、FSBが設定の弱い通信機器を悪用し、GRUが西側の物流企業とIT企業を狙うと述べている
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1183,7 +1184,7 @@
   section: ch8-1
   question: 支援国の電力は、狙われているのか
   title: ポーランドの電力への攻撃
-  point: 2025年末の攻撃は、ポーランドの30を超える発電施設に及んだが、発電は止まらなかった
+  point: 2025年末の攻撃は、ポーランドで風力と太陽光の30を超える施設に及んだが、発電は止まらなかった
   qualifiers:
   - 帰属はCERT Polskaと異なる
   not_copied: []
@@ -1218,7 +1219,7 @@
   section: ch8-2
   question: ロシア系は、何を見れば気づけるか
   title: ロシア系を見つける手がかり
-  point: 米欧の共同勧告は、攻撃者がメール箱の権限を変えて収集を続けたと述べている
+  point: 米欧の共同勧告は、メール箱の権限や、通信機器の設定、ログインに攻撃の跡が残ると示している
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1243,7 +1244,6 @@
   - Q3.3.1
   evidence:
   - F335
-  - F485
   - F202
   - F213
 - id: ch8-s8
@@ -1286,7 +1286,7 @@
   section: ch9-1
   question: イラン系には、どのような集団があるのか
   title: イラン系の主な集団と標的
-  point: イラン系には、制御装置を狙う集団、企業の網に入る集団、個人を狙う集団がある
+  point: イラン系には、制御装置を狙う集団、組織の網に入る集団、個人を狙う集団がある
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1335,7 +1335,7 @@
   section: ch9-2
   question: 被害の主張は、どこまで本当か
   title: 主張と確認できた被害の差
-  point: SentinelLABSは、イラン情報省とつながる主体の主張が、検証できる証拠を超えることが多いと述べている
+  point: SentinelLABSは、イラン情報省とつながる主体による被害の主張が、検証できる証拠を超えることが多いと述べている
   qualifiers: []
   not_copied: []
   provenance: cited
@@ -1373,14 +1373,13 @@
   - Q3.4.3
   evidence:
   - F502
-  - F021
   - F230
 - id: ch9-s7
   chapter: ch9
   section: ch9-3
   question: 対立が和らげば、攻撃は減るのか
   title: 攻撃が減る場合の見方
-  point: 攻撃が対立への反応であれば、対立が和らぐと減りうるため、確度をやや高いに留めた
+  point: 対立が和らげば、制御装置への攻撃は減りうるため、予測Hの確度をやや高いに留めた
   qualifiers: []
   not_copied:
   - qualifier: 開戦から数日間の観測
@@ -1392,7 +1391,6 @@
   - F502
   - F668
   - F645
-  - F505
 - id: ch9-s8
   chapter: ch9
   section: ch9-3
@@ -1492,7 +1490,7 @@
   section: ch10-1
   question: 政府と研究機関は、どう侵入されたか
   title: JAXAとNISCへの侵入
-  point: JAXAへの侵入はVPN装置の脆弱性が起点で、NISCも、機器の脆弱性が原因だったとみている
+  point: JAXAへの侵入はVPN装置の脆弱性が起点で、NISCは、自らへの侵入も機器の脆弱性が原因とみている
   qualifiers:
   - 報道による
   not_copied: []
@@ -1542,7 +1540,7 @@
   section: ch10-3
   question: 攻撃者の狙いと入口は、どう違うのか
   title: 攻撃者ごとの標的と入口の比較
-  point: 中国系は機器の脆弱性、北朝鮮系は人への接触、ロシア系は弱い設定、イラン系は制御装置を悪用した例がある
+  point: 中国の関与が疑われる集団は機器の脆弱性、北朝鮮系は人への接触、ロシア系は弱い設定、イラン系は制御装置を悪用した例がある
   qualifiers: []
   not_copied:
   - qualifier: 中国の関与が疑われると評価
@@ -1570,7 +1568,7 @@
   section: ch10-3
   question: 自分の業種では、どの予測を追えばよいか
   title: 業種ごとに追う予測
-  point: 製造業は予測AとC、暗号資産の事業者は予測EとF、重要インフラは予測DとHを先に追うとよい
+  point: 製造業と政府機関は予測AとC、暗号資産の事業者と開発者を雇う企業はEとF、重要インフラはDとHを先に追うとよい
   qualifiers: []
   not_copied:
   - qualifier: 推定による
@@ -1585,11 +1583,12 @@
   - F303
   - F120
   - F021
+  - F201
 - id: ch10-s9
   chapter: ch10
   section: ch10-3
   question: どの予測を重点として追うのか
-  title: 日本の例と確度による予測の分類
+  title: 日本の例による予測の分類
   point_from: section
   qualifiers: []
   not_copied:
@@ -1619,7 +1618,7 @@
   section: ch11-1
   question: 入口と中国系の予測は、何を見て見直すか
   title: 予測AからDの兆候
-  point: 予測AからDは、入口の統計、AIを悪用した例、国内の機関による公表を見て見直す
+  point: 予測AからDは、入口の統計、人の介入がない攻撃の報告、国内の機関による公表を見て見直す
   qualifiers: []
   not_copied:
   - qualifier: Mandiantが調べた事案
@@ -1631,13 +1630,14 @@
   evidence:
   - F101
   - F107
+  - F636
   - F331
 - id: ch11-s2
   chapter: ch11
   section: ch11-1
   question: ほかの国系の予測は、何を見て見直すか
   title: 予測EからHの兆候
-  point: 予測EからHは、国内の注意喚起、窃取額の集計、戦争と対立の動きを見て見直す
+  point: 予測EからHは、公的機関による公表、窃取額の集計、主な標的の変化を見て見直す
   qualifiers: []
   not_copied:
   - qualifier: 件数は示されていない
@@ -1742,7 +1742,7 @@
   section: ch11-2
   question: なぜ、予測ごとに確度が違うのか
   title: 予測ごとに確度を分けた理由
-  point: 例や見通しが続く予測は、高いか高い以上とし、公表や前提が変わりうる予測は、やや高いとした
+  point: 例が続く予測と、起きないとの見通しがある予測は高い以上か高いとし、変わりうる予測はやや高いとした
   qualifiers: []
   not_copied:
   - qualifier: Mandiantが調べた事案

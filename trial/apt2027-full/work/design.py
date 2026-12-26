@@ -75,6 +75,7 @@ def sec(title,point,fr=None):
 def add(note,question,title,point,ev,fr="",role=None,prov="cited",old=None,keep=(),**kw):
     """note: 今の版との関係。point=None で節の要点を引く。old を渡すと、今の版の1枚を写して上書きする"""
     c=CH[-1];c["slides"]+=1;i=f"{c['id']}-s{c['slides']}"
+    x=FIX.get(i,{});title=x.get("title",title);point=x.get("point",point);ev=x.get("ev",ev)
     s=dict(id=i,chapter=c["id"],section=c["sections"][-1]["id"])
     ev=ev.split() if ev else []
     if old:
@@ -95,6 +96,7 @@ def add(note,question,title,point,ev,fr="",role=None,prov="cited",old=None,keep=
         s["qualifiers"]=k; s["not_copied"]=nc([x for x in q if x not in k])
     s.update(provenance=prov); s["from"]=fr.split(); s["evidence"]=ev; s.update(kw)
     SL.append(s);NOTE[i]=note
+exec(open("work/fix.py").read())
 exec(open("work/toc.py").read())
 OM=[dict(question="Q1.4",to="appendix",reason="攻撃者を特定する判断の指標は、専門の担当者が確かめたい内容であるため"),dict(question="Q4.2",to="drop",reason="読み手が脅威インテリジェンスの担当者に決まり、依頼者が対策を薄くすると選んだため")]
 o=rd(O+"03-chapters.yaml")
