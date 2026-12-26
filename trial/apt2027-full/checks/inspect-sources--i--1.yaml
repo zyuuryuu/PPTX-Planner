@@ -1,0 +1,66 @@
+task: inspect-sources
+target: 01-sources.yaml
+commit: draft
+round: 1
+model: claude-sonnet-5-6
+results:
+  - {check: K01-08, item: F481, verdict: pass, quote: "directed at more than 30 wind and photovoltaic farms, a private company from the manufacturing sector"}
+  - {check: K01-10, item: F481, verdict: pass, quote: "directed at more than 30 wind and photovoltaic farms, a private company from the manufacturing sector"}
+  - {check: K01-08, item: F482, verdict: pass, quote: "they did not affect the ongoing production of electricity."}
+  - {check: K01-10, item: F482, verdict: pass, quote: "they did not affect the ongoing production of electricity."}
+  - {check: K01-08, item: F483, verdict: pass, quote: "heat to almost half a million customers in Poland."}
+  - {check: K01-10, item: F483, verdict: pass, quote: "did not achieve the attacker's intended effect of disrupting heat supply to end users."}
+  - {check: K01-08, item: F484, verdict: pass, quote: "we attribute the attack to the Russia-aligned Sandworm APT with medium confidence."}
+  - {check: K01-10, item: F484, verdict: pass, quote: "we attribute the attack to the Russia-aligned Sandworm APT with medium confidence."}
+  - {check: K01-08, item: F485, verdict: fail, quote: "From December 2025 to March 2026,", reason: "引用の直前にある期間の条件を落としている。原文: \"From December 2025 to March 2026,\""}
+  - {check: K01-10, item: F485, verdict: fail, quote: "From December 2025 to March 2026,", reason: "期間が合わない(qualifiersは2025年10月から)。原文: \"From December 2025 to March 2026,\" Sandworm intensified"}
+  - {check: K01-08, item: F486, verdict: fail, quote: "and Ukrainian organizations involved in drone research and development.", reason: "引用が対象の列挙を途中で切っている。原文: \"as well as Ukrainian drone manufacturers and Ukrainian organizations involved in drone research and development.\""}
+  - {check: K01-10, item: F486, verdict: fail, quote: "and Ukrainian organizations involved in drone research and development.", reason: "主な標的からドローン研究開発の組織が漏れている。原文: \"as well as Ukrainian drone manufacturers and Ukrainian organizations involved in drone research and development.\""}
+  - {check: K01-08, item: F487, verdict: pass, quote: "Gamaredon's operations, which are typically numerous, saw a significant decline."}
+  - {check: K01-10, item: F487, verdict: pass, quote: "Gamaredon's operations, which are typically numerous, saw a significant decline."}
+  - {check: K01-08, item: F488, verdict: pass, quote: "One of the methods that Kazuar uses to limit external communication is to use a single Kernel leader per botnet."}
+  - {check: K01-10, item: F488, verdict: pass, quote: "One of the methods that Kazuar uses to limit external communication is to use a single Kernel leader per botnet."}
+  - {check: K01-08, item: F489, verdict: pass, quote: "exploiting routers to overwrite Dynamic Host Configuration Protocol (DHCP)/Domain Name System (DNS) settings"}
+  - {check: K01-10, item: F489, verdict: pass, quote: "exploiting routers to overwrite Dynamic Host Configuration Protocol (DHCP)/Domain Name System (DNS) settings"}
+  - {check: K01-08, item: F490, verdict: pass, quote: "harvest passwords, OAuth tokens and other credentials for web and email related services"}
+  - {check: K01-10, item: F490, verdict: pass, quote: "harvest passwords, OAuth tokens and other credentials for web and email related services"}
+  - {check: K01-08, item: F492, verdict: pass, quote: "to collect NTLM hashes and credentials via specially crafted Outlook calendar appointment invitations [T1187]."}
+  - {check: K01-10, item: F492, verdict: pass, quote: "to collect NTLM hashes and credentials via specially crafted Outlook calendar appointment invitations [T1187]."}
+  - {check: K01-08, item: F493, verdict: fail, quote: "to establish sustained email collection at compromised logistics entities", reason: "引用が範囲を落としている。原文: \"to establish sustained email collection at compromised logistics entities\""}
+  - {check: K01-10, item: F493, verdict: pass, quote: "to establish sustained email collection at compromised logistics entities"}
+  - {check: K01-08, item: F494, verdict: pass, quote: "and models of small office/home office (SOHO) devices to facilitate covert cyber operations, as well as proxy malicious"}
+  - {check: K01-10, item: F494, verdict: pass, quote: "and models of small office/home office (SOHO) devices to facilitate covert cyber operations, as well as proxy malicious"}
+  - {check: K01-08, item: F495, verdict: pass, quote: "The actors scan for Internet IP ranges with active Simple Network Management Protocol (SNMP) agents"}
+  - {check: K01-10, item: F495, verdict: pass, quote: "The actors scan for Internet IP ranges with active Simple Network Management Protocol (SNMP) agents"}
+  - {check: K01-08, item: F496, verdict: pass, quote: "IDS rules should be written for inbound SNMP Set-Requests that contain OIDs targeting sensitive device data [D3-PM]."}
+  - {check: K01-10, item: F496, verdict: pass, quote: "IDS rules should be written for inbound SNMP Set-Requests that contain OIDs targeting sensitive device data [D3-PM]."}
+  - {check: K01-08, item: F497, verdict: pass, quote: "Monitor for and alert on logins using local accounts."}
+  - {check: K01-10, item: F497, verdict: pass, quote: "Monitor for and alert on logins using local accounts."}
+  - {check: K01-08, item: F498, verdict: pass, quote: "Therefore, even if a peace agreement is signed, it is unlikely that attacks in cyberspace will stop completely."}
+  - {check: K01-10, item: F498, verdict: pass, quote: "Therefore, even if a peace agreement is signed, it is unlikely that attacks in cyberspace will stop completely."}
+  - {check: K01-08, item: F499, verdict: fail, quote: "Therefore, even if a peace agreement is signed, it is unlikely that attacks in cyberspace will stop completely.", reason: "引用が\"Their\"の指す対象と和平合意の条件を落としている。原文: \"even if a peace agreement is signed\""}
+  - {check: K01-10, item: F499, verdict: fail, quote: "Therefore, even if a peace agreement is signed, it is unlikely that attacks in cyberspace will stop completely.", reason: "原文の条件は停戦でなく和平合意。停戦後の発言とは言い切れない。原文: \"even if a peace agreement is signed\""}
+  - {check: K01-08, item: F500, verdict: fail, quote: "The US approach in the coming months to Russia, Ukraine, and talk of a ceasefire", reason: "引用が主語と条件を落としている。原文: \"The US approach in the coming months to Russia, Ukraine, and talk of a ceasefire\""}
+  - {check: K01-10, item: F500, verdict: pass, quote: "could further increase the Russian government's risk tolerance in this area."}
+  - {check: K01-08, item: F502, verdict: fail, quote: "Iranian-affiliated APT targeting campaigns against U.S. critical infrastructure have recently escalated,", reason: "引用が主語と範囲を落としている。原文: \"Iranian-affiliated APT targeting campaigns against U.S. critical infrastructure have recently escalated,\""}
+  - {check: K01-10, item: F502, verdict: fail, quote: "Iranian-affiliated APT targeting campaigns against U.S. critical infrastructure have recently escalated,", reason: "米国の重要インフラが対象という範囲が漏れている。原文: \"Iranian-affiliated APT targeting campaigns against U.S. critical infrastructure have recently escalated,\""}
+  - {check: K01-08, item: F503, verdict: fail, quote: "At one U.S. victim, the FBI observed the APT actors download a malicious project file", reason: "引用が「米国の被害者1件」の範囲を落としている。原文: \"At one U.S. victim, the FBI observed the APT actors download a malicious project file\""}
+  - {check: K01-10, item: F503, verdict: fail, quote: "At one U.S. victim, the FBI observed the APT actors download a malicious project file", reason: "1件の観察であることが漏れている。原文: \"At one U.S. victim, the FBI observed the APT actors download a malicious project file\""}
+  - {check: K01-08, item: F504, verdict: pass, quote: "Inbound malicious traffic has been observed targeting PLC devices on the following ports:"}
+  - {check: K01-10, item: F504, verdict: pass, quote: "Inbound malicious traffic has been observed targeting PLC devices on the following ports:"}
+  - {check: K01-08, item: F505, verdict: pass, quote: "Some of the victims experienced operational disruption and financial loss."}
+  - {check: K01-10, item: F505, verdict: pass, quote: "Some of the victims experienced operational disruption and financial loss."}
+  - {check: K01-08, item: F506, verdict: pass, quote: "for suspicious traffic on the ports associated with OT devices, including 44818, 2222, 102, and 502,"}
+  - {check: K01-10, item: F506, verdict: pass, quote: "for suspicious traffic on the ports associated with OT devices, including 44818, 2222, 102, and 502,"}
+  - {check: K01-08, item: F507, verdict: pass, quote: "A U.S. bank, airport, non-profit and the Israeli operations of a U.S. software company were among the targets."}
+  - {check: K01-10, item: F507, verdict: pass, quote: "A U.S. bank, airport, non-profit and the Israeli operations of a U.S. software company were among the targets."}
+  - {check: K01-08, item: F509, verdict: fail, quote: "Israeli journalists, high-profile cyber security experts and computer science professors from leading Israeli universities.", reason: "引用が教授の範囲を示す後続を落としている。原文: \"computer science professors from leading Israeli universities.\""}
+  - {check: K01-10, item: F509, verdict: fail, quote: "Israeli journalists, high-profile cyber security experts and computer science professors from leading Israeli universities.", reason: "サイバーセキュリティ専門家が「大学の専門家」にまとめられ、合わない。原文: \"high-profile cyber security experts and computer science professors\""}
+  - {check: K01-08, item: F510, verdict: pass, quote: "indicating that TA453 is continuing to prioritize intelligence collection against its traditional target set."}
+  - {check: K01-10, item: F510, verdict: pass, quote: "indicating that TA453 is continuing to prioritize intelligence collection against its traditional target set."}
+  - {check: K01-08, item: F511, verdict: fail, quote: "The FBI assesses that Iranian cyber actors are using HEAVYGRAM malware to conduct malicious cyber activity to", reason: "引用が主語と評価であることを落としている。原文: \"The FBI assesses that Iranian cyber actors are using HEAVYGRAM malware to conduct malicious cyber activity to\""}
+  - {check: K01-10, item: F511, verdict: fail, quote: "target Iranian dissidents, journalists opposed to Iran, and other opposition groups around the world", reason: "as_of 2026-09-15を確かめられない。出典に公開日の記載がない(記載の関連番号は\"FLASH-20260320-001\")。"}
+  - {check: K01-08, item: F512, verdict: pass, quote: "Periodic POST requests were made to https://api.telegram.org/."}
+  - {check: K01-10, item: F512, verdict: fail, quote: "Periodic POST requests were made to https://api.telegram.org/.", reason: "as_of 2026-09-15を確かめられない。出典に公開日の記載がない(記載の関連番号は\"FLASH-20260320-001\")。"}
+  - {check: K01-08, item: F513, verdict: fail, quote: "MOIS-linked personas such as Handala, Homeland Justice, and Karma combine intrusion, destruction, disclosure, and coercion.", reason: "引用の\"Their\"が指す主体を落としている。原文: \"MOIS-linked personas such as Handala, Homeland Justice, and Karma\""}
+  - {check: K01-10, item: F513, verdict: fail, quote: "MOIS-linked personas such as Handala, Homeland Justice, and Karma combine intrusion, destruction, disclosure, and coercion.", reason: "情報省系の名義に限る主張であることが漏れている。原文: \"MOIS-linked personas such as Handala, Homeland Justice, and Karma\""}

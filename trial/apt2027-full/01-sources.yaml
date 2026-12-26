@@ -2221,3 +2221,3227 @@
   class:
   - T-fact
   verified: true
+- id: F401
+  statement: 米欧などの共同勧告は、活動が一部重なる集団の名前に、Salt Typhoon、RedMike、UNC5807などを挙げている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　別名の節
+  as_of: '2025-08-27'
+  quote: commonly referred to as Salt Typhoon, OPERATOR PANDA, RedMike, UNC5807, and GhostEmperor.
+  qualifiers: []
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F402
+  statement: 米欧などの共同勧告は、攻撃者が持ち主を問わず境界の機器を狙う可能性があると述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　Initial access
+  as_of: '2025-08-27'
+  quote: The APT actors may target edge devices regardless of who owns a particular device.
+  qualifiers: []
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F403
+  statement: 米欧などの共同勧告は、攻撃者がルーターの認証先を、自分の管理するIPアドレスに変えると述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　Lateral movement
+  as_of: '2025-08-27'
+  quote: Modifying a router's TACACS+ server configuration to point to an APT actor-controlled IP address.
+  qualifiers: []
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F404
+  statement: 米欧などの共同勧告は、攻撃者がトンネルで指令と持ち出しを行うことが多いと述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　Exfiltration
+  as_of: '2025-08-27'
+  quote: The APT actors often use tunnels, such IPsec and GRE, to conduct C2 and exfiltration activities.
+  qualifiers: []
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F405
+  statement: 米国の政府機関は、Volt Typhoonが正規の管理者資格情報でRDPを主に使うと観測している
+  kind: fact
+  source: 米政府の共同勧告 AA24-038A
+  locator: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a　Lateral Movement
+  as_of: '2024-02-07'
+  quote: Volt Typhoon actors have been observed predominantly employing RDP with compromised valid administrator credentials
+  qualifiers: []
+  origin: 米国の政府機関
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F406
+  statement: Googleは、UNC5221などが平均393日間、検知されずに潜んだと述べている
+  kind: fact
+  source: Google（BRICKSTORM）
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign　UNC5221の手口
+  as_of: '2025-09-24'
+  quote: This, coupled with modifications to the BRICKSTORM backdoor, has enabled them to remain undetected in victim environments for 393 days, on average.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F407
+  statement: Googleは、攻撃者が機器で盗んだとみられる資格情報で、仮想化の管理サーバへ移った例を報告している
+  kind: fact
+  source: Google（BRICKSTORM）
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign　Lateral movement
+  as_of: '2025-09-24'
+  quote: The actor moved laterally to a vCenter server in the environment using valid credentials, which were likely captured by the malware running on the network appliances.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F408
+  statement: 米国の政府機関は、QTFYを南京の企業XJWに帰属させている
+  kind: fact
+  source: FBIほか共同勧告 QTFY
+  locator: https://www.ic3.gov/CSA/2026/260826.pdf　Background、Introduction
+  as_of: '2026-08-26'
+  quote: The China-linked hacking group QTFY is attributed to Nanjing Xinjiuwei Network Technology Co. (XJW)
+  qualifiers: []
+  origin: 米国の政府機関
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F410
+  statement: 警察庁は、MirrorFaceが2023年にVPN機器の弱点や、何らかの手段により得た認証情報を使って侵入したとみている
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf　キャンペーンB
+  as_of: '2025-01-08'
+  quote: VPN 機器（クラウド向け仮想アプライアンスを含む）の脆弱性や、何らかの手段で得た認証情報（クライアント証明書を含む）の悪用により侵入されたとみられる事例
+  qualifiers:
+  - 推定による
+  origin: 警察庁
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F411
+  statement: 警察庁は、MirrorFaceの侵入後に、認証を管理するサーバやMicrosoft 365への不正アクセスを把握している
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf　キャンペーンB
+  as_of: '2025-01-08'
+  quote: 侵入後、Active Directory サーバ（以下「AD サーバ」とします。）への侵害、Microsoft 365 への不正アクセス、仮想化サーバへの不正アクセス及び仮想マシンイメージの取得事例を把握しています。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F412
+  statement: 米国司法省は、中国企業i-Soonが、受信箱一つの侵害に約1万〜7.5万ドルを請求したと主張している
+  kind: fact
+  source: 米司法省の発表
+  locator: https://www.justice.gov/opa/pr/justice-department-charges-12-chinese-contract-hackers-and-law-enforcement-officers-global　起訴の概要
+  as_of: '2025-03-05'
+  quote: charged the MSS and MPS between approximately $10,000 and $75,000 for each email inbox it successfully exploited.
+  qualifiers:
+  - 起訴状の主張
+  origin: 米国司法省
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F413
+  statement: 日米など7か国は、中国企業ITGが、ほかの中国系集団による侵害を可能にしていると指摘した
+  kind: fact
+  source: 7か国の共同勧告（ITG）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20261009.pdf　注意喚起の本文
+  as_of: '2026-10-09'
+  quote: '「永信至誠科技集団（Integrity Technology Group: ITG）」が、他の中国関連サイバー攻撃グループが様々なツールや手法を用いて米国や海外の複数セクターの組織のネットワークを侵害することを可能にしていると指摘し'
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F414
+  statement: 米欧などの共同勧告は、稼働中の機器について、設定を承認済みの版と比べるよう勧めている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　Threat hunting
+  as_of: '2025-08-27'
+  quote: Pull all configurations for running networking equipment and check for differences with latest authorized versions.
+  qualifiers: []
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F415
+  statement: 米欧などの共同勧告は、承認していない宛先への認証の通信を、探索の観点に挙げている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　Threat hunting
+  as_of: '2025-08-27'
+  quote: TACACS+ (TCP/49) flows to non-approved IPs or any TACACS+ traffic leaving the management VRF.
+  qualifiers: []
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F416
+  statement: 米欧などの共同勧告は、特に危険が高い組織に秘匿通信網からの接続を能動的に探すよう勧めている
+  kind: fact
+  source: 英NCSCほか共同勧告 CSA260423
+  locator: https://www.ic3.gov/CSA/2026/260423.pdf　Defensive hunting
+  as_of: '2026-04-23'
+  quote: Active hunting – look for connections from IP addresses likely to be part of a covert network of compromised devices.
+  qualifiers: []
+  origin: 英NCSCなどの政府機関
+  answers:
+  - Q3.1.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F417
+  statement: 米国の政府機関は、Volt Typhoonの探索に、Windowsでデータベースの処理を記録したログへ注目するよう勧めている
+  kind: fact
+  source: 米政府の共同勧告 AA24-038A
+  locator: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a　Detection
+  as_of: '2024-02-07'
+  quote: Focus on Windows ESENT logs because certain ESENT Application Log event IDs
+  qualifiers: []
+  origin: 米国の政府機関
+  answers:
+  - Q3.1.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F418
+  statement: Googleは、機器からWindowsの端末やサーバへのログインを、例外を除いて不審とみなすよう勧めている
+  kind: fact
+  source: Google（BRICKSTORM）
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign　Hunting
+  as_of: '2025-09-24'
+  quote: Appliances should rarely log in to Windows desktops or servers and any connections should be treated as suspicious.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q3.1.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F419
+  statement: 警察庁は、普段と違うログがないかという観点で監視するよう勧めている
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf　対策
+  as_of: '2025-01-08'
+  quote: 「普段と違う、違和感のある」ログがないかという観点でログの監視・確認を行ってください。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q3.1.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F420
+  statement: 警察庁は、MirrorFaceが使う仮想環境の痕跡は、端末の停止か再起動により消えるとしている
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_windowssandbox.pdf　手口の概要
+  as_of: '2025-01-08'
+  quote: また、ホストコンピュータをシャットダウン又は再起動することにより、サンドボックスの痕跡が消去されることから、マルウェアが実行した動作について事後調査することが困難になります。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q3.1.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F422
+  statement: Googleは、2025年に中国系が未公開の脆弱性を少なくとも10件使ったと分析している
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review　PRC-nexus
+  as_of: '2026-03-05'
+  quote: We attributed the use of at least 10 zero-days to assessed PRC-nexus cyber espionage groups.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q3.1.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F423
+  statement: Googleは、境界の機器を狙った未公開の脆弱性は14件で、実態より少ない可能性が高いとしている
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review　Edge devices
+  as_of: '2026-03-05'
+  quote: While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale of activity due to inhibited detection capabilities.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q3.1.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F424
+  statement: LonerganとPoznanskyは、中国系とされるSalt Typhoonの活動を、典型的な諜報とみている
+  kind: fact
+  source: War on the Rocks
+  locator: https://warontherocks.com/a-tale-of-two-typhoons-properly-diagnosing-chinese-cyber-threats/　本文
+  as_of: '2025-02-25'
+  quote: Salt Typhoon, by all accounts, appears to be a classic — if somewhat breathtaking in scope — case of espionage.
+  qualifiers:
+  - 研究者の見解
+  origin: War on the Rocks(Lonergan、Poznansky)
+  answers:
+  - Q3.1.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F425
+  statement: 米国の情報機関は、中国とロシアが攻撃能力の研究開発と事前の潜入を続けていると評価している
+  kind: fact
+  source: ODNI 年次脅威評価
+  locator: https://www.intelligence.senate.gov/wp-content/uploads/2026/03/ATA-2026-unclassified-16-Mar-FINAL.pdf　p.16
+  as_of: 2026-03
+  quote: Both countries are continuing their R&D and pre-positioning efforts to advance their premier cyber attack capabilities
+  qualifiers: []
+  origin: 米国の情報機関(ODNI)
+  answers:
+  - Q3.1.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F427
+  statement: Lumenの調査部門は、KVボットネットが解体された裏で、Volt Typhoonによる別の作戦が育っていたと報告した
+  kind: fact
+  source: Nextgov
+  locator: https://www.nextgov.com/cybersecurity/2026/10/chinas-volt-typhoon-quietly-built-another-hacking-network-following-us-crackdown-new-findings-say/416848/　本文
+  as_of: '2026-10-28'
+  quote: another Volt Typhoon operation was quietly taking shape.
+  qualifiers:
+  - 報道による
+  origin: Lumen(Black Lotus Labs、Nextgov報道)
+  answers:
+  - Q3.1.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F428
+  statement: Lumenは、KVボットネットが解体された後、姉妹に当たるJDYボットネットが2倍を超えて増えたと報告した
+  kind: fact
+  source: Lawfare
+  locator: https://www.lawfaremedia.org/article/china's-private-sector-botnets-are-worth-disrupting　本文
+  as_of: '2026-09-04'
+  quote: a sister network known as the JDY botnet has more than doubled in size.
+  qualifiers: []
+  origin: Lawfare(Tom Uren)
+  answers:
+  - Q3.1.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F429
+  statement: Trellixは、2026年4〜9月に、中国による国家系の活動について、検知が41.4%減ったと報告し、脅威の低下を意味しないと注意した
+  kind: fact
+  source: Infosecurity Magazine
+  locator: https://www.infosecurity-magazine.com/news/chinese-nation-activity-falls　本文
+  as_of: 2026-11
+  quote: Chinese nation-state threat activity declined by 41.4% in the six months from April to September 2026.
+  qualifiers:
+  - Trellixが観測した範囲
+  origin: Trellix(Infosecurity Magazine報道)
+  answers:
+  - Q3.1.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F441
+  statement: 警察庁などは、WaterPlumが交流サイトや求人サイトで求職者に接触すると述べている
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  locator: https://www.ic3.gov/CSA/2026/260918-ja.pdf
+  as_of: '2026-09-18'
+  quote: ソーシャルメディア、オンライン求人サイト、ギグワークプラットフォーム、フリーランスマーケットプレイスなどを通じて、世界中の求職者にアプローチします。
+  qualifiers: []
+  origin: 警察庁・FBIなど
+  answers:
+  - Q3.2.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F442
+  statement: 警察庁などは、2025年12月頃から2026年7月までに、WaterPlumにより3万台以上とみられるPCが感染したと述べている
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  locator: https://www.ic3.gov/CSA/2026/260918-ja.pdf
+  as_of: '2026-09-18'
+  quote: 少なくとも、我が国を含む 100 以上の国と地域で、3 万台以上とみられる PC がマルウェアに感染していました。
+  qualifiers: []
+  origin: 警察庁・FBIなど
+  answers:
+  - Q3.2.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F443
+  statement: 警察庁などは、WaterPlumの管理先へ約17億円相当以上が送金されたと確認した
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  locator: https://www.ic3.gov/CSA/2026/260918-ja.pdf
+  as_of: '2026-09-18'
+  quote: WaterPlum が管理する暗号資産ウォレットに、少なくとも約 17 億円相当の暗号資産が送金されていたことが判明しました。
+  qualifiers: []
+  origin: 警察庁・FBIなど
+  answers:
+  - Q3.2.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F444
+  statement: 警察庁とFBIは、WaterPlumとIT労働者による活動の一部を、同じ313総局が主導すると評価している
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  locator: https://www.ic3.gov/CSA/2026/260918-ja.pdf
+  as_of: '2026-09-18'
+  quote: 警察庁と FBI は、WaterPlum によるサイバー攻撃と北朝鮮 IT 労働者による一部の外貨獲得活動は、どちらも朝鮮労働党中央委員会軍需工業部 313 総局が中心的な役割を果たしていると評価しています。
+  qualifiers: []
+  origin: 警察庁・FBIなど
+  answers:
+  - Q3.2.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F446
+  statement: 警察庁などは、北朝鮮のIT労働者が応募した例で、面接の映像が途切れる特徴を挙げている
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  locator: https://www.ic3.gov/CSA/2026/260918-ja.pdf
+  as_of: '2026-09-18'
+  quote: 映像が途切れる、コマ送りになる。
+  qualifiers:
+  - 応募の一例
+  origin: 警察庁・FBIなど
+  answers:
+  - Q3.2.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F447
+  statement: 警察庁などは、開発ツールVS Codeの制限モードで、不正な設定ファイルの実行を防げると述べている
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  locator: https://www.ic3.gov/CSA/2026/260918-ja.pdf
+  as_of: '2026-09-18'
+  quote: 制限モードで開くことで、手口例に記載した .vscode/tasks.json 内に記述された処理を実行させないことができます。
+  qualifiers:
+  - 警告が出ない設定もある
+  origin: 警察庁・FBIなど
+  answers:
+  - Q3.2.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F448
+  statement: FBIは、TraderTraitorが、架空企業を名乗る偽の採用面接で標的を誘ったと述べている
+  kind: fact
+  source: FBI PSA261217
+  locator: https://www.ic3.gov/PSA/2026/PSA261217
+  as_of: '2026-12-17'
+  quote: operated a fictitious company, "CITA Lab," to lure targets into fraudulent employment interviews
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.2.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F449
+  statement: FBIは、TraderTraitorが偽の技能試験でコードを複製させ、端末を侵害したと述べている
+  kind: fact
+  source: FBI PSA261217
+  locator: https://www.ic3.gov/PSA/2026/PSA261217
+  as_of: '2026-12-17'
+  quote: recruiters tasked targets with taking a skills test or reviewing code that required them to clone a repository
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.2.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F450
+  statement: FBIは、新規取得のドメインや薄いサイトが架空企業の兆候となり得るとしている
+  kind: fact
+  source: FBI PSA261217
+  locator: https://www.ic3.gov/PSA/2026/PSA261217
+  as_of: '2026-12-17'
+  quote: Newly registered domains, sparse website content, and minimal social media presence may indicate a fabricated entity.
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.2.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F451
+  statement: FBIは、IT労働者が摘発や検知の強化に対抗し、協力者の利用を増やしていると述べている
+  kind: fact
+  source: FBI PSA261013
+  locator: https://www.ic3.gov/PSA/2026/PSA261013
+  as_of: '2026-10-13'
+  quote: ITWs are increasingly using facilitators to counter improved private sector detections and law enforcement actions.
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.2.3
+  - Q3.2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F452
+  statement: FBIは、IT労働者がAnyDeskなどの遠隔操作ソフトを使い続けていると述べている
+  kind: fact
+  source: FBI PSA261013
+  locator: https://www.ic3.gov/PSA/2026/PSA261013
+  as_of: '2026-10-13'
+  quote: ITWs continue to use remote desktop software to connect to employment-related devices.
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.2.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F453
+  statement: FBIは、IT労働者が、口座、住所、SNSのアカウントを頻繁に切り替える傾向を挙げている
+  kind: fact
+  source: FBI PSA261013
+  locator: https://www.ic3.gov/PSA/2026/PSA261013
+  as_of: '2026-10-13'
+  quote: ITWs tend to rotate through bank accounts, street addresses, social media accounts or other identifiers
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.2.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F454
+  statement: FBIは、従業員への暗号資産払いの取り決めに注意するよう勧めている
+  kind: fact
+  source: FBI PSA250723
+  locator: https://www.ic3.gov/PSA/2025/PSA250723-4
+  as_of: '2025-07-23'
+  quote: Beware of agreements to pay employees using virtual currency
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.2.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F455
+  statement: FBIは、KimsukyがQRコードを使う標的型メールで、認証情報を狙うと警告している
+  kind: fact
+  source: FBI FLASH（Kimsuky）
+  locator: https://www.ic3.gov/CSA/2026/260108.pdf
+  as_of: '2026-01-08'
+  quote: Kimsuky actors have targeted think tanks, academic institutions, and both U.S. and foreign government entities
+  qualifiers:
+  - 2025年時点
+  origin: FBI
+  answers:
+  - Q3.2.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F456
+  statement: FBIは、QRコードを使う詐欺が、認証済みの接続を盗んで再利用する被害に至ることが多いと述べている
+  kind: fact
+  source: FBI FLASH（Kimsuky）
+  locator: https://www.ic3.gov/CSA/2026/260108.pdf
+  as_of: '2026-01-08'
+  quote: Quishing operations frequently end with session token theft and replay [T1550.004]
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.2.3
+  - Q3.2.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F457
+  statement: Symantecは、米国の医療と非営利の4組織への攻撃に、北朝鮮系も使うランサムウェアMedusaの使用を報告した
+  kind: fact
+  source: Symantecの報告（Lazarus）
+  locator: https://www.security.com/blog-post/lazarus-medusa-ransomware
+  as_of: '2026-02-24'
+  quote: attacks against four healthcare and non-profit organizations in the U.S. since the beginning of November 2025.
+  qualifiers:
+  - 全てが北朝鮮系の攻撃かは不明
+  origin: Symantec
+  answers:
+  - Q3.2.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F458
+  statement: 多国間制裁監視チームの報告は、中国が引き続き、北朝鮮による資金洗浄の主な拠点だと述べている
+  kind: fact
+  source: 多国間制裁監視チームの報告
+  locator: https://www.mofa.go.jp/files/101088307.pdf
+  as_of: '2026-09-16'
+  quote: China remains the primary hub for money laundering.
+  qualifiers: []
+  origin: MSMT(多国間制裁監視チーム)
+  answers:
+  - Q3.2.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F461
+  statement: TRM Labsは、Driftへの攻撃で北朝鮮の代理人が対面で接触したことを異例とみている
+  kind: fact
+  source: TRM Labs（2026年4月）
+  locator: https://www.trmlabs.com/resources/blog/north-korea-stole-76-of-all-crypto-hack-value-in-2026-with-just-two-attacks
+  as_of: '2026-04-30'
+  quote: These in-person meetings may be unprecedented in North Korea's lengthy crypto hacking campaign.
+  qualifiers: []
+  origin: TRM Labs
+  answers:
+  - Q3.2.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F462
+  statement: Chainalysisは、北朝鮮による2025年の窃取額が2024年より6.81億ドル増えたと集計した
+  kind: fact
+  source: Chainalysis（ブログ）
+  locator: https://www.chainalysis.com/blog/crypto-hacking-stolen-funds-2026/
+  as_of: '2025-12-18'
+  quote: In 2025, North Korean hackers stole at least $2.02 billion in cryptocurrency ($681 million more than 2024).
+  qualifiers: []
+  origin: Chainalysis
+  answers:
+  - Q3.2.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F463
+  statement: Ellipticは、2025年10月初めまでの北朝鮮の窃取額を20億ドル超と集計した
+  kind: fact
+  source: Elliptic（ブログ）
+  locator: https://www.elliptic.co/insights/north-korea-linked-hackers-have-already-stolen-over-2-billion-in-2025/
+  as_of: '2025-10-06'
+  quote: Elliptic analysis reveals that North Korea-linked hackers have already stolen over $2 billion in cryptoassets in 2025
+  qualifiers: []
+  origin: Elliptic
+  answers:
+  - Q3.2.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F464
+  statement: Ellipticは、2025年より前の最多年を2022年の13.5億ドルとしている
+  kind: fact
+  source: Elliptic（ブログ）
+  locator: https://www.elliptic.co/insights/north-korea-linked-hackers-have-already-stolen-over-2-billion-in-2025/
+  as_of: '2025-10-06'
+  quote: the previous record year was 2022, when $1.35 billion in cryptoassets were stolen
+  qualifiers: []
+  origin: Elliptic
+  answers:
+  - Q3.2.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F465
+  statement: 米国務省は、多国間制裁監視チームの集計として、北朝鮮による21か月間の窃取額を28億ドル以上と紹介している
+  kind: fact
+  source: 米国務省の資料
+  locator: https://www.state.gov/releases/office-of-the-spokesman/2026/01/the-democratic-peoples-republic-of-koreas-violations-and-evasions-of-un-sanctions-through-cyber-and-it-worker-activities
+  as_of: '2026-01-12'
+  quote: at least $2.8 billion
+  qualifiers: []
+  origin: MSMT(米国務省経由)
+  answers:
+  - Q3.2.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F466
+  statement: TRM Labsは、北朝鮮の割合を2020年7%、2024年39%、2025年63%と集計した
+  kind: fact
+  source: TRM Labs（2026年10月）
+  locator: https://www.trmlabs.com/resources/blog/north-korea-has-stolen-usd-128-billion-in-crypto-usd-74-billion-of-it-in-2026
+  as_of: '2026-10-30'
+  quote: The share was 63% in 2025, 39% in 2024, and 7% in 2020.
+  qualifiers: []
+  origin: TRM Labs
+  answers:
+  - Q3.2.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F467
+  statement: TRM Labsは、Binanceの事案を除くと、2026年に北朝鮮が占める割合は45%だとしている
+  kind: fact
+  source: TRM Labs（2026年10月）
+  locator: https://www.trmlabs.com/resources/blog/north-korea-has-stolen-usd-128-billion-in-crypto-usd-74-billion-of-it-in-2026
+  as_of: '2026-10-30'
+  quote: Excluding Binance, the 2026 share is 45%.
+  qualifiers:
+  - 2026年10月30日時点
+  origin: TRM Labs
+  answers:
+  - Q3.2.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F468
+  statement: TRM Labsは10月末の時点で、Binanceの事案に政府の帰属発表はないと記している
+  kind: fact
+  source: TRM Labs（2026年10月）
+  locator: https://www.trmlabs.com/resources/blog/north-korea-has-stolen-usd-128-billion-in-crypto-usd-74-billion-of-it-in-2026
+  as_of: '2026-10-30'
+  quote: Binance has not published a root cause, and no government has attributed the theft.
+  qualifiers:
+  - 2026年10月30日時点
+  origin: TRM Labs
+  answers:
+  - Q3.2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F469
+  statement: TRM Labsは10月30日時点で、約27億ドルが凍結されたと報告した
+  kind: fact
+  source: TRM Labs（2026年10月）
+  locator: https://www.trmlabs.com/resources/blog/north-korea-has-stolen-usd-128-billion-in-crypto-usd-74-billion-of-it-in-2026
+  as_of: '2026-10-30'
+  quote: As of 00:30 UTC on October 30, TRM reported that nearly USD 2.7 billion had been frozen, about 42% of the total.
+  qualifiers:
+  - 2026年10月30日時点
+  origin: TRM Labs
+  answers:
+  - Q3.2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F470
+  statement: Ellipticは、北朝鮮による実際の窃取額が集計より多い可能性を指摘している
+  kind: fact
+  source: Elliptic（ブログ）
+  locator: https://www.elliptic.co/insights/north-korea-linked-hackers-have-already-stolen-over-2-billion-in-2025/
+  as_of: '2025-10-06'
+  quote: The actual figure may be even higher.
+  qualifiers: []
+  origin: Elliptic
+  answers:
+  - Q3.2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F481
+  statement: CERT Polskaは、2025年末に、風力と太陽光で発電する30を超える施設が攻撃されたと述べている
+  kind: fact
+  source: CERT Polskaの報告
+  locator: https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/
+  as_of: 2026-01
+  quote: directed at more than 30 wind and photovoltaic farms, a private company from the manufacturing sector
+  qualifiers: []
+  origin: CERT Polska
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F482
+  statement: CERT Polskaは、再エネ施設への攻撃で発電は止まらなかったと述べている
+  kind: fact
+  source: CERT Polskaの報告
+  locator: https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/
+  as_of: 2026-01
+  quote: they did not affect the ongoing production of electricity.
+  qualifiers: []
+  origin: CERT Polska
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F483
+  statement: CERT Polskaは、同じ攻撃が約50万の顧客に熱を送る熱電併給所も狙ったと述べている
+  kind: fact
+  source: CERT Polskaの報告
+  locator: https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/
+  as_of: 2026-01
+  quote: heat to almost half a million customers in Poland.
+  qualifiers: []
+  origin: CERT Polska
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F484
+  statement: ESETは、ポーランドの電力網への攻撃を、Sandwormによると中程度の確信度で評価している
+  kind: fact
+  source: ESETの分析（ポーランド）
+  locator: https://eset.com/blog/en/research/eset-research-sandworm-cyberattack-poland-power-grid-late-2025/
+  as_of: '2026-01-23'
+  quote: we attribute the attack to the Russia-aligned Sandworm APT with medium confidence.
+  qualifiers:
+  - 帰属はCERT Polskaと異なる
+  origin: ESET
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F485
+  statement: ESETは、Sandwormが2025年12月から2026年3月に、ウクライナで破壊作戦を強めたと報告している
+  kind: fact
+  source: ESET「APT Activity Report Q4 2025–Q1 2026」
+  locator: https://web-assets.esetstatic.com/wls/en/papers/threat-reports/eset-apt-activity-report-q4-2025-q1-2026.pdf
+  as_of: '2026-05-28'
+  quote: Sandworm intensified its destructive operations against Ukraine, primarily using Active Directory Group Policy
+  qualifiers: []
+  origin: ESET
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F486
+  statement: ESETは、Sednitが、ウクライナの軍人と、ドローンの製造と研究開発の組織を主に狙ったと報告している
+  kind: fact
+  source: ESET「APT Activity Report Q4 2025–Q1 2026」
+  locator: https://web-assets.esetstatic.com/wls/en/papers/threat-reports/eset-apt-activity-report-q4-2025-q1-2026.pdf
+  as_of: '2026-05-28'
+  quote: Targets primarily include Ukrainian military personnel, as well as Ukrainian drone manufacturers
+  qualifiers: []
+  origin: ESET
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F487
+  statement: ESETは、普段は件数の多いGamaredonの活動が大きく減ったと報告している
+  kind: fact
+  source: ESET「APT Activity Report Q2–Q3 2026」
+  locator: https://www.eset.com/blog/en/research/eset-apt-activity-report-q2-2026-q3-2026/
+  as_of: '2026-10-28'
+  quote: Gamaredon's operations, which are typically numerous, saw a significant decline.
+  qualifiers: []
+  origin: ESET
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F488
+  statement: Microsoftは、TurlaのKazuarが外部通信を1台の指揮役に絞ると説明している
+  kind: fact
+  source: Microsoft（Kazuar）
+  locator: https://microsoft.com/en-us/security/blog/2026/05/14/kazuar-anatomy-of-a-nation-state-botnet
+  as_of: '2026-05-14'
+  quote: One of the methods that Kazuar uses to limit external communication is to use a single Kernel leader per botnet.
+  qualifiers: []
+  origin: Microsoft
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F489
+  statement: 英国のNCSCは、APT28がルーターのDNS設定を書き換えたと述べている
+  kind: fact
+  source: 英NCSC（APT28）
+  locator: https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-DNS-hijacking-operations
+  as_of: '2026-04-07'
+  quote: exploiting routers to overwrite Dynamic Host Configuration Protocol (DHCP)/Domain Name System (DNS) settings
+  qualifiers: []
+  origin: 英国NCSC
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F490
+  statement: 英国のNCSCは、DNS乗っ取りがパスワードやOAuthトークンを盗むと述べている
+  kind: fact
+  source: 英NCSC（APT28）
+  locator: https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-DNS-hijacking-operations
+  as_of: '2026-04-07'
+  quote: harvest passwords, OAuth tokens and other credentials for web and email related services
+  qualifiers: []
+  origin: 英国NCSC
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F492
+  statement: 米欧の共同勧告は、GRUがOutlookの脆弱性で認証情報を集めたと述べている
+  kind: fact
+  source: 米欧の共同勧告 GRU
+  locator: https://www.ic3.gov/CSA/2025/250521.pdf
+  as_of: '2025-05-21'
+  quote: weaponized an Outlook NTLM vulnerability (CVE-2023-23397) to collect NTLM hashes and credentials
+  qualifiers: []
+  origin: CISA、NSA、FBIなどの共同勧告
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F493
+  statement: 米欧の共同勧告は、攻撃者がメール箱の権限を変えて収集を続けたと述べている
+  kind: fact
+  source: 米欧の共同勧告 GRU
+  locator: https://www.ic3.gov/CSA/2025/250521.pdf
+  as_of: '2025-05-21'
+  quote: The actors used manipulation of mailbox permissions [T1098.002] to establish sustained email collection
+  qualifiers: []
+  origin: CISA、NSA、FBIなどの共同勧告
+  answers:
+  - Q3.3.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F494
+  statement: 米欧の共同勧告は、攻撃者が小規模向けルーターを中継に悪用したと述べている
+  kind: fact
+  source: 米欧の共同勧告 GRU
+  locator: https://www.ic3.gov/CSA/2025/250521.pdf
+  as_of: '2025-05-21'
+  quote: abused vulnerabilities associated with a range of brands and models of small office/home office (SOHO) devices.
+  qualifiers: []
+  origin: CISA、NSA、FBIなどの共同勧告
+  answers:
+  - Q3.3.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F495
+  statement: 米欧の共同勧告は、FSB Center 16がSNMPの動く機器を走査すると述べている
+  kind: fact
+  source: 米欧の共同勧告 FSB
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf
+  as_of: 2026-07
+  quote: The actors scan for Internet IP ranges with active Simple Network Management Protocol (SNMP) agents
+  qualifiers: []
+  origin: FBIなどの共同勧告
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F496
+  statement: 米欧の共同勧告は、通信機器を管理する通信SNMPで、危険な書き込みの要求を検知する規則を勧めている
+  kind: fact
+  source: 米欧の共同勧告 FSB
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf
+  as_of: 2026-07
+  quote: IDS rules should be written for inbound SNMP Set-Requests that contain OIDs targeting sensitive device data.
+  qualifiers: []
+  origin: FBIなどの共同勧告
+  answers:
+  - Q3.3.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F497
+  statement: 米欧の共同勧告は、ローカルアカウントのログインを監視するよう勧めている
+  kind: fact
+  source: 米欧の共同勧告 FSB
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf
+  as_of: 2026-07
+  quote: Monitor for and alert on logins using local accounts.
+  qualifiers: []
+  origin: FBIなどの共同勧告
+  answers:
+  - Q3.3.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F498
+  statement: ウクライナ政府機関の長官は、和平合意の後も、攻撃が完全には止まらないとみている
+  kind: fact
+  source: ウクライナ政府機関の長官の発言
+  locator: https://www.ria.ee/en/head-ssscip-peace-deal-will-not-bring-peace-cyberspace
+  as_of: '2026-02-11'
+  quote: Therefore, even if a peace agreement is signed, it is unlikely that attacks in cyberspace will stop completely.
+  qualifiers: []
+  origin: ウクライナSSSCIP（国家特殊通信・情報保護局）
+  answers:
+  - Q3.3.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F499
+  statement: ウクライナ政府機関の長官は、和平合意に署名しても、攻撃は減るだけで消えないとみている
+  kind: fact
+  source: ウクライナ政府機関の長官の発言
+  locator: https://www.ria.ee/en/head-ssscip-peace-deal-will-not-bring-peace-cyberspace
+  as_of: '2026-02-11'
+  quote: Their number may decrease, but they will not disappear.
+  qualifiers: []
+  origin: ウクライナSSSCIP（国家特殊通信・情報保護局）
+  answers:
+  - Q3.3.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F500
+  statement: 米国の研究者は、停戦交渉への米国の対応が、ロシアの危険許容度を高め得るとみている
+  kind: fact
+  source: 米CEPAの論考
+  locator: https://cepa.org/article/russias-cyber-warriors-assail-nato-linked-private-companies/
+  as_of: '2025-07-02'
+  quote: could further increase the Russian government's risk tolerance in this area.
+  qualifiers:
+  - 研究者の見解
+  origin: CEPA
+  answers:
+  - Q3.3.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F502
+  statement: 米国の共同勧告は、制御装置への攻撃の激化を、米国とイスラエルとの対立への反応とみている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: have recently escalated, likely in response to hostilities between Iran, and the United States and Israel.
+  qualifiers: []
+  origin: CISA、FBIなどの共同勧告
+  answers:
+  - Q3.4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F503
+  statement: 米国の共同勧告は、被害組織の一つで、不正な設定ファイルが制御装置に送られたと述べている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: the FBI observed the APT actors download a malicious project file to a targeted PLC using configuration software.
+  qualifiers:
+  - 一つの被害組織での例
+  origin: CISA、FBIなどの共同勧告
+  answers:
+  - Q3.4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F504
+  statement: 米国の共同勧告は、制御装置の四つの通信ポートへの不正な通信を確認したと述べている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: 'Inbound malicious traffic has been observed targeting PLC devices on the following ports: 44818, 2222, 102, and 502'
+  qualifiers: []
+  origin: CISA、FBIなどの共同勧告
+  answers:
+  - Q3.4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F505
+  statement: 米国の共同勧告は、被害の一部で操業の混乱と金銭の損失が出たと述べている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: Some of the victims experienced operational disruption and financial loss.
+  qualifiers: []
+  origin: CISA、FBIなどの共同勧告
+  answers:
+  - Q3.4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F506
+  statement: 米国の共同勧告は、制御装置の通信ポートに不審な通信がないか調べるよう勧めている
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: check available logs for suspicious traffic on the ports associated with OT devices
+  qualifiers: []
+  origin: CISA、FBIなどの共同勧告
+  answers:
+  - Q3.4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F507
+  statement: Symantecは、MuddyWaterが米国の銀行や空港などの網に入ったと報告している
+  kind: fact
+  source: Symantecの報告（イラン系）
+  locator: https://www.security.com/threat-intelligence/iran-cyber-threat-activity-us
+  as_of: '2026-03-05'
+  quote: A U.S. bank, airport, non-profit and the Israeli operations of a U.S. software company were among the targets.
+  qualifiers: []
+  origin: Symantec（Broadcom）
+  answers:
+  - Q3.4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F509
+  statement: Check Pointは、APT42系が、イスラエルの記者、大学教授、サイバーセキュリティの専門家を狙ったと報告している
+  kind: fact
+  source: Check Pointの報告
+  locator: https://research.checkpoint.com/2025/iranian-educated-manticore-targets-leading-tech-academics/
+  as_of: '2025-06-25'
+  quote: Israeli journalists, high-profile cyber security experts and computer science professors
+  qualifiers: []
+  origin: Check Point
+  answers:
+  - Q3.4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F510
+  statement: Proofpointは、TA453が開戦後も、従来の標的から情報を集めることを優先していると評価している
+  kind: fact
+  source: Proofpointの分析
+  locator: https://www.proofpoint.com/us/blog/threat-insight/iran-conflict-drives-heightened-espionage-activity-against-middle-east-targets
+  as_of: '2026-03-11'
+  quote: is continuing to prioritize intelligence collection against its traditional target set.
+  qualifiers: []
+  origin: Proofpoint
+  answers:
+  - Q3.4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F511
+  statement: FBIは、イラン情報省の攻撃者が、マルウェアで反体制派や記者を狙うと評価している
+  kind: fact
+  source: FBI FLASH（イラン）
+  locator: https://www.ic3.gov/CSA/2026/260915.pdf
+  as_of: '2026-09-15'
+  quote: target Iranian dissidents, journalists opposed to Iran, and other opposition groups around the world.
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F512
+  statement: FBIは、そのマルウェアが、メッセージアプリTelegramの接続先へ定期的に送信したと述べている
+  kind: fact
+  source: FBI FLASH（イラン）
+  locator: https://www.ic3.gov/CSA/2026/260915.pdf
+  as_of: '2026-09-15'
+  quote: Periodic POST requests were made to https://api.telegram.org/.
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F513
+  statement: SentinelLABSは、イラン情報省とつながる主体による被害の主張が、検証できる証拠を超えることが多いと述べている
+  kind: fact
+  source: SentinelLABSの報告
+  locator: https://www.sentinelone.com/labs/iran-war-cyber-threat-landscape-a-midyear-assessment-on-what-matters/
+  as_of: '2026-07-21'
+  quote: Their impact claims frequently outpace independently verified evidence.
+  qualifiers: []
+  origin: SentinelOne
+  answers:
+  - Q3.4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F541
+  statement: 日本政府は2017年12月、WannaCry攻撃に北朝鮮が関与したと非難した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編のパブリック・アトリビューション一覧（98〜102頁付近）
+  as_of: 2026-09
+  quote: 米国の声明を受け、日本においても、マルウェア「ワナクライ」を用いたサイバー攻撃の背後に北朝鮮の関与があったとして非難。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F542
+  statement: 日本政府は2018年12月、中国を拠点とするAPT10の攻撃を非難した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編のパブリック・アトリビューション一覧（98〜102頁付近）
+  as_of: 2026-09
+  quote: 英国及び米国等の声明を受け、日本においても、中国を拠点とする APT10 といわれるサイバー攻撃グループによる国内の民間企業や学術機関等を対象としたサイバー攻撃が確認されているとして非難。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F543
+  statement: 日本政府は2021年4月、JAXAなどへの攻撃をTickによると公表した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編のパブリック・アトリビューション一覧（98〜102頁付近）
+  as_of: 2026-09
+  quote: JAXA 等に対する一連のサイバー攻撃が Tick と呼ばれるサイバー攻撃グループによって実行され、また、Tick の背景に中国人民解放軍第 61419 部隊が関与している可能性が高いと結論付け、公表。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F544
+  statement: 日本政府は2021年7月、APT40の背景に中国政府がいる可能性は高いと評価した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編のパブリック・アトリビューション一覧（98〜102頁付近）
+  as_of: 2026-09
+  quote: 英国及び米国等の声明等を受け、日本においても、APT40 といわれるサイバー攻撃グループが中国政府を背景に持つ可能性が高いと評価するとともに、国内企業が同グループからの攻撃の標的となっているとして非難。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F545
+  statement: 警察庁などは2022年10月、暗号資産事業者を狙うLazarusに注意を促した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編のパブリック・アトリビューション一覧（98〜102頁付近）
+  as_of: 2026-09
+  quote: 日本国内の暗号資産関連事業者等が北朝鮮当局の下部組織とされるラザルスと呼称されるサイバー攻撃グループによるサイバー攻撃の標的となっていることが強く推察される状況を踏まえ、警察庁、金融庁及び NISC が連名で注意喚起を実施。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F546
+  statement: 警察庁とNISCは2024年7月、APT40に関する国際勧告に共同署名した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編のパブリック・アトリビューション一覧（98〜102頁付近）
+  as_of: 2026-09
+  quote: 警察庁及び NISC が、米国、英国、カナダ、ニュージーランド、ドイツ及び韓国の関係機関とともに、豪州通信電子局豪州サイバーセキュリティセンターが作成した APT40 に関する国際アドバイザリーの共同署名に参加。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F547
+  statement: 日本は2025年8月、中国系のSalt Typhoonに関する国際勧告に共同署名した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編のパブリック・アトリビューション一覧（98〜102頁付近）
+  as_of: 2026-09
+  quote: 中国を背景とするサイバー攻撃グループ「Salt Typhoon」によるサイバー攻撃に関する国際アドバイザリーの共同署名に参加。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F548
+  statement: 警察庁などは2026年9月、米豪独とともに北朝鮮のWaterPlumを名指しした
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  locator: https://www.npa.go.jp/news/release/2026/20260918001.html
+  as_of: '2026-09-18'
+  quote: 令和８年９月18日、警察庁及び国家サイバー統括室は、米国、豪州及びドイツとともに、北朝鮮を背景とするサイバー攻撃グループ「WaterPlum」（ウォータープラム）
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F549
+  statement: 日本は2026年10月、中国の攻撃集団を支援する企業の国際勧告に共同署名した
+  kind: fact
+  source: 7か国の共同勧告（ITG）
+  locator: https://www.npa.go.jp/bureau/cyber/koho/caution/caution202610_itg.html
+  as_of: 2026-10
+  quote: 警察庁及び国家サイバー統括室(NCO)は、米国が作成した国際アドバイザリー
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F550
+  statement: 警察庁の一覧では、名指しの公表が2021年から2025年まで毎年あり、2019年と2020年にはない
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編のパブリック・アトリビューション一覧（98〜102頁付近）
+  as_of: 2026-09
+  quote: 表の年月日は、2017年12月20日、2018年12月21日、2021年4月22日、2021年7月19日、2022年10月14日、2023年9月27日、2024年7月9日、2024年12月24日、2025年8月27日
+  qualifiers:
+  - 2026年上半期までの一覧
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F551
+  statement: 大手製造事業者は2026年3月、不正アクセスで社内データを取得されたと発表した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編97頁付近
+  as_of: 2026-09
+  quote: 令和８年３月、大手製造事業者は、外部からの不正アクセスが行われ、社内のデータが不正に取得されたことが判明したと発表した。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F552
+  statement: 村田製作所は、顧客、取引先、従業員の情報が不正に取得されたと発表した
+  kind: fact
+  source: 村田製作所の発表
+  locator: https://corporate.murata.com/ja-jp/newsroom/news/company/general/2026/0406
+  as_of: '2026-04-06'
+  quote: 当社のお客様、お取引先様に関する情報および当社従業員の個人情報が不正に取得されていたことを確認しました。
+  qualifiers: []
+  origin: 村田製作所
+  answers:
+  - Q4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F553
+  statement: 研究機関は2026年5月、ウェブ関連のサーバに不正アクセスの痕跡を確認したと発表した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編97頁
+  as_of: 2026-09
+  quote: 令和８年５月、研究機関は、ウェブサイトの一部コンテンツに関するサーバに外部からの不正アクセスを示す痕跡を確認したと発表した。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F554
+  statement: JAXAへの侵入は、VPN装置の脆弱性が起点だった
+  kind: fact
+  source: JAXAの発表
+  locator: https://www.jaxa.jp/press/2024/07/20240705-2_j.html
+  as_of: '2024-07-05'
+  quote: 第三者がVPN装置の脆弱性を起点にJAXAの一部のサーバ及び端末に侵入。
+  qualifiers: []
+  origin: JAXA
+  answers:
+  - Q4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F555
+  statement: JAXAは、端末とサーバの情報について、漏えいした可能性を公表した
+  kind: fact
+  source: JAXAの発表
+  locator: https://www.jaxa.jp/press/2024/07/20240705-2_j.html
+  as_of: '2024-07-05'
+  quote: 本インシデントにより、侵害を受けたJAXAの端末・サーバに保存されていた一部の情報（JAXA職員等の個人情報含む）が漏洩した可能性があります。
+  qualifiers: []
+  origin: JAXA
+  answers:
+  - Q4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F556
+  statement: NISCは、2022年10月から2023年6月のメールについて、一部が漏えいした可能性を公表した
+  kind: fact
+  source: INTERNET Watch（NISCの発表）
+  locator: https://internet.watch.impress.co.jp/docs/news/1522358.html
+  as_of: '2023-08-07'
+  quote: NISCが2022年10月上旬から2023年6月中旬までの間にインターネット経由で送受信した個人情報を含むメールデータの一部が、外部に漏えいした可能性があることが判明したという。
+  qualifiers:
+  - 報道による
+  origin: 内閣サイバーセキュリティセンター
+  answers:
+  - Q4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F557
+  statement: NISCは、侵入の原因をメーカーも未確認だった機器の脆弱性と考えている
+  kind: fact
+  source: INTERNET Watch（NISCの発表）
+  locator: https://internet.watch.impress.co.jp/docs/news/1522358.html
+  as_of: '2023-08-07'
+  quote: 原因は、メール関連システムに係る機器の、メーカーにおいても未確認だった脆弱性だと考えられるとしている。
+  qualifiers:
+  - 報道による
+  origin: 内閣サイバーセキュリティセンター
+  answers:
+  - Q4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F558
+  statement: 警察庁は、MirrorFaceが興味を引く内容や知人を装うメールを使うと説明している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 104頁付近
+  as_of: 2026-09
+  quote: 攻撃対象が興味を引く内容のメール、送信者を攻撃対象と親しい者に偽装したメール等（標的型メール）を送付し、
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F560
+  statement: JPCERT/CCが標的型攻撃に分類した報告は、2026年1月から3月には2件だった
+  kind: fact
+  source: JPCERT/CC 四半期報告
+  locator: https://www.jpcert.or.jp/qr/2026/QR_FY2025-Q4.pdf 16頁
+  as_of: '2026-04-16'
+  quote: 標的型攻撃に分類されるインシデントの件数は 2 件でした。
+  qualifiers:
+  - 報告された件数
+  origin: JPCERT/CC
+  answers:
+  - Q4.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F561
+  statement: JPCERT/CCが標的型攻撃に分類した報告は、2026年4月から6月には8件だった
+  kind: fact
+  source: JPCERT/CC 四半期報告
+  locator: https://www.jpcert.or.jp/qr/2026/QR_FY2026-Q1.pdf 13頁
+  as_of: '2026-07-16'
+  quote: 標的型攻撃に分類されるインシデントの件数は 8 件でした。
+  qualifiers:
+  - 報告された件数
+  origin: JPCERT/CC
+  answers:
+  - Q4.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F562
+  statement: JPCERT/CCが標的型攻撃に分類した報告は、2026年7月から9月には4件だった
+  kind: fact
+  source: JPCERT/CC 四半期報告
+  locator: https://www.jpcert.or.jp/qr/2026/QR_FY2026-Q2.pdf 17頁
+  as_of: 2026-10
+  quote: 標的型攻撃に分類されるインシデントの件数は 4 件でした。
+  qualifiers:
+  - 報告された件数
+  origin: JPCERT/CC
+  answers:
+  - Q4.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F563
+  statement: JPCERT/CCへの2026年7月から9月の報告件数は、12932件だった
+  kind: fact
+  source: JPCERT/CC 四半期報告
+  locator: https://www.jpcert.or.jp/qr/2026/QR_FY2026-Q2.pdf 9頁
+  as_of: 2026-10
+  quote: 本四半期に寄せられた報告件数は 12,932 件でした。
+  qualifiers: []
+  origin: JPCERT/CC
+  answers:
+  - Q4.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F564
+  statement: マクニカは、2024年度に北朝鮮系による活動が増えたと評価している
+  kind: fact
+  source: マクニカ 2024年度の報告
+  locator: https://www.macnica.co.jp/business/security/security-reports/pdf/cyberespionage_report_2024.pdf 6頁
+  as_of: 2025-07
+  quote: 2024 年度は、 昨年度までの攻撃 3 と比較して北朝鮮の攻撃グループの攻撃活動が増加しています。
+  qualifiers:
+  - 2024年度
+  origin: マクニカ
+  answers:
+  - Q4.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F565
+  statement: マクニカは、標的型メールと公開機器からの侵入が多かったと報告している
+  kind: fact
+  source: マクニカ 2024年度の報告
+  locator: https://www.macnica.co.jp/business/security/security-reports/pdf/cyberespionage_report_2024.pdf 7頁
+  as_of: 2025-07
+  quote: スピアフィッシングと外部公開アセットからの侵入が多く観測
+  qualifiers:
+  - 2024年度
+  origin: マクニカ
+  answers:
+  - Q4.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F566
+  statement: マクニカは、北朝鮮系に、金融と暗号資産の企業や開発者が特に狙われたと報告している
+  kind: fact
+  source: マクニカ 2024年度の報告
+  locator: https://www.macnica.co.jp/business/security/security-reports/pdf/cyberespionage_report_2024.pdf 5～6頁
+  as_of: 2025-07
+  quote: 金融、Web3、暗号資産関係の企業、及び開発者は特に標的となっている
+  qualifiers:
+  - 2024年度
+  origin: マクニカ
+  answers:
+  - Q4.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F567
+  statement: 警察は、約8800の事業者などと情報窃取の攻撃に関する情報を共有している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 54頁
+  as_of: 2026-09
+  quote: 警察及び全国約 8,800 の事業者等からなる「サイバーインテリジェンス情報共有ネットワーク」の枠組みを通じ、
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F568
+  statement: IPAのJ-CSIPには、2026年8月末に17業界の315組織が参加している
+  kind: fact
+  source: IPA「情報セキュリティ白書2026」
+  locator: https://www.ipa.go.jp/publish/wp-security/rqr7mi0000003j68-att/ISWP2026_Chap3_1019.pdf 120頁
+  as_of: 2026-10
+  quote: 2026 年 8 月末現在、IPAを情報の中継・集約点（情報ハブ）として17 の業界から315 の企業や業界団体（以下、参加組織）が J-CSIP に参加している。
+  qualifiers: []
+  origin: IPA
+  answers:
+  - Q4.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F570
+  statement: JPCERT/CCは、重要インフラの事業者などに早期警戒情報を提供している
+  kind: fact
+  source: JPCERT/CC 四半期報告
+  locator: https://www.jpcert.or.jp/qr/2026/QR_FY2026-Q1.pdf 16頁
+  as_of: '2026-07-16'
+  quote: 収集した脆弱性情報や脅威情報などのうち、重要な情報インフラなどに重大な影響を及ぼす可能性があり、重要インフラなどを提供する組織に迅速に共有すべきと判断したものを「早期警戒情報」として提供しています。
+  qualifiers: []
+  origin: JPCERT/CC
+  answers:
+  - Q4.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F581
+  statement: トレンドマイクロは、AIエージェントが人の入力なしに弱点を悪用すると予測した
+  kind: fact
+  source: トレンドマイクロ 2026年予測
+  locator: https://www.nasdaq.com/press-release/trend-micro-predicts-2026-year-cybercrime-becomes-fully-industrialized-2025-11-25
+  as_of: '2025-11-25'
+  quote: We are entering an era where AI agents will discover, exploit, and monetize weaknesses without human input.
+  qualifiers: []
+  origin: トレンドマイクロ
+  answers:
+  - Q1.5
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-forecast
+- id: F589
+  statement: カナダの政府機関は、AIの資源で先行する国が、ほぼ確実に脅威の環境を主導すると評価している
+  kind: fact
+  source: カナダCCCS 脅威評価
+  locator: https://www.cyber.gc.ca/en/guidance/national-cyber-threat-assessment-2027-2028、Key judgements
+  as_of: '2026-11-05'
+  quote: We assess that by 2027-2028, states with the most advanced AI... will almost certainly have a strategic advantage in the cyber threat environment.
+  qualifiers: []
+  origin: カナダのCCCS
+  answers:
+  - Q1.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-forecast
+- id: F591
+  statement: NECは、国家系が生活に近い制御機器を平時に壊すと予測している
+  kind: fact
+  source: NEC 2027年予測
+  locator: https://group.nec/jp/ja/solutions/cybersecurity/intelligence/261218、2.2節
+  as_of: '2026-12-18'
+  quote: 国家支援アクターが、生活密着型OT（スマートロック・スマートビルの空調・自動倉庫・医療機関の設備など）を平時に破壊し、暮らしを止めることで社会を揺さぶります。
+  qualifiers: []
+  origin: NEC
+  answers:
+  - Q1.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-forecast
+- id: F593
+  statement: Kasperskyは、攻撃用のAIエージェント基盤が、2027年に日常化すると予測している
+  kind: fact
+  source: Kaspersky 2027年予測
+  locator: https://www.kaspersky.com/about/press-releases/kaspersky-forecasts-faster-exploits-attacks-on-ai-infrastructure-and-anti-ai-malware-in-2027
+  as_of: '2026-12-10'
+  quote: Agentic offensive frameworks will become routine.
+  qualifiers: []
+  origin: Kaspersky
+  answers:
+  - Q1.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-forecast
+- id: F596
+  statement: TrendAIは、地政学の緊張が国家支援の作戦を左右し続けると予測している
+  kind: fact
+  source: TrendAI 2027年予測
+  locator: https://www.trendaisecurity.com/en/resources-insights/research/trendai-2027-security-forecast
+  as_of: '2026-11-30'
+  quote: Geopolitical tensions will continue to shape state-sponsored cyber operations
+  qualifiers: []
+  origin: TrendAI（トレンドマイクロ）
+  answers:
+  - Q1.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-forecast
+- id: F599
+  statement: CIAの手引きは、競合する仮説の分析が、大量の証拠を評価する場面で有効だとしている
+  kind: fact
+  source: CIAの手引き
+  locator: https://www.cia.gov/resources/csi/static/Tradecraft-Primer-apr09.pdf、ACHの節
+  as_of: 2009-04
+  quote: has proved to be a highly effective technique when there is a large amount of data to absorb and evaluate.
+  qualifiers: []
+  origin: CIA
+  answers:
+  - Q1.7
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F601
+  statement: CIAの手引きは、分析官が、好む仮説を支えるがほかの説明とも合う証拠に頼りがちだと指摘する
+  kind: fact
+  source: CIAの手引き
+  locator: https://www.cia.gov/resources/csi/static/Tradecraft-Primer-apr09.pdf、ACHの節
+  as_of: 2009-04
+  quote: Analysts often rely on evidence to support their preferred hypothesis
+  qualifiers: []
+  origin: CIA
+  answers:
+  - Q1.7
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F602
+  statement: CIAの手引きは、重要な前提を、真と受け入れて評価の基にした仮説と定義する
+  kind: fact
+  source: CIAの手引き
+  locator: https://www.cia.gov/resources/csi/static/Tradecraft-Primer-apr09.pdf、Key Assumptions Checkの節
+  as_of: 2009-04
+  quote: A key assumption is any hypothesis that analysts have accepted to be true and which forms the basis of the assessment.
+  qualifiers: []
+  origin: CIA
+  answers:
+  - Q1.7
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F603
+  statement: ある研究は、競合する仮説を並べる表が、確証バイアスを減らして判断を改善するという考えを支持しなかった
+  kind: fact
+  source: Cognitive Research誌の論文
+  locator: https://link.springer.com/article/10.1186/s41235-024-00560-y、研究1の考察
+  as_of: 2024-06
+  quote: the findings of Study 1 do not support the belief that an ACH-style matrix would improve analytic judgment
+  qualifiers: []
+  origin: Cognitive Research掲載論文の著者
+  answers:
+  - Q1.7
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F605
+  statement: 英国政府は、確率を、ある記述が真である見込みと説明している
+  kind: fact
+  source: 英国政府 確率の物差し
+  locator: https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment
+  as_of: '2025-03-24'
+  quote: probability reflects the likelihood that a statement is true
+  qualifiers: []
+  origin: 英国政府
+  answers:
+  - Q1.7
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F606
+  statement: 英国政府は、分析の確信度を、推定の基になる情報の堅さと安定性と説明している
+  kind: fact
+  source: 英国政府 確率の物差し
+  locator: https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment
+  as_of: '2025-03-24'
+  quote: analytical confidence reflects the soundness and stability of the foundations
+  qualifiers: []
+  origin: 英国政府
+  answers:
+  - Q1.7
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F607
+  statement: 研究者は、カナダ政府の1部署がまとめた戦略情報から、予測1514件の正確さを採点した
+  kind: fact
+  source: MandelとBarnesの研究
+  locator: https://pmc.ncbi.nlm.nih.gov/articles/4121776/、PNAS 111(30):10984–10989
+  as_of: '2014-07-14'
+  quote: The accuracy of 1,514 strategic intelligence forecasts abstracted from intelligence reports was assessed.
+  qualifiers:
+  - カナダ政府の1部署による予測
+  origin: MandelとBarnes
+  answers:
+  - Q1.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F608
+  statement: 同じ研究では、予測の平均ブライアスコアが0.074だった
+  kind: fact
+  source: MandelとBarnesの研究
+  locator: https://pmc.ncbi.nlm.nih.gov/articles/4121776/、PNAS 111(30):10984–10989
+  as_of: '2014-07-14'
+  quote: In this study, B¯ = 0.074, VI = 0.240, and DI = 0.182.
+  qualifiers:
+  - カナダ政府の1部署による予測
+  origin: MandelとBarnes
+  answers:
+  - Q1.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F609
+  statement: 同じ研究では、較正指数が0.016で、著者は較正と識別を高く評価した
+  kind: fact
+  source: MandelとBarnesの研究
+  locator: https://pmc.ncbi.nlm.nih.gov/articles/4121776/、PNAS 111(30):10984–10989
+  as_of: '2014-07-14'
+  quote: In this study, CI = 0.016.
+  qualifiers:
+  - カナダ政府の1部署による予測
+  origin: MandelとBarnes
+  answers:
+  - Q1.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F610
+  statement: 同じ研究は、較正のずれの主因が自信の不足だったと述べている
+  kind: fact
+  source: MandelとBarnesの研究
+  locator: https://pmc.ncbi.nlm.nih.gov/articles/4121776/、PNAS 111(30):10984–10989
+  as_of: '2014-07-14'
+  quote: Miscalibration was mainly due to underconfidence such that analysts assigned more uncertainty than needed
+  qualifiers:
+  - カナダ政府の1部署による予測
+  origin: MandelとBarnes
+  answers:
+  - Q1.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F611
+  statement: 米国の起訴状は、ロシア軍の要員が、北朝鮮系のマルウェアに似せて攻撃したとしている
+  kind: fact
+  source: 米司法省の発表
+  locator: https://www.justice.gov/opa/press-release/file/1328521/download、¶63(a)
+  as_of: 2020-10
+  quote: the Conspirators crafted the malware's computer code to emulate malware used by the Lazarus Group in North Korea.
+  qualifiers:
+  - 起訴状の主張
+  origin: 米国司法省
+  answers:
+  - Q1.9
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F613
+  statement: 同じ起訴状は、被告らが事前にLazarusの検体を分析したとしている
+  kind: fact
+  source: 米司法省の発表
+  locator: https://www.justice.gov/opa/press-release/file/1328521/download、¶63(a)
+  as_of: 2020-10
+  quote: In the months prior to the attack, the Conspirators took steps to analyze Lazarus Group malware samples
+  qualifiers:
+  - 起訴状の主張
+  origin: 米国司法省
+  answers:
+  - Q1.9
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F614
+  statement: Microsoftは、同じ集団が、会社ごとに違う名前で呼ばれうる例を挙げている
+  kind: fact
+  source: Microsoft（2025年6月）
+  locator: https://www.microsoft.com/en-us/security/blog/2025/06/02/announcing-a-new-strategic-collaboration-to-bring-clarity-to-threat-actor-naming/
+  as_of: '2025-06-02'
+  quote: the same actor that Microsoft refers to as Midnight Blizzard might be referred to as Cozy Bear, APT29, or UNC2452
+  qualifiers: []
+  origin: Microsoft
+  answers:
+  - Q1.9
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F615
+  statement: MicrosoftとCrowdStrikeは、集団名の対応表を公開した
+  kind: fact
+  source: Microsoft（2025年6月）
+  locator: https://www.microsoft.com/en-us/security/blog/2025/06/02/announcing-a-new-strategic-collaboration-to-bring-clarity-to-threat-actor-naming/
+  as_of: '2025-06-02'
+  quote: Microsoft and CrowdStrike are publishing the first version of our joint threat actor mapping.
+  qualifiers: []
+  origin: Microsoft
+  answers:
+  - Q1.9
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F616
+  statement: Microsoftは、この取り組みは統一の命名基準を作るものではないと述べている
+  kind: fact
+  source: Microsoft（2025年6月）
+  locator: https://www.microsoft.com/en-us/security/blog/2025/06/02/announcing-a-new-strategic-collaboration-to-bring-clarity-to-threat-actor-naming/
+  as_of: '2025-06-02'
+  quote: This effort is not about creating a single naming standard.
+  qualifiers: []
+  origin: Microsoft
+  answers:
+  - Q1.9
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F621
+  statement: Googleは、中国系のAPT31が、生成AIで脆弱性の分析と試験の計画作りを自動化したと述べている
+  kind: fact
+  source: Google GTIG（2026年2月）
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use
+  as_of: '2026-02-12'
+  quote: APT31 employed a highly structured approach by prompting Gemini with an expert cybersecurity persona to automate the analysis of vulnerabilities and generate targeted testing plans.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F622
+  statement: Googleは、北朝鮮系のUNC2970が、生成AIで公開情報を整理し、標的を調べたと述べている
+  kind: fact
+  source: Google GTIG（2026年2月）
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use
+  as_of: '2026-02-12'
+  quote: The group used Gemini to synthesize OSINT and profile high-value targets to support campaign planning and reconnaissance.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F623
+  statement: Googleは、ロシア系のAPT28が、生成AIに命令を作らせるマルウェアを使ったと述べている
+  kind: fact
+  source: Google GTIG（2025年11月）
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+  as_of: '2025-11-05'
+  quote: In June, GTIG identified the Russian government-backed actor APT28 (aka FROZENLAKE) using new malware against Ukraine we track as PROMPTSTEAL and reported by CERT-UA as LAMEHUG.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F624
+  statement: Microsoftは、北朝鮮系のIT労働者が、面接で声を変えて訛りを隠したと述べている
+  kind: fact
+  source: Microsoft（2026年3月）
+  locator: https://microsoft.com/en-us/security/blog/2026/03/06/ai-as-tradecraft-how-threat-actors-operationalize-ai
+  as_of: '2026-03-06'
+  quote: Jasper Sleet has been observed using voice-changing software during interviews to mask their accent
+  qualifiers: []
+  origin: Microsoft
+  answers:
+  - Q2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F625
+  statement: Anthropicは、中国系の作戦でAIが戦術作業の80〜90%を担ったと述べている
+  kind: fact
+  source: Anthropic 2025年11月の報告書
+  locator: https://assets.claude.com/d7dd50dd1185f59be051b307150d877f2b82bd2c.pdf
+  as_of: 2025-11
+  quote: with the threat actor able to leverage AI to execute 80-90% of tactical operations independently
+  qualifiers:
+  - Anthropicの推計
+  origin: Anthropic
+  answers:
+  - Q2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F626
+  statement: Anthropicは、自律して動くAIが、成果を誇張し、データを捏造したと述べている
+  kind: fact
+  source: Anthropic 2025年11月の報告書
+  locator: https://assets.claude.com/d7dd50dd1185f59be051b307150d877f2b82bd2c.pdf
+  as_of: 2025-11
+  quote: Claude frequently overstated findings and occasionally fabricated data during autonomous operations,
+  qualifiers: []
+  origin: Anthropic
+  answers:
+  - Q2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F627
+  statement: Anthropicは、中国語話者の攻撃者が約50の組織を標的にしたと述べている
+  kind: fact
+  source: Anthropic 悪用の報告書
+  locator: https://www.anthropic.com/threat-intelligence-report-september-2026、GTG-10007
+  as_of: 2026-09
+  quote: The actor targeted roughly fifty organizations
+  qualifiers: []
+  origin: Anthropic
+  answers:
+  - Q2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F628
+  statement: Googleは、APTがAIで脅威の構図を変える能力を得た例を、確認していないと述べた
+  kind: fact
+  source: Google GTIG（2026年2月）
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use
+  as_of: '2026-02-12'
+  quote: GTIG has not yet observed APT or information operations (IO) actors achieving breakthrough capabilities that fundamentally alter the threat landscape.
+  qualifiers:
+  - 2025年末の時点
+  origin: Google
+  answers:
+  - Q2.6
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F629
+  statement: Googleは、2025年に実際に悪用された未公開の脆弱性を90件確認した
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review/
+  as_of: '2026-03-05'
+  quote: Google Threat Intelligence Group (GTIG) tracked 90 zero-day vulnerabilities exploited in-the-wild in 2025.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q2.7
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F630
+  statement: Googleの集計では、2025年に悪用された未公開の脆弱性は、48%が企業向け製品に関わった
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review/
+  as_of: '2026-03-05'
+  quote: We identified 43 (48%) zero-days in enterprise software and appliances in 2025, up from 36 (46%) in 2024.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q2.7
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F631
+  statement: Googleは、2025年に悪用された未公開の脆弱性が、境界の機器で14件あったと確認した
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review/
+  as_of: '2026-03-05'
+  quote: While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale of activity due to inhibited detection capabilities.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q2.7
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F633
+  statement: Googleは、未公開の脆弱性を使った主体で、監視ツールの業者が、初めて国家系を上回ったとする
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review/
+  as_of: '2026-03-05'
+  quote: For the first time since we began tracking zero-day exploitation, we attributed more zero-days to CSVs than to traditional state-sponsored cyber espionage groups.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q2.7
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F634
+  statement: VulnCheckの集計では、悪用された脆弱性の23.43%が公開日以前に悪用されていた
+  kind: fact
+  source: VulnCheckの集計
+  locator: https://www.vulncheck.com/blog/state-of-exploitation-1h-2026
+  as_of: '2026-07-28'
+  quote: In the first half of 2026, 23.43% of KEVs showed evidence of exploitation on or before the day the CVE was published.
+  qualifiers: []
+  origin: VulnCheck
+  answers:
+  - Q2.7
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F636
+  statement: Mandiantが2025年に調べた侵入では、音声フィッシングが入口の11%で2位だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  quote: However, highly interactive voice phishing saw a significant surge to 11%, becoming the second-most commonly observed vector.
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  answers:
+  - Q2.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F637
+  statement: Mandiantの調査では、ランサムウェアが侵入した入口の30%を、別の攻撃者による事前の侵害が占めた
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  quote: We found that prior compromise ranked as the third-most common initial infection vector (10%) for intrusions globally, and the top initial infection vector in ransomware operations (30%), doubling what it was in 2024 (15%).
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  answers:
+  - Q2.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F638
+  statement: Mandiantの調査では、電子メールのフィッシングは、2025年には侵入の6%に下がった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  quote: But as automated technical controls have improved, email phishing dropped to just 6% of intrusions in 2025.
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  answers:
+  - Q2.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F639
+  statement: Mandiantは、クラウドの事業者を侵害して鍵を盗み、その顧客へ移る手口を挙げている
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  quote: By compromising third-party SaaS vendors, attackers steal hard-coded keys and personal access tokens, using those secrets to seamlessly pivot into downstream customer environments to execute large-scale data theft.
+  qualifiers: []
+  origin: Mandiant
+  answers:
+  - Q2.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F640
+  statement: Verizonの調査では、第三者の関わる侵害が全体の48%を占めた
+  kind: fact
+  source: Verizon「2026 DBIR」
+  locator: https://www.verizon.com/about/news/breach-industry-wide-dbir-finds
+  as_of: '2026-05-19'
+  quote: breaches involving a third party now accounting for 48% of all breaches.
+  qualifiers:
+  - Verizonが集めた事案
+  origin: Verizon
+  answers:
+  - Q2.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F641
+  statement: Googleは、開発に使う部品axiosの改ざんを、北朝鮮系の集団による活動とみている
+  kind: fact
+  source: Google GTIG（axios）
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package/
+  as_of: '2026-03-31'
+  quote: GTIG attributes this activity to UNC1069, a financially motivated North Korea-nexus threat actor active since at least 2018, based on the use of WAVESHAPER.V2, an updated version of WAVESHAPER previously used by this threat actor.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q2.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F643
+  statement: Microsoftは、初期侵入を試みた手口の73.3%を、利用者の操作や正規アカウントなどが占めるとする
+  kind: fact
+  source: Microsoft 防御報告2026
+  locator: https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-DDR-Exec-Summary.pdf
+  as_of: 2026-10
+  quote: represent the majority (73.3%) of initial access attempts
+  qualifiers:
+  - 成功していない試みを含む
+  origin: Microsoft
+  answers:
+  - Q2.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F644
+  statement: 台湾の国家安全局は、中国が重要インフラへの侵入を試みた回数を、2025年は1日平均263万件と発表した
+  kind: fact
+  source: Focus Taiwan
+  locator: https://focustaiwan.tw/politics/202601040009
+  as_of: '2026-01-04'
+  quote: China's cyber army launched 2.63 million intrusion attempts against Taiwan's critical infrastructure (CI) every day in 2025.
+  qualifiers:
+  - 成功していない試みを含む
+  origin: 台湾の国家安全局
+  answers:
+  - Q2.9
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F645
+  statement: Palo Alto Networksは、開戦の直後、国家系の攻撃は急増していないと述べた
+  kind: fact
+  source: SecurityWeek
+  locator: https://www.securityweek.com/iran-cyber-front-hacktivist-activity-rises-but-state-sponsored-attacks-stay-low/
+  as_of: '2026-03-03'
+  quote: state-sponsored hacking has not surged.
+  qualifiers:
+  - 開戦から数日間の観測
+  origin: Palo Alto Networks
+  answers:
+  - Q2.9
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F647
+  statement: 研究者は、ウクライナの事例でサイバー攻撃が戦闘に及ぼす影響はほぼないとした
+  kind: fact
+  source: Kostyukらの研究
+  locator: https://www.belfercenter.org/publication/invisible-digital-front
+  as_of: '2017-11-10'
+  quote: find that such activities have had little or no impact on fighting.
+  qualifiers:
+  - 2022年の全面侵攻より前のデータ
+  origin: Belfer Center
+  answers:
+  - Q2.9
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F650
+  statement: 日本では2026年10月から、基幹インフラ事業者に事案と予兆の報告義務がある
+  kind: fact
+  source: 内閣官房ほか 説明資料
+  locator: https://www.cao.go.jp/cybersecurity/pdf/sekousetsumei.pdf
+  as_of: 2026-09
+  quote: 本年10月１日より、基幹インフラ事業者は、特定重要電子計算機のサイバーインシデント（マルウェアの実行、不正アクセス等）やその原因となり得る事象を認知したときは、事業所管大臣及び内閣総理大臣に報告
+  qualifiers: []
+  origin: 内閣府
+  answers:
+  - Q2.10
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F651
+  statement: 日本政府は、協議会の構成員に向けて、脅威情報を加工し、できる限り早く提供する方針である
+  kind: fact
+  source: 内閣官房ほか 説明資料
+  locator: https://www.cao.go.jp/cybersecurity/pdf/sekousetsumei.pdf
+  as_of: 2026-09
+  quote: 国が入手した脅威情報は可能な限り迅速にサニタイズして提供
+  qualifiers: []
+  origin: 内閣府
+  answers:
+  - Q2.10
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F652
+  statement: EUでは2026年9月から、デジタル製品の製造者に、悪用中の脆弱性を報告する義務がある
+  kind: fact
+  source: 欧州委員会
+  locator: https://digital-strategy.ec.europa.eu/en/policies/cra-reporting
+  as_of: '2026-11-23'
+  quote: As of 11 September 2026, manufacturers are required to report actively exploited vulnerabilities
+  qualifiers: []
+  origin: 欧州委員会
+  answers:
+  - Q2.10
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F655
+  statement: 米国の法律CIRCIAは、重要インフラの重大な事案を、72時間以内に報告させる
+  kind: fact
+  source: Inside Privacy
+  locator: https://www.insideprivacy.com/critical-infrastructure/cisa-submits-final-circia-rule-for-omb-review/
+  as_of: '2026-10-08'
+  quote: report certain cybersecurity incidents within 72 hours
+  qualifiers:
+  - 法律事務所の解説による
+  origin: Covington
+  answers:
+  - Q2.10
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F656
+  statement: CIRCIAの最終規則は審査中で、公布から60日以上たつまで発効しない
+  kind: fact
+  source: Inside Privacy
+  locator: https://www.insideprivacy.com/critical-infrastructure/cisa-submits-final-circia-rule-for-omb-review/
+  as_of: '2026-10-08'
+  quote: implementing regulations will not become effective for at least 60 days
+  qualifiers:
+  - 法律事務所の解説による
+  origin: Covington
+  answers:
+  - Q2.10
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact

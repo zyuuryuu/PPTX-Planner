@@ -1,6 +1,6 @@
 """KX-17 で止まった一般の語を、語彙表の allowed に足す。対象を指す語は、先に語彙表へ登録しておく。"""
 import re,subprocess,sys,yaml
-D='trial/apt2027'; w=set()
+D='trial/apt2027-full'; w=set()
 for t in sys.argv[1:]:
     o=subprocess.run(['python3','tools/check.py',D,'--stage',t,'--id','KX-17'],capture_output=True,text=True).stdout
     for l in o.splitlines():

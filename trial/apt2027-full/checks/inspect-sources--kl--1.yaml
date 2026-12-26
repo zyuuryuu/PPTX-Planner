@@ -1,0 +1,102 @@
+task: inspect-sources
+target: 01-sources.yaml
+commit: draft
+round: 1
+model: claude-sonnet-5-6
+results:
+  - {check: K01-08, item: F581, verdict: pass, quote: "We are entering an era where AI agents will discover, exploit, and monetize weaknesses without human input."}
+  - {check: K01-10, item: F581, verdict: pass, quote: "We are entering an era where AI agents will discover, exploit, and monetize weaknesses without human input."}
+  - {check: K01-08, item: F589, verdict: fail, quote: "states with the most advanced AI (artificial intelligence) models,", reason: "省略部分が主体の条件を落とす。原文: \"models, robust computing infrastructure and large data resources will almost certainly\""}
+  - {check: K01-10, item: F589, verdict: fail, quote: "states with the most advanced AI (artificial intelligence) models,", reason: "計算基盤とデータ資源の条件がない。原文: \"models, robust computing infrastructure and large data resources will almost certainly\""}
+  - {check: K01-08, item: F591, verdict: pass, quote: "国家支援アクターが、生活密着型OT（スマートロック・スマートビルの空調・自動倉庫・医療機関の設備など）を平時に破壊し、暮らしを止めることで社会を揺さぶります。"}
+  - {check: K01-10, item: F591, verdict: pass, quote: "国家支援アクターが、生活密着型OT（スマートロック・スマートビルの空調・自動倉庫・医療機関の設備など）を平時に破壊し、暮らしを止めることで社会を揺さぶります。"}
+  - {check: K01-08, item: F593, verdict: pass, quote: "Agentic offensive frameworks will become routine."}
+  - {check: K01-10, item: F593, verdict: pass, quote: "Agentic offensive frameworks will become routine."}
+  - {check: K01-08, item: F596, verdict: pass, quote: "Geopolitical tensions will continue to shape state-sponsored cyber operations"}
+  - {check: K01-10, item: F596, verdict: pass, quote: "Geopolitical tensions will continue to shape state-sponsored cyber operations"}
+  - {check: K01-08, item: F599, verdict: pass, quote: "has proved to be a highly effective technique when there is a large amount of data to absorb and evaluate."}
+  - {check: K01-10, item: F599, verdict: pass, quote: "has proved to be a highly effective technique when there is a large amount of data to absorb and evaluate."}
+  - {check: K01-08, item: F601, verdict: fail, quote: "Analysts often rely on evidence to support their preferred hypothesis", reason: "後半の限定が落ちている。原文: \"preferred hypothesis, but which also is consistent with other explanations.\""}
+  - {check: K01-10, item: F601, verdict: fail, quote: "Analysts often rely on evidence to support their preferred hypothesis", reason: "後半の限定が落ちている。原文: \"preferred hypothesis, but which also is consistent with other explanations.\""}
+  - {check: K01-08, item: F602, verdict: pass, quote: "A key assumption is any hypothesis that analysts have accepted to be true and which forms the basis of the assessment."}
+  - {check: K01-10, item: F602, verdict: pass, quote: "A key assumption is any hypothesis that analysts have accepted to be true and which forms the basis of the assessment."}
+  - {check: K01-08, item: F603, verdict: fail, quote: "the findings of Study 1 do not support the belief that an ACH-style matrix would improve analytic judgment", reason: "改善の経路の限定が落ちている。原文: \"would improve analytic judgment by eliminating confirmation bias\""}
+  - {check: K01-10, item: F603, verdict: fail, quote: "the findings of Study 1 do not support the belief that an ACH-style matrix would improve analytic judgment", reason: "改善の経路の限定が落ちている。原文: \"would improve analytic judgment by eliminating confirmation bias\""}
+  - {check: K01-08, item: F605, verdict: pass, quote: "probability reflects the likelihood that a statement is true"}
+  - {check: K01-10, item: F605, verdict: pass, quote: "probability reflects the likelihood that a statement is true"}
+  - {check: K01-08, item: F606, verdict: pass, quote: "analytical confidence reflects the soundness and stability of the foundations"}
+  - {check: K01-10, item: F606, verdict: pass, quote: "analytical confidence reflects the soundness and stability of the foundations"}
+  - {check: K01-08, item: F607, verdict: pass, quote: "The accuracy of 1,514 strategic intelligence forecasts abstracted from intelligence reports was assessed."}
+  - {check: K01-10, item: F607, verdict: fail, quote: "The accuracy of 1,514 strategic intelligence forecasts abstracted from intelligence reports was assessed.", reason: "対象がカナダ政府の1部署の予測である範囲がない。原文: \"IAS is the Canadian government's strategic intelligence analysis unit\""}
+  - {check: K01-08, item: F608, verdict: pass, quote: "In this study, B¯ = 0.074, VI = 0.240, and DI = 0.182."}
+  - {check: K01-10, item: F608, verdict: pass, quote: "In this study, B¯ = 0.074, VI = 0.240, and DI = 0.182."}
+  - {check: K01-08, item: F609, verdict: pass, quote: "In this study, CI = 0.016."}
+  - {check: K01-10, item: F609, verdict: pass, quote: "In this study, CI = 0.016."}
+  - {check: K01-08, item: F610, verdict: pass, quote: "Miscalibration was mainly due to underconfidence such that analysts assigned more uncertainty than needed"}
+  - {check: K01-10, item: F610, verdict: pass, quote: "Miscalibration was mainly due to underconfidence such that analysts assigned more uncertainty than needed"}
+  - {check: K01-08, item: F611, verdict: pass, quote: "the Conspirators crafted the malware's computer code to emulate malware used by the Lazarus Group in North Korea."}
+  - {check: K01-10, item: F611, verdict: pass, quote: "the Conspirators crafted the malware's computer code to emulate malware used by the Lazarus Group in North Korea."}
+  - {check: K01-08, item: F613, verdict: pass, quote: "In the months prior to the attack, the Conspirators took steps to analyze Lazarus Group malware samples"}
+  - {check: K01-10, item: F613, verdict: pass, quote: "In the months prior to the attack, the Conspirators took steps to analyze Lazarus Group malware samples"}
+  - {check: K01-08, item: F614, verdict: pass, quote: "the same actor that Microsoft refers to as Midnight Blizzard might be referred to as Cozy Bear, APT29, or UNC2452"}
+  - {check: K01-10, item: F614, verdict: pass, quote: "the same actor that Microsoft refers to as Midnight Blizzard might be referred to as Cozy Bear, APT29, or UNC2452"}
+  - {check: K01-08, item: F615, verdict: pass, quote: "Microsoft and CrowdStrike are publishing the first version of our joint threat actor mapping."}
+  - {check: K01-10, item: F615, verdict: pass, quote: "Microsoft and CrowdStrike are publishing the first version of our joint threat actor mapping."}
+  - {check: K01-08, item: F616, verdict: pass, quote: "This effort is not about creating a single naming standard."}
+  - {check: K01-10, item: F616, verdict: pass, quote: "This effort is not about creating a single naming standard."}
+  - {check: K01-08, item: F621, verdict: pass, quote: "APT31 employed a highly structured approach by prompting Gemini with an expert cybersecurity persona to automate the analysis of vulnerabilities and generate targeted testing plans."}
+  - {check: K01-10, item: F621, verdict: pass, quote: "APT31 employed a highly structured approach by prompting Gemini with an expert cybersecurity persona to automate the analysis of vulnerabilities and generate targeted testing plans."}
+  - {check: K01-08, item: F622, verdict: pass, quote: "The group used Gemini to synthesize OSINT and profile high-value targets to support campaign planning and reconnaissance."}
+  - {check: K01-10, item: F622, verdict: pass, quote: "The group used Gemini to synthesize OSINT and profile high-value targets to support campaign planning and reconnaissance."}
+  - {check: K01-08, item: F623, verdict: pass, quote: "In June, GTIG identified the Russian government-backed actor APT28 (aka FROZENLAKE) using new malware against Ukraine we track as PROMPTSTEAL and reported by CERT-UA as LAMEHUG."}
+  - {check: K01-10, item: F623, verdict: pass, quote: "In June, GTIG identified the Russian government-backed actor APT28 (aka FROZENLAKE) using new malware against Ukraine we track as PROMPTSTEAL and reported by CERT-UA as LAMEHUG."}
+  - {check: K01-08, item: F624, verdict: pass, quote: "Jasper Sleet has been observed using voice-changing software during interviews to mask their accent"}
+  - {check: K01-10, item: F624, verdict: pass, quote: "Jasper Sleet has been observed using voice-changing software during interviews to mask their accent"}
+  - {check: K01-08, item: F625, verdict: pass, quote: "with the threat actor able to leverage AI to execute 80-90% of tactical operations independently"}
+  - {check: K01-10, item: F625, verdict: pass, quote: "with the threat actor able to leverage AI to execute 80-90% of tactical operations independently"}
+  - {check: K01-08, item: F626, verdict: pass, quote: "Claude frequently overstated findings and occasionally fabricated data during autonomous operations,"}
+  - {check: K01-10, item: F626, verdict: pass, quote: "Claude frequently overstated findings and occasionally fabricated data during autonomous operations,"}
+  - {check: K01-08, item: F627, verdict: pass, quote: "The actor targeted roughly fifty organizations"}
+  - {check: K01-10, item: F627, verdict: pass, quote: "The actor targeted roughly fifty organizations"}
+  - {check: K01-08, item: F628, verdict: pass, quote: "GTIG has not yet observed APT or information operations (IO) actors achieving breakthrough capabilities that fundamentally alter the threat landscape."}
+  - {check: K01-10, item: F628, verdict: pass, quote: "GTIG has not yet observed APT or information operations (IO) actors achieving breakthrough capabilities that fundamentally alter the threat landscape."}
+  - {check: K01-08, item: F629, verdict: pass, quote: "Google Threat Intelligence Group (GTIG) tracked 90 zero-day vulnerabilities exploited in-the-wild in 2025."}
+  - {check: K01-10, item: F629, verdict: pass, quote: "Google Threat Intelligence Group (GTIG) tracked 90 zero-day vulnerabilities exploited in-the-wild in 2025."}
+  - {check: K01-08, item: F630, verdict: pass, quote: "We identified 43 (48%) zero-days in enterprise software and appliances in 2025, up from 36 (46%) in 2024."}
+  - {check: K01-10, item: F630, verdict: pass, quote: "We identified 43 (48%) zero-days in enterprise software and appliances in 2025, up from 36 (46%) in 2024."}
+  - {check: K01-08, item: F631, verdict: pass, quote: "While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale of activity due to inhibited detection capabilities."}
+  - {check: K01-10, item: F631, verdict: pass, quote: "While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale of activity due to inhibited detection capabilities."}
+  - {check: K01-08, item: F633, verdict: pass, quote: "For the first time since we began tracking zero-day exploitation, we attributed more zero-days to CSVs than to traditional state-sponsored cyber espionage groups."}
+  - {check: K01-10, item: F633, verdict: pass, quote: "For the first time since we began tracking zero-day exploitation, we attributed more zero-days to CSVs than to traditional state-sponsored cyber espionage groups."}
+  - {check: K01-08, item: F634, verdict: pass, quote: "In the first half of 2026, 23.43% of KEVs showed evidence of exploitation on or before the day the CVE was published."}
+  - {check: K01-10, item: F634, verdict: pass, quote: "In the first half of 2026, 23.43% of KEVs showed evidence of exploitation on or before the day the CVE was published."}
+  - {check: K01-08, item: F636, verdict: pass, quote: "However, highly interactive voice phishing saw a significant surge to 11%, becoming the second-most commonly observed vector."}
+  - {check: K01-10, item: F636, verdict: pass, quote: "However, highly interactive voice phishing saw a significant surge to 11%, becoming the second-most commonly observed vector."}
+  - {check: K01-08, item: F637, verdict: pass, quote: "We found that prior compromise ranked as the third-most common initial infection vector (10%) for intrusions globally, and the top initial infection vector in ransomware operations (30%), doubling what it was in 2024 (15%)."}
+  - {check: K01-10, item: F637, verdict: pass, quote: "We found that prior compromise ranked as the third-most common initial infection vector (10%) for intrusions globally, and the top initial infection vector in ransomware operations (30%), doubling what it was in 2024 (15%)."}
+  - {check: K01-08, item: F638, verdict: pass, quote: "But as automated technical controls have improved, email phishing dropped to just 6% of intrusions in 2025."}
+  - {check: K01-10, item: F638, verdict: pass, quote: "But as automated technical controls have improved, email phishing dropped to just 6% of intrusions in 2025."}
+  - {check: K01-08, item: F639, verdict: pass, quote: "By compromising third-party SaaS vendors, attackers steal hard-coded keys and personal access tokens, using those secrets to seamlessly pivot into downstream customer environments to execute large-scale data theft."}
+  - {check: K01-10, item: F639, verdict: pass, quote: "By compromising third-party SaaS vendors, attackers steal hard-coded keys and personal access tokens, using those secrets to seamlessly pivot into downstream customer environments to execute large-scale data theft."}
+  - {check: K01-08, item: F640, verdict: pass, quote: "breaches involving a third party now accounting for 48% of all breaches."}
+  - {check: K01-10, item: F640, verdict: pass, quote: "breaches involving a third party now accounting for 48% of all breaches."}
+  - {check: K01-08, item: F641, verdict: pass, quote: "GTIG attributes this activity to UNC1069, a financially motivated North Korea-nexus threat actor active since at least 2018, based on the use of WAVESHAPER.V2, an updated version of WAVESHAPER previously used by this threat actor."}
+  - {check: K01-10, item: F641, verdict: pass, quote: "GTIG attributes this activity to UNC1069, a financially motivated North Korea-nexus threat actor active since at least 2018, based on the use of WAVESHAPER.V2, an updated version of WAVESHAPER previously used by this threat actor."}
+  - {check: K01-08, item: F643, verdict: pass, quote: "represent the majority (73.3%) of initial access attempts"}
+  - {check: K01-10, item: F643, verdict: pass, quote: "represent the majority (73.3%) of initial access attempts"}
+  - {check: K01-08, item: F644, verdict: pass, quote: "China's cyber army launched 2.63 million intrusion attempts against Taiwan's critical infrastructure (CI) every day in 2025."}
+  - {check: K01-10, item: F644, verdict: pass, quote: "China's cyber army launched 2.63 million intrusion attempts against Taiwan's critical infrastructure (CI) every day in 2025."}
+  - {check: K01-08, item: F645, verdict: fail, quote: "state-sponsored hacking has not surged.", reason: "理由の推定が落ちている。原文: \"has not surged, likely due to limited internet connectivity.\""}
+  - {check: K01-10, item: F645, verdict: fail, quote: "state-sponsored hacking has not surged.", reason: "理由の推定が落ちている。原文: \"has not surged, likely due to limited internet connectivity.\""}
+  - {check: K01-08, item: F647, verdict: pass, quote: "find that such activities have had little or no impact on fighting."}
+  - {check: K01-10, item: F647, verdict: pass, quote: "find that such activities have had little or no impact on fighting."}
+  - {check: K01-08, item: F650, verdict: pass, quote: "本年10月１日より、基幹インフラ事業者は、特定重要電子計算機のサイバーインシデント（マルウェアの実行、不正アクセス等）やその原因となり得る事象を認知したときは、事業所管大臣及び内閣総理大臣に報告"}
+  - {check: K01-10, item: F650, verdict: pass, quote: "本年10月１日より、基幹インフラ事業者は、特定重要電子計算機のサイバーインシデント（マルウェアの実行、不正アクセス等）やその原因となり得る事象を認知したときは、事業所管大臣及び内閣総理大臣に報告"}
+  - {check: K01-08, item: F651, verdict: fail, quote: "国が入手した脅威情報は可能な限り迅速にサニタイズして提供", reason: "直後の限定が落ちている。原文: \"サニタイズして提供しつつ、秘匿度の高い情報は秘密に指定し\""}
+  - {check: K01-10, item: F651, verdict: fail, quote: "国が入手した脅威情報は可能な限り迅速にサニタイズして提供", reason: "提供先が協議会の構成員である範囲と、秘匿度の高い情報の扱いがない。原文: \"協議会には基幹インフラ事業者を中心に約１００組織が構成員として加入する予定。\""}
+  - {check: K01-08, item: F652, verdict: fail, quote: "As of 11 September 2026, manufacturers are required to report actively exploited vulnerabilities", reason: "対象の範囲を落としている。原文: \"actively exploited vulnerabilities and severe incidents\"（続きは products with digital elements の限定）"}
+  - {check: K01-10, item: F652, verdict: fail, quote: "As of 11 September 2026, manufacturers are required to report actively exploited vulnerabilities", reason: "製造者と対象を「デジタル要素を持つ製品」に限る範囲がない。原文の限定: \"products with digital elements\""}
+  - {check: K01-08, item: F655, verdict: pass, quote: "report certain cybersecurity incidents within 72 hours"}
+  - {check: K01-10, item: F655, verdict: pass, quote: "report certain cybersecurity incidents within 72 hours"}
+  - {check: K01-08, item: F656, verdict: fail, quote: "implementing regulations will not become effective for at least 60 days", reason: "起算点が落ちている。原文: \"will not become effective for at least 60 days after publication in the Federal Register\""}
+  - {check: K01-10, item: F656, verdict: fail, quote: "implementing regulations will not become effective for at least 60 days", reason: "「審査は最長90日」が延長の可能性を落とす。原文: \"can take up to 90 days (or longer if OIRA seeks an extension)\""}
