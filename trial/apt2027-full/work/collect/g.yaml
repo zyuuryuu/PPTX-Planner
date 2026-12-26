@@ -1,0 +1,460 @@
+- id: F401
+  statement: 米欧などの共同勧告は、同じ活動の通称にSalt Typhoonなど5つを挙げている
+  kind: fact
+  source: https://www.ic3.gov/CSA/2025/250827.pdf
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　別名の節
+  as_of: '2025-08-27'
+  quote: commonly referred to as Salt Typhoon, OPERATOR PANDA, RedMike, UNC5807, and GhostEmperor.
+  qualifiers:
+  - 別名:OPERATOR PANDA、RedMike、UNC5807、GhostEmperor
+  - 関係企業:Sichuan Juxinhe、Beijing Huanyu Tianqiong、Sichuan Zhixin Ruijie
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F402
+  statement: 米欧などの共同勧告は、攻撃者が持ち主を問わず境界の機器を狙う可能性があると述べている
+  kind: fact
+  source: https://www.ic3.gov/CSA/2025/250827.pdf
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　Initial access
+  as_of: '2025-08-27'
+  quote: The APT actors may target edge devices regardless of who owns a particular device.
+  qualifiers:
+  - 可能性がある(may)
+  - T1190
+  - 悪用例:CVE-2024-21887、CVE-2024-3400、CVE-2023-20198、CVE-2023-20273、CVE-2018-0171
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F403
+  statement: 米欧などの共同勧告は、攻撃者がルーターの認証先を自分の管理するIPに変えると述べている
+  kind: fact
+  source: https://www.ic3.gov/CSA/2025/250827.pdf
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　Lateral movement
+  as_of: '2025-08-27'
+  quote: Modifying a router's TACACS+ server configuration to point to an APT actor-controlled IP address.
+  qualifiers:
+  - TACACS+の認証情報の取得が目的
+  - T1556
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F404
+  statement: 米欧などの共同勧告は、攻撃者がトンネルで指令と持ち出しを行うことが多いと述べている
+  kind: fact
+  source: https://www.ic3.gov/CSA/2025/250827.pdf
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　Exfiltration
+  as_of: '2025-08-27'
+  quote: The APT actors often use tunnels, such IPsec and GRE, to conduct C2 and exfiltration activities.
+  qualifiers:
+  - 多い(often)
+  - IPsec、GRE
+  - T1572、T1048.003
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F405
+  statement: 米国の政府機関は、Volt Typhoonが正規の管理者資格情報でRDPを主に使うと観測している
+  kind: fact
+  source: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a
+  locator: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a　Lateral Movement
+  as_of: '2024-02-07'
+  quote: Volt Typhoon actors have been observed predominantly employing RDP with compromised valid administrator credentials
+  qualifiers:
+  - 観測(have been observed)
+  - T1021.001
+  - 持ち出しはSMB経由の可能性が高い(T1048)
+  origin: 米国の政府機関
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F406
+  statement: Googleは、UNC5221などが平均393日間、検知されずに潜んだと述べている
+  value: 393
+  unit: 日
+  metric: 検知されずに潜んだ平均日数
+  kind: fact
+  source: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign　UNC5221の手口
+  as_of: '2025-09-24'
+  quote: This, coupled with modifications to the BRICKSTORM backdoor, has enabled them to remain undetected in victim environments for 393 days, on average.
+  qualifiers:
+  - 平均
+  - BRICKSTORMを使う侵入
+  - 中国系と疑われる(suspected China-nexus)
+  - GoogleはSilk Typhoonと同一とはみなしていない
+  origin: Google
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F407
+  statement: Googleは、攻撃者が機器で盗んだとみられる資格情報でvCenterへ移った例を報告している
+  kind: fact
+  source: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign　Lateral movement
+  as_of: '2025-09-24'
+  quote: The actor moved laterally to a vCenter server in the environment using valid credentials, which were likely captured by the malware running on the network appliances.
+  qualifiers:
+  - 可能性が高い(likely)
+  - UNC5221は一貫してVMware vCenterとESXiを狙う
+  - EDRを入れられない機器にバックドアを置く
+  origin: Google
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F408
+  statement: 米国の政府機関は、QTFYを南京の企業XJWに帰属させている
+  kind: fact
+  source: https://www.ic3.gov/CSA/2026/260826.pdf
+  locator: https://www.ic3.gov/CSA/2026/260826.pdf　Background、Introduction
+  as_of: '2026-08-26'
+  quote: The China-linked hacking group QTFY is attributed to Nanjing Xinjiuwei Network Technology Co. (XJW)
+  qualifiers:
+  - 別名:QT、QTCYBER
+  - XJWは国家安全部の部門と取引関係がある
+  - 2018年設立
+  - 標的:防衛産業、通信、地方政府、高等教育など
+  origin: 米国の政府機関
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F409
+  statement: 米国の政府機関は、QTFYの走査基盤が1日で200万件超を処理した例を示している
+  value: 200
+  unit: 万件超
+  metric: QScanが1日に処理した走査と侵入試験の件数
+  kind: fact
+  source: https://www.ic3.gov/CSA/2026/260826.pdf
+  locator: https://www.ic3.gov/CSA/2026/260826.pdf　QScan
+  as_of: '2026-08-26'
+  quote: On a single day in 2024 for example, QScan processed over two million scanning and penetration testing tasks.
+  qualifiers:
+  - 2024年のある1日
+  - 走査と侵入試験の件数
+  - T1595.002
+  origin: 米国の政府機関
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F410
+  statement: 警察庁は、MirrorFaceがVPN機器の弱点や盗んだ認証情報で侵入したとみている
+  kind: fact
+  source: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf　キャンペーンB
+  as_of: '2025-01-08'
+  quote: VPN 機器（クラウド向け仮想アプライアンスを含む）の脆弱性や、何らかの手段で得た認証情報（クライアント証明書を含む）の悪用により侵入されたとみられる事例
+  qualifiers:
+  - 2023年2月頃から
+  - 推定(とみられる)
+  - 対象:半導体、製造、情報通信、学術、航空宇宙
+  - CVE-2023-28461、CVE-2023-27997、CVE-2023-3519
+  origin: 警察庁
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F411
+  statement: 警察庁は、侵入後のADサーバやMicrosoft 365への不正アクセスを把握している
+  kind: fact
+  source: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf　キャンペーンB
+  as_of: '2025-01-08'
+  quote: 侵入後、Active Directory サーバ（以下「AD サーバ」とします。）への侵害、Microsoft 365 への不正アクセス、仮想化サーバへの不正アクセス及び仮想マシンイメージの取得事例を把握しています。
+  qualifiers:
+  - MirrorFace
+  - 仮想化サーバと仮想マシンイメージも対象
+  origin: 警察庁
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F412
+  statement: 米国司法省は、i-Soonがメール1件の侵害に約1万〜7.5万ドルを請求したと主張している
+  value: 10000-75000
+  unit: ドル
+  metric: 侵害したメール1件あたりの請求額
+  kind: fact
+  source: https://www.justice.gov/opa/pr/justice-department-charges-12-chinese-contract-hackers-and-law-enforcement-officers-global
+  locator: https://www.justice.gov/opa/pr/justice-department-charges-12-chinese-contract-hackers-and-law-enforcement-officers-global　起訴の概要
+  as_of: '2025-03-05'
+  quote: charged the MSS and MPS between approximately $10,000 and $75,000 for each email inbox it successfully exploited.
+  qualifiers:
+  - 起訴状の主張
+  - 請求先は国家安全部と公安部
+  - 約
+  - APT27の関係者も起訴
+  origin: 米国司法省
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F413
+  statement: 日米など7か国は、中国企業ITGが他の中国系集団の侵害を可能にしていると指摘した
+  kind: fact
+  source: https://www.npa.go.jp/bureau/cyber/pdf/20261009.pdf
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20261009.pdf　注意喚起の本文
+  as_of: '2026-10-09'
+  quote: '「永信至誠科技集団（Integrity Technology Group: ITG）」が、他の中国関連サイバー攻撃グループが様々なツールや手法を用いて米国や海外の複数セクターの組織のネットワークを侵害することを可能にしていると指摘し'
+  qualifiers:
+  - 大規模ボットネット、VPN基盤、LOTL、侵入ツール群を組み合わせる
+  - 中国政府と関連
+  - 日本を含む7か国が共同署名
+  origin: 警察庁
+  answers:
+  - Q3.1.3
+  verified: false
+- id: F414
+  statement: 米欧などの共同勧告は、稼働中の機器の設定を承認済みの版と比べるよう勧めている
+  kind: fact
+  source: https://www.ic3.gov/CSA/2025/250827.pdf
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　Threat hunting
+  as_of: '2025-08-27'
+  quote: Pull all configurations for running networking equipment and check for differences with latest authorized versions.
+  qualifiers:
+  - 対象:稼働中の全ネットワーク機器
+  - ACL、ローカルアカウント、経路も確認
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.4
+  verified: false
+- id: F415
+  statement: 米欧などの共同勧告は、未承認の宛先へのTACACS+通信を探索の観点に挙げている
+  kind: fact
+  source: https://www.ic3.gov/CSA/2025/250827.pdf
+  locator: https://www.ic3.gov/CSA/2025/250827.pdf　Threat hunting
+  as_of: '2025-08-27'
+  quote: TACACS+ (TCP/49) flows to non-approved IPs or any TACACS+ traffic leaving the management VRF.
+  qualifiers:
+  - TCP/49
+  - 管理用VRFの外に出る通信
+  - パケット取得の設定が承認済みかも確認
+  origin: 米欧日などの政府機関
+  answers:
+  - Q3.1.4
+  verified: false
+- id: F416
+  statement: 米欧などの共同勧告は、特に危険が高い組織に秘匿通信網からの接続を能動的に探すよう勧めている
+  kind: fact
+  source: https://www.ic3.gov/CSA/2026/260423.pdf
+  locator: https://www.ic3.gov/CSA/2026/260423.pdf　Defensive hunting
+  as_of: '2026-04-23'
+  quote: Active hunting – look for connections from IP addresses likely to be part of a covert network of compromised devices.
+  qualifiers:
+  - 最大級か危険が特に高い組織
+  - 固定のIP遮断一覧は効きにくくなる
+  - VPNなどの通常の接続を基準にする
+  origin: 英NCSCなどの政府機関
+  answers:
+  - Q3.1.4
+  verified: false
+- id: F417
+  statement: 米国の政府機関は、Volt Typhoonの探索でWindowsのESENTログに注目するよう勧めている
+  kind: fact
+  source: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a
+  locator: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a　Detection
+  as_of: '2024-02-07'
+  quote: Focus on Windows ESENT logs because certain ESENT Application Log event IDs
+  qualifiers:
+  - Active Directoryのデータベース(ntds.dit)抽出の手がかり
+  - T1003.003
+  - Windowsイベントログの選択的な消去にも注意(T1070.001)
+  origin: 米国の政府機関
+  answers:
+  - Q3.1.4
+  verified: false
+- id: F418
+  statement: Googleは、機器からWindows端末やサーバへのログインを不審とみなすよう勧めている
+  kind: fact
+  source: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign　Hunting
+  as_of: '2025-09-24'
+  quote: Appliances should rarely log in to Windows desktops or servers and any connections should be treated as suspicious.
+  qualifiers:
+  - BRICKSTORMの探索
+  - 機器の管理IP一覧を使い通信記録で指令通信も探す
+  - ESXiはローカルアカウントのSSHログインを監視
+  origin: Google
+  answers:
+  - Q3.1.4
+  verified: false
+- id: F419
+  statement: 警察庁は、普段と違うログがないかという観点で監視するよう勧めている
+  kind: fact
+  source: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_caution.pdf　対策
+  as_of: '2025-01-08'
+  quote: 「普段と違う、違和感のある」ログがないかという観点でログの監視・確認を行ってください。
+  qualifiers:
+  - MirrorFace対策
+  - VPNは海外からの接続や通常と違うUserAgentを確認
+  - ログを集中して保存
+  origin: 警察庁
+  answers:
+  - Q3.1.4
+  verified: false
+- id: F420
+  statement: 警察庁は、ホストを停止か再起動するとサンドボックスの痕跡が消えると述べている
+  kind: fact
+  source: https://www.npa.go.jp/bureau/cyber/pdf/20250108_windowssandbox.pdf
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_windowssandbox.pdf　手口の概要
+  as_of: '2025-01-08'
+  quote: また、ホストコンピュータをシャットダウン又は再起動することにより、サンドボックスの痕跡が消去されることから、マルウェアが実行した動作について事後調査することが困難になります。
+  qualifiers:
+  - MirrorFace
+  - 2023年6月頃から
+  - 見る記録:セキュリティ4648と4688、Hyper-V-Compute 2500、Hyper-V-Worker 301
+  - 4688は監査の事前設定が必要
+  origin: 警察庁
+  answers:
+  - Q3.1.4
+  verified: false
+- id: F421
+  statement: 警察庁は、MirrorFaceがVS Codeの開発トンネルで遠隔操作したことを確認している
+  kind: fact
+  source: https://www.npa.go.jp/bureau/cyber/pdf/20250108_vscode.pdf
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250108_vscode.pdf　概要と痕跡
+  as_of: '2025-01-08'
+  quote: 同ソフトウェアの開発トンネル機能 (Microsoft dev tunnels) を使用することで、遠隔からのコマンド実行を可能にします。
+  qualifiers:
+  - 2024年6月頃から
+  - 探索:セキュリティ5379のvscode-cli、PowerShell/Operational
+  - 通信先:*.devtunnels.ms、*.rel.tunnels.api.visualstudio.com
+  origin: 警察庁
+  answers:
+  - Q3.1.4
+  verified: false
+- id: F422
+  statement: Googleは、2025年に中国系が少なくとも10件の未公開の脆弱性を使ったと分析している
+  value: 10
+  unit: 件以上
+  metric: 中国系の諜報集団が使った未公開の脆弱性の数
+  kind: fact
+  source: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review　PRC-nexus
+  as_of: '2026-03-05'
+  quote: We attributed the use of at least 10 zero-days to assessed PRC-nexus cyber espionage groups.
+  qualifiers:
+  - 少なくとも
+  - 2025年
+  - 2024年の2倍、2023年の12件より少ない
+  - 国家系で最多
+  - 中国系とみなした(assessed)集団
+  origin: Google
+  answers:
+  - Q3.1.5
+  verified: false
+- id: F423
+  statement: Googleは、境界機器を狙った未公開の脆弱性の14件は実態より少ない可能性が高いとしている
+  value: 14
+  unit: 件
+  metric: 境界機器に影響した未公開の脆弱性の数
+  kind: fact
+  source: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review　Edge devices
+  as_of: '2026-03-05'
+  quote: While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale of activity due to inhibited detection capabilities.
+  qualifiers:
+  - 可能性が高い(likely)
+  - 2025年
+  - 全ての攻撃主体の合計で、中国系だけではない
+  - 理由:EDRがなく検知しにくい
+  origin: Google
+  answers:
+  - Q3.1.5
+  verified: false
+- id: F424
+  statement: 研究者のLonerganとPoznanskyは、Salt Typhoonを典型的な諜報とみている
+  kind: fact
+  source: https://warontherocks.com/a-tale-of-two-typhoons-properly-diagnosing-chinese-cyber-threats/
+  locator: https://warontherocks.com/a-tale-of-two-typhoons-properly-diagnosing-chinese-cyber-threats/　本文
+  as_of: '2025-02-25'
+  quote: Salt Typhoon, by all accounts, appears to be a classic — if somewhat breathtaking in scope — case of espionage.
+  qualifiers:
+  - みられる(appears)
+  - 論考
+  - Volt Typhoonは作戦環境の事前準備と区別
+  origin: War on the Rocks(Lonergan、Poznansky)
+  answers:
+  - Q3.1.5
+  verified: false
+- id: F425
+  statement: 米国の情報機関は、中国とロシアが攻撃能力の研究開発と事前の潜入を続けていると評価している
+  kind: fact
+  source: https://www.intelligence.senate.gov/wp-content/uploads/2026/03/ATA-2026-unclassified-16-Mar-FINAL.pdf
+  locator: https://www.intelligence.senate.gov/wp-content/uploads/2026/03/ATA-2026-unclassified-16-Mar-FINAL.pdf　p.16
+  as_of: 2026-03
+  quote: Both countries are continuing their R&D and pre-positioning efforts to advance their premier cyber attack capabilities
+  qualifiers:
+  - 2026年の年次脅威評価
+  - 中国とロシア
+  origin: 米国の情報機関(ODNI)
+  answers:
+  - Q3.1.5
+  verified: false
+- id: F426
+  statement: 米国司法省は、2025年3月の起訴の時点で、中国人の被告は逃亡中だと述べている
+  kind: fact
+  source: https://www.justice.gov/opa/pr/justice-department-charges-12-chinese-contract-hackers-and-law-enforcement-officers-global
+  locator: https://www.justice.gov/opa/pr/justice-department-charges-12-chinese-contract-hackers-and-law-enforcement-officers-global　被告の状況
+  as_of: '2025-03-05'
+  quote: The defendants remain at large
+  qualifiers:
+  - 2025年3月5日時点
+  - 12人を起訴(公安部職員2人、i-Soon従業員、APT27を含む)
+  origin: 米国司法省
+  answers:
+  - Q3.1.5
+  verified: false
+- id: F427
+  statement: Lumenの調査部門は、KVボットネット解体の裏で、別のVolt Typhoonの作戦が育っていたと報告した
+  kind: fact
+  source: https://www.nextgov.com/cybersecurity/2026/10/chinas-volt-typhoon-quietly-built-another-hacking-network-following-us-crackdown-new-findings-say/416848/
+  locator: https://www.nextgov.com/cybersecurity/2026/10/chinas-volt-typhoon-quietly-built-another-hacking-network-following-us-crackdown-new-findings-say/416848/　本文
+  as_of: '2026-10-28'
+  quote: another Volt Typhoon operation was quietly taking shape.
+  qualifiers:
+  - 別の網はSilent Train
+  - 政府、防衛、インフラへの3年の活動
+  - 米国の解体は2023年12月
+  - 報道経由
+  origin: Lumen(Black Lotus Labs、Nextgov報道)
+  answers:
+  - Q3.1.5
+  verified: false
+- id: F428
+  statement: Lawfareの論考は、KVボットネット解体後、姉妹のJDYボットネットが2倍超になったと指摘している
+  value: 2
+  unit: 倍超
+  metric: JDYボットネットの規模の伸び
+  kind: fact
+  source: https://www.lawfaremedia.org/article/china's-private-sector-botnets-are-worth-disrupting
+  locator: https://www.lawfaremedia.org/article/china's-private-sector-botnets-are-worth-disrupting　本文
+  as_of: '2026-09-04'
+  quote: a sister network known as the JDY botnet has more than doubled in size.
+  qualifiers:
+  - 2023年末の解体以降
+  - Lumenの報告に基づく
+  - 論考
+  origin: Lawfare(Tom Uren)
+  answers:
+  - Q3.1.5
+  verified: false
+- id: F429
+  statement: Trellixは、2026年4〜9月に中国の国家系の活動の検知が41.4%減ったと報告した
+  value: 41.4
+  unit: '%'
+  metric: 中国の国家系の活動の減少率
+  kind: fact
+  source: https://www.infosecurity-magazine.com/news/chinese-nation-activity-falls
+  locator: https://www.infosecurity-magazine.com/news/chinese-nation-activity-falls　本文
+  as_of: 2026-11
+  quote: Chinese nation-state threat activity declined by 41.4% in the six months from April to September 2026.
+  qualifiers:
+  - Trellixの観測範囲
+  - 標的、基盤、可視性の変化による可能性がある(may)
+  - 検知の減少は脅威の低下を意味しないと同社は注意
+  - 報道経由
+  origin: Trellix(Infosecurity Magazine報道)
+  answers:
+  - Q3.1.5
+  verified: false

@@ -1,0 +1,17 @@
+- scenario: main-reader
+  expected: 各章の出口で、定めた到達点の通りの状態になる。最後に、日本に及ぶ見込みが大きい二つの侵入と、その推論を述べられる。事実と予測を見分けられ、予測ごとの確度と、当たり外れの決め方を挙げられる
+- scenario: skeptic
+  expected: 「AIによる自律した攻撃こそ重点ではないか」に第3章で、「ロシア系やイラン系を重点から外してよいのか」に第5章で答えを得る。確度が、計算でなく判断であると分かる
+- scenario: summary-only
+  expected: 日本に及ぶ見込みが大きい二つの動きと、その理由を述べられる
+- scenario: titles-and-points
+  expected: 章の要点から結論を、節の要点から章の要点を、スライドの要点から節の要点を述べられる。題に重複がない
+- scenario: mid-entry
+  start: ch4
+  expected: 第4章の入口の状態を、章扉と、第3章のまとめから得られる
+- scenario: talk-through
+  applicable: false
+  reason: 配布して読ませる資料で、口頭の発表をしない
+- scenario: past-feedback
+  applicable: false
+  reason: 過去に受けた指摘がない
