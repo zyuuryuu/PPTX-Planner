@@ -1,0 +1,203 @@
+model: claude-sonnet-5-6
+commit: 62b8c12
+checked:
+- ch1-s1
+- ch1-s4
+- ch2-s2
+- ch2-s5
+- ch2-s8
+- ch4-s6
+- ch5-s6
+- ch6-s8
+- ch6-s12
+- ch6-s14
+- ch7-s1
+- ch7-s10
+- ch7-s11
+- ch7-s12
+- ch7-s14
+- ch8-s1
+- ch8-s9
+- ch9-s8
+- ch10-s4
+- ch10-s6
+- ch10-s9
+- ch11-s4
+- ch11-s6
+- ch11-s8
+results:
+- slide: ch5-s6
+  verdict: fail
+  severity: 中
+  quote: 英国のNCSCは、2027年までに現れる可能性は低いと評価した
+  fact: F208
+  reason: NCSCの対象は「初めから終わりまで自動の高度な攻撃」。「高度な」が抜け、自動の攻撃全般を指すように読める。
+  fix: 英国のNCSCは、初めから終わりまで自動の高度な攻撃が、2027年までに現れる可能性は低いと評価した。
+- slide: ch5-s6
+  verdict: unsure
+  severity: 中
+  quote: 警察庁が紹介した報告は1件で、多くのAPTがその形になったことを示していない。
+  fact: F106
+  reason: factsは「民間企業の報告がある」とするだけで、件数はない。「1件」は反対の証拠を退ける根拠になっている。
+  fix: 原典で件数を確かめる。確かめられなければ「警察庁の紹介は、多くのAPTがその形になったことまでは示していない」とする。
+- slide: ch6-s14
+  verdict: unsure
+  severity: 中
+  quote: ほかの国系については、見通しを集めていない。
+  fact: F230
+  reason: 資料にはイラン系の見通し(F230、ch9-s8)がある。日本の重要インフラの破壊に関する見通し、という限定がないと事実と合わない。
+  fix: 中国系とロシア系のほかは、日本の重要インフラの破壊に関する見通しを集めていない。
+- slide: ch7-s10
+  verdict: unsure
+  severity: 中
+  quote: 2026年9月の公表（受注） 警察庁は、IT労働者が仕事を受注した事例を確認したと述べた
+  fact: F325
+  reason: F325に日付がない。文言は2025年8月の公表(F337)とよく似る。ch7-s12の「2026年は感染と受注」もこの日付に依る。
+  fix: F325の出典の発行日を確かめる。2026年9月でなければ、この行とch7-s12の「と受注」を直す。
+- slide: ch10-s9
+  verdict: fail
+  severity: 中
+  quote: ロシア系は設定の弱い通信機器を世界で狙っている
+  fact: F015
+  reason: 事実の主体はFSB Center 16で、述べたのは米欧などの共同勧告。ロシア系全体に広げ、誰が述べたかも落としている。
+  fix: 米欧などの共同勧告は、FSB Center 16が、設定の弱い通信機器を世界で悪用し続けていると述べている
+- slide: ch4-s6
+  verdict: fail
+  severity: 低
+  quote: 監視用の攻撃ツールを売る業者が、初めて国家系の諜報集団を上回った
+  fact: F633
+  reason: 原文は「従来型の」国家系諜報集団で、「初めて」はGoogleが追跡を始めて以来の意味。どちらの限定も抜けている。
+  fix: 監視用の攻撃ツールを売る業者が、Googleの追跡開始後初めて、従来型の国家系諜報集団を上回った
+- slide: ch6-s12
+  verdict: fail
+  severity: 低
+  quote: 中国系の日本への侵入が、2027年も公表される確度は、やや高い
+  fact: F331
+  reason: 「2027年も」は前年の公表があるように読めるが、同じスライドは2026年に該当する公表がないとする。予測Cの「境界の機器から」の限定もない。
+  fix: 中国系による境界の機器からの日本への侵入が、2027年に公表される確度は、やや高い
+- slide: ch7-s1
+  verdict: fail
+  severity: 低
+  quote: WaterPlumと、IT労働者による活動の一部を、同じ機関が主導すると評価している
+  fact: F444
+  reason: 原文は「中心的な役割を果たしている」。「主導する」はやや強い。本文の「主導すると、警察庁とFBIが評価」も同じ。
+  fix: 同じ機関が中心的な役割を果たしていると評価している
+- slide: ch9-s8
+  verdict: fail
+  severity: 低
+  quote: ESETは、2027年に欧州で、制御装置などへの攻撃が増える見込みだと予測した
+  fact: F230
+  reason: 対象は「インターネットに露出した」制御装置などで、主体はイラン系。露出という限定が抜けている。
+  fix: ESETは、2027年に欧州で、イラン系による、インターネットに露出した制御装置などへの攻撃が増える見込みだと予測した
+- slide: ch9-s8
+  verdict: fail
+  severity: 低
+  quote: 攻撃は対立への反応とみられ、対立が続くかで変わる。
+  fact: F502
+  reason: 勧告が対立への反応とみているのは、攻撃の「激化」。攻撃そのものに広げている。
+  fix: 攻撃の激化は対立への反応とみられ、対立が続くかで変わる。
+- slide: ch10-s6
+  verdict: fail
+  severity: 低
+  quote: 公開機器（外部に公開された機器）
+  fact: F565
+  reason: 原文は「外部公開アセット」。機器より広く、サーバーやシステムなども含みうる。要点の「公開機器」も同じ。
+  fix: 外部に公開した資産(機器やサーバーなど)
+- slide: ch2-s2
+  verdict: unsure
+  severity: 低
+  quote: 北朝鮮系についての公表は、2024年12月、2025年8月、2026年9月にあった
+  fact: F336
+  reason: factsは2026年とするだけで、9月はない。
+  fix: 出典の発行日を確かめる。
+- slide: ch2-s5
+  verdict: unsure
+  severity: 低
+  quote: 警察庁などは2025年1月に、MirrorFaceが機器の脆弱性を悪用したと公表し
+  fact: F331
+  reason: factsに公表の年月がない。
+  fix: 出典の発行日を確かめる。
+- slide: ch2-s8
+  verdict: unsure
+  severity: 低
+  quote: WaterPlum（北朝鮮の集団）の感染は2026年9月に公表された。
+  fact: F336
+  reason: factsは2026年とするだけで、9月はない。ch7-s10の「2026年9月の公表（感染）」も同じ。
+  fix: 出典の発行日を確かめる。
+- slide: ch6-s8
+  verdict: unsure
+  severity: 低
+  quote: 米欧などの共同勧告（2025年8月）
+  fact: F414
+  reason: F414とF415に発表の年月がない。
+  fix: 勧告の発行日を確かめる。
+- slide: ch6-s8
+  verdict: unsure
+  severity: 低
+  quote: 英国のNCSCなどの共同勧告（2026年4月）
+  fact: F416
+  reason: factsに発表の年月がない。
+  fix: 勧告の発行日を確かめる。
+- slide: ch7-s1
+  verdict: unsure
+  severity: 低
+  quote: この評価が触れていない集団 / TraderTraitor、Kimsuky
+  fact: F444
+  reason: factsの引用は該当の1文だけで、評価の文書がこの2集団に触れていないかは判断できない。
+  fix: 原典の全文で確かめる。
+- slide: ch10-s4
+  verdict: unsure
+  severity: 低
+  quote: JAXAへの侵入はVPN装置の脆弱性が起点だった（2024年7月の発表）
+  fact: F554
+  reason: factsに発表の年月がない。
+  fix: 発表日を確かめる。
+- slide: ch10-s4
+  verdict: unsure
+  severity: 低
+  quote: 2021年に公表された、TickによるJAXAなどへの攻撃（「{ch10-s1}」）とは、別の発表である。
+  fact: F554
+  reason: このスライドのfactsにTickの公表がない。
+  fix: ch10-s1の事実と照合する。
+- slide: ch10-s6
+  verdict: unsure
+  severity: 低
+  quote: 国とのつながりが示された集団では、MirrorFaceもメールを使う（「{ch6-s3}」）。
+  fact: F565
+  reason: このスライドのfactsにMirrorFaceのメールの事実がない。
+  fix: ch6-s3の事実と照合する。
+- slide: ch11-s4
+  verdict: unsure
+  severity: 低
+  quote: 出る時期は春頃で、2026年版は3月に出た。
+  fact: F107
+  reason: factsに発行の時期がない。
+  fix: 出典の発行日や刊行の頻度を確かめる。
+- slide: ch11-s4
+  verdict: unsure
+  severity: 低
+  quote: 2026年版は5月19日に出た。
+  fact: F110
+  reason: factsに発行日がない。
+  fix: 出典の発行日や刊行の頻度を確かめる。
+- slide: ch11-s4
+  verdict: unsure
+  severity: 低
+  quote: 2025年10月から2026年3月までの分は、2026年5月28日に出た。
+  fact: F335
+  reason: 対象の期間は一致する。発行日はfactsにない。
+  fix: 出典の発行日や刊行の頻度を確かめる。
+- slide: ch11-s4
+  verdict: unsure
+  severity: 低
+  quote: 2026年は9月に出た。
+  fact: なし
+  reason: このスライドのfactsに警察庁の上半期の情勢がない。
+  fix: 出典の発行日や刊行の頻度を確かめる。
+- slide: ch11-s4
+  verdict: unsure
+  severity: 低
+  quote: 四半期ごとに出る。
+  fact: なし
+  reason: このスライドのfactsにJPCERT/CCの報告がない。
+  fix: 出典の発行日や刊行の頻度を確かめる。
