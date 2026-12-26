@@ -1,0 +1,1018 @@
+- slide: ch1-s1
+  title: 日本で重点として追う二つの侵入
+  point: 中国系と北朝鮮系は日本の例が公表され、公表が続く確度は中国系の侵入がやや高く、北朝鮮系の侵入か受注が高い
+  body:
+    type: text
+    data:
+    - label: 中国系 / 入口
+      text: 境界の機器（VPN機器やルーターなど、社内の網と外部の間に置く機器）
+    - label: 中国系 / 公表された例（事実）
+      text: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した。この攻撃者は、中国の関与が疑われると評価された。
+    - label: 中国系 / この資料の予測（予測）
+      text: C 機器から入る中国系の侵入が日本で公表される。2027年の確度はやや高い（約55〜75%）。
+    - label: 北朝鮮系 / 入口
+      text: 採用と開発者（ソフトウェアの開発や運用を担う従業員）
+    - label: 北朝鮮系 / 公表された例（事実）
+      text: TraderTraitorは、採用前の試験を装ってGincoの従業員に接触した。後に、DMM Bitcoinの暗号資産を盗んだ（FBIなどの発表、報道による）。
+    - label: 北朝鮮系 / 公表された例（事実）
+      text: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受けた（受注した）事例を確認している。件数は示されていない。
+    - label: 北朝鮮系 / この資料の予測（予測）
+      text: E 北朝鮮系の侵入か、IT労働者の受注が日本で公表される。2027年の確度は高い（約80〜90%）。
+    - label: 公表の意味
+      text: 公表の有無は、攻撃の数や被害の大きさを示さない
+    - label: 攻撃者の呼び方
+      text: 「中国系」などの呼び方は、その国とのつながりがあるか疑われると、公的機関か調査会社が評価した攻撃者を指す。APTは、特定の相手を長く狙い、ひそかに侵入を続ける攻撃者を指す。
+  facts:
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  - id: F321
+    statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員に、偽の求人を直接送っていると警告している
+    quote: malicious social engineering campaign conducted by North Korean TraderTraitor cyber actors … directly message DevOps employees at blockchain and cryptocurrency companies with fraudulent employment opportunities.
+  - id: F325
+    statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+    quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+    qualifiers: &id003
+    - 件数は示されていない
+  - id: F331
+    statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+    quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+    qualifiers: &id001
+    - 中国の関与が疑われると評価
+  - id: F332
+    statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+    quote: contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company … under the guise of a pre-employment test located on a GitHub page.
+    qualifiers: &id004
+    - 報道による
+- slide: ch1-s4
+  title: 8件の予測と確度
+  point: 確度は「高い以上」が二つで、「高い」と「やや高い」は三つずつである
+  body:
+    type: text
+    data:
+    - label: A / 予測
+      text: APTに限らない侵入で、脆弱性の悪用が、入口の首位を保つ
+    - label: A / 確度と幅
+      text: 高い（約80〜90%）
+    - label: A / 確信度
+      text: 中くらい
+    - label: A / 判定を示すスライド
+      text: '{ch5-s3}'
+    - label: B / 予測
+      text: 自律した攻撃（初めから終わりまで、人の介入なしに自動で行う攻撃）は、APTの主流にならない
+    - label: B / 確度と幅
+      text: 高い以上（約80%以上）
+    - label: B / 確信度
+      text: 中くらい
+    - label: B / 判定を示すスライド
+      text: '{ch5-s6}'
+    - label: C / 予測
+      text: 中国系による機器からの侵入が、日本で公表される
+    - label: C / 確度と幅
+      text: やや高い（約55〜75%）
+    - label: C / 確信度
+      text: 中くらい
+    - label: C / 判定を示すスライド
+      text: '{ch6-s12}'
+    - label: D / 予測
+      text: 日本の重要インフラは、国家の関与する破壊で止まらない
+    - label: D / 確度と幅
+      text: 高い以上（約80%以上）
+    - label: D / 確信度
+      text: 中くらい
+    - label: D / 判定を示すスライド
+      text: '{ch6-s14}'
+    - label: E / 予測
+      text: 北朝鮮系の日本への侵入か、IT労働者の受注が公表される
+    - label: E / 確度と幅
+      text: 高い（約80〜90%）
+    - label: E / 確信度
+      text: 高い
+    - label: E / 判定を示すスライド
+      text: '{ch7-s12}'
+    - label: F / 予測
+      text: 北朝鮮系の窃取額が、10億ドル以上になる
+    - label: F / 確度と幅
+      text: やや高い（約55〜75%）
+    - label: F / 確信度
+      text: 低い
+    - label: F / 判定を示すスライド
+      text: '{ch7-s14}'
+    - label: G / 予測
+      text: 戦争が続く間に限り、ロシア系がウクライナの組織への攻撃を続ける
+    - label: G / 確度と幅
+      text: 高い（約80〜90%）
+    - label: G / 確信度
+      text: 中くらい
+    - label: G / 判定を示すスライド
+      text: '{ch8-s9}'
+    - label: H / 予測
+      text: イラン系が、産業用の制御装置（工場や水道などの設備を動かす装置）への攻撃を続ける
+    - label: H / 確度と幅
+      text: やや高い（約55〜75%）
+    - label: H / 確信度
+      text: 中くらい
+    - label: H / 判定を示すスライド
+      text: '{ch9-s8}'
+    - label: 予測の主体と期間
+      text: 8件とも、2027年についてのこの資料の予測である
+    - label: 確率の幅
+      text: 確度の幅は、英国政府が使う確率の物差しに基づく
+  facts:
+  - id: F203
+    statement: ESETは、完全に自律したAPTの攻撃が2027年に主流となる可能性は低いと予測している
+    quote: Fully autonomous campaigns by advanced persistent threat (APT) groups are unlikely to become the norm in 2027,
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+- slide: ch2-s2
+  title: 予測の出発点にした過去の頻度
+  point: 日本の機関が攻撃者を名指しした公表は、2019年と2020年になく、2021年から2025年までは毎年あった
+  body:
+    type: text
+    data:
+    - label: 2019年と2020年 / 名指しの公表
+      text: なし
+    - label: 2021年から2025年までの各年 / 名指しの公表
+      text: あり
+    - label: 一覧の範囲
+      text: 警察庁が、日本の機関による公表を2026年上半期までまとめた一覧による
+    - label: 数えたもの
+      text: 数えたのは、公表の有無である。名指しの公表は、起きた攻撃の数ではない。
+    - label: 予測C（中国系の日本への侵入が公表される） / この資料の判断
+      text: 機器への侵入に限ると、公表は2023年から2026年までの4年のうち2年である（「{ch6-s10}」）。出発点を約半分とみる。2022年以前は確かめていない。
+    - label: 予測E（北朝鮮系の日本への侵入か受注が公表される） / 事実
+      text: 北朝鮮系についての公表は、2024年12月、2025年8月、2026年9月にあった
+    - label: 予測E（北朝鮮系の日本への侵入か受注が公表される） / この資料の判断
+      text: 公表は3年続けてある。出発点を高いとみる。
+    - label: 頻度を数えた予測
+      text: A、C、E、Fの4件である。Aは首位の続いた年数、Fは10億ドルを超えた年数を数えた。
+    - label: 頻度を数えていない予測
+      text: B、D、G、Hの4件である。B、G、Hは直近の報告と専門の機関による見通し、Dは過去に例がないことを出発点とした。
+  facts:
+  - id: F120
+    statement: 警察庁などは、北朝鮮系のTraderTraitorが、DMM Bitcoinから約482億円の暗号資産を盗んだと特定した
+    quote: 北朝鮮を背景とするサイバー攻撃グループ「TraderTraitor」（トレイダートレイター）が、暗号資産関連事業者「株式会社DMMBitcoin」から約482億円相当の暗号資産を窃取したことを特定したと公表しました。
+  - id: F336
+    statement: 警察庁などは2026年に、北朝鮮のWaterPlumが、日本を含む100以上の国と地域でIT技術者の端末をマルウェアに感染させたと公表した
+    quote: WaterPlum は、我が国を含む 100 以上の国と地域において、3 万台以上とみられる端末に対しマルウェアを感染させ、7 千件以上の暗号資産ウォレット情報を窃取しています。
+  - id: F550
+    statement: 警察庁の一覧では、名指しの公表が2021年から2025年まで毎年あり、2019年と2020年にはない
+    quote: 表の年月日は、2017年12月20日、2018年12月21日、2021年4月22日、2021年7月19日、2022年10月14日、2023年9月27日、2024年7月9日、2024年12月24日、2025年8月27日
+    qualifiers:
+    - 2026年上半期までの一覧
+- slide: ch2-s5
+  title: 確度をやや高いに留めた二つの予測
+  point: この資料は、公表のない年がある予測Cと、大口の事案に頼る予測Fの確度を、やや高いに留めた
+  body:
+    type: text
+    data:
+    - label: 予測C / 根拠の事実
+      text: 警察庁などは2023年に、中国を背景とするBlackTechが、機器の弱い点を突いて侵入すると公表した
+    - label: 予測C / 根拠の事実
+      text: 警察庁などは2025年1月に、MirrorFaceが機器の脆弱性を悪用したと公表し、中国の関与が疑われると評価した
+    - label: 予測C / 反対の証拠
+      text: 集めた事実には、日本への侵入の公表を欠く年がある（「{ch6-s10}」）
+    - label: 予測C / 確度の決め方（この資料の判断）
+      text: 過去の頻度は約半分である。中国系についての国際勧告への署名が、2024年から毎年続くことで上げた。公表のない年があるため、「やや高い（約55〜75%）」に留めた。
+    - label: 予測F / 根拠の事実
+      text: 暗号資産の流れを調べるTRM Labsの集計では、北朝鮮の窃取額は2026年に74.1億ドルに増えた。この額は12月7日までの分で、報道による。
+    - label: 予測F / 反対の証拠
+      text: 74.1億ドルのうち63.6億ドルを、10月に起きた取引所Binanceからの窃取1件が占める（報道による）
+    - label: 予測F / 確度の決め方（この資料の判断）
+      text: 10億ドルを超えた年が多いことを出発点とし、1件が額の多くを占めるため「やや高い（約55〜75%）」に留めた
+  facts:
+  - id: F009
+    statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+    quote: the amount stolen through North Korean hacking operations reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.
+    qualifiers: &id002
+    - 2026年12月7日まで
+    - 報道による
+  - id: F010
+    statement: TRM Labsは、北朝鮮の窃取額が2026年に急増した主因を、10月に起きたBinanceからの63.6億ドルの窃取とみている
+    quote: The sharp increase was largely due to the $6.36 billion theft from cryptocurrency exchange Binance in October.
+    qualifiers: &id005
+    - 報道による
+  - id: F011
+    statement: Chainalysisは、北朝鮮が2025年に少なくとも20.2億ドルの暗号資産を盗んだと集計した
+    quote: North Korean hackers stole at least $2.02 billion in cryptocurrency
+  - id: F331
+    statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+    quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+    qualifiers: *id001
+  - id: F334
+    statement: 警察庁などは2023年に、中国を背景とするBlackTechが、日本を含む地域を標的に、ネットワーク機器の脆弱な点を突いて侵入すると公表した
+    quote: 初期侵入の手口は、インターネットに接続されたネットワーク機器に対し、ソフトウェアの脆弱性を狙うほか、ネットワークの設定の不十分さ、サポートの切れた機器やソフトウェアなど、さまざまな脆弱な点を攻撃するというものだ。
+  - id: F464
+    statement: Ellipticは、2025年より前の最多年を2022年の13.5億ドルとしている
+    quote: the previous record year was 2022, when $1.35 billion in cryptoassets were stolen
+  - id: F546
+    statement: 警察庁とNISCは2024年7月、APT40に関する国際勧告に共同署名した
+    quote: 警察庁及び NISC が、米国、英国、カナダ、ニュージーランド、ドイツ及び韓国の関係機関とともに、豪州通信電子局豪州サイバーセキュリティセンターが作成した APT40 に関する国際アドバイザリーの共同署名に参加。
+  - id: F547
+    statement: 日本は2025年8月、中国系のSalt Typhoonに関する国際勧告に共同署名した
+    quote: 中国を背景とするサイバー攻撃グループ「Salt Typhoon」によるサイバー攻撃に関する国際アドバイザリーの共同署名に参加。
+  - id: F549
+    statement: 日本は2026年10月、中国の攻撃集団を支援する企業の国際勧告に共同署名した
+    quote: 警察庁及び国家サイバー統括室(NCO)は、米国が作成した国際アドバイザリー
+  - id: F685
+    statement: Chainalysisの集計では、北朝鮮系による2023年の窃取額は6.605億ドルだった
+    quote: Those figures are significant increases after 2023 saw $660.50 million stolen in 20 attacks.
+  - id: F686
+    statement: Chainalysisの集計では、北朝鮮系による2024年の窃取額は13.4億ドルだった
+    quote: stealing $1.34 billion across 47 incidents in 2024
+- slide: ch2-s8
+  title: 予測ごとの確信度
+  point: 公的機関の公表が続く予測Eの確信度を高く、会社の集計だけに頼る予測Fの確信度を低くした
+  body:
+    type: text
+    data:
+    - label: 高い / 決め方
+      text: 公的機関の公表が複数あり、続いている
+    - label: 高い / 該当する予測と根拠
+      text: 予測E。IT労働者のなりすましは2025年8月、WaterPlum（北朝鮮の集団）の感染は2026年9月に公表された。
+    - label: 中くらい / 決め方
+      text: 主に1社の集計か他社の予測に頼る。または、公的機関の公表があっても、続くかが分からない。
+    - label: 中くらい / 該当する予測と根拠
+      text: 予測A・B・C・D・G・Hの6件
+    - label: 低い / 決め方
+      text: 会社の集計だけに頼り、1件で大きく動く
+    - label: 低い / 該当する予測と根拠
+      text: 予測F。TRM Labsの集計は、2025年の18.2億ドルから2026年の74.1億ドルに動いた。2026年の額は12月7日までの分で、報道による。1件が額の多くを占める（「{ch2-s5}」）。
+    - label: 確信度の意味
+      text: 英国政府は、確信度を、推定の基になる情報の堅さと安定性と説明している
+    - label: 三つの段の区切り
+      text: この資料の判断で決めた
+  facts:
+  - id: F009
+    statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+    quote: the amount stolen through North Korean hacking operations reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.
+    qualifiers: *id002
+  - id: F336
+    statement: 警察庁などは2026年に、北朝鮮のWaterPlumが、日本を含む100以上の国と地域でIT技術者の端末をマルウェアに感染させたと公表した
+    quote: WaterPlum は、我が国を含む 100 以上の国と地域において、3 万台以上とみられる端末に対しマルウェアを感染させ、7 千件以上の暗号資産ウォレット情報を窃取しています。
+  - id: F337
+    statement: 政府は2025年8月に、北朝鮮のIT労働者が日本人になりすまし、日本企業などの仲介サイトで業務を受注した事例を確認したと公表した
+    quote: 北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務の受発注のためのオンラインのプラットフォーム
+  - id: F606
+    statement: 英国政府は、分析の確信度を、推定の基になる情報の堅さと安定性と説明している
+    quote: analytical confidence reflects the soundness and stability of the foundations
+- slide: ch4-s6
+  title: 未公開の脆弱性が悪用された数
+  point: Googleが2025年に悪用を確認した未公開の脆弱性は90件で、48%が企業向けの製品に関わった
+  body:
+    type: text
+    data:
+    - label: 悪用を確認した総数
+      text: 90件（Google、2025年）
+    - label: 内訳（企業向けの製品に関わったもの）
+      text: 90件の48%
+    - label: 内訳（境界の機器）
+      text: 14件（数の限界は「{ch3-s5}」）
+    - label: 内訳の読み方
+      text: 二つの内訳は、重なりの有無が分からないため、足し合わせない
+    - label: 使った主体
+      text: 監視用の攻撃ツールを売る業者が、初めて国家系の諜報集団を上回った（Googleが、悪用した者を特定した件数）
+    - label: 予測に使う材料
+      text: 予測A（入口の首位は脆弱性の悪用）と、予測C（中国系の日本への侵入が公表される）に使う
+  facts:
+  - id: F629
+    statement: Googleは、2025年に実際に悪用された未公開の脆弱性を90件確認した
+    quote: Google Threat Intelligence Group (GTIG) tracked 90 zero-day vulnerabilities exploited in-the-wild in 2025.
+  - id: F630
+    statement: Googleの集計では、2025年に悪用された未公開の脆弱性は、48%が企業向け製品に関わった
+    quote: We identified 43 (48%) zero-days in enterprise software and appliances in 2025, up from 36 (46%) in 2024.
+  - id: F631
+    statement: Googleは、2025年に悪用された未公開の脆弱性が、境界の機器で14件あったと確認した
+    quote: While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale of activity due to inhibited detection capabilities.
+  - id: F633
+    statement: Googleは、未公開の脆弱性を使った件数で、監視ツールの業者が、初めて国家系の諜報集団を上回ったとする
+    quote: For the first time since we began tracking zero-day exploitation, we attributed more zero-days to CSVs than to traditional state-sponsored cyber espionage groups.
+- slide: ch5-s6
+  title: 自律した攻撃に関する予測
+  point: 2027年に、自律した攻撃がAPTの主流にならない確度は、高い以上である
+  body:
+    type: text
+    data:
+    - label: 予測B
+      text: 2027年に、初めから終わりまで人の介入のない攻撃は、APTの主流にならない。主流は、多くのAPTがその形で攻撃する状態を指す。
+    - label: 確度（当たる見込み）
+      text: 高い以上（約80%以上）
+    - label: 確信度（根拠の確かさ）
+      text: 中くらい。根拠の多くは他社の予測と評価であり、攻撃の数を調べた統計ではない。
+    - label: 根拠
+      text: ESETは、2027年に主流となる可能性は低いと予測している。英国のNCSCは、2027年までに現れる可能性は低いと評価した。
+    - label: 反対の証拠
+      text: Googleは、脆弱性の発見と悪用を全て自動で行った攻撃者を確認した。警察庁は、国家を背景とする集団が人の介入なしに攻撃したとの、民間の報告を紹介している。
+    - label: 反対の証拠への答え
+      text: Googleの例は、脆弱性の発見と悪用の範囲である。警察庁が紹介した報告は1件で、多くのAPTがその形になったことを示していない。
+    - label: 前提
+      text: 攻撃者が、検知を避けることを重んじ続ける
+    - label: 確度を下げる兆候
+      text: 人の介入がないAPTの攻撃を、Google、Mandiant、NCSCのうち二つ以上が報告する。このとき、確度を「やや高い」（約55〜75%）に下げる。
+    - label: 当たり
+      text: Google、Mandiant、NCSCのどれも、2028年3月までに2027年の主流と評価しない。何も述べない場合も当たりに数える。
+    - label: 外れ
+      text: 同じ期限までに、3者のうち一つでも、2027年の主流と評価する
+  facts:
+  - id: F101
+    statement: Googleの脅威分析部門は、LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を初めて確認した
+    quote: In the past quarter, GTIG identified threat actors using LLM frameworks to fully automate vulnerability discovery and exploitation without a human in the loop for the first time.
+  - id: F106
+    statement: 警察庁は、国家を背景とする集団がAIで人の介入なしに攻撃したとする民間の報告を紹介している
+    quote: 国家を背景とするサイバー攻撃グループがＡＩを利用し、人間の介入なしにサイバー攻撃を実施したとの民間企業の報告がある。
+  - id: F203
+    statement: ESETは、完全に自律したAPTの攻撃が2027年に主流となる可能性は低いと予測している
+    quote: Fully autonomous campaigns by advanced persistent threat (APT) groups are unlikely to become the norm in 2027,
+  - id: F207
+    statement: Googleは、諜報を担う国家系の集団は、検知を避けるため、速く派手な自動化を使わないことが多いと述べている
+    quote: While state-sponsored espionage actors often avoid loud, hyper-fast automated scripts that risk triggering alarms and blowing their long-term stealth, cybercriminals tend to go all-in on autonomous velocity.
+  - id: F208
+    statement: 英国のNCSCは、初めから終わりまで自動の高度な攻撃が2027年までに現れる可能性は低いと評価した
+    quote: The development of fully automated, end-to-end advanced cyber attacks is unlikely to 2027.
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+- slide: ch6-s8
+  title: 通信機器で見る設定と通信
+  point: 米欧などの共同勧告は、稼働中の機器について、設定を承認済みの版と比べるよう勧めている
+  body:
+    type: text
+    data:
+    - label: 稼働中の機器設定 / 不審とみる状態
+      text: 取り出した設定が、承認済みの最新版と違う
+    - label: 稼働中の機器設定 / 出典の機関
+      text: 米欧などの共同勧告（2025年8月）
+    - label: 機器からの認証の通信 / 不審とみる状態
+      text: TACACS+（TCP/49）の通信が、承認していない宛先に向かう
+    - label: 機器からの認証の通信 / 出典の機関
+      text: 米欧などの共同勧告（2025年8月）
+    - label: 外からの接続 / 不審とみる状態
+      text: 接続元のIPアドレスが、秘匿の通信網に属する可能性が高い
+    - label: 外からの接続 / 出典の機関
+      text: 英国のNCSCなどの共同勧告（2026年4月）。特に危険が高い組織に、能動的に探すよう勧めている。
+    - label: 見る順（この資料の提案）
+      text: 稼働中の機器設定を、最初に見る手がかりとする
+  facts:
+  - id: F414
+    statement: 米欧などの共同勧告は、稼働中の機器について、設定を承認済みの版と比べるよう勧めている
+    quote: Pull all configurations for running networking equipment and check for differences with latest authorized versions.
+  - id: F415
+    statement: 米欧などの共同勧告は、承認していない宛先への認証の通信を、探索の観点に挙げている
+    quote: TACACS+ (TCP/49) flows to non-approved IPs or any TACACS+ traffic leaving the management VRF.
+  - id: F416
+    statement: 英国のNCSCなどの共同勧告は、特に危険が高い組織に、秘匿の通信網からの接続を能動的に探すよう勧めている
+    quote: Active hunting – look for connections from IP addresses likely to be part of a covert network of compromised devices.
+- slide: ch6-s12
+  title: 中国系の侵入が公表される見込み
+  point: 中国系の日本への侵入が、2027年も公表される確度は、やや高い
+  body:
+    type: text
+    data:
+    - label: 予測C
+      text: 2027年に、中国系による境界の機器からの日本への侵入が、日本の公的機関により公表される
+    - label: 確度（当たる見込み）
+      text: やや高い（約55〜75%）
+    - label: 確信度（根拠の確かさ）
+      text: 中くらい。公的機関の公表に基づくが、公表のない年がある。
+    - label: 根拠
+      text: 過去の頻度は、4年のうち2年である（2023年のBlackTech、2025年のMirrorFace）。BlackTechは中国を背景とし、MirrorFaceは中国の関与が疑われる。
+    - label: 確度の決め方
+      text: 出発点を約半分とみる。日本の機関は、中国系についての国際勧告に2024年から毎年署名している。公表の動きが続くとみて、確度を上げた。
+    - label: 反対の証拠
+      text: 集めた事実では、2024年と2026年に、該当する日本への侵入の公表がない
+    - label: 前提
+      text: 中国が情報収集の目的を変えず、台湾をめぐる武力の衝突が起きない
+    - label: 確度を下げる兆候
+      text: 2027年9月末まで、該当する公表がない。このとき、確度を「低い」（約25〜35%）に下げる。
+    - label: 当たり
+      text: 2027年に、日本の公的機関が、機器から入る中国系の侵入を公表する（侵入の年は問わない）
+    - label: 外れ
+      text: 2027年に、該当する公表がない
+  facts:
+  - id: F007
+    statement: 米国の共同勧告は、中国系の集団QTFYが、未公開と公開済みの脆弱性で侵入すると述べている
+    quote: QTFY actors exploit zero-day and N-day vulnerabilities to gain initial access to victim networks.
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  - id: F307
+    statement: Googleは2025年に、中国系の作戦量が2026年も他国を上回り、境界の機器と未公開の脆弱性を狙うと予測した
+    quote: 'China: The volume of China-nexus cyber operations is expected to continue surpassing that of other nations. They will prioritize stealthy operations, aggressively targeting edge devices and exploiting zero-day vulnerabilities.'
+  - id: F331
+    statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+    quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+    qualifiers: *id001
+  - id: F334
+    statement: 警察庁などは2023年に、中国を背景とするBlackTechが、日本を含む地域を標的に、ネットワーク機器の脆弱な点を突いて侵入すると公表した
+    quote: 初期侵入の手口は、インターネットに接続されたネットワーク機器に対し、ソフトウェアの脆弱性を狙うほか、ネットワークの設定の不十分さ、サポートの切れた機器やソフトウェアなど、さまざまな脆弱な点を攻撃するというものだ。
+  - id: F546
+    statement: 警察庁とNISCは2024年7月、APT40に関する国際勧告に共同署名した
+    quote: 警察庁及び NISC が、米国、英国、カナダ、ニュージーランド、ドイツ及び韓国の関係機関とともに、豪州通信電子局豪州サイバーセキュリティセンターが作成した APT40 に関する国際アドバイザリーの共同署名に参加。
+  - id: F547
+    statement: 日本は2025年8月、中国系のSalt Typhoonに関する国際勧告に共同署名した
+    quote: 中国を背景とするサイバー攻撃グループ「Salt Typhoon」によるサイバー攻撃に関する国際アドバイザリーの共同署名に参加。
+  - id: F549
+    statement: 日本は2026年10月、中国の攻撃集団を支援する企業の国際勧告に共同署名した
+    quote: 警察庁及び国家サイバー統括室(NCO)は、米国が作成した国際アドバイザリー
+- slide: ch6-s14
+  title: 重要インフラの破壊に関する予測
+  point: 2027年に、国家の関与する破壊で、日本の重要インフラが止まらない確度は、高い以上である
+  body:
+    type: text
+    data:
+    - label: 予測D
+      text: 2027年に、国家の関与する破壊で、日本の重要インフラが止まることはない
+    - label: 確度（当たる見込み）
+      text: 高い以上（約80%以上）
+    - label: 確信度（根拠の確かさ）
+      text: 中くらい。日本で止まった例は見つからないが、集めた事実の範囲に限る。
+    - label: 根拠
+      text: 国家の関与する破壊で日本の重要インフラが止まった例は、集めた事実にない。ESETは、中国系は諜報を重視し、ロシア系は戦争が続く間ウクライナを狙うと予測した。
+    - label: 根拠の範囲
+      text: 主な根拠は、過去に例がないことである。ほかの国系については、見通しを集めていない。
+    - label: 反対の証拠
+      text: 米国の政府機関は、Volt Typhoonの標的は通常の諜報に合わないと、高い確信度で評価した。日本で同じ例は、集めた事実にない。
+    - label: 前提
+      text: 攻撃者が、日本では破壊より諜報を重んじ続け、台湾をめぐる武力の衝突が起きない
+    - label: 確度を下げる兆候
+      text: 日本の重要インフラで、破壊の準備とみられる長い潜伏が公表される。このとき、確度を「やや高い」（約55〜75%）に下げる。
+    - label: 当たり
+      text: 2028年1月末までに、日本の公的機関が、2027年の該当する停止を公表しない
+    - label: 外れ
+      text: 日本の公的機関が、2027年の該当する停止を公表する（期限の後も同じ）
+  facts:
+  - id: F005
+    statement: 米国の政府機関は、Volt Typhoonが選ぶ標的は通常の諜報と合わないと、高い確信度で評価している
+    quote: assess with high confidence … Volt Typhoon's choice of targets and pattern of behavior is not consistent with traditional cyber espionage or intelligence gathering operations
+  - id: F201
+    statement: ESETは、中国系の集団が、2027年も破壊より諜報を重視すると予測している
+    quote: China-aligned groups are expected to maintain their strategic focus on espionage rather than disruptive operations.
+  - id: F202
+    statement: ESETは、2027年も、ロシア系の集団がウクライナの組織への破壊と諜報を続ける見込み(likely)だと予測している
+    quote: Russia-aligned groups will likely keep targeting Ukrainian organizations for sabotage and espionage
+    qualifiers: &id006
+    - 戦争が続く間
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  - id: F425
+    statement: 米国の情報機関は、中国とロシアが攻撃能力の研究開発と事前の潜入を続けていると評価している
+    quote: Both countries are continuing their R&D and pre-positioning efforts to advance their premier cyber attack capabilities
+- slide: ch7-s1
+  title: 北朝鮮系の主な集団と役割
+  point: 警察庁とFBIは、WaterPlumと、IT労働者による活動の一部を、同じ機関が主導すると評価している
+  body:
+    type: text
+    data:
+    - label: 主導する機関 / 313総局
+      text: 朝鮮労働党の軍需工業部にある組織。WaterPlumの攻撃と、IT労働者による活動の一部を主導すると、警察庁とFBIが評価している。
+    - label: 313総局が主導 / WaterPlum
+      text: IT技術者の端末を、マルウェアに感染させる
+    - label: 313総局が主導（一部の活動） / IT労働者
+      text: 日本人になりすまして、業務を受注する
+    - label: この評価が触れていない集団 / TraderTraitor
+      text: 暗号資産企業で開発と運用を担う従業員を狙う
+    - label: この評価が触れていない集団 / Kimsuky
+      text: QRコードを使う標的型メールで、認証情報を狙う（2025年時点）
+    - label: ランサムウェア / Medusa
+      text: Symantecは、米国の医療と非営利の4組織への攻撃に、北朝鮮系も使うMedusaが使われたと報告した。全てが北朝鮮系の攻撃かは不明である。
+  facts:
+  - id: F012
+    statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員を狙ったと述べている
+    quote: targeting development operations (DevOps) employees of blockchain and cryptocurrency companies
+  - id: F444
+    statement: 警察庁とFBIは、WaterPlumと、IT労働者による活動の一部を、同じ313総局が主導すると評価している
+    quote: 警察庁と FBI は、WaterPlum によるサイバー攻撃と北朝鮮 IT 労働者による一部の外貨獲得活動は、どちらも朝鮮労働党中央委員会軍需工業部 313 総局が中心的な役割を果たしていると評価しています。
+  - id: F455
+    statement: FBIは、北朝鮮系のKimsukyがQRコードを使う標的型メールで、認証情報を狙うと警告している
+    quote: the North Korean state-sponsored cyber threat group Kimsuky … Kimsuky actors have targeted think tanks, academic institutions, and both U.S. and foreign government entities
+    qualifiers:
+    - 2025年時点
+  - id: F457
+    statement: Symantecは、米国の医療と非営利の4組織への攻撃に、北朝鮮系も使うランサムウェアMedusaの使用を報告した
+    quote: attacks against four healthcare and non-profit organizations in the U.S. since the beginning of November 2025.
+    qualifiers:
+    - 全てが北朝鮮系の攻撃かは不明
+- slide: ch7-s10
+  title: 続いた公表からの推論
+  point: 日本の機関は、DMM Bitcoinからの窃取、IT労働者の受注、WaterPlumの感染を続けて公表した
+  body:
+    type: text
+    data:
+    - label: 2024年12月の公表（窃取）
+      text: TraderTraitorが、DMM Bitcoinから約482億円の暗号資産を盗んだ
+    - label: 2025年8月の公表（受注）
+      text: IT労働者が日本人になりすまし、業務を受注した
+    - label: 2026年9月の公表（感染）
+      text: WaterPlumが、日本を含む100以上の国と地域で、IT技術者の端末を感染させた
+    - label: 2026年9月の公表（受注）
+      text: 警察庁は、IT労働者が仕事を受注した事例を確認したと述べた
+    - label: 言えること（この資料の判断）
+      text: 公表は、3年続いた。このため、北朝鮮系の予測E（「{ch7-s12}」）を、中国系の予測C（「{ch6-s12}」）より高い確度とした。
+    - label: まだ言えないこと（この資料の判断）
+      text: 活動の増減は分からない。受注の件数は示されておらず、公表の対象も、窃取と受注と感染で違う。
+  facts:
+  - id: F120
+    statement: 警察庁などは、北朝鮮系のTraderTraitorが、DMM Bitcoinから約482億円の暗号資産を盗んだと特定した
+    quote: 北朝鮮を背景とするサイバー攻撃グループ「TraderTraitor」（トレイダートレイター）が、暗号資産関連事業者「株式会社DMMBitcoin」から約482億円相当の暗号資産を窃取したことを特定したと公表しました。
+  - id: F325
+    statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+    quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+    qualifiers: *id003
+  - id: F336
+    statement: 警察庁などは2026年に、北朝鮮のWaterPlumが、日本を含む100以上の国と地域でIT技術者の端末をマルウェアに感染させたと公表した
+    quote: WaterPlum は、我が国を含む 100 以上の国と地域において、3 万台以上とみられる端末に対しマルウェアを感染させ、7 千件以上の暗号資産ウォレット情報を窃取しています。
+  - id: F337
+    statement: 政府は2025年8月に、北朝鮮のIT労働者が日本人になりすまし、日本企業などの仲介サイトで業務を受注した事例を確認したと公表した
+    quote: 北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務の受発注のためのオンラインのプラットフォーム
+- slide: ch7-s11
+  title: 摘発と検知の強化による変化
+  point: 摘発と検知の強化は、IT労働者の活動を止めず、協力者を使う形に変えたと、この資料はみる
+  body:
+    type: text
+    data:
+    - label: 別の見方 / 内容
+      text: 摘発と検知の強化で、IT労働者の活動が減る
+    - label: 別の見方 / 手がかり（事実）
+      text: 各国は共同で、身分証明書の厳格な審査や対面での面接を、企業に求めた
+    - label: 別の見方 / 手がかり（事実）
+      text: FBIは、従業員への暗号資産払いの取り決めに注意するよう勧めた
+    - label: 別の見方 / 確度の見直し（この資料の判断）
+      text: 手がかりは対策の呼びかけであり、活動が減ったことを示す統計は見つからない。予測Eの確度は、公表の有無（「{ch7-s12}」）だけで見直す。
+    - label: この資料の見方 / 内容（判断）
+      text: IT労働者の活動は、形を変えて続く
+    - label: この資料の見方 / 根拠（事実）
+      text: FBIは、IT労働者が摘発や検知の強化に対抗し、協力者の利用を増やしていると述べた
+    - label: この資料の見方 / 別の見方を採らない理由（判断）
+      text: 協力者を使う例が増えたことは、活動が止まらずに形を変えたことを示すとみる
+  facts:
+  - id: F326
+    statement: 各国が共同で出した注意喚起は、企業に、身分証明書の厳格な審査や対面での面接による本人確認の強化を求めている
+    quote: 各国の企業に対して北朝鮮 IT 労働者の手口に対抗するため、本人確認手続の強化（身分証明書の厳格な審査、対面面接の義務等）や … 不審なアカウントの探知（異常な情報の登録が通知されるシステムの導入等）といった対策を引き続き強化するように求めるとともに、
+  - id: F451
+    statement: FBIは、IT労働者が摘発や検知の強化に対抗し、協力者の利用を増やしていると述べている
+    quote: ITWs are increasingly using facilitators to counter improved private sector detections and law enforcement actions.
+  - id: F454
+    statement: FBIは、従業員への暗号資産払いの取り決めに注意するよう勧めている
+    quote: Beware of agreements to pay employees using virtual currency
+- slide: ch7-s12
+  title: 北朝鮮系の侵入か受注が公表される見込み
+  point: 北朝鮮系の日本への侵入か受注が、2027年も公表される確度は高い
+  body:
+    type: text
+    data:
+    - label: 予測E
+      text: 2027年に、北朝鮮系による採用か開発者を通じた日本への侵入か、IT労働者の受注が、日本の公的機関により公表される
+    - label: 確度（当たる見込み）
+      text: 高い（約80〜90%）
+    - label: 確信度（根拠の確かさ）
+      text: 高い。公的機関の公表が、3年続けてある。
+    - label: 根拠
+      text: 2024年にGincoの従業員への接触（報道による）、2025年にIT労働者の受注が公表された。2026年は、WaterPlumによる感染である。
+    - label: 反対の証拠
+      text: 2024年は窃取、2025年は受注、2026年は感染と受注で、毎年続く種類がない。侵入だけに限れば、公表のない年がある。侵入だけの確度は示していない。
+    - label: 前提
+      text: 制裁が続き、北朝鮮が外貨を必要とし続ける
+    - label: 確度を下げる兆候
+      text: 2027年9月末まで、該当する公表がない。このとき、確度を「やや高い」（約55〜75%）に下げる。
+    - label: 当たり
+      text: 2027年に、日本の公的機関が、該当する侵入かIT労働者の受注のどちらかを公表する
+    - label: 外れ
+      text: 2027年に、どちらの公表もない
+  facts:
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  - id: F325
+    statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+    quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+    qualifiers: *id003
+  - id: F332
+    statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+    quote: contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company … under the guise of a pre-employment test located on a GitHub page.
+    qualifiers: *id004
+  - id: F336
+    statement: 警察庁などは2026年に、北朝鮮のWaterPlumが、日本を含む100以上の国と地域でIT技術者の端末をマルウェアに感染させたと公表した
+    quote: WaterPlum は、我が国を含む 100 以上の国と地域において、3 万台以上とみられる端末に対しマルウェアを感染させ、7 千件以上の暗号資産ウォレット情報を窃取しています。
+  - id: F337
+    statement: 政府は2025年8月に、北朝鮮のIT労働者が日本人になりすまし、日本企業などの仲介サイトで業務を受注した事例を確認したと公表した
+    quote: 北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務の受発注のためのオンラインのプラットフォーム
+- slide: ch7-s14
+  title: 窃取額に関する予測
+  point: 2027年の窃取額が、10億ドル以上になる確度は、やや高い
+  body:
+    type: text
+    data:
+    - label: 予測F
+      text: 2027年に、北朝鮮系による暗号資産の窃取額が、10億ドル以上になる
+    - label: 確度（当たる見込み）
+      text: やや高い（約55〜75%）
+    - label: 確信度（根拠の確かさ）
+      text: 低い。会社の集計だけに頼り、大口の事案1件で大きく動く。
+    - label: 根拠
+      text: 2022年からの5年のうち4年で、10億ドルを超えた（「{ch7-s13}」）。TRM Labsの集計は、2025年が18.2億ドル、2026年が74.1億ドルである（12月7日まで、報道による）。
+    - label: 反対の証拠
+      text: 2026年はBinanceの1件を除くと約10.5億ドルで、境目に近い。この件に、政府の帰属発表はない（10月末時点）。2023年は6.605億ドル（Chainalysis）だった。
+    - label: 前提
+      text: 暗号資産を盗む活動への備えが、1年では大きく進まない
+    - label: 確度を下げる兆候
+      text: TRM Labsによる2027年6月末の集計が、5億ドルに届かない。このとき、確度を「低い」（約25〜35%）に下げる。
+    - label: 当たり
+      text: 2027年の集計が、TRM LabsかChainalysisで10億ドル以上
+    - label: 外れ
+      text: 公表された集計が、どちらも10億ドルを下回る。1社だけなら、その集計で決める。
+  facts:
+  - id: F009
+    statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+    quote: the amount stolen through North Korean hacking operations reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.
+    qualifiers: *id002
+  - id: F010
+    statement: TRM Labsは、北朝鮮の窃取額が2026年に急増した主因を、10月に起きたBinanceからの63.6億ドルの窃取とみている
+    quote: The sharp increase was largely due to the $6.36 billion theft from cryptocurrency exchange Binance in October.
+    qualifiers: *id005
+  - id: F011
+    statement: Chainalysisは、北朝鮮が2025年に少なくとも20.2億ドルの暗号資産を盗んだと集計した
+    quote: North Korean hackers stole at least $2.02 billion in cryptocurrency
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  - id: F464
+    statement: Ellipticは、2025年より前の最多年を2022年の13.5億ドルとしている
+    quote: the previous record year was 2022, when $1.35 billion in cryptoassets were stolen
+  - id: F466
+    statement: TRM Labsは、北朝鮮の割合を2020年7%、2024年39%、2025年63%と集計した
+    quote: The share was 63% in 2025, 39% in 2024, and 7% in 2020.
+  - id: F468
+    statement: TRM Labsは10月末の時点で、Binanceの事案に政府の帰属発表はないと記している
+    quote: Binance has not published a root cause, and no government has attributed the theft.
+    qualifiers:
+    - 2026年10月30日時点
+  - id: F685
+    statement: Chainalysisの集計では、北朝鮮系による2023年の窃取額は6.605億ドルだった
+    quote: Those figures are significant increases after 2023 saw $660.50 million stolen in 20 attacks.
+  - id: F686
+    statement: Chainalysisの集計では、北朝鮮系による2024年の窃取額は13.4億ドルだった
+    quote: stealing $1.34 billion across 47 incidents in 2024
+- slide: ch8-s1
+  title: ロシア系の主な集団と担当の機関
+  point: ここで扱うロシア系の集団は、情報機関のFSBと、軍のGRUに結び付けて評価されている
+  body:
+    type: text
+    data:
+    - label: FSB（ロシアの情報機関） / Turla
+      text: 米国司法省が、FSBのCenter 16に属する部隊としている
+    - label: FSB（ロシアの情報機関） / FSB Center 16
+      text: FBIは、Berserk BearやDragonflyの名前で知られると述べている
+    - label: FSB（ロシアの情報機関） / FSB Center 16の手口
+      text: 米欧の共同勧告は、SNMP（通信機器を管理する通信）の動く機器を走査すると述べている
+    - label: GRU（ロシア軍の情報機関） / APT28
+      text: 英国政府が、GRUに属する部隊としている
+    - label: GRU（ロシア軍の情報機関） / Sednit
+      text: 米国司法省が、APT28と同じGRUの26165部隊に結び付けた（ESETの紹介による）
+    - label: GRU（ロシア軍の情報機関） / Sandworm
+      text: 複数の政府が、GRUの74455部隊に帰属させた（Mandiantの紹介による）
+    - label: 扱う範囲
+      text: この2機関の集団だけを扱う。APT29など、ほかの集団もある（呼び名は「{ch3-s7}」）。
+  facts:
+  - id: F495
+    statement: 米欧の共同勧告は、FSB Center 16がSNMPの動く機器を走査すると述べている
+    quote: The actors scan for Internet IP ranges with active Simple Network Management Protocol (SNMP) agents
+  - id: F614
+    statement: Microsoftは、同じ集団が、会社ごとに違う名前で呼ばれうる例を挙げている
+    quote: the same actor that Microsoft refers to as Midnight Blizzard might be referred to as Cozy Bear, APT29, or UNC2452
+  - id: F672
+    statement: 米国司法省は、Turlaを、ロシアのFSBに属する部隊としている
+    quote: a unit within Center 16 of the Federal Security Service of the Russian Federation (FSB)
+  - id: F673
+    statement: 英国政府は、APT28をロシア軍の情報機関GRUに属する部隊としている
+    quote: The UK has previously said APT 28 is part of Russia's GRU 85th Main Special Service Centre, Military Unit 26165.
+  - id: F688
+    statement: ESETは、米国司法省がSednitをGRUの26165部隊に結び付けたと述べている
+    quote: In 2016, the US Department of Justice linked the Sednit group to Unit 26165 of the GRU.
+  - id: F689
+    statement: FBIは、FSB Center 16の部隊が、Berserk BearやDragonflyの名前で知られると述べている
+    quote: The FSB Center 16 unit conducting this activity is known to cybersecurity professionals by several names, including
+  - id: F690
+    statement: Mandiantは、SandwormがGRUの74455部隊に帰属すると、複数の政府が述べたと紹介している
+    quote: attributed by multiple governments to Unit 74455
+- slide: ch8-s9
+  title: ロシア系に関する予測
+  point: 戦争が続く間は、2027年も、ロシア系がウクライナの組織への攻撃を続ける確度は高い
+  body:
+    type: text
+    data:
+    - label: 予測G
+      text: 戦争が続く間は、2027年も、ロシア系がウクライナの組織への攻撃を続ける
+    - label: 確度（当たる見込み）
+      text: 高い（約80〜90%）
+    - label: 確信度（根拠の確かさ）
+      text: 中くらい。攻撃は続いて報告されているが、主に1社の報告に頼っている。
+    - label: 根拠
+      text: ESETは、2025年10月から2026年3月まで、ロシア系が主にウクライナを狙ったと報告した。戦争が続く間は、2027年も続ける見込みだと予測した。
+    - label: 反対の証拠
+      text: Googleは2025年に、ロシア系が、ウクライナでの戦術の支援より、長期の世界的な目標を優先すると予測した。ただし、ウクライナへの攻撃をやめるとは述べていない。
+    - label: 前提
+      text: ウクライナでの戦争が続く
+    - label: 確度を下げる兆候
+      text: ロシア系の主な標的がウクライナから移ったと、ESETか米欧の公的機関が報告する。このとき、確度を「やや高い」（約55〜75%）に下げる。
+    - label: 当たり
+      text: 2028年3月までに、ESETか米欧の公的機関が、2027年の、ロシア系によるウクライナへの攻撃を報告する
+    - label: 外れ
+      text: 同じ期限までに、どの機関も該当する攻撃を報告しない。停戦か和平合意が発効すれば、判定しない。
+  facts:
+  - id: F202
+    statement: ESETは、2027年も、ロシア系の集団がウクライナの組織への破壊と諜報を続ける見込み(likely)だと予測している
+    quote: Russia-aligned groups will likely keep targeting Ukrainian organizations for sabotage and espionage
+    qualifiers: *id006
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  - id: F308
+    statement: Googleは2025年に、ロシア系がウクライナでの戦術の支援より、長期の世界的な目標を優先すると予測した
+    quote: 'Russia: Cyber operations are expected to undergo a strategic shift, prioritizing long-term global strategic goals and the development of advanced cyber capabilities over just tactical support for the conflict in Ukraine.'
+  - id: F335
+    statement: ESETは、2025年10月から2026年3月までの間、ロシア系の攻撃者が引き続き主にウクライナを狙ったと報告している
+    quote: Russia-aligned threat actors continued to focus overwhelmingly on Ukraine
+- slide: ch9-s8
+  title: イラン系に関する予測
+  point: 2027年も、イラン系が産業用の制御装置への攻撃を続ける確度は、やや高い
+  body:
+    type: text
+    data:
+    - label: 予測H
+      text: 2027年も、イラン系が産業用の制御装置への攻撃を続ける
+    - label: 確度（当たる見込み）
+      text: やや高い（約55〜75%）
+    - label: 確信度（根拠の確かさ）
+      text: 中くらい。米国の政府機関による評価があるが、対立が続くかは分からない。
+    - label: 根拠
+      text: 米国の政府機関は、イラン系APTの一群が、制御装置を悪用して米国内の混乱を狙っていると評価した。ESETは、2027年に欧州で、制御装置などへの攻撃が増える見込みだと予測した。
+    - label: 反対の証拠
+      text: 対立が和らげば、攻撃は減りうる（「{ch9-s7}」）
+    - label: 確度の決め方
+      text: 攻撃は対立への反応とみられ、対立が続くかで変わる。このため、「高い」にはしなかった。
+    - label: 前提
+      text: 米国とイランの対立が続く
+    - label: 確度を下げる兆候
+      text: 2027年9月末まで、該当する新しい公表がない。このとき、確度を「低い」（約25〜35%）に下げる。
+    - label: 当たり
+      text: 2028年1月末までに、米欧の公的機関が、2027年に起きた、イラン系による制御装置への攻撃を公表する
+    - label: 外れ
+      text: 同じ期限までに、該当する公表がない
+  facts:
+  - id: F021
+    statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+    quote: The authoring agencies assess a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States.
+  - id: F022
+    statement: 同じ勧告は、攻撃者が借りた基盤と正規の開発ソフトで制御装置に接続したと述べている
+    quote: leased, third-party hosted infrastructure and manufacturers' PLC programming software
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  - id: F230
+    statement: ESETは、2027年に、イラン系の集団が、インターネットに露出した制御装置などへの攻撃を欧州で増やす見込み(likely)だと予測している
+    quote: Iran-aligned activity in Europe is also likely to increase, particularly against internet-exposed IT and operational technology (OT) systems, including programmable logic controllers (PLCs).
+  - id: F502
+    statement: 米国の共同勧告は、制御装置への攻撃の激化を、イランと、米国・イスラエルとの対立への反応とみている
+    quote: have recently escalated, likely in response to hostilities between Iran, and the United States and Israel.
+- slide: ch10-s4
+  title: JAXAとNISCへの侵入
+  point: JAXAへの侵入はVPN装置の脆弱性が起点で、NISCは、自らへの侵入も機器の脆弱性が原因とみている
+  body:
+    type: text
+    data:
+    - label: 侵入の原因 / JAXA
+      text: VPN装置の脆弱性が起点だった（2024年7月の発表）
+    - label: 侵入の原因 / NISC（内閣サイバーセキュリティセンター）
+      text: メーカーも未確認だった機器の脆弱性を、原因と考えている（報道による）
+    - label: 漏えいした可能性のある情報 / JAXA
+      text: 端末とサーバに保存されていた一部の情報。職員などの個人情報を含む。
+    - label: 漏えいした可能性のある情報 / NISC（内閣サイバーセキュリティセンター）
+      text: 2022年10月から2023年6月までに送受信したメールの一部（報道による）
+    - label: 国とのつながり
+      text: ここに挙げた発表は、攻撃者を示していない。2021年に公表された、TickによるJAXAなどへの攻撃（「{ch10-s1}」）とは、別の発表である。
+  facts:
+  - id: F554
+    statement: JAXAへの侵入は、VPN装置の脆弱性が起点だった
+    quote: 第三者がVPN装置の脆弱性を起点にJAXAの一部のサーバ及び端末に侵入。
+  - id: F555
+    statement: JAXAは、端末とサーバの情報について、漏えいした可能性を公表した
+    quote: 本インシデントにより、侵害を受けたJAXAの端末・サーバに保存されていた一部の情報（JAXA職員等の個人情報含む）が漏洩した可能性があります。
+  - id: F556
+    statement: NISCは、2022年10月から2023年6月のメールについて、一部が漏えいした可能性を公表した
+    quote: NISCが2022年10月上旬から2023年6月中旬までの間にインターネット経由で送受信した個人情報を含むメールデータの一部が、外部に漏えいした可能性があることが判明したという。
+    qualifiers:
+    - 報道による
+  - id: F557
+    statement: NISCは、侵入の原因をメーカーも未確認だった機器の脆弱性と考えている
+    quote: 原因は、メール関連システムに係る機器の、メーカーにおいても未確認だった脆弱性だと考えられるとしている。
+    qualifiers:
+    - 報道による
+- slide: ch10-s6
+  title: 国内の事業者が観測した入口
+  point: マクニカは、2024年度の侵入に、標的型メールと公開機器からのものが多かったと報告している
+  body:
+    type: text
+    data:
+    - label: 2024年度に多かった侵入の入口
+      text: 標的型メール
+    - label: 2024年度に多かった侵入の入口
+      text: 公開機器（外部に公開された機器）
+    - label: 補足 / 活動の増減
+      text: マクニカは、2024年度に北朝鮮系による活動が増えたと評価している
+    - label: 補足 / 北朝鮮系に狙われた相手
+      text: 2024年度は、金融と暗号資産の企業や開発者が、特に狙われた（マクニカの報告）
+    - label: 補足 / 標的型メールの扱い
+      text: 国とのつながりが示された集団では、MirrorFaceもメールを使う（「{ch6-s3}」）。メールからの侵入は、予測Cの当たりには数えない。
+  facts:
+  - id: F564
+    statement: マクニカは、2024年度に北朝鮮系による活動が増えたと評価している
+    quote: 2024 年度は、 昨年度までの攻撃 3 と比較して北朝鮮の攻撃グループの攻撃活動が増加しています。
+    qualifiers:
+    - 2024年度
+  - id: F565
+    statement: マクニカは、標的型メールと公開機器からの侵入が多かったと報告している
+    quote: スピアフィッシングと外部公開アセットからの侵入が多く観測
+    qualifiers:
+    - 2024年度
+  - id: F566
+    statement: マクニカは、北朝鮮系に、金融と暗号資産の企業や開発者が特に狙われたと報告している
+    quote: 金融、Web3、暗号資産関係の企業、及び開発者は特に標的となっている
+    qualifiers:
+    - 2024年度
+- slide: ch10-s9
+  title: 日本の例による予測の分類
+  point: 日本の例がある予測CとEを重点として追い、残りの予測は兆候を監視する
+  body:
+    type: text
+    data:
+    - label: 分類の基準（この資料の判断）
+      text: 攻撃者と国とのつながりを示して、日本の例が公表されているかで分ける。追う順を決めるための分類で、危険の大きさの順ではない。
+    - label: 重点の追跡 / 予測C（確度はやや高い）
+      text: 中国系の日本への侵入。MirrorFace（中国の関与が疑われると評価）が、機器の脆弱性を悪用した例がある。
+    - label: 重点の追跡 / 予測E（確度は高い）
+      text: 北朝鮮系の日本への侵入か受注。Gincoの従業員への接触（報道による）と、IT労働者による受注の例がある（件数は示されていない）。
+    - label: 兆候の監視 / 予測A（確度は高い）
+      text: 入口の首位。統計は、国を限らない。
+    - label: 兆候の監視 / 予測F（確度はやや高い）
+      text: 北朝鮮系の窃取額。日本の例も含むが、世界の合計を問う予測のため、重点は予測Eで追う。
+    - label: 兆候の監視 / 予測G（確度は高い）
+      text: 日本の例は、集めた事実にない。ただし、ロシア系は設定の弱い通信機器を世界で狙っている。日本の例が出れば重点に加える。
+    - label: 兆候の監視 / 予測H（確度はやや高い）
+      text: 例は米国にあり、日本の例は集めた事実にない。日本の例が出れば重点に加える。
+    - label: 兆候の監視 / 予測BとD（確度は高い以上）
+      text: どちらも、起きないとみる予測である。起きた例が出ないかを確かめる。
+    - label: 四半期ごとの比較（この資料の提案）
+      text: 予測Cは狙われる機器の種類、予測Eは近づく経路を比べる
+  facts:
+  - id: F015
+    statement: 米欧などの共同勧告は、ロシアの情報機関FSBが、設定の弱い通信機器を世界で悪用し続けていると述べている
+    quote: Russian Federal Security Service (FSB) Center 16 cyber actors continue to exploit poorly configured and vulnerable networking devices worldwide
+  - id: F021
+    statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+    quote: The authoring agencies assess a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States.
+  - id: F202
+    statement: ESETは、2027年も、ロシア系の集団がウクライナの組織への破壊と諜報を続ける見込み(likely)だと予測している
+    quote: Russia-aligned groups will likely keep targeting Ukrainian organizations for sabotage and espionage
+    qualifiers: *id006
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  - id: F325
+    statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+    quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+    qualifiers: *id003
+  - id: F331
+    statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+    quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+    qualifiers: *id001
+  - id: F332
+    statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+    quote: contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company … under the guise of a pre-employment test located on a GitHub page.
+    qualifiers: *id004
+- slide: ch11-s4
+  title: 兆候を見る情報源と更新の時期
+  point: 予測ごとに兆候と情報源を決め、四半期ごとに見直す
+  body:
+    type: text
+    data:
+    - label: Mandiantの「M-Trends」
+      text: 出る時期は春頃で、2026年版は3月に出た。予測AとBに使う。
+    - label: Verizonの年次報告「DBIR」
+      text: 2026年版は5月19日に出た。予測Aで、入口の統計を比べる参考に使う。
+    - label: ESETの「APT Activity Report」
+      text: 2025年10月から2026年3月までの分は、2026年5月28日に出た。予測Gに使う。
+    - label: 警察庁による上半期の脅威情勢
+      text: 2026年は9月に出た。予測C、D、Eに使う。
+    - label: JPCERT/CCの四半期報告
+      text: 四半期ごとに出る。予測CとDに使う。
+    - label: TRM LabsとChainalysisによる窃取額の集計
+      text: 時期は決まっていない。6月末までの集計が出ない場合は、出た時点で確かめる。予測Fに使う。
+    - label: 米国と欧州の公的機関による勧告
+      text: 時期は決まっていない。予測GとHに使う。
+    - label: GoogleとNCSCの報告
+      text: 時期は決まっていない。予測Bに使う。
+    - label: この資料の提案
+      text: 四半期ごとに、その間に出た情報を確認し、予測を見直す
+  facts:
+  - id: F009
+    statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+    quote: the amount stolen through North Korean hacking operations reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.
+    qualifiers: *id002
+  - id: F107
+    statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+    quote: Exploits remained the most common initial infection vector for the sixth consecutive year, accounting for 32% of intrusions.
+    qualifiers: &id007
+    - Mandiantが調べた事案
+  - id: F110
+    statement: Verizonが2026年に公表した調査では、侵害の31%が脆弱性の悪用から始まった
+    quote: Nearly a third (31%) of all breaches start with vulnerability exploitation in an AI world
+    qualifiers:
+    - Verizonが集めた事案
+  - id: F335
+    statement: ESETは、2025年10月から2026年3月までの間、ロシア系の攻撃者が引き続き主にウクライナを狙ったと報告している
+    quote: Russia-aligned threat actors continued to focus overwhelmingly on Ukraine
+- slide: ch11-s6
+  title: 見直しの時期と当たり外れの判定
+  point: 各予測の当たり外れは、年が終わった後に、決めた情報源を見て判定する
+  body:
+    type: text
+    data:
+    - label: 見直し / 2027年の四半期ごと
+      text: 8件の兆候を確認し、確度を見直す。当たり外れは決めない。
+    - label: 見直し / 2027年春頃
+      text: 「M-Trends」で、予測Aの兆候を確認する
+    - label: 見直し / 2027年6月末
+      text: 窃取額の集計で、予測Fの兆候を確認する
+    - label: 見直し / 2027年9月末
+      text: 公表の有無で、予測C、E、Hの兆候を確認する
+    - label: 判定 / 2028年1月
+      text: 予測C、D、E、Hの当たり外れを決める
+    - label: 判定 / 2028年3月まで
+      text: 予測BとGの当たり外れを決める
+    - label: 判定 / 2028年の報告と集計が出たとき
+      text: 予測AはMandiantの報告、予測FはTRM LabsとChainalysisの集計を見て、当たり外れを決める
+    - label: この資料の提案
+      text: 見直しと判定の時期は、この資料が提案する。当たりと外れの条件は、「{ch1-s4}」に挙げた、予測ごとのスライドにある。
+  facts:
+  - id: F009
+    statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+    quote: the amount stolen through North Korean hacking operations reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.
+    qualifiers: *id002
+  - id: F107
+    statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+    quote: Exploits remained the most common initial infection vector for the sixth consecutive year, accounting for 32% of intrusions.
+    qualifiers: *id007
+- slide: ch11-s8
+  title: 予測ごとに確度を分けた理由
+  point: 例が続く予測と、起きないとの見通しがある予測は高い以上か高いとし、変わりうる予測はやや高いとした
+  body:
+    type: text
+    data:
+    - label: 高い以上（B、D、約80%以上） / 根拠の事実
+      text: Bは、ESETが、主流となる可能性は低いと予測した。Dは、日本で止まった例が、集めた事実にない。
+    - label: 高い以上（B、D、約80%以上） / 分けた理由（この資料の判断）
+      text: 集めた事実に、主流になった例や日本で止まった例がない。Bには、主流になる可能性は低いとの見通しもある。
+    - label: 高い（A、E、G、約80〜90%） / 根拠の事実
+      text: Aは、Mandiantが調べた侵入の入口で、脆弱性の悪用が6年続けて首位。Eは、IT労働者による受注の事例（件数は示されていない）。Gは、2026年3月までの攻撃（ESETの報告）。
+    - label: 高い（A、E、G、約80〜90%） / 分けた理由（この資料の判断）
+      text: 同じ動きの例が、続いて報告されている
+    - label: やや高い（C、F、H、約55〜75%） / 根拠の事実
+      text: Cは4年のうち2年の公表、Fは報道によるTRM Labsの集計、Hは米国の共同勧告
+    - label: やや高い（C、F、H、約55〜75%） / 分けた理由（この資料の判断）
+      text: Cは公表のない年があり、Fは大口の事案で動き、Hは対立が続くかで変わる
+    - label: 確度の決め方
+      text: 確度の語は、この資料の判断で選んだ。点数は計算していない。
+  facts:
+  - id: F009
+    statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+    quote: the amount stolen through North Korean hacking operations reached a record $7.41 billion this year, up 307 percent from $1.82 billion last year.
+    qualifiers: *id002
+  - id: F021
+    statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+    quote: The authoring agencies assess a group of Iranian-affiliated APT actors is conducting this activity to cause disruptive effects within the United States.
+  - id: F107
+    statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+    quote: Exploits remained the most common initial infection vector for the sixth consecutive year, accounting for 32% of intrusions.
+    qualifiers: *id007
+  - id: F201
+    statement: ESETは、中国系の集団が、2027年も破壊より諜報を重視すると予測している
+    quote: China-aligned groups are expected to maintain their strategic focus on espionage rather than disruptive operations.
+  - id: F203
+    statement: ESETは、完全に自律したAPTの攻撃が2027年に主流となる可能性は低いと予測している
+    quote: Fully autonomous campaigns by advanced persistent threat (APT) groups are unlikely to become the norm in 2027,
+  - id: F213
+    statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+    quote: '>0% - ≈5%: Remote Chance … ≈10% - ≈20%: Highly Unlikely … ≈25% - ≈35%: Unlikely … ≈40% - <50%: Realistic Possibility … ≈55% - ≈75%: Likely or Probable … ≈80% - ≈90%: Highly Likely … ≈95% - <100%: Almost Certain'
+  - id: F325
+    statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+    quote: 我が国においては、北朝鮮 IT 労働者が日本人になりすまして、日本企業等が提供する業務受発注のためのオンラインプラットフォームを利用して、 … 業務を受注するなどし、収入を得ている事例が確認されている。
+    qualifiers: *id003
+  - id: F331
+    statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+    quote: 2023 年頃から、インターネットに接続されたネットワーク機器に対し、ソフトウェアのぜい弱性を悪用して標的ネットワーク内に侵入するサイバー攻撃が確認されました。
+    qualifiers: *id001
+  - id: F335
+    statement: ESETは、2025年10月から2026年3月までの間、ロシア系の攻撃者が引き続き主にウクライナを狙ったと報告している
+    quote: Russia-aligned threat actors continued to focus overwhelmingly on Ukraine
