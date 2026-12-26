@@ -12,7 +12,7 @@ FIX={
 "ch5-s2":dict(ev="F643 F107 F636"),
 "ch6-s1":dict(point="中国系とされるSalt Typhoonや、中国の関与が疑われるMirrorFaceなど、五つの集団が公表されている"),
 "ch6-s4":dict(point="中国政府系の一群は大手通信事業者のルーターを重視し、中国系の大半は乗っ取った機器の通信網を使うとされる"),
-"ch6-s10":dict(point="中国の背景か関与が疑われる集団では、2023年にBlackTech、2025年にMirrorFaceの侵入が公表された"),
+"ch6-s10":dict(point="中国の背景か関与が疑われる集団では、2023年にBlackTech、2025年にMirrorFaceの侵入が公表された",ev="F334 F331 F546 F547 F549"),
 "ch7-s2":dict(point="TRM Labsの集計では、北朝鮮系の窃取額が18.2億ドルから、2026年12月7日までに74.1億ドルに増えた"),
 "ch7-s3":dict(point="2025年に北朝鮮系が盗んだ額は、TRM Labsが18.2億ドル、Chainalysisが20.2億ドル以上とする"),
 "ch7-s4":dict(point="TRM Labsは、北朝鮮系の窃取額が2026年に急増した主因を、Binanceからの63.6億ドルの窃取とみている"),

@@ -74,25 +74,36 @@ class K(K):
             label(self.s, x + w * p / 100 - .4, y - .27, .8, .25, f"{p}%", 11, GRAY, False)
 
     def forecast(self, ids, bands, heads):
-        """予測の一覧。ids は (予測, 確度, スライド) の番号の組。bands は、帯の (下, 上)。"""
+        """予測の一覧。ids は (予測, 確度, 確信度, スライド) の番号の組。bands は、帯の (下, 上)。"""
         def draw(x, y, w, h, z):
             z = min(z, 14)
-            ws = [.75, 3.75, 2.1, 2.35, w - 8.95]
-            xs = [x + sum(ws[:n]) for n in range(5)]
-            for t, a, b in zip(heads, (xs[1], xs[4]), (ws[1], ws[4])):
-                text(self.s, a + (.25 if a == xs[4] else 0), y, b, .3, P(t, 12, True, TEAL), anchor=MID)
-            top, e = y + .34, (h - .34) / len(ids)
-            self._axis(xs[3] + .1, top, 2.1, h - .34)
-            for n, ((p, q, r), (lo, hi)) in enumerate(zip(ids, bands)):
-                y0 = top + n * e
+            ws = [.35, 4.2, 2.05, 1.7, .75, w - 9.05]
+            xs = [x + sum(ws[:n]) for n in range(6)]
+            for n, t in zip((1, 2, 4, 5), heads):
+                text(self.s, xs[n], y, ws[n], .3, P(t, 12, True, TEAL), anchor=MID)
+            top = y + .5
+            # 行の高さを、文の行の数に合わせる
+            es = [max(tall(self.items[i][1], 12, ws[m] - .1) for m, i in ((1, p), (5, r))) + .1 for p, q, c, r in ids]
+            es = [v * (h - .5) / sum(es) for v in es]
+            self._axis(xs[3], top, 1.5, h - .5)
+            for n, ((p, q, c, r), (lo, hi)) in enumerate(zip(ids, bands)):
+                y0, e = top + sum(es[:n]), es[n]
                 line(self.s, x, y0, x + w, y0, RULE, 1)
-                bar = box(self.s, xs[3] + .1 + 2.1 * lo / 100, y0 + e * .28, 2.1 * (hi - lo) / 100, e * .44, "", "strong")
+                bar = box(self.s, xs[3] + 1.5 * lo / 100, y0 + e / 2 - .09, 1.5 * (hi - lo) / 100, .18, "", "strong")
                 bar.fill.fore_color.theme_color = ORANGE if lo >= 50 else GRAY
-                text(self.s, xs[0], y0, ws[0], e, P(self.kind(p), 13, True, TEAL), anchor=MID)
-                text(self.s, xs[1], y0, ws[1] - .1, e, paras(self.items[p][1], 12, ws[1] - .1), anchor=MID)
-                text(self.s, xs[2], y0, ws[2], e, paras(self.items[q][1], 12, ws[2], True), anchor=MID)
-                text(self.s, xs[4] + .25, y0, ws[4] - .25, e, paras(self.items[r][1], 12, ws[4] - .25), anchor=MID)
-        return self.fixed(.34 + .38 * len(ids), draw, 1.25)
+                text(self.s, xs[0], y0, ws[0], e, P(self.kind(p), 14, True, TEAL), anchor=MID)
+                for m, i, bold in ((1, p, False), (2, q, True), (4, c, False), (5, r, False)):
+                    text(self.s, xs[m], y0, ws[m] - .05, e, paras(self.items[i][1], 12, ws[m] - .1, bold), anchor=MID)
+        return self.fixed(.5 + .45 * len(ids), draw, 1.0)
+
+    def strip(self, *cells):
+        """年ごとの、公表の有無。cells は (年, 番号, 有るか)。"""
+        def draw(x, y, w, h, z):
+            e = w / len(cells)
+            for n, (year, i, on) in enumerate(cells):
+                label(self.s, x + n * e, y, e, .32, year, 14, INK)
+                box(self.s, x + n * e + .05, y + .36, e - .1, h - .36, P(self.items[i][1], 16, True, WHITE if on else INK), "strong" if on else "plain", pad=.03)
+        return self.fixed(.95, draw, 1.2)
 
     def scale(self, *rows):
         """確度の語と、確率の幅。rows は (番号, 下, 上)。"""
@@ -107,8 +118,8 @@ class K(K):
                 text(self.s, x + a + b + .3, y0, w - a - b - .3, e, paras(self.items[i][1], 15, w - a - b - .4), anchor=MID)
         return self.fixed(.3 + .52 * len(rows), draw, 1.4)
 
-    def bars(self, *rows, unit=.75, key=None):
-        """長さを比べる棒。rows は (値の番号, 値, 一部の値か None, 一部を説明する番号か None)。棒の長さは 0 から始める。"""
+    def bars(self, *rows, unit=.75, key=None, ref=None):
+        """長さを比べる棒。rows は (値の番号, 値, 一部の値か None, 一部を説明する番号か None)。棒の長さは 0 から始める。ref は (値, 名前) で、境目の線を引く。"""
         most = max(r[1] for r in rows)
         key = key or self.kind
 
@@ -125,8 +136,14 @@ class K(K):
                 if part:
                     p = box(self.s, x + a + b * (v - part) / most, y0 + e * .2, b * part / most, e * .6, paras(self.items[note][1], 14, b * part / most - .3), "warn", pad=.1)
                     p.line.color.theme_color, p.line.width = TEAL, Pt(1.25)
+                if ref and n == 0:
+                    c = x + a + b * ref[0] / most
+                    dashed(line(self.s, c, y - .05, c, y + h, ORANGE, 2))
+                    label(self.s, c - .8, y - .33, 1.6, .28, ref[1], 13, ORANGE)
                 t = self.items[i][1]
-                text(self.s, x + a + b * v / most + .15, y0, w - a - b * v / most - .15 if v < most else 3.1, e, paras(t, 22 if len(t) < 12 else 16, 3.0, True), anchor=MID)
+                left = x + a + b * max(v, ref[0] if ref and v < ref[0] else 0) / most + .15      # 境目の線に、文字を重ねない
+                room = x + w - left
+                text(self.s, left, y0, room, e, paras(t, 22 if len(t) < 12 else 16, room - .1, True), anchor=MID)
         return self.fixed(unit * len(rows), draw, 1.7)
 
     def calendar(self, first, months, *rows, text_w=5.7, a=2.35, one=False):
@@ -136,7 +153,7 @@ class K(K):
 
         def hs(w, z):
             z = min(z, 15)
-            return [max(t_of(i, z, text_w - .2), (1 if one else 2) * 13 * EM_) + .12 * self.pad for i, *_ in rows]
+            return [max(t_of(i, z, text_w - .2), (tall(self.name(i), 13, a - .2) if self.kind(i) == self.name(i) else (1 if one else 2) * 13 * EM_)) + .12 * self.pad for i, *_ in rows]
 
         def draw(x, y, w, h, z):
             z = min(z, 15)
@@ -154,7 +171,9 @@ class K(K):
             for (i, p, q, kd), e in zip(rows, each):
                 e *= k
                 line(self.s, x, y, x + w, y, RULE, 1)
-                if one:
+                if self.kind(i) == self.name(i):
+                    text(self.s, x, y, a - .1, e, P("\v".join(wrap(self.name(i), 13, a - .2)), 13, True, TEAL), anchor=MID)
+                elif one:
                     text(self.s, x, y, 1.15, e, P(self.kind(i), 12, True, TEAL), anchor=MID)
                     text(self.s, x + 1.15, y, a - 1.2, e, P("\v".join(wrap(self.name(i), 12, a - 1.2)), 12, True), anchor=MID)
                 else:
