@@ -5445,3 +5445,406 @@
     H4: neutral
   class:
   - T-fact
+- id: F657
+  statement: Mandiantが2024年に調べた侵入では、脆弱性の悪用が入口の33%だった
+  kind: fact
+  source: Mandiant「M-Trends 2025」
+  locator: https://services.google.com/fh/files/misc/m-trends-2025-en.pdf p.10
+  as_of: '2025-04-23'
+  quote: For intrusions in which an initial infection vector was identified, 33% began with exploitation of a vulnerability.
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  answers:
+  - Q2.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F658
+  statement: Mandiantが2024年に調べた侵入では、盗まれた認証情報が入口の16%、電子メールのフィッシングが14%だった
+  kind: fact
+  source: Mandiant「M-Trends 2025」
+  locator: https://services.google.com/fh/files/misc/m-trends-2025-en.pdf p.10
+  as_of: '2025-04-23'
+  quote: representing 16% of intrusions, compared to 14% for email phishing.
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  answers:
+  - Q2.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F662
+  statement: 米国の政府機関は、データベースで記録される4種のイベントが、保管ファイルntds.ditの複製を示し得ると述べている
+  kind: fact
+  source: 米政府の共同勧告 AA24-038A
+  locator: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a イベントログの確認の節
+  as_of: '2024-02-07'
+  quote: certain ESENT Application Log event IDs (216, 325, 326, and 327) may indicate actors copying NTDS.dit.
+  qualifiers: []
+  origin: CISA
+  answers:
+  - Q3.1.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F663
+  statement: 米国の政府機関は、保管ファイルntds.ditが通常と違う場所に作られることを、不審な兆候に挙げている
+  kind: fact
+  source: 米政府の共同勧告 AA24-038A
+  locator: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a 表1
+  as_of: '2024-02-07'
+  quote: Indicates creation of a new NTDS.dit file in a non-standard directory.
+  qualifiers: []
+  origin: CISA
+  answers:
+  - Q3.1.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F664
+  statement: FBIなどは、QTFYの標的に、防衛産業、通信、地方政府、大学を挙げている
+  kind: fact
+  source: FBIほか共同勧告 QTFY
+  locator: https://www.ic3.gov/CSA/2026/260826.pdf p.4
+  as_of: '2026-08-26'
+  quote: Targeted entities include the defense industrial base (DIB), telecommunications, local government and higher education, among others.
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F665
+  statement: Googleは、対応した事案で、UNC5221と関連する集団の侵害が、法律事務所やSaaS事業者に目立つと述べている
+  kind: fact
+  source: Google（BRICKSTORM）
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign
+  as_of: '2025-09-24'
+  quote: most notably legal services, Software as a Service (SaaS) providers, Business Process Outsourcers (BPOs), and Technology.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q3.1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F667
+  statement: Googleは、境界の機器に関する件数が、実態より少ない可能性が高い理由に、検知の難しさを挙げている
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review
+  as_of: '2026-03-05'
+  quote: While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale of activity due to inhibited detection capabilities.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q1.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F668
+  statement: 米国とイスラエルは、2026年2月28日にイランへの空爆を始めた
+  kind: fact
+  source: SecurityWeek
+  locator: https://www.securityweek.com/iran-cyber-front-hacktivist-activity-rises-but-state-sponsored-attacks-stay-low/
+  as_of: '2026-03-03'
+  quote: The conflict began on February 28, 2026, with US and Israeli airstrikes hitting targets throughout Iran
+  qualifiers: []
+  origin: SecurityWeek
+  answers:
+  - Q2.9
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F670
+  statement: 2026年3月31日の約3時間、開発に使う部品axiosの二つの版に、悪意のある部品が加えられた
+  kind: fact
+  source: Google GTIG（axios）
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package/
+  as_of: '2026-03-31'
+  quote: Between March 31, 2026, 00:21 and 03:20 UTC, an attacker introduced a malicious dependency named "plain-crypto-js" into axios NPM releases versions 1.14.1 and 0.30.4.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q2.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F671
+  statement: axiosに加えられた部品は、Windows、macOS、Linuxにバックドアを送り込む
+  kind: fact
+  source: Google GTIG（axios）
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package/
+  as_of: '2026-03-31'
+  quote: This malicious dependency is an obfuscated dropper that deploys the WAVESHAPER.V2 backdoor across Windows, macOS, and Linux.
+  qualifiers: []
+  origin: Google
+  answers:
+  - Q2.8
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F672
+  statement: 米国司法省は、Turlaを、ロシアのFSBに属する部隊としている
+  kind: fact
+  source: 米司法省の発表（Snake）
+  locator: https://www.justice.gov/archives/opa/pr/justice-department-announces-court-authorized-disruption-snake-malware-network-controlled
+  as_of: '2023-05-09'
+  quote: a unit within Center 16 of the Federal Security Service of the Russian Federation (FSB)
+  qualifiers: []
+  origin: 米国司法省
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F673
+  statement: 英国政府は、APT28をロシア軍の情報機関GRUに属する部隊としている
+  kind: fact
+  source: 英NCSC（APT28とGRU）
+  locator: https://www.ncsc.gov.uk/news/uk-call-out-russian-military-intelligence-use-espionage-tool
+  as_of: '2025-07-18'
+  quote: The UK has previously said APT 28 is part of Russia's GRU 85th Main Special Service Centre, Military Unit 26165.
+  qualifiers: []
+  origin: 英国NCSC
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F674
+  statement: CERT Polskaは、電力への攻撃を、Static Tundraと呼ばれる活動群に結び付けている
+  kind: fact
+  source: CERT Polskaの報告
+  locator: https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/
+  as_of: '2026-01-30'
+  quote: the activity cluster publicly known as “Static Tundra” (Cisco)
+  qualifiers: []
+  origin: CERT Polska
+  answers:
+  - Q3.3.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F677
+  statement: 米欧の共同勧告は、攻撃者が機器の設定をファイルに写し、主にTFTPを使って持ち出すと述べている
+  kind: fact
+  source: 米欧の共同勧告 FSB
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf p.4
+  as_of: 2026-07
+  quote: Transfer the file, typically using Trivial File Transfer Protocol (TFTP), to an actor-controlled
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q3.3.4
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F678
+  statement: 警察庁は2021年に、Tickの背景に中国軍の部隊が関与している可能性が高いと公表した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編
+  as_of: 2026-09
+  quote: JAXA 等に対する一連のサイバー攻撃が Tick と呼ばれるサイバー攻撃グループによって実行され、また、Tick の背景に中国人民解放軍 第 61419 部隊が関与している可能性が高いと結論付け、公表。
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F679
+  statement: 警察庁は、Lazarusを、北朝鮮当局の下部組織とされる集団と記している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編
+  as_of: 2026-09
+  quote: 北朝鮮当局の下部組織とされるラザルスと呼称されるサイバー攻撃グループ
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q4.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F680
+  statement: Gincoは、企業向けに暗号資産の管理ソフトを扱う日本の会社である
+  kind: fact
+  source: FBIほかの発表（TraderTraitor）
+  locator: https://www.fbi.gov/news/press-releases/fbi-dc3-and-npa-identification-of-north-korean-cyber-actors-tracked-as-tradertraitor-responsible-for-theft-of-308-million-from-bitcoindmmcom
+  as_of: '2024-12-23'
+  quote: a Japan-based enterprise cryptocurrency wallet software company.
+  qualifiers: []
+  origin: FBI
+  answers:
+  - Q4.1
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F681
+  statement: TRM Labsは、Binanceから盗まれた資産のうち約27億ドルが凍結されたと報告した
+  kind: fact
+  source: TRM Labs（2026年10月）
+  locator: https://www.trmlabs.com/resources/blog/north-korea-has-stolen-usd-128-billion-in-crypto-usd-74-billion-of-it-in-2026
+  as_of: '2026-10-30'
+  quote: Stablecoin issuers and the Arbitrum Security Council froze nearly USD 2.7 billion after the Binance theft,
+  qualifiers:
+  - 2026年10月30日時点
+  origin: TRM Labs
+  answers:
+  - Q3.2.3
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F683
+  statement: 警察庁とNISCは、2019年から2023年に、日本を狙うMirrorFaceによる、添付ファイル付きのメール攻撃を確認した
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250204_mf.pdf
+  as_of: 2025-02
+  quote: Between 2019 and 2023, NPA and NISC have observed cyberattacks that attempted to steal information from individuals and organizations, primarily related to think tanks, government (including retirees), politicians, and mass media in Japan, by sending them emails with malicious attachments.
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q3.1.1
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact
+- id: F684
+  statement: 警察庁とNISCは、2024年6月頃から、日本を狙うMirrorFaceによる、リンク付きのメール攻撃を確認した
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250204_mf.pdf
+  as_of: 2025-02
+  quote: Since around June 2024, NPA and NISC have confirmed cyberattacks that attempt to steal information from individuals and organizations, mainly related to academia, think tanks, politicians, and mass media in Japan, by sending them emails containing links to download malware.
+  qualifiers: []
+  origin: 警察庁
+  answers:
+  - Q3.1.1
+  verified: true
+  superseded_by: null
+  stance:
+    H1: neutral
+    H2: neutral
+    H3: neutral
+    H4: neutral
+  class:
+  - T-fact

@@ -1,0 +1,62 @@
+task: inspect-sources
+target: 01-sources.yaml
+commit: draft
+round: 1
+model: claude-sonnet-5-6
+results:
+  - {check: K01-08, item: F657, verdict: pass, quote: "For intrusions in which an initial infection vector was identified, 33% began with exploitation of a vulnerability."}
+  - {check: K01-10, item: F657, verdict: pass, quote: "For intrusions in which an initial infection vector was identified, 33% began with exploitation of a vulnerability."}
+  - {check: K01-08, item: F658, verdict: fail, quote: "Stolen credentials overtook email phishing as the second most frequently observed initial infection vector in 2024,", reason: "引用に主体がない。「Stolen credentials overtook email phishing as the second most frequently observed initial infection vector in 2024,」"}
+  - {check: K01-10, item: F658, verdict: pass, quote: "representing 16% of intrusions, compared to 14% for email phishing."}
+  - {check: K01-08, item: F659, verdict: pass, quote: "User execution, valid accounts, social engineering, and phishing represent the majority (73.3%) of initial access attempts"}
+  - {check: K01-10, item: F659, verdict: pass, quote: "User execution, valid accounts, social engineering, and phishing represent the majority (73.3%) of initial access attempts"}
+  - {check: K01-08, item: F660, verdict: fail, quote: "For July 2025 through June 2026, page 44 of the Microsoft Digital Defense Report 2026 (PDF) puts user execution at 30%.", reason: "引用が期間の条件を落としている。「For July 2025 through June 2026, page 44 of the Microsoft Digital Defense Report 2026 (PDF) puts user execution at 30%.」"}
+  - {check: K01-10, item: F660, verdict: pass, quote: "puts user execution at 30%"}
+  - {check: K01-08, item: F661, verdict: pass, quote: "C Exploit public-facing application 15% 24%"}
+  - {check: K01-10, item: F661, verdict: pass, quote: "C Exploit public-facing application 15% 24%"}
+  - {check: K01-08, item: F662, verdict: pass, quote: "certain ESENT Application Log event IDs (216, 325, 326, and 327) may indicate actors copying NTDS.dit."}
+  - {check: K01-10, item: F662, verdict: pass, quote: "certain ESENT Application Log event IDs (216, 325, 326, and 327) may indicate actors copying NTDS.dit."}
+  - {check: K01-08, item: F663, verdict: pass, quote: "Indicates creation of a new NTDS.dit file in a non-standard directory."}
+  - {check: K01-10, item: F663, verdict: pass, quote: "Indicates creation of a new NTDS.dit file in a non-standard directory."}
+  - {check: K01-08, item: F664, verdict: pass, quote: "Targeted entities include the defense industrial base (DIB), telecommunications, local government and higher education, among"}
+  - {check: K01-10, item: F664, verdict: pass, quote: "Targeted entities include the defense industrial base (DIB), telecommunications, local government and higher education, among"}
+  - {check: K01-08, item: F665, verdict: fail, quote: "Since March 2025, Mandiant Consulting has responded to intrusions across a range of industry verticals, most notably", reason: "引用が時期と主体を落としている。「Since March 2025, Mandiant Consulting has responded to intrusions across a range of industry verticals, most notably」"}
+  - {check: K01-10, item: F665, verdict: fail, quote: "UNC5221 and closely related, suspected China-nexus threat clusters", reason: "帰属先はUNC5221だけではない。「UNC5221 and closely related, suspected China-nexus threat clusters」"}
+  - {check: K01-08, item: F666, verdict: pass, quote: "enabled them to remain undetected in victim environments for 393 days, on average."}
+  - {check: K01-10, item: F666, verdict: fail, quote: "UNC5221 and closely related, suspected China-nexus threat clusters", reason: "帰属先はUNC5221だけではない。「UNC5221 and closely related, suspected China-nexus threat clusters」"}
+  - {check: K01-08, item: F667, verdict: pass, quote: "While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale of ac"}
+  - {check: K01-10, item: F667, verdict: pass, quote: "While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale of ac"}
+  - {check: K01-08, item: F668, verdict: pass, quote: "The conflict began on February 28, 2026, with US and Israeli airstrikes hitting targets throughout Iran"}
+  - {check: K01-10, item: F668, verdict: pass, quote: "The conflict began on February 28, 2026, with US and Israeli airstrikes hitting targets throughout Iran"}
+  - {check: K01-08, item: F669, verdict: fail, quote: "Palo Alto Networks also saw an escalation in attacks conducted by hacktivists from outside Iran, but pointed out that", reason: "引用が発言の主体を落としている。「Palo Alto Networks also saw an escalation in attacks conducted by hacktivists from outside Iran, but pointed out that」"}
+  - {check: K01-10, item: F669, verdict: fail, quote: "attacks conducted by hacktivists from outside Iran, but pointed out that state-sponsored hacking has not surged", reason: "statementと条件がイランという範囲を落としている。「attacks conducted by hacktivists from outside Iran, but pointed out that state-sponsored hacking has not surged」"}
+  - {check: K01-08, item: F670, verdict: pass, quote: "Between March 31, 2026, 00:21 and 03:20 UTC, an attacker introduced a malicious dependency named \"plain-crypto-js\" into axios"}
+  - {check: K01-10, item: F670, verdict: pass, quote: "Between March 31, 2026, 00:21 and 03:20 UTC, an attacker introduced a malicious dependency named \"plain-crypto-js\" into axios"}
+  - {check: K01-08, item: F671, verdict: pass, quote: "This malicious dependency is an obfuscated dropper that deploys the WAVESHAPER.V2 backdoor across Windows, macOS, and Linux."}
+  - {check: K01-10, item: F671, verdict: pass, quote: "This malicious dependency is an obfuscated dropper that deploys the WAVESHAPER.V2 backdoor across Windows, macOS, and Linux."}
+  - {check: K01-08, item: F672, verdict: fail, quote: "referred to in court documents as \"Turla,\"", reason: "引用に、何をこの部隊に帰属させたかもTurlaの名もない。「referred to in court documents as \"Turla,\"」"}
+  - {check: K01-10, item: F672, verdict: pass, quote: "a unit within Center 16 of the Federal Security Service of the Russian Federation (FSB)"}
+  - {check: K01-08, item: F673, verdict: pass, quote: "The UK has previously said APT 28 is part of Russia's GRU 85th Main Special Service Centre, Military Unit 26165."}
+  - {check: K01-10, item: F673, verdict: pass, quote: "The UK has previously said APT 28 is part of Russia's GRU 85th Main Special Service Centre, Military Unit 26165."}
+  - {check: K01-08, item: F674, verdict: fail, quote: "a high degree of overlap with the infrastructure used by the activity cluster publicly known as", reason: "引用が根拠（インフラの重なり）の限定を落としている。「a high degree of overlap with the infrastructure used by the activity cluster publicly known as」"}
+  - {check: K01-10, item: F674, verdict: pass, quote: "the activity cluster publicly known as “Static Tundra” (Cisco)"}
+  - {check: K01-08, item: F675, verdict: pass, quote: "They were directed at more than 30 wind and photovoltaic farms"}
+  - {check: K01-10, item: F675, verdict: pass, quote: "They were directed at more than 30 wind and photovoltaic farms"}
+  - {check: K01-08, item: F676, verdict: pass, quote: "Monitor for and alert on logins using local accounts."}
+  - {check: K01-10, item: F676, verdict: fail, quote: "Monitor for and alert on logins using local accounts.", reason: "「FSBの勧告」は誤り。FBIなどの勧告で、FSBは攻撃者側。原文は「Monitor for and alert on logins using local accounts.」"}
+  - {check: K01-08, item: F677, verdict: fail, quote: "to an actorcontrolled leased virtual private server (VPS) or compromised FTP server", reason: "引用が文の途中で切れ、送り先の範囲を落としている。「to an actorcontrolled leased virtual private server (VPS) or compromised FTP server」"}
+  - {check: K01-10, item: F677, verdict: pass, quote: "Transfer the file, typically using Trivial File Transfer Protocol (TFTP), to an actor-controlled"}
+  - {check: K01-08, item: F678, verdict: pass, quote: "JAXA 等に対する一連のサイバー攻撃が Tick と呼ばれるサイバー攻撃グループによって実行され、また、Tick の背景に中国人民解放軍 第 61419 部隊が関与している可能性が高いと結論付け、公表。"}
+  - {check: K01-10, item: F678, verdict: pass, quote: "JAXA 等に対する一連のサイバー攻撃が Tick と呼ばれるサイバー攻撃グループによって実行され、また、Tick の背景に中国人民解放軍 第 61419 部隊が関与している可能性が高いと結論付け、公表。"}
+  - {check: K01-08, item: F679, verdict: pass, quote: "北朝鮮当局の下部組織とされるラザルスと呼称されるサイバー攻撃グループ"}
+  - {check: K01-10, item: F679, verdict: pass, quote: "北朝鮮当局の下部組織とされるラザルスと呼称されるサイバー攻撃グループ"}
+  - {check: K01-08, item: F680, verdict: fail, quote: "contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company.", reason: "引用に主体（Ginco）がない。「contacted an employee at Ginco, a Japan-based enterprise cryptocurrency wallet software company.」"}
+  - {check: K01-10, item: F680, verdict: pass, quote: "a Japan-based enterprise cryptocurrency wallet software company."}
+  - {check: K01-08, item: F681, verdict: pass, quote: "Stablecoin issuers and the Arbitrum Security Council froze nearly USD 2.7 billion after the Binance theft,"}
+  - {check: K01-10, item: F681, verdict: pass, quote: "Stablecoin issuers and the Arbitrum Security Council froze nearly USD 2.7 billion after the Binance theft,"}
+  - {check: K01-08, item: F682, verdict: pass, quote: "Meanwhile the attacker still controls about USD 2.4 billion in ETH and BTC that no issuer can freeze."}
+  - {check: K01-10, item: F682, verdict: fail, quote: "About USD 6.36 billion left Binance wallets across ten blockchains", reason: "凍結約27億ドルを除く残りは約24億ドルではない。「About USD 6.36 billion left Binance wallets across ten blockchains」"}
+  - {check: K01-08, item: F683, verdict: pass, quote: "Between 2019 and 2023, NPA and NISC have observed cyberattacks that attempted to steal information from individuals and organ"}
+  - {check: K01-10, item: F683, verdict: fail, quote: "government (including retirees), politicians, and mass media in Japan", reason: "対象が日本という範囲を落としている。「government (including retirees), politicians, and mass media in Japan」"}
+  - {check: K01-08, item: F684, verdict: pass, quote: "Since around June 2024, NPA and NISC have confirmed cyberattacks that attempt to steal information from individuals and organ"}
+  - {check: K01-10, item: F684, verdict: fail, quote: "mainly related to academia, think tanks, politicians, and mass media in Japan", reason: "対象が日本という範囲を落としている。「mainly related to academia, think tanks, politicians, and mass media in Japan」"}
