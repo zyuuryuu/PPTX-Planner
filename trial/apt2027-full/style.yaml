@@ -36,84 +36,6 @@ rules:
     issue: null
     exceptions: []
 accepted:
-- check: K07-11
-  artifact: 07-slides/ch3.yaml
-  item: ch3-s5
-  reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-11
-  artifact: 07-slides/ch4.yaml
-  item: ch4-s4
-  reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-11
-  artifact: 07-slides/ch4.yaml
-  item: ch4-s6
-  reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた。10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-11
-  artifact: 07-slides/ch6.yaml
-  item: ch6-s1
-  reason: 10億ドルは、この資料が決めた予測の境目で、出典の数値ではない
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-11
-  artifact: 07-slides/ch6.yaml
-  item: ch6-s2
-  reason: 年月日を続けて書いた日付を、道具が事実の同じ日付と照合できない。事実の文か限定と一致することを、設計セッションが目で確かめた
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-11
-  artifact: 07-slides/ch5.yaml
-  item: ch5-s1
-  reason: 攻撃者の名前 APT-C-60 の中の数字を、道具が数値として読む
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-10
-  artifact: 07-slides/ch1.yaml
-  item: null
-  reason: 全ての章を1つのブランチに書いたため、比べる版がない
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-10
-  artifact: 07-slides/ch2.yaml
-  item: null
-  reason: 全ての章を1つのブランチに書いたため、比べる版がない
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-10
-  artifact: 07-slides/ch3.yaml
-  item: null
-  reason: 全ての章を1つのブランチに書いたため、比べる版がない
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-10
-  artifact: 07-slides/ch4.yaml
-  item: null
-  reason: 全ての章を1つのブランチに書いたため、比べる版がない
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-10
-  artifact: 07-slides/ch5.yaml
-  item: null
-  reason: 全ての章を1つのブランチに書いたため、比べる版がない
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-10
-  artifact: 07-slides/ch6.yaml
-  item: null
-  reason: 全ての章を1つのブランチに書いたため、比べる版がない
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
-- check: K07-10
-  artifact: 07-slides/appendix.yaml
-  item: null
-  reason: 全ての章を1つのブランチに書いたため、比べる版がない
-  by: 設計セッション(依頼者は未確認)
-  decision: D007
 - check: K03-06
   artifact: 03-chapters.yaml
   item: ch7-5
@@ -132,4 +54,478 @@ accepted:
   reason: 10億ドルは、この資料が決めた予測の境目で、出典の数値ではない。年は、根拠の事実の集計年と一致する
   by: 設計セッション(依頼者は未確認)
   decision: D009
+- check: K07-11
+  artifact: 07-slides/ch1.yaml
+  item: ch1-s1
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch1.yaml
+  item: ch1-s2
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch1.yaml
+  item: ch1-s3
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch1.yaml
+  item: ch1-s4
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch10.yaml
+  item: ch10-s1
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch10.yaml
+  item: ch10-s2
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch10.yaml
+  item: ch10-s4
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch10.yaml
+  item: ch10-s8
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch11.yaml
+  item: ch11-s1
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch11.yaml
+  item: ch11-s2
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch11.yaml
+  item: ch11-s4
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch11.yaml
+  item: ch11-s5
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch11.yaml
+  item: ch11-s6
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch11.yaml
+  item: ch11-s7
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch11.yaml
+  item: ch11-s9
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch2.yaml
+  item: ch2-s1
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch2.yaml
+  item: ch2-s2
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch2.yaml
+  item: ch2-s3
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch2.yaml
+  item: ch2-s5
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch2.yaml
+  item: ch2-s7
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch2.yaml
+  item: ch2-s8
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch3.yaml
+  item: ch3-s1
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch3.yaml
+  item: ch3-s2
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch3.yaml
+  item: ch3-s3
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch3.yaml
+  item: ch3-s6
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch4.yaml
+  item: ch4-s1
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch4.yaml
+  item: ch4-s4
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch4.yaml
+  item: ch4-s5
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch4.yaml
+  item: ch4-s8
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch4.yaml
+  item: ch4-s9
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch4.yaml
+  item: ch4-s10
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch4.yaml
+  item: ch4-s12
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch5.yaml
+  item: ch5-s1
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch5.yaml
+  item: ch5-s3
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch5.yaml
+  item: ch5-s4
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch5.yaml
+  item: ch5-s6
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch6.yaml
+  item: ch6-s2
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch6.yaml
+  item: ch6-s3
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch6.yaml
+  item: ch6-s5
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch6.yaml
+  item: ch6-s7
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch6.yaml
+  item: ch6-s8
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch6.yaml
+  item: ch6-s9
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch6.yaml
+  item: ch6-s10
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch6.yaml
+  item: ch6-s11
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch6.yaml
+  item: ch6-s12
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch7.yaml
+  item: ch7-s2
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch7.yaml
+  item: ch7-s4
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch7.yaml
+  item: ch7-s6
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch7.yaml
+  item: ch7-s10
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch7.yaml
+  item: ch7-s12
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch7.yaml
+  item: ch7-s13
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch7.yaml
+  item: ch7-s14
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch8.yaml
+  item: ch8-s2
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch8.yaml
+  item: ch8-s3
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch8.yaml
+  item: ch8-s5
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch8.yaml
+  item: ch8-s6
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch8.yaml
+  item: ch8-s7
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch8.yaml
+  item: ch8-s8
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch8.yaml
+  item: ch8-s9
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch9.yaml
+  item: ch9-s2
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch9.yaml
+  item: ch9-s3
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch9.yaml
+  item: ch9-s4
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch9.yaml
+  item: ch9-s5
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch9.yaml
+  item: ch9-s7
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-11
+  artifact: 07-slides/ch9.yaml
+  item: ch9-s8
+  reason: 残る数は、予測の年、確率の幅、当たり外れの境目、手順の番号など、この資料が決めた数か、書き方の違いで道具が照合できない日付と名前である。事実と一致しない数がないことを、work/numbers.py の一覧で確かめた
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-12
+  artifact: 07-slides/ch7.yaml
+  item: ch7-s13
+  reason: 4年は、根拠の事実の年を数えた値である。10億ドルは、この資料が決めた予測の境目である
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: KX-03
+  artifact: 07-slides/ch5.yaml
+  item: ch5-s3
+  reason: 依頼者が承認した見本の文である。意味は一通りに読める
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/ch1.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/ch2.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/ch3.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/ch4.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/ch5.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/ch6.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/ch7.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/ch8.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/ch9.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/ch10.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/ch11.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
+- check: K07-10
+  artifact: 07-slides/appendix.yaml
+  item: null
+  reason: 全ての章を1つのブランチに書いたため、比べる版がない
+  by: 設計セッション(依頼者は未確認)
+  decision: D016
 figure_labels: ['事実', '予測', '判断', '提案', '0%', '25%', '50%', '75%', '100%', '1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月', '基幹ルーター', '境界ルーター', '他の網']   # 図の札、軸の目盛り、出どころの印

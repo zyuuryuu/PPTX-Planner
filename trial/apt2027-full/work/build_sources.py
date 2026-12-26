@@ -2,7 +2,7 @@
 import yaml,re,unicodedata
 base=[f for f in yaml.safe_load(open("../apt2027/01-sources.yaml"))]
 L=[]
-for n in "ghijklm": L+=yaml.safe_load(open(f"work/collect/{n}.yaml"))
+for n in "ghijklmn": L+=yaml.safe_load(open(f"work/collect/{n}.yaml"))
 F={f["id"]:f for f in L}
 # 照合していないものと、出典で確かめられなかったもの、使わないもの
 OUT="F659 F660 F661 F666 F669 F675 F676 F682 F409 F426 F421 F445 F459 F460 F491 F501 F508 F514 F515 F559 F569 F571 F572 F582 F583 F584 F585 F586 F587 F588 F590 F592 F594 F595 F597 F598 F600 F604 F612 F632 F635 F642 F646 F648 F649 F653 F654".split()
@@ -182,6 +182,17 @@ S.update({
 Q.update({"F657":["Mandiantが調べた事案"],"F658":["Mandiantが調べた事案"],"F681":["2026年10月30日時点"]})
 SRC[:0]=[("m-trends-2025","Mandiant「M-Trends 2025」"),("securityweek.com","SecurityWeek"),("justice-department-announces-court","米司法省の発表（Snake）"),("uk-call-out","英NCSC（APT28とGRU）"),("fbi-dc3-and-npa","FBIほかの発表（TraderTraitor）"),("20250204_mf","警察庁ほか 注意喚起（MirrorFace）"),("cert.pl","CERT Polskaの報告"),("axios-npm","Google GTIG（axios）"),("trmlabs.com/resources/blog/north-korea-has-stolen","TRM Labs（2026年10月）")]
 MAP.update({"m-1":"Q2.8","m-2":"Q2.8","m-3":"Q3.1.4","m-4":"Q3.1.3","m-5":"Q1.3","m-6":"Q2.9","m-7":"Q2.8","m-8":"Q3.3.3","m-9":"Q3.3.3","m-10":"Q3.3.4","m-11":"Q4.3","m-12":"Q4.1","m-13":"Q3.2.3","m-14":"Q3.1.1"})
+# 原稿を書いて分かった、文と原文の食い違いの直し
+S.update({
+"F444":"警察庁とFBIは、WaterPlumと、IT労働者による活動の一部を、同じ313総局が主導すると評価している",
+"F416":"英国のNCSCなどの共同勧告は、特に危険が高い組織に、秘匿の通信網からの接続を能動的に探すよう勧めている",
+"F498":"ウクライナ政府機関の長官は、和平合意の後も、攻撃が完全に止まる見込みは低いとみている",
+"F499":"ウクライナ政府機関の長官は、和平合意の後、攻撃は減ることがあっても、消えないとみている",
+"F502":"米国の共同勧告は、制御装置への攻撃の激化を、イランと、米国・イスラエルとの対立への反応とみている",
+"F507":"Symantecは、MuddyWaterが、銀行や空港を含む米国の組織に侵入して活動したと報告している",
+"F589":"カナダの政府機関は、AIの資源で先行する国が、2027〜2028年までに優位を得るのはほぼ確実だと評価している",
+"F674":"CERT Polskaは、電力への攻撃を、Berserk Bearとも呼ばれるStatic Tundraの活動群に結び付けている",
+})
 out=list(base)
 for f in L:
     i=f["id"]
