@@ -1,0 +1,519 @@
+- id: F481
+  statement: CERT Polskaは、2025年末に風力と太陽光の30超の発電所が攻撃されたと述べている
+  value: 30
+  unit: か所超
+  kind: fact
+  source: CERT Polska「Energy Sector Incident Report」
+  locator: https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/
+  as_of: 2026-01
+  metric: 攻撃を受けた再エネ発電所数
+  quote: directed at more than 30 wind and photovoltaic farms, a private company from the manufacturing sector
+  qualifiers:
+  - 2025年12月29日
+  - ポーランド
+  - 30超
+  - 製造業の民間企業も標的
+  origin: CERT Polska
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F482
+  statement: CERT Polskaは、再エネ施設への攻撃で発電は止まらなかったと述べている
+  kind: fact
+  source: CERT Polska「Energy Sector Incident Report」
+  locator: https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/
+  as_of: 2026-01
+  quote: they did not affect the ongoing production of electricity.
+  qualifiers:
+  - 2025年12月29日
+  - 配電事業者との通信は途絶した
+  origin: CERT Polska
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F483
+  statement: CERT Polskaは、同じ攻撃が約50万の顧客に熱を送る熱電併給所も狙ったと述べている
+  value: 50
+  unit: 万顧客弱
+  kind: fact
+  source: CERT Polska「Energy Sector Incident Report」
+  locator: https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/
+  as_of: 2026-01
+  metric: 熱電併給所の熱供給先
+  quote: heat to almost half a million customers in Poland.
+  qualifiers:
+  - 熱の供給は止まらなかった
+  - 破壊型マルウェアはEDRが阻止した
+  origin: CERT Polska
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F484
+  statement: ESETは、ポーランドの電力網への攻撃をSandwormによると評価している
+  kind: fact
+  source: ESET Research「Sandworm cyberattack on Poland’s power grid in late 2025」
+  locator: https://eset.com/blog/en/research/eset-research-sandworm-cyberattack-poland-power-grid-late-2025/
+  as_of: '2026-01-23'
+  quote: we attribute the attack to the Russia-aligned Sandworm APT with medium confidence.
+  qualifiers:
+  - 確度は中程度
+  - 破壊型マルウェアはDynoWiper
+  - CERT Polskaの帰属（Static Tundra系）と異なる
+  origin: ESET
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F485
+  statement: ESETは、Sandwormがウクライナで破壊作戦を強めたと報告している
+  kind: fact
+  source: ESET「APT Activity Report Q4 2025–Q1 2026」
+  locator: https://web-assets.esetstatic.com/wls/en/papers/threat-reports/eset-apt-activity-report-q4-2025-q1-2026.pdf
+  as_of: '2026-05-28'
+  quote: Sandworm intensified its destructive operations against Ukraine, primarily using Active Directory Group Policy
+  qualifiers:
+  - 2025年10月〜2026年3月
+  - 配布は主にActive Directoryのグループポリシー
+  - ワイパーはZeroRays、NikoWiper亜種など
+  origin: ESET
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F486
+  statement: ESETは、Sednitがウクライナの軍人とドローン製造企業を主に狙ったと報告している
+  kind: fact
+  source: ESET「APT Activity Report Q4 2025–Q1 2026」
+  locator: https://web-assets.esetstatic.com/wls/en/papers/threat-reports/eset-apt-activity-report-q4-2025-q1-2026.pdf
+  as_of: '2026-05-28'
+  quote: Targets primarily include Ukrainian military personnel, as well as Ukrainian drone manufacturers
+  qualifiers:
+  - 2025年10月〜2026年3月
+  - SednitはAPT28の別名
+  - 新しい独自の実装はCovenantとBeardShell
+  origin: ESET
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F487
+  statement: ESETは、普段は件数の多いGamaredonの活動が大きく減ったと報告している
+  kind: fact
+  source: ESET「APT Activity Report Q2 2026–Q3 2026」
+  locator: https://www.eset.com/blog/en/research/eset-apt-activity-report-q2-2026-q3-2026/
+  as_of: '2026-10-28'
+  quote: Gamaredon's operations, which are typically numerous, saw a significant decline.
+  qualifiers:
+  - 2026年4月〜9月
+  - PteroBoxの更新と新しい道具の使用も報告
+  origin: ESET
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F488
+  statement: Microsoftは、TurlaのKazuarが外部通信を1台の指揮役に絞ると説明している
+  kind: fact
+  source: 'Microsoft Threat Intelligence「Kazuar: Anatomy of a nation-state botnet」'
+  locator: https://microsoft.com/en-us/security/blog/2026/05/14/kazuar-anatomy-of-a-nation-state-botnet
+  as_of: '2026-05-14'
+  quote: One of the methods that Kazuar uses to limit external communication is to use a single Kernel leader per botnet.
+  qualifiers:
+  - Secret Blizzard（Turlaと重複）
+  - FSB Center 16に帰属（CISAの評価）
+  - P2P型のボットネット
+  origin: Microsoft
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F489
+  statement: 英国のNCSCは、APT28がルーターのDNS設定を書き換えたと述べている
+  kind: fact
+  source: NCSC「APT28 exploit routers to enable DNS hijacking operations」
+  locator: https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-DNS-hijacking-operations
+  as_of: '2026-04-07'
+  quote: exploiting routers to overwrite Dynamic Host Configuration Protocol (DHCP)/Domain Name System (DNS) settings
+  qualifiers:
+  - 小規模事業所や家庭向けのルーター
+  - APT28はGRUにほぼ確実に属するとの評価
+  origin: 英国NCSC
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F490
+  statement: 英国のNCSCは、DNS乗っ取りがパスワードやOAuthトークンを盗むと述べている
+  kind: fact
+  source: NCSC「APT28 exploit routers to enable DNS hijacking operations」
+  locator: https://www.ncsc.gov.uk/news/apt28-exploit-routers-to-enable-DNS-hijacking-operations
+  as_of: '2026-04-07'
+  quote: harvest passwords, OAuth tokens and other credentials for web and email related services
+  qualifiers:
+  - Webとメールのサービス
+  - 中間者攻撃
+  origin: 英国NCSC
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F491
+  statement: Microsoftは、APT29系の一派がホテルの接続画面を持つ網で通信を誘導したと述べている
+  kind: fact
+  source: Microsoft Threat Intelligence「CaptiveCrunch」
+  locator: https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/
+  as_of: '2026-07-31'
+  quote: manipulating DNS and HTTP traffic from networks served by captive portals to redirect user traffic
+  qualifiers:
+  - Storm-2945（Midnight Blizzardの下位集団）
+  - 2026年5月初めから
+  - 宿泊業が対象
+  - 2026年9月29日に再開（10月5日の更新）
+  origin: Microsoft
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F492
+  statement: 米欧の共同勧告は、GRUがOutlookの脆弱性で認証情報を集めたと述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250521（GRU部隊26165）
+  locator: https://www.ic3.gov/CSA/2025/250521.pdf
+  as_of: '2025-05-21'
+  quote: weaponized an Outlook NTLM vulnerability (CVE-2023-23397) to collect NTLM hashes and credentials
+  qualifiers:
+  - 部隊26165（APT28）
+  - p.6
+  - WinRARのCVE-2023-38831やRoundcubeの脆弱性も悪用
+  origin: CISA、NSA、FBIなどの共同勧告
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F493
+  statement: 米欧の共同勧告は、攻撃者がメール箱の権限を変えて収集を続けたと述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250521（GRU部隊26165）
+  locator: https://www.ic3.gov/CSA/2025/250521.pdf
+  as_of: '2025-05-21'
+  quote: The actors used manipulation of mailbox permissions [T1098.002] to establish sustained email collection
+  qualifiers:
+  - p.7
+  - T1098.002
+  - 物流企業の侵害で確認
+  - 権限の変更の監査が手がかり
+  origin: CISA、NSA、FBIなどの共同勧告
+  answers:
+  - Q3.3.4
+  verified: false
+- id: F494
+  statement: 米欧の共同勧告は、攻撃者が小規模向けルーターを中継に悪用したと述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250521（GRU部隊26165）
+  locator: https://www.ic3.gov/CSA/2025/250521.pdf
+  as_of: '2025-05-21'
+  quote: abused vulnerabilities associated with a range of brands and models of small office/home office (SOHO) devices.
+  qualifiers:
+  - 標的の近くの機器を中継に使う
+  - 接続元の地域だけでは見分けにくい
+  origin: CISA、NSA、FBIなどの共同勧告
+  answers:
+  - Q3.3.4
+  verified: false
+- id: F495
+  statement: 米欧の共同勧告は、FSB Center 16がSNMPの動く機器を走査すると述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA260713（FSB Center 16）
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf
+  as_of: 2026-07
+  quote: The actors scan for Internet IP ranges with active Simple Network Management Protocol (SNMP) agents
+  qualifiers:
+  - 別名はBerserk Bear、Energetic Bear、Dragonfly
+  - 機器の設定をTFTPで持ち出す
+  - CVE-2018-0171も悪用
+  - T1595、T1602.002
+  origin: FBIなどの共同勧告
+  answers:
+  - Q3.3.3
+  verified: false
+- id: F496
+  statement: 米欧の共同勧告は、危険なSNMP書き込み要求を検知する規則を勧めている
+  kind: fact
+  source: 米欧などの共同勧告 CSA260713（FSB Center 16）
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf
+  as_of: 2026-07
+  quote: IDS rules should be written for inbound SNMP Set-Requests that contain OIDs targeting sensitive device data.
+  qualifiers:
+  - 外部から届くSet-Request
+  - 機密の設定を指すOID
+  origin: FBIなどの共同勧告
+  answers:
+  - Q3.3.4
+  verified: false
+- id: F497
+  statement: 米欧の共同勧告は、ローカルアカウントのログインを監視するよう勧めている
+  kind: fact
+  source: 米欧などの共同勧告 CSA260713（FSB Center 16）
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf
+  as_of: 2026-07
+  quote: Monitor for and alert on logins using local accounts.
+  qualifiers:
+  - 通信機器
+  - 警報の設定
+  origin: FBIなどの共同勧告
+  answers:
+  - Q3.3.4
+  verified: false
+- id: F498
+  statement: SSSCIP長官は、和平合意後も攻撃が完全には止まらないとみている
+  kind: fact
+  source: エストニアRIA掲載のSSSCIP長官インタビュー
+  locator: https://www.ria.ee/en/head-ssscip-peace-deal-will-not-bring-peace-cyberspace
+  as_of: '2026-02-11'
+  quote: Therefore, even if a peace agreement is signed, it is unlikely that attacks in cyberspace will stop completely.
+  qualifiers:
+  - 完全に止まる可能性は低い
+  - 日付はページの最終更新日
+  origin: ウクライナSSSCIP（国家特殊通信・情報保護局）
+  answers:
+  - Q3.3.4
+  verified: false
+- id: F499
+  statement: SSSCIP長官は、停戦後に攻撃が減っても消えないとみている
+  kind: fact
+  source: エストニアRIA掲載のSSSCIP長官インタビュー
+  locator: https://www.ria.ee/en/head-ssscip-peace-deal-will-not-bring-peace-cyberspace
+  as_of: '2026-02-11'
+  quote: Their number may decrease, but they will not disappear.
+  qualifiers:
+  - 件数は減る可能性がある
+  - 同じ発言者は、ロシアの行動の予測はほぼ不可能とも述べている
+  origin: ウクライナSSSCIP（国家特殊通信・情報保護局）
+  answers:
+  - Q3.3.4
+  verified: false
+- id: F500
+  statement: CEPAの論考は、停戦交渉への米国の対応がロシアの危険許容度を高め得るとみる
+  kind: fact
+  source: CEPA（Justin Sherman）「Russia’s Cyber Warriors Assail NATO-Linked Private Companies」
+  locator: https://cepa.org/article/russias-cyber-warriors-assail-nato-linked-private-companies/
+  as_of: '2025-07-02'
+  quote: could further increase the Russian government's risk tolerance in this area.
+  qualifiers:
+  - 可能性がある（could）
+  - 研究者個人の見解
+  - 2025年時点
+  origin: CEPA
+  answers:
+  - Q3.3.4
+  verified: false
+- id: F501
+  statement: CERT-UAは、攻撃者が一度きりの窃取から離れつつあると述べている
+  kind: fact
+  source: ウクライナ政府サイト掲載のCERT-UA報告の紹介
+  locator: https://www.kmu.gov.ua/news/transformatsiia-kiberzahroz-zlovmysnyky-perekhodiat-do-dovhotryvaloho-dostupu-ta-zastosovuiut-novi-vektory-atak-zvit-cert-ua
+  as_of: '2026-04-10'
+  quote: поступово відмовляються від швидкого одноразового викрадення даних
+  qualifiers:
+  - 長期の不正アクセスへ移る傾向
+  - ロシア系に限った記述かは未確認
+  origin: CERT-UA
+  answers:
+  - Q3.3.4
+  verified: false
+- id: F502
+  statement: 米国の共同勧告は、PLCへの攻撃の激化を対米・対イスラエル対立への反応とみる
+  kind: fact
+  source: 米国の共同勧告 CSA260722（2026年7月22日更新）
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: have recently escalated, likely in response to hostilities between Iran, and the United States and Israel.
+  qualifiers:
+  - 可能性が高い（likely）
+  - 初版は2026年4月7日
+  - 別名はCyberAv3ngers、Storm-0784、Bauxite、UNC5691など
+  - IRGCのサイバー電子司令部に連なる
+  origin: CISA、FBIなどの共同勧告
+  answers:
+  - Q3.4.3
+  verified: false
+- id: F503
+  statement: 米国の共同勧告は、不正なプロジェクトファイルがPLCに送られたと述べている
+  kind: fact
+  source: 米国の共同勧告 CSA260722（2026年7月22日更新）
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: the FBI observed the APT actors download a malicious project file to a targeted PLC using configuration software.
+  qualifiers:
+  - 2026年7月22日の更新分
+  - Rockwell、Schneider、Siemensの機器が対象
+  - 安全停止と警報の論理が無効化された例がある
+  origin: CISA、FBIなどの共同勧告
+  answers:
+  - Q3.4.3
+  verified: false
+- id: F504
+  statement: 米国の共同勧告は、PLCの4つのポートへの不正な通信を確認したと述べている
+  kind: fact
+  source: 米国の共同勧告 CSA260722（2026年7月22日更新）
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: 'Inbound malicious traffic has been observed targeting PLC devices on the following ports: 44818, 2222, 102, and 502'
+  qualifiers:
+  - ポート44818、2222、102、502
+  - T0885
+  origin: CISA、FBIなどの共同勧告
+  answers:
+  - Q3.4.3
+  verified: false
+- id: F505
+  statement: 米国の共同勧告は、被害の一部で操業の混乱と金銭の損失が出たと述べている
+  kind: fact
+  source: 米国の共同勧告 CSA260722（2026年7月22日更新）
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: Some of the victims experienced operational disruption and financial loss.
+  qualifiers:
+  - 一部の被害組織
+  - 全件で影響が出たとは述べていない
+  origin: CISA、FBIなどの共同勧告
+  answers:
+  - Q3.4.4
+  verified: false
+- id: F506
+  statement: 米国の共同勧告は、OT機器のポートに不審な通信がないか調べるよう勧めている
+  kind: fact
+  source: 米国の共同勧告 CSA260722（2026年7月22日更新）
+  locator: https://www.ic3.gov/CSA/2026/260722.pdf
+  as_of: '2026-07-22'
+  quote: check available logs for suspicious traffic on the ports associated with OT devices
+  qualifiers:
+  - 公開された侵害指標の照会も勧告
+  - モデムのログの確認も勧告
+  origin: CISA、FBIなどの共同勧告
+  answers:
+  - Q3.4.4
+  verified: false
+- id: F507
+  statement: Symantecは、MuddyWaterが米国の銀行や空港などの網に入ったと報告している
+  kind: fact
+  source: Symantec・Carbon Black Threat Hunter Team「Seedworm」
+  locator: https://www.security.com/threat-intelligence/iran-cyber-threat-activity-us
+  as_of: '2026-03-05'
+  quote: A U.S. bank, airport, non-profit and the Israeli operations of a U.S. software company were among the targets.
+  qualifiers:
+  - MuddyWaterの別名はSeedworm
+  - 2026年2月から活動
+  - 新しい裏口はDindoorとFakeset
+  origin: Symantec（Broadcom）
+  answers:
+  - Q3.4.3
+  verified: false
+- id: F508
+  statement: Symantecは、Rcloneでクラウド保管先へのデータ持ち出しが試みられたと述べている
+  kind: fact
+  source: Symantec・Carbon Black Threat Hunter Team「Seedworm」
+  locator: https://www.security.com/threat-intelligence/iran-cyber-threat-activity-us
+  as_of: '2026-03-05'
+  quote: There was also an attempt to exfiltrate data from the software company using Rclone to a Wasabi cloud storage bucket.
+  qualifiers:
+  - 試み（attempt）
+  - 成否は不明
+  - 米ソフトウェア企業
+  origin: Symantec（Broadcom）
+  answers:
+  - Q3.4.3
+  verified: false
+- id: F509
+  statement: Check Pointは、APT42系がイスラエルの記者や大学の専門家を狙ったと報告している
+  kind: fact
+  source: Check Point Research「Iranian Educated Manticore Targets Leading Tech Academics」
+  locator: https://research.checkpoint.com/2025/iranian-educated-manticore-targets-leading-tech-academics/
+  as_of: '2025-06-25'
+  quote: Israeli journalists, high-profile cyber security experts and computer science professors
+  qualifiers:
+  - 別名はEducated Manticore、Charming Kitten、Mint Sandstorm
+  - メールとWhatsAppで接触
+  - 偽のGoogleログイン画面とGoogle Meetの招待
+  - パスワードと2段階認証コードを中継して奪う
+  origin: Check Point
+  answers:
+  - Q3.4.3
+  verified: false
+- id: F510
+  statement: Proofpointは、TA453が開戦後も従来の標的の情報収集を優先していると評価している
+  kind: fact
+  source: Proofpoint「Iran conflict drives heightened espionage activity against Middle East targets」
+  locator: https://www.proofpoint.com/us/blog/threat-insight/iran-conflict-drives-heightened-espionage-activity-against-middle-east-targets
+  as_of: '2026-03-11'
+  quote: is continuing to prioritize intelligence collection against its traditional target set.
+  qualifiers:
+  - TA453はCharming Kitten、APT42
+  - 3月8日に米国のシンクタンクへの認証情報の詐取を試行
+  origin: Proofpoint
+  answers:
+  - Q3.4.3
+  verified: false
+- id: F511
+  statement: FBIは、イラン情報省の攻撃者がHEAVYGRAMで反体制派や記者を狙うと述べている
+  kind: fact
+  source: FBI FLASH 更新版（HEAVYGRAM）
+  locator: https://www.ic3.gov/CSA/2026/260915.pdf
+  as_of: '2026-09-15'
+  quote: target Iranian dissidents, journalists opposed to Iran, and other opposition groups around the world.
+  qualifiers:
+  - MOIS（情報省）
+  - 2023年秋から使用
+  - 公開日はURLからの推定
+  origin: FBI
+  answers:
+  - Q3.4.3
+  verified: false
+- id: F512
+  statement: FBIは、HEAVYGRAMがTelegramのAPIへ定期的に送信したと述べている
+  kind: fact
+  source: FBI FLASH 更新版（HEAVYGRAM）
+  locator: https://www.ic3.gov/CSA/2026/260915.pdf
+  as_of: '2026-09-15'
+  quote: Periodic POST requests were made to https://api.telegram.org/.
+  qualifiers:
+  - 検知の手がかり
+  - 正規のサービスを指令に悪用
+  - 公開日はURLからの推定
+  origin: FBI
+  answers:
+  - Q3.4.4
+  verified: false
+- id: F513
+  statement: SentinelLABSは、被害の主張が検証できる証拠を超えることが多いと述べている
+  kind: fact
+  source: 'SentinelLABS「Iran War Cyber Threat Landscape: A Midyear Assessment」'
+  locator: https://www.sentinelone.com/labs/iran-war-cyber-threat-landscape-a-midyear-assessment-on-what-matters/
+  as_of: '2026-07-21'
+  quote: Their impact claims frequently outpace independently verified evidence.
+  qualifiers:
+  - ハクティビストを装う主体の主張
+  - 誇張や偽造の例があると指摘
+  origin: SentinelOne
+  answers:
+  - Q3.4.4
+  verified: false
+- id: F514
+  statement: SentinelLABSは、画面への接続だけでは物理的な影響の証明にならないとしている
+  kind: fact
+  source: 'SentinelLABS「Iran War Cyber Threat Landscape: A Midyear Assessment」'
+  locator: https://www.sentinelone.com/labs/iran-war-cyber-threat-landscape-a-midyear-assessment-on-what-matters/
+  as_of: '2026-07-21'
+  quote: interface access alone does not demonstrate process manipulation or physical effect.
+  qualifiers:
+  - 制御装置の画面の公開を根拠にした主張への注意
+  origin: SentinelOne
+  answers:
+  - Q3.4.4
+  verified: false
+- id: F515
+  statement: Dark Readingは、湾岸でハクティビストが大きな影響を与えた証拠は乏しいと報じた
+  kind: fact
+  source: Dark Reading「Iran Hacktivists Make Noise but Have Little Impact on War」
+  locator: https://www.darkreading.com/threat-intelligence/iran-hacktivists-impact-on-war
+  as_of: '2026-03-25'
+  quote: there's been scant hard evidence that Iran-aligned hacktivists have had a significant impact in the Gulf region.
+  qualifiers:
+  - 2026年3月時点
+  - 報道
+  - 研究者の間で危険度の評価は割れている
+  origin: Dark Reading
+  answers:
+  - Q3.4.4
+  verified: false

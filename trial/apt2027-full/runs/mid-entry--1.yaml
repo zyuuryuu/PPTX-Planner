@@ -1,0 +1,80 @@
+scenario: mid-entry
+commit: 101ffd0
+round: 1
+steps:
+  - slide: ch6-cover
+    understood: "2027年の中国系の動きを扱う章である"
+  - slide: ch6-s1
+    understood: "中国系とされる、または関与が疑われる五つの集団があり、帰属は名指しした機関の評価である"
+  - slide: ch6-s2
+    understood: "中国企業が、ほかの中国系集団の侵害を支えている"
+  - slide: ch6-s3
+    understood: "MirrorFaceは標的型メールに加え、2023年頃から機器への侵入も使う"
+  - slide: ch6-s4
+    understood: "通信事業者のルーターが狙われ、乗っ取った機器の通信網が使われる"
+    stuck: "二つの図の間のつながり(通信網からルーターへ入るのか)が分からない"
+  - slide: ch6-s5
+    understood: "認証先の変更や管理者の資格情報で網の中を移り、トンネルで持ち出す"
+    stuck: "矢印と番号は順序に見えるが、一つの事案ではないとある。段階2が二つある"
+  - slide: ch6-s6
+    understood: "長いものでは5年以上潜んだ形跡がある。三つの数字は数え方が違う"
+  - slide: ch6-s7
+    understood: "通信網を一つ解体しても、活動は止まらなかった"
+    stuck: "「別の作戦」が何で、JDYボットネットと同じものかが分からない"
+  - slide: ch6-s8
+    understood: "機器の設定を承認済みの版と比べ、認証の通信先を確かめる"
+  - slide: ch6-s9
+    understood: "機器から端末へのログインや認証情報ファイルの複製が手がかりになる"
+    stuck: "MirrorFaceが使う仮想環境が何か、この章では説明がない"
+  - slide: ch6-s10
+    understood: "日本への機器からの侵入の公表は2023年と2025年にあり、2024年と2026年は見つからない"
+  - slide: ch6-s11
+    understood: "Trellixの検知は減ったが、脅威の低下とは読まない。予測Cの確信度は中くらいにする"
+  - slide: ch6-s12
+    understood: "予測Cは確度やや高い(約55〜75%)で、公表の有無で当たり外れを決める"
+    stuck: "公表があったのは4年のうち2年なのに、なぜ55〜75%なのかが章の中で分からない"
+  - slide: ch6-s13
+    understood: "Volt Typhoonの標的は諜報に合わないが、潜伏だけでは破壊の意図は決められない"
+  - slide: ch6-s14
+    understood: "予測Dは、日本の重要インフラが破壊で止まらない確度が約80%以上である"
+    stuck: "根拠がESETの予測1件で、80%以上の理由が分からない"
+  - slide: ch6-summary
+    understood: "中国系の体制、潜み方、手がかり、予測CとDのまとめである"
+    stuck: "「監視の届きにくい機器」は、章の本文に出てこなかった"
+findings:
+  - slide: ch6-summary
+    kind: conclusion-drift
+    severity: 中
+    note: "まとめの「監視の届きにくい機器に入り」(節ch6-2の要点)を示すスライドが、章の中にない。ch6-s4からch6-s7はルーターと通信網と潜伏を述べるが、監視の届きにくさは述べない。根拠をch6-s4に足すか、この句を削る。"
+  - slide: ch6-s12
+    kind: leap
+    severity: 中
+    note: "根拠に挙がる公表は2023年と2025年で、反対の証拠は2024年と2026年の公表なしである。それでも確度が「やや高い」(約55〜75%)となる理由が、この章にない。章から読む人は前の章の過去の頻度を知らない。根拠に、出発点の頻度と上げ下げの要因を一言足す。"
+  - slide: ch6-s14
+    kind: leap
+    severity: 中
+    note: "予測Dの根拠はESETの中国系の予測1件で、反対の証拠は米国政府機関の高い確信度の評価である。それで「約80%以上」となる理由がない。予測は「国家の関与する破壊」全体なのに、根拠は中国系だけである。過去の頻度(日本で例が見つからないことなど)を根拠に示し、中国以外の国の扱いを添える。"
+  - slide: ch6-s5
+    kind: form-content-mismatch
+    severity: 中
+    note: "番号1〜4と下向きの矢印は、一続きの手順に見える。しかし「一つの事案の経過ではない」とあり、段階2の二つは順に起きるのではなく並ぶ例である。番号も行の「段階1・2・2・3」とずれる。段階を3つにして、段階2の例は横に並べる。"
+  - slide: ch6-s13
+    kind: form-content-mismatch
+    severity: 中
+    note: "列はVolt TyphoonとSalt Typhoonの対比だが、「関連する見方」の行の米国情報機関の評価は中国とロシア全体、ESETの予測は中国系全体の話である。列の集団の評価と読め、「予測Dでの扱い」も集団ごとの扱いに見える。全体の見方は表の外に出し、反対の証拠と根拠の区分で整理する。"
+  - slide: ch6-s4
+    kind: form-content-mismatch
+    severity: 低
+    note: "通信網の図とルーターの図が、線で結ばれずに並ぶ。通信網の図の下に、QTFYの脆弱性の説明(侵入に使う入口の例)が置かれ、図との関係が分からない。通信網からルーターへの関係を線で示すか、入口の例をルーターの側に置く。"
+  - slide: ch6-s7
+    kind: unreadable-sentence
+    severity: 低
+    note: "要点の「別の作戦」が何を指すかの中身がなく、右の欄のJDYボットネットとの関係も分からない。作戦の内容か名前を1文で書く。"
+  - slide: ch6-s5
+    kind: unreadable-sentence
+    severity: 低
+    note: "「攻撃者は、IPsecやGREなどのトンネルで行うことが多い」は、何を行うのかが文にない。「指令の送受とデータの持ち出しを」を補う。"
+  - slide: ch6-s9
+    kind: premature-premise
+    severity: 低
+    note: "「MirrorFaceが使う仮想環境の痕跡」は、MirrorFaceが仮想環境を使うことを前提にする。ch6-s3にもこの章のほかの箇所にも説明がない。何の仮想環境を何に使うかを一言足す。"

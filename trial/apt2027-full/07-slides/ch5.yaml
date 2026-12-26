@@ -1,0 +1,183 @@
+- id: ch5-s1
+  status: done
+  title: 6年続いた首位からの推論
+  point: Mandiantが2025年に調べた侵入では、脆弱性の悪用が32%で6年続けて首位となり、2位は11%だった
+  qualifiers:
+  - Mandiantが調べた事案
+  - Verizonが集めた事案
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: Mandiantが2025年に調べた侵入の入口 / 脆弱性の悪用
+      text: 32%（6年続けて首位）
+    - label: Mandiantが2025年に調べた侵入の入口 / 音声を使う詐欺（音声フィッシング）
+      text: 11%（2位）
+    - label: 根拠の事実 / Verizonの調査
+      text: 2026年に公表された調査で、侵害の31%が脆弱性の悪用から始まった
+    - label: この資料の判断
+      text: 首位が6年続き、2位との差も大きい。このため、予測A「入口の首位は脆弱性の悪用」が2027年に当たる確度は、高い（約80〜90%）とみる。
+    - label: まだ言えないこと
+      text: どちらの統計も、APTに限らない侵入を対象とする。APTだけの順位は言えない。
+  sources:
+  - F107
+  - F636
+  - F110
+  - F213
+- id: ch5-s2
+  status: done
+  title: 会社による入口の数え方の違い
+  point: 入口の数え方は会社により違うため、この資料は、判定にMandiantの分類を使う
+  qualifiers: []
+  not_copied:
+  - qualifier: 成功していない試みを含む
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: Mandiantが調べた事案
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  body:
+    type: text
+    data:
+    - label: 数える対象 / Mandiant
+      text: Mandiantが調べた侵入の入口
+    - label: 数える対象 / Microsoft
+      text: 初期侵入を試みた手口。成功していない試みを含む。
+    - label: 上位に来るもの / Mandiant
+      text: 2025年は、脆弱性の悪用が32%で首位、音声を使う詐欺が11%で2位だった
+    - label: 上位に来るもの / Microsoft
+      text: 初期侵入を試みた手口の73.3%を、利用者の操作や正規アカウントなどが占める
+    - label: この資料の判断 / Mandiant
+      text: 予測Aの判定に、Mandiantが毎年出す報告書「M-Trends」を使う
+    - label: この資料の判断 / Microsoft
+      text: 予測Aの判定には使わない
+    - label: 上位が違う理由（この資料の判断）
+      text: 上位に来るものの違いは、数え方の違いによる。どちらかの誤りではない。
+  sources:
+  - F643
+  - F107
+  - F636
+- id: ch5-s3
+  status: done
+  title: 入口の首位に関する予測
+  point_from: section
+  qualifiers:
+  - Mandiantが調べた事案
+  not_copied: []
+  provenance: proposal
+  body:
+    type: text
+    data:
+    - label: 予測A
+      text: Mandiantが2027年に調べる侵入で、脆弱性の悪用が、入口の割合の首位を保つ
+    - label: 確度（当たる見込み）
+      text: 高い（約80〜90%）
+    - label: 確信度（根拠の確かさ）
+      text: 中くらい。6年分の集計があるが、主に1社が調べた事案に頼っている。
+    - label: 根拠
+      text: 脆弱性の悪用は、Mandiantの集計で6年続けて首位。2025年は32%で、2位の音声を使う詐欺は11%だった。
+    - label: 反対の証拠
+      text: 音声を使う詐欺が2位に入り、メールの詐欺は6%に下がった。首位の下では、入口の割合が動いている。
+    - label: 前提
+      text: 21ポイントある2位との差が、1年では逆転しない
+    - label: 確度を下げる兆候
+      text: 2027年の春頃に出る「M-Trends」で、2位との差が10ポイント未満に縮む。このとき、確度を「やや高い」（約55〜75%）に下げる。
+    - label: 当たり
+      text: 2028年の春頃に出る「M-Trends」で、脆弱性の悪用が首位
+    - label: 外れ
+      text: 同じ報告書で、別の入口が首位
+  sources:
+  - F107
+  - F636
+  - F638
+  - F213
+- id: ch5-s4
+  status: done
+  title: 自律した攻撃が広がりにくい理由
+  point: Googleは、諜報を担う国家系の集団が、検知を避けるため、速く派手な自動化を使わないことが多いと述べている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 根拠の事実 / 道具が残す痕跡
+      text: Googleの脅威分析部門は、LLMを使う道具の多くが痕跡を残し、諜報の隠密さを損なう場合があると評価している
+    - label: 根拠の事実 / 集団が自動化を避ける理由
+      text: 諜報を担う国家系の集団は、速く派手な自動化を使わないことが多い。Googleは、その理由を、検知を避けるためと述べている。
+    - label: 根拠の事実 / 同じ向きの見方（ESET）
+      text: 完全に自律したAPTの攻撃が、2027年に主流となる可能性は低いと予測している
+    - label: 根拠の事実 / 同じ向きの見方（英国のNCSC、2025年5月）
+      text: 初めから終わりまで自動の高度な攻撃が、2027年までに現れる可能性は低いと評価した
+    - label: この資料の判断
+      text: 隠密さを重んじる集団には、自律した攻撃が広がりにくい
+    - label: まだ言えないこと
+      text: Googleの見方は「使わないことが多い」である。全ての集団が使わないとは言えない。
+  sources:
+  - F207
+  - F103
+  - F203
+  - F208
+- id: ch5-s5
+  status: done
+  title: 自律が早く進むとの見方
+  point: Kasperskyは、攻撃に使うAIエージェントの基盤が、2027年に日常化すると予測している
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - label: 別の見方を支える根拠 / 予測（Kaspersky）
+      text: 攻撃用のAIエージェント基盤が、2027年に日常化する
+    - label: 別の見方を支える根拠 / 推測（Googleの脅威分析部門）
+      text: AIの能力が上がるにつれ、攻撃が完全な自律に近づき続ける
+    - label: 別の見方を支える根拠 / 事実（Googleの脅威分析部門）
+      text: LLMの枠組みで、脆弱性の発見と悪用を全て自動で行った攻撃者を、初めて確認した
+    - label: 正しければ変わる確度（この資料の判断）
+      text: 人の介入がないAPTの攻撃を、判定に使う3者（「{ch5-s6}」）のうち二つ以上が報告すれば、予測Bの確度を下げる
+    - label: この資料が採らなかった理由（判断）
+      text: Googleが確認した自動化は、脆弱性の発見と悪用の範囲である
+    - label: この資料が採らなかった理由（判断）
+      text: 攻撃用の基盤が日常化することと、初めから終わりまで人の介入のない攻撃が主流になることは、別である
+  sources:
+  - F593
+  - F210
+  - F101
+- id: ch5-s6
+  status: done
+  title: 自律した攻撃に関する予測
+  point_from: section
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  body:
+    type: text
+    data:
+    - label: 予測B
+      text: 2027年に、初めから終わりまで人の介入のない攻撃は、APTの主流にならない。主流は、多くのAPTがその形で攻撃する状態を指す。
+    - label: 確度（当たる見込み）
+      text: 高い以上（約80%以上）。主流になることは、現れることより条件が厳しいためである。
+    - label: 確信度（根拠の確かさ）
+      text: 中くらい。根拠の多くは他社の予測と評価であり、攻撃の数を調べた統計ではない。
+    - label: 根拠
+      text: ESETは、主流となる可能性は低いと予測した。英国のNCSCは、初めから終わりまで自動の高度な攻撃が、2027年までに現れる可能性も低いと評価した。
+    - label: 反対の証拠
+      text: Googleは、脆弱性の発見と悪用を全て自動で行った攻撃者を確認した。警察庁は、国家を背景とする集団が人の介入なしに攻撃したとの、民間の報告を紹介している。
+    - label: 反対の証拠への答え
+      text: Googleの例は、脆弱性の発見と悪用に限られる。警察庁の紹介も、多くのAPTがその形になったとは示していない。
+    - label: 前提
+      text: 攻撃者が、検知を避けることを重んじ続ける
+    - label: 確度を下げる兆候
+      text: 人の介入がないAPTの攻撃を、Google、Mandiant、NCSCのうち二つ以上が報告する。このとき、確度を「やや高い」（約55〜75%）に下げる。
+    - label: 当たり
+      text: Google、Mandiant、NCSCのどれも、2028年3月までに2027年の主流と評価しない。何も述べない場合も当たりに数える。
+    - label: 外れ
+      text: 同じ期限までに、3者のうち一つでも、2027年の主流と評価する
+  sources:
+  - F203
+  - F208
+  - F207
+  - F101
+  - F106
+  - F213

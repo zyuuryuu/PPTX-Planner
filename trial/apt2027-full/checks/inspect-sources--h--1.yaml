@@ -1,0 +1,60 @@
+task: inspect-sources
+target: 01-sources.yaml
+commit: draft
+round: 1
+model: claude-sonnet-5-6
+results:
+  - {check: K01-08, item: F441, verdict: fail, quote: "ソーシャルメディア、オンライン求人サイト、ギグワークプラットフォーム、フリーランスマーケットプレイスなどを通じて、世界中の求職者にアプローチします。", reason: "主語を落としている。原文「WaterPlum は、ソーシャルメディア、オンライン求人サイト、」"}
+  - {check: K01-10, item: F441, verdict: pass, quote: "ソーシャルメディア、オンライン求人サイト、ギグワークプラットフォーム、フリーランスマーケットプレイスなどを通じて、世界中の求職者にアプローチします。"}
+  - {check: K01-08, item: F442, verdict: fail, quote: "少なくとも、我が国を含む 100 以上の国と地域で、3 万台以上とみられる PC がマルウェアに感染していました。", reason: "同じ文の期間を落としている。原文「2025 年 12 月頃から 2026 年 7 月にかけて、少なくとも、」"}
+  - {check: K01-10, item: F442, verdict: pass, quote: "少なくとも、我が国を含む 100 以上の国と地域で、3 万台以上とみられる PC がマルウェアに感染していました。"}
+  - {check: K01-08, item: F443, verdict: pass, quote: "WaterPlum が管理する暗号資産ウォレットに、少なくとも約 17 億円相当の暗号資産が送金されていたことが判明しました。"}
+  - {check: K01-10, item: F443, verdict: pass, quote: "WaterPlum が管理する暗号資産ウォレットに、少なくとも約 17 億円相当の暗号資産が送金されていたことが判明しました。"}
+  - {check: K01-08, item: F444, verdict: pass, quote: "警察庁と FBI は、WaterPlum によるサイバー攻撃と北朝鮮 IT 労働者による一部の外貨獲得活動は、どちらも朝鮮労働党中央委員会軍需工業部 313 総局が中心的な役割を果たしていると評価しています。"}
+  - {check: K01-10, item: F444, verdict: pass, quote: "警察庁と FBI は、WaterPlum によるサイバー攻撃と北朝鮮 IT 労働者による一部の外貨獲得活動は、どちらも朝鮮労働党中央委員会軍需工業部 313 総局が中心的な役割を果たしていると評価しています。"}
+  - {check: K01-08, item: F446, verdict: fail, quote: "映像が途切れる、コマ送りになる。", reason: "IT労働者の応募の実例という範囲を落としている。原文「その他、面接中には以下のような特徴がみられました。」"}
+  - {check: K01-10, item: F446, verdict: fail, quote: "映像が途切れる、コマ送りになる。", reason: "一般の兆候の提示ではなく、北朝鮮IT労働者1件の面接の観察。原文「その他、面接中には以下のような特徴がみられました。」"}
+  - {check: K01-08, item: F447, verdict: fail, quote: "制限モードで開くことで、手口例に記載した .vscode/tasks.json 内に記述された処理を実行させないことができます。", reason: "直後の条件を落としている。原文「ただし、条件や設定によっては VSCode の警告が表示されない場合があるため」"}
+  - {check: K01-10, item: F447, verdict: fail, quote: "制限モードで開くことで、手口例に記載した .vscode/tasks.json 内に記述された処理を実行させないことができます。", reason: "警告が出ない場合の条件が足りない。原文「ただし、条件や設定によっては VSCode の警告が表示されない場合があるため」"}
+  - {check: K01-08, item: F448, verdict: fail, quote: "operated a fictitious company, \"CITA Lab,\" to lure targets into fraudulent employment interviews", reason: "主体を落としている。原文「TraderTraitor actors operated a fictitious company」"}
+  - {check: K01-10, item: F448, verdict: pass, quote: "operated a fictitious company, \"CITA Lab,\" to lure targets into fraudulent employment interviews"}
+  - {check: K01-08, item: F449, verdict: pass, quote: "recruiters tasked targets with taking a skills test or reviewing code that required them to clone a repository"}
+  - {check: K01-10, item: F449, verdict: pass, quote: "recruiters tasked targets with taking a skills test or reviewing code that required them to clone a repository"}
+  - {check: K01-08, item: F450, verdict: pass, quote: "Newly registered domains, sparse website content, and minimal social media presence may indicate a fabricated entity."}
+  - {check: K01-10, item: F450, verdict: pass, quote: "Newly registered domains, sparse website content, and minimal social media presence may indicate a fabricated entity."}
+  - {check: K01-08, item: F451, verdict: pass, quote: "ITWs are increasingly using facilitators to counter improved private sector detections and law enforcement actions."}
+  - {check: K01-10, item: F451, verdict: pass, quote: "ITWs are increasingly using facilitators to counter improved private sector detections and law enforcement actions."}
+  - {check: K01-08, item: F452, verdict: pass, quote: "ITWs continue to use remote desktop software to connect to employment-related devices."}
+  - {check: K01-10, item: F452, verdict: pass, quote: "ITWs continue to use remote desktop software to connect to employment-related devices."}
+  - {check: K01-08, item: F453, verdict: fail, quote: "ITWs tend to rotate through bank accounts, street addresses, social media accounts or other identifiers", reason: "文末の条件を落としている。原文「at an unusually high rate due to account bans and other disruptions.」"}
+  - {check: K01-10, item: F453, verdict: pass, quote: "ITWs tend to rotate through bank accounts, street addresses, social media accounts or other identifiers"}
+  - {check: K01-08, item: F454, verdict: pass, quote: "Beware of agreements to pay employees using virtual currency"}
+  - {check: K01-10, item: F454, verdict: pass, quote: "Beware of agreements to pay employees using virtual currency"}
+  - {check: K01-08, item: F455, verdict: fail, quote: "Kimsuky actors have targeted think tanks, academic institutions, and both U.S. and foreign government entities", reason: "時点と手口を落としている。原文「As of 2025, 」「with embedded malicious Quick Response (QR) codes in spearphishing campaigns.」"}
+  - {check: K01-10, item: F455, verdict: fail, quote: "Kimsuky actors have targeted think tanks, academic institutions, and both U.S. and foreign government entities", reason: "2025年時点という条件が statement と qualifiers にない。原文「As of 2025, Kimsuky actors have targeted」"}
+  - {check: K01-08, item: F456, verdict: pass, quote: "Quishing operations frequently end with session token theft and replay [T1550.004]"}
+  - {check: K01-10, item: F456, verdict: pass, quote: "Quishing operations frequently end with session token theft and replay [T1550.004]"}
+  - {check: K01-08, item: F457, verdict: fail, quote: "attacks against four healthcare and non-profit organizations in the U.S. since the beginning of November 2025.", reason: "直後の留保を落としている。原文「It is unknown if all these victims were targeted by North Korean operatives」"}
+  - {check: K01-10, item: F457, verdict: fail, quote: "attacks against four healthcare and non-profit organizations in the U.S. since the beginning of November 2025.", reason: "4組織すべてが北朝鮮の攻撃とは述べていない。原文「It is unknown if all these victims were targeted by North Korean operatives」"}
+  - {check: K01-08, item: F458, verdict: pass, quote: "China remains the primary hub for money laundering."}
+  - {check: K01-10, item: F458, verdict: fail, quote: "China remains the primary hub for money laundering.", reason: "qualifiers の「現金の運び屋」は中国の洗浄の記述にない。原文「North Korean diplomatic personnel also act as couriers」(送金の節)"}
+  - {check: K01-08, item: F461, verdict: pass, quote: "These in-person meetings may be unprecedented in North Korea's lengthy crypto hacking campaign."}
+  - {check: K01-10, item: F461, verdict: pass, quote: "These in-person meetings may be unprecedented in North Korea's lengthy crypto hacking campaign."}
+  - {check: K01-08, item: F462, verdict: pass, quote: "In 2025, North Korean hackers stole at least $2.02 billion in cryptocurrency ($681 million more than 2024)."}
+  - {check: K01-10, item: F462, verdict: pass, quote: "In 2025, North Korean hackers stole at least $2.02 billion in cryptocurrency ($681 million more than 2024)."}
+  - {check: K01-08, item: F463, verdict: pass, quote: "Elliptic analysis reveals that North Korea-linked hackers have already stolen over $2 billion in cryptoassets in 2025"}
+  - {check: K01-10, item: F463, verdict: pass, quote: "Elliptic analysis reveals that North Korea-linked hackers have already stolen over $2 billion in cryptoassets in 2025"}
+  - {check: K01-08, item: F464, verdict: pass, quote: "the previous record year was 2022, when $1.35 billion in cryptoassets were stolen"}
+  - {check: K01-10, item: F464, verdict: pass, quote: "the previous record year was 2022, when $1.35 billion in cryptoassets were stolen"}
+  - {check: K01-08, item: F465, verdict: fail, quote: "at least $2.8 billion", reason: "主体と期間を落としている。原文「stealing at least $2.8 billion from Jan. 2024 – Sept. 2025」"}
+  - {check: K01-10, item: F465, verdict: fail, quote: "at least $2.8 billion", reason: "statement と qualifiers に窃取の主体(北朝鮮のサイバー主体)がない。原文は北朝鮮のサイバー主体が「stealing at least $2.8 billion」と述べる"}
+  - {check: K01-08, item: F466, verdict: pass, quote: "The share was 63% in 2025, 39% in 2024, and 7% in 2020."}
+  - {check: K01-10, item: F466, verdict: pass, quote: "The share was 63% in 2025, 39% in 2024, and 7% in 2020."}
+  - {check: K01-08, item: F467, verdict: pass, quote: "Excluding Binance, the 2026 share is 45%."}
+  - {check: K01-10, item: F467, verdict: pass, quote: "Excluding Binance, the 2026 share is 45%."}
+  - {check: K01-08, item: F468, verdict: pass, quote: "Binance has not published a root cause, and no government has attributed the theft."}
+  - {check: K01-10, item: F468, verdict: fail, quote: "Binance has not published a root cause, and no government has attributed the theft.", reason: "別の攻撃者の可能性はBitgetの記述で、Binanceではない。原文「Another actor remains technically possible.」(Bitgetの問答)"}
+  - {check: K01-08, item: F469, verdict: pass, quote: "As of 00:30 UTC on October 30, TRM reported that nearly USD 2.7 billion had been frozen, about 42% of the total."}
+  - {check: K01-10, item: F469, verdict: pass, quote: "As of 00:30 UTC on October 30, TRM reported that nearly USD 2.7 billion had been frozen, about 42% of the total."}
+  - {check: K01-08, item: F470, verdict: pass, quote: "The actual figure may be even higher."}
+  - {check: K01-10, item: F470, verdict: pass, quote: "The actual figure may be even higher."}

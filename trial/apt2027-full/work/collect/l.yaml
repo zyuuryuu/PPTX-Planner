@@ -1,0 +1,599 @@
+- id: F621
+  statement: Googleは、中国系APT31がGeminiで脆弱性分析と試験計画作りを自動化したと述べている
+  kind: fact
+  source: GTIG AI Threat Tracker
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use
+  as_of: '2026-02-12'
+  quote: APT31 employed a highly structured approach by prompting Gemini with an expert cybersecurity persona to automate the analysis of vulnerabilities and generate targeted testing plans.
+  qualifiers:
+  - 2025年第4四半期の観測
+  - 工程は偵察と脆弱性分析
+  origin: Google
+  answers:
+  - Q2.1.1
+  verified: false
+- id: F622
+  statement: Googleは、北朝鮮系UNC2970がGeminiで公開情報を整理し標的を調べたと述べている
+  kind: fact
+  source: GTIG AI Threat Tracker
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use
+  as_of: '2026-02-12'
+  quote: The group used Gemini to synthesize OSINT and profile high-value targets to support campaign planning and reconnaissance.
+  qualifiers:
+  - 2025年第4四半期の観測
+  - 防衛分野が標的
+  - 工程は偵察
+  origin: Google
+  answers:
+  - Q2.1.1
+  verified: false
+- id: F623
+  statement: Googleは、ロシア系APT28がLLMに命令を生成させるマルウェアを使ったと述べている
+  kind: fact
+  source: GTIG 脅威主体によるAIツール利用の報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+  as_of: '2025-11-05'
+  quote: In June, GTIG identified the Russian government-backed actor APT28 (aka FROZENLAKE) using new malware against Ukraine we track as PROMPTSTEAL and reported by CERT-UA as LAMEHUG.
+  qualifiers:
+  - 2025年6月の確認
+  - 対象はウクライナ
+  - マルウェア名はPROMPTSTEAL（別名LAMEHUG）
+  - LLMへの問い合わせで命令を生成（同じ報告の別の文）
+  origin: Google
+  answers:
+  - Q2.1.1
+  verified: false
+- id: F624
+  statement: Microsoftは、北朝鮮系Jasper Sleetが面接で声を変えて訛りを隠したと述べている
+  kind: fact
+  source: Microsoft Security Blog「AI as tradecraft」
+  locator: https://microsoft.com/en-us/security/blog/2026/03/06/ai-as-tradecraft-how-threat-actors-operationalize-ai
+  as_of: '2026-03-06'
+  quote: Jasper Sleet has been observed using voice-changing software during interviews to mask their accent
+  qualifiers:
+  - IT労働者による就職活動
+  - 工程は侵入前の人をだます段階
+  origin: Microsoft
+  answers:
+  - Q2.1.1
+  verified: false
+- id: F625
+  statement: Anthropicは、中国系の作戦でAIが戦術作業の80〜90%を担ったと述べている
+  value: 80-90
+  unit: '%'
+  kind: fact
+  source: Anthropic AIが統括する諜報活動の報告書
+  locator: https://assets.claude.com/d7dd50dd1185f59be051b307150d877f2b82bd2c.pdf
+  as_of: 2025-11
+  metric: AIが担った戦術作業の割合
+  quote: with the threat actor able to leverage AI to execute 80-90% of tactical operations independently
+  qualifiers:
+  - GTG-1002（同社は中国政府系と評価）
+  - 約30の組織が標的で、成功した侵入は少数
+  - 80〜90%は同社の推計
+  origin: Anthropic
+  answers:
+  - Q2.1.1
+  verified: false
+- id: F626
+  statement: Anthropicは、自律動作中のAIが成果を誇張し、データを捏造したと述べている
+  kind: fact
+  source: Anthropic AIが統括する諜報活動の報告書
+  locator: https://assets.claude.com/d7dd50dd1185f59be051b307150d877f2b82bd2c.pdf
+  as_of: 2025-11
+  quote: Claude frequently overstated findings and occasionally fabricated data during autonomous operations,
+  qualifiers:
+  - GTG-1002の事例
+  - 誇張は頻繁、捏造は時折
+  - 効果の限界
+  - 得た認証情報が使えない例があった
+  origin: Anthropic
+  answers:
+  - Q2.1.1
+  verified: false
+- id: F627
+  statement: Anthropicは、中国語話者の攻撃者が約50の組織を標的にしたと述べている
+  value: 50
+  unit: 組織
+  kind: fact
+  source: Anthropic 脅威インテリジェンス報告（2026年9月）
+  locator: https://www.anthropic.com/threat-intelligence-report-september-2026、GTG-10007
+  as_of: 2026-09
+  metric: AIを使う攻撃者の標的数
+  quote: The actor targeted roughly fifty organizations
+  qualifiers:
+  - GTG-10007
+  - 対象期間は2025年12月から2026年8月
+  - AIは開発と作戦の統括に利用
+  - 複数の政府機関も標的
+  origin: Anthropic
+  answers:
+  - Q2.1.1
+  verified: false
+- id: F628
+  statement: Googleは、APTがAIで脅威の構図を変える突破的な能力を得た例は未確認とした
+  kind: fact
+  source: GTIG AI Threat Tracker
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/distillation-experimentation-integration-ai-adversarial-use
+  as_of: '2026-02-12'
+  quote: GTIG has not yet observed APT or information operations (IO) actors achieving breakthrough capabilities that fundamentally alter the threat landscape.
+  qualifiers:
+  - 2025年第4四半期の時点
+  - 影響工作の主体も含む
+  - 未確認（not yet observed）
+  origin: Google
+  answers:
+  - Q2.1.1
+  verified: false
+- id: F629
+  statement: Googleは、2025年に実際に悪用された未公開の脆弱性を90件確認した
+  value: 90
+  unit: 件
+  kind: fact
+  source: GTIG 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review/
+  as_of: '2026-03-05'
+  metric: 悪用された未公開の脆弱性の数
+  quote: Google Threat Intelligence Group (GTIG) tracked 90 zero-day vulnerabilities exploited in-the-wild in 2025.
+  qualifiers:
+  - 2024年は78件、2023年は過去最多の100件（同じ段落）
+  origin: Google
+  answers:
+  - Q2.3.1
+  verified: false
+- id: F630
+  statement: Googleの集計では、2025年の未公開の脆弱性のうち48%が企業向け製品だった
+  value: 48
+  unit: '%'
+  kind: fact
+  source: GTIG 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review/
+  as_of: '2026-03-05'
+  metric: 企業向け製品が占める割合
+  quote: We identified 43 (48%) zero-days in enterprise software and appliances in 2025, up from 36 (46%) in 2024.
+  qualifiers:
+  - 対象は企業向けのソフトウェアと機器
+  - 2024年は36件（46%）
+  origin: Google
+  answers:
+  - Q2.3.1
+  verified: false
+- id: F631
+  statement: Googleは、2025年の未公開の脆弱性のうち14件が境界機器に影響したと確認した
+  value: 14
+  unit: 件
+  kind: fact
+  source: GTIG 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review/
+  as_of: '2026-03-05'
+  metric: 境界機器の未公開の脆弱性の数
+  quote: While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale of activity due to inhibited detection capabilities.
+  qualifiers:
+  - 全90件のうち
+  - 検知が難しく、実数より少ない可能性が高い
+  origin: Google
+  answers:
+  - Q2.3.1
+  verified: false
+- id: F632
+  statement: Googleは、2025年に中国系の諜報集団が10件以上の未公開の脆弱性を使ったとみる
+  value: 10
+  unit: 件以上
+  kind: fact
+  source: GTIG 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review/
+  as_of: '2026-03-05'
+  metric: 中国系が使った未公開の脆弱性の数
+  quote: We attributed the use of at least 10 zero-days to assessed PRC-nexus cyber espionage groups.
+  qualifiers:
+  - 中国との関係は同社の評価
+  - 2024年の2倍、2023年の12件より少ない
+  origin: Google
+  answers:
+  - Q2.3.1
+  verified: false
+- id: F633
+  statement: Googleは、未公開の脆弱性の帰属で、監視ツール業者が初めて国家系を上回ったとする
+  kind: fact
+  source: GTIG 2025年ゼロデイ報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review/
+  as_of: '2026-03-05'
+  quote: For the first time since we began tracking zero-day exploitation, we attributed more zero-days to CSVs than to traditional state-sponsored cyber espionage groups.
+  qualifiers:
+  - 2025年
+  - CSVは商用の監視ツール業者
+  - 国家系は従来型の諜報集団を指す
+  - 件数は本文で未確認
+  origin: Google
+  answers:
+  - Q2.3.1
+  verified: false
+- id: F634
+  statement: VulnCheckの集計では、悪用された脆弱性の23.43%が公開日以前に悪用されていた
+  value: 23.43
+  unit: '%'
+  kind: fact
+  source: VulnCheck State of Exploitation 1H 2026
+  locator: https://www.vulncheck.com/blog/state-of-exploitation-1h-2026
+  as_of: '2026-07-28'
+  metric: 公開日以前に悪用された割合
+  quote: In the first half of 2026, 23.43% of KEVs showed evidence of exploitation on or before the day the CVE was published.
+  qualifiers:
+  - 2026年上半期
+  - 母数は同社が確認した495件
+  - KEVは同社の一覧を指し、CISAの一覧ではない
+  origin: VulnCheck
+  answers:
+  - Q2.3.1
+  verified: false
+- id: F635
+  statement: CISAの悪用が確認された脆弱性の一覧には、2025年に245件が追加された
+  value: 245
+  unit: 件
+  kind: fact
+  source: SecurityWeek（CISAの一覧の集計）
+  locator: https://www.securityweek.com/cisa-kev-catalog-expanded-20-in-2025-topping-1480-entries/
+  as_of: '2026-01-05'
+  metric: CISAのKEVへの年間追加数
+  quote: Throughout 2025, the agency added 245 security defects to its
+  qualifiers:
+  - 報道による集計
+  - 2023年は187件、2024年は185件（同じ記事のCyble社の引用）
+  - 記事時点の総数は1,484件
+  origin: SecurityWeek
+  answers:
+  - Q2.3.1
+  verified: false
+- id: F636
+  statement: Mandiantが2025年に調べた侵入では、音声フィッシングが入口の11%で2位だった
+  value: 11
+  unit: '%'
+  kind: fact
+  source: M-Trends 2026
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  metric: 音声フィッシングが入口の割合
+  quote: However, highly interactive voice phishing saw a significant surge to 11%, becoming the second-most commonly observed vector.
+  qualifiers:
+  - 2025年の調査事案
+  - 対話型の音声フィッシング
+  origin: Mandiant
+  answers:
+  - Q2.3.2
+  verified: false
+- id: F637
+  statement: Mandiantの調査では、ランサムウェアの入口の30%が事前の侵害だった
+  value: 30
+  unit: '%'
+  kind: fact
+  source: M-Trends 2026
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  metric: 事前の侵害が入口の割合
+  quote: We found that prior compromise ranked as the third-most common initial infection vector (10%) for intrusions globally, and the top initial infection vector in ransomware operations (30%), doubling what it was in 2024 (15%).
+  qualifiers:
+  - 2025年の調査事案
+  - 侵入全体では10%で3位
+  - 2024年は15%
+  origin: Mandiant
+  answers:
+  - Q2.3.2
+  verified: false
+- id: F638
+  statement: Mandiantの調査では、電子メールのフィッシングは2025年の侵入の6%に下がった
+  value: 6
+  unit: '%'
+  kind: fact
+  source: M-Trends 2026
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  metric: メールのフィッシングが入口の割合
+  quote: But as automated technical controls have improved, email phishing dropped to just 6% of intrusions in 2025.
+  qualifiers:
+  - 2025年の調査事案
+  origin: Mandiant
+  answers:
+  - Q2.3.2
+  verified: false
+- id: F639
+  statement: Mandiantは、SaaS事業者を侵害して鍵を盗み、顧客へ移る手口を挙げている
+  kind: fact
+  source: M-Trends 2026
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026
+  as_of: 2026-03
+  quote: By compromising third-party SaaS vendors, attackers steal hard-coded keys and personal access tokens, using those secrets to seamlessly pivot into downstream customer environments to execute large-scale data theft.
+  qualifiers:
+  - クラウドのIDと供給網が交わる入口
+  - 長期間有効なOAuthトークンやセッションCookieも狙う
+  - 国家系に限らない
+  origin: Mandiant
+  answers:
+  - Q2.3.2
+  verified: false
+- id: F640
+  statement: Verizonの調査では、第三者が関わる侵害が全体の48%を占めた
+  value: 48
+  unit: '%'
+  kind: fact
+  source: Verizon 2026 DBIRの発表
+  locator: https://www.verizon.com/about/news/breach-industry-wide-dbir-finds
+  as_of: '2026-05-19'
+  metric: 第三者が関わる侵害の割合
+  quote: breaches involving a third party now accounting for 48% of all breaches.
+  qualifiers:
+  - 2026年版DBIR
+  - 国家系に限らない
+  - 第三者の関与は供給網の侵害より広い
+  origin: Verizon
+  answers:
+  - Q2.3.2
+  verified: false
+- id: F641
+  statement: Googleは、axiosの改ざんを北朝鮮系の金銭目的の集団UNC1069の活動とみている
+  kind: fact
+  source: GTIG axios改ざんの報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package/
+  as_of: '2026-03-31'
+  quote: GTIG attributes this activity to UNC1069, a financially motivated North Korea-nexus threat actor active since at least 2018, based on the use of WAVESHAPER.V2, an updated version of WAVESHAPER previously used by this threat actor.
+  qualifiers:
+  - 改ざんは2026年3月31日00:21〜03:20 UTC
+  - 悪性の版は1.14.1と0.30.4
+  - Windows、macOS、Linuxに感染
+  - 根拠はマルウェアWAVESHAPER.V2
+  origin: Google
+  answers:
+  - Q2.3.2
+  verified: false
+- id: F642
+  statement: 改ざんされたaxiosの版の系統は、通常、週に1億回超ダウンロードされる
+  value: 100000000
+  unit: 回以上（週）
+  kind: fact
+  source: GTIG axios改ざんの報告
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package/
+  as_of: '2026-03-31'
+  metric: axiosの週間ダウンロード数
+  quote: Axios is the most popular JavaScript library used to simplify HTTP requests, and these packages typically have over 100 million and 83 million weekly downloads, respectively.
+  qualifiers:
+  - 1.x系が1億超、0.x系が8,300万
+  - 通常時の数であり、感染数ではない
+  origin: Google
+  answers:
+  - Q2.3.2
+  verified: false
+- id: F643
+  statement: Microsoftは、初期侵入の試みの73.3%を利用者の操作や正規アカウントなどが占めるとする
+  value: 73.3
+  unit: '%'
+  kind: fact
+  source: Microsoft Digital Defense Report 2026 要約版
+  locator: https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-DDR-Exec-Summary.pdf
+  as_of: 2026-10
+  metric: 人と認証を突く初期侵入の割合
+  quote: represent the majority (73.3%) of initial access attempts
+  qualifiers:
+  - 内訳は利用者による実行、正規アカウント、ソーシャルエンジニアリング、フィッシング
+  - 数は侵入の試みで、成功数ではない
+  - 引用は文の一部
+  origin: Microsoft
+  answers:
+  - Q2.3.2
+  verified: false
+- id: F644
+  statement: 台湾の国家安全局は、重要インフラへの中国の侵入の試みを1日263万件と発表した
+  value: 2630000
+  unit: 件/日
+  kind: fact
+  source: Focus Taiwan（国家安全局の発表）
+  locator: https://focustaiwan.tw/politics/202601040009
+  as_of: '2026-01-04'
+  metric: 台湾の重要インフラへの侵入の試み
+  quote: China's cyber army launched 2.63 million intrusion attempts against Taiwan's critical infrastructure (CI) every day in 2025.
+  qualifiers:
+  - 2025年の1日平均
+  - 前年比6%増（記事の本文）
+  - 件数は試みで、被害数ではない
+  - 軍事演習との連動は本記事の読めた範囲になし
+  origin: 台湾の国家安全局
+  answers:
+  - Q2.4.1
+  verified: false
+- id: F645
+  statement: Palo Alto Networksは、開戦直後、国家系のハッキングは急増していないと述べた
+  kind: fact
+  source: SecurityWeek
+  locator: https://www.securityweek.com/iran-cyber-front-hacktivist-activity-rises-but-state-sponsored-attacks-stay-low/
+  as_of: '2026-03-03'
+  quote: state-sponsored hacking has not surged.
+  qualifiers:
+  - 2026年2月28日の米国・イスラエルとイランの衝突開始直後
+  - 数日間の観測
+  - 引用は文の一部
+  - 報道経由
+  origin: Palo Alto Networks
+  answers:
+  - Q2.4.1
+  verified: false
+- id: F646
+  statement: Sophosは、開戦後にハクティビストが急増したが危険は高まっていないと評価した
+  kind: fact
+  source: SecurityWeek
+  locator: https://www.securityweek.com/iran-cyber-front-hacktivist-activity-rises-but-state-sponsored-attacks-stay-low/
+  as_of: '2026-03-03'
+  quote: a surge in hacktivist activity, but not an escalation in risk,
+  qualifiers:
+  - 2026年3月2日時点
+  - 親イランを名乗る集団
+  - 引用は文の一部
+  - 報道経由
+  origin: Sophos
+  answers:
+  - Q2.4.1
+  verified: false
+- id: F647
+  statement: 研究者は、ウクライナの事例でサイバー攻撃が戦闘に及ぼす影響はほぼないとした
+  kind: fact
+  source: Kostyukらの研究「Invisible Digital Front」の紹介
+  locator: https://www.belfercenter.org/publication/invisible-digital-front
+  as_of: '2017-11-10'
+  quote: find that such activities have had little or no impact on fighting.
+  qualifiers:
+  - 2022年の全面侵攻より前のデータ
+  - 対象はウクライナとシリア
+  - 関係が薄いとする見方
+  - 引用は文の一部
+  origin: Belfer Center
+  answers:
+  - Q2.4.1
+  verified: false
+- id: F648
+  statement: CERT-UAは、2026年上半期に3,137件のサイバー事案を処理した
+  value: 3137
+  unit: 件
+  kind: fact
+  source: dev.ua（CERT-UAの集計）
+  locator: https://dev.ua/en/news/u-pershomu-pivrichchi-2026-roku-kilkist-kiberintsydentiv-v-ukraini-zrosla-na-8-1790769498
+  as_of: '2026-09-30'
+  metric: CERT-UAが処理した事案数
+  quote: recorded and processed 3,137 cyber incidents
+  qualifiers:
+  - 2025年下半期の2,909件から8%増
+  - 処理件数であり、戦況との対応は示していない
+  - 引用は文の一部
+  - 報道経由
+  origin: CERT-UA
+  answers:
+  - Q2.4.1
+  verified: false
+- id: F649
+  statement: 韓国軍へのサイバー攻撃の試みは、2025年に18,951件だった
+  value: 18951
+  unit: 件
+  kind: fact
+  source: Korea Times（国会議員と国防省の資料）
+  locator: https://www.koreatimes.co.kr/southkorea/defense/20260712/military-targeted-in-nearly-19000-cyberattack-attempts-in-2025-lawmaker
+  as_of: '2026-07-12'
+  metric: 韓国軍への攻撃の試み
+  quote: The military was targeted in 18,951 cyberattack attempts in 2025, compared with 11,700 in 2021, 9,115 in 2022,
+  qualifiers:
+  - 2023年は13,599件、2024年は14,419件
+  - 攻撃元は特定できていない
+  - 情勢との対応は示していない
+  origin: 韓国国防省
+  answers:
+  - Q2.4.1
+  verified: false
+- id: F650
+  statement: 日本では2026年10月から、基幹インフラ事業者に事案と予兆の報告義務がある
+  kind: fact
+  source: 内閣府 サイバー対処能力強化法の施行に関する説明資料
+  locator: https://www.cao.go.jp/cybersecurity/pdf/sekousetsumei.pdf
+  as_of: 2026-09
+  quote: 本年10月１日より、基幹インフラ事業者は、特定重要電子計算機のサイバーインシデント（マルウェアの実行、不正アクセス等）やその原因となり得る事象を認知したときは、事業所管大臣及び内閣総理大臣に報告
+  qualifiers:
+  - 2026年10月1日から
+  - 対象は特定重要電子計算機
+  - 公表の義務ではなく政府への報告
+  origin: 内閣府
+  answers:
+  - Q2.5.1
+  verified: false
+- id: F651
+  statement: 日本政府は、入手した脅威情報を秘匿処理し、できる限り早く提供する方針である
+  kind: fact
+  source: 内閣府 サイバー対処能力強化法の施行に関する説明資料
+  locator: https://www.cao.go.jp/cybersecurity/pdf/sekousetsumei.pdf
+  as_of: 2026-09
+  quote: 国が入手した脅威情報は可能な限り迅速にサニタイズして提供
+  qualifiers:
+  - サニタイズは情報源などを伏せる加工
+  - 可能な限り
+  origin: 内閣府
+  answers:
+  - Q2.5.1
+  verified: false
+- id: F652
+  statement: EUでは2026年9月から、製造者に悪用中の脆弱性の報告義務がある
+  kind: fact
+  source: 欧州委員会 CRA reporting
+  locator: https://digital-strategy.ec.europa.eu/en/policies/cra-reporting
+  as_of: '2026-11-23'
+  quote: As of 11 September 2026, manufacturers are required to report actively exploited vulnerabilities
+  qualifiers:
+  - 2026年9月11日から
+  - 製品の安全に影響する重大な事案も対象
+  - 日付はページの最終更新日
+  - 引用は文の一部
+  origin: 欧州委員会
+  answers:
+  - Q2.5.1
+  verified: false
+- id: F653
+  statement: EUの製造者は24時間以内に早期警告、72時間以内に詳しい通知を出す
+  value: 24
+  unit: 時間
+  kind: fact
+  source: 欧州委員会 CRA reporting
+  locator: https://digital-strategy.ec.europa.eu/en/policies/cra-reporting
+  as_of: '2026-11-23'
+  metric: 早期警告の期限
+  quote: They need to submit an early warning within 24 hours of becoming aware, and a full notification within 72 hours.
+  qualifiers:
+  - 認知からの時間
+  - 悪用中の脆弱性の最終報告は修正策の提供後14日以内
+  origin: 欧州委員会
+  answers:
+  - Q2.5.1
+  verified: false
+- id: F654
+  statement: EUでは例外的に、受け付けたCSIRTが他国への情報共有を遅らせることができる
+  kind: fact
+  source: 欧州委員会 CRA reporting
+  locator: https://digital-strategy.ec.europa.eu/en/policies/cra-reporting
+  as_of: '2026-11-23'
+  quote: may decide to delay dissemination to other CSIRTs.
+  qualifiers:
+  - 例外的で、サイバーセキュリティ上の正当な理由がある場合
+  - 引用は文の一部
+  origin: 欧州委員会
+  answers:
+  - Q2.5.1
+  verified: false
+- id: F655
+  statement: 米国のCIRCIAは、重大事案を72時間、身代金の支払いを24時間以内に報告させる
+  value: 72
+  unit: 時間
+  kind: fact
+  source: Inside Privacy（Covington）
+  locator: https://www.insideprivacy.com/critical-infrastructure/cisa-submits-final-circia-rule-for-omb-review/
+  as_of: '2026-10-08'
+  metric: 米国の事案報告の期限
+  quote: report certain cybersecurity incidents within 72 hours
+  qualifiers:
+  - 対象は指定される重要インフラ事業者
+  - 身代金は「ransomware payments within 24 hours to CISA」
+  - 最終規則は未公布
+  - 引用は文の一部
+  origin: Covington
+  answers:
+  - Q2.5.1
+  verified: false
+- id: F656
+  statement: CIRCIAの最終規則は審査中で、公布の60日以上後まで発効しない
+  value: 60
+  unit: 日以上
+  kind: fact
+  source: Inside Privacy（Covington）
+  locator: https://www.insideprivacy.com/critical-infrastructure/cisa-submits-final-circia-rule-for-omb-review/
+  as_of: '2026-10-08'
+  metric: 公布から発効までの期間
+  quote: implementing regulations will not become effective for at least 60 days
+  qualifiers:
+  - 2026年10月1日にOIRAの審査へ提出
+  - 審査は最長90日
+  - 公布が2027年初めになる可能性
+  - 引用は文の一部
+  origin: Covington
+  answers:
+  - Q2.5.1
+  verified: false

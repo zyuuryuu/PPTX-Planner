@@ -1,0 +1,13 @@
+# 付属の research-report を基にした、予測の調査報告の定義。予測と事実を分けるため、出どころの印を使う。
+id: forecast-report
+name: 予測の調査報告
+change: {from: 知らない, to: 知っている}
+apex: 問いへの答え(予測と、その確度)
+brief_questions:
+  - 調査の対象とする期間、地域、分野は何か
+perspectives: [範囲の定義, 対立する見解, データの限界, 予測の当たり方]
+decomposition: [現状はどうか, 何が動きを変えるか, 今後どうなるか, 何を意味するか]
+chapter_order: [要約, 方法, 事実, 予測, 示唆]
+required_slides: []
+annotation: {qualifiers: footnote, provenance: none}   # 出どころは、仕上げの4つの印(事実、予測、判断、提案)で示す。道具の印は「案」の1種類で、予測と判断と提案を分けられないため使わない
+limits: null

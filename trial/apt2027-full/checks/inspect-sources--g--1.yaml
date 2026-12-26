@@ -1,0 +1,60 @@
+task: inspect-sources
+target: 01-sources.yaml
+commit: draft
+round: 1
+model: claude-sonnet-5-6
+results:
+  - {check: K01-08, item: F401, verdict: fail, quote: 'commonly referred to as Salt Typhoon, OPERATOR PANDA, RedMike, UNC5807, and GhostEmperor, among others.', reason: 直前の条件が落ちている。"This activity partially overlaps with cyber threat actor reporting"}
+  - {check: K01-10, item: F401, verdict: fail, quote: 'commonly referred to as Salt Typhoon, OPERATOR PANDA, RedMike, UNC5807, and GhostEmperor, among others.', reason: 同一の活動ではなく部分的な重なり。一覧も例示。"partially overlaps" / "among others"}
+  - {check: K01-08, item: F402, verdict: pass, quote: The APT actors may target edge devices regardless of who owns a particular device.}
+  - {check: K01-10, item: F402, verdict: pass, quote: The APT actors may target edge devices regardless of who owns a particular device.}
+  - {check: K01-08, item: F403, verdict: pass, quote: Modifying a router's TACACS+ server configuration to point to an APT actor-controlled IP address}
+  - {check: K01-10, item: F403, verdict: pass, quote: Modifying a router's TACACS+ server configuration to point to an APT actor-controlled IP address}
+  - {check: K01-08, item: F404, verdict: pass, quote: 'The APT actors often use tunnels, such IPsec and GRE, to conduct C2 and exfiltration activities'}
+  - {check: K01-10, item: F404, verdict: pass, quote: 'The APT actors often use tunnels, such IPsec and GRE, to conduct C2 and exfiltration activities'}
+  - {check: K01-08, item: F405, verdict: pass, quote: Volt Typhoon actors have been observed predominantly employing RDP with compromised valid administrator credentials}
+  - {check: K01-10, item: F405, verdict: fail, quote: Volt Typhoon actors have been observed predominantly employing RDP with compromised valid administrator credentials, reason: SMBでの持ち出しは1件の侵害事例の記述で、一般の傾向ではない。"In one compromise" / "likely exfiltrated"}
+  - {check: K01-08, item: F406, verdict: pass, quote: 'has enabled them to remain undetected in victim environments for 393 days, on average.'}
+  - {check: K01-10, item: F406, verdict: pass, quote: 'has enabled them to remain undetected in victim environments for 393 days, on average.'}
+  - {check: K01-08, item: F407, verdict: pass, quote: 'The actor moved laterally to a vCenter server in the environment using valid credentials, which were likely captured'}
+  - {check: K01-10, item: F407, verdict: pass, quote: 'The actor moved laterally to a vCenter server in the environment using valid credentials, which were likely captured'}
+  - {check: K01-08, item: F408, verdict: pass, quote: The China-linked hacking group QTFY is attributed to Nanjing Xinjiuwei Network Technology Co. (XJW)}
+  - {check: K01-10, item: F408, verdict: pass, quote: The China-linked hacking group QTFY is attributed to Nanjing Xinjiuwei Network Technology Co. (XJW)}
+  - {check: K01-08, item: F410, verdict: pass, quote: VPN 機器（クラウド向け仮想アプライアンスを含む）の脆弱性や、何らかの手段で得た認証情報（クライアント証明書を含む）の悪用により侵入されたとみられる事例}
+  - {check: K01-10, item: F410, verdict: fail, quote: VPN 機器（クラウド向け仮想アプライアンスを含む）の脆弱性や、何らかの手段で得た認証情報（クライアント証明書を含む）の悪用により侵入されたとみられる事例, reason: 期間の終わりが落ち、「盗んだ」とは述べていない。「2023 年 2 月頃から 10 月頃にかけて」「何らかの手段で得た認証情報」}
+  - {check: K01-08, item: F411, verdict: pass, quote: 侵入後、Active Directory サーバ（以下「AD サーバ」とします。）への侵害、Microsoft 365 への不正アクセス、仮想化サーバへの不正アクセス及び仮想マシンイメージの取得事例を把握しています。}
+  - {check: K01-10, item: F411, verdict: pass, quote: 侵入後、Active Directory サーバ（以下「AD サーバ」とします。）への侵害、Microsoft 365 への不正アクセス、仮想化サーバへの不正アクセス及び仮想マシンイメージの取得事例を把握しています。}
+  - {check: K01-08, item: F412, verdict: fail, quote: 'i-Soon charged the MSS and MPS between approximately $10,000 and $75,000 for each email inbox it successfully exploited.', reason: 引用が主体を落としている。"i-Soon charged the MSS and MPS"}
+  - {check: K01-10, item: F412, verdict: fail, quote: 'i-Soon charged the MSS and MPS between approximately $10,000 and $75,000 for each email inbox it successfully exploited.', reason: 単位はメール1件ではなく受信箱1つ。"for each email inbox it successfully exploited"}
+  - {check: K01-08, item: F413, verdict: pass, quote: 米国や海外の複数セクターの組織のネットワークを侵害することを可能にしていると指摘し}
+  - {check: K01-10, item: F413, verdict: pass, quote: 米国や海外の複数セクターの組織のネットワークを侵害することを可能にしていると指摘し}
+  - {check: K01-08, item: F414, verdict: pass, quote: Pull all configurations for running networking equipment and check for differences with latest authorized versions.}
+  - {check: K01-10, item: F414, verdict: pass, quote: Pull all configurations for running networking equipment and check for differences with latest authorized versions.}
+  - {check: K01-08, item: F415, verdict: pass, quote: TACACS+ (TCP/49) flows to non-approved IPs or any TACACS+ traffic leaving the management VRF.}
+  - {check: K01-10, item: F415, verdict: pass, quote: TACACS+ (TCP/49) flows to non-approved IPs or any TACACS+ traffic leaving the management VRF.}
+  - {check: K01-08, item: F416, verdict: fail, quote: Active hunting – look for connections from IP addresses likely to be part of a covert network of compromised devices, reason: 適用の条件が落ちている。"If Advanced Persistent Threat (APT) tracking is part of an organisation's in-house capability"}
+  - {check: K01-10, item: F416, verdict: fail, quote: Active hunting – look for connections from IP addresses likely to be part of a covert network of compromised devices, reason: 適用の条件が落ちている。"If Advanced Persistent Threat (APT) tracking is part of an organisation's in-house capability"}
+  - {check: K01-08, item: F417, verdict: fail, quote: 'certain ESENT Application Log event IDs (216, 325, 326, and 327) may indicate actors copying NTDS.dit.', reason: '文の途中で切れ、番号、目的、不確かさが落ちている。"(216, 325, 326, and 327) may indicate actors copying NTDS.dit."'}
+  - {check: K01-10, item: F417, verdict: pass, quote: 'certain ESENT Application Log event IDs (216, 325, 326, and 327) may indicate actors copying NTDS.dit.'}
+  - {check: K01-08, item: F418, verdict: pass, quote: Appliances should rarely log in to Windows desktops or servers and any connections should be treated as suspicious.}
+  - {check: K01-10, item: F418, verdict: fail, quote: Appliances should rarely log in to Windows desktops or servers and any connections should be treated as suspicious., reason: 例外が落ちている。"Some examples of false positives could include VPN appliances using a known service account"}
+  - {check: K01-08, item: F419, verdict: pass, quote: 「普段と違う、違和感のある」ログがないかという観点でログの監視・確認を行ってください。}
+  - {check: K01-10, item: F419, verdict: fail, quote: 「普段と違う、違和感のある」ログがないかという観点でログの監視・確認を行ってください。, reason: qualifiersの海外接続の確認は条件付きの例。「職員が国内居住者だけなのに、海外からのログイン履歴がないか」}
+  - {check: K01-08, item: F420, verdict: pass, quote: また、ホストコンピュータをシャットダウン又は再起動することにより、サンドボックスの痕跡が消去されることから、マルウェアが実行した動作について事後調査することが困難になります。}
+  - {check: K01-10, item: F420, verdict: fail, quote: また、ホストコンピュータをシャットダウン又は再起動することにより、サンドボックスの痕跡が消去されることから、マルウェアが実行した動作について事後調査することが困難になります。, reason: 開始時期の「遅くとも」が落ちている。「遅くとも2023年6月頃から」}
+  - {check: K01-08, item: F421, verdict: fail, quote: '攻撃者は、遠隔から開発トンネル[5]を通じて感染パソコンに接続し、PowerShellでのコマンド実行等を行っていたとみられます。', reason: '引用の一文を出典で確認できない。近い原文は「攻撃者は、遠隔から開発トンネル[5]を通じて感染パソコンに接続し」'}
+  - {check: K01-10, item: F421, verdict: fail, quote: '攻撃者は、遠隔から開発トンネル[5]を通じて感染パソコンに接続し、PowerShellでのコマンド実行等を行っていたとみられます。', reason: 推定を確認と述べ、MirrorFaceの名も出典で確認できない。「行っていたとみられます」「遅くとも2024年６月頃から」}
+  - {check: K01-08, item: F422, verdict: pass, quote: We attributed the use of at least 10 zero-days to assessed PRC-nexus cyber espionage groups.}
+  - {check: K01-10, item: F422, verdict: pass, quote: We attributed the use of at least 10 zero-days to assessed PRC-nexus cyber espionage groups.}
+  - {check: K01-08, item: F423, verdict: pass, quote: 'While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale'}
+  - {check: K01-10, item: F423, verdict: pass, quote: 'While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale'}
+  - {check: K01-08, item: F424, verdict: pass, quote: 'Salt Typhoon, by all accounts, appears to be a classic — if somewhat breathtaking in scope — case of espionage.'}
+  - {check: K01-10, item: F424, verdict: pass, quote: 'Salt Typhoon, by all accounts, appears to be a classic — if somewhat breathtaking in scope — case of espionage.'}
+  - {check: K01-08, item: F425, verdict: pass, quote: Both countries are continuing their R&D and pre-positioning efforts to advance their premier cyber attack capabilities}
+  - {check: K01-10, item: F425, verdict: pass, quote: Both countries are continuing their R&D and pre-positioning efforts to advance their premier cyber attack capabilities}
+  - {check: K01-08, item: F427, verdict: fail, quote: 'another Volt Typhoon operation was quietly taking shape,', reason: 文の途中で切り、時期と情報の主体が落ちている。"according to findings released Wednesday by Black Lotus Labs"}
+  - {check: K01-10, item: F427, verdict: pass, quote: 'another Volt Typhoon operation was quietly taking shape,'}
+  - {check: K01-08, item: F428, verdict: fail, quote: the JDY botnet has more than doubled in size., reason: 文の一部だけで、主体(Lumen)と起点(KV botnetの解体後)が落ちている。原文の要旨を確認、全文の原語は取得できず}
+  - {check: K01-10, item: F428, verdict: pass, quote: the JDY botnet has more than doubled in size.}
+  - {check: K01-08, item: F429, verdict: fail, quote: Chinese nation-state threat activity declined by 41.4% in the six months from April to September 2026, reason: 文の途中で切り、主体が落ちている。"according to a new study by Trellix"}
+  - {check: K01-10, item: F429, verdict: pass, quote: Chinese nation-state threat activity declined by 41.4% in the six months from April to September 2026}

@@ -1,0 +1,452 @@
+scenario: main-reader
+commit: "101ffd0"
+round: 1
+steps:
+  - slide: cover
+    understood: "2027年のAPT動向を8件の予測と推論の過程で示す、脅威インテリジェンス担当者向けの資料である。"
+  - slide: summary
+    understood: "日本に及ぶ見込みが大きいのは境界の機器からの中国系と、採用と開発者からの北朝鮮系の侵入だと、最初に結論が示される。"
+  - slide: toc
+    understood: "結論、立て方、限界、要因、予測A〜H、日本の例、見直し方の順に11章で進む。"
+  - slide: ch1-cover
+    understood: "日本の組織に及ぶ見込みが大きい動きを示す章である。"
+  - slide: ch1-s1
+    understood: "重点は二つの入口で、予測C(やや高い)と予測E(高い)が対応し、どちらも侵入が公表されるかを問う。"
+    carried: ["APT", "中国系", "北朝鮮系", "MirrorFace", "TraderTraitor", "IT労働者", "予測C", "予測E"]
+  - slide: ch1-s2
+    understood: "事実、予測、判断、提案の4つの印で誰の見方かを区別する。"
+    carried: ["事実", "予測", "判断", "提案", "ICD 203"]
+  - slide: ch1-s3
+    understood: "予測は、確度、確信度、根拠と反対の証拠、前提、兆候、判定の順に読む。"
+    carried: ["確度", "確信度", "前提", "兆候"]
+  - slide: ch1-s4
+    understood: "8件の予測のうち、高い以上が2件、高いが3件、やや高いが3件である。"
+    stuck: "「高い以上」という語の定義は第2章まで出ない。"
+    carried: ["予測A", "予測B", "予測D", "予測F", "予測G", "予測H"]
+  - slide: ch1-summary
+    understood: "二つの入口と、8件の確度の分布が結論である。"
+  - slide: ch2-cover
+    understood: "予測の立て方を示す章である。"
+  - slide: ch2-s1
+    understood: "過去の頻度、変化の要因、反対の証拠、前提、確度と判定の5段階で予測を立て、予測Aを例にする。"
+    stuck: "「M-Trends」が何かは、この時点では説明がない。"
+    carried: ["過去の頻度", "M-Trends"]
+  - slide: ch2-s2
+    understood: "名指しの公表は2021年から毎年あり、予測Cは控えめに、予測Eは公表の継続を出発点にする。"
+  - slide: ch2-s3
+    understood: "8件それぞれに、崩れると確度が下がる前提を一つ置く。"
+  - slide: ch2-s4
+    understood: "点数は付けず、反対の証拠を予測ごとに文で書く。"
+    carried: ["競合する仮説"]
+  - slide: ch2-s5
+    understood: "予測CとFは、公表のない年と大口の事案を理由に、高いからやや高いに下げた。"
+  - slide: ch2-s6
+    understood: "確度の4語は、低い約25〜35%、やや高い約55〜75%、高い約80〜90%、高い以上約80%以上である。"
+    carried: ["高い以上", "英国政府の物差し"]
+  - slide: ch2-s7
+    understood: "確度は当たる見込み、確信度は根拠の堅さで、予測Fは確度がやや高いが確信度は低い。"
+  - slide: ch2-s8
+    understood: "確信度は予測Eが高い、Fが低い、ほかの6件が中くらいである。"
+  - slide: ch2-summary
+    understood: "過去の頻度から始め、前提と反対の証拠を確かめて確度を決める。"
+  - slide: ch3-cover
+    understood: "予測がどこまで頼れるかを示す章である。"
+  - slide: ch3-s1
+    understood: "Googleの2026年の予測は、ロシア系が確かめられず、ほかは一部が合うと資料はみる。"
+    stuck: "QTFYは第6章まで説明がない。"
+    carried: ["QTFY", "FSB", "LLM"]
+  - slide: ch3-s2
+    understood: "個人の調査では、通説に沿う予測のほうが逆張りより当たった。"
+  - slide: ch3-s3
+    understood: "カナダ政府の1部署の予測は、確率と結果がよく合っていた。"
+    carried: ["ブライアスコア", "較正指数"]
+  - slide: ch3-s4
+    understood: "長く潜む諜報の事案は、統計に遅れて現れる。"
+    carried: ["潜伏期間", "ENISA"]
+  - slide: ch3-s5
+    understood: "境界の機器を狙う未公開の脆弱性14件は、実態より少ない可能性がある。"
+    carried: ["UNC5221", "未公開の脆弱性"]
+  - slide: ch3-s6
+    understood: "別の国に似せたマルウェアがあるため、類似だけでは帰属できない。"
+  - slide: ch3-s7
+    understood: "会社により集団名が違うので、対応を確かめた集団には別名を添える。"
+    carried: ["Midnight Blizzard", "APT29"]
+  - slide: ch3-summary
+    understood: "予測の当たりやすさは確かめきれないため、確度と判定方法を付けて見直す。"
+  - slide: ch4-cover
+    understood: "2027年に攻撃の方法と環境がどう変わるかを示す章である。"
+  - slide: ch4-s1
+    understood: "全て自動の攻撃者が確認された一方、人が標的を決める事例も残る。"
+  - slide: ch4-s2
+    understood: "中国系は脆弱性の分析、北朝鮮系は標的の調査、ロシア系は命令の生成にAIを使った。"
+    carried: ["APT31", "UNC2970", "APT28"]
+  - slide: ch4-s3
+    understood: "中国系の作戦でAIが作業の80〜90%を担ったとの推計があるが、捏造もあった。"
+  - slide: ch4-s4
+    understood: "2027年に完全自律が主流となる可能性は低いとの予測と、自律に近づくとの見方がある。"
+    carried: ["NCSC", "ESET"]
+  - slide: ch4-s5
+    understood: "脆弱性の悪用は、平均して修正の公開より7日早く始まる。"
+  - slide: ch4-s6
+    understood: "2025年の未公開の脆弱性の悪用は90件で、企業向けが48%、境界の機器が14件である。"
+    stuck: "「監視ツールの業者」が何を指すか、一読では分からない。"
+  - slide: ch4-s7
+    understood: "音声の詐欺が11%に増え、メールの詐欺が6%に減った。"
+  - slide: ch4-s8
+    understood: "開発の部品やSaaSの事業者を経由する侵入があり、予測Eと見送った候補に使う。"
+    stuck: "「見送った供給網の候補」は第11章まで説明がない。"
+    carried: ["axios", "SaaS"]
+  - slide: ch4-s9
+    understood: "2027年は台湾侵攻の能力の目標年で、侵攻の期日ではない。"
+  - slide: ch4-s10
+    understood: "情勢が緊張しても、攻撃が増えるとは言い切れない。"
+  - slide: ch4-s11
+    understood: "日本の新しい義務は政府への報告であり、公表が増えるとは限らない。"
+    stuck: "「協議会」が何の協議会か分からない。"
+  - slide: ch4-s12
+    understood: "2027年は制度と行事が年間を通じて予定されるが、行事と攻撃の関係は確かめていない。"
+  - slide: ch4-summary
+    understood: "AIと脆弱性の悪用が進む中、台湾の節目と新制度が重なる。"
+  - slide: ch5-cover
+    understood: "入口と攻撃の方法が変わるかを予測する章である。"
+  - slide: ch5-s1
+    understood: "首位が6年続き2位との差が大きいので、予測Aは高いとする。"
+  - slide: ch5-s2
+    understood: "会社により数え方が違うので、予測AはMandiantの分類で判定する。"
+  - slide: ch5-s3
+    understood: "予測Aは高い(確信度は中くらい)で、差が10ポイント未満に縮めば下げる。"
+  - slide: ch5-s4
+    understood: "諜報を担う集団は検知を避けるため、自律した攻撃は広がりにくい。"
+  - slide: ch5-s5
+    understood: "基盤の日常化と、人の介入がない攻撃の主流化は別だと資料はみる。"
+  - slide: ch5-s6
+    understood: "予測Bは高い以上(確信度は中くらい)で、3者のいずれも主流と評価しなければ当たりである。"
+  - slide: ch5-summary
+    understood: "予測AとBは確度が高い以上である(Aは高い、Bは高い以上)。"
+  - slide: ch6-cover
+    understood: "中国系の動きを示す章である。"
+  - slide: ch6-s1
+    understood: "中国系として五つの集団が公表されている。"
+    carried: ["Salt Typhoon", "Volt Typhoon", "RedMike", "UNC5807"]
+  - slide: ch6-s2
+    understood: "民間企業がほかの集団の侵害を支えている。"
+    carried: ["ITG", "XJW", "i-Soon"]
+  - slide: ch6-s3
+    understood: "MirrorFaceは標的型メールに加え、2023年頃から機器への侵入も使う。"
+  - slide: ch6-s4
+    understood: "通信事業者のルーターと、乗っ取った機器の通信網が足場になる。"
+    carried: ["秘匿の通信網"]
+  - slide: ch6-s5
+    understood: "認証先の変更、管理者の資格情報、トンネルを使う例がある。"
+    carried: ["TACACS+", "RDP", "vCenter"]
+  - slide: ch6-s6
+    understood: "一部の環境には5年以上潜んだ形跡があるが、数え方の違う報告は比べられない。"
+  - slide: ch6-s7
+    understood: "通信網を一つ解体しても、活動は止まらなかった。"
+    carried: ["KVボットネット", "JDYボットネット"]
+  - slide: ch6-s8
+    understood: "機器の設定、認証の通信の宛先、秘匿の通信網からの接続を調べる。"
+  - slide: ch6-s9
+    understood: "機器からのログインやntds.ditの複製を調べる。"
+    stuck: "MirrorFaceの「仮想環境」が何かは説明がない。"
+    carried: ["ntds.dit", "ESENT"]
+  - slide: ch6-s10
+    understood: "機器からの日本への侵入の公表は、資料では2023年と2025年で、2024年と2026年は見つからない。"
+    carried: ["BlackTech", "APT40"]
+  - slide: ch6-s11
+    understood: "検知が41.4%減った理由は決められず、予測Cの確信度は中くらいに留める。"
+  - slide: ch6-s12
+    understood: "予測Cはやや高い(確信度は中くらい)で、機器からの侵入が公表されれば当たりである。"
+  - slide: ch6-s13
+    understood: "Volt Typhoonの標的は諜報と合わないとの評価があるが、潜伏だけでは破壊の意図は決められない。"
+  - slide: ch6-s14
+    understood: "予測Dは高い以上(確信度は中くらい)で、根拠はESETの中国系についての予測である。"
+  - slide: ch6-summary
+    understood: "予測Cはやや高く、予測Dは高い以上である。"
+  - slide: ch7-cover
+    understood: "北朝鮮系の動きを示す章である。"
+  - slide: ch7-s1
+    understood: "WaterPlumとIT労働者の一部は313総局が主導し、TraderTraitorとKimsukyはこの評価の外にある。"
+    carried: ["WaterPlum", "313総局", "Kimsuky", "Medusa"]
+  - slide: ch7-s2
+    understood: "窃取額は2025年の18.2億ドルから2026年は74.1億ドルに増えた。"
+  - slide: ch7-s3
+    understood: "集計会社で期間と数え方が違い、判定にはTRM LabsとChainalysisを使う。"
+  - slide: ch7-s4
+    understood: "2026年の急増の主因は、Binanceからの63.6億ドルである。"
+  - slide: ch7-s5
+    understood: "偽の採用で従業員を狙う手口と、日本人になりすまして受注する手口がある。"
+  - slide: ch7-s6
+    understood: "偽の技能試験でコードを複製させて端末を侵害し、WaterPlumの感染は3万台以上とみられる。"
+  - slide: ch7-s7
+    understood: "洗浄、凍結、送金の三つの公表があるが、同じ資産を追ったものではない。"
+  - slide: ch7-s8
+    understood: "口座の切り替えや映像の途切れなどが、IT労働者を見分ける手がかりになる。"
+  - slide: ch7-s9
+    understood: "遠隔操作ソフト、VS Codeの制限モード、接続の再利用を確かめる。"
+    stuck: "3行目の「この詐欺」がどの集団の手口か分からない。"
+  - slide: ch7-s10
+    understood: "公表が3年続いたので、予測Eは予測Cより高い確度とした。"
+  - slide: ch7-s11
+    understood: "摘発が強まってもIT労働者の活動は協力者を使って続くとみる。"
+  - slide: ch7-s12
+    understood: "予測Eは高い(確信度も高い)が、当たりの条件には侵入だけでなくIT労働者の受注も入る。"
+    stuck: "予測の文は「侵入」なのに、受注の公表だけでも当たりになる。"
+  - slide: ch7-s13
+    understood: "5年のうち4年で10億ドルを超えたので、10億ドルを境目にした。"
+  - slide: ch7-s14
+    understood: "予測Fはやや高い(確信度は低い)で、TRM LabsかChainalysisが10億ドル以上なら当たりである。"
+  - slide: ch7-summary
+    understood: "予測Eは高く、予測Fはやや高い。"
+  - slide: ch8-cover
+    understood: "ロシア系の動きを示す章である。"
+  - slide: ch8-s1
+    understood: "ロシア系の集団はFSBとGRUに分けて示される。"
+    stuck: "前の章で出たAPT29がこの整理にない。"
+    carried: ["Turla", "Sandworm", "Sednit", "FSB Center 16", "GRU"]
+  - slide: ch8-s2
+    understood: "FSBは弱い設定の通信機器を、GRUは物流企業とIT企業を狙う。"
+  - slide: ch8-s3
+    understood: "Sandwormは破壊、Sednitは軍と無人機の組織を狙い、Gamaredonは活動が減った。"
+    carried: ["Gamaredon"]
+  - slide: ch8-s4
+    understood: "ポーランドの電力への攻撃は発電を止めず、帰属は機関により違う。"
+    carried: ["Static Tundra", "CERT Polska"]
+  - slide: ch8-s5
+    understood: "APT28はルーターのDNS設定を書き換えて認証情報を盗む。"
+  - slide: ch8-s6
+    understood: "メール箱の権限、SNMPの要求、設定の持ち出し、ログインを確かめる。"
+    carried: ["SNMP", "TFTP"]
+  - slide: ch8-s7
+    understood: "戦争が続く間は攻撃が続く確度が高く、両方を求めないのでESETの見込みより高くした。"
+  - slide: ch8-s8
+    understood: "停戦しても攻撃は消えないとの見方があり、戦争が終われば予測Gは立て直す。"
+  - slide: ch8-s9
+    understood: "予測Gは高い(確信度は中くらい)で、ESETか米欧の公的機関の報告で判定する。"
+  - slide: ch8-summary
+    understood: "戦争が続く間、ロシア系のウクライナへの攻撃は高い確度で続く。"
+  - slide: ch9-cover
+    understood: "イラン系の動きを示す章である。"
+  - slide: ch9-s1
+    understood: "制御装置、組織の網、個人を狙う集団がある。"
+    carried: ["MuddyWater", "APT42"]
+  - slide: ch9-s2
+    understood: "借りた基盤と正規の開発ソフトで制御装置に接続し、設定ファイルを送った例がある。"
+  - slide: ch9-s3
+    understood: "APT42系などは記者や専門家を狙う。"
+    carried: ["TA453", "Charming Kitten"]
+  - slide: ch9-s4
+    understood: "攻撃者の主張だけでは被害とは扱わないが、左右の列は別の攻撃の話である。"
+    stuck: "比べられない二つを並べた意図が分かりにくい。"
+    carried: ["SentinelLABS"]
+  - slide: ch9-s5
+    understood: "四つのポートとTelegramへの通信を調べる。"
+  - slide: ch9-s6
+    understood: "対立が続けば制御装置への攻撃も続くとみる。"
+  - slide: ch9-s7
+    understood: "対立が和らぐかは分からないので、予測Hはやや高いに留めた。"
+  - slide: ch9-s8
+    understood: "予測Hはやや高い(確信度は中くらい)で、米欧の公的機関の公表で判定する。"
+  - slide: ch9-summary
+    understood: "予測Hはやや高く、攻撃者の主張は検証できる被害を超えることが多いとする。"
+  - slide: ch10-cover
+    understood: "日本の事案から予測について何が言えるかを示す章である。"
+  - slide: ch10-s1
+    understood: "日本は2017年から中国系と北朝鮮系を繰り返し公表した。"
+    stuck: "C、Eの根拠の2025年1月と8月の公表が年表にない。"
+    carried: ["APT10", "Tick", "Lazarus", "WannaCry"]
+  - slide: ch10-s2
+    understood: "日本で名前が出た攻撃者は、MirrorFace、TraderTraitor、IT労働者、APT-C-60などである。"
+    carried: ["APT-C-60"]
+  - slide: ch10-s3
+    understood: "入口は機器の脆弱性と従業員への接触で、ランサムウェアはVPN機器が約5割である。"
+    carried: ["IPA"]
+  - slide: ch10-s4
+    understood: "JAXAとNISCは機器の脆弱性から侵入された。"
+    stuck: "攻撃者も予測との関係も示されない。"
+  - slide: ch10-s5
+    understood: "標的型攻撃の報告は四半期に2〜8件で、起きた攻撃の数ではない。"
+  - slide: ch10-s6
+    understood: "2024年度は標的型メールと公開機器からの侵入が多かった。"
+  - slide: ch10-s7
+    understood: "中国系は機器、北朝鮮系は人、ロシア系は弱い設定、イラン系は制御装置が入口の例である。"
+  - slide: ch10-s8
+    understood: "製造業と政府はAとC、暗号資産と開発者を雇う企業はEとF、重要インフラはDとHを追う。"
+  - slide: ch10-s9
+    understood: "日本の例があるCとEを重点にし、ほかは兆候を監視する。"
+  - slide: ch10-summary
+    understood: "重点は境界の機器と、採用と開発者の二つの入口である。"
+  - slide: ch11-cover
+    understood: "予測をいつ、何を見て見直すかを示す章である。"
+  - slide: ch11-s1
+    understood: "予測A〜Dの兆候、確認先、下げる先をまとめる。"
+  - slide: ch11-s2
+    understood: "予測E〜Hの兆候、確認先、下げる先をまとめる。"
+  - slide: ch11-s3
+    understood: "警察、IPA、JPCERT/CCに情報共有の枠組みがある。"
+    stuck: "予測の見直しとの関係が書かれていない。"
+    carried: ["J-CSIP", "早期警戒情報"]
+  - slide: ch11-s4
+    understood: "情報源ごとの公開時期と使う予測を示し、四半期ごとに見直す。"
+  - slide: ch11-s5
+    understood: "前提が崩れたら立て直し、兆候が出たら確度を一段下げる。"
+  - slide: ch11-s6
+    understood: "兆候は四半期ごとに確認し、当たり外れは2028年に決める。"
+  - slide: ch11-s7
+    understood: "ブライアスコアで確度の付け方を年をまたいで採点する。"
+    stuck: "「高い以上」の中央の値がいくつか分からない。"
+  - slide: ch11-s8
+    understood: "例が続くか起きない見通しがあれば高く、変わりうる予測はやや高いとした。"
+  - slide: ch11-s9
+    understood: "供給網の改ざんは、過去の頻度が数えられないので予測から外した。"
+  - slide: ch11-summary
+    understood: "四半期ごとに見直し、年が終わった後に当たり外れを決める。"
+  - slide: appendix-cover
+    understood: "ここから付録である。"
+  - slide: ap-s1
+    understood: "攻撃者の特定は指標に基づく判断で、資料は公表機関の判断に従う。"
+  - slide: sources-1
+    understood: "出典の一覧の1枚目で、警察庁、FBI、英国政府などと掲載ページを示す。"
+  - slide: sources-2
+    understood: "出典の一覧の2枚目で、報道、共同勧告、研究などを示す。"
+  - slide: sources-3
+    understood: "出典の一覧の3枚目で、Google、AIと自律の予測などを示す。"
+  - slide: sources-4
+    understood: "出典の一覧の4枚目で、台湾と制度の日程の資料などを示す。"
+  - slide: sources-5
+    understood: "出典の一覧の5枚目で、中国系と北朝鮮系の勧告と集計などを示す。"
+  - slide: sources-6
+    understood: "出典の一覧の6枚目で、北朝鮮系とロシア系の資料を示す。"
+  - slide: sources-7
+    understood: "出典の一覧の7枚目で、ロシア系とイラン系の資料などを示す。"
+  - slide: sources-8
+    understood: "出典の一覧の8枚目で、日本の資料と帰属の資料を示す。"
+findings:
+  - slide: ch7-s12
+    kind: contradiction
+    severity: 高
+    note: "予測Eの文と題は「採用か開発者を通じた日本への侵入が公表される」だが、当たりの条件は「侵入かIT労働者の受注」の公表である。ch10-s7は、受注を「侵入とは別」としている。受注の公表だけで当たりになり、読み手は侵入が公表される確度を約80〜90%と受け取る。予測の文に受注を含めると明記するか、当たりの条件から受注を外して確度を見直す。summary、ch1-s1、ch1-s4、ch11-s2、ch10-s9も合わせる。"
+  - slide: ch6-s14
+    kind: leap
+    severity: 中
+    note: "予測Dは「国家の関与する破壊」全般で日本の重要インフラが止まらないとするが、根拠はESETの中国系についての予測だけである(前提も中国系の方針だけ。ch2-s3)。ロシア系やイラン系などは確かめていないのに、高い以上としている。予測を中国系に絞るか、ほかの国の根拠を足すか、確度を下げる。ch11-s8も同じ。"
+  - slide: ch1-s1
+    kind: leap
+    severity: 中
+    note: "「日本に及ぶ見込みが大きい」二つの侵入という結論の根拠は、予測CとEの「公表される」確度である。ch2-s2は公表は攻撃の数でないと述べ、ch7-s10は活動の増減は分からないとする。ほかの入口(ch10-s2の攻撃が続くAPT-C-60の標的型メール、ch10-s6の標的型メール)との比較もない。「日本で公表が続くと見込む侵入」に言い換えるか、比較の根拠を示す。summary、ch1-summary、ch10-summaryも同じ。"
+  - slide: ch6-s12
+    kind: leap
+    severity: 中
+    note: "予測Cの根拠の2023年のBlackTechは、ch10-s1では「侵入に使う手口を公表した」であり、日本の組織への侵入事例の公表とは読めない。これを除くと、機器からの日本への侵入の公表は資料内で2025年の1回で、2024年と2026年はない(ch6-s10)。やや高い(約55〜75%)に見合うかが分からない。BlackTechを数える理由(日本での被害の公表か)を示すか、確度を見直す。ch2-s5も同じ。"
+  - slide: ch1-s4
+    kind: synonym
+    severity: 低
+    note: "予測Cは一覧では「中国系の日本への侵入が公表される」(ch1-s1、summaryも同じ)だが、ch6-s12の予測の文は「境界の機器からの侵入」に限る。一覧だけ読むと当たりの範囲を広く受け取る。一覧にも「機器からの」を入れる。"
+  - slide: ch10-s1
+    kind: contradiction
+    severity: 中
+    note: "「国を名指しした公表の年表」に、予測Cの主な根拠である2025年1月のMirrorFace(中国の関与が疑われると評価。ch2-s5、ch6-s10)と、予測Eの根拠の2025年8月のIT労働者の公表(ch2-s2、ch7-s10)がない。2025年は共同署名だけに見える。二つを足すか、外した基準を書く。"
+  - slide: ch7-s9
+    kind: form-content-mismatch
+    severity: 中
+    note: "題と要点はIT労働者の兆候だが、3行目の「QRコードを使う詐欺の後の接続の再利用」は、ch7-s1のKimsukyの手口とみられ、集団名がない。IT労働者の兆候と誤読する。「接続」もセッションを指すのか分からない。Kimsukyと明記し、行の位置か題を直す。"
+  - slide: ch9-summary
+    kind: conclusion-drift
+    severity: 中
+    note: "「被害は一部で確認されたが、攻撃者の主張は、検証できる被害を超えることが多い」は、制御装置への攻撃(米国の勧告)と、情報省とつながる主体の主張(SentinelLABS)という別の話をつないでいる。ch9-s4は「同じ事件の比較ではない」としており、要約が本編より広い。制御装置の攻撃の主張が誇張だと読める。「情報省とつながる主体の主張は」と対象を限る。"
+  - slide: ch9-s4
+    kind: point-figure-mismatch
+    severity: 低
+    note: "題は「主張と確認できた被害の差」で左右の比較の形だが、左右は別の攻撃の報告で、差は示せない。比較の表をやめ、主張の扱いの注意だけを述べる形にする。"
+  - slide: ch9-s8
+    kind: leap
+    severity: 中
+    note: "予測Hの反対の証拠が「ESETの予測は欧州での見込みで、攻撃が起きた記録ではない」で、根拠の弱さであって、攻撃が続かない方向の証拠ではない。ch9-s7の「対立が和らげば攻撃は減りうる」や、直近の公表の状況を反対の証拠に置く。"
+  - slide: ch8-s1
+    kind: leap
+    severity: 中
+    note: "「ロシア系の集団は、FSBとGRUに結び付けて評価されている」とし、ch3-s7で例に出たAPT29(Midnight Blizzard)がない。脅威インテリジェンスの担当者には、主な集団の抜けか、SVR系を言い落とした断定に見える。APT29を加えるか、対象をFSBとGRUに限ると書く。"
+  - slide: ch10-s8
+    kind: leap
+    severity: 中
+    note: "製造業と政府機関が予測Cを追う根拠に、国家の関与が示されていない2026年上半期の攻撃と、業種が示されていないMirrorFaceの例を使っており、業種の分け方を支えていない。通信事業者(ch6-s4で中国系の重点)や金融など多くの読み手の業種もない。根拠のある業種に直すか、仮の目安と明記する。"
+  - slide: ch11-s9
+    kind: abandoned-framework
+    severity: 中
+    note: "供給網の改ざんは「過去の頻度を数える資料が足りない」ので外したが、予測B、D、Hなどのスライドにも過去の頻度は示されていない。ch2-s1の5段階のうち、過去の頻度はch2-s1の予測Aとch2-s2の予測C、Eのほかは示されず、第4章の要因が各予測の確度をどう上げ下げしたかも分からない。予測ごとに出発点と上げ下げを示すか、当てはめられない予測を明記する。"
+  - slide: ch7-s11
+    kind: leap
+    severity: 中
+    note: "「別の見方(活動が減る)」の根拠が、各国が企業に審査を求めたことと、FBIが暗号資産払いに注意を勧めたことで、対策の呼びかけであって活動が減る根拠ではない。右の列との比べ方も成り立たない。根拠がないなら「根拠は見つからない」と書く。"
+  - slide: ch5-s2
+    kind: unreadable-sentence
+    severity: 低
+    note: "Microsoftの「利用者の操作や正規アカウントなどが、合わせて73.3%」は、何の分類の合計かが分からず、担当者は使えない。内訳を示すか削る。"
+  - slide: ch5-s6
+    kind: leap
+    severity: 低
+    note: "予測Bは、3者が何も述べなければ当たりになる(「どれも主流と評価しない」)。沈黙が当たりになる条件だと分かるように書くか、評価の文書を特定する。ch5-s5は「複数の機関」、ch5-s6は3者のうち二つと、下げる条件の範囲も少し違う。"
+  - slide: ch5-s3
+    kind: repetition
+    severity: 低
+    note: "脆弱性の悪用32%・6年続けて首位は、ch2-s1、ch4-s5、ch4-s7、ch5-s1に続く繰り返しで、予測Aはこのあとも第11章で再掲される。第4章の分は参照にまとめる。"
+  - slide: ch5-s5
+    kind: repetition
+    severity: 低
+    note: "ch4-s4の予測と推測、ch4-s1の全て自動の攻撃者、ch5-s4のESETとNCSCが、ch5-s4からch5-s6で繰り返される。新しいのは別であるという判断だけなので、まとめる。"
+  - slide: ch9-s7
+    kind: repetition
+    severity: 中
+    note: "米国の勧告の「対立への反応」はch4-s10、ch9-s6に続く3回目で、開戦直後の観測はch4-s10の再掲である。ch9-s6とch9-s7は1枚にまとめられる。"
+  - slide: ch11-s2
+    kind: repetition
+    severity: 中
+    note: "ch11-s1、ch11-s2の兆候と下げる先は、8枚の予測のスライドの再掲で、ch11-s4からch11-s6でも情報源、下げる先、時期がまた繰り返される。第11章は8件を1表(兆候、確認先、下げる先、確認日、判定日)にまとめると実務で使える。"
+  - slide: ch11-s3
+    kind: leap
+    severity: 低
+    note: "国内の情報共有の枠組みが、予測の見直しにどう使えるのか書かれていない。兆候の確認先として結ぶか、外す。"
+  - slide: ch11-s4
+    kind: contradiction
+    severity: 低
+    note: "予測Fの窃取額の集計は「時期は決まっていない」だが、ch7-s14とch11-s6は2027年6月末の集計で兆候を確かめる。半年分の集計が出るかが分からない。予測Eの確認先のFBI(ch11-s2)も、この一覧のFBIの記載がない。"
+  - slide: ch11-s7
+    kind: unreadable-sentence
+    severity: 低
+    note: "「確率の幅から、中央の値を選ぶ」では、「高い以上」(約80%以上、予測BとD)の中央の値が決まらない。各語に使う値(例: 95%など)を表で示す。"
+  - slide: ch11-s6
+    kind: unclear-ask
+    severity: 低
+    note: "「当たりと外れの条件は、予測の判定を示した8枚にある」は作り手の言い方で、どのページか分からない。ページ番号(46、49、63、65、79、81、92、102)を示す。"
+  - slide: ch2-s8
+    kind: contradiction
+    severity: 低
+    note: "確信度「低い」の決め方は「単独の集計に頼る」だが、予測FはTRM LabsとChainalysisで判定し(ch7-s3、ch7-s14)、複数の集計を並べている(ch7-s13)。ch7-s14の「会社の集計だけに頼り」に合わせる。"
+  - slide: ch6-s11
+    kind: leap
+    severity: 低
+    note: "Trellixの検知の減少から予測Cの確信度を中くらいに留めるとするが、ch2-s8とch6-s12の確信度の理由は公表のない年で、検知の話は出ない。理由をそろえる。"
+  - slide: ch4-s6
+    kind: unreadable-sentence
+    severity: 低
+    note: "「監視ツールの業者が、初めて国家系の諜報集団を上回った」は、監視用の攻撃ツールを売る企業が使った件数の話だと一読で取れない。言葉を直し、件数を添える。"
+  - slide: ch4-s11
+    kind: undefined-term
+    severity: 低
+    note: "「協議会の構成員」の協議会が何かの説明がない。名称と、誰が入れるかを書く。"
+  - slide: ch4-s12
+    kind: stall
+    severity: 低
+    note: "耐量子暗号の調達基準、ロシア産ガスの禁輸、園芸博、G20は、攻撃との関係を確かめていないと自ら述べており、担当者は使えない。予測の前提や監視に関係する日程に絞る。"
+  - slide: ch3-s2
+    kind: stall
+    severity: 低
+    note: "通説と逆張りの的中率は、個人の査読のない調査で、この後の確度の決め方にも使われない。削るか、付録へ移す。"
+  - slide: ch6-s9
+    kind: stall
+    severity: 低
+    note: "「普段と違うログがある」は手がかりにならない。「仮想環境」(MirrorFaceが使うもの)の名前もなく、担当者は確認を始められない。具体化するか削る。"
+  - slide: ch2-s1
+    kind: undefined-term
+    severity: 低
+    note: "「M-Trends」が、何の報告書かの説明(ch5-s2)より前に出る。初出で「Mandiantの年次報告」と添える。"

@@ -1,0 +1,824 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch6
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測の判定を示す8枚(ch5-s3、ch5-s6、ch6-s12、ch6-s14、ch7-s12、ch7-s14、ch8-s9、ch9-s8)は、承認済みの見本と同じ9項目を同じ順に置く。予測、確度(当たる見込み)、確信度(根拠の確かさ)、根拠、反対の証拠、前提、確度を下げる兆候、当たり、外れ、である
+  - 事実と、この資料の予測・判断・提案を同じスライドに置くときは、欄を分け、どれに当たるかを文字で示す
+  - 推論を示すスライドは、根拠の事実、そこから言えること(この資料の判断)、まだ言えないことの順に置く。別の見方を示すスライドは、別の見方の根拠、それが正しければ変わる確度、この資料が採らなかった理由(判断)を置く
+  - 見つける手がかりを示すスライドは、見る記録や設定、不審とみる状態、出典の機関の3点を、手がかりごとにそろえる。事実にない製品名、ログの名前、手順を足さない
+  - 公表された例の件数は、割合や増減の傾向として見せない。集計する会社が違う額を、1本の推移として続けない
+  slides:
+  - id: ch6-s1
+    relation: structure
+    real: false
+    reason: null
+  - id: ch6-s2
+    relation: entity-relation
+    real: false
+    reason: null
+  - id: ch6-s3
+    relation: contrast-before-after
+    real: false
+    reason: null
+  - id: ch6-s4
+    relation: architecture
+    real: false
+    reason: null
+  - id: ch6-s5
+    relation: process
+    real: false
+    reason: null
+  - id: ch6-s6
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch6-s7
+    relation: contrast-before-after
+    real: false
+    reason: null
+  - id: ch6-s8
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch6-s9
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch6-s10
+    relation: trend
+    real: false
+    reason: null
+  - id: ch6-s11
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch6-s12
+    relation: causality
+    real: false
+    reason: null
+  - id: ch6-s13
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch6-s14
+    relation: causality
+    real: false
+    reason: null
+slides:
+- id: ch6-s1
+  chapter: ch6
+  section: ch6-1
+  question: 中国系には、どのような集団があるのか
+  title: 中国系の主な集団と呼び名
+  point: 米欧の勧告と警察庁は、中国系の活動をSalt Typhoon、QTFY、MirrorFaceなどの名前で公表している
+  qualifiers:
+  - 推定による
+  - 中国の関与が疑われると評価
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.3
+  evidence:
+  - F401
+  - F408
+  - F410
+  - F331
+  - F406
+  - F005
+- id: ch6-s2
+  chapter: ch6
+  section: ch6-1
+  question: 誰が攻撃を支えているのか
+  title: 攻撃を支える民間企業
+  point: 日米など7か国は、中国企業ITGが、ほかの中国系集団による侵害を可能にしていると指摘した
+  qualifiers:
+  - 起訴状の主張
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.3
+  evidence:
+  - F413
+  - F412
+  - F408
+- id: ch6-s3
+  chapter: ch6
+  section: ch6-1
+  question: 日本を狙う集団は、手口をどう変えたか
+  title: MirrorFaceによる手口の変化
+  point: MirrorFaceの手口には、標的型メールに加え、2023年頃からは、ネットワーク機器への侵入がみられる
+  qualifiers:
+  - 中国の関与が疑われると評価
+  - 推定による
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.1
+  evidence:
+  - F119
+  - F558
+  - F331
+  - F410
+  - F411
+- id: ch6-s4
+  chapter: ch6
+  section: ch6-2
+  question: 中国系は何を足場に侵入しているのか
+  title: 中国系による侵入の足場
+  point: 中国政府系の攻撃者は通信事業者のルーターを重視し、中国系の大半が乗っ取った機器の通信網を使うとみられている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.1
+  evidence:
+  - F002
+  - F006
+  - F007
+  - F333
+- id: ch6-s5
+  chapter: ch6
+  section: ch6-2
+  question: 入った後、どう広がるのか
+  title: 正規の機能を使う横への移動
+  point: 中国系には、ルーターの認証先を変え、管理者の資格情報を使って、網の中を移る例がある
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.3
+  evidence:
+  - F403
+  - F404
+  - F405
+  - F407
+- id: ch6-s6
+  chapter: ch6
+  section: ch6-2
+  question: 侵入した後、どれだけ長く潜むのか
+  title: 侵入した環境に潜む長さ
+  point: 中国系のVolt Typhoonには、一部の環境に5年以上潜んでいた形跡があると、米国の政府機関は述べている
+  qualifiers:
+  - Mandiantが調べた事案
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.1
+  evidence:
+  - F004
+  - F109
+  - F406
+- id: ch6-s7
+  chapter: ch6
+  section: ch6-2
+  question: 摘発すれば、活動は止まるのか
+  title: 解体された通信網の再建
+  point: Lumenの調査部門は、KVボットネットが解体された裏で、Volt Typhoonによる別の作戦が育っていたと報告した
+  qualifiers:
+  - 報道による
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.5
+  evidence:
+  - F427
+  - F428
+  - F006
+- id: ch6-s8
+  chapter: ch6
+  section: ch6-3
+  question: 通信機器では、何を見ればよいか
+  title: 通信機器で見る設定と通信
+  point: 米欧などの共同勧告は、稼働中の機器について、設定を承認済みの版と比べるよう勧めている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.4
+  evidence:
+  - F414
+  - F415
+  - F416
+- id: ch6-s9
+  chapter: ch6
+  section: ch6-3
+  question: 端末とサーバでは、何を見ればよいか
+  title: 端末とサーバで見る記録
+  point: Googleは、機器からWindowsの端末やサーバへのログインを、例外を除いて不審とみなすよう勧めている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.4
+  evidence:
+  - F418
+  - F417
+  - F420
+  - F419
+- id: ch6-s10
+  chapter: ch6
+  section: ch6-4
+  question: 公表が続くとみる根拠は何か
+  title: 機器からの侵入が公表された例
+  point: 機器から入る中国系の集団は、日本の機関により2023年にBlackTech、2025年にMirrorFaceが公表された
+  qualifiers:
+  - 中国の関与が疑われると評価
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1
+  evidence:
+  - F334
+  - F331
+  - F547
+  - F549
+- id: ch6-s11
+  chapter: ch6
+  section: ch6-4
+  question: 公表が減れば、脅威も減ったのか
+  title: 検知の件数が減ったとの報告
+  point: Trellixは、2026年4〜9月に中国系の検知が41.4%減ったと報告しつつ、脅威の低下を意味しないと注意している
+  qualifiers: []
+  not_copied:
+  - qualifier: Trellixが観測した範囲
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: cited
+  from:
+  - Q3.1.5
+  evidence:
+  - F429
+  - F423
+- id: ch6-s12
+  chapter: ch6
+  section: ch6-4
+  question: 2027年に、中国系は日本へどう動くか
+  title: 中国系の侵入が公表される見込み
+  point_from: section
+  qualifiers: []
+  not_copied:
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from:
+  - Q3.1
+  - Q3.1.1
+  - Q3.1.2
+  evidence:
+  - F331
+  - F334
+  - F307
+  - F007
+  - F213
+  section_point: 中国系の日本への侵入が、2027年も公表される確度は、やや高い
+- id: ch6-s13
+  chapter: ch6
+  section: ch6-5
+  question: 潜伏は、諜報か破壊の準備か
+  title: 破壊の準備と諜報の見分け方
+  point: 米国の政府機関は、Volt Typhoonが選ぶ標的を、通常の諜報と合わないと高い確信度で評価している
+  qualifiers:
+  - 研究者の見解
+  not_copied: []
+  provenance: cited
+  from:
+  - Q3.1.5
+  evidence:
+  - F005
+  - F424
+  - F425
+  - F201
+- id: ch6-s14
+  chapter: ch6
+  section: ch6-5
+  question: 日本の重要インフラは、2027年に止められるか
+  title: 重要インフラの破壊に関する予測
+  point_from: section
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q3.1
+  - Q3.1.1
+  - Q3.1.2
+  evidence:
+  - F005
+  - F201
+  - F425
+  - F213
+  section_point: 2027年に、国家の関与する破壊で、日本の重要インフラが止まらない確度は、高い以上である
+facts:
+- id: F002
+  statement: 同じ勧告は、攻撃者が大手通信事業者の基幹ルーターと、事業者と顧客の境界ルーターを重視すると述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  as_of: '2025-08-27'
+  qualifiers: []
+  origin: CISA、NSA、FBIなどの共同勧告
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F004
+  statement: 米国の政府機関は、Volt Typhoonが一部の環境に5年以上潜んでいた兆候を確認したと述べている
+  kind: fact
+  source: 米政府の共同勧告 AA24-038A
+  as_of: '2024-02-07'
+  qualifiers: []
+  origin: 米政府機関（CISA、NSA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F005
+  statement: 米国の政府機関は、Volt Typhoonが選ぶ標的は通常の諜報と合わないと、高い確信度で評価している
+  kind: fact
+  source: 米政府の共同勧告 AA24-038A
+  as_of: '2024-02-07'
+  qualifiers: []
+  origin: 米政府機関（CISA、NSA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F006
+  statement: 英国のNCSCは、中国系攻撃者の大半が、乗っ取った機器でつくる秘匿の通信網を使うとみている
+  kind: fact
+  source: 英NCSCほか共同勧告 CSA260423
+  as_of: '2026-04-23'
+  qualifiers: []
+  origin: 英NCSC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F007
+  statement: 米国の共同勧告は、中国系の集団QTFYが、未公開と公開済みの脆弱性で侵入すると述べている
+  kind: fact
+  source: FBIほか共同勧告 QTFY
+  as_of: '2026-08-26'
+  qualifiers: []
+  origin: FBI、NSA、CNMF
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F109
+  statement: Mandiantが2025年に調べた事案のうち、諜報と北朝鮮のIT労働者による事案では、潜伏期間の中央値は122日だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F119
+  statement: 警察庁は、MirrorFaceが2019年頃から、情報の窃取を狙って日本の組織、事業者、個人を攻撃したことを確認した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers:
+  - 中国の関与が疑われると評価
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F201
+  statement: ESETは、中国系の集団が、2027年も破壊より諜報を重視すると予測している
+  kind: fact
+  source: ESET 2027年予測
+  as_of: '2026-12-10'
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  as_of: '2025-03-24'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F307
+  statement: Googleは2025年に、中国系の作戦量が2026年も他国を上回り、境界の機器と未公開の脆弱性を狙うと予測した
+  kind: fact
+  source: Google 2026年予測
+  as_of: '2025-11-04'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F331
+  statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  as_of: '2025-01-08'
+  qualifiers:
+  - 中国の関与が疑われると評価
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F333
+  statement: 米欧などの共同勧告は、中国政府系の攻撃者が、信頼された接続を使って他の網へ移ると述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  as_of: '2025-08-27'
+  qualifiers: []
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F334
+  statement: 警察庁などは2023年に、中国を背景とするBlackTechが、日本を含む地域を標的に、ネットワーク機器の脆弱な点を突いて侵入すると公表した
+  kind: fact
+  source: INTERNET Watch（警察庁ほかの発表）
+  as_of: '2023-09-27'
+  qualifiers: []
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F401
+  statement: 米欧などの共同勧告は、活動が一部重なる集団の名前に、Salt Typhoon、RedMike、UNC5807などを挙げている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  as_of: '2025-08-27'
+  qualifiers: []
+  origin: 米欧日などの政府機関
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F403
+  statement: 米欧などの共同勧告は、攻撃者がルーターの認証先を、自分の管理するIPアドレスに変えると述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  as_of: '2025-08-27'
+  qualifiers: []
+  origin: 米欧日などの政府機関
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F404
+  statement: 米欧などの共同勧告は、攻撃者がトンネルで指令と持ち出しを行うことが多いと述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  as_of: '2025-08-27'
+  qualifiers: []
+  origin: 米欧日などの政府機関
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F405
+  statement: 米国の政府機関は、Volt Typhoonが正規の管理者資格情報でRDPを主に使うと観測している
+  kind: fact
+  source: 米政府の共同勧告 AA24-038A
+  as_of: '2024-02-07'
+  qualifiers: []
+  origin: 米国の政府機関
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F406
+  statement: Googleは、UNC5221などが平均393日間、検知されずに潜んだと述べている
+  kind: fact
+  source: Google（BRICKSTORM）
+  as_of: '2025-09-24'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F407
+  statement: Googleは、攻撃者が機器で盗んだとみられる資格情報で、仮想化の管理サーバへ移った例を報告している
+  kind: fact
+  source: Google（BRICKSTORM）
+  as_of: '2025-09-24'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F408
+  statement: 米国の政府機関は、QTFYを南京の企業XJWに帰属させている
+  kind: fact
+  source: FBIほか共同勧告 QTFY
+  as_of: '2026-08-26'
+  qualifiers: []
+  origin: 米国の政府機関
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F410
+  statement: 警察庁は、MirrorFaceが2023年にVPN機器の弱点や、何らかの手段により得た認証情報を使って侵入したとみている
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  as_of: '2025-01-08'
+  qualifiers:
+  - 推定による
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F411
+  statement: 警察庁は、MirrorFaceの侵入後に、認証を管理するサーバやMicrosoft 365への不正アクセスを把握している
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  as_of: '2025-01-08'
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F412
+  statement: 米国司法省は、中国企業i-Soonが、受信箱一つの侵害に約1万〜7.5万ドルを請求したと主張している
+  kind: fact
+  source: 米司法省の発表
+  as_of: '2025-03-05'
+  qualifiers:
+  - 起訴状の主張
+  origin: 米国司法省
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F413
+  statement: 日米など7か国は、中国企業ITGが、ほかの中国系集団による侵害を可能にしていると指摘した
+  kind: fact
+  source: 7か国の共同勧告（ITG）
+  as_of: '2026-10-09'
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F414
+  statement: 米欧などの共同勧告は、稼働中の機器について、設定を承認済みの版と比べるよう勧めている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  as_of: '2025-08-27'
+  qualifiers: []
+  origin: 米欧日などの政府機関
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F415
+  statement: 米欧などの共同勧告は、承認していない宛先への認証の通信を、探索の観点に挙げている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  as_of: '2025-08-27'
+  qualifiers: []
+  origin: 米欧日などの政府機関
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F416
+  statement: 米欧などの共同勧告は、特に危険が高い組織に秘匿通信網からの接続を能動的に探すよう勧めている
+  kind: fact
+  source: 英NCSCほか共同勧告 CSA260423
+  as_of: '2026-04-23'
+  qualifiers: []
+  origin: 英NCSCなどの政府機関
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F417
+  statement: 米国の政府機関は、Volt Typhoonの探索に、Windowsでデータベースの処理を記録したログへ注目するよう勧めている
+  kind: fact
+  source: 米政府の共同勧告 AA24-038A
+  as_of: '2024-02-07'
+  qualifiers: []
+  origin: 米国の政府機関
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F418
+  statement: Googleは、機器からWindowsの端末やサーバへのログインを、例外を除いて不審とみなすよう勧めている
+  kind: fact
+  source: Google（BRICKSTORM）
+  as_of: '2025-09-24'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F419
+  statement: 警察庁は、普段と違うログがないかという観点で監視するよう勧めている
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  as_of: '2025-01-08'
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F420
+  statement: 警察庁は、MirrorFaceが使う仮想環境の痕跡は、端末の停止か再起動により消えるとしている
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  as_of: '2025-01-08'
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F423
+  statement: Googleは、境界の機器を狙った未公開の脆弱性は14件で、実態より少ない可能性が高いとしている
+  kind: fact
+  source: Google 2025年ゼロデイ報告
+  as_of: '2026-03-05'
+  qualifiers: []
+  origin: Google
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F424
+  statement: LonerganとPoznanskyは、中国系とされるSalt Typhoonの活動を、典型的な諜報とみている
+  kind: fact
+  source: War on the Rocks
+  as_of: '2025-02-25'
+  qualifiers:
+  - 研究者の見解
+  origin: War on the Rocks(Lonergan、Poznansky)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F425
+  statement: 米国の情報機関は、中国とロシアが攻撃能力の研究開発と事前の潜入を続けていると評価している
+  kind: fact
+  source: ODNI 年次脅威評価
+  as_of: 2026-03
+  qualifiers: []
+  origin: 米国の情報機関(ODNI)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F427
+  statement: Lumenの調査部門は、KVボットネットが解体された裏で、Volt Typhoonによる別の作戦が育っていたと報告した
+  kind: fact
+  source: Nextgov
+  as_of: '2026-10-28'
+  qualifiers:
+  - 報道による
+  origin: Lumen(Black Lotus Labs、Nextgov報道)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F428
+  statement: Lumenは、KVボットネットが解体された後、姉妹に当たるJDYボットネットが2倍を超えて増えたと報告した
+  kind: fact
+  source: Lawfare
+  as_of: '2026-09-04'
+  qualifiers: []
+  origin: Lawfare(Tom Uren)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F429
+  statement: Trellixは、2026年4〜9月に、中国による国家系の活動について、検知が41.4%減ったと報告し、脅威の低下を意味しないと注意した
+  kind: fact
+  source: Infosecurity Magazine
+  as_of: 2026-11
+  qualifiers:
+  - Trellixが観測した範囲
+  origin: Trellix(Infosecurity Magazine報道)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F547
+  statement: 日本は2025年8月、中国系のSalt Typhoonに関する国際勧告に共同署名した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F549
+  statement: 日本は2026年10月、中国の攻撃集団を支援する企業の国際勧告に共同署名した
+  kind: fact
+  source: 7か国の共同勧告（ITG）
+  as_of: 2026-10
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F558
+  statement: 警察庁は、MirrorFaceが興味を引く内容や知人を装うメールを使うと説明している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+# 予測の中身と、載せる事項の決まり。show は、この決まりに合わせる
+notes_to_writer:
+- 予測の中身(文、確度、確信度、前提、兆候、当たり、外れ)は、この申し送りのとおりに書く。どれも、この資料の判断か提案である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、高い以上=約80%以上、やや高い=約55〜75%、低い=約25〜35%
+- 略語、集団の名前、技術の語は、資料で初めて出る所で一言説明する。事実にある説明の範囲で書く。脅威インテリジェンスの担当者が知っている一般の語(VPN、マルウェア、DNSなど)は説明しない
+- 1枚の中身は、合計でおよそ350字までとし、多くても8件にする。予測の判定の8枚は、見本と同じ長さにする。1枚に収まらない細部は書かない
+- 同じ事実を、続くスライドで繰り返さない。再び使うときは、そのスライドの問いに要る部分だけを短く書く
+- 読み手が使える具体的な情報(見る設定、見る記録、時期、数)を、事実にある範囲で省かずに書く
+- ch6-s1 は、集団ごとに、主な狙い、呼び名、名指しした機関をそろえて示す。帰属は、名指しした機関の評価である
+- ch6-s2 のi-Soonの請求額は、起訴状の主張である
+- ch6-s10 は、機器から入る集団の公表を年ごとに並べ、公表のない年(2024年)があることを書く。名指しの勧告への共同署名は、日本への侵入の公表とは分ける。2024年に機器からの日本への侵入の公表が見つからないことは、集めた事実の範囲で言えることである
+- ch6-s11 は、検知の減少が、活動の減少か、見えにくくなったのかを決められないことを示し、予測Cの確信度を中くらいに留めた理由にする
+- 'ch6-s12 は、見本と同じ9項目を、同じ見出しと順で書く。予測C: 2027年に、中国系による境界の機器からの日本への侵入が、日本の公的機関により公表される。確度: やや高い(約55〜75%)。確信度: 中くらい。公的機関の公表に基づくが、公表のない年がある。根拠: 警察庁などは、2023年にBlackTech、2025年にMirrorFaceによる機器への侵入を公表した。中国の背景か関与が疑われる集団である。反対の証拠: 集めた事実では、2024年と2026年に、該当する日本への侵入の公表がない。前提: 中国が情報収集の目的を変えず、台湾をめぐる武力の衝突が起きない。確度を下げる兆候: 2027年9月末まで、該当する公表がない。このとき、低い(約25〜35%)に下げる。当たり: 2027年に、日本の公的機関が、機器から入る中国系の侵入を公表する(侵入の年は問わない)。外れ: 2027年に、該当する公表がない'
+- ch6-s13 は、Volt Typhoon(破壊の準備とみられる)とSalt Typhoon(典型的な諜報とみられる)の評価の違いを示し、予測Dの根拠と反対の証拠を分ける。潜伏の事実だけでは、破壊の意図は決められないことを判断として書く
+- 'ch6-s14 は、見本と同じ9項目を、同じ見出しと順で書く。予測D: 2027年に、国家の関与する破壊で、日本の重要インフラが止まることはない。確度: 高い以上(約80%以上)。確信度: 中くらい。日本で止まった例は見つからないが、集めた事実の範囲に限る。根拠: ESETは、中国系の集団が、2027年も破壊より諜報を重視すると予測している。反対の証拠: 米国の政府機関は、Volt Typhoonの標的は通常の諜報に合わないと、高い確信度で評価した。前提: 破壊より諜報を重んじる方針が、変わらない。確度を下げる兆候: 日本の重要インフラで、破壊の準備とみられる長い潜伏が公表される。このとき、やや高い(約55〜75%)に下げる。当たり: 2027年に、日本の公的機関が、国家の関与する破壊による停止を公表しない。外れ: 該当する停止を公表する'

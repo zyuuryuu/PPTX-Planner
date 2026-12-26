@@ -1,0 +1,457 @@
+- id: F657
+  statement: Mandiantの2024年の調査では、脆弱性の悪用が侵入の入口の33%だった
+  value: 33
+  unit: '%'
+  kind: fact
+  source: Mandiant M-Trends 2025
+  locator: https://services.google.com/fh/files/misc/m-trends-2025-en.pdf p.10
+  as_of: '2025-04-23'
+  metric: 脆弱性の悪用で始まった侵入の割合
+  quote: For intrusions in which an initial infection vector was identified, 33% began with exploitation of a vulnerability.
+  qualifiers:
+  - 2024年の調査
+  - 入口を特定できた侵入が母数
+  - 公開日はブログ版の日付
+  origin: Mandiant
+  answers:
+  - m-1
+  verified: false
+- id: F658
+  statement: 2024年の入口は盗まれた認証情報が16%で、電子メールの詐欺の14%を上回った
+  value: 16
+  unit: '%'
+  kind: fact
+  source: Mandiant M-Trends 2025
+  locator: https://services.google.com/fh/files/misc/m-trends-2025-en.pdf p.10
+  as_of: '2025-04-23'
+  metric: 盗まれた認証情報で始まった侵入の割合
+  quote: representing 16% of intrusions, compared to 14% for email phishing.
+  qualifiers:
+  - 2024年の調査
+  - 引用は文の一部
+  - 世界全体の音声フィッシングの割合は記載を確認できない
+  origin: Mandiant
+  answers:
+  - m-1
+  verified: false
+- id: F659
+  statement: Microsoftは、初期侵入の試みの73.3%が人と認証を狙う4手口だと述べている
+  value: 73.3
+  unit: '%'
+  kind: fact
+  source: Microsoft Digital Defense Report 2026 Executive Summary
+  locator: https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/msc/documents/presentations/CSR/2026-Microsoft-DDR-Exec-Summary.pdf p.4
+  as_of: 2026-10
+  metric: 4手口が占める初期侵入の試みの割合
+  quote: User execution, valid accounts, social engineering, and phishing represent the majority (73.3%) of initial access attempts
+  qualifiers:
+  - 利用者による実行、正規アカウント、ソーシャルエンジニアリング、フィッシングの合計
+  - 要約版に手口ごとの内訳はない
+  origin: Microsoft
+  answers:
+  - m-2
+  verified: false
+- id: F660
+  statement: Defender Expertsの観測では、利用者による実行が入口の30%で最も多い
+  value: 30
+  unit: '%'
+  kind: fact
+  source: Brandefense（Microsoft Digital Defense Report 2026 p.44の紹介）
+  locator: https://brandefense.io/blog/microsoft-digital-defense-report-2026-cti/
+  as_of: 2026-10
+  metric: 利用者による実行が占める入口の割合
+  quote: puts user execution at 30%
+  qualifiers:
+  - 2025年7月〜2026年6月
+  - Defender Expertsの標本
+  - 正規アカウント20%、悪意あるコピーと貼り付け13%、フィッシング11%
+  - 二次情報（本文p.44は未確認）
+  - 73.3%の内訳かどうかは未確認
+  - 公開月は原報告の月
+  - 引用は文の一部
+  origin: Brandefense
+  answers:
+  - m-2
+  verified: false
+- id: F661
+  statement: Microsoftの事案対応では、公開アプリの脆弱性の悪用が入口の24%だった
+  value: 24
+  unit: '%'
+  kind: fact
+  source: Microsoft Digital Defense Report 2026（table.media掲載の写し）
+  locator: https://table.media/assets/microsoft_digital_defense_report_2026.pdf p.33
+  as_of: 2026-10
+  metric: 公開アプリの脆弱性の悪用が占める入口の割合
+  quote: C Exploit public-facing application 15% 24%
+  qualifiers:
+  - 引用は図の行（左が2025年、右が2026年）
+  - 2025年7月〜2026年6月の事案対応
+  - 73.3%とは別の集計
+  - 正規アカウント13%、フィッシング23%、特定できず14%
+  - Microsoft以外のサイトに置かれた写し
+  origin: Microsoft
+  answers:
+  - m-2
+  verified: false
+- id: F662
+  statement: CISAなどは、ESENTの4種のイベントがntds.ditの複製を示し得ると述べている
+  kind: fact
+  source: CISA AA24-038A
+  locator: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a イベントログの確認の節
+  as_of: '2024-02-07'
+  quote: certain ESENT Application Log event IDs (216, 325, 326, and 327) may indicate actors copying NTDS.dit.
+  qualifiers:
+  - イベントID 216、325、326、327
+  - T1003.003
+  - 可能性を示すもので確定ではない
+  - 引用は文の一部
+  - 2024年3月7日更新
+  origin: CISA
+  answers:
+  - m-3
+  verified: false
+- id: F663
+  statement: 想定外の場所でのntds.ditの新規作成は、不審な兆候とされる
+  kind: fact
+  source: CISA AA24-038A
+  locator: https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a 表1
+  as_of: '2024-02-07'
+  quote: Indicates creation of a new NTDS.dit file in a non-standard directory.
+  qualifiers:
+  - イベントID 325
+  - 例はC:\Windows\Temp配下
+  - 持ち出しの準備の場合が多いとされる
+  - T1560
+  - 326はボリュームシャドウコピーからのマウント
+  origin: CISA
+  answers:
+  - m-3
+  verified: false
+- id: F664
+  statement: FBIなどは、QTFYの標的に防衛産業、通信、地方政府、大学があるとしている
+  kind: fact
+  source: FBIなどの共同勧告（QTFY）
+  locator: https://www.ic3.gov/CSA/2026/260826.pdf p.4
+  as_of: '2026-08-26'
+  quote: Targeted entities include the defense industrial base (DIB), telecommunications, local government and higher education, among others.
+  qualifiers:
+  - 例示であり全てではない
+  - 2026年9月2日更新
+  origin: FBI
+  answers:
+  - m-4
+  verified: false
+- id: F665
+  statement: UNC5221の侵害は、法務、SaaS、業務受託、技術の各社で目立つ
+  kind: fact
+  source: Google Threat Intelligence BRICKSTORM
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign
+  as_of: '2025-09-24'
+  quote: most notably legal services, Software as a Service (SaaS) providers, Business Process Outsourcers (BPOs), and Technology.
+  qualifiers:
+  - 2025年3月以降にMandiantが対応した事案
+  - 引用は文の一部
+  origin: Google
+  answers:
+  - m-4
+  verified: false
+- id: F666
+  statement: UNC5221はEDRが使えない機器に潜み、平均393日検知されなかった
+  value: 393
+  unit: 日
+  kind: fact
+  source: Google Threat Intelligence BRICKSTORM
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/brickstorm-espionage-campaign
+  as_of: '2025-09-24'
+  metric: 検知されなかった平均日数
+  quote: enabled them to remain undetected in victim environments for 393 days, on average.
+  qualifiers:
+  - LinuxやBSDの機器、特にVMware vCenterとESXi
+  - 機器は台帳管理が不十分で、監視や集中ログの対象外になりがち
+  - 原文「appliances that do not support traditional endpoint detection and response (EDR) tools」
+  - 引用は文の一部
+  origin: Google
+  answers:
+  - m-4
+  verified: false
+- id: F667
+  statement: Googleは、境界機器のゼロデイ14件は実態より少ない可能性が高いと見ている
+  value: 14
+  unit: 件
+  kind: fact
+  source: Google Threat Intelligence 2025 zero-day review
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/2025-zero-day-review
+  as_of: '2026-03-05'
+  metric: 境界機器を狙ったゼロデイの件数
+  quote: While 14 zero-days in 2025 were identified as affecting edge devices, this figure likely underrepresents the true scale of activity due to inhibited detection capabilities.
+  qualifiers:
+  - 2025年
+  - likely（可能性が高い）
+  - 理由は多くの境界機器にEDRがなく、異常検知や証拠収集が難しいこと
+  origin: Google
+  answers:
+  - m-5
+  verified: false
+- id: F668
+  statement: 該当の開戦は、米国とイスラエルが2026年2月28日にイランを空爆した戦争である
+  kind: fact
+  source: SecurityWeek
+  locator: https://www.securityweek.com/iran-cyber-front-hacktivist-activity-rises-but-state-sponsored-attacks-stay-low/
+  as_of: '2026-03-03'
+  quote: The conflict began on February 28, 2026, with US and Israeli airstrikes hitting targets throughout Iran
+  qualifiers:
+  - 米国・イスラエル対イラン
+  - 引用は文の一部
+  origin: SecurityWeek
+  answers:
+  - m-6
+  verified: false
+- id: F669
+  statement: Palo Alto Networksは、国家系の攻撃は急増していないと指摘している
+  kind: fact
+  source: SecurityWeek
+  locator: https://www.securityweek.com/iran-cyber-front-hacktivist-activity-rises-but-state-sponsored-attacks-stay-low/
+  as_of: '2026-03-03'
+  quote: state-sponsored hacking has not surged, likely due to limited internet connectivity
+  qualifiers:
+  - 2026年3月初めの時点
+  - 理由は通信遮断の可能性が高いとの見方
+  - 報道を介した発言
+  - 引用は文の一部
+  origin: Palo Alto Networks
+  answers:
+  - m-6
+  verified: false
+- id: F670
+  statement: 2026年3月31日の約3時間、axiosの2版に悪意ある依存関係が入れられた
+  kind: fact
+  source: Google Threat Intelligence axios
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package/
+  as_of: '2026-03-31'
+  quote: Between March 31, 2026, 00:21 and 03:20 UTC, an attacker introduced a malicious dependency named "plain-crypto-js" into axios NPM releases versions 1.14.1 and 0.30.4.
+  qualifiers:
+  - 時刻はUTC
+  - GTIGは北朝鮮系のUNC1069によるとしている
+  origin: Google
+  answers:
+  - m-7
+  verified: false
+- id: F671
+  statement: 入れられた依存関係は、3種のOSにバックドアWAVESHAPER.V2を送り込む
+  kind: fact
+  source: Google Threat Intelligence axios
+  locator: https://cloud.google.com/blog/topics/threat-intelligence/north-korea-threat-actor-targets-axios-npm-package/
+  as_of: '2026-03-31'
+  quote: This malicious dependency is an obfuscated dropper that deploys the WAVESHAPER.V2 backdoor across Windows, macOS, and Linux.
+  qualifiers:
+  - 難読化されたドロッパー
+  - 被害の件数はこの引用に含まれない
+  origin: Google
+  answers:
+  - m-7
+  verified: false
+- id: F672
+  statement: 米国司法省は、TurlaをFSB第16センターの部隊としている
+  kind: fact
+  source: 米国司法省 Snakeの無力化の発表
+  locator: https://www.justice.gov/archives/opa/pr/justice-department-announces-court-authorized-disruption-snake-malware-network-controlled
+  as_of: '2023-05-09'
+  quote: a unit within Center 16 of the Federal Security Service of the Russian Federation (FSB)
+  qualifiers:
+  - 裁判資料でこの部隊を「Turla」と呼ぶ
+  - 引用は文の一部
+  origin: 米国司法省
+  answers:
+  - m-8
+  verified: false
+- id: F673
+  statement: 英国は、APT28がGRU第85特別任務総局の一部だとしている
+  kind: fact
+  source: 英国NCSC
+  locator: https://www.ncsc.gov.uk/news/uk-call-out-russian-military-intelligence-use-espionage-tool
+  as_of: '2025-07-18'
+  quote: The UK has previously said APT 28 is part of Russia's GRU 85th Main Special Service Centre, Military Unit 26165.
+  qualifiers:
+  - 部隊番号26165
+  - 別名はFancy Bear、Forest Blizzard、Blue Delta
+  origin: 英国NCSC
+  answers:
+  - m-8
+  verified: false
+- id: F674
+  statement: CERT Polskaは、電力への攻撃をStatic Tundraの活動群に結び付けている
+  kind: fact
+  source: CERT Polska incident report
+  locator: https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/
+  as_of: '2026-01-30'
+  quote: the activity cluster publicly known as “Static Tundra” (Cisco)
+  qualifiers:
+  - 別名はBerserk Bear、Ghost Blizzard、Dragonfly
+  - 根拠はインフラの高い重なり
+  - この活動群で公に記録された初の破壊活動としている
+  - 引用は文の一部
+  origin: CERT Polska
+  answers:
+  - m-9
+  verified: false
+- id: F675
+  statement: 攻撃は2025年12月29日で、30超の風力と太陽光の発電所などを狙った
+  value: 30
+  unit: 件超
+  kind: fact
+  source: CERT Polska incident report
+  locator: https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/
+  as_of: '2026-01-30'
+  metric: 狙われた風力と太陽光の発電所の数
+  quote: They were directed at more than 30 wind and photovoltaic farms
+  qualifiers:
+  - ほかに製造業1社と大規模な熱電併給所
+  - 破壊を目的とした攻撃
+  - 引用は文の一部
+  origin: CERT Polska
+  answers:
+  - m-9
+  verified: false
+- id: F676
+  statement: FSBの勧告は、ローカルアカウントでのログインを監視し警告するよう求めている
+  kind: fact
+  source: FBIなどの共同勧告（FSB第16センター）
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf p.6
+  as_of: 2026-07
+  quote: Monitor for and alert on logins using local accounts.
+  qualifiers:
+  - 命名規則に合わない認証情報も監視対象
+  - D3-PM
+  origin: FBI
+  answers:
+  - m-10
+  verified: false
+- id: F677
+  statement: 攻撃者は機器の設定をファイルに写し、主にTFTPで自分の側へ送る
+  kind: fact
+  source: FBIなどの共同勧告（FSB第16センター）
+  locator: https://www.ic3.gov/CSA/2026/260713.pdf p.4
+  as_of: 2026-07
+  quote: Transfer the file, typically using Trivial File Transfer Protocol (TFTP), to an actor-controlled
+  qualifiers:
+  - ファイル名の例はconfig.bkp、output.txt
+  - 起点はなりすましIPからのSNMP Set-Request
+  - T1602.002、T1071、T1048
+  - 引用は文の一部
+  origin: FBI
+  answers:
+  - m-10
+  verified: false
+- id: F678
+  statement: 警察庁は、Tickの背景に中国軍の部隊が関与する可能性が高いと公表した
+  kind: fact
+  source: 警察庁 令和8年上半期のサイバー空間をめぐる脅威の情勢等
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編
+  as_of: 2026-09
+  quote: JAXA 等に対する一連のサイバー攻撃が Tick と呼ばれるサイバー攻撃グループによって実行され、また、Tick の背景に中国人民解放軍 第 61419 部隊が関与している可能性が高いと結論付け、公表。
+  qualifiers:
+  - 公表は2021年4月22日
+  - 第61419部隊
+  - 可能性が高い
+  - 引用は改行を除いた
+  origin: 警察庁
+  answers:
+  - m-11
+  verified: false
+- id: F679
+  statement: 警察庁は、Lazarusを北朝鮮当局の下部組織とされる集団と記している
+  kind: fact
+  source: 警察庁 令和8年上半期のサイバー空間をめぐる脅威の情勢等
+  locator: https://www.npa.go.jp/publications/statistics/cybersecurity/data/R8kami/R08_kami_cyber_jousei.pdf 資料編
+  as_of: 2026-09
+  quote: 北朝鮮当局の下部組織とされるラザルスと呼称されるサイバー攻撃グループ
+  qualifiers:
+  - 2022年10月14日の注意喚起の項
+  - 「とされる」という伝聞の形
+  - 引用は文の一部
+  origin: 警察庁
+  answers:
+  - m-11
+  verified: false
+- id: F680
+  statement: Gincoは、企業向け暗号資産ウォレットのソフトを扱う日本の会社である
+  kind: fact
+  source: FBI 2024年12月の発表
+  locator: https://www.fbi.gov/news/press-releases/fbi-dc3-and-npa-identification-of-north-korean-cyber-actors-tracked-as-tradertraitor-responsible-for-theft-of-308-million-from-bitcoindmmcom
+  as_of: '2024-12-23'
+  quote: a Japan-based enterprise cryptocurrency wallet software company.
+  qualifiers:
+  - FBI、DC3、警察庁の特定
+  - 同社の社員が2024年3月下旬に偽の採用担当者から接触された
+  - 引用は文の一部
+  origin: FBI
+  answers:
+  - m-12
+  verified: false
+- id: F681
+  statement: 約27億ドルの凍結は、Binanceから盗まれた資産に対する措置である
+  value: 27
+  unit: 億ドル
+  kind: fact
+  source: TRM Labs
+  locator: https://www.trmlabs.com/resources/blog/north-korea-has-stolen-usd-128-billion-in-crypto-usd-74-billion-of-it-in-2026
+  as_of: '2026-10-30'
+  metric: 凍結された盗難資産の額
+  quote: Stablecoin issuers and the Arbitrum Security Council froze nearly USD 2.7 billion after the Binance theft,
+  qualifiers:
+  - 2026年10月30日00時30分UTC時点
+  - 被害額の約42%
+  - 内訳はUSDT約17.7億、USDC約8.25億、RLUSD4050万、USD1が2780万、Arbitrum分約3000万ドル
+  - 引用は文の一部
+  - 2026年11月17日更新
+  origin: TRM Labs
+  answers:
+  - m-13
+  verified: false
+- id: F682
+  statement: 残る約24億ドルはETHとBTCで、発行者がいないため凍結できない
+  value: 24
+  unit: 億ドル
+  kind: fact
+  source: TRM Labs
+  locator: https://www.trmlabs.com/resources/blog/north-korea-has-stolen-usd-128-billion-in-crypto-usd-74-billion-of-it-in-2026
+  as_of: '2026-10-30'
+  metric: 凍結できない盗難資産の額
+  quote: Meanwhile the attacker still controls about USD 2.4 billion in ETH and BTC that no issuer can freeze.
+  qualifiers:
+  - 2026年10月30日時点
+  origin: TRM Labs
+  answers:
+  - m-13
+  verified: false
+- id: F683
+  statement: MirrorFaceは2019〜2023年、添付ファイル付きのメールで情報窃取を図った
+  kind: fact
+  source: 警察庁・NISC MirrorFaceの注意喚起（英語の仮訳）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250204_mf.pdf
+  as_of: 2025-02
+  quote: Between 2019 and 2023, NPA and NISC have observed cyberattacks that attempted to steal information from individuals and organizations, primarily related to think tanks, government (including retirees), politicians, and mass media in Japan, by sending them emails with malicious attachments.
+  qualifiers:
+  - 攻撃キャンペーンA
+  - 対象はシンクタンク、政府（退職者を含む）、政治家、マスコミ
+  - 報道では2019年12月頃〜2023年7月頃
+  - 公開月はURLからの推定（日本語版は2025年1月8日）
+  origin: 警察庁
+  answers:
+  - m-14
+  verified: false
+- id: F684
+  statement: MirrorFaceは2024年6月頃から、リンク付きのメールで情報窃取を図っている
+  kind: fact
+  source: 警察庁・NISC MirrorFaceの注意喚起（英語の仮訳）
+  locator: https://www.npa.go.jp/bureau/cyber/pdf/20250204_mf.pdf
+  as_of: 2025-02
+  quote: Since around June 2024, NPA and NISC have confirmed cyberattacks that attempt to steal information from individuals and organizations, mainly related to academia, think tanks, politicians, and mass media in Japan, by sending them emails containing links to download malware.
+  qualifiers:
+  - 攻撃キャンペーンC
+  - 対象は学術、シンクタンク、政治家、マスコミ
+  - 公開月はURLからの推定（日本語版は2025年1月8日）
+  origin: 警察庁
+  answers:
+  - m-14
+  verified: false

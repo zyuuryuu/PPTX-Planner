@@ -1,0 +1,463 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch2
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測の判定を示す8枚(ch5-s3、ch5-s6、ch6-s12、ch6-s14、ch7-s12、ch7-s14、ch8-s9、ch9-s8)は、承認済みの見本と同じ9項目を同じ順に置く。予測、確度(当たる見込み)、確信度(根拠の確かさ)、根拠、反対の証拠、前提、確度を下げる兆候、当たり、外れ、である
+  - 事実と、この資料の予測・判断・提案を同じスライドに置くときは、欄を分け、どれに当たるかを文字で示す
+  - 推論を示すスライドは、根拠の事実、そこから言えること(この資料の判断)、まだ言えないことの順に置く。別の見方を示すスライドは、別の見方の根拠、それが正しければ変わる確度、この資料が採らなかった理由(判断)を置く
+  - 見つける手がかりを示すスライドは、見る記録や設定、不審とみる状態、出典の機関の3点を、手がかりごとにそろえる。事実にない製品名、ログの名前、手順を足さない
+  - 公表された例の件数は、割合や増減の傾向として見せない。集計する会社が違う額を、1本の推移として続けない
+  slides:
+  - id: ch2-s1
+    relation: process
+    real: false
+    reason: null
+  - id: ch2-s2
+    relation: trend
+    real: false
+    reason: null
+  - id: ch2-s3
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch2-s4
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch2-s5
+    relation: causality
+    real: false
+    reason: null
+  - id: ch2-s6
+    relation: distribution
+    real: false
+    reason: null
+  - id: ch2-s7
+    relation: contrast-options
+    real: false
+    reason: null
+  - id: ch2-s8
+    relation: item-comparison
+    real: false
+    reason: null
+slides:
+- id: ch2-s1
+  chapter: ch2
+  section: ch2-1
+  question: 事実からどう予測を導くのか
+  title: 事実から予測を導く推論の5段階
+  point: この資料は、過去の頻度を変化の要因で上げ下げし、反対の証拠と前提を確かめて確度を決める
+  qualifiers:
+  - サイバー攻撃に限らない研究
+  not_copied:
+  - qualifier: Mandiantが調べた事案
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: Mandiantの推定
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from:
+  - Q1.2
+  evidence:
+  - F215
+  - F216
+  - F107
+  - F108
+  - F213
+- id: ch2-s2
+  chapter: ch2
+  section: ch2-1
+  question: 過去の頻度は、何を数えたのか
+  title: 予測の出発点にした過去の頻度
+  point: 警察庁の一覧では、名指しの公表は2019年と2020年になく、2021年から2025年までは毎年あった
+  qualifiers: []
+  not_copied:
+  - qualifier: 2026年上半期までの一覧
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from:
+  - Q1.2
+  evidence:
+  - F550
+- id: ch2-s3
+  chapter: ch2
+  section: ch2-1
+  question: 予測が頼る前提は、どう見つけるのか
+  title: 予測を支える前提の点検
+  point: この資料は、崩れると確度が下がる前提を、予測ごとに書き出した
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.7
+  evidence:
+  - F602
+- id: ch2-s4
+  chapter: ch2
+  section: ch2-1
+  question: 都合のよい証拠だけを選んでいないか
+  title: 競合する仮説の比較とその限界
+  point: 競合する仮説を並べる方法にも限界があるため、この資料は、反対の証拠を予測ごとに分けて示す
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.7
+  evidence:
+  - F599
+  - F601
+  - F603
+- id: ch2-s5
+  chapter: ch2
+  section: ch2-1
+  question: 反対の証拠は、確度をどう変えたのか
+  title: 確度を一段下げた二つの予測
+  point: この資料は、公表のない年がある予測Cと、大口の事案に頼る予測Fの確度を、一段下げた
+  qualifiers: []
+  not_copied:
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 2026年12月7日まで
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 報道による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from:
+  - Q1.2
+  evidence:
+  - F334
+  - F331
+  - F009
+  - F010
+- id: ch2-s6
+  chapter: ch2
+  section: ch2-2
+  question: 「確度が高い」とは何%か
+  title: 確度を表す四つの語と確率の幅
+  point: この資料の「確度は高い」は、英国政府の物差しの「highly likely」に当たる約80〜90%を指す
+  qualifiers: []
+  not_copied: []
+  provenance: proposal
+  from:
+  - Q1.2
+  evidence:
+  - F213
+  - F214
+- id: ch2-s7
+  chapter: ch2
+  section: ch2-2
+  question: 確度が高ければ、根拠も確かなのか
+  title: 確度と確信度の違い
+  point: 英国政府は、確率を記述が真である見込み、確信度を基になる情報の堅さと説明している
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q1.7
+  evidence:
+  - F605
+  - F606
+- id: ch2-s8
+  chapter: ch2
+  section: ch2-2
+  question: どの予測の根拠が弱いのか
+  title: 予測ごとの確信度
+  point: 公的機関の公表が続く予測Eの確信度を高く、単独の集計に頼る予測Fの確信度を低くした
+  qualifiers: []
+  not_copied:
+  - qualifier: 2026年12月7日まで
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 報道による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from:
+  - Q1.7
+  evidence:
+  - F606
+  - F337
+  - F336
+  - F009
+facts:
+- id: F009
+  statement: TRM Labsの集計では、北朝鮮の窃取額は2025年の18.2億ドルから2026年の74.1億ドルに増えた
+  kind: fact
+  source: Korea JoongAng Daily
+  as_of: '2026-12-16'
+  qualifiers:
+  - 2026年12月7日まで
+  - 報道による
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F010
+  statement: TRM Labsは、北朝鮮の窃取額が2026年に急増した主因を、10月に起きたBinanceからの63.6億ドルの窃取とみている
+  kind: fact
+  source: Korea JoongAng Daily
+  as_of: '2026-12-16'
+  qualifiers:
+  - 報道による
+  origin: TRM Labs
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F107
+  statement: Mandiantが2025年に調べた侵入では、脆弱性の悪用が入口の32%を占め、6年続けて首位だった
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantが調べた事案
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F108
+  statement: Mandiantの推定では、脆弱性の悪用は、平均して修正の公開より7日早く始まる
+  kind: fact
+  source: Mandiant「M-Trends 2026」
+  as_of: 2026-03
+  qualifiers:
+  - Mandiantの推定
+  origin: Mandiant
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  as_of: '2025-03-24'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F214
+  statement: 米国の情報機関が使う基準ICD 203は、可能性を表す語を、7段階に分けた確率の幅に対応させている
+  kind: fact
+  source: 米国 ICD 203 Analytic Standards
+  as_of: '2015-01-02'
+  qualifiers: []
+  origin: 米国国家情報長官室
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F215
+  statement: ICD 203は、分析の文書に、根拠の情報と、分析者の仮定や判断を区別するよう求めている
+  kind: fact
+  source: 米国 ICD 203 Analytic Standards
+  as_of: '2015-01-02'
+  qualifiers: []
+  origin: 米国国家情報長官室
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F216
+  statement: 地政学を扱う予測の研究は、予測の改善に、予測者の選抜、訓練、チーム化、成績の追跡、予測の統合が必要だとしている
+  kind: fact
+  source: Mellersほかの研究
+  as_of: '2019'
+  qualifiers:
+  - サイバー攻撃に限らない研究
+  origin: Mellersほか
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F331
+  statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  as_of: '2025-01-08'
+  qualifiers:
+  - 中国の関与が疑われると評価
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F334
+  statement: 警察庁などは2023年に、中国を背景とするBlackTechが、日本を含む地域を標的に、ネットワーク機器の脆弱な点を突いて侵入すると公表した
+  kind: fact
+  source: INTERNET Watch（警察庁ほかの発表）
+  as_of: '2023-09-27'
+  qualifiers: []
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F336
+  statement: 警察庁などは2026年に、北朝鮮のWaterPlumが、日本を含む100以上の国と地域でIT技術者の端末をマルウェアに感染させたと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  as_of: '2026-09-18'
+  qualifiers: []
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F337
+  statement: 政府は2025年8月に、北朝鮮のIT労働者が日本人になりすまし、日本企業などの仲介サイトで業務を受注した事例を確認したと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（IT労働者）
+  as_of: '2025-08-27'
+  qualifiers: []
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F550
+  statement: 警察庁の一覧では、名指しの公表が2021年から2025年まで毎年あり、2019年と2020年にはない
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers:
+  - 2026年上半期までの一覧
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F599
+  statement: CIAの手引きは、競合する仮説の分析が、大量の証拠を評価する場面で有効だとしている
+  kind: fact
+  source: CIAの手引き
+  as_of: 2009-04
+  qualifiers: []
+  origin: CIA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F601
+  statement: CIAの手引きは、分析官が、好む仮説を支えるがほかの説明とも合う証拠に頼りがちだと指摘する
+  kind: fact
+  source: CIAの手引き
+  as_of: 2009-04
+  qualifiers: []
+  origin: CIA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F602
+  statement: CIAの手引きは、重要な前提を、真と受け入れて評価の基にした仮説と定義する
+  kind: fact
+  source: CIAの手引き
+  as_of: 2009-04
+  qualifiers: []
+  origin: CIA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F603
+  statement: ある研究は、競合する仮説を並べる表が、確証バイアスを減らして判断を改善するという考えを支持しなかった
+  kind: fact
+  source: Cognitive Research誌の論文
+  as_of: 2024-06
+  qualifiers: []
+  origin: Cognitive Research掲載論文の著者
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F605
+  statement: 英国政府は、確率を、ある記述が真である見込みと説明している
+  kind: fact
+  source: 英国政府 確率の物差し
+  as_of: '2025-03-24'
+  qualifiers: []
+  origin: 英国政府
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F606
+  statement: 英国政府は、分析の確信度を、推定の基になる情報の堅さと安定性と説明している
+  kind: fact
+  source: 英国政府 確率の物差し
+  as_of: '2025-03-24'
+  qualifiers: []
+  origin: 英国政府
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+# 予測の中身と、載せる事項の決まり。show は、この決まりに合わせる
+notes_to_writer:
+- 予測の中身(文、確度、確信度、前提、兆候、当たり、外れ)は、この申し送りのとおりに書く。どれも、この資料の判断か提案である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、高い以上=約80%以上、やや高い=約55〜75%、低い=約25〜35%
+- 略語、集団の名前、技術の語は、資料で初めて出る所で一言説明する。事実にある説明の範囲で書く。脅威インテリジェンスの担当者が知っている一般の語(VPN、マルウェア、DNSなど)は説明しない
+- 1枚の中身は、合計でおよそ350字までとし、多くても8件にする。予測の判定の8枚は、見本と同じ長さにする。1枚に収まらない細部は書かない
+- 同じ事実を、続くスライドで繰り返さない。再び使うときは、そのスライドの問いに要る部分だけを短く書く
+- 読み手が使える具体的な情報(見る設定、見る記録、時期、数)を、事実にある範囲で省かずに書く
+- ch2-s1 の5段階は、1 過去の頻度を見る、2 変化の要因で上げ下げする、3 反対の証拠を確かめる、4 前提を確かめる、5 確度と、当たり外れの判定を決める、である。予測Aを例に、1行ずつ当てはめる
+- ch2-s2 は、公表の有無から出発点を決めた例として、予測CとEを挙げる。一覧に2019年と2020年がないことも書く。名指しの公表は、起きた攻撃の数ではない
+- ch2-s3 の前提は次のとおり。A 首位と2位の差が1年では逆転しない。C 中国が情報収集の目的を変えず、台湾をめぐる武力の衝突が起きない。E 制裁が続き、北朝鮮が外貨を必要とし続ける。G ウクライナでの戦争が続く。H 米国とイランの対立が続く。B 攻撃者が検知を避けることを重んじ続ける。D 破壊より諜報を重んじる方針が変わらない。F 暗号資産を盗む活動への備えが、1年では大きく進まない。どれもこの資料の判断である
+- ch2-s4 は、手法の効用と限界を並べ、この資料がどう使ったか(反対の証拠を予測ごとに書き、点数は付けない)を判断として書く
+- ch2-s5 の予測Cの理由は、日本での公表がない年があること。予測Fの理由は、2026年の74.1億ドルのうち63.6億ドルを1件が占めること。どちらも「高い」から「やや高い」に下げた
+- ch2-s6 で、四つの語と幅の対応を全て示す。確度の値は計算でなく、この資料の判断であることを書く。「高い以上」は約80%以上で、物差しの上の段も含む。幅の間(約35〜55%など)は使わない
+- ch2-s7 は、確度と確信度の組み合わせの読み方を、予測E(確度は高い、確信度は高い)と予測F(確度はやや高い、確信度は低い)の例で示す
+- ch2-s8 で、確信度の三つの段を決める。高い=公的機関の公表が複数あり、続いている。中くらい=根拠が一つの会社の集計か、他社の予測に頼る部分がある。低い=単独の集計に頼り、1件で大きく動く。Eが高い、Fが低い、ほかの6件が中くらい。この区切りは、この資料の判断である

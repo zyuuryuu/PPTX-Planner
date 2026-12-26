@@ -1,0 +1,759 @@
+# 作業票 1/1
+# 工程5の作業票(tools/proof_brief.py が作った。直さない)
+chapter_id: ch10
+note: tools/proof_brief.py --chapter が上流の成果物と骨組みから抜き出した。直さない
+skeleton:
+  rules:
+  - 予測の判定を示す8枚(ch5-s3、ch5-s6、ch6-s12、ch6-s14、ch7-s12、ch7-s14、ch8-s9、ch9-s8)は、承認済みの見本と同じ9項目を同じ順に置く。予測、確度(当たる見込み)、確信度(根拠の確かさ)、根拠、反対の証拠、前提、確度を下げる兆候、当たり、外れ、である
+  - 事実と、この資料の予測・判断・提案を同じスライドに置くときは、欄を分け、どれに当たるかを文字で示す
+  - 推論を示すスライドは、根拠の事実、そこから言えること(この資料の判断)、まだ言えないことの順に置く。別の見方を示すスライドは、別の見方の根拠、それが正しければ変わる確度、この資料が採らなかった理由(判断)を置く
+  - 見つける手がかりを示すスライドは、見る記録や設定、不審とみる状態、出典の機関の3点を、手がかりごとにそろえる。事実にない製品名、ログの名前、手順を足さない
+  - 公表された例の件数は、割合や増減の傾向として見せない。集計する会社が違う額を、1本の推移として続けない
+  slides:
+  - id: ch10-s1
+    relation: schedule
+    real: false
+    reason: null
+  - id: ch10-s2
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch10-s3
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch10-s4
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch10-s5
+    relation: trend
+    real: false
+    reason: null
+  - id: ch10-s6
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch10-s7
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch10-s8
+    relation: item-comparison
+    real: false
+    reason: null
+  - id: ch10-s9
+    relation: positioning
+    real: false
+    reason: null
+slides:
+- id: ch10-s1
+  chapter: ch10
+  section: ch10-1
+  question: 日本は、いつ、誰を名指ししてきたか
+  title: 国を名指しした公表の年表
+  point: 日本の公的機関は、2017年から2026年までに、中国系と北朝鮮系の活動を繰り返し公表した
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.3
+  evidence:
+  - F541
+  - F542
+  - F543
+  - F544
+  - F545
+  - F334
+  - F546
+  - F120
+  - F547
+  - F548
+  - F549
+- id: ch10-s2
+  chapter: ch10
+  section: ch10-1
+  question: 日本はどの攻撃者に狙われたのか
+  title: 国内の事案で名前が示された攻撃者
+  point: 日本では、MirrorFaceとTraderTraitorの攻撃に加え、北朝鮮のIT労働者による受注が確認された
+  qualifiers:
+  - 中国の関与が疑われると評価
+  - 国とのつながりは示されていない
+  - 件数は示されていない
+  - 国家の関与は示されていない
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F331
+  - F120
+  - F121
+  - F325
+  - F303
+  - F306
+  objection:
+    claim: C3
+    index: 0
+- id: ch10-s3
+  chapter: ch10
+  section: ch10-1
+  question: 日本で、攻撃者はどこから入ったのか
+  title: 侵入の入口となった機器や組織
+  point: 日本での侵入の入口には、ネットワーク機器の脆弱性と、暗号資産の管理ソフトを扱う企業の従業員への接触があった
+  qualifiers:
+  - 中国の関与が疑われると評価
+  - 報道による
+  not_copied:
+  - qualifier: 被害組織へのアンケート
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F331
+  - F332
+  - F111
+  - F301
+  objection:
+    claim: C4
+    index: 1
+- id: ch10-s4
+  chapter: ch10
+  section: ch10-1
+  question: 政府と研究機関は、どう侵入されたか
+  title: JAXAとNISCへの侵入
+  point: JAXAへの侵入はVPN装置の脆弱性が起点で、NISCも、機器の脆弱性が原因だったとみている
+  qualifiers:
+  - 報道による
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.4
+  evidence:
+  - F554
+  - F555
+  - F557
+  - F556
+- id: ch10-s5
+  chapter: ch10
+  section: ch10-2
+  question: 日本では、標的型攻撃は何件あるのか
+  title: 標的型攻撃に分類された報告
+  point: JPCERT/CCが標的型攻撃に分類した報告は、2026年の四半期ごとに2件から8件だった
+  qualifiers:
+  - 報告された件数
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.5
+  evidence:
+  - F560
+  - F561
+  - F562
+  - F563
+- id: ch10-s6
+  chapter: ch10
+  section: ch10-2
+  question: 国内の事業者には、どの入口が見えているか
+  title: 国内の事業者が観測した入口
+  point: マクニカは、2024年度の侵入に、標的型メールと公開機器からのものが多かったと報告している
+  qualifiers:
+  - 2024年度
+  not_copied: []
+  provenance: cited
+  from:
+  - Q4.5
+  evidence:
+  - F565
+  - F564
+  - F566
+- id: ch10-s7
+  chapter: ch10
+  section: ch10-3
+  question: 攻撃者の狙いと入口は、どう違うのか
+  title: 攻撃者ごとの標的と入口の比較
+  point: 中国系は機器の脆弱性、北朝鮮系は人への接触、ロシア系は弱い設定、イラン系は制御装置から入った例がある
+  qualifiers: []
+  not_copied:
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 戦争が続く間
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: cited
+  from:
+  - Q4.1
+  evidence:
+  - F001
+  - F331
+  - F321
+  - F325
+  - F015
+  - F018
+  - F021
+  - F201
+  - F202
+- id: ch10-s8
+  chapter: ch10
+  section: ch10-3
+  question: 自分の業種では、どの予測を追えばよいか
+  title: 業種ごとに追う予測
+  point: 製造業は予測AとC、暗号資産の事業者は予測EとF、重要インフラは予測DとHを先に追うとよい
+  qualifiers: []
+  not_copied:
+  - qualifier: 推定による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 国家の関与は示されていない
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from:
+  - Q4.1
+  evidence:
+  - F410
+  - F303
+  - F120
+  - F021
+- id: ch10-s9
+  chapter: ch10
+  section: ch10-3
+  question: どの予測を重点として追うのか
+  title: 日本の例と確度による予測の分類
+  point_from: section
+  qualifiers: []
+  not_copied:
+  - qualifier: 戦争が続く間
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 件数は示されていない
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 中国の関与が疑われると評価
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  - qualifier: 報道による
+    reason: 要点は予測か整理を述べ、この限定は根拠の数え方か出方に関わる。根拠を示すスライドの脚注か本文に写す
+  provenance: proposal
+  from:
+  - Q4.1
+  evidence:
+  - F021
+  - F202
+  - F325
+  - F331
+  - F332
+  - F213
+  objection:
+    claim: C4
+    index: 0
+  section_point: 日本の例がある予測CとEを重点として追い、残りの予測は兆候を監視する
+facts:
+- id: F001
+  statement: 米欧などの共同勧告は、中国政府系の攻撃者が世界で通信、政府、運輸、宿泊、軍事の網を狙うと述べている
+  kind: fact
+  source: 米欧などの共同勧告 CSA250827
+  as_of: '2025-08-27'
+  qualifiers: []
+  origin: CISA、NSA、FBIなどの共同勧告
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F015
+  statement: 米欧などの共同勧告は、ロシアの情報機関FSBが、設定の弱い通信機器を世界で悪用し続けていると述べている
+  kind: fact
+  source: 米欧の共同勧告 FSB
+  as_of: 2026-07
+  qualifiers: []
+  origin: 米欧などの共同勧告（FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F018
+  statement: 同じ勧告は、ロシア軍の部隊による作戦の手口に、多数のアカウントへのパスワードの試行と標的型メールを挙げている
+  kind: fact
+  source: 米欧の共同勧告 GRU
+  as_of: 2025-05
+  qualifiers: []
+  origin: 米欧などの共同勧告（NSA、CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F021
+  statement: 米国の政府機関は、イラン系APTの一群が、産業用の制御装置を悪用して米国内の混乱を狙っていると評価している
+  kind: fact
+  source: 米政府の共同勧告 PLC
+  as_of: '2026-07-22'
+  qualifiers: []
+  origin: 米政府機関の共同勧告（CISA、FBIなど）
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F111
+  statement: 警察庁の調査では、ランサムウェアが侵入した経路の約5割をVPN機器が占めた
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers:
+  - 被害組織へのアンケート
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F120
+  statement: 警察庁などは、北朝鮮系のTraderTraitorが、DMM Bitcoinから約482億円の暗号資産を盗んだと特定した
+  kind: fact
+  source: 警察庁ほか 注意喚起
+  as_of: '2024-12-24'
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F121
+  statement: JPCERT/CCは、APT-C-60による日本の組織への攻撃を、2026年も続けて確認している
+  kind: fact
+  source: JPCERT/CC Eyes
+  as_of: '2026-07-13'
+  qualifiers:
+  - 国とのつながりは示されていない
+  origin: JPCERT/CC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F201
+  statement: ESETは、中国系の集団が、2027年も破壊より諜報を重視すると予測している
+  kind: fact
+  source: ESET 2027年予測
+  as_of: '2026-12-10'
+  qualifiers: []
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F202
+  statement: ESETは、2027年も、ロシア系の集団がウクライナの組織への破壊と諜報を続ける見込み(likely)だと予測している
+  kind: fact
+  source: ESET 2027年予測
+  as_of: '2026-12-10'
+  qualifiers:
+  - 戦争が続く間
+  origin: ESET
+  verified: true
+  superseded_by: null
+  class:
+  - T-forecast
+- id: F213
+  statement: 英国政府が使う確率の物差しは、可能性を表す語を7段階に分け、「highly unlikely」を約10〜20%、「unlikely」を約25〜35%、「likely」を約55〜75%、「highly likely」を約80〜90%と定めている
+  kind: fact
+  source: 英国政府 確率の物差し
+  as_of: '2025-03-24'
+  qualifiers: []
+  origin: 英国政府(PHIA)
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F301
+  statement: IPAは、対策が不十分な子会社、取引先、海外拠点を初めの侵入先にする手口があると説明している
+  kind: fact
+  source: IPA「情報セキュリティ白書2026」
+  as_of: 2026-10
+  qualifiers:
+  - 件数は示されていない
+  origin: IPA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F303
+  statement: 警察庁は、2026年上半期に、情報の窃取を狙うとみられる攻撃が政府機関や大手の製造業者に相次いだと述べている
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers:
+  - 国家の関与は示されていない
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F306
+  statement: JPCERT/CCは、APT-C-60が標的型メールで日本の組織を狙った事例を報告している
+  kind: fact
+  source: JPCERT/CC Eyes
+  as_of: '2026-07-13'
+  qualifiers: []
+  origin: JPCERT/CC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F321
+  statement: FBIは、北朝鮮系のTraderTraitorが、暗号資産企業で開発と運用を担う従業員に、偽の求人を直接送っていると警告している
+  kind: fact
+  source: FBI PSA261217
+  as_of: 2026-12-17
+  qualifiers: []
+  origin: FBI
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F331
+  statement: 警察庁などは、MirrorFaceが2023年頃からネットワーク機器の脆弱性を悪用して日本の組織に侵入したと公表した
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  as_of: '2025-01-08'
+  qualifiers:
+  - 中国の関与が疑われると評価
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F332
+  statement: FBIと警察庁などは、TraderTraitorが採用前の試験を装ってGincoの従業員に接触し、その後にDMM Bitcoinの暗号資産を盗んだと発表した
+  kind: fact
+  source: Infosecurity Magazine（FBIほかの発表）
+  as_of: '2024-12-24'
+  qualifiers:
+  - 報道による
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F325
+  statement: 警察庁は、北朝鮮のIT労働者が日本人になりすまし、日本企業の仲介サイトで仕事を受注した事例を確認している
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers:
+  - 件数は示されていない
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F334
+  statement: 警察庁などは2023年に、中国を背景とするBlackTechが、日本を含む地域を標的に、ネットワーク機器の脆弱な点を突いて侵入すると公表した
+  kind: fact
+  source: INTERNET Watch（警察庁ほかの発表）
+  as_of: '2023-09-27'
+  qualifiers: []
+  superseded_by: null
+  class:
+  - T-fact
+  verified: true
+- id: F410
+  statement: 警察庁は、MirrorFaceが2023年にVPN機器の弱点や、何らかの手段により得た認証情報を使って侵入したとみている
+  kind: fact
+  source: 警察庁ほか 注意喚起（MirrorFace）
+  as_of: '2025-01-08'
+  qualifiers:
+  - 推定による
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F541
+  statement: 日本政府は2017年12月、WannaCry攻撃に北朝鮮が関与したと非難した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F542
+  statement: 日本政府は2018年12月、中国を拠点とするAPT10の攻撃を非難した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F543
+  statement: 日本政府は2021年4月、JAXAなどへの攻撃をTickによると公表した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F544
+  statement: 日本政府は2021年7月、APT40の背景に中国政府がいる可能性は高いと評価した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F545
+  statement: 警察庁などは2022年10月、暗号資産事業者を狙うLazarusに注意を促した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F546
+  statement: 警察庁とNISCは2024年7月、APT40に関する国際勧告に共同署名した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F547
+  statement: 日本は2025年8月、中国系のSalt Typhoonに関する国際勧告に共同署名した
+  kind: fact
+  source: 警察庁 令和8年上半期の脅威情勢
+  as_of: 2026-09
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F548
+  statement: 警察庁などは2026年9月、米豪独とともに北朝鮮のWaterPlumを名指しした
+  kind: fact
+  source: 警察庁ほか 注意喚起（WaterPlum）
+  as_of: '2026-09-18'
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F549
+  statement: 日本は2026年10月、中国の攻撃集団を支援する企業の国際勧告に共同署名した
+  kind: fact
+  source: 7か国の共同勧告（ITG）
+  as_of: 2026-10
+  qualifiers: []
+  origin: 警察庁
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F554
+  statement: JAXAへの侵入は、VPN装置の脆弱性が起点だった
+  kind: fact
+  source: JAXAの発表
+  as_of: '2024-07-05'
+  qualifiers: []
+  origin: JAXA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F555
+  statement: JAXAは、端末とサーバの情報について、漏えいした可能性を公表した
+  kind: fact
+  source: JAXAの発表
+  as_of: '2024-07-05'
+  qualifiers: []
+  origin: JAXA
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F556
+  statement: NISCは、2022年10月から2023年6月のメールについて、一部が漏えいした可能性を公表した
+  kind: fact
+  source: INTERNET Watch（NISCの発表）
+  as_of: '2023-08-07'
+  qualifiers:
+  - 報道による
+  origin: 内閣サイバーセキュリティセンター
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F557
+  statement: NISCは、侵入の原因をメーカーも未確認だった機器の脆弱性と考えている
+  kind: fact
+  source: INTERNET Watch（NISCの発表）
+  as_of: '2023-08-07'
+  qualifiers:
+  - 報道による
+  origin: 内閣サイバーセキュリティセンター
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F560
+  statement: JPCERT/CCが標的型攻撃に分類した報告は、2026年1月から3月には2件だった
+  kind: fact
+  source: JPCERT/CC 四半期報告
+  as_of: '2026-04-16'
+  qualifiers:
+  - 報告された件数
+  origin: JPCERT/CC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F561
+  statement: JPCERT/CCが標的型攻撃に分類した報告は、2026年4月から6月には8件だった
+  kind: fact
+  source: JPCERT/CC 四半期報告
+  as_of: '2026-07-16'
+  qualifiers:
+  - 報告された件数
+  origin: JPCERT/CC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F562
+  statement: JPCERT/CCが標的型攻撃に分類した報告は、2026年7月から9月には4件だった
+  kind: fact
+  source: JPCERT/CC 四半期報告
+  as_of: 2026-10
+  qualifiers:
+  - 報告された件数
+  origin: JPCERT/CC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F563
+  statement: JPCERT/CCへの2026年7月から9月の報告件数は、12932件だった
+  kind: fact
+  source: JPCERT/CC 四半期報告
+  as_of: 2026-10
+  qualifiers: []
+  origin: JPCERT/CC
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F564
+  statement: マクニカは、2024年度に北朝鮮系による活動が増えたと評価している
+  kind: fact
+  source: マクニカ 2024年度の報告
+  as_of: 2025-07
+  qualifiers:
+  - 2024年度
+  origin: マクニカ
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F565
+  statement: マクニカは、標的型メールと公開機器からの侵入が多かったと報告している
+  kind: fact
+  source: マクニカ 2024年度の報告
+  as_of: 2025-07
+  qualifiers:
+  - 2024年度
+  origin: マクニカ
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+- id: F566
+  statement: マクニカは、北朝鮮系に、金融と暗号資産の企業や開発者が特に狙われたと報告している
+  kind: fact
+  source: マクニカ 2024年度の報告
+  as_of: 2025-07
+  qualifiers:
+  - 2024年度
+  origin: マクニカ
+  verified: true
+  superseded_by: null
+  class:
+  - T-fact
+model: null
+implications:
+- 識別子: '`grouped`'
+  意味: 同じ仲間である
+- 識別子: '`partition`'
+  意味: 全体を、1つの基準で漏れなく重なりなく分けている
+- 識別子: '`equal-weight`'
+  意味: 互いに同じ重みである
+- 識別子: '`comparable`'
+  意味: 同じ観点で比べられる
+- 識別子: '`ordered`'
+  意味: 順序がある(時間、手順、優先)
+- 識別子: '`causal`'
+  意味: 一方が他方の原因である
+- 識別子: '`hierarchical`'
+  意味: 上位と下位の関係がある
+- 識別子: '`cyclic`'
+  意味: 最後から最初に戻る
+- 識別子: '`connected`'
+  意味: 何らかの関係がある
+- 識別子: '`proportional`'
+  意味: 見た目の量が、数値に比例する
+- 識別子: '`independent-axes`'
+  意味: 2つの軸が互いに独立している
+- 識別子: '`distinct-kinds`'
+  意味: 種類が違う
+- 識別子: '`emphasized`'
+  意味: ほかより重要である
+- 識別子: '`opposed`'
+  意味: 2つが対立している、または対になっている
+- 識別子: '`contained`'
+  意味: 一方が他方に含まれる
+- 識別子: '`shared`'
+  意味: 共通する部分がある
+- 識別子: '`ascending`'
+  意味: 段階を追って高まる
+- 識別子: '`main-and-sub`'
+  意味: 一方が主で、他方が補足である
+limits:
+  max_claims: 6
+  summary_max_chars: 80
+  title_max_chars: 24
+  point_max_chars: 70
+  section_max_slides: 6
+  section_summary_min_slides: 7
+  max_commas: 3
+  max_kanji_run: 8
+  max_noun_run: 3
+  max_no_chain: 1
+  sentence_max_chars:
+    default: 60
+    summary: 80
+  max_same_word: 3
+# 予測の中身と、載せる事項の決まり。show は、この決まりに合わせる
+notes_to_writer:
+- 予測の中身(文、確度、確信度、前提、兆候、当たり、外れ)は、この申し送りのとおりに書く。どれも、この資料の判断か提案である。公的機関の見解のように書かない
+- 確度の語には、確率の幅を並べる。高い=約80〜90%、高い以上=約80%以上、やや高い=約55〜75%、低い=約25〜35%
+- 略語、集団の名前、技術の語は、資料で初めて出る所で一言説明する。事実にある説明の範囲で書く。脅威インテリジェンスの担当者が知っている一般の語(VPN、マルウェア、DNSなど)は説明しない
+- 1枚の中身は、合計でおよそ350字までとし、多くても8件にする。予測の判定の8枚は、見本と同じ長さにする。1枚に収まらない細部は書かない
+- 同じ事実を、続くスライドで繰り返さない。再び使うときは、そのスライドの問いに要る部分だけを短く書く
+- 読み手が使える具体的な情報(見る設定、見る記録、時期、数)を、事実にある範囲で省かずに書く
+- ch10-s1 の年表は、国への名指しを伴う公表を並べる。公表の数は、攻撃の数ではない。この1枚は、年表のため8件を超えてよい
+- ch10-s2 で、APT-C-60は国とのつながりが示されていないことを書く
+- ch10-s5 の件数は、JPCERT/CCに報告された件数で、起きた攻撃の数ではない
+- ch10-s8 は、業種ごとに先に追う予測を提案として示す。製造業と政府機関はAとC、暗号資産の事業者と開発者を雇う企業はEとF、重要インフラはDとH。日本でのイラン系の例は、集めた事実にない
+- ch10-s9 は、予測CとEを「重点として追う」、ほかを「兆候を監視する」とする。Cは狙われる機器の種類、Eは近づく経路を、四半期ごとに比べる
