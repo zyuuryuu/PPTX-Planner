@@ -1,0 +1,160 @@
+- id: ch8-s1
+  status: done
+  title: ロシア系の主な集団と担当の機関
+  point: ロシア系の集団は、情報機関のFSBと、軍のGRUに結び付けて評価されている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "FSB（ロシアの情報機関）", text: "米国司法省は、Turlaと呼ばれる集団を、FSBに属する部隊としている"}
+    - {label: "FSB（ロシアの情報機関）", text: "米欧の共同勧告は、FSB Center 16が、SNMP（通信機器を管理する通信）の動く機器を走査すると述べている"}
+    - {label: "FSB（ロシアの情報機関）", text: "Microsoftは、Turlaのボットネット「Kazuar」が、外部との通信を1台の指揮役に絞ると説明している"}
+    - {label: "GRU（ロシア軍の情報機関）", text: "英国政府は、APT28と呼ばれる集団を、GRUに属する部隊としている"}
+    - {label: "GRU（ロシア軍の情報機関）", text: "英国のNCSCは、APT28がルーターのDNS設定を書き換えたと述べている"}
+    - {label: "GRU（ロシア軍の情報機関）", text: "米欧の共同勧告は、GRUがOutlookの脆弱性で認証情報を集めたと述べている"}
+  sources: [F672, F495, F488, F673, F489, F492]
+- id: ch8-s2
+  status: done
+  title: ロシア系の標的と手口
+  point: ロシア系は、情報機関が設定の弱い通信機器を悪用し、軍の部隊がパスワードの試行と標的型メールを使う
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "FSB / 狙う相手", text: "世界にある、設定の弱い通信機器"}
+    - {label: "FSB / 手口", text: "よく使われるか初期設定と同じ認証文字列を受け付ける通信機器の探索"}
+    - {label: "FSB / 勧告の時期", text: "2026年7月（米欧などの共同勧告）"}
+    - {label: "ロシア軍の部隊（GRU） / 狙う相手", text: "西側の物流企業とIT企業。狙われる危険は、2022年以降に高まった。"}
+    - {label: "ロシア軍の部隊（GRU） / 手口", text: "多数のアカウントへのパスワードの試行と、標的型メール"}
+    - {label: "ロシア軍の部隊（GRU） / 勧告の時期", text: "2025年5月（米欧などの共同勧告）"}
+  sources: [F015, F016, F017, F018]
+- id: ch8-s3
+  status: done
+  title: ウクライナでの破壊と諜報
+  point: ESETは、Sandwormが2025年12月から2026年3月に、ウクライナで破壊作戦を強めたと報告している
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "Sandworm / 報告された動き", text: "2025年12月から2026年3月に、破壊作戦を強めた。主に、Active Directoryのグループポリシーを使った。"}
+    - {label: "Sandworm / ESETの報告の時期", text: "2026年5月"}
+    - {label: "Sednit / 報告された動き", text: "ウクライナの軍人と、ドローンの製造と研究開発の組織を主に狙った"}
+    - {label: "Sednit / ESETの報告の時期", text: "2026年5月"}
+    - {label: "Gamaredon / 報告された動き", text: "普段は件数が多いが、活動が大きく減った"}
+    - {label: "Gamaredon / ESETの報告の時期", text: "2026年10月"}
+  sources: [F485, F486, F487]
+- id: ch8-s4
+  status: done
+  title: ポーランドの電力への攻撃
+  point: 2025年末の攻撃は、ポーランドの30を超える発電所に及んだが、発電は止まらなかった
+  qualifiers:
+  - 帰属はCERT Polskaと異なる
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "発電施設への攻撃（CERT Polskaの報告）", text: "標的は、風力と太陽光で発電する30を超える施設である。攻撃を受けても、発電は止まらなかった。"}
+    - {label: "熱電併給所への攻撃（CERT Polskaの報告）", text: "同じ攻撃は、約50万の顧客に熱を送る熱電併給所も狙った"}
+    - {label: "攻撃者の評価 / CERT Polska", text: "Static Tundraと呼ばれる活動群に結び付けている"}
+    - {label: "攻撃者の評価 / ESET", text: "Sandwormによると、中程度の確信度で評価している"}
+    - {label: "評価の違い", text: "攻撃者の帰属は、CERT PolskaとESETで異なる"}
+  sources: [F481, F482, F483, F674, F484]
+- id: ch8-s5
+  status: done
+  title: 通信の誘導による認証情報の窃取
+  point: 英国のNCSCは、APT28がルーターの設定を書き換え、パスワードなどを盗むと述べている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "段階1 DNS設定の書き換え", text: "APT28が、ルーターのDNS設定を書き換える"}
+    - {label: "段階2 DNS乗っ取り", text: "APT28が、書き換えた設定によってDNS乗っ取りを行う"}
+    - {label: "段階3 認証情報の窃取", text: "APT28が、DNS乗っ取りによって、ウェブとメールのサービスのパスワードやOAuthトークンを盗む"}
+    - {label: "別の手口（米欧の共同勧告）", text: "GRUが、Outlookの脆弱性（CVE-2023-23397）で認証情報を集めた"}
+    - {label: "別の手口（米欧の共同勧告）", text: "攻撃者が、小規模向けルーターを中継に悪用した"}
+  sources: [F489, F490, F492, F494]
+- id: ch8-s6
+  status: done
+  title: ロシア系を見つける手がかり
+  point: 米欧の共同勧告は、攻撃者がメール箱の権限を変えて収集を続けたと述べている
+  qualifiers: []
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "メール箱の権限 / 確認する状態", text: "メールの収集を続けるための、権限の変更"}
+    - {label: "メール箱の権限 / 出典", text: "GRUに関する米欧の共同勧告（2025年5月）"}
+    - {label: "SNMP（通信機器を管理する通信） / 確認する状態", text: "危険な書き込みの要求。勧告は、要求を検知する規則を勧めている。"}
+    - {label: "SNMP（通信機器を管理する通信） / 出典", text: "FSBに関する米欧の共同勧告（2026年7月）"}
+    - {label: "通信機器の設定 / 確認する状態", text: "設定を写したファイルの持ち出し。攻撃者は、主にTFTPを使う。"}
+    - {label: "通信機器の設定 / 出典", text: "FSBに関する米欧の共同勧告（2026年7月）"}
+    - {label: "ローカルアカウント / 確認する状態", text: "ローカルアカウントによるログイン。勧告は、ログインの監視を勧めている。"}
+    - {label: "ローカルアカウント / 出典", text: "FSBに関する米欧の共同勧告（2026年7月）"}
+  sources: [F493, F496, F677, F497]
+- id: ch8-s7
+  status: done
+  title: 戦争と並行して続いた攻撃
+  point: ESETは、2025年10月から2026年3月まで、ロシア系が引き続き主にウクライナを狙ったと報告している
+  qualifiers:
+  - 戦争が続く間
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "報告された事実 / 2025年10月から2026年3月", text: "ロシア系の主な標的は、引き続きウクライナだった"}
+    - {label: "報告された事実 / 2025年12月から2026年3月", text: "Sandwormが、ウクライナで破壊作戦を強めた"}
+    - {label: "ESETの予測 / 2027年", text: "戦争が続く間は、ロシア系の集団が、ウクライナの組織への破壊と諜報を続ける見込み（likely）である"}
+    - {label: "言えること（この資料の判断）", text: "戦争が続く間は、2027年も攻撃が続く確度は高い（約80〜90%）"}
+    - {label: "まだ言えないこと", text: "主に1社の報告に頼るため、ほかの機関の報告でも同じかは分からない"}
+    - {label: "ESETの見込みより確度を高くした理由（この資料の判断）", text: "攻撃が続くかだけを問い、戦争が続く場合に限ったため"}
+  sources: [F335, F485, F202]
+- id: ch8-s8
+  status: done
+  title: 停戦した場合の見方
+  point: ウクライナ政府機関の長官は、和平合意に署名しても、攻撃は減るだけで消えないとみている
+  qualifiers:
+  - 研究者の見解
+  not_copied: []
+  provenance: cited
+  body:
+    type: text
+    data:
+    - {label: "長官の見方 / 和平合意に署名した場合の結果", text: "攻撃は減るが、完全には止まらない"}
+    - {label: "長官の見方 / 発言者の立場と時期", text: "当事国であるウクライナの政府の見方（2026年2月）"}
+    - {label: "別の見方 / 米国が停戦交渉で取る対応の結果", text: "米国の対応が、ロシアの危険許容度を高め得る"}
+    - {label: "別の見方 / 発言者の立場と時期", text: "米国の研究者の見解（2025年7月）"}
+    - {label: "この資料の扱い（判断）", text: "戦争が終われば、予測G（ロシア系がウクライナへの攻撃を続ける）は判定せず、立て直す"}
+    - {label: "立て直す理由（判断）", text: "予測Gは、ウクライナでの戦争が続くことを前提とするため"}
+  sources: [F499, F498, F500]
+- id: ch8-s9
+  status: done
+  title: ロシア系に関する予測
+  point_from: section
+  qualifiers:
+  - 戦争が続く間
+  not_copied: []
+  provenance: proposal
+  body:
+    type: text
+    data:
+    - {label: "予測G", text: "戦争が続く間は、2027年も、ロシア系がウクライナの組織への攻撃を続ける"}
+    - {label: "確度（当たる見込み）", text: "高い（約80〜90%）"}
+    - {label: "確信度（根拠の確かさ）", text: "中くらい。攻撃は続いて報告されているが、主に1社の報告に頼っている。"}
+    - {label: "根拠", text: "ESETは、2025年10月から2026年3月まで、ロシア系が主にウクライナを狙ったと報告した。戦争が続く間は、2027年も続ける見込みだと予測した。"}
+    - {label: "反対の証拠", text: "Googleは2025年に、ロシア系が、ウクライナでの戦術の支援より、長期の世界的な目標を優先すると予測した"}
+    - {label: "前提", text: "ウクライナでの戦争が続く"}
+    - {label: "確度を下げる兆候", text: "ロシア系の主な標的がウクライナから移ったと、ESETか米欧の公的機関が報告する。このとき、確度を「やや高い」（約55〜75%）に下げる。"}
+    - {label: "当たり", text: "ESETか米欧の公的機関が、2027年のウクライナへの攻撃を報告する"}
+    - {label: "外れ", text: "2027年の攻撃の報告がない。戦争が終われば、判定しない。"}
+  sources: [F202, F308, F213, F335]
